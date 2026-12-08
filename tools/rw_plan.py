@@ -22,8 +22,8 @@ import sys
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# 2026-11-07: raised from 5000, 5 for the continuous VPS run ("keep going"); raise again before wave 11
-TOTAL, WAVES, FLOOR = 10000, 10, 0.15
+# 2026-11-22: 20125, 20 for the 20,000 target (user: "go to 20k"); 20125 passes the floor check, the run stops at count20k
+TOTAL, WAVES, FLOOR = 20125, 20, 0.15
 TIERS = ("easy", "medium", "hard")
 
 
