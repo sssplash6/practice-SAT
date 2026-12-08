@@ -117,7 +117,9 @@ def main() -> int:
         print("ok  results refused before finishing, unknown ids refused")
 
         # --- answering, every one right --------------------------------------
-        form = FORMS[s["form"]]
+        # meeting 2026-12-08: REPLACED: a new diagnostic serves its form with retired parents as their siblings
+        from server import api_tests as _at
+        form = _at.questions_of(db.one("SELECT * FROM sessions WHERE id=?", sid))
         for q in form:
             right = "ABCD".index(q["answer"]) if q["type"] == "mcq" else scoring.keys(q["answer"])[0]
             r = c.post(f"/api/session/{sid}/answer", headers=DH,
@@ -198,10 +200,15 @@ def main() -> int:
                                    first["id"])["questions"])
         keys = [q["key"] for q in stored]
         assert all(a != b for a, b in zip(keys, keys[1:])), "a template ran twice over"
-        assert len(set(keys)) == len(sched.catalogue()["by_topic"]["probability"]), \
-            "the set leaned on a subset of the topic's templates"
-        print(f"ok  60 from one topic: 60 distinct stems, all "
-              f"{len(set(keys))} templates used, no feature repeats back to back")
+        # every pool template is served, as itself, its REPLACED sibling or one of its VARIANTS (meeting
+        # 2026-12-07 tasks 3 and 5: a swapped card carries the sibling's key, and two parents can share one)
+        from satbank import serving as sv
+        pool = sched.catalogue()["by_topic"]["probability"]
+        stands = {t: {sv.REPLACED.get(t, t)} | {v for v, _ in sv.VARIANTS.get(t, [])} for t in pool}
+        missed = [t for t in pool if not stands[t] & set(keys)]
+        assert not missed, f"the set leaned on a subset of the topic's templates: {missed}"
+        print(f"ok  60 from one topic: 60 distinct stems, all {len(pool)} templates served "
+              f"({len(set(keys))} keys), no feature repeats back to back")
 
         # a second sitting is not the first one again
         again = c.post("/api/practice",
@@ -277,6 +284,8 @@ def main() -> int:
             assert st["seconds"] > 2000, "a module is 35 minutes"
             keyed = {q["id"]: q for f in ("module1", "module2_lower", "module2_upper")
                      for q in MOCKS[mock][f]}
+            from server import api_tests as _at   # meeting 2026-12-08: REPLACED: module 1 as the new sitting holds it
+            keyed.update({q["id"]: q for q in _at.mock_module(db.one("SELECT * FROM sessions WHERE id=?", sid), 1)})
             def reply(qs, upto):
                 for i, q in enumerate(qs):
                     k = keyed[q["id"]]
@@ -291,6 +300,14 @@ def main() -> int:
             two = c.post(f"/api/session/{sid}/begin", headers=MH).json()
             assert two["module"] == 2 and len(two["questions"]) == 22
             assert two["seconds"] > 2000, "module 2 did not get its own clock"
+            # a new shelf sitting stores its own module 2: the shelf's, but each position that would
+            # repeat module 1 swapped (blueprint.unrepeat), so its keys come from the sitting
+            from server import api_tests, blueprint
+            row = db.one("SELECT * FROM sessions WHERE id=?", sid)
+            own2 = api_tests.mock_module(row, 2)
+            keyed.update({q["id"]: q for q in own2})
+            families = {blueprint.family(q["key"]) for q in api_tests.mock_module(row, 1)}
+            assert not families & {blueprint.family(q["key"]) for q in own2}, "module 2 repeats module 1"
             reply(two["questions"], 22)
             c.post(f"/api/session/{sid}/finish", headers=MH)
             return gate, c.get(f"/api/session/{sid}/results", headers=MH).json()
@@ -384,6 +401,7 @@ def check_learner(c) -> None:
     # --- a drill: one question at a time, nothing given away ---------------------
     d = c.post("/api/drill", headers=H,
                json={"topics": ["percentages"], "count": 3}).json()
+    assert "id" in d, d
     sid, q = d["id"], d["question"]
     assert d["total"] == 3 and d["mode"] == "drill"
     for bad in LEAKS:
@@ -425,7 +443,7 @@ def check_learner(c) -> None:
     assert trap in progress.UNNAMED or trap in progress.offered_of(again)
     assert m["traps"][0]["owed"] == 1, (m["traps"][0], progress.offered_of(again))
     fix = c.post("/api/drill", headers=H, json={"mistakes": True}).json()
-    assert fix["total"] == 2
+    assert fix.get("total") == 2, fix
     for _ in range(2):
         cur = stored(fix["id"])[-1]
         assert trap in progress.UNNAMED or trap in progress.offered_of(cur)
@@ -495,11 +513,11 @@ def check_learner(c) -> None:
     # --- the profile ---------------------------------------------------------------
     assert c.put("/api/me", headers=H, json={"target": 755}).status_code == 422
     assert c.put("/api/me", headers=H, json={"days": "1111"}).status_code == 422
-    me = c.put("/api/me", headers=H, json={"name": "Ada", "exam_date": "2026-12-05",
+    me = c.put("/api/me", headers=H, json={"name": "Ada", "exam_date": "2027-03-13",
                                            "target": 700, "minutes": 30, "days": "1111100"}).json()
     assert me["profile"]["name"] == "Ada" and me["profile"]["minutes"] == 30
     today = c.get("/api/today", headers={**H, "X-Tz": "-300"}).json()
-    assert today["exam"]["date"] == "2026-12-05" and today["coach"]["count"] == 19
+    assert today["exam"]["date"] == "2027-03-13" and today["coach"]["count"] == 19
     assert today["days"]["streak"] >= 1 and today["days"]["recent"][-1]["questions"] > 0
     print(f"ok  profile saves and validates; today has a streak of {today['days']['streak']}"
           f" and a {today['coach']['count']}-question coach set for 30 minutes")
@@ -619,10 +637,12 @@ def check_learner(c) -> None:
     c.post(f"/api/session/{s['id']}/answer", headers=D, json={"question_id": grid["id"], "answer": "12345"})
     c.post(f"/api/session/{s['id']}/finish", headers=D)
     form = json.loads(pathlib.Path("server/forms.json").read_text())["forms"]
-    full = next(q for f in form for q in f["questions"] if q["id"] == grid["id"] and q["stem"] == grid["stem"])
+    from server import api_tests as _at   # meeting 2026-12-08: REPLACED: the sitting's own question
+    full = next(q for q in _at.questions_of(db.one("SELECT * FROM sessions WHERE id=?", s["id"])) if q["id"] == grid["id"])
     skill = practice.skill_of(full)
     [trap] = c.get("/api/mistakes", headers=D).json()["traps"]
-    assert skill and "skill" not in full, "the stored forms carry no skill; this checks the lookup"
+    from satbank import serving as _sv   # a sibling position is stored whole (skill included)
+    assert skill and ("skill" not in full or full["key"] in _sv.REPLACED.values()), "the stored forms carry no skill; this checks the lookup"
     assert trap["label"] == skill[:1].upper() + skill[1:] and trap["label"] != grid["topic_name"], trap
     print(f"ok  a diagnostic grid-in miss is filed as \"{trap['label']}\", not the topic")
 

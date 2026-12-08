@@ -15,50 +15,105 @@
 <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body data-page="admin">
-<main class="page" data-nofold>
+<main class="page">
   <div class="adm" id="root"></div>
 </main>
 <script src="/assets/ui.js"></script>
 <script src="/assets/kit.js"></script>
 <script src="/admin/admin.js"></script>
 <script>
+/* Students: one row per student over a date range (admin_stats.py /students): time, questions and accuracy in
+   the range, scores now and their change since the first test, plan adherence, tests and flagged sittings, and
+   the risk flags. Search, dates, group, subject, status and the sort stay in the address (?q ?range ?group
+   ?subject ?status ?sort ?dir), so Overview's links open a filtered table. A row opens the student. */
 (() => {
-  const { h, api, boot, num, pct, dur, ago, tone } = AD;
+  const { h, api, boot, num, pct, ago, tone, band, csv, arg, param, student, filters, query, span, hours, signed, riskTags, RISK } = AD;
   const root = document.getElementById('root');
-  boot(root, 'Students', async () => {
-    const d = await api('/students');
-    let q = '', sort = 'last';
-    const SORTS = { last: ['Last active', s => -(Date.parse(s.last || s.joined || 0) || 0)], answers: ['Most answers', s => -s.answers],
-      accuracy: ['Lowest accuracy', s => (s.accuracy === null ? 2 : s.accuracy)], minutes: ['Most study time', s => -s.minutes],
-      mistakes: ['Most open mistakes', s => -s.open_mistakes], joined: ['Newest', s => -(Date.parse(s.joined) || 0)] };
-    const body = h('tbody');
-    const draw = () => {
-      const rows = d.students.filter(s => !q || `${s.name} ${s.email || ''} ${s.handle || ''}`.toLowerCase().includes(q)).sort((a, b) => SORTS[sort][1](a) - SORTS[sort][1](b));
-      body.replaceChildren(...rows.map(s => {
-        const tr = h('tr', { class: 'row', tabindex: '0', onclick: () => { location.href = `/admin/student/?id=${encodeURIComponent(s.id)}`; } },
-          h('td', {}, h('span', { class: 'adm-name', text: s.name || 'No name yet' }), h('span', { class: 'adm-sm', text: s.email || (s.handle ? `@${s.handle}` : s.id.slice(0, 14)) })),
-          h('td', { text: ago(s.last) }), h('td', { class: 'n', text: num(s.answers) }), h('td', { class: `n ${tone(s.accuracy)}`, text: pct(s.accuracy) }),
-          h('td', { class: 'n', text: dur(s.minutes) }), h('td', { class: 'n', text: num(s.days) }), h('td', { class: 'n', text: num(s.tests) }),
-          h('td', { class: 'n', text: num(s.open_mistakes) }), h('td', { class: 'n', text: s.rating ? num(s.rating) : '-' }));
-        tr.addEventListener('keydown', e => { if (e.key === 'Enter') tr.click(); });
-        return tr;
-      }));
-      if (!rows.length) body.replaceChildren(h('tr', {}, h('td', { colspan: 9, class: 'adm-empty', text: 'No students match.' })));
+  const t = x => (x ? Date.parse(x) || 0 : null);
+  const subj = s => (s === 'rw' ? 'R&W' : 'Math');
+  let bar = null;
+
+  const draw = async () => {
+    const v = bar ? bar.values() : Object.fromEntries(new URLSearchParams(location.search));
+    const d = await api(`/students${query(v, ['range', 'group', 'subject', 'status', 'q'])}`);
+    const f = d.filters;
+    if (!bar) bar = filters(null, ['q', 'range', 'group', 'subject', 'status'], { groups: d.groups, keep: ['q'], onChange: () => boot(root, 'Students', draw) });
+
+    // the scores this subject filter asks for: one section, or both and the total
+    const scoreCols = (f.subject ? [f.subject] : ['rw', 'math', 'total']).map(k => ({
+      key: `score_${k}`, label: k === 'total' ? 'Total' : subj(k), num: true, value: s => s.mid[k],
+      render: s => (s.mid[k] === null ? '-' : h('span', { title: `${band(s.score[k])}`, text: String(Math.round(s.mid[k] / 10) * 10) })),
+      title: `${k === 'total' ? 'Total' : subj(k)} score now (the latest up to 3 tests and logged scores)` }));
+    const chKey = f.subject || 'total';
+    const cols = [
+      { key: 'name', label: 'Student', stick: true, sort: true, render: s => h('div', {}, h('a', { class: 'adm-name', href: student(s.ref), text: s.name || 'No name yet' }),
+        h('span', { class: 'adm-sm', title: s.email || '', text: s.group || s.email || (s.handle ? `@${s.handle}` : 'no group') }), riskTags(s.risks)) },
+      { key: 'last', label: 'Last active', num: true, value: s => t(s.last), render: s => ago(s.last) },
+      { key: 'minutes', label: 'Time', num: true, render: s => (!s.minutes ? '-' : s.minutes < 60 ? `${s.minutes} min` : `${(s.minutes / 60).toFixed(1)} h`), title: `Time answering, ${span(f)}` },
+      { key: 'answers', label: 'Questions', num: true, title: `Questions answered, ${span(f)}` },
+      { key: 'accuracy', label: 'Accuracy', num: true, render: s => h('span', { class: tone(s.accuracy), text: pct(s.accuracy) }), title: `Right of answered, ${span(f)}` },
+      ...scoreCols,
+      { key: 'change', label: 'Change', num: true, value: s => s.change[chKey], render: s => signed(s.change[chKey]),
+        title: `${chKey === 'total' ? 'Total' : subj(chKey)} points since the first test (two or more needed)` },
+      { key: 'plan', label: 'Plan', num: true, value: s => (s.plan ? s.plan.adherence : null),
+        render: s => (s.plan && s.plan.days ? h('span', { class: s.plan.adherence < 0.5 ? 'low' : '', text: `${pct(s.plan.adherence)}`, title: `${s.plan.done} of ${s.plan.days} planned days kept` }) : '-'),
+        title: 'Planned study days in the range kept (80% of the planned minutes answered)' },
+      { key: 'tests', label: 'Tests', num: true, title: 'Test sittings finished in the range (a full SAT is one), and how many were flagged',
+        render: s => (s.flagged ? h('span', {}, num(s.tests), h('small', { class: 'low adm-delta', text: `${num(s.flagged)} flagged` })) : num(s.tests)) },
+    ];
+    const sortKey = cols.some(c => c.key === arg('sort')) ? arg('sort') : 'last';
+    // the whole list is sorted here and shown 50 rows at a time (the table sorts only what it holds)
+    const host = h('section', { class: 'adm-card flush' });
+    const PAGE = 50;
+    let shown = PAGE, rows = d.students;
+    const order = (key, dir) => {
+      const c = cols.find(x => x.key === key);
+      const val = r => (c.value ? c.value(r) : r[c.key]);
+      rows = d.students.map((r, i) => [r, i]).sort(([a, i], [b, j]) => {
+        const x = val(a), y = val(b);
+        if (x === null || x === undefined) return y === null || y === undefined ? i - j : 1;
+        if (y === null || y === undefined) return -1;
+        return ((typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'en', { numeric: true })) * (dir === 'desc' ? -1 : 1)) || i - j;
+      }).map(x => x[0]);
     };
-    const search = h('input', { class: 'field', type: 'search', placeholder: 'Search name or email', 'aria-label': 'Search students' });
-    search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); draw(); });
-    const sel = h('select', { class: 'field', 'aria-label': 'Sort' }, Object.entries(SORTS).map(([k, v]) => h('option', { value: k, text: v[0] })));
-    sel.addEventListener('change', () => { sort = sel.value; draw(); });
-    const tile = (v, l) => h('div', { class: 'adm-tile' }, h('b', { text: v }), h('span', { text: l }));
-    draw();
-    root.replaceChildren(h('h1', { class: 'h1', text: 'Students' }),
-      h('div', { class: 'adm-row' }, h('a', { class: 'btn sm', href: '/admin/tests/', text: 'Tests and integrity' }),
-        h('a', { class: 'btn sm', href: '/admin/access/', text: 'Give access by email' })),
-      h('div', { class: 'adm-tiles' }, tile(num(d.total), 'students'), tile(num(d.active_7d), 'active in the last 7 days'), tile(num(d.answers), 'questions answered')),
-      h('div', { class: 'adm-search' }, search, sel),
-      h('div', { class: 'adm-card' }, h('div', { class: 'adm-wrap' }, h('table', { class: 'adm-t' },
-        h('thead', {}, h('tr', {}, ['Student', 'Last active', 'Answers', 'Accuracy', 'Study time', 'Days', 'Tests', 'Open mistakes', 'Rating'].map((t, i) => h('th', { class: i > 1 ? 'n' : '', text: t })))), body))));
-  });
+    const dir0 = arg('dir') === 'asc' || arg('dir') === 'desc' ? arg('dir') : (sortKey === 'name' || sortKey === 'group' ? 'asc' : 'desc');
+    order(sortKey, dir0);
+    const more = h('button', { type: 'button', class: 'btn sm adm-more' });
+    const tbl = UI.table(host, cols, rows.slice(0, shown), { sortable: true, sort: { key: sortKey, dir: dir0 },
+      onSort: (key, dir) => { param('sort', key === 'last' ? '' : key); param('dir', dir); order(key, dir); fill(); return true; },
+      onRow: s => { location.href = student(s.ref); }, empty: 'No students match these filters.', label: 'Students' });
+    const fill = () => {
+      tbl.update(rows.slice(0, shown));
+      more.hidden = rows.length <= shown;
+      more.textContent = `Show ${num(Math.min(PAGE, rows.length - shown))} more of ${num(rows.length - shown)}`;
+    };
+    more.addEventListener('click', () => { shown += PAGE; fill(); });
+    fill();
+
+    // who needs attention, in one line: each risk sets the status filter
+    const sum = h('p', { class: 'adm-sum' }, h('span', { text: `${num(d.total)} student${d.total === 1 ? '' : 's'}${d.total < d.everyone ? ` of ${num(d.everyone)}` : ''} · ${num(d.active)} active · ${hours(d.minutes)} · ${num(d.answers)} questions` }),
+      ...[['quiet', 'inactive'], ['falling', 'falling'], ['plan', 'plan'], ['flagged', 'flagged']].filter(([, k]) => d.risks[k]).map(([status, k]) =>
+        h('button', { type: 'button', class: 'btn sm', 'aria-pressed': String(f.status === status), text: `${RISK[k]} ${num(d.risks[k])}`,
+          onclick: () => bar.set('status', f.status === status ? '' : status) })));
+
+    const exp = h('button', { type: 'button', class: 'btn sm' }, UI.icon('sheet', 16), 'Export CSV');
+    exp.addEventListener('click', () => csv('students', [
+      ['Name', s => s.name], ['Email', s => s.email], ['Group', s => s.group], ['Status', s => s.status], ['Risks', s => s.risks.map(r => RISK[r]).join('; ')],
+      ['Last active', s => s.last], ['From', () => f.from], ['To', () => f.to], ['Subject', () => (f.subject ? subj(f.subject) : 'Both')],
+      ['Minutes answering', s => s.minutes], ['Questions', s => s.answers], ['Accuracy %', s => (s.accuracy === null ? '' : Math.round(s.accuracy * 100))],
+      ['Active days', s => s.active_days], ['Total now', s => band(s.score.total)], ['R&W now', s => band(s.score.rw)], ['Math now', s => band(s.score.math)],
+      ['Total change', s => s.change.total], ['R&W change', s => s.change.rw], ['Math change', s => s.change.math],
+      ['Plan kept %', s => (s.plan && s.plan.adherence !== null ? Math.round(s.plan.adherence * 100) : '')], ['Tests', s => s.tests], ['Flagged tests', s => s.flagged],
+      ['Open mistakes', s => s.open_mistakes], ['SAT date', s => s.exam_date], ['Joined', s => s.joined],
+    ], d.students));
+
+    root.replaceChildren(
+      h('div', { class: 'adm-head' }, h('div', {}, h('h1', { class: 'h1', text: 'Students' }),
+        h('p', { class: 'adm-meta', text: `${span(f)}${f.subject ? ` · ${subj(f.subject)} only` : ''}` })), h('div', { class: 'adm-acts' }, exp)),
+      bar.el, h('div', { class: 'adm-stack' }, sum, host, more),
+      h('p', { class: 'help adm-note', text: 'Time is time answering questions, each answer counted up to 10 minutes. Score now is the latest up to 3 tests and logged scores, as the student sees it; change is against their first test in that subject. Risk flags: no answer in 7 days; the latest score 40 or more points under the one before; under half the planned study days kept; a flagged test sitting in the range.' }));
+  };
+  boot(root, 'Students', draw);
 })();
 </script>
 </body>

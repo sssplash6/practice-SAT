@@ -281,8 +281,8 @@ figure.q-figure svg { overflow: visible; }      /* a chart's last axis label can
 @keyframes fixedin { from { transform: scale(.96); opacity: 0; } }
 .v-note { margin: 0; font: 400 14.5px/1.5 var(--font); color: var(--ink); }   /* plain text: no boxed note */
 .v-line { font: 400 14.5px/1.5 var(--font); color: var(--ink); }
-/* the verdict's tail: in line in the verdict; a wide practice runner moves it into its Details column */
-.v-tail { display: contents; }
+/* the verdict's tail: one closed fold inline; a wide practice runner lifts it into its Details column (opened, flat) */
+.v-tail-in { display: grid; gap: 8px; margin-top: 8px; }
 .v-ladder { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .v-line b { font-weight: 600; }
 .v-soft, .v-crowd, .v-then { color: var(--soft); }
@@ -291,6 +291,11 @@ figure.q-figure svg { overflow: visible; }      /* a chart's last axis label can
 .v-struck-key { font-weight: 600; }
 .v-formula .v-f { font-family: var(--serif); font-size: 15px; }
 .check-inline { display: inline-flex; align-items: center; gap: 6px; font: 500 14px var(--font); cursor: pointer; }
+/* C3: Save as card (card.js) - the preview of the PNG, white in both themes like the image itself */
+.card-prev { display: block; width: 100%; height: auto; max-height: 56vh; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.card-prev:not([src]) { min-height: 240px; }
+.card-key { margin-top: 12px; }
+.card-status { margin: 8px 0 0; }
 .trap-chip { margin-right: 8px; }   /* a .badge.soft */
 .mistake-check { display: block; margin-top: 2px; font: 400 12.5px/1.45 var(--font); color: var(--soft); }
 .v-cause { display: grid; gap: 6px; }
@@ -572,7 +577,7 @@ body[data-page="test"] .pill:not(:disabled):active { box-shadow: none; }
 .rn-qinfo > .rn-details { margin-top: 10px; }
 .rn-detpop .rn-details-w { gap: 10px; }
 .rn-side .rn-details dd { font: 400 14px/1.45 var(--font); color: var(--ink); }
-.rn-side .v-tail { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.rn-side .v-tail-in { gap: 10px; margin-top: 0; padding-top: 12px; border-top: 1px solid var(--line); }
 .rn-side .v-line, .rn-side .v-mastery { font-size: 14px; }
 
 /* the progress rail (practice) and strip (exam): 4px segments in a 16px hit area. In the runner they are the

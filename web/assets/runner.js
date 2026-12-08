@@ -1344,8 +1344,9 @@
     };
     // top bar
     const top = h('header', { class: 'rn-top', id: 'top', 'data-scrolled': exam ? null : '' });
-    const exitB = h('button', { type: 'button', class: 'rn-exit', id: 'exit', 'aria-label': exam ? 'Save and exit' : 'Exit', title: exam ? 'Save and exit' : 'Exit' },
-      icon('x', 20), h('span', { class: 'rn-exit-l', text: exam ? 'Save and exit' : 'Exit' }));
+    const exitL = o.exitLabel || (exam ? 'Save and exit' : 'Exit');
+    const exitB = h('button', { type: 'button', class: 'rn-exit', id: 'exit', 'aria-label': exitL, title: exitL },
+      icon('x', 20), h('span', { class: 'rn-exit-l', text: exitL }));
     exitB.addEventListener('click', () => exit());
     const titleEl = h('span', { class: 'rn-title', id: 'title', text: o.title || '' });
     const dirsB = cfg.dirs ? h('button', { type: 'button', class: 'quiet rn-dirs', id: 'dirs', 'aria-haspopup': 'dialog', onclick: () => directions() }, 'Directions', icon('down', 16)) : null;
@@ -1624,16 +1625,24 @@
       openSlot('details', { auto: true });
     }
     // the verdict's tail (mastery, then, your saved note, formula, everyone) moves into Details and back
-    let tailEl = null, tailHome = null;
+    let tailEl = null, tailHome = null, tailWrap = null;
     function restoreTail() {
       if (!tailEl) return;
       if (tailHome && tailHome.isConnected) tailHome.replaceWith(tailEl); else tailEl.remove();
-      tailEl = tailHome = null;
+      if (tailWrap) tailWrap.hidden = false;   // the inline "More on this" fold shows again
+      tailEl = tailHome = tailWrap = null;
     }
+    // only the tail's inner lines move into Details (shown flat); the empty inline fold hides. No open-state to race.
     function detailsPanel() {
-      const tail = ws ? ws.el.querySelector('.v-tail') : null;
-      const box = h('div', { class: 'rn-side' }, detailsList(tail));
-      if (tail) { tailHome = doc.createComment('v-tail'); tail.replaceWith(tailHome); tailEl = tail; box.append(tail); }
+      const wrap = ws ? ws.el.querySelector('.v-tail') : null;
+      const inner = wrap ? wrap.querySelector('.v-tail-in') : null;
+      const box = h('div', { class: 'rn-side' }, detailsList(wrap));
+      if (inner) {
+        tailHome = doc.createComment('v-tail-in');
+        inner.replaceWith(tailHome); tailEl = inner;
+        tailWrap = wrap; wrap.hidden = true;
+        box.append(inner);
+      }
       return box;
     }
     function sheetFor(tab, o2 = {}) {
@@ -1765,7 +1774,9 @@
     // compact: Mark, Note, History and Report are the strip's (one of each); the row keeps Twin and Desmos way
     function actionsCtx() {
       if (!o.actions) return null;
-      return Object.assign({ surface: 'runner', session: sid, inSitting: true, compact: true }, o.actions);
+      // C3: no Save as card against a countdown (a timed set with feedback); exam mode has no row at all
+      const countdown = !!(o.clock && Number.isFinite(o.clock.secondsLeft));
+      return Object.assign({ surface: 'runner', session: sid, inSitting: true, compact: true }, o.actions, countdown ? { card: false } : null);
     }
     function mountWs(i, it, detached) {
       const w = UI.workspace(detached ? null : qHost, it.q, wsOpts(i, it));
@@ -2414,7 +2425,7 @@
     }
     async function toggleSave() {
       const it = items.get(at);
-      if (!it) return;
+      if (!it || (exam && !on.save)) return;
       const was = !!it.saved;
       it.saved = !was;
       paintQ();
@@ -2438,6 +2449,7 @@
       const it = items.get(at) || {};
       const qq = it.q || {};
       if (on.report) return emit('report', at, qq);
+      if (exam) return false;
       const ctx = { kind: 'question', source: o.source || (exam ? 'test' : 'practice'), session: sid, question_id: qq.id, template: qq.template, seed: qq.seed,
         revealed: !!(ws && ws.answered && ws.answered() && !exam), live: exam, title: `Question ${(cells[at] || {}).n ?? at + 1}${o.short ? ', ' + o.short : ''}` };
       return UI.report ? UI.report(ctx) : false;
@@ -2524,14 +2536,15 @@
         if (cfg.scratch) items2.push({ label: 'Scratch', icon: icon('pen', 18), kbd: 'Shift+L', onClick: () => toggleScratch() });
         if (coarse()) items2.push({ label: 'Use the answer pad', checked: ls.get('satf.pad', true) !== false, onClick: () => { const v = !(ls.get('satf.pad', true) !== false); ls.set('satf.pad', v); toast(v ? 'The answer pad shows on grid-ins' : 'The keyboard shows on grid-ins'); } });
         if (coarse()) items2.push({ head: h('p', { class: 'help', text: 'Hold an option to cross it out (not while highlighting)' }) });
-        if (view === 'q' && at >= 0) {
+        // a page without Review or reports (the /mock/ portal) passes no on.save / on.report: those items stay out
+        if (view === 'q' && at >= 0 && on.save) {
           items2.push({ group: 'This question' });
           items2.push({ label: 'Save to Review', icon: icon('bookmark', 18), checked: !!(items.get(at) || {}).saved, close: true, onClick: () => toggleSave() });
         }
-        items2.push({ label: `Report a problem with question ${(cells[at] || {}).n ?? at + 1}`, icon: icon('report', 18), kbd: 'R', onClick: () => report() });
+        if (on.report) items2.push({ label: `Report a problem with question ${(cells[at] || {}).n ?? at + 1}`, icon: icon('report', 18), kbd: 'R', onClick: () => report() });
         items2.push({ separator: true });
         items2.push({ label: 'Hand in this module…', onClick: () => openReview() });
-        items2.push({ label: 'Save and exit', onClick: () => exit() });
+        items2.push({ label: exitL, onClick: () => exit() });
         if (on.discard) items2.push({ label: 'Discard this test…', onClick: () => discard() });
       } else {
         if (view === 'q' && at >= 0) {
@@ -2591,12 +2604,13 @@
       leave('exit');
       if (!UI.sheet) return emit('exit', exam ? 'save' : 'keep');
       if (exam) {
-        const text = training ? 'Save and exit? The clock stops until you come back, and this test waits under In progress on Tests.'
-          : 'Save and exit? The clock stops until you come back. This sitting keeps its score but won’t rank.';
-        return UI.sheet({ title: 'Save and exit?', size: 's', body: b => {
+        // o.exitText: a page whose clock never stops (the /mock/ portal) says so in its own words
+        const text = o.exitText || (training ? 'Save and exit? The clock stops until you come back, and this test waits under In progress on Tests.'
+          : 'Save and exit? The clock stops until you come back. This sitting keeps its score but won’t rank.');
+        return UI.sheet({ title: o.exitText ? `${exitL} the test?` : 'Save and exit?', size: 's', body: b => {
           b.append(h('p', { text }));
           if (on.remind) b.append(h('button', { type: 'button', class: 'quiet', text: 'Remind me tonight', onclick: () => emit('remind') }));
-        }, actions: [{ label: 'Keep going' }, { label: training ? 'Save and exit' : 'Pause and exit', primary: true, onClick: () => { emit('exit', 'save'); } }] });
+        }, actions: [{ label: 'Keep going' }, { label: o.exitText ? exitL : training ? 'Save and exit' : 'Pause and exit', primary: true, onClick: () => { emit('exit', 'save'); } }] });
       }
       const t = tally(cells);
       if (!t.answered) return emit('exit', 'quiet');
@@ -3558,6 +3572,7 @@
       const path = it.path || {};
       return UI.workspace(qb, q, {
         mode: 'review', fb: it.fb, hidden, bar: false, head: false, prefs: Object.assign({ option_reasons: true }, o.prefs || {}),
+        explain: o.explain,   // Explain (beta): false where a page turns it off (a full SAT's report)
         state: Array.isArray(path.struck) && path.struck.length ? { struck: path.struck } : null,
         actions: (slot, fb) => { slot.before(afterBlocks(it, fb)); actionRow(slot, it, fb, b); },
         onReanswer: (a, right) => {
@@ -3924,6 +3939,9 @@
           const l = bt.querySelector('.qa-l');
           menuItems.push({ label: (l && l.textContent) || dflt, onClick: () => qa.run(id) });
         });
+        // C3: Save as card joins them here (question.js draws it as Card in the row)
+        const cardBt = slot.querySelector('.qa-card');
+        if (cardBt) { cardBt.style.display = 'none'; menuItems.push({ label: 'Save as card', sub: 'the question as an image', onClick: () => qa.run('card') }); }
         if (on.share) menuItems.push({ label: 'Share', sub: 'send a question like this', onClick: () => call('share', it) });
         if (on.addRedo && it.status === 'correct') menuItems.push({ label: 'Add to Redo', onClick: () => call('addRedo', it) });
         if (on.dismiss && it.mistake && it.mistake.status && it.mistake.status !== 'fixed') {

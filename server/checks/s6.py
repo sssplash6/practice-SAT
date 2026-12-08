@@ -47,7 +47,9 @@ def check(client: TestClient | None = None) -> None:
         start = ok(client.post("/api/session", headers=h))
         sid = start["id"]
         start = ok(client.post(f"/api/session/{sid}/begin", headers=h))      # a sitting is made in its lobby
-        paper = FORMS[start["form"]]
+        # meeting 2026-12-08: REPLACED: a diagnostic serves its form with retired parents as their siblings
+        from server import api_tests
+        paper = api_tests.questions_of(db.one("SELECT * FROM sessions WHERE id=?", sid))
         wrong, right = paper[:2]
         ok(client.post(f"/api/session/{sid}/answer", headers=h,
                        json={"question_id": wrong["id"], "answer": answer(wrong, False)}))
@@ -107,7 +109,8 @@ def check(client: TestClient | None = None) -> None:
 
         second_sitting = ok(client.post("/api/session", headers=h))
         new_sid = second_sitting["id"]
-        db.run("UPDATE sessions SET form_id=? WHERE id=?", start["form"], new_sid)
+        db.run("UPDATE sessions SET form_id=?, questions=(SELECT questions FROM sessions WHERE id=?) WHERE id=?",
+               start["form"], sid, new_sid)      # meeting 2026-12-08: REPLACED: the form as that sitting holds it
         ok(client.post(f"/api/session/{new_sid}/begin", headers=h))
         for q in paper:
             ok(client.post(f"/api/session/{new_sid}/answer", headers=h,

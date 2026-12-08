@@ -453,7 +453,7 @@ dialog.sheet.rp .rp-err { margin: 0; }
         const again = h('button', { type: 'button', class: 'btn sm', onclick: () => { s.body.replaceChildren(); load(); } }, 'Retry');
         const asPage = ctx.kind !== 'page' ? h('button', { type: 'button', class: 'btn sm', onclick: () => {
           s.close();
-          report({ kind: 'page', page: location.pathname, source: 'page', title: TITLE[ctx.kind] });
+          report({ kind: 'page', page: location.pathname, source: 'page', title: TITLE[ctx.kind], word: ctx.word });
         } }, 'Send it as feedback about this page') : null;
         s.body.replaceChildren(h('div', { class: 'card-err', role: 'alert' },
           h('span', { text: e.status === 0 ? 'Couldn’t reach SAT Freshman.' : `Couldn’t load what this report is about: ${errText(e)}` }), again, asPage));

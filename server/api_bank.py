@@ -210,11 +210,14 @@ def example(template: str, want: str | None = None, tier: str | None = None, lea
             raise HTTPException(409, {"reason": "no_example"})
         drill.remember_example(learner, q)
         return {"template": q["key"], "seed": q["seed"], "question": q, "trap_index": None, "trap_true": True}
+    # meeting 2026-12-08: REPLACED. A worked example is a new item: a retired parent's type shows its corrected
+    # sibling's (the same topic); the reply names the template that made it
+    serve = practice.replaced(template)
     start = 900_000 + zlib.crc32(f"{template}:{want}:{tier}".encode()) % 10_000
     nearest = None
     for seed in range(start, start + 60):
         try:
-            card = practice.Card.of(template, seed, generate(template, seed), entry["topic"])
+            card = practice.Card.of(serve, seed, generate(serve, seed), entry["topic"])
         except Exception:
             continue
         if tier and card.item.difficulty != tier:
@@ -228,7 +231,7 @@ def example(template: str, want: str | None = None, tier: str | None = None, lea
     q = practice.to_question(nearest, 1)
     trap_index = next((i for i, r in enumerate(q["reasons"]) if r and progress.norm(r) == progress.norm(want)),
                       None) if want and q["type"] == "mcq" else None
-    return {"template": template, "seed": nearest.seed, "question": q, "trap_index": trap_index,
+    return {"template": serve, "seed": nearest.seed, "question": q, "trap_index": trap_index,
             "trap_true": not want or drill._offers(nearest, "^" + re.escape(want) + "$")}
 
 

@@ -148,7 +148,10 @@ def questions_of(row) -> list[dict]:
         return _json(row["questions"], []) or []
     if row["kind"] in ("mock", "module", "custom"):
         return mock_module(row)
-    return FORMS[row["form_id"]]
+    # meeting 2026-12-08: REPLACED. A diagnostic started since carries its own form (new_session: the form with
+    # each retired parent served as its sibling); an older one, or a form with none, reads the form as stored.
+    own = _json(row["questions"]) if row["questions"] else None
+    return own if isinstance(own, list) and own else FORMS[row["form_id"]]
 
 
 def marked_questions(row) -> list[dict]:
@@ -501,8 +504,9 @@ def payload(row) -> dict:
                 row["learner"])}
             # the note's text on its question only, never the template name (X9)
             for pq, q in zip(out["questions"], qs):
-                if q.get("key") in notes:
-                    pq["type_note"] = notes[q["key"]]
+                own = q.get("key") if q.get("key") in notes else practice.parent_of(q.get("key") or "")
+                if own in notes:                 # a sibling shows its parent's note (meeting 2026-12-07)
+                    pq["type_note"] = notes[own]
     if row["contest"]:
         extra = deps.part("compete", "state_extra")
         if extra:
@@ -611,7 +615,13 @@ def new_session(body: NewDiagnostic | None = None, x_learner: str | None = Heade
     form_id = random.choice(FORM_IDS[body.subject])
     opts = options(learner, NewMock(conditions=body.conditions))
     cfg = {**opts, "kind": "diagnostic", "lobby": True, "subject": body.subject}
-    sid = _insert(learner, "diagnostic", None, None, cfg, form_id=form_id, subject=body.subject)
+    # meeting 2026-12-08: REPLACED. A form holding a retired parent is stored in the sitting with that position
+    # served as its corrected sibling (the same for everyone); forms.json is never rewritten, so a diagnostic
+    # sat before reads its form unchanged (questions_of).
+    form = FORMS[form_id]
+    own = blueprint.fixed(form)
+    sid = _insert(learner, "diagnostic", None, own if own is not form else None, cfg, form_id=form_id,
+                  subject=body.subject)
     log.info("session %s started on form %d", sid[:8], form_id)
     out = payload(session_or_404(sid))
     if minted:
@@ -1104,14 +1114,22 @@ def exposure(learner: str) -> dict[str, int]:
     return dict(out)
 
 
-def fresh_module(learner: str, form: str, training: bool = False, subject: str = "math") -> list[dict]:
+def fresh_module(learner: str, form: str, training: bool = False, subject: str = "math",
+                 avoid=()) -> list[dict]:
     """A module built to the subject's blueprint now, from questions this learner has
     never been given: a seeded shuffle for Test-day, the least-met types
     first for Training (X2). Remembered at /begin, not here."""
     if training:
         return blueprint.module(form, _builder(learner), order="exposure", exposure=exposure(learner),
-                                subject=subject)
-    return blueprint.module(form, _builder(learner), order="shuffle", subject=subject)
+                                subject=subject, avoid=avoid)
+    # an R&W Test-day sitting salts its grammar draw with the learner's sittings so far, so a second sitting
+    # deals other rules than the first (task 4); Math and Training rank as before
+    salt = None
+    if subject == "rw":
+        n = db.one("SELECT COUNT(*) n FROM sessions WHERE learner=? AND subject='rw' AND kind IN ('mock','module')",
+                   learner)["n"]
+        salt = f"{learner}:sitting{n}"
+    return blueprint.module(form, _builder(learner), order="shuffle", subject=subject, avoid=avoid, salt=salt)
 
 
 def _pairs_questions(pairs: list[list], prefix: str, start: int = 1) -> list[dict]:
@@ -1122,34 +1140,60 @@ def _pairs_questions(pairs: list[list], prefix: str, start: int = 1) -> list[dic
     return blueprint.stored(cards, prefix, start)
 
 
+def m2_avoid(m1: list[dict], subject: str) -> blueprint.Avoid:
+    """What a module 2 must not repeat of its module 1. Math: module 1's template families, its
+    stems with the numbers masked and its very questions, since the same wording with new numbers
+    reads as the same question. R&W: module 1's grammar rules (blueprint.rw_avoid: a Boundaries or Form,
+    Structure, and Sense template is one rule); its other templates are question types, and its items are
+    fixed passages the Builder already keeps out."""
+    return blueprint.Avoid.of(m1) if subject == "math" else blueprint.rw_avoid(q["key"] for q in m1 if "key" in q)
+
+
+def shelf_module2(learner: str, mock_id: str, route: str, avoid: blueprint.Avoid) -> list[dict]:
+    """A shelf section's module 2 (mocks.json) for a new sitting: the shelf's own questions, but each
+    position that repeats module 1 swapped for a twin of its slot that does not. mocks.json is never
+    rewritten: finished shelf sittings read their questions from it.
+    meeting 2026-12-08: REPLACED. A retired parent's position is served as its corrected sibling first
+    (blueprint.fixed, the same for everyone), then unrepeat runs on that."""
+    return blueprint.unrepeat(blueprint.fixed(MOCKS[mock_id]["module2_" + route]), avoid, _twin_builder(learner))
+
+
 def _module2(row, cfg: dict, route: str) -> list[dict] | None:
     """Module 2 for the route earned: copied for papers, twins and shares when
     it matches, else built fresh; the Final's from its contest's twin slots."""
     learner = row["learner"]
     prefix = blueprint.PREFIX["module2_" + route]
+    avoid = m2_avoid(mock_module(row, 1), _subject(row))
     if _contest_kind(row) == "final":
         spec = _json(db.one("SELECT spec FROM contests WHERE id=?", row["contest"])["spec"], {}) or {}
         twin = deps.part("compete", "twin_questions")
-        return twin(learner, row["contest"], spec["slots_m2"][route], start_slot=len(mock_module(row, 1)) + 1)
+        return twin(learner, row["contest"], spec["slots_m2"][route], start_slot=len(mock_module(row, 1)) + 1,
+                    avoid=avoid)
     if cfg.get("twin_source"):
         src = db.one("SELECT * FROM sessions WHERE id=?", cfg["twin_source"])
         if src is not None and src["route"] == route:
-            return blueprint.twin(mock_module(src, 2), _twin_builder(learner))
+            # every slot keeps the source's template but for one that would repeat module 1
+            return blueprint.twin(mock_module(src, 2), _twin_builder(learner), avoid=avoid)
     if cfg.get("paper"):
         if cfg.get("exact"):
             first = _first_of_paper(learner, cfg["paper"], exclude=row["id"])
             if first is not None and first["route"] == route:
-                return [dict(q) for q in (_json(first["questions"], {}) or {}).get("module2", [])]
-        return blueprint.twin_slots(papers.slots(cfg["paper"], "module2_" + route), _twin_builder(learner), prefix)
+                # exact, but for a position that repeats module 1 (a first sitting built before the
+                # family check): that one becomes a twin that does not
+                return blueprint.unrepeat([dict(q) for q in (_json(first["questions"], {}) or {}).get("module2", [])],
+                                          avoid, _twin_builder(learner))
+        return blueprint.twin_slots(papers.slots(cfg["paper"], "module2_" + route), _twin_builder(learner), prefix,
+                                    avoid=avoid)
     if cfg.get("share"):
         m2 = cfg.get("shared_m2") or []
         match = bool(m2) and cfg.get("shared_route") == route
         cfg["shared_route_match"] = match
         if match:
-            return _pairs_questions(m2, prefix)
+            # the shared questions exactly, but for a position that repeats module 1: a twin that does not
+            return blueprint.unrepeat(_pairs_questions(m2, prefix), avoid, _twin_builder(learner))
     if row["mock_id"] in MOCKS:
-        return None
-    return fresh_module(learner, "module2_" + route, _training(cfg), _subject(row))
+        return shelf_module2(learner, row["mock_id"], route, avoid)
+    return fresh_module(learner, "module2_" + route, _training(cfg), _subject(row), avoid)
 
 
 def _route(row, cfg: dict, body) -> dict:
@@ -1163,9 +1207,17 @@ def _route(row, cfg: dict, body) -> dict:
     route = cfg["route"] if fixed else verdict
     info = {"right": right, "asked": len(m1), "at": now(), "would_route": verdict,
             "summary": summary(row, m1), "fixed": fixed}
-    m2 = _module2(row, cfg, route)
+    try:
+        m2 = _module2(row, cfg, route)
+    except LookupError:      # a skill with nothing left this learner has not seen, at any tier
+        log.exception("sitting %s: no module 2", row["id"][:8])
+        raise HTTPException(409, "Module 2 could not be built: you have already seen every question it needs. "
+                                 "Your module 1 answers are saved; please tell your teacher.")
     built = _json(row["questions"])
     questions = row["questions"]
+    if built is None and row["mock_id"] in MOCKS and m2 is not None:
+        # a shelf sitting from here on carries its own modules: its module 2 may differ from the shelf's
+        built = {"module1": m1}
     if isinstance(built, dict) and m2 is not None:
         built["module2"] = m2
         questions = json.dumps(built, ensure_ascii=False)
@@ -2059,7 +2111,12 @@ def start_mock(num: str, body: MockStart | None = None,
     learner = body_learner or header_learner or writer_of("anon:" + secrets.token_urlsafe(9))
     _rate(learner)
     cfg = {**options(learner, Options()), "kind": "section", "lobby": True, "archive": num}
-    sid = _insert(learner, "mock", num, None, cfg)
+    # meeting 2026-12-08: REPLACED. A shelf module 1 holding a retired parent is stored in the new sitting with
+    # that position served as its corrected sibling (blueprint.fixed, the same for everyone); mocks.json is
+    # never rewritten, so a shelf sitting started before reads its module 1 from it unchanged (mock_module).
+    m1 = MOCKS[num]["module1"]
+    own = blueprint.fixed(m1)
+    sid = _insert(learner, "mock", num, {"module1": own} if own is not m1 else None, cfg)
     log.info("mock %s started as %s", num, sid[:8])
     out = payload(session_or_404(sid))
     out["learner"] = learner

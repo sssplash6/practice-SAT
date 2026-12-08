@@ -710,7 +710,9 @@ def sets_items(c) -> None:
     # sharer's context once the twin is answered; a fresh help share the same way
     w = fresh("iw")
     _, got = take(c, w, help_["code"], right={0}, twins=True)
-    assert got[0][0] == "circle.convert" and got[0][1] != 42, got
+    # meeting 2026-12-08: REPLACED: a fresh twin of a retired parent is on its corrected sibling
+    from server import practice
+    assert got[0][0] == practice.replaced("circle.convert") and got[0][1] != 42, got
     assert c.get(f"/api/sets/{help_['code']}", headers=hdr(w)).json()["context"][0]["pick"] == "ABCD"[miss]
     twin_help = make(c, owner, {"kind": "items", "items": [["circle.convert", 42]],
                                 "cfg": {"context": True, "fresh": True}})
@@ -736,7 +738,8 @@ def sets_twins(c) -> None:
     assert [s[3] for s in slots] == norms, slots
     a, b = fresh("ta"), fresh("tb")
     got_a, got_b = sets.serve(made["code"], a), sets.serve(made["code"], b)
-    assert [t for t, _ in got_a["items"]] == [t for t, _ in got_b["items"]] == [t for t, _ in pairs]
+    from server import practice   # meeting 2026-12-08: REPLACED: twins of a retired parent are on its sibling
+    assert [t for t, _ in got_a["items"]] == [t for t, _ in got_b["items"]] == [practice.replaced(t) for t, _ in pairs]
     assert all(x[1] != y[1] for x, y in zip(got_a["items"], got_b["items"])), (got_a, got_b)
     assert all(tuple(x) not in pairs for x in got_a["items"])
     for (t, s), norm, (_, s0) in zip(got_a["items"], norms, pairs):

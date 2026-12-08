@@ -37,6 +37,15 @@ RESUME_TESTS = ("mock", "module", "section", "custom", "paper")
 RESUME_DRILL_HOURS = 24
 
 
+def _rights(learner: str) -> list[str]:
+    from . import rights
+    try:
+        return rights.rights_of(learner)
+    except Exception:
+        log.exception("admin rights for the shell failed")
+        return []
+
+
 def mask(email: str | None) -> str | None:
     """d•••@gmail.com"""
     if not email or "@" not in email:
@@ -213,7 +222,9 @@ def shell(learner: str, tz: int, token: str) -> dict:
         "me": {"name": p["name"], "handle": p["handle"], "label": p["name"] or p["handle"] or challenge.handle(learner, None),
                "avatar": _avatar(learner, p["avatar"], board), "domains": domains, "board": p["board"],
                "linked": acct["linked"], "email": acct["email"] if acct["linked"] else None,
-               "email_masked": mask(acct["email"]), "since": acct["since"]},
+               "email_masked": mask(acct["email"]), "since": acct["since"],
+               # the admin rights this account holds (server/rights.py): the menu's Exports and Admin items
+               "admin": _rights(learner) if acct["linked"] else []},
         "answered": answered,
         "streak": d["streak"], "best_streak": d["best_streak"], "spares": d["spares"],
         "today": {"day": d["today"], "questions": line["questions"], "right": line["right"],

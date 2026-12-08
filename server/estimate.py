@@ -290,7 +290,7 @@ def mid(earned: float, possible: float, route: str | None, subject: str = "math"
     """SR1's measure: scoring's band for this marking, its mid the unrounded
     centre held at the lower route's ceiling (so a point under the cap still
     counts and one over it does not)."""
-    c = scoring._interpolate(earned / possible if possible else 0.0)
+    c = scoring._interpolate(earned / possible if possible else 0.0, subject)
     return {**scoring.section_band(c, route, subject), "centre": c}
 
 
@@ -322,9 +322,20 @@ def _route(row) -> str | None:
 
 
 def _score(row, questions, right, removed) -> dict:
-    earned = sum(scoring.WEIGHT[q["difficulty"]] for q in questions if q["id"] not in removed and right[q["id"]])
-    possible = sum(scoring.WEIGHT[q["difficulty"]] for q in questions if q["id"] not in removed)
-    return mid(earned, possible, _route(row), _subject(row))
+    """The sitting's band as its hand-in marks it (scoring.section_score): the tier-equated share right through
+    College Board's conversion, the route's ceiling applied. A sitting handed in before 2026-12-07 (its stored
+    result has no 'tiers') is re-marked the way it was marked then (scoring.legacy_centre), so a removed or
+    re-keyed question moves its band by that question alone."""
+    subject = _subject(row)
+    kept = [q for q in questions if q["id"] not in removed]
+    stored = json.loads(row["result"]) if row["result"] else None
+    if isinstance(stored, dict) and stored.get("domains") and "tiers" not in stored:
+        earned = sum(scoring.WEIGHT[q["difficulty"]] for q in kept if right[q["id"]])
+        possible = sum(scoring.WEIGHT[q["difficulty"]] for q in kept)
+        c = scoring.legacy_centre(earned / possible if possible else 0.0)
+        return {**scoring.section_band(c, _route(row), subject), "centre": c}
+    tiers = scoring.tier_counts(kept, lambda q: right[q["id"]])
+    return mid(scoring.section_share(tiers, _route(row), subject), 1, _route(row), subject)
 
 
 def _printed(m: dict) -> dict:
@@ -505,14 +516,15 @@ def model(rows: list[dict], subject: str = "math") -> dict:
         pulled = (n * a + EVIDENCE * overall) / (n + EVIDENCE)
         skills[t] = {"share": share, "accuracy": a if n else None, "n": n, "pulled": pulled}
     F = sum(v["share"] * v["pulled"] for v in skills.values())
-    return {"skills": skills, "F": F, "S": scoring._interpolate(F), "overall": overall, "answers": len(rows)}
+    return {"skills": skills, "F": F, "S": scoring._interpolate(F, subject), "overall": overall, "answers": len(rows),
+            "subject": subject}
 
 
 def _lift(m: dict, topics, to: float = STRONG_AT) -> float:
     """S after raising these skills to `to`, as one change."""
     F = m["F"] + sum(m["skills"][t]["share"] * (max(m["skills"][t]["pulled"], to) - m["skills"][t]["pulled"])
                      for t in topics)
-    return scoring._interpolate(F) - m["S"]
+    return scoring._interpolate(F, m.get("subject", "math")) - m["S"]
 
 
 def _tiers(rows) -> dict[str, dict]:
@@ -560,7 +572,7 @@ def gains(learner: str, subject: str = "math") -> dict | None:
         a_s = sum(r["correct"] for r in spr) / len(spr)
         a_m = sum(r["correct"] for r in mcq) / len(mcq)
         if a_m - a_s >= 0.15:
-            g = scoring._interpolate(m["F"] - SPR_SHARE * a_s + SPR_SHARE * a_m) - m["S"]
+            g = scoring._interpolate(m["F"] - SPR_SHARE * a_s + SPR_SHARE * a_m, subject) - m["S"]
             extras.append({"kind": "spr", "gain": _round5(g),
                            "detail": {"spr": round(a_s, 3), "mcq": round(a_m, 3), "per_test": 12}})
     cost = time_cost(learner, subject=subject)
@@ -602,7 +614,7 @@ def need(target: int, learner: str | None = None, subject: str = "math") -> dict
     """U4 step 7 (+ T12's path): what a section target takes, in right answers
     of the section (`right_of_44` keeps its name: out of `of`, 54 for R&W), the
     module-1 route and the skill work."""
-    ceiling = scoring.ANCHORS[-1][1]
+    ceiling = scoring.TOP
     n, m1_of = section_size(subject), _spec(subject)["module_size"]
     m1_min = math.ceil(scoring.ROUTE_UP_AT * m1_of - 1e-9) if target > scoring.CEILING[subject] else None
     m = model(_rows(learner, subject), subject) if learner else None
@@ -610,7 +622,7 @@ def need(target: int, learner: str | None = None, subject: str = "math") -> dict
     if target > ceiling:
         return {"target": target, "reachable": False, "ceiling": int(ceiling), "right_of_44": n, "of": n,
                 "now_of_44": now_of_44, "m1_min": m1_min, "m1_of": m1_of, "where": [], "path": None}
-    f_star = scoring.fraction_for(target)["fraction"]
+    f_star = scoring.fraction_for(target, subject)["fraction"]
     right = min(n, max(0, math.ceil(n * f_star - 1e-9)))
     out = {"target": target, "reachable": True, "ceiling": int(ceiling), "right_of_44": right, "of": n,
            "now_of_44": now_of_44, "m1_min": m1_min, "m1_of": m1_of, "where": [], "path": None}
@@ -683,7 +695,7 @@ def time_cost(learner: str, pace: dict | None = None, subject: str = "math") -> 
     ladder = [t for t in ("easy", "medium", "hard") for _ in range(tiers[form][t])]     # a module runs easiest first
     m2_tiers = fc.get("m2_blank_tiers") or ladder[-len(m1_tiers):]
     lost = sum(scoring.WEIGHT[t] * a_tier[t] for t in m1_tiers + m2_tiers) / W
-    return max(0, _round5(m["S"] - scoring._interpolate(m["F"] - lost)))
+    return max(0, _round5(m["S"] - scoring._interpolate(m["F"] - lost, subject)))
 
 
 def practice_delta(learner: str, since: str, subject: str = "math") -> dict:
@@ -694,7 +706,7 @@ def practice_delta(learner: str, since: str, subject: str = "math") -> dict:
     if not after:
         return {"pts": 0, "answers": 0, "since": since}
     delta = model(after, subject)["S"] - (model(before, subject)["S"] if before
-                                          else scoring._interpolate(model([], subject)["F"]))
+                                          else scoring._interpolate(model([], subject)["F"], subject))
     return {"pts": _round5(delta), "raw": round(delta, 2), "answers": len(after) - len(before), "since": since}
 
 
@@ -873,8 +885,8 @@ if __name__ == "__main__":
     assert abs(sum(shares().values()) - 1) < 1e-9
     assert abs(shares()["circles"] - 7 / 44 * 67 / 348) < 1e-9
     assert need(700)["m1_min"] == 14 and need(560)["m1_min"] is None
-    assert need(800)["reachable"] is False and need(800)["ceiling"] == 780
-    for target in range(200, 790, 10):
+    assert need(800)["reachable"] and need(800)["right_of_44"] == 44 and need(810)["reachable"] is False
+    for target in range(200, 810, 10):
         r = need(target)["right_of_44"]
         assert scoring._interpolate(r / 44) >= target - 1e-9, target
         assert r == 0 or scoring._interpolate((r - 1) / 44) < target, target

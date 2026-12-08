@@ -344,7 +344,7 @@ def run() -> None:
         fresh_original = question_for(fresh_sid, fresh["id"])
         assert_ok(fresh_original["seed"] != first_b["seed"] and
                   missed_norm in progress.offered_of(fresh_original),
-                  "named rematch preserves the original misconception on fresh numbers")
+                  f"named rematch preserves the original misconception on fresh numbers: {first_b['key']} {first_b['seed']} {missed_norm!r} -> {fresh_original['key']} {fresh_original['seed']} {sorted(progress.offered_of(fresh_original))}")
         assert_ok(c.get("/api/contest/daily/review", headers=head(a)).status_code == 403,
               "review is gated before finishing")
         sid, originals = play(c, a)
@@ -418,7 +418,7 @@ def run() -> None:
             original = question_for(rematch_sid, asked["id"])
             assert_ok((original["key"], original["difficulty"], original["type"]) ==
                       (cell["template"], cell["tier"], cell["format"]),
-                      "rematch serves the original slot's type, tier and format")
+                      f"rematch serves the original slot's type, tier and format: {(original['key'], original['difficulty'], original['type'])} vs {(cell['template'], cell['tier'], cell['format'])}")
             if index < 2:
                 given = answer_of(original)
                 recovered += cell["pts"]

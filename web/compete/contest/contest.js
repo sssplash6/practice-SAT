@@ -868,7 +868,7 @@
       const qh = h('div');
       body.append(qh);
       const fb = { answer: q.answer, correct: it.correct, given: it.given, rationale: q.rationale, reasons: q.reasons };
-      try { (UI.workspace || UI.question)(qh, q, { mode: 'review', fb, bar: false }); }
+      try { (UI.workspace || UI.question)(qh, q, { mode: 'review', fb, bar: false, explain: false }); }
       catch (e) { qh.append(h('p', { class: 'line', text: q.stem }), h('p', { class: 'line', text: `Answer: ${q.answer}` }), h('p', { class: 'meta', text: q.rationale || '' })); }
       // how the field answered: one bar per misconception across the twins
       const opts = [{ label: 'Right', share: f.right || 0, key: true, pick: it.correct }];

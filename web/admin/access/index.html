@@ -22,57 +22,161 @@
 <script src="/assets/kit.js"></script>
 <script src="/admin/admin.js"></script>
 <script>
-/* Access: the approved list for email sign-in. Paste addresses (a document or spreadsheet table works: the
-   address is the part with an @, the name and group the first parts with letters), Give access adds the
-   new ones and leaves listed ones as they were. */
+/* Access: the approved list for email sign-in. Give access takes pasted addresses (a document or spreadsheet table works: the
+   address is the part with an @, the name and group the first parts with letters); Give access adds the new
+   ones. The list filters by group and by whether the address has been used (?q, ?group, ?status); a row opens
+   its editor (name, group, and the address itself while nobody has signed in with it); ticked rows move to a
+   group together, or come off the list when nobody has used them. */
 (() => {
-  const { h, api, boot, num, day } = AD;
+  const { h, api, boot, num, day, csv, groupSelect, param, arg, student } = AD;
   const root = document.getElementById('root');
+  const STATUS = [['', 'Everyone'], ['yes', 'Signed in'], ['no', 'Not signed in yet']];
   boot(root, 'Access', async () => {
-    let d = await api('/access'), q = '';
-    const body = h('tbody');
-    const draw = () => {
-      const rows = d.rows.filter(r => !q || `${r.email} ${r.name} ${r.group}`.toLowerCase().includes(q));
-      body.replaceChildren(...rows.map(r => h('tr', {},
-        h('td', {}, h('span', { class: 'adm-name', text: r.name || r.email }), r.name ? h('span', { class: 'adm-sm', text: r.email }) : null),
-        h('td', { text: r.group || '-' }), h('td', { class: 'nw', text: day(r.added) }), h('td', { class: 'nw', text: r.joined ? 'Signed in' : 'Not yet' }))));
-      if (!rows.length) body.replaceChildren(h('tr', {}, h('td', { colspan: 4, class: 'adm-empty', text: 'No addresses match.' })));
+    let d = await api('/access'), q = arg('q').toLowerCase(), group = arg('group'), status = arg('status');
+    const sel = new Set();
+    const shown = () => d.rows.filter(r => (!q || `${r.email} ${r.name} ${r.group}`.toLowerCase().includes(q))
+      && (!group || (group === '-' ? !r.group : r.group === group)) && (!status || r.joined === (status === 'yes')));
+
+    // the table: a tick box, who, group, when added, signed in or not
+    const all = h('input', { type: 'checkbox', class: 'adm-box', 'aria-label': 'Select every row shown' });
+    all.addEventListener('change', () => { shown().forEach(r => (all.checked ? sel.add(r.email) : sel.delete(r.email))); draw(); });
+    const host = h('section', { class: 'adm-card flush' });
+    const tbl = UI.table(host, [
+      { key: 'pick', label: all, sort: false, width: 44, render: r => {
+        const b = h('input', { type: 'checkbox', class: 'adm-box', 'aria-label': `Select ${r.email}`, checked: sel.has(r.email) || null });
+        b.addEventListener('change', () => { if (b.checked) sel.add(r.email); else sel.delete(r.email); bar(); });
+        return b;
+      } },
+      { key: 'name', label: 'Student', value: r => r.name || r.email, render: r => h('div', {}, h('span', { class: 'adm-name', text: r.name || r.email }), r.name ? h('span', { class: 'adm-sm', text: r.email }) : null) },
+      { key: 'group', label: 'Group', render: r => (r.group ? h('span', { class: 'nw', text: r.group }) : h('span', { class: 'adm-sm', text: '-' })) },
+      { key: 'added', label: 'Added', num: true, value: r => Date.parse(r.added) || 0, render: r => day(r.added) },
+      { key: 'joined', label: 'Status', value: r => (r.joined ? 1 : 0), render: r => (r.joined
+        ? h('a', { class: 'adm-tag', href: student(r.ref), text: 'Signed in' }) : h('span', { class: 'adm-tag amber', text: 'Not yet' })) },
+    ], [], { sortable: true, onRow: r => edit(r), empty: 'No addresses match.', label: 'Approved addresses' });
+
+    const count = h('p', { class: 'adm-count', role: 'status' });
+    const selBar = h('div', { class: 'adm-sel', hidden: true });
+    const bar = () => {
+      const rows = shown(), on = rows.filter(r => sel.has(r.email)).length;
+      all.checked = !!rows.length && on === rows.length;
+      all.indeterminate = on > 0 && on < rows.length;
+      selBar.hidden = !sel.size;
+      if (!sel.size) return;
+      const moveB = h('button', { type: 'button', class: 'btn sm', text: 'Move to group' });
+      moveB.addEventListener('click', () => move([...sel]));
+      const rmB = h('button', { type: 'button', class: 'btn sm', text: 'Remove' });
+      rmB.addEventListener('click', () => remove([...sel]));
+      selBar.replaceChildren(h('b', { text: `${num(sel.size)} selected` }), moveB, rmB,
+        h('button', { type: 'button', class: 'quiet', text: 'Clear', onclick: () => { sel.clear(); draw(); } }));
     };
-    const box = h('textarea', { class: 'field', rows: 6, 'aria-label': 'Addresses to add',
-      placeholder: 'One student a line:\nstudent@gmail.com\nstudent@gmail.com, Full Name, 10 Economics' });
-    const said = h('p', { class: 'help', role: 'status' });
-    const give = h('button', { type: 'button', class: 'pill', text: 'Give access' });
-    give.addEventListener('click', async () => {
-      if (!box.value.trim()) { box.focus(); return; }
-      give.disabled = true;
-      try {
-        const r = await api('/access', { text: box.value });
-        const parts = [`${num(r.added.length)} added`];
-        if (r.already.length) parts.push(`${num(r.already.length)} already had access`);
-        if (r.invalid.length) parts.push(`${num(r.invalid.length)} not an email: ${r.invalid.slice(0, 3).join(' · ')}${r.invalid.length > 3 ? ' …' : ''}`);
-        said.textContent = parts.join(' · ') + '.';
-        box.value = r.invalid.join('\n');            // what could not be read stays, to fix and send again
-        d = await api('/access');
-        paint();
-      } catch (e) {
-        said.textContent = `Not saved: ${e.message}`;
-      } finally { give.disabled = false; }
-    });
-    const search = h('input', { class: 'field', type: 'search', placeholder: 'Search email, name or group', 'aria-label': 'Search addresses' });
-    search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); draw(); });
-    const tile = (v, l) => h('div', { class: 'adm-tile' }, h('b', { text: v }), h('span', { text: l }));
-    const tiles = h('div', { class: 'adm-tiles' });
-    const paint = () => { tiles.replaceChildren(tile(num(d.total), 'approved addresses'), tile(num(d.joined), 'have signed in')); draw(); };
-    paint();
+    const draw = () => {
+      const rows = shown();
+      tbl.update(rows);
+      count.textContent = rows.length === d.rows.length ? '' : `${num(rows.length)} of ${num(d.rows.length)} addresses`;
+      count.hidden = !count.textContent;
+      bar();
+    };
+    const reload = async () => {
+      d = await api('/access');
+      [...sel].forEach(e => { if (!d.rows.some(r => r.email === e)) sel.delete(e); });
+      meta.textContent = `${num(d.joined)} of ${num(d.total)} approved addresses have signed in. Only these addresses can sign in.`;
+      const g = groupFilter();
+      gsel.replaceWith(g);
+      gsel = g;
+      draw();
+    };
+
+    // edit one address: name and group, and the address itself while nobody has used it (a typo)
+    const groupsList = () => h('datalist', { id: 'acc-groups' }, d.groups.map(g => h('option', { value: g })));
+    function edit(r) {
+      const email = h('input', { class: 'field', id: 'acc-email', type: 'email', value: r.email, disabled: r.joined || null, autocomplete: 'off' });
+      const name = h('input', { class: 'field', id: 'acc-name', value: r.name, maxlength: 40, autocomplete: 'off' });
+      const grp = h('input', { class: 'field', id: 'acc-group', value: r.group, maxlength: 40, list: 'acc-groups', autocomplete: 'off' });
+      const actions = [{ label: 'Cancel', quiet: true }];
+      if (!r.joined) actions.push({ label: 'Remove', onClick: () => remove([r.email]) });     // cancelled: the editor stays open
+      actions.push({ label: 'Save', primary: true, onClick: async () => {
+        await api('/access', { email: r.email, new_email: email.value.trim(), name: name.value, group: grp.value }, 'PUT');
+        UI.toast('Saved.');
+        await reload();
+      } });
+      UI.sheet({ title: r.name || r.email, focus: name, actions, body: h('div', { class: 'adm-form' },
+        h('div', {}, h('label', { class: 'label', for: 'acc-email', text: 'Email' }), email,
+          h('p', { class: 'help', text: r.joined ? 'Someone has signed in with this address, so it stays as it is.' : 'Fix a typo here; nobody has signed in with it yet.' })),
+        h('div', {}, h('label', { class: 'label', for: 'acc-name', text: 'Full name' }), name, h('p', { class: 'help', text: 'Offered as the name when they first sign in.' })),
+        h('div', {}, h('label', { class: 'label', for: 'acc-group', text: 'Group' }), grp, groupsList()),
+        r.joined ? h('a', { class: 'quiet', href: student(r.ref) }, 'Open the student', UI.icon('right', 16)) : null) });
+    }
+    // ticked rows into one group, picked from the list or typed new
+    function move(emails) {
+      const grp = h('input', { class: 'field', id: 'acc-move', maxlength: 40, list: 'acc-groups', autocomplete: 'off', placeholder: 'Group name' });
+      UI.sheet({ title: `Move ${num(emails.length)} to a group`, size: 's', focus: grp, body: h('div', { class: 'adm-form' },
+        h('div', {}, h('label', { class: 'label', for: 'acc-move', text: 'Group' }), grp, groupsList(), h('p', { class: 'help', text: 'Pick one or type a new one. Leave it empty for no group.' }))),
+        actions: [{ label: 'Cancel', quiet: true }, { label: 'Move', primary: true, onClick: async () => {
+          const r = await api('/access/group', { emails, group: grp.value });
+          UI.toast(`${num(r.updated)} moved to ${r.group || 'no group'}.`);
+          sel.clear();
+          await reload();
+        } }] });
+    }
+    // off the list: only addresses nobody has signed in with; the others stay, and say so
+    async function remove(emails) {
+      const used = d.rows.filter(r => emails.includes(r.email) && r.joined).length;
+      const free = emails.length - used;
+      if (!free) { UI.toast(used === 1 ? 'That address has been used to sign in, so it stays.' : 'These addresses have been used to sign in, so they stay.'); return false; }
+      const ok = await UI.confirm({ title: emails.length === 1 ? `Remove ${emails[0]}?` : `Remove ${num(free)} address${free === 1 ? '' : 'es'}?`, destructive: true, confirm: 'Remove',
+        text: `They can no longer be used to make an account.${used ? ` ${num(used)} that ${used === 1 ? 'has' : 'have'} been used to sign in stay${used === 1 ? 's' : ''} on the list.` : ''}` });
+      if (!ok) return false;
+      const r = await api('/access/remove', { emails });
+      r.removed.forEach(e => sel.delete(e));
+      UI.toast(`${num(r.removed.length)} removed.`);
+      await reload();
+      return true;
+    }
+
+    // give access: the paste box, in a sheet that stays open to show what was added
+    function giveSheet() {
+      const box = h('textarea', { class: 'field', id: 'acc-paste', rows: 8,
+        placeholder: 'One student a line:\nstudent@gmail.com\nstudent@gmail.com, Full Name, 10 Economics' });
+      const upd = h('input', { type: 'checkbox', class: 'adm-box' });
+      const said = h('p', { class: 'help', role: 'status' });
+      UI.sheet({ title: 'Give access', focus: box, body: h('div', { class: 'adm-form' },
+        h('div', {}, h('label', { class: 'label', for: 'acc-paste', text: 'Addresses' }), box,
+          h('p', { class: 'help', text: 'Paste one student a line, or copy rows straight from a document or spreadsheet table: the part with an @ is the address, the first parts with letters the name and the group.' })),
+        h('label', { class: 'adm-check' }, upd, h('span', { text: 'Also update the name and group of addresses already listed' })), said),
+        actions: [{ label: 'Close', quiet: true }, { label: 'Give access', primary: true, onClick: async () => {
+          if (!box.value.trim()) { box.focus(); return false; }
+          const r = await api('/access', { text: box.value, update: upd.checked });
+          const parts = [`${num(r.added.length)} added`];
+          if (r.already.length) parts.push(`${num(r.already.length)} already had access${r.updated ? ' (names and groups updated)' : ''}`);
+          if (r.invalid.length) parts.push(`${num(r.invalid.length)} not an email, left in the box to fix`);
+          said.textContent = parts.join(' · ') + '.';
+          box.value = r.invalid.join('\n');            // what could not be read stays, to fix and send again
+          await reload();
+          return false;
+        } }] });
+    }
+
+    const search = h('input', { class: 'field', type: 'search', placeholder: 'Search email, name or group', 'aria-label': 'Search addresses', value: arg('q') });
+    search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); param('q', search.value.trim()); draw(); });
+    // the group filter, rebuilt after each change so a group made by an edit, a move or a paste shows up
+    const groupFilter = () => {
+      const g = groupSelect(d.groups.includes(group) || !group || group === '-' ? d.groups : [...d.groups, group], group, v => { group = v; param('group', v); draw(); });
+      g.append(h('option', { value: '-', text: 'No group', selected: group === '-' || null }));
+      return g;
+    };
+    let gsel = groupFilter();
+    const ssel = h('select', { class: 'field', 'aria-label': 'Signed in or not' }, STATUS.map(([v, l]) => h('option', { value: v, text: l, selected: v === status || null })));
+    ssel.addEventListener('change', () => { status = ssel.value; param('status', status); draw(); });
+    const exp = h('button', { type: 'button', class: 'btn end' }, UI.icon('sheet', 16), 'Export CSV');
+    exp.addEventListener('click', () => csv('approved-list', [['Email', r => r.email], ['Name', r => r.name], ['Group', r => r.group],
+      ['Added', r => r.added], ['Signed in', r => (r.joined ? 'yes' : 'no')]], shown()));
+    const meta = h('p', { class: 'adm-meta', text: `${num(d.joined)} of ${num(d.total)} approved addresses have signed in. Only these addresses can sign in.` });
+    draw();
     root.replaceChildren(
-      h('a', { class: 'quiet adm-back', href: '/admin/students/', text: '← Students' }),
-      h('h1', { class: 'h1', text: 'Access' }), tiles,
-      h('div', { class: 'adm-card' }, h('h2', { text: 'Give access' }),
-        h('p', { class: 'sub', text: 'Only these addresses can sign in. Paste one student a line, or copy rows straight from a document or spreadsheet table. Addresses already on the list stay as they are.' }),
-        box, h('div', { class: 'adm-row' }, give), said),
-      h('div', { class: 'adm-search' }, search),
-      h('div', { class: 'adm-card' }, h('div', { class: 'adm-wrap' }, h('table', { class: 'adm-t' },
-        h('thead', {}, h('tr', {}, ['Student', 'Group', 'Added', 'Status'].map(t => h('th', { text: t })))), body))));
+      h('div', { class: 'adm-head' }, h('div', {}, h('h1', { class: 'h1', text: 'Access' }), meta),
+        h('button', { type: 'button', class: 'pill sm', onclick: giveSheet }, UI.icon('plus', 16), 'Give access')),
+      h('div', { class: 'adm-search' }, search, gsel, ssel, exp),
+      h('div', { class: 'adm-stack' }, count, selBar, host));
   });
 })();
 </script>

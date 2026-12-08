@@ -601,7 +601,9 @@ def trapsheet(pid: str, x_learner: str | None = Header(default=None)) -> dict:
         if example:
             try:
                 item = example(trap["template"], want=trap["norm"] or None)
-                raw = generate(trap["template"], item["seed"])
+                # meeting 2026-12-08: REPLACED. The example names the template that made it (a retired parent's
+                # sibling), so its key is read from that one
+                raw = generate(item.get("template") or trap["template"], item["seed"])
                 item["key"] = str(raw.answer)
                 item["rationale"] = raw.rationale
             except (HTTPException, TypeError):

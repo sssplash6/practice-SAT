@@ -167,7 +167,7 @@
 .bcirc svg, .bcirc .glyph { width: 22px; height: 22px; display: block; margin: 0; }
 .bcirc.on { background: var(--wash-2, var(--wash)); color: var(--amber-deep); box-shadow: inset 0 0 0 1px rgb(from var(--amber) r g b / .45), 0 1px 2px rgb(140 70 0 / .12); }
 /* the spot-check sits where the runner was (any host layout): its own width, the page's column */
-.spot { box-sizing: border-box; display: grid; gap: 14px; align-content: start; align-self: start; justify-self: center; width: min(760px, calc(100vw - 32px)); height: auto; margin: 24px auto; }
+.spot-check { box-sizing: border-box; display: grid; gap: 14px; align-content: start; align-self: start; justify-self: center; width: min(760px, calc(100vw - 32px)); height: auto; margin: 24px auto; }
 .bcirc.sm { width: 32px; height: 32px; } .bcirc.sm > * { width: 18px; height: 18px; } .bcirc.sm svg, .bcirc.sm .glyph { width: 16px; height: 16px; }
 `;
   if (!doc.getElementById('compete-ui-css')) doc.head.append(h('style', { id: 'compete-ui-css', text: CSS }));
@@ -1101,7 +1101,7 @@
         const box = h('div', { class: 'spot-q' });
         const go = h('button', { type: 'button', class: 'pill', text: 'Submit', disabled: true });
         const skip = h('button', { type: 'button', class: 'quiet', text: 'Skip' });
-        host.replaceChildren(h('section', { class: 'card spot', 'aria-labelledby': 'spot-h' },
+        host.replaceChildren(h('section', { class: 'card spot-check', 'aria-labelledby': 'spot-h' },
           h('h2', { class: 'h2', id: 'spot-h', text: of > 1 ? `Spot-check · ${n} of ${of}` : 'Spot-check' }),
           h('p', { class: 'line', 'data-nofold': '', text: `You left the contest or copied during Q${r.slot || '?'}. Answer one more question of the same skill and difficulty: right keeps Q${r.slot || '?'}’s points; wrong or skipped, they don’t count.` }),
           box, h('div', { class: 'row-act' }, go, skip)));

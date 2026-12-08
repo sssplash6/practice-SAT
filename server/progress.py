@@ -518,9 +518,12 @@ def record(learner: str, session: str | None, q: dict, given, ms: int | None = N
         attempt = cur.lastrowid
 
         # an R&W mistake (unnamed, miss_norm) is paid down by clean answers anywhere in its skill
-        for t in db.rows("SELECT * FROM traps WHERE learner=? AND (template=? OR (? AND topic=? AND norm=''))"
+        # meeting 2026-12-07 tasks 3 and 5: a serving sibling stands in for its parent, so an answer on it
+        # also pays down a mistake recorded on the parent before the swap (the drill serves the sibling)
+        parent = practice.parent_of(q["key"]) or q["key"]
+        for t in db.rows("SELECT * FROM traps WHERE learner=? AND (template IN (?,?) OR (? AND topic=? AND norm=''))"
                          " AND (closed IS NULL OR (due IS NOT NULL AND closed_how IN ('fixed','transfer')))",
-                         learner, q["key"], int(bool(q.get("text"))), q["topic"]):
+                         learner, q["key"], parent, int(bool(q.get("text"))), q["topic"]):
             on_offer = t["norm"] in offered
             if t["closed"] is None:
                 if not clean:

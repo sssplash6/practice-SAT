@@ -443,7 +443,7 @@
         study++;
       }
       const weeks = Math.max(1, Math.ceil(diff(today(), exam) / 7));
-      const per = f.measure ? null : Math.round((Math.min(f.target, 780) - f.current) / weeks);
+      const per = f.measure ? null : Math.round((Math.min(f.target, 800) - f.current) / weeks);
       const tag = per === null ? null : per <= 15 ? 'Steady' : per <= 30 ? 'Ambitious' : 'Very ambitious';
       return { study, per, tag };
     }
@@ -459,13 +459,12 @@
       const opts = ups.map(n => ({ value: `+${n}`, label: `+${n}` }))
         .concat((f.measure ? [600, 700, 800] : [[700, 750, 800].find(v => v > past)]).filter(v => v && v >= low).map(v => ({ value: String(v), label: String(v) })));
       if (opts.length) UI.chips(quick, opts, { label: 'Quick targets', value: null, onChange: v => { f.target = Math.min(800, v[0] === '+' ? f.current + +v.slice(1) : +v); changed(); } });
-      // what a target means (the share of points, the harder module, the 780 rule): on demand
+      // what a target means (the share of points, the harder module, the 800 top): on demand
       const tnote = W.pv && W.pv.target_note;
       const pts = W.pv && W.pv.points && W.pv.points.math;
       const notes = [];
       if (tnote) notes.push(`${f.target} is about ${tnote.points_pct}% of the section’s points${pts && pts.skills ? `; the points you’re most likely missing are in ${pts.skills.slice().sort((a, b) => b.gain - a.gain).slice(0, 3).map(s => tn(s.topic)).join(', ')}` : ''}.`);
       if (f.target > 580) notes.push(pts && pts.route && pts.route.m1 !== null && pts.route.m1 !== undefined ? `Your first modules: about ${Math.round(pts.route.m1 * 100)}%; 14 of 22 right in module 1 routes you to the harder second module.` : 'Above 580 needs the harder second module: 14 of 22 right in module 1 routes you up.');
-      if (f.target > 780) notes.push('A perfect section reads 770–790 here; the plan counts 780 as reaching your target.');
       out.push(fieldTip('Math target', notes.join(' '), sl, quick));
       if (!f.measure) {
         const x = v => `${(v - 200) / 6}%`;

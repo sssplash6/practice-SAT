@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Leads · SAT Freshman admin</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/head.js"></script>
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="stylesheet" href="/admin/admin.css">
+<style>
+  /* a lead's answers, one square per question: right, wrong, blank */
+  .ld-mod { display: grid; gap: 8px; }
+  .ld-mod h3 { margin: 0; font: 600 14px/1.3 var(--font); color: var(--ink-strong); }
+  .ld-qs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ld-qs span { width: 28px; height: 28px; display: inline-grid; place-items: center; border-radius: 6px; font: 500 12px var(--font);
+    font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); }
+  .ld-qs .ok { background: var(--ink); color: var(--paper); box-shadow: none; }
+  .ld-qs .no { background: var(--amber-100); color: var(--amber-deep); box-shadow: inset 0 0 0 1px var(--amber-300); }
+  .ld-detail { display: grid; gap: 24px; }
+  .ld-detail section { display: grid; gap: 10px; }
+  .ld-detail h3.k { margin: 0; }
+  .ld-tl { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; font: 400 13.5px/1.45 var(--font); }
+  .adm-tiles.four { --cols: 4; --cols-phone: 2; }
+</style>
+</head>
+<body data-page="admin">
+<main class="page" data-nofold>
+  <div class="adm" id="root"></div>
+</main>
+<script src="/assets/ui.js"></script>
+<script src="/assets/kit.js"></script>
+<script src="/admin/admin.js"></script>
+<script>
+/* Leads: everyone who signed up on /mock/ (server/api_lead.py), newest first, with their contacts, score and
+   integrity. Refreshes every 30 s while open. A row opens the lead: their answers module by module, the integrity
+   timeline, a link to continue on another device, and Delete (their phone number may then sit the test again). */
+(() => {
+  const { h, api, boot, ago, day, mmss, csv, param, arg } = AD;
+  const root = document.getElementById('root');
+  const WINDOWS = [[7, 'Last 7 days'], [30, 'Last 30 days'], [90, 'Last 90 days'], [3650, 'All time']];
+  const STATUS = [['', 'Everyone'], ['finished', 'Finished'], ['live', 'In a module now'], ['started', 'Started, not finished'], ['signed', 'Signed up only']];
+  const KIND = { blur: 'other window', hidden: 'tab hidden', fullscreen: 'left fullscreen', copy: 'copy', paste: 'paste', reload: 'reopened the page' };
+  const STEP = ['R&W M1', 'R&W M2', 'Math M1', 'Math M2'];
+  const range = b => (b && b.low ? `${b.low}–${b.high}` : '-');
+  const phone = p => (p && p.startsWith('998') && p.length === 12 ? `+998 ${p.slice(3, 5)} ${p.slice(5, 8)} ${p.slice(8, 10)} ${p.slice(10)}` : p ? `+${p}` : '');
+  const igLine = ig => {
+    const bits = [];
+    if (ig.left_n) bits.push(`left ${ig.left_n}× · ${mmss(ig.left_ms)}`);
+    if (ig.copy_n) bits.push(`copy ${ig.copy_n}`);
+    if (ig.paste_n) bits.push(`paste ${ig.paste_n}`);
+    if (ig.fullscreen_n) bits.push(`fullscreen off ${ig.fullscreen_n}`);
+    if (ig.reload_n) bits.push(`reopened ${ig.reload_n}×`);
+    return bits.length ? bits.join(' · ') : 'Clean';
+  };
+  const statusOf = r => (r.finished ? 'finished' : r.live ? 'live' : r.step > 0 ? 'started' : 'signed');
+
+  boot(root, 'Leads', async () => {
+    let days = WINDOWS.some(w => String(w[0]) === arg('days')) ? +arg('days') : 30, onlyFlagged = arg('flagged') === '1', status = arg('status'), q = '';
+    let d = await api(`/leads?days=${days}`);
+    const body = h('tbody'), tiles = h('div', { class: 'stats adm-tiles four' }), stamp = h('p', { class: 'help', role: 'status' });
+    const shown = () => d.rows.filter(r => (!onlyFlagged || r.integrity.flagged) && (!status || statusOf(r) === status)
+      && (!q || `${r.name} ${r.phone} ${r.email || ''}`.toLowerCase().includes(q)));
+    const draw = () => {
+      const rows = shown();
+      body.replaceChildren(...rows.map(r => {
+        const ig = r.integrity, sc = r.score || {};
+        const tr = h('tr', { class: 'row', tabindex: '0', onclick: () => open(r.id) },
+          h('td', {}, h('span', { class: 'adm-name', text: r.name }), h('span', { class: 'adm-sm', text: [phone(r.phone), r.email, r.grade && (/^\d+$/.test(r.grade) ? `grade ${r.grade}` : r.grade)].filter(Boolean).join(' · ') })),
+          h('td', {}, h('span', { text: r.status }), h('span', { class: 'adm-sm', text: `signed up ${ago(r.created)}` })),
+          h('td', { class: 'n' }, h('span', { class: 'adm-name', text: range(sc.total) }),
+            h('span', { class: 'adm-sm', text: sc.rw || sc.math ? `R&W ${range(sc.rw)} · Math ${range(sc.math)}` : '' })),
+          h('td', { class: ig.flagged ? 'low' : '' }, h('span', { class: 'adm-name', text: ig.flagged ? ig.why.join(' · ') : igLine(ig) }),
+            ig.flagged ? h('span', { class: 'adm-sm', text: igLine(ig) }) : null));
+        tr.addEventListener('keydown', e => { if (e.key === 'Enter') tr.click(); });
+        return tr;
+      }));
+      if (!rows.length) body.replaceChildren(h('tr', {}, h('td', { colspan: 4, class: 'adm-empty', text: d.rows.length ? 'No lead matches.' : 'No leads in this window yet. Share /mock/ to collect them.' })));
+      tiles.replaceChildren();
+      UI.tile(tiles, { label: 'Leads', value: d.rows.length });
+      UI.tile(tiles, { label: 'Finished', value: d.rows.filter(r => r.finished).length });
+      UI.tile(tiles, { label: 'In a module now', value: d.rows.filter(r => r.live).length });
+      UI.tile(tiles, { label: 'Flagged', value: d.rows.filter(r => r.integrity.flagged).length });
+      stamp.textContent = `Updated ${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' })} · refreshes every 30 s`;
+    };
+    const reload = async () => { try { d = await api(`/leads?days=${days}`); draw(); } catch (_) { stamp.textContent = 'Could not refresh. Retrying in 30 s.'; } };
+
+    async function open(id) {
+      let x;
+      try { x = await api(`/leads/${encodeURIComponent(id)}`); } catch (e) { UI.toast(e.message); return; }
+      const ig = x.integrity, sc = x.score || {};
+      const letter = (v, mcq) => (v === null || v === undefined ? 'blank' : mcq && Number.isInteger(v) ? 'ABCD'[v] : String(v));
+      const linkOut = h('div', { class: 'adm-row', hidden: true });
+      const linkB = h('button', { type: 'button', class: 'btn sm', text: 'Link to continue on another device' });
+      linkB.addEventListener('click', async () => {
+        try {
+          const r = await api(`/leads/${encodeURIComponent(id)}/link`, {});
+          const url = location.origin + r.path;
+          const f = h('input', { class: 'field', readonly: true, value: url, 'aria-label': 'Link' });
+          linkOut.replaceChildren(f, h('button', { type: 'button', class: 'btn sm', text: 'Copy', onclick: () => { navigator.clipboard.writeText(url).then(() => UI.toast('Copied'), () => f.select()); } }));
+          linkOut.hidden = false;
+          linkB.disabled = true;
+        } catch (e) { UI.toast(e.message); }
+      });
+      const del = h('button', { type: 'button', class: 'quiet', text: 'Delete lead' });
+      let sheet = null;
+      del.addEventListener('click', async () => {
+        if (!await UI.confirm({ title: 'Delete this lead?', text: `${x.name} and every answer they gave are removed. Their phone number can then sit the test again.`, confirm: 'Delete', destructive: true })) return;
+        try { await api(`/leads/${encodeURIComponent(id)}`, undefined, 'DELETE'); sheet.close(); UI.toast('Deleted'); reload(); } catch (e) { UI.toast(e.message); }
+      });
+      const section = (title, ...kids) => h('section', {}, h('h3', { class: 'k', text: title }), ...kids);
+      sheet = UI.sheet({ title: x.name, size: 'l', body: b => b.append(h('div', { class: 'ld-detail' },
+        h('dl', { class: 'adm-kv' },
+          h('dt', { text: 'Phone' }), h('dd', { text: phone(x.phone) }),
+          h('dt', { text: 'Email' }), h('dd', { text: x.email || '-' }),
+          h('dt', { text: 'Grade' }), h('dd', { text: x.grade || '-' }),
+          h('dt', { text: 'Signed up' }), h('dd', { text: `${day(x.created)} · ${ago(x.created)}` }),
+          h('dt', { text: 'Status' }), h('dd', { text: x.finished ? `finished ${ago(x.finished)}` : x.status }),
+          h('dt', { text: 'From' }), h('dd', { text: `${x.ip || '-'} · ${(x.ua || '').slice(0, 90)}` })),
+        section('Score', h('dl', { class: 'adm-kv' },
+          h('dt', { text: 'Total' }), h('dd', { class: 'adm-name', text: range(sc.total) }),
+          ...['rw', 'math'].flatMap(k => [h('dt', { text: k === 'rw' ? 'Reading and Writing' : 'Math' }),
+            h('dd', { text: sc[k] ? `${range(sc[k])} · ${sc[k].right} of ${sc[k].asked} right · ${sc[k].route === 'upper' ? 'harder' : 'easier'} module 2` : '-' })])),
+          ...['rw', 'math'].filter(k => sc[k]).map(k => h('p', { class: 'adm-sm', text: sc[k].domains.map(dm => `${dm.domain} ${dm.right}/${dm.asked}`).join(' · ') }))),
+        section('Integrity', h('p', { class: ig.flagged ? 'adm-name low' : 'adm-name', text: ig.flagged ? `Flagged: ${ig.why.join(' · ')}` : igLine(ig) }),
+          x.events.length ? h('ol', { class: 'ld-tl' }, x.events.map(e => h('li', {
+            text: `${new Date(e.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })} · ${STEP[e.m] || ''}${e.q && e.q !== '0' ? ` Q${e.q}` : ''} · ${KIND[e.kind] || e.kind}${e.ms ? ` ${mmss(e.ms)}` : ''}` }))) : null),
+        section('Answers', ...(x.modules.length ? x.modules.map(m => h('div', { class: 'ld-mod' },
+          h('h3', { text: `${m.title} · ${m.questions.filter(qq => qq.correct).length} of ${m.questions.length}` }),
+          h('div', { class: 'ld-qs' }, m.questions.map(qq => h('span', { class: qq.correct ? 'ok' : qq.given === null || qq.given === undefined ? '' : 'no',
+            title: `Q${qq.n} · ${qq.skill} · ${qq.difficulty} · gave ${letter(qq.given, /^[A-D]$/.test(qq.key))}, key ${qq.key}`, text: qq.n }))))) : [h('p', { class: 'adm-sm', text: 'Not begun yet.' })])),
+        section('Actions', h('div', { class: 'adm-acts' }, linkB, del), linkOut,
+          h('p', { class: 'adm-sm', text: 'The test moves to whichever device opens the link, and the device the lead used before is signed out. Send it only to the lead.' })))) });
+    }
+
+    const sel = h('select', { class: 'field', 'aria-label': 'Window' }, WINDOWS.map(([v, l]) => h('option', { value: v, text: l, selected: v === days || null })));
+    sel.addEventListener('change', () => { days = +sel.value; param('days', days === 30 ? '' : String(days)); reload(); });
+    const ssel = h('select', { class: 'field', 'aria-label': 'Status' }, STATUS.map(([v, l]) => h('option', { value: v, text: l, selected: v === status || null })));
+    ssel.addEventListener('change', () => { status = ssel.value; param('status', status); draw(); });
+    const flagBox = h('label', { class: 'adm-check' }, h('input', { type: 'checkbox', class: 'adm-box', checked: onlyFlagged || null,
+      onchange: e => { onlyFlagged = e.target.checked; param('flagged', onlyFlagged ? '1' : ''); draw(); } }), h('span', { text: 'Flagged only' }));
+    const exp = h('button', { type: 'button', class: 'btn end' }, UI.icon('sheet', 16), 'Export CSV');
+    exp.addEventListener('click', () => csv('leads', [['Name', r => r.name], ['Phone', r => phone(r.phone)], ['Email', r => r.email], ['Grade', r => r.grade],
+      ['Signed up', r => r.created], ['Finished', r => r.finished], ['Status', r => r.status],
+      ['Total low', r => (r.score.total || {}).low], ['Total high', r => (r.score.total || {}).high],
+      ['R&W low', r => (r.score.rw || {}).low], ['R&W high', r => (r.score.rw || {}).high], ['Math low', r => (r.score.math || {}).low], ['Math high', r => (r.score.math || {}).high],
+      ['Flagged', r => (r.integrity.flagged ? 'yes' : 'no')], ['Why', r => r.integrity.why.join('; ')], ['Times left', r => r.integrity.left_n],
+      ['Time outside', r => mmss(r.integrity.left_ms)], ['Copy tries', r => r.integrity.copy_n], ['Paste tries', r => r.integrity.paste_n]], shown()));
+    const search = h('input', { class: 'field', type: 'search', placeholder: 'Search name, phone or email', 'aria-label': 'Search leads' });
+    search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); draw(); });
+    draw();
+    const timer = setInterval(() => { if (!document.hidden) reload(); }, 30000);
+    addEventListener('pagehide', () => clearInterval(timer));
+    root.replaceChildren(
+      h('div', { class: 'adm-head' }, h('div', {}, h('h1', { class: 'h1', text: 'Leads' }),
+        h('p', { class: 'adm-meta', text: `Everyone who signed up for the mock test at ${location.host}/mock/. Flagged: over 2 minutes outside the test in all, left it 3 times or more, or tried to copy or paste (blocked).` }))),
+      tiles,
+      h('div', { class: 'adm-search' }, search, sel, ssel, flagBox, exp), stamp,
+      h('div', { class: 'adm-card' }, h('div', { class: 'adm-wrap' }, h('table', { class: 'adm-t wide' },
+        h('thead', {}, h('tr', {}, ['Lead', 'Status', 'Score', 'Integrity'].map((t, i) => h('th', { class: i === 2 ? 'n' : '', text: t })))), body))));
+  });
+})();
+</script>
+</body>
+</html>

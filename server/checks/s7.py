@@ -66,9 +66,10 @@ def check_empty_preview_and_validation(client: TestClient, exam: dt.date) -> tup
     assert p["split"]["Geometry and Trigonometry"] > .15
     assert p["split"]["Algebra"] < .35
     assert abs(sum(p["split"].values()) - 1) < .01
-    assert p["target_note"]["points_pct"] == 88 and p["target_note"]["route_right"] == 14
+    # 700 is 86% of the paper form on College Board's conversion (scoring.CURVES; 88% on the old invented anchors)
+    assert p["target_note"]["points_pct"] == 86 and p["target_note"]["route_right"] == 14
     capped = call(client, "POST", "/api/plan/preview", {**cfg, "target": 800}, learner)
-    assert capped["target_note"]["capped"] is True
+    assert capped["target_note"]["capped"] is False and capped["target_note"]["points_pct"] == 100   # 800 is reachable
     assert len(p["week"]) == 7 and p["sample_day"]["tasks"]
     call(client, "PUT", "/api/plan/draft", {"step": 3, "fields": {"minutes": 90}}, learner)
     bad = [

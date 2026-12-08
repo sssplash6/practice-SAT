@@ -190,6 +190,7 @@
       integrity: strict(),
       workspace: {
         coverTool: !challenge(),
+        explain: challenge() || st.contest ? false : { session: sid },
         onHint: can.hint ? async () => api(drillPath('/hint'), { method: 'POST', body: { question_id: ids[run.at] } }) : null,
         onTrap: can.more ? async (i, reason) => more({ question_id: ids[run.at], want: String(reason || '').slice(0, 300) }) : null,
         onCause: kind => api(drillPath('/why'), { method: 'POST', body: { question_id: ids[run.at], kind }, quiet: true }).catch(() => toast('Not saved. Try again.')),

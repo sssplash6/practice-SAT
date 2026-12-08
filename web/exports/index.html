@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Exports · SAT Freshman</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/head.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="stylesheet" href="/assets/runner.css">
+<style>
+  /* Exports (an account holding the Exports right, server/rights.py): pick a kind, make it, print it or download it.
+     The sheet is the questions, then the key; the key can start its own page. */
+  .ex { max-width: 920px; }
+  .ex-sub { margin: 4px 0 20px; }
+  .ex-pick { display: grid; gap: 16px; }
+  .ex-opts { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; }
+  .ex-opt { display: grid; gap: 6px; min-width: 0; }
+  .ex-opt > .k { font: 500 12.5px var(--font); color: var(--soft); }
+  .ex-opt select.field { width: auto; min-width: 260px; max-width: 100%; }
+  .ex-opt input.field { width: 96px; }
+  .ex-go { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  .ex-tools { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 24px 0 16px; }
+  .ex-tools .sp { flex: 1 1 auto; }
+  .paper { padding: 32px 40px; border-radius: var(--radius-card); background: var(--raised); box-shadow: var(--shadow-1); margin: 0 0 20px; }
+  @media (max-width: 759px) { .paper { padding: 16px; } }
+  .paper > h2 { margin: 0 0 4px; font: 600 18px/1.3 var(--font); }
+  .paper > .meta { margin: 0 0 16px; }
+  .ex-q { break-inside: avoid; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 8px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .ex-q > .n { font: 600 15px var(--font); font-variant-numeric: tabular-nums; }
+  .ex-q .q-passage { margin: 0 0 8px; font-size: 16px; }
+  .ex-q .stem { margin: 0 0 8px; font: 400 16px/1.55 var(--serif); white-space: pre-line; }
+  .ex-q .fig { max-width: 360px; margin: 4px 0 8px; }
+  .ex-q .fig svg { max-width: 100%; height: auto; }
+  .ex-q table { border-collapse: collapse; margin: 4px 0 8px; font-size: 14px; }
+  .ex-q td, .ex-q th { border: 1px solid var(--line); padding: 3px 10px; text-align: left; }
+  .ex-q caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
+  .ex-ch { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font: 400 15.5px/1.5 var(--serif); }
+  .ex-ch li { display: grid; grid-template-columns: 22px minmax(0, 1fr); }
+  .ex-ch .l { font: 600 14.5px/1.6 var(--font); }
+  .ex-spr { margin: 4px 0 0; font: 500 14.5px var(--font); color: var(--soft); }
+  .ex-key { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .ex-key li { break-inside: avoid; display: grid; grid-template-columns: 32px 64px minmax(0, 1fr); gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+  .ex-key .a { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ex-key .why { grid-column: 3; margin: 2px 0 0; color: var(--soft); }
+  .ex-words { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .ex-words th { text-align: left; padding: 6px 8px; border-bottom: 1.5px solid var(--ink); font: 600 11.5px var(--font); letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
+  .ex-words td { vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .ex-words tr { break-inside: avoid; }
+  .ex-words .w { font-weight: 600; white-space: nowrap; }
+  .ex-words .ex { font-family: var(--serif); }
+  .ex-msg { display: grid; gap: 12px; }
+  .ex-msg p { margin: 0; }
+  @media print {
+    @page { margin: 14mm; }
+    body { background: #fff !important; }
+    #bar, #tabs, .ex-top, .ex-sub, .ex-pick, .ex-tools { display: none !important; }
+    .ex, .page { max-width: none !important; padding: 0 !important; }
+    .paper { box-shadow: none; border-radius: 0; padding: 0; margin: 0; }
+    .paper + .paper { break-before: page; }
+    .paper.keyp.inline { break-before: auto; margin-top: 24px; }
+  }
+</style>
+</head>
+<body>
+<header id="bar"></header>
+<main class="page ex" id="main" tabindex="-1">
+  <header class="ex-top"><h1 class="h1">Exports</h1></header>
+  <p class="meta ex-sub">Any test, set or word list, with its key, to print or download. For accounts with the Exports right.</p>
+  <section class="card ex-pick" id="pick" aria-busy="true"></section>
+  <div class="ex-tools" id="tools" hidden></div>
+  <section id="sheet" data-nofold></section>
+</main>
+<nav id="tabs"></nav>
+<script src="/assets/ui.js"></script>
+<script src="/assets/kit.js"></script>
+<script src="/assets/question.js"></script>
+<script>UI.shell({ page: 'me', ownPrimary: true });</script>
+<script>
+(() => {
+  'use strict';
+  const h = UI.h, $ = id => document.getElementById(id);
+  const LET = 'ABCD';
+  const SUBJ = { math: 'Math', rw: 'Reading and Writing' };
+  const KINDS = [{ value: 'test', label: 'Full test' }, { value: 'set', label: 'Practice set' }, { value: 'form', label: 'Fixed form' }, { value: 'words', label: 'Word list' }];
+  const opt = (k, ...kids) => h('div', { class: 'ex-opt' }, h('span', { class: 'k', text: k }), ...kids);
+  const today = () => (UI.date ? UI.date(new Date().toISOString(), 'short') : new Date().toLocaleDateString());
+  let cat = null, kind = 'test', last = null, keyApart = true, why = true;
+  // the owner token, when this tab opened the admin pages with it (server/rights.py: it holds Exports too);
+  // else the signed-in account, through UI.api
+  const ownerToken = () => { try { return sessionStorage.getItem('satf.admin') || ''; } catch (_) { return ''; } };
+  async function get(path, o) {
+    if (!ownerToken()) return UI.api(path, o);
+    const r = await fetch('/api' + path, { headers: { 'X-Admin': ownerToken(), 'X-Tz': String(new Date().getTimezoneOffset()) } });
+    let data = null;
+    try { data = await r.json(); } catch (_) {}
+    if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { status: r.status, data });
+    return data;
+  }
+  try { keyApart = localStorage.getItem('satf.exports.keyApart') !== '0'; why = localStorage.getItem('satf.exports.why') !== '0'; } catch (_) {}
+  // what each kind asks; S holds the picks
+  const S = { subject: 'both', route: 'upper', setSubject: 'math', topics: [], n: 20, tiers: ['easy', 'medium', 'hard'], formats: 'both', order: 'mixed', form: '', list: 'all', level: '' };
+
+  function seg(k, options, key, more) {
+    const host = opt(k);
+    UI.seg(host, options, { value: S[key], label: k, multi: Array.isArray(S[key]), onChange: v => { S[key] = v; if (more) more(); } });
+    return host;
+  }
+  function select(k, options, key) {
+    const s = h('select', { class: 'field sm', 'aria-label': k }, options.map(o => h('option', { value: o.value, text: o.label })));
+    s.value = S[key] || options[0].value;
+    S[key] = s.value;
+    s.addEventListener('change', () => { S[key] = s.value; });
+    return opt(k, s);
+  }
+  function options() {
+    if (kind === 'test') return [
+      seg('Subjects', [{ value: 'both', label: 'Both' }, { value: 'rw', label: 'R&W' }, { value: 'math', label: 'Math' }], 'subject'),
+      seg('Module 2', [{ value: 'upper', label: 'Harder' }, { value: 'lower', label: 'Easier' }, { value: 'both', label: 'Both' }], 'route')];
+    if (kind === 'set') {
+      const skills = h('span');
+      const groups = [...new Set(cat.skills[S.setSubject].map(s => s.domain))].map(d => ({ label: d, options: cat.skills[S.setSubject].filter(s => s.domain === d).map(s => ({ value: s.slug, label: s.name })) }));
+      UI.dropdown(skills, { label: 'Skills', groups, multi: true, all: 'All', value: S.topics, onChange: v => { S.topics = v; } });
+      const n = h('input', { class: 'field sm', type: 'number', min: 1, max: 120, value: S.n, inputmode: 'numeric', 'aria-label': 'Questions' });
+      n.addEventListener('input', () => { S.n = +n.value; });
+      return [
+        seg('Subject', [{ value: 'math', label: 'Math' }, { value: 'rw', label: 'R&W' }], 'setSubject', () => { S.topics = []; paintPick(); }),
+        h('div', { class: 'ex-opt' }, skills), opt('Questions', n),
+        seg('Difficulty', [{ value: 'easy', label: 'Easy' }, { value: 'medium', label: 'Medium' }, { value: 'hard', label: 'Hard' }], 'tiers'),
+        S.setSubject === 'math' ? seg('Format', [{ value: 'both', label: 'Mixed' }, { value: 'mcq', label: 'Multiple choice' }, { value: 'spr', label: 'Grid-in' }], 'formats') : null,
+        seg('Order', [{ value: 'mixed', label: 'Mixed' }, { value: 'ladder', label: 'Easiest first' }], 'order')];
+    }
+    if (kind === 'form') return [select('Form', cat.forms.map(f => ({ value: f.id, label: f.name })), 'form')];
+    return [select('List', cat.words.map(w => ({ value: w.id, label: `${w.name} · ${w.count}` })), 'list'),
+      seg('Level', [{ value: '', label: 'All' }, { value: 'easy', label: 'Easy' }, { value: 'medium', label: 'Medium' }, { value: 'hard', label: 'Hard' }], 'level')];
+  }
+  function paintPick() {
+    const go = h('button', { type: 'button', class: 'pill', text: kind === 'words' ? 'Make the list' : 'Make it', onclick: e => make(e.currentTarget) });
+    const kinds = h('div');
+    UI.seg(kinds, KINDS, { value: kind, label: 'What to export', onChange: v => { kind = v; paintPick(); } });
+    $('pick').replaceChildren(kinds, h('div', { class: 'ex-opts' }, options().filter(Boolean)),
+      h('div', { class: 'ex-go' }, go, kind === 'test' || kind === 'set' ? h('span', { class: 'meta', text: 'New questions every time' }) : null));
+  }
+
+  function url() {
+    const q = new URLSearchParams();
+    if (kind === 'test') { q.set('subject', S.subject); q.set('route', S.route); return `/exports/test?${q}`; }
+    if (kind === 'set') {
+      q.set('subject', S.setSubject); q.set('n', S.n); q.set('tiers', S.tiers.join(',')); q.set('formats', S.formats); q.set('order', S.order);
+      if (S.topics.length) q.set('topics', S.topics.join(','));
+      return `/exports/set?${q}`;
+    }
+    if (kind === 'form') return `/exports/form/${encodeURIComponent(S.form)}`;
+    q.set('list_id', S.list); if (S.level) q.set('level', S.level);
+    return `/exports/words?${q}`;
+  }
+  function title() {
+    if (kind === 'test') return S.subject === 'both' ? 'Full SAT practice test' : `${SUBJ[S.subject]} practice test`;
+    if (kind === 'set') return `${SUBJ[S.setSubject]} practice set`;
+    if (kind === 'form') return (cat.forms.find(f => f.id === S.form) || {}).name || 'Form';
+    const w = cat.words.find(x => x.id === S.list) || {};
+    return `${w.name || 'Words'}${S.level ? ` · ${S.level}` : ''}`;
+  }
+  async function make(btn) {
+    if (kind === 'set' && !(S.n >= 1 && S.n <= 120)) return UI.toast('Questions: 1 to 120.');
+    if (kind === 'set' && !S.tiers.length) return UI.toast('Pick at least one difficulty.');
+    btn.disabled = true;
+    try {
+      last = await get(url());
+      last.title = title();
+      paint();
+      $('tools').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {
+      if (!e.offline) UI.toast(e.status === 422 ? 'Check the choices and try again.' : 'That didn’t build. Try again.');
+    } finally { btn.disabled = false; }
+  }
+
+  /* ------------------------------------------------------------ the sheet */
+  const mtext = (el, t) => { const got = UI.fracText ? UI.fracText(String(t ?? '')) : null; if (got instanceof Node) el.replaceChildren(got); else el.textContent = String(t ?? ''); return el; };
+  // an R&W passage: paragraphs on blank lines, lines kept, <u> underlined, ______ a blank
+  function passage(text) {
+    const el = h('div', { class: 'q-passage' });
+    text.split(/\n{2,}/).forEach(par => {
+      const p = h('p', { class: /^Text \d$/.test(par.trim()) ? 'q-tlabel' : null });
+      par.split('\n').forEach((line, i) => {
+        if (i) p.append(h('br'));
+        line.split(/(<u>.*?<\/u>)/).forEach(bit => p.append(bit.startsWith('<u>') ? h('u', { text: bit.slice(3, -4) }) : bit));
+      });
+      el.append(p);
+    });
+    return el;
+  }
+  function question(q, n) {
+    const body = h('div', {});
+    if (q.text) body.append(passage(q.text));
+    if (q.stem) body.append(q.text ? h('p', { class: 'stem', text: q.stem }) : mtext(h('p', { class: 'stem' }), q.stem));
+    if (q.figure) { const f = h('div', { class: 'fig', role: 'img', 'aria-label': q.figure_alt || 'Figure' }); f.innerHTML = q.figure; body.append(f); }
+    if (Array.isArray(q.table) && q.table.length) {
+      const [hd, ...rows] = q.table;
+      body.append(h('table', {}, q.table_title ? h('caption', { text: q.table_title }) : null,
+        h('thead', {}, h('tr', {}, hd.map(c => h('th', { text: String(c) })))),
+        h('tbody', {}, rows.map(r => h('tr', {}, r.map(c => h('td', { text: String(c) })))))));
+    }
+    if (q.type === 'spr') body.append(h('p', { class: 'ex-spr', text: 'Answer: ____________' }));
+    else body.append(h('ul', { class: 'ex-ch' }, (q.choices || []).map((c, i) => {
+      const v = h('span');
+      if (q.text || !UI.tex) v.textContent = c; else UI.tex(v, c, (q.latex || [])[i]);
+      return h('li', {}, h('span', { class: 'l', text: LET[i] }), v);
+    })));
+    return h('article', { class: 'ex-q' }, h('span', { class: 'n', text: `${n}.` }), body);
+  }
+  function keyRow(q, n) {
+    return h('li', {}, h('span', { class: 'n', text: `${n}.` }), h('span', { class: 'a', text: String(q.answer ?? '') }),
+      h('span', {}, [q.difficulty, q.skill || q.topic_name].filter(Boolean).join(' · ')),
+      why && q.rationale ? mtext(h('p', { class: 'why' }), q.rationale) : null);
+  }
+  function parts() {
+    return last.sections.flatMap(s => s.modules.map(m => ({ name: [last.sections.length > 1 || last.kind !== 'set' ? SUBJ[s.subject] : null, m.name].filter(Boolean).join(' · '), qs: m.questions })));
+  }
+  function paint() {
+    const head = (t, sub) => [h('h2', { text: t }), h('p', { class: 'meta', text: sub })];
+    let out;
+    if (last.kind === 'words') {
+      const rows = last.rows || [];
+      out = [h('section', { class: 'paper' }, ...head(last.title, `${rows.length} words · ${today()}`),
+        h('table', { class: 'ex-words' }, h('thead', {}, h('tr', {}, ['Word', 'Meaning', 'Example', 'Same · opposite'].map(t => h('th', { text: t })))),
+          h('tbody', {}, rows.map(r => h('tr', {}, h('td', { class: 'w' }, r.word, r.pos ? h('span', { class: 'meta', text: ` ${r.pos}` }) : null),
+            h('td', { text: r.meaning }), h('td', { class: 'ex', text: r.example }),
+            h('td', { text: [r.same, r.opposite && `≠ ${r.opposite}`].filter(Boolean).join(' · ') }))))))];
+    } else {
+      const ps = parts(), total = ps.reduce((a, p) => a + p.qs.length, 0);
+      out = ps.map(p => h('section', { class: 'paper' }, ...head(p.name || last.title, `${last.title} · ${p.qs.length} questions · ${today()}`),
+        p.qs.map((q, i) => question(q, i + 1))));
+      out.push(h('section', { class: 'paper keyp' + (keyApart ? '' : ' inline') }, ...head('Answer key', `${last.title} · ${total} questions`),
+        ps.map(p => [ps.length > 1 ? h('h3', { class: 'h2', text: p.name, style: 'margin: 16px 0 6px' }) : null, h('ol', { class: 'ex-key' }, p.qs.map((q, i) => keyRow(q, i + 1)))])));
+    }
+    $('sheet').replaceChildren(...out.flat(9).filter(Boolean));
+    tools();
+  }
+  function download(name, type, text) {
+    const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+    document.body.append(a); a.click(); a.remove();
+  }
+  const slug = () => last.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const csvCell = v => /[",\n]/.test(v = String(v ?? '')) ? `"${v.replace(/"/g, '""')}"` : v;
+  function tools() {
+    const words = last.kind === 'words';
+    const sw = (label, on, set) => { const s = h('span'); UI.switch(s, { checked: on, label, onChange: set }); return s; };
+    $('tools').hidden = false;
+    $('tools').replaceChildren(...[
+      words ? null : sw('Key on its own page', keyApart, v => { keyApart = v; try { localStorage.setItem('satf.exports.keyApart', v ? '1' : '0'); } catch (_) {} document.querySelectorAll('.keyp').forEach(k => k.classList.toggle('inline', !v)); }),
+      words ? null : sw('Explanations in the key', why, v => { why = v; try { localStorage.setItem('satf.exports.why', v ? '1' : '0'); } catch (_) {} paint(); }),
+      h('span', { class: 'sp' }),
+      words ? h('button', { type: 'button', class: 'btn', text: 'Download CSV', onclick: () => download(`${slug()}.csv`, 'text/csv',
+        ['word,pos,meaning,example,same,opposite,level', ...last.rows.map(r => ['word', 'pos', 'meaning', 'example', 'same', 'opposite', 'level'].map(k => csvCell(r[k])).join(','))].join('\n')) }) : null,
+      h('button', { type: 'button', class: 'btn', text: 'Download JSON', onclick: () => download(`${slug()}.json`, 'application/json', JSON.stringify(last, null, 1)) }),
+      h('button', { type: 'button', class: 'pill', text: 'Print / Save as PDF', onclick: () => print() })].filter(Boolean));
+  }
+
+  async function load() {
+    try { cat = await get('/exports', { quiet: true }); }
+    catch (e) {
+      $('pick').removeAttribute('aria-busy');
+      if (e.status === 403) return $('pick').replaceChildren(h('div', { class: 'ex-msg' }, h('p', { text: 'Exports open for accounts an admin has given the Exports right. Ask the owner or an admin to add you on the Admins page.' }), h('div', {}, h('a', { class: 'btn', href: '/', text: 'Home' }))));
+      return UI.cardError($('pick'), load, 'Exports didn’t load.');
+    }
+    $('pick').removeAttribute('aria-busy');
+    paintPick();
+  }
+  load();
+})();
+</script>
+</body>
+</html>

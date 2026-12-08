@@ -8,10 +8,15 @@ test-takers beforehand. There is no published raw-to-scaled conversion table,
 and there cannot be one, because two students with the same number correct can
 score differently depending on which questions they got right.
 
-None of those parameters are public. So the weights below are an ORDINAL
-HEURISTIC over the College Board's own easy/medium/hard labels, which are
-published on their question bank. Calling this IRT would be the one claim here
-that is actually false.
+None of those parameters are public. What College Board does publish is a
+raw-to-scale conversion for the paper version of each practice test (the
+scoring guides for practice tests 4 to 11, in material/bluebook/), so a
+section score here is that conversion: CB's own numbers, read out of the PDFs
+by tools/bluebook_scoring.py into server/data/cb_conversion.json. A paper form
+is one fixed mix of easy, medium and hard; an adaptive sitting is not, so the
+share right that goes into the conversion is equated to module 1's mix first
+(equated(), below). Calling this IRT would still be false. tools/grading_sim.py
+checks it against the official tables (meeting 2026-12-07, task 1).
 
 Nor is the range a confidence interval. The real test reports a standard error
 near 20 points per section off calibrated, adaptively targeted items; none of
@@ -28,7 +33,9 @@ and why the copy says where to practise next rather than what you are bad at.
 
 from __future__ import annotations
 
+import json
 import math
+import pathlib
 import re
 from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 from fractions import Fraction
@@ -52,13 +59,37 @@ BANDS = (
     (0.90, "Strong",      "Little to fix here. Spend the time elsewhere."),
 )
 
-# Anchors on the 200-800 section scale, linearly interpolated between. Invented,
-# and stated as invented. Four options mean blind guessing earns about a
-# quarter of the weight, so a quarter is where the scale should start to mean
-# anything; half the weight sits near the national mean; and everything right
-# including the hard items sits high but short of the ceiling, because twenty
-# questions cannot evidence an 800.
-ANCHORS = ((0.0, 200.0), (0.25, 300.0), (0.5, 480.0), (0.75, 620.0), (1.0, 780.0))
+# The conversion: College Board's own (meeting 2026-12-07, task 1). Until then this was five invented anchors
+# (0 -> 200, .25 -> 300, .5 -> 480, .75 -> 620, 1 -> 780); tools/grading_sim.py measured them up to 70 points
+# off the official tables, and they could never give 800. Now, per section, the share right on the paper form
+# maps to the middle of CB's printed range averaged over practice tests 4 to 11, linearly between raw scores;
+# full marks is 800, the top of every guide's range for a perfect section.
+CONVERSION_PATH = pathlib.Path(__file__).resolve().parent / "data" / "cb_conversion.json"
+CURVES = {sec: tuple(tuple(p) for p in pts)
+          for sec, pts in json.loads(CONVERSION_PATH.read_text())["curves"].items()}
+ANCHORS = CURVES["math"]          # the name older readers use: (share, score) pairs, ends at (1.0, 800.0)
+TOP = 800
+# The conversion every sitting handed in before 2026-12-07 was marked with: the difficulty-weighted share (WEIGHT)
+# through these five invented anchors. Kept only so re-marking an old sitting (a removed or re-keyed question)
+# moves its band by that question alone, not by the change of conversion (code review, 2026-12-07).
+LEGACY_ANCHORS = ((0.0, 200.0), (0.25, 300.0), (0.5, 480.0), (0.75, 620.0), (1.0, 780.0))
+
+
+def legacy_centre(fraction: float) -> float:
+    """An old sitting's centre: its weighted share through LEGACY_ANCHORS."""
+    x = min(max(fraction, 0.0), 1.0)
+    for (x0, y0), (x1, y1) in zip(LEGACY_ANCHORS, LEGACY_ANCHORS[1:]):
+        if x <= x1:
+            return y0 + (y1 - y0) * ((x - x0) / (x1 - x0))
+    return LEGACY_ANCHORS[-1][1]
+
+# The tier mix a share right is equated to: module 1's (blueprint.TIERS["module1"], RW_TIERS["module1"]), a broad
+# mix of easy, medium and hard as the Technical Manual describes the routing module. A sitting's accuracy on each
+# tier, weighted by this mix, is the share it would have got on a form of that mix. Without it the harder upper
+# module 2 cost a student the points its harder questions took (measured: about 40 points for a student of the same
+# skill), and a lower route's easy module bought points the paper form would not give.
+TIER_REF = {"math": {"easy": 7 / 22, "medium": 8 / 22, "hard": 7 / 22},
+            "rw": {"easy": 1 / 3, "medium": 1 / 3, "hard": 1 / 3}}
 
 # The owner's rule (2026-10-22): every range shown is at most 20 points wide, centre +- 10. It is a
 # display precision, not a confidence interval; band() and total_band() are the only places a width is made.
@@ -83,7 +114,9 @@ ROUTE_UP_AT = 0.60
 # What a low route costs. The Technical Manual simulates a student who takes
 # the lower second module and answers every question in it correctly, and
 # reports they "would, at most, earn a 580" on Math. That is the College
-# Board's own number for the ceiling, so it is the one used here.
+# Board's own number for the ceiling, so it is the one used here. (Checked
+# 2026-12-07 in material/bluebook/digital-sat-suite-technical-manual.pdf, p. 88,
+# which adds "Similar results are seen for the Reading and Writing section.")
 LOWER_ROUTE_CEILING = 580
 # R&W has no published figure; 580 mirrors Math as a stated choice until there is one.
 CEILING = {"math": LOWER_ROUTE_CEILING, "rw": LOWER_ROUTE_CEILING}
@@ -124,12 +157,51 @@ def section_band(centre: float, route: str | None, subject: str = "math") -> dic
     return {**b, "capped": False}
 
 
+def equated(tiers: dict, subject: str = "math") -> float:
+    """The share right on a form of module 1's tier mix: accuracy per tier, weighted by TIER_REF. `tiers` is
+    {tier: [right, asked]}; a tier never asked drops out and the others are re-weighted."""
+    ref = TIER_REF.get(subject, TIER_REF["math"])
+    num = den = 0.0
+    for tier, (right, asked) in tiers.items():
+        if asked and tier in ref:
+            num += ref[tier] * right / asked
+            den += ref[tier]
+    return num / den if den else 0.0
+
+
+def section_share(tiers: dict, route: str | None, subject: str = "math") -> float:
+    """The share a two-module sitting is converted at. The tier-equated share, held so the route can only help
+    the way the real test's does: an upper route never scores below the plain share right (the paper method,
+    count only), and a lower route never above it. Without that, a sitting that misses the easy questions and
+    gets the hard ones scored lower for one more right answer in module 1 that routed it up (tools/grading_sim.py,
+    'monotonic' and 'route'). With no route it is the equated share."""
+    eq = equated(tiers, subject)
+    asked = sum(a for _, a in tiers.values())
+    raw = sum(r for r, _ in tiers.values()) / asked if asked else 0.0
+    return max(eq, raw) if route == "upper" else min(eq, raw) if route == "lower" else eq
+
+
+def tier_counts(questions: list[dict], right) -> dict:
+    """{tier: [right, asked]} for these questions; `right(q)` says whether q was answered right."""
+    out: dict[str, list[int]] = {}
+    for q in questions:
+        c = out.setdefault(q["difficulty"], [0, 0])
+        c[0] += bool(right(q))
+        c[1] += 1
+    return out
+
+
 def section_score(result: dict, route: str | None, subject: str | None = None) -> dict:
-    """A section score from both modules, with the route's ceiling applied."""
+    """A section score from both modules, with the route's ceiling applied. A result marked before the
+    tier counts existed (no 'tiers') falls back to its weighted share."""
     subject = subject or result.get("subject") or "math"
-    earned = sum(d["earned"] for d in result["domains"])
-    possible = sum(d["possible"] for d in result["domains"])
-    b = section_band(_interpolate(earned / possible if possible else 0.0), route, subject)
+    if result.get("tiers"):
+        share = section_share(result["tiers"], route, subject)
+    else:
+        earned = sum(d["earned"] for d in result["domains"])
+        possible = sum(d["possible"] for d in result["domains"])
+        share = earned / possible if possible else 0.0
+    b = section_band(_interpolate(share, subject), route, subject)
     return {**b, "section": SECTION_NAME.get(subject, "Math"), "scale": [200, 800], "route": route}
 
 
@@ -146,6 +218,25 @@ def keys(key: str) -> list[str]:
     """A key that lists every right answer, the way CB's keys do: "12, 18, 33"."""
     parts = re.split(r",\s+", str(key))
     return parts if len(parts) > 1 and all(_value(k) is not None for k in parts) else [str(key)]
+
+
+def answer_fits_box(answer: str) -> bool:
+    """Whether some form the marking accepts fits the grid-in box (5 characters, 6 with a
+    minus, as question.js's spr.cap). 162/17 is too long as printed but 9.529 fills the box
+    and is marked right, so it is answerable; 312500 has no form that fits."""
+    for part in keys(answer):
+        cands = {fold_entry(part)}
+        try:
+            v = Fraction(fold_entry(part))
+        except (ValueError, ZeroDivisionError):
+            v = None
+        if v is not None:
+            for d in range(5):
+                for x in (f"{float(v):.{d}f}", f"{math.trunc(v * 10 ** d) / 10 ** d:.{d}f}"):
+                    cands |= {x, x.replace("0.", ".", 1) if x.startswith(("0.", "-0.")) else x}
+        if any(len(c) <= (6 if c.startswith("-") else 5) and grid_equal(c, answer) for c in cands):
+            return True
+    return False
 
 
 def grid_equal(given: str, key: str) -> bool:
@@ -197,24 +288,28 @@ def band_for(fraction: float) -> tuple[str, str]:
     return name, note
 
 
-def _interpolate(x: float) -> float:
-    for (x0, y0), (x1, y1) in zip(ANCHORS, ANCHORS[1:]):
+def _interpolate(x: float, subject: str = "math") -> float:
+    """A share right on the paper form -> a section score, through College Board's conversion (CURVES)."""
+    pts = CURVES.get(subject, CURVES["math"])
+    x = min(max(x, 0.0), 1.0)
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         if x <= x1:
             span = x1 - x0
             return y0 + (y1 - y0) * ((x - x0) / span if span else 0)
-    return ANCHORS[-1][1]
+    return pts[-1][1]
 
 
-def fraction_for(score: float) -> dict:
-    """Invert the published heuristic anchors for the score explanation."""
-    if score >= ANCHORS[-1][1]:
-        return {"fraction": 1.0, "capped": score > ANCHORS[-1][1]}
-    if score <= ANCHORS[0][1]:
+def fraction_for(score: float, subject: str = "math") -> dict:
+    """The least share right whose conversion reaches this score (the inverse of _interpolate)."""
+    pts = CURVES.get(subject, CURVES["math"])
+    if score >= pts[-1][1]:
+        return {"fraction": 1.0, "capped": score > pts[-1][1]}
+    if score <= pts[0][1]:
         return {"fraction": 0.0, "capped": False}
-    for (x0,y0),(x1,y1) in zip(ANCHORS,ANCHORS[1:]):
-        if y0 <= score <= y1:
-            return {"fraction": x0+(score-y0)*(x1-x0)/(y1-y0), "capped": False}
-    raise AssertionError("unreachable score anchor")
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if y0 < score <= y1:
+            return {"fraction": x0 + (score - y0) * (x1 - x0) / (y1 - y0), "capped": False}
+    raise AssertionError("unreachable score on the conversion")
 
 
 def _exact(text) -> Fraction | None:
@@ -396,8 +491,9 @@ def score(questions: list[dict], answers: dict) -> dict:
         d["focus"] = focus[:2]
         d.pop("missed")
 
-    raw = earned / possible if possible else 0.0
-    est = band(_interpolate(raw))
+    subject = "rw" if any(q["domain"] in RW_DOMAINS for q in questions) else "math"
+    tiers = tier_counts(questions, lambda q: is_correct(q, answers.get(q["id"])))
+    est = band(_interpolate(equated(tiers, subject), subject))
 
     order = ["Algebra", "Advanced Math",
              "Problem-Solving and Data Analysis", "Geometry and Trigonometry",
@@ -406,6 +502,7 @@ def score(questions: list[dict], answers: dict) -> dict:
         "right": sum(d["right"] for d in domains.values()),
         "asked": sum(d["asked"] for d in domains.values()),
         "estimate": {"low": est["low"], "high": est["high"], "mid": est["mid"], "scale": [200, 800],
-                     "section": SECTION_NAME["rw" if any(q["domain"] in RW_DOMAINS for q in questions) else "math"]},
+                     "section": SECTION_NAME[subject]},
+        "tiers": tiers,
         "domains": [domains[k] for k in order if k in domains],
     }

@@ -88,10 +88,16 @@
   const mmss = ms => { const s = Math.max(0, Math.round((ms || 0) / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const cap1 = t => t ? t[0].toUpperCase() + t.slice(1) : '';
   const low1 = t => t ? t[0].toLowerCase() + t.slice(1) : '';
+  // A trap name reads after "you" only when it starts with a verb ("multiplied the rate ..."); a name that describes
+  // the option ("the larger value") reads as a note instead (meeting 2026-12-07 task 5: 1,437 of 27,520 draws).
+  const VERBISH = new Set('read gave took found left kept did put set made saw chose wrote split lost forgot thought ran went got held let mistook misread misunderstood overlooked cut hit spread drew fit bought sold brought meant built began stuck threw knew told said undid withdrew rewrote understood overthought never only also just first correctly incorrectly mistakenly still simply wrongly again then'.split(' '));
+  const isVerb = t => { const w = String(t || '').trim().split(/\s+/)[0].toLowerCase().replace(/[,:;]$/, ''); return !!w && (w.endsWith('ed') || w.endsWith('n’t') || w.endsWith("n't") || VERBISH.has(w)); };
+  const youDid = t => isVerb(t) ? `you ${low1(t)}` : `trap: ${low1(t)}`;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const toast = (t, o) => (UI.toast ? UI.toast(t, o) : null);
   const api = (path, o) => UI.api(path, o);
   const pct = x => Math.round(x <= 1 ? x * 100 : x);
+  const SELF = doc.currentScript && doc.currentScript.src;          // this file's URL: card.js loads beside it
 
   // the styles live in runner.css; a page that shows a question without the runner still gets them
   if (!doc.querySelector('link[href*="runner.css"]')) {
@@ -649,7 +655,12 @@
         const crowd = h('div', { class: 'opt-crowd', hidden: true });
         const li = h('li', { class: 'opt-row', role: 'none', 'data-i': i }, b, strikeB, undoB, why, crowd);
         b.addEventListener('pointerdown', e => { lastPointer = e.pointerType || 'mouse'; press(i, e); });
-        b.addEventListener('click', () => tap(i));
+        b.addEventListener('click', () => {
+          tap(i);
+          // Safari does not focus a clicked button: focus left on another option (Enter for Next puts it on A)
+          // would turn the next Enter into picking that option instead of checking this one
+          if (list.contains(doc.activeElement) && doc.activeElement !== b) b.focus({ preventScroll: true });
+        });
         b.addEventListener('keydown', e => {
           if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey) {
             e.preventDefault();
@@ -937,6 +948,21 @@
     function hintAllowed() {
       return !!o.onHint && !S.answered && live && !endMode && (q.rungs || []).length > S.hints;
     }
+    // Explain (beta, explain.js): Math only, never in a test window, a quiz or a contest. A live practice set
+    // passes o.explain {session}; anywhere else the question's template and seed are enough (answered ones only)
+    function explainAllowed() {
+      if (o.explain === false || mode === 'exam' || mode === 'quiz' || mode === 'example' || q.text || endMode) return false;
+      if (/^rw[._]/.test(q.topic || q.template || '') || (mode === 'review' && S.hidden)) return false;
+      if (o.explain && typeof o.explain.request === 'function') return true;   // a page with its own source (/explain/)
+      return !!((o.explain && o.explain.session && q.id) || (q.template && q.seed !== undefined && q.seed !== null && (S.answered || mode === 'review')));
+    }
+    function explain(btn) {
+      const body = o.explain && o.explain.session ? { session: o.explain.session, question_id: q.id } : { template: q.template, seed: q.seed };
+      const request = o.explain && o.explain.request ? o.explain.request : () => UI.api('/explain', { method: 'POST', body, quiet: true });
+      UI.need('explain').then(() => { UI.explain.play(el, q, request); })   // the hand shows its own wait
+        .catch(e => { if (UI.toast) UI.toast((e && e.message) || 'Explain did not open. Try again.'); });
+    }
+    const explainBtn = () => { const b = quiet('Explain', () => explain(b), { cls: 'ws-explain', icon: 'note', title: 'A hand solves it step by step (beta)' }); return b; };
     function value() {
       if (mc) return S.selected;
       const p = spr.parse(S.value);
@@ -1002,7 +1028,7 @@
 
     function renderUnder() {
       underEl.replaceChildren();
-      if (S.answered) { underEl.hidden = true; return; }
+      if (S.answered) { if (explainAllowed()) underEl.append(explainBtn()); underEl.hidden = !underEl.children.length; return; }
       if (hintAllowed()) {
         const total = q.rungs.length;
         underEl.append(h('button', { type: 'button', class: 'quiet ws-hint', 'aria-keyshortcuts': 'W', title: 'Hint (W)', onclick: () => hint() },
@@ -1013,6 +1039,7 @@
         underEl.append(h('span', { class: 'ws-tries', text: `${left} ${left === 1 ? 'try' : 'tries'} left` }),
           quiet('Show answer', () => showAnswer()));
       }
+      if (explainAllowed()) underEl.append(explainBtn());
       if (o.onSkip && live && !S.busy) underEl.append(quiet('Skip for now', () => skip(), { cls: 'ws-skip', title: 'Skip (S)' }));
       if (mc && live && !endMode && S.selected !== null && coarse()) {     // P23: shown in a learner's first 3 questions
         if (S.tapHint === undefined) { S.tapHint = ls.get('satf.tap', 0) < 3; if (S.tapHint) bump('satf.tap', 3); }
@@ -1158,7 +1185,7 @@
       if (r.kind === 'strike' && Number.isInteger(r.choice)) {
         strike(r.choice, true, 'hint');
         // a passage question's reason is the option's own sentence, not a step that went wrong
-        hintMsg(`Struck ${LETTERS[r.choice]}`, !r.reason ? 'a trap, not the answer.' : q.text ? r.reason : `that’s what you get if you ${low1(r.reason)}.`);
+        hintMsg(`Struck ${LETTERS[r.choice]}`, !r.reason ? 'a trap, not the answer.' : q.text ? r.reason : isVerb(r.reason) ? `that’s what you get if you ${low1(r.reason)}.` : `a trap: ${low1(r.reason)}.`);
       } else if (r.kind === 'step') hintMsg('First step', r.step);
       else if (r.kind === 'example' && !r.example) hintMsg('No worked example left', 'you have met every question of this kind.');
       else if (r.kind === 'example') {
@@ -1372,7 +1399,7 @@
       }
       if (fb.cover === 'key') v.append(h('p', { class: 'v-line v-ok', text: 'Solved without the choices' }));
       else if (fb.cover === 'distractor' && g !== null && S.own) {
-        v.append(h('p', { class: 'v-line', text: `Your ${minus(S.own)} is choice ${LETTERS[g]}${fb.reasons && fb.reasons[g] ? `: you ${low1(fb.reasons[g])}` : ''}.` }));
+        v.append(h('p', { class: 'v-line', text: `Your ${minus(S.own)} is choice ${LETTERS[g]}${fb.reasons && fb.reasons[g] ? `: ${youDid(fb.reasons[g])}` : ''}.` }));
       }
       if (mc && fb.reasons && !blank && mode !== 'quiz') v.append(...trapsLines(fb, key, g, right));
       if (!right && !blank && fb.cause && o.onCause) v.append(causeChips(fb.cause));
@@ -1390,7 +1417,7 @@
       // that a wide practice runner shows in its Details column instead (.v-tail is display: contents here)
       const openedNow = (fb.opened || []).map(x => String((typeof x === 'string' ? x : x && x.label) || '').toLowerCase()).filter(Boolean);
       if (fb.next_step && !closesStep && !openedNow.some(l => fb.next_step.toLowerCase().startsWith(l))) v.append(h('p', { class: 'v-line v-next', text: fb.next_step }));
-      const tail = h('div', { class: 'v-tail' });
+      const tail = h('div', { class: 'v-tail-in' });
       if (fb.mastery && UI.masteryWord) tail.append(masteryLine(fb.mastery));
       if (fb.then) tail.append(h('p', { class: 'v-line v-then', text: fb.then }));
       // V3: a fresh version from the Saved pool brings back the note on the saved one
@@ -1402,7 +1429,10 @@
         tail.append(h('p', { class: 'v-line v-crowd' }, `Everyone: ${pct(fb.crowd.first_rate)}% right on the first try`,
           top && top.label ? ` · most common mistake: ${low1(top.label)}${top.share !== undefined ? ` (${pct(top.share)}% of misses)` : ''}` : ''));
       } else if (fb.crowd && fb.crowd.text) tail.append(h('p', { class: 'v-line v-crowd', text: fb.crowd.text }));
-      if (tail.children.length) v.append(tail);
+      // the tail (mastery, then, saved note, formula, everyone) stays calm: one fold, closed by default, in every
+      // instance of the verdict. A wide practice runner still lifts it into the Details column (and opens it there).
+      if (tail.children.length) v.append(h('details', { class: 'fold v-tail' },
+        h('summary', { class: 'fold-s', text: 'More on this' }), tail));
       if (fb.twice && o.onLadder) {
         v.append(h('p', { class: 'v-line v-ladder' }, h('button', { type: 'button', class: 'btn sm', onclick: () => o.onLadder() },
           icon('book', 16), 'Missed this type twice. Learn it step by step'), h('span', { class: 'meta', text: ' 3 questions · ~4 min' })));
@@ -1501,7 +1531,7 @@
           out.push(h('p', { class: 'grid-key' }, 'Correct answer: ', h('b', { text: minus(fb.answer) }), also.length ? ` (also ${also.map(minus).join(', ')})` : ''));
         }
         if (!blank) {
-          if (fb.mistake) out.push(h('p', { class: 'mistake' }, `Your answer ${minus(fb.given)} is what you get if you ${low1(fb.mistake)}`));
+          if (fb.mistake) out.push(h('p', { class: 'mistake' }, isVerb(fb.mistake) ? `Your answer ${minus(fb.given)} is what you get if you ${low1(fb.mistake)}` : `Your answer ${minus(fb.given)}: ${low1(fb.mistake)}`));
           else if (fb.entry && fb.entry.text) out.push(h('p', { class: 'mistake', text: fb.entry.text }));
           else if (!fb.diagnosis && (fb.reasons !== undefined || fb.named === false)) out.push(h('p', { class: 'v-line v-soft', text: 'No named mistake for this value.' }));
         }
@@ -1879,6 +1909,14 @@
     }
     const dz = ctx.desmos || fb.desmos;
     if (!liveNow && dz && dz.exprs) put('desmos', btn('Desmos way', 'graph', { id: 'desmos', key: K.desmos || 'Shift+G' }, () => calc.walkthrough(dz)));
+    // C3 (meeting 2026-12-07 task 6): the question as a branded card image (card.js, loaded on the first tap). The row
+    // is drawn only under a verdict or in review; never live: a timed test passes no actions, an open challenge
+    // returned above, and a contest's own review asks for this row only once the contest has finished
+    if (!liveNow && ctx.revealed !== false && ctx.card !== false) {
+      const cb = btn('Card', 'image', { id: 'card' }, e => openCard(q, ctx, e.currentTarget));
+      cb.title = 'Save this question as a card image';
+      put('card', cb);
+    }
     // compact (the practice runner): its question strip already has Mark, Note, History and Report, one of each
     if (!ctx.compact) {
       // V3: a save asks why, in one optional 5 s toast (the player's top-bar Save does the same)
@@ -1905,6 +1943,30 @@
     }
     if (host) host.append(row);
     return { el: row, run: id => (acts[id] ? (acts[id](), true) : false), has: id => !!acts[id] };
+  }
+
+  /* ------------------------------------------------------------ Save as card (C3) */
+  let cardP = null;
+  function cardJs() {
+    if (UI.card && UI.card.open) return Promise.resolve(UI.card);
+    if (!cardP) {
+      cardP = new Promise((res, rej) => {
+        const s = h('script', { src: SELF ? new URL('card.js', SELF).href : '/assets/card.js' });
+        s.addEventListener('load', () => (UI.card && UI.card.open ? res(UI.card) : rej(new Error('card.js'))));
+        s.addEventListener('error', () => rej(new Error('card.js')));
+        doc.head.append(s);
+      });
+      cardP.catch(() => { cardP = null; });
+    }
+    return cardP;
+  }
+  // the answer may go on the card only where it is already on screen: not while review hides answers
+  async function openCard(q, ctx, b) {
+    const hidden = !!(b && b.closest && b.closest('.answers-hidden, .rv-hide'));
+    if (b) b.setAttribute('aria-busy', 'true');
+    try { (await cardJs()).open(q, { fb: ctx.fb, hidden }); }
+    catch (_) { toast('The card didn’t open. Try again.'); }
+    finally { if (b) b.removeAttribute('aria-busy'); }
   }
 
   /* ------------------------------------------------------------ the twin control (R44, P18, G3) */

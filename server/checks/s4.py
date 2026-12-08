@@ -399,7 +399,8 @@ def share_checks(c) -> None:
     rem = start(c, owner, {"rematch": sid})
     play(c, owner, rem["id"])
     old, new = asked(sid), asked(rem["id"])
-    assert [(q["key"], q["difficulty"], q["type"]) for q in new] == [(q["key"], q["difficulty"], q["type"]) for q in old]
+    assert [(q["key"], q["difficulty"], q["type"]) for q in new] == [(q["key"], q["difficulty"], q["type"]) for q in old], \
+        [((a["key"], a["difficulty"], a["type"]), (b["key"], b["difficulty"], b["type"])) for a, b in zip(old, new) if (a["key"], a["difficulty"], a["type"]) != (b["key"], b["difficulty"], b["type"])]
     assert all(a["seed"] != b["seed"] for a, b in zip(old, new))
     done = post(c, owner, f"/api/drill/{rem['id']}/finish")
     assert len(done["slots"]) == len(old)
@@ -927,7 +928,7 @@ def twin_checks(c) -> None:
     m = start(c, mx, {"templates": ["pct.change"], "order": "mixup", "count": 8})
     assert state(c, mx, m["id"])["hide_skill"] is True and "type_name" not in m["question"]
     play(c, mx, m["id"])
-    keys = [q["key"] for q in asked(m["id"])]
+    keys = [practice.parent_of(q["key"]) or q["key"] for q in asked(m["id"])]   # a REPLACED parent serves its sibling
     allowed = set(blueprint.lookalikes("pct.change")) | {"pct.change"}
     assert len(set(keys)) >= 3 and set(keys) <= allowed and all(a != b for a, b in zip(keys, keys[1:])), keys
     # P18: the axes
@@ -962,7 +963,7 @@ def twin_checks(c) -> None:
         answer(c, ax, h["id"], hq["id"], right(hq))
         post(c, ax, f"/api/drill/{h['id']}/more", {"question_id": hq["id"], "axis": "harder"})
         up = full(h["id"], nxt(c, ax, h["id"])["question"]["id"])
-        assert up["key"] == blueprint.siblings(one_tier, 1)[0] and up["difficulty"] == "hard", (up["key"], up["difficulty"])
+        assert (practice.parent_of(up["key"]) or up["key"]) == blueprint.siblings(one_tier, 1)[0] and up["difficulty"] == "hard", (up["key"], up["difficulty"])
     assert sum(1 for t in math_templates() if blueprint.siblings(t, 1) or blueprint.siblings(t, -1)) >= 150
     # P20 2: Twins of these (2)
     tw = who("twins1")

@@ -69,16 +69,25 @@ def rebuild(template: str, seed: int, qid: str) -> dict:
     return q
 
 
-def question(day: str, fmt: str = "mcq") -> dict:
-    """The Math question of the day, as stored (key included). 'mcq' keeps
-    v2's pick, so history stays valid; 'spr' draws from the grid-in
-    templates, never from the multiple-choice question's domain."""
-    if fmt not in ("mcq", "spr"):
-        raise ValueError(fmt)
+def served(template: str) -> str:
+    """The template a day's question serves (meeting 2026-12-08): a task-5 REPLACED parent is retired, so
+    the day serves its corrected sibling (followed to the end of a chain). Scenario VARIANTS do not apply:
+    the day's question is one question, the same for everyone, picked by the date alone."""
+    from satbank import serving
+    seen = set()
+    while template in serving.REPLACED and template not in seen:
+        seen.add(template)
+        template = serving.REPLACED[template]
+    return template
+
+
+def _pick(day: str, fmt: str = "mcq") -> tuple[str, int] | None:
+    """The date's (template, seed) before serving: v2's pick, unchanged, so the day-to-template
+    choice stays what it was. 'spr' draws from the grid-in templates, never from the
+    multiple-choice question's domain."""
     names = sorted(n for k, v in practice.catalogue()["by_topic"].items() if deps.subject_of(k) == "math" for n in v)
     can = blueprint.abilities()
     pool = [n for n in names if any(f == fmt for _, f in can.get(n, ()))]
-    skip = None
     if fmt == "spr":
         skip = question(day, "mcq")["domain"]
         topics = practice.catalogue()["topics"]
@@ -95,19 +104,42 @@ def question(day: str, fmt: str = "mcq") -> dict:
                 continue
             if item.fmt != fmt:
                 continue
-            q = practice.to_question(practice.Card.of(template, seed, item, practice.topic_of(template)), 1)
-            q["id"] = "qotd" if fmt == "mcq" else "qotd-spr"
-            return q
-    raise RuntimeError(f"no {fmt} question of the day for {day}")
+            return template, seed
+    return None
+
+
+def question(day: str, fmt: str = "mcq") -> dict:
+    """The Math question of the day, as stored (key included): the date's pick (`_pick`), served as its
+    corrected sibling when the trap review retired it (`served`). The sibling keeps the pick's seed
+    when that seed gives the slot's format, else walks on from it the way the grid-in walk does."""
+    if fmt not in ("mcq", "spr"):
+        raise ValueError(fmt)
+    got = _pick(day, fmt)
+    if got is None:
+        raise RuntimeError(f"no {fmt} question of the day for {day}")
+    template, seed = got
+    serve = served(template)
+    for step in range(1 if serve == template else 24):
+        s2 = seed + step * 1_000
+        try:
+            item = practice.generate(serve, s2)
+        except Exception:
+            continue
+        if item.fmt != fmt:
+            continue
+        q = practice.to_question(practice.Card.of(serve, s2, item, practice.topic_of(serve)), 1)
+        q["id"] = "qotd" if fmt == "mcq" else "qotd-spr"
+        return q
+    raise RuntimeError(f"no {fmt} question of the day for {day} ({serve})")
 
 
 def rw_question(day: str) -> dict:
     """The R&W bank's question of the day, as stored (key included): one written item picked by
-    the date from every R&W type, the same for everyone."""
+    the date from every R&W type, the same for everyone; a REPLACED type serves its sibling."""
     names = sorted(n for k, v in practice.catalogue()["by_topic"].items() if deps.subject_of(k) == "rw" for n in v)
     h = _hash(f"qotd-rw:{day}")
     for k in range(200):
-        template = names[(h + k * 7919) % len(names)]
+        template = served(names[(h + k * 7919) % len(names)])
         seed = (h >> 20) % 100_000 + k
         try:
             item = practice.generate(template, seed)

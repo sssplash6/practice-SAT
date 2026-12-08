@@ -58,7 +58,7 @@ MAX_ITEMS = 40             # Review's exact shares
 MAX_SLOTS = 120            # the longest drill
 MAX_WORDS = 1000           # W19's list import cap
 PER_HOUR = 30              # new sets per owner
-WALK = 40                  # seeds walked for a twin that keeps the trap (V17)
+WALK = 120                 # seeds walked for a twin that keeps the trap (V17); 120 since the 2026-12-07 trap-name corrections made some names rarer
 SEED_TRIES = 60
 SPAN = 100_000             # below the Library's example seeds (900000+)
 TIERS = ("easy", "medium", "hard")
@@ -475,7 +475,8 @@ def _marks(srow, set_row, items: list[dict], fresh: bool) -> list[dict | None]:
             q = by_pair.get((it["template"], it["seed"]))
         else:
             q = qs[i] if i < len(qs) else None
-            if q is not None and q.get("key") != it["template"]:
+            # meeting 2026-12-08: REPLACED. A twin of a retired parent's slot is on its sibling (_twins)
+            if q is not None and q.get("key") not in (it["template"], practice.replaced(it["template"])):
                 q = None
         if q is not None and it.get("module", 1) == 2 and set_row["kind"] == "test" and srow["route"] != route:
             q = None
@@ -715,6 +716,9 @@ def _twins(code: str, learner: str, slots: list[list], avoid: set) -> list[list]
     taken: set = set()
     out = []
     for i, (template, tier, fmt, want, *_) in enumerate(list(s) + [None] * 4 for s in slots):
+        # meeting 2026-12-08: REPLACED. A twin is a new question: a retired parent's slot walks its corrected
+        # sibling (the sharer's trap is kept when the sibling still offers it); an exact share is left as it is
+        template = practice.replaced(template)
         start = zlib.crc32(f"{learner}:{code}:{i}".encode()) % SPAN
         first = fits = None
         for k in range(WALK if want else SEED_TRIES):

@@ -211,6 +211,8 @@ LATER_COLUMNS = (
     ("word_reviews", "skill", "TEXT"), ("word_reviews", "domain", "TEXT"),
     ("word_reviews", "difficulty", "TEXT"), ("word_reviews", "attempt", "INTEGER"),
     ("trap_log", "undoes", "INTEGER"),      # a discarded / restored row: the trap_log id it undoes (V13)
+    ("admin_log", "who", "TEXT"),           # who made the change (spec/admin-rights)
+    ("admins", "listed", "INTEGER NOT NULL DEFAULT 0"),   # 1: adding it put the address on the approved list
 )
 
 EXTRA_SCHEMA = """
@@ -221,6 +223,12 @@ CREATE TABLE IF NOT EXISTS pairs (code TEXT PRIMARY KEY, learner TEXT, created T
 CREATE TABLE IF NOT EXISTS retired (code TEXT PRIMARY KEY, "into" TEXT, at TEXT);
 -- email sign-in is the only way in (2026-10-20): the addresses allowed to open a new account (tools/allow_emails.py)
 CREATE TABLE IF NOT EXISTS email_allow (email TEXT PRIMARY KEY, name TEXT, grp TEXT, added TEXT);
+-- the mock-test portal for new leads (server/api_lead.py): one row per lead, never a learner; token is a sha256
+CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, token TEXT UNIQUE, name TEXT, phone TEXT UNIQUE, email TEXT, grade TEXT, ip TEXT, ua TEXT, created TEXT, step INTEGER NOT NULL DEFAULT 0, routes TEXT NOT NULL DEFAULT '{}', started TEXT, handed TEXT, answers TEXT NOT NULL DEFAULT '{}', events TEXT NOT NULL DEFAULT '[]', score TEXT, finished TEXT);
+-- every change made from the admin pages (api_admin._log): `who` is "owner" (the shared token), the admin's address, or "migration"
+CREATE TABLE IF NOT EXISTS admin_log (id INTEGER PRIMARY KEY, at TEXT, ip TEXT, action TEXT, target TEXT, detail TEXT);
+-- the admins (server/rights.py): an address and its rights (a JSON list); the owner token is not a row
+CREATE TABLE IF NOT EXISTS admins (email TEXT PRIMARY KEY, name TEXT, rights TEXT NOT NULL DEFAULT '[]', added TEXT, added_by TEXT);
 CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, learner TEXT, kind TEXT, source TEXT, session TEXT, qid TEXT, paper TEXT, word TEXT, template TEXT, seed INTEGER, category TEXT, title TEXT, answer TEXT, given TEXT, details TEXT, context TEXT, device TEXT, email TEXT, files TEXT, dispute INTEGER DEFAULT 0, at TEXT, status TEXT DEFAULT 'new', reply TEXT, replied TEXT, seen TEXT);
 CREATE TABLE IF NOT EXISTS sets (code TEXT PRIMARY KEY, owner TEXT, kind TEXT, session TEXT, items TEXT, cfg TEXT, title TEXT, show_score INTEGER DEFAULT 1, show_name INTEGER DEFAULT 0, created TEXT, revoked TEXT);
 CREATE TABLE IF NOT EXISTS earned (learner TEXT, id TEXT, tier INTEGER, at TEXT, PRIMARY KEY(learner,id,tier));
@@ -414,6 +422,11 @@ def init() -> None:
       CREATE INDEX IF NOT EXISTS trap_log_trap ON trap_log(learner,template,norm);
       CREATE INDEX IF NOT EXISTS devices_learner ON devices(learner);
       CREATE INDEX IF NOT EXISTS official_done_learner ON official_done(learner,at);
+      -- the admin stats (admin_stats.py): every answer of a day range without touching the table, and the
+      -- wrong ones alone for the most-missed traps
+      CREATE INDEX IF NOT EXISTS attempts_stats ON attempts(at,learner,topic,correct,ms,repeat,disputed,void);
+      CREATE INDEX IF NOT EXISTS attempts_miss ON attempts(at,learner,topic,norm,template,reason,miss_kind)
+        WHERE correct=0 AND repeat=0 AND disputed=0 AND void IS NULL;
     """)
     _backfill_attempts(c)
     c.commit()
@@ -421,6 +434,7 @@ def init() -> None:
     _once(c, "backfill:handle", _backfill_handles)
     _once(c, "backfill:trap_log_undoes", _backfill_undoes)
     _once(c, "reband:20", _reband)
+    _once(c, STAFF_FLAG, _staff_admins)
     from . import ratings
     ratings.backfill()
 
@@ -433,6 +447,30 @@ def _once(c: sqlite3.Connection, flag: str, fn) -> None:
         fn(c)
         c.execute("INSERT OR REPLACE INTO kv(k,v) VALUES (?,?)",
                   (flag, datetime.now(timezone.utc).isoformat(timespec="seconds")))
+
+
+STAFF_FLAG = "admins:staff_exports"
+STAFF_DOMAIN = "@freshman.academy"
+
+
+def _staff_admins(c: sqlite3.Connection) -> None:
+    """spec/admin-rights: Exports became a right. Every account already signed in under a verified
+    @freshman.academy address (the old staff rule) becomes an admin with Exports only, so nobody loses it.
+    Once (kv), and checked again inside the write so two workers starting together add nobody twice."""
+    if c.execute("SELECT 1 FROM kv WHERE k=?", (STAFF_FLAG,)).fetchone():
+        return
+    at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    added = []
+    for r in c.execute("SELECT lower(u.email) e, COALESCE(l.name,'') n FROM users u LEFT JOIN learners l ON l.id=u.learner"
+                       " WHERE u.learner IS NOT NULL AND (u.verified=1 OR u.google_sub IS NOT NULL)"
+                       " AND lower(u.email) LIKE ? ORDER BY u.created", ("%" + STAFF_DOMAIN,)).fetchall():
+        if c.execute("INSERT OR IGNORE INTO admins(email,name,rights,added,added_by) VALUES (?,?,?,?,?)",
+                     (r["e"], r["n"], '["exports"]', at, "migration")).rowcount:
+            added.append(r["e"])
+    if added:
+        c.execute("INSERT INTO admin_log(at,ip,action,target,detail,who) VALUES (?,?,?,?,?,?)",
+                  (at, "", "admin add", f"{len(added)} staff address{'' if len(added) == 1 else 'es'}",
+                   "Exports kept: " + ", ".join(added[:20]), "migration"))
 
 
 def _backfill_trap_log(c: sqlite3.Connection) -> None:
@@ -493,7 +531,7 @@ def _reband(c: sqlite3.Connection) -> None:
         elif res.get("rescored"):
             centre = remarked(r["id"])
         else:
-            centre = scoring._interpolate(sum(d.get("earned") or 0 for d in doms) / possible) if possible else None
+            centre = scoring.legacy_centre(sum(d.get("earned") or 0 for d in doms) / possible) if possible else None
         changed = isinstance(est, dict) and "mid" not in est and reband(est, centre, r["route"], subject)
         logs = res.get("rescored") or []
         for i, entry in enumerate(logs):

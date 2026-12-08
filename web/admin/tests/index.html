@@ -25,24 +25,27 @@
 /* Tests and integrity: every test started in the chosen window, live ones too, flagged first. Refreshes every
    30 s while open, so a teacher can watch a mock as it runs; a row opens that student's page. */
 (() => {
-  const { h, api, boot, num, day, ago, integrity, mmss } = AD;
+  const { h, api, boot, num, ago, integrity, mmss, csv, groupSelect, param, arg, student } = AD;
   const root = document.getElementById('root');
   const WINDOWS = [[3, 'Last 3 hours'], [24, 'Last 24 hours'], [72, 'Last 3 days'], [168, 'Last 7 days']];
   boot(root, 'Tests', async () => {
-    let hours = 24, onlyFlagged = false, q = '', d = await api(`/tests?hours=${hours}`);
-    const body = h('tbody'), tiles = h('div', { class: 'adm-tiles' }), stamp = h('p', { class: 'help', role: 'status' });
+    let hours = WINDOWS.some(w => String(w[0]) === arg('hours')) ? +arg('hours') : 24, onlyFlagged = arg('flagged') === '1', q = '', group = arg('group');
+    let d = await api(`/tests?hours=${hours}`);
+    const body = h('tbody'), tiles = h('div', { class: 'stats adm-tiles three' }), stamp = h('p', { class: 'help', role: 'status' });
     const subj = r => (r.subject === 'rw' ? 'R&W' : 'Math');
     const label = r => `${r.full ? `Full SAT #${r.full} · ` : ''}${subj(r)} · ${r.kind}`;
     // each event: what, how long, where (module and question): "other window 0:45 at M1 Q5"
     const KIND = { blur: 'other window', hidden: 'tab hidden', fullscreen: 'left fullscreen', copy: 'copy', paste: 'paste' };
     const timeline = ig => (ig.events || []).map(e => `${KIND[e.kind] || e.kind}${e.ms ? ` ${mmss(e.ms)}` : ''}`
       + `${e.q && /\d+$/.test(e.q) ? ` at M${e.m || 1} Q${Number(String(e.q).match(/\d+$/)[0])}` : ''}`).join(' · ');
+    const shown = () => d.rows.filter(r => (!onlyFlagged || r.integrity.flagged) && (!group || r.group === group)
+      && (!q || `${r.name} ${r.email}`.toLowerCase().includes(q)));
     const draw = () => {
-      const rows = d.rows.filter(r => (!onlyFlagged || r.integrity.flagged) && (!q || `${r.name} ${r.email}`.toLowerCase().includes(q)));
+      const rows = shown();
       body.replaceChildren(...rows.map(r => {
         const ig = r.integrity || {};
-        const tr = h('tr', { class: 'row', tabindex: '0', onclick: () => { location.href = `/admin/student/?id=${encodeURIComponent(r.learner)}`; } },
-          h('td', {}, h('span', { class: 'adm-name', text: r.name || 'No name yet' }), h('span', { class: 'adm-sm', text: r.email || r.learner.slice(0, 14) })),
+        const tr = h('tr', { class: 'row', tabindex: '0', onclick: () => { location.href = student(r.ref); } },
+          h('td', {}, h('span', { class: 'adm-name', text: r.name || 'No name yet' }), h('span', { class: 'adm-sm', text: [r.email || 'no email', r.group].filter(Boolean).join(' · ') })),
           h('td', {}, h('span', { text: label(r) }), h('span', { class: 'adm-sm', text: `${ago(r.started)} · ${r.status}` })),
           h('td', { class: 'n', text: r.low ? `${r.low}–${r.high}` : r.asked ? `${r.right} / ${r.asked}` : '-' }),
           h('td', { class: ig.flagged ? 'low' : '' }, h('span', { class: 'adm-name', text: ig.flagged ? (ig.why || []).join(' · ') : integrity(ig) }),
@@ -51,25 +54,35 @@
         return tr;
       }));
       if (!rows.length) body.replaceChildren(h('tr', {}, h('td', { colspan: 4, class: 'adm-empty', text: onlyFlagged ? 'Nothing flagged.' : 'No tests in this window.' })));
-      const tile = (v, l) => h('div', { class: 'adm-tile' }, h('b', { text: v }), h('span', { text: l }));
-      tiles.replaceChildren(tile(num(d.rows.length), 'tests'), tile(num(d.live), 'in progress now'), tile(num(d.flagged), 'flagged'));
+      const mine = d.rows.filter(r => !group || r.group === group);
+      tiles.replaceChildren();
+      UI.tile(tiles, { label: 'Tests', value: mine.length });
+      UI.tile(tiles, { label: 'In progress now', value: mine.filter(r => r.status.startsWith('module')).length });
+      UI.tile(tiles, { label: 'Flagged', value: mine.filter(r => r.integrity.flagged).length });
       stamp.textContent = `Updated ${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' })} · refreshes every 30 s`;
     };
     const reload = async () => { try { d = await api(`/tests?hours=${hours}`); draw(); } catch (_) { stamp.textContent = 'Could not refresh. Retrying in 30 s.'; } };
     const sel = h('select', { class: 'field', 'aria-label': 'Window' }, WINDOWS.map(([v, l]) => h('option', { value: v, text: l, selected: v === hours || null })));
-    sel.addEventListener('change', () => { hours = +sel.value; reload(); });
-    const flagBox = h('label', { class: 'adm-check' }, h('input', { type: 'checkbox', onchange: e => { onlyFlagged = e.target.checked; draw(); } }), h('span', { text: 'Flagged only' }));
+    sel.addEventListener('change', () => { hours = +sel.value; param('hours', hours === 24 ? '' : String(hours)); reload(); });
+    const flagBox = h('label', { class: 'adm-check' }, h('input', { type: 'checkbox', class: 'adm-box', checked: onlyFlagged || null,
+      onchange: e => { onlyFlagged = e.target.checked; param('flagged', onlyFlagged ? '1' : ''); draw(); } }), h('span', { text: 'Flagged only' }));
+    const gsel = groupSelect(d.groups, group, v => { group = v; param('group', v); draw(); });
+    const exp = h('button', { type: 'button', class: 'btn end' }, UI.icon('sheet', 16), 'Export CSV');
+    exp.addEventListener('click', () => csv('tests', [['Student', r => r.name], ['Email', r => r.email], ['Group', r => r.group], ['Test', label],
+      ['Started', r => r.started], ['Finished', r => r.finished], ['Status', r => r.status], ['Right', r => r.right], ['Asked', r => r.asked],
+      ['Score low', r => r.low], ['Score high', r => r.high], ['Flagged', r => (r.integrity.flagged ? 'yes' : 'no')], ['Why', r => (r.integrity.why || []).join('; ')],
+      ['Times left', r => r.integrity.left_n], ['Time outside', r => mmss(r.integrity.left_ms)], ['Copy tries', r => r.integrity.copy_n], ['Paste tries', r => r.integrity.paste_n]], shown()));
     const search = h('input', { class: 'field', type: 'search', placeholder: 'Search name or email', 'aria-label': 'Search students' });
     search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); draw(); });
     draw();
     const timer = setInterval(() => { if (!document.hidden) reload(); }, 30000);
     addEventListener('pagehide', () => clearInterval(timer));
     root.replaceChildren(
-      h('a', { class: 'quiet adm-back', href: '/admin/students/', text: '← Students' }),
-      h('h1', { class: 'h1', text: 'Tests and integrity' }), tiles,
-      h('p', { class: 'help', text: 'Flagged: outside the test for over 2 minutes in total, left it 3 times or more, or tried to copy or paste. Copy and paste are blocked; leaving is timed and the student is told each time it is recorded.' }),
-      h('div', { class: 'adm-search' }, search, sel, flagBox), stamp,
-      h('div', { class: 'adm-card' }, h('div', { class: 'adm-wrap' }, h('table', { class: 'adm-t' },
+      h('div', { class: 'adm-head' }, h('div', {}, h('h1', { class: 'h1', text: 'Tests and integrity' }),
+        h('p', { class: 'adm-meta', text: 'Flagged: over 2 minutes outside the test in all, left it 3 times or more, or tried to copy or paste (blocked). Students are told each time leaving is recorded.' }))),
+      tiles,
+      h('div', { class: 'adm-search' }, search, sel, gsel, flagBox, exp), stamp,
+      h('div', { class: 'adm-card' }, h('div', { class: 'adm-wrap' }, h('table', { class: 'adm-t wide' },
         h('thead', {}, h('tr', {}, ['Student', 'Test', 'Score', 'Integrity'].map((t, i) => h('th', { class: i === 2 ? 'n' : '', text: t })))), body))));
   });
 })();

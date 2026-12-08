@@ -527,7 +527,7 @@
     const s2 = R.second || {};
     const list = (s2.unseen || []).map(id => byId.get(id)).filter(Boolean);
     if (!list.length || !UI.review) return;
-    UI.review(null, list.map(playerItem), { mode: 'second', session: SID, owner: true, title: 'Second look', source: 'report',
+    UI.review(null, list.map(playerItem), { mode: 'second', session: SID, owner: true, explain: R.full ? false : undefined, title: 'Second look', source: 'report',
       on: {
         second: async (it, answer, meta = {}) => {
           const r = await UI.api(`/session/${encodeURIComponent(SID)}/second`, { method: 'POST', body: { question_id: it.q.id, answer, conf: meta.conf || null, ms: meta.ms || null } });
@@ -1675,7 +1675,7 @@
       if (!test) on.save = async (it, v) => { await UI.api('/saved', { method: 'POST', body: { session: SID, question_id: it.q.id, on: v } }); dirty = true; };
     }
     const filtered = IT.some((x, k) => !f(null, k));
-    player = UI.review(null, list, { mode: 'dialog', at: i, session: SID, owner, title: `${R.label || 'Report'}${R.seq ? ` #${R.seq}` : ''}`, source: 'report',
+    player = UI.review(null, list, { mode: 'dialog', at: i, session: SID, owner, explain: R.full ? false : undefined, title: `${R.label || 'Report'}${R.seq ? ` #${R.seq}` : ''}`, source: 'report',
       sitting: { subjects: 1 }, filter: filtered ? f : null, filterLabel: o.filter === 'misses' ? 'misses' : S.show !== 'all' ? S.show : '', on });
     // "Try one like this" from a list: the player's own twin button, once its action row is built
     if (o.twin && player) {

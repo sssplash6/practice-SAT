@@ -286,7 +286,54 @@ def late_and_grace(c: TestClient) -> None:
 
 # ------------------------------------------------------------------ check 6, T5.1
 
+def daily_never_retired() -> None:
+    """meeting 2026-12-08: the day's questions never serve a task-5 REPLACED parent, whatever the date (the
+    deploy blocker was a date-dependent pick of lin1.then_value). Today to 60 days ahead, both Math slots and
+    the R&W bank slot; and the raw pick does land on REPLACED parents in that span, so the mapping is exercised."""
+    from satbank import serving
+    start = dt.date.fromisoformat(daily.today(0))
+    bad, raw = [], 0
+    for i in range(61):
+        day = (start + dt.timedelta(days=i)).isoformat()
+        for fmt in ("mcq", "spr"):
+            q = daily.question(day, fmt)
+            raw += daily._pick(day, fmt)[0] in serving.REPLACED
+            assert q["type"] == fmt, (day, fmt, q["type"])
+            if q["key"] in serving.REPLACED:
+                bad.append((day, fmt, q["key"]))
+        r = daily.rw_question(day)
+        if r["key"] in serving.REPLACED:
+            bad.append((day, "rw", r["key"]))
+    assert not bad, bad
+    assert raw, "no day in the span picks a REPLACED parent: the sweep proves nothing"
+    print(f"ok  S3 the day's questions, today to +60 days, never serve a retired template ({raw} picks mapped)")
+
+
+def _retired_day() -> str:
+    """A date (from tomorrow on) whose grid-in pick is a REPLACED parent, for the dated like-drill run."""
+    from satbank import serving
+    start = dt.date.fromisoformat(daily.today(0))
+    for i in range(1, 400):
+        day = (start + dt.timedelta(days=i)).isoformat()
+        if daily._pick(day, "spr")[0] in serving.REPLACED:
+            return day
+    raise AssertionError("no grid-in pick on a REPLACED parent within 400 days")
+
+
 def like_drill(c: TestClient) -> None:
+    """Run on today, then again with the clock moved to a day whose grid-in pick is a retired template."""
+    _like_drill(c)
+    day = _retired_day()
+    noon = dt.datetime.fromisoformat(day + "T12:00:00+00:00")
+    near = [(noon + dt.timedelta(days=k)).date().isoformat() for k in (-1, 0, 1)]
+    with patch.object(daily, "local_now", lambda tz=0: noon - dt.timedelta(minutes=tz)), \
+            patch.object(deps, "live_days", lambda: near):
+        assert daily.today(0) == day
+        _like_drill(c)
+    print(f"ok  S3 'like' drills hold on {day}, a day whose grid-in pick is a retired template")
+
+
+def _like_drill(c: TestClient) -> None:
     me = code()
     day = daily.today(0)
     call(c, "POST", "/api/drill", me, {"like": {"day": day, "slot": "mcq"}, "count": 5}, status=409)
@@ -325,7 +372,9 @@ def templates_drill(c: TestClient) -> None:
     d = call(c, "POST", "/api/drill", me, {"mistakes": True, "templates": [t1]})
     assert d["total"] == 2, d["total"]
     served = answer_drill(c, d["id"], me)
-    assert [q["key"] for q in served] == [t1, t1] and t2 not in {q["key"] for q in served}
+    # a template replaced by a corrected sibling (meeting 2026-12-07 task 5) is served as that sibling
+    stand = [practice.parent_of(q["key"]) or q["key"] for q in served]
+    assert stand == [t1, t1] and t2 not in set(stand), [q["key"] for q in served]
     one = call(c, "POST", "/api/drill", me, {"mistakes": True, "templates": [t2], "count": 1, "source": "try"})
     assert one["total"] == 1
     print("ok  S3 a mistakes drill on one template serves only that template, twice")
@@ -980,7 +1029,8 @@ def day_redo_and_draft(c: TestClient) -> None:
     d = call(c, "POST", "/api/drill", me, {"pool": "history", "ids": row["missed"], "exact": False, "each": 1,
                                            "source": "today"})
     served = answer_drill(c, d["id"], me)
-    assert sorted(q["key"] for q in served) == sorted(x[0] for x in missed.values())            # T17.1
+    stand = sorted(practice.parent_of(q["key"]) or q["key"] for q in served)  # a REPLACED parent serves its sibling
+    assert stand == sorted(practice.parent_of(x[0]) or x[0] for x in missed.values()), stand    # T17.1
     assert not {(q["key"], q["seed"]) for q in served} & set(missed.values())
     # T17: the usual start
     assert re.fullmatch(r"\d\d:\d\d", call(c, "GET", "/api/today", me)["usual_start"] or "")
@@ -1137,6 +1187,7 @@ def check(c: TestClient) -> None:
     qotd_shape(c)
     qotd_answer_and_crowd(c)
     late_and_grace(c)
+    daily_never_retired()
     like_drill(c)
     templates_drill(c)
     module_minutes(c)

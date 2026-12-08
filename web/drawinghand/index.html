@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<title>Explain · SAT Freshman</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<script src="/assets/head.js"></script>
+<script>
+  (() => { const t = new URLSearchParams(location.search).get('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="stylesheet" href="/assets/runner.css">
+<style>
+  /* Explain (beta) demo: a skill, then a question type, then one question to try Explain on */
+  body { background: var(--page); }
+  .xd-bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 16px; min-height: 60px;
+    padding: 10px var(--gutter); background: var(--page); }
+  .xd-bar.stuck { box-shadow: var(--shadow-scroll); }
+  .xd-mark { display: inline-flex; flex: none; }
+  .xd-mark img { width: 26px; height: 26px; display: block; }
+  .xd-crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; font: 600 15px var(--font); color: var(--ink-strong); }
+  .xd-crumbs a { color: var(--soft); text-decoration: none; border-radius: 6px; }
+  .xd-crumbs a:hover { color: var(--ink); }
+  .xd-crumbs a:focus-visible { box-shadow: var(--ring); outline: none; }
+  .xd-crumbs .sep { color: var(--faint); font-weight: 400; }
+  .xd-acts { display: flex; gap: 20px; align-items: center; margin-left: auto; }
+  .xd-acts[hidden] { display: none; }
+
+  .xd-wrap { max-width: 1000px; margin: 0 auto; padding: 20px var(--gutter) 96px; }
+  .xd-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 32px 40px; align-items: start; }
+  .xd-group h2 { margin: 0 0 6px; padding: 0 12px; font: 600 14px var(--font); color: var(--soft); }
+  .xd-list { list-style: none; margin: 0; padding: 0; }
+  .xd-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 52px; padding: 8px 12px; border: 0;
+    border-radius: 10px; background: none; color: var(--ink); font: 500 15.5px var(--font); text-align: left; text-decoration: none; cursor: pointer; }
+  .xd-list li + li { border-top: 1px solid var(--line); }
+  .xd-row:hover { background: var(--tile-2); }
+  .xd-row:focus-visible { box-shadow: var(--ring); outline: none; }
+  .xd-row .glyph { width: 22px; height: 22px; flex: none; color: var(--ink-2); }
+  .xd-row .nm { flex: 1; min-width: 0; }
+  .xd-row .n { color: var(--soft); font: 500 13px var(--font); font-variant-numeric: tabular-nums; }
+  .xd-row .ab { display: block; margin-top: 2px; overflow: hidden; color: var(--soft); font: 400 13.5px/1.4 var(--font); white-space: nowrap; text-overflow: ellipsis; }
+  .xd-row .chev { width: 16px; height: 16px; flex: none; color: var(--faint); }
+  .xd-row .tag { flex: none; padding: 2px 8px; border-radius: 6px; background: var(--wash); color: var(--amber-700); font: 600 12px var(--font); }
+  .xd-types { max-width: 680px; margin: 0 auto; }
+  .xd-types .xd-row { min-height: 60px; }
+
+  .xd-q .rn-col { padding-top: 8px; }
+  .xd-go { margin-top: 16px; }
+  .xd-err { max-width: 560px; margin: 64px auto; padding: 0 var(--gutter); color: var(--soft); font: 500 15px var(--font); }
+  @media (max-width: 759px) { .xd-bar { gap: 10px; } .xd-acts .xd-step { display: none; } }
+</style>
+</head>
+<body>
+<header class="xd-bar" id="bar">
+  <a class="xd-mark" href="?" aria-label="All skills" id="home"><img src="/assets/mark.svg" alt=""></a>
+  <nav class="xd-crumbs" id="crumbs" aria-label="Where you are"></nav>
+  <div class="xd-acts" id="acts" hidden>
+    <button type="button" class="quiet xd-step" id="prev">Previous type</button>
+    <button type="button" class="quiet xd-step" id="next">Next type</button>
+    <button type="button" class="btn sm" id="fresh">New numbers</button>
+  </div>
+</header>
+<main id="view"></main>
+<script src="/assets/ui.js"></script>
+<script src="/assets/kit.js"></script>
+<script src="/assets/question.js"></script>
+<script>
+(() => {
+  'use strict';
+  const h = UI.h, $ = id => document.getElementById(id);
+  const view = $('view');
+  const NAME = Object.fromEntries(UI.TOPICS.map(t => [t.slug, t]));
+  let skills = null;                                   // [{topic, types: [{template, name}]}]
+  let voices = {};                                     // template -> its seed-1 voice lines (voice/index.json)
+  const voiced = t => !!voices[t];
+  const tag = on => on ? h('span', { class: 'tag', text: 'Voice' }) : null;
+
+  const get = path => fetch('/api/explain/demo' + path, { headers: { 'X-Admin': sessionStorage.getItem('satf.admin') || '' } })
+    .then(async r => {
+      if (r.ok) return r.json();
+      if (r.status === 404 || r.status === 403) throw new Error('The demo is off on this server. Start it with SATF_EXPLAIN_DEMO=1.');
+      let d = null; try { d = await r.json(); } catch (_) {}
+      throw new Error((d && typeof d.detail === 'string' && d.detail) || `Something went wrong (HTTP ${r.status}).`);
+    });
+  const chev = () => { const t = document.createElement('template');
+    t.innerHTML = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return t.content.firstChild; };
+  const state = () => { const p = new URLSearchParams(location.search); return { skill: p.get('skill'), type: p.get('type'), seed: +p.get('seed') || 1 }; };
+  function go(s, replace) {
+    const p = new URLSearchParams();
+    if (s.skill) p.set('skill', s.skill);
+    if (s.type) p.set('type', s.type);
+    if (s.type && s.seed && s.seed !== 1) p.set('seed', s.seed);
+    const t = new URLSearchParams(location.search).get('theme');
+    if (t) p.set('theme', t);
+    history[replace ? 'replaceState' : 'pushState'](null, '', '?' + p);
+    render();
+  }
+  const link = (text, s) => h('a', { href: '?' + new URLSearchParams(Object.entries(s).filter(([, v]) => v)), text,
+    onclick: e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(s); } });
+
+  function crumbs(s) {
+    const parts = [s.skill ? link('Math', {}) : h('span', { text: 'Math' })];
+    if (s.skill) parts.push(s.type ? link(NAME[s.skill].short, { skill: s.skill }) : h('span', { text: NAME[s.skill].short }));
+    if (s.type) {
+      const t = skills.find(x => x.topic === s.skill).types.find(x => x.template === s.type);
+      parts.push(h('span', { text: t ? t.name : s.type }));
+    }
+    $('crumbs').replaceChildren(...parts.flatMap((p, i) => i ? [h('span', { class: 'sep', 'aria-hidden': 'true', text: '/' }), p] : [p]));
+  }
+
+  function skillList() {
+    const groups = UI.DOMAINS.map(([domain, short]) => ({ short, items: skills.filter(x => NAME[x.topic].domain === domain) }));
+    return h('div', { class: 'xd-wrap' }, h('div', { class: 'xd-cols' }, groups.map(g => h('section', { class: 'xd-group' },
+      h('h2', { text: g.short }),
+      h('ul', { class: 'xd-list' }, g.items.map(x => h('li', {}, h('a', { class: 'xd-row', href: `?skill=${x.topic}`,
+        onclick: e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go({ skill: x.topic }); } },
+        UI.glyph(x.topic), h('span', { class: 'nm', text: NAME[x.topic].short }), tag(x.types.some(t => voiced(t.template))),
+        h('span', { class: 'n', text: `${x.types.length} types` }), chev()))))))));
+  }
+  function typeList(skill) {
+    const sk = skills.find(x => x.topic === skill);
+    return h('div', { class: 'xd-wrap' }, h('ul', { class: 'xd-list xd-types' }, sk.types.map(t => h('li', {},
+      h('a', { class: 'xd-row', href: `?skill=${skill}&type=${encodeURIComponent(t.template)}`,
+        onclick: e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go({ skill, type: t.template }); } },
+        h('span', { class: 'nm' }, t.name, t.about && t.about.toLowerCase() !== t.name.toLowerCase() ? h('span', { class: 'ab', text: t.about }) : null), tag(voiced(t.template)), chev())))));
+  }
+
+  let token = 0;
+  async function question(s) {
+    const mine = ++token;
+    const host = h('div', { class: 'rn-q' });
+    const page = h('div', { class: 'xd-q rn rn-practice' }, h('div', { class: 'rn-body' }, h('div', { class: 'rn-col' }, h('div', { class: 'rn-qarea' }, host))));
+    view.replaceChildren(page);
+    let d;
+    try { d = await get(`/${encodeURIComponent(s.type)}/${s.seed}`); }
+    catch (e) { if (mine === token) view.replaceChildren(h('p', { class: 'xd-err', text: e.message })); return; }
+    if (mine !== token) return;
+    const q = Object.assign(d.question, { topic_name: NAME[s.skill].short });
+    const norm = v => String(v ?? '').replace(/\s+/g, '').replace(/−/g, '-').replace(/^\./, '0.');
+    UI.workspace(host, q, {
+      mode: 'practice', feedback: 'instant', toolbar: false, head: false, autofocus: false, explain: false,
+      onCheck: a => Object.assign({ given: a, correct: q.type === 'mcq' ? a === d.fb.answer_index
+        : (d.fb.accepted || [d.fb.answer]).map(norm).includes(norm(a)) }, d.fb),
+    });
+    // this page's own button: the in-app Explain is not on for students yet
+    const go = h('button', { type: 'button', class: 'pill sm', text: 'Explain', onclick: () => {
+      const voice = s.seed === 1 ? voices[s.type] || null : null;    // the voice reads the seed-1 steps only
+      UI.need('explain').then(() => { UI.explain.play(host.querySelector('.ws'), q, () => get(`/${encodeURIComponent(s.type)}/${s.seed}/steps`), { voice }); })
+        .catch(e => UI.toast && UI.toast((e && e.message) || 'Explain did not open. Try again.'));
+    } });
+    host.after(h('div', { class: 'xd-go' }, go));
+  }
+
+  function render() {
+    if (UI.explain) UI.explain.stop();
+    const s = state();
+    if (s.skill && !skills.some(x => x.topic === s.skill)) return go({}, true);
+    if (s.type && !skills.find(x => x.topic === s.skill).types.some(t => t.template === s.type)) return go({ skill: s.skill }, true);
+    crumbs(s);
+    $('acts').hidden = !s.type;
+    document.title = `${s.type ? $('crumbs').lastChild.textContent : s.skill ? NAME[s.skill].short : 'Explain'} · SAT Freshman`;
+    if (s.type) return question(s);
+    token++;
+    view.replaceChildren(s.skill ? typeList(s.skill) : skillList());
+    scrollTo(0, 0);
+  }
+  function step(by) {
+    const s = state(), all = skills.flatMap(x => x.types.map(t => ({ skill: x.topic, type: t.template })));
+    const i = all.findIndex(x => x.type === s.type);
+    go(all[(i + by + all.length) % all.length]);
+  }
+  $('prev').onclick = () => step(-1);
+  $('next').onclick = () => step(1);
+  $('fresh').onclick = () => { const s = state(); go({ ...s, seed: 2 + Math.floor(Math.random() * 99998) }); };
+  $('home').onclick = e => { e.preventDefault(); go({}); };
+  addEventListener('popstate', render);
+  addEventListener('scroll', () => $('bar').classList.toggle('stuck', scrollY > 2), { passive: true });
+
+  const voiceList = fetch('/drawinghand/voice/index.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  Promise.all([get(''), voiceList]).then(([d, v]) => { skills = d.skills; voices = v || {}; render(); })
+    .catch(e => view.replaceChildren(h('p', { class: 'xd-err', text: e.message })));
+})();
+</script>
+</body>
+</html>

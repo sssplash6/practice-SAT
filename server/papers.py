@@ -98,10 +98,15 @@ def _build(salt: str, subject: str = "math") -> dict:
     section = {"subject": subject}
     # an R&W slot names its skill (blueprint.slots), so its pool is the skill's templates
     pools = blueprint.by_domain() if subject == "math" else practice.catalogue()["by_topic"]
+    avoid = blueprint.Avoid()
     for form in FORMS:
+        # a Math module 2's slots hold none of module 1's template families or stems; an R&W one none of
+        # module 1's grammar rules (api_tests.m2_avoid)
         cards = blueprint.fill(blueprint.slots(form, blueprint.module_of(form), subject), pools, b,
-                               blueprint.abilities(), log=lambda *_: None, order="shuffle")
+                               blueprint.abilities(), log=lambda *_: None, order="shuffle", avoid=avoid)
         section[form] = [[c.key, c.item.difficulty, c.item.fmt] for c in cards]
+        if form == "module1":
+            avoid = blueprint.Avoid.of_cards(cards) if subject == "math" else blueprint.rw_avoid(c.key for c in cards)
     return {"sections": [section]}
 
 
@@ -509,6 +514,7 @@ def _crowd(p: dict) -> dict:
 
 def _designed(template: str, tier: str, fmt: str, q: dict | None) -> list[str]:
     """The misconceptions a slot's options are built to catch (labels only)."""
+    template = practice.replaced(template)      # meeting 2026-12-08: REPLACED: the slot now serves the sibling
     if q is None:
         for seed in range(12):
             try:

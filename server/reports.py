@@ -15,7 +15,7 @@ item is regenerated from (template, seed) and re-derived by the bank's
 independent solver, the stored answer is re-marked under today's rules, and
 the pick is compared with how students who are strong in the skill answer
 (pick_rate). Inside a live sitting nothing is checked until it ends. The rest
-goes to a person at /admin/reports/, behind SATF_ADMIN_TOKEN.
+goes to a person at /admin/reports/, behind the reports right (server/rights.py).
 
 Hooks for other sections: shell() and feed() (the shell and the inbox),
 removed() and quarantined() (scoring and serving skip bad items),
@@ -33,6 +33,7 @@ import os
 import pathlib
 import re
 import shutil
+import time
 from typing import Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
@@ -568,6 +569,8 @@ def _context(learner: str, kind: str, body: ReportIn, tz: int) -> tuple[dict, di
         if not (body.word or q):
             raise HTTPException(422, "say which word")
         ctx["word"] = body.word
+    elif kind == "page" and body.word:
+        ctx["word"] = body.word          # a word report sent as page feedback keeps its word (report 4)
     elif kind == "question" and q is None:
         raise HTTPException(422, "say which question: session and question_id, the day, or template and seed")
     elif kind == "sitting":
@@ -1159,12 +1162,29 @@ def feed(learner: str, since: str | None = None, limit: int = 50) -> list[dict]:
 
 # ------------------------------------------------------------------ admin (§10)
 
-def admin(x_admin: str | None = Header(default=None)) -> None:
+def admin(request: Request, x_admin: str | None = Header(default=None)) -> None:
+    """The owner token check (rights.resolve uses it for X-Admin; api_explain's demo calls it). Wrong tokens are counted per address:
+    after 20 in 10 minutes every request from it is 429 until they age out, the right token too, so a guesser
+    cannot tell a hit. In memory, per worker (4 on prod): the token's own length is the real defence."""
     want = os.environ.get("SATF_ADMIN_TOKEN")
     if not want:
         raise HTTPException(404, "Not Found")
+    from . import account
+    ip = account._ip(request)
+    tries = [t for t in account._limits.get(("admin-token", ip), []) if time.monotonic() - t < 600]
+    if len(tries) >= 20:
+        raise HTTPException(429, "too many wrong admin tokens; wait ten minutes")
     if not x_admin or not hmac.compare_digest(x_admin.encode(), want.encode()):
+        account._limit("admin-token", ip, 20, 600)
         raise HTTPException(403, "wrong admin token")
+
+
+def _reports_right():
+    from .rights import need
+    return Depends(need("reports"))
+
+
+REPORTS = _reports_right()      # every /api/admin route here needs the reports right (server/rights.py)
 
 
 def _rank(r, ctx: dict, chk: dict) -> int | None:
@@ -1209,7 +1229,7 @@ def _full(r) -> dict:
             "session": r["session"], "word": r["word"], "paper": r["paper"]}
 
 
-@router.get("/api/admin/reports", dependencies=[Depends(admin)])
+@router.get("/api/admin/reports", dependencies=[REPORTS])
 def admin_list(status: str | None = None, category: str | None = None, kind: str | None = None,
                template: str | None = None, before: int | None = None, limit: int = 50) -> dict:
     """Newest first, children under their parents; `flagged` is every open
@@ -1264,12 +1284,12 @@ def question(template: str, seed: int) -> dict:
             "source_id": item.source_id}
 
 
-@router.get("/api/admin/question", dependencies=[Depends(admin)])
+@router.get("/api/admin/question", dependencies=[REPORTS])
 def admin_question(t: str, s: int) -> dict:
     return question(t, s)
 
 
-@router.get("/api/admin/reports/{rid}", dependencies=[Depends(admin)])
+@router.get("/api/admin/reports/{rid}", dependencies=[REPORTS])
 def admin_detail(rid: int) -> dict:
     r = db.one("SELECT * FROM reports WHERE id=?", rid)
     if r is None:
@@ -1346,12 +1366,12 @@ def resolve(rid: int, body: AdminPut) -> dict:
     return out
 
 
-@router.put("/api/admin/reports/{rid}", dependencies=[Depends(admin)])
+@router.put("/api/admin/reports/{rid}", dependencies=[REPORTS])
 def admin_put(rid: int, body: AdminPut) -> dict:
     return resolve(rid, body)
 
 
-@router.get("/api/admin/files/{rid}/{name}", dependencies=[Depends(admin)])
+@router.get("/api/admin/files/{rid}/{name}", dependencies=[REPORTS])
 def admin_file(rid: int, name: str):
     if not FILE_OK.match(name):
         raise HTTPException(404, "no such file")
@@ -1369,13 +1389,13 @@ class Quarantine(BaseModel):
     note: str = Field("", max_length=300)
 
 
-@router.get("/api/admin/quarantine", dependencies=[Depends(admin)])
+@router.get("/api/admin/quarantine", dependencies=[REPORTS])
 def admin_quarantine() -> list[dict]:
     return [dict(r) | {"whole": r["seed"] == -1}
             for r in db.rows("SELECT * FROM quarantine ORDER BY released IS NOT NULL, at DESC LIMIT 200")]
 
 
-@router.post("/api/admin/quarantine", dependencies=[Depends(admin)])
+@router.post("/api/admin/quarantine", dependencies=[REPORTS])
 def admin_stop(body: Quarantine) -> dict:
     """Stop serving: this seed, or every seed of the template."""
     from satbank.registry import templates
@@ -1385,12 +1405,12 @@ def admin_stop(body: Quarantine) -> dict:
     return {"ok": True, "quarantined": quarantined(body.template, body.seed)}
 
 
-@router.post("/api/admin/quarantine/release", dependencies=[Depends(admin)])
+@router.post("/api/admin/quarantine/release", dependencies=[REPORTS])
 def admin_release(body: Quarantine) -> dict:
     return {"released": release(body.template, None if body.seed in (None, -1) else body.seed)}
 
 
-@router.get("/api/admin/labels", dependencies=[Depends(admin)])
+@router.get("/api/admin/labels", dependencies=[REPORTS])
 def admin_labels(min_learners: int = 20, rate: float = 0.15) -> list[dict]:
     """V6's Labels view: per (template, norm), the learners who fell for it,
     and how many said the label is wrong (a label report, or a "Not what I
@@ -1416,13 +1436,13 @@ def admin_labels(min_learners: int = 20, rate: float = 0.15) -> list[dict]:
     return sorted(out, key=lambda x: (-x["flagged"], -x["rate"], -x["disputed"]))[:200]
 
 
-@router.get("/api/admin/cb_unknown", dependencies=[Depends(admin)])
+@router.get("/api/admin/cb_unknown", dependencies=[REPORTS])
 def admin_cb_unknown() -> list[dict]:
     """U2: the College Board ids students typed that the bank doesn't know."""
     return [dict(r) for r in db.rows("SELECT * FROM cb_unknown ORDER BY n DESC, last DESC LIMIT 50")]
 
 
-@router.get("/api/admin/words/suppressed", dependencies=[Depends(admin)])
+@router.get("/api/admin/words/suppressed", dependencies=[REPORTS])
 def admin_suppressed() -> list[dict]:
     """W18's suppress queue: word distractors the crowd guard pulled."""
     return [dict(r) for r in db.rows("SELECT * FROM word_suppress ORDER BY at DESC LIMIT 200")]
@@ -1433,6 +1453,6 @@ class Unsuppress(BaseModel):
     word: str = Field(max_length=80)
 
 
-@router.post("/api/admin/words/unsuppress", dependencies=[Depends(admin)])
+@router.post("/api/admin/words/unsuppress", dependencies=[REPORTS])
 def admin_unsuppress(body: Unsuppress) -> dict:
     return {"removed": db.run("DELETE FROM word_suppress WHERE frame=? AND word=?", body.frame, body.word).rowcount}

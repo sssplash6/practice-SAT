@@ -1241,10 +1241,13 @@ def spot(body: Spot, x_learner: str | None = Header(default=None)) -> dict:
     t = _trap(learner, body.trap_id)
     if t["closed"] or t["norm"] in progress.UNNAMED:
         raise HTTPException(409, "this mistake has no fresh version with that option")
+    # meeting 2026-12-08: REPLACED. A spot question is a new one: a trap opened on a retired parent is spotted
+    # on its corrected sibling (409 below when the sibling no longer offers that option)
+    serve = practice.replaced(t["template"])
     seen = {r["seed"] for r in db.rows("SELECT seed FROM practice_seen WHERE learner=? AND template=?",
-                                       learner, t["template"])}
+                                       learner, serve)}
     seen.update(r["seed"] for r in db.rows("SELECT seed FROM attempts WHERE learner=? AND template=?",
-                                           learner, t["template"]))
+                                           learner, serve))
     cursor = (max(seen) + 1) if seen else 0
     found = None
     # a seed offering this exact misconception is rare for some templates (well under
@@ -1252,9 +1255,9 @@ def spot(body: Spot, x_learner: str | None = Header(default=None)) -> dict:
     # 2000 tries is still well under half a second (question generation is cheap) and
     # makes the miss rate negligible rather than roughly even
     for seed in range(cursor, cursor + 2000):
-        if seed in seen or deps._protected(learner, t["template"], seed):
+        if seed in seen or deps._protected(learner, serve, seed):
             continue
-        q = _card(t["template"], seed)
+        q = _card(serve, seed)
         if (q and q["type"] == "mcq" and t["norm"] in
                 {progress.norm(r) for r in q.get("reasons") or [] if r}):
             found = q
@@ -1266,7 +1269,7 @@ def spot(body: Spot, x_learner: str | None = Header(default=None)) -> dict:
         db.run("INSERT INTO sessions(id,kind,learner,started,questions,answers,cfg) VALUES (?,?,?,?,?,'{}',?)",
                sid, "spot", learner, now(), json.dumps([found]), json.dumps({"trap_id": t["id"]}))
         db.run("INSERT OR IGNORE INTO practice_seen(learner,template,seed,stem,at) VALUES (?,?,?,?,?)",
-               learner, t["template"], seed, drill._hash_of(found), now())
+               learner, serve, seed, drill._hash_of(found), now())
     return {"id": sid, "question": public(found), "prompt": review.trap_label(t)}
 
 

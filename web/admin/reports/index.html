@@ -15,6 +15,7 @@
 <link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="/assets/ui.css">
+<link rel="stylesheet" href="/admin/admin.css">
 <style>
   /* Shell §10, U3, V6, W18, U2: the reports inbox behind SATF_ADMIN_TOKEN. The token is
      asked once and kept in sessionStorage; every call sends it as X-Admin. */
@@ -80,6 +81,7 @@
 
 <script src="/assets/ui.js"></script>
 <script src="/assets/kit.js"></script>
+<script src="/admin/admin.js"></script>
 <script>
 (() => {
   'use strict';
@@ -109,12 +111,15 @@
   const n = (k, word) => `${UI.num(k)} ${word}${k === 1 ? '' : 's'}`;
 
   class Off extends Error {}
+  // the owner token or the signed-in admin (AD.headers); this page needs the reports right
   async function A(path, o = {}) {
+    const token = !!tok.get();
     const r = await fetch('/api/admin' + path, { method: o.method || 'GET',
-      headers: { 'X-Admin': tok.get(), 'content-type': 'application/json' },
+      headers: await AD.headers({ 'content-type': 'application/json' }),
       body: o.body === undefined ? undefined : JSON.stringify(o.body) });
     if (r.status === 404 && /^\/reports(\?|$)/.test(path)) throw new Off('off');
-    if (r.status === 403) { tok.set(''); gate('That token isn’t right.'); throw new Error('wrong admin token'); }
+    if (r.status === 403 && token) { tok.set(''); gate('That token isn’t right.'); throw new Error('wrong admin token'); }
+    if (r.status === 403) { refused(); throw new Error('wrong admin token'); }
     let data = null;
     try { data = await r.json(); } catch (_) {}
     if (!r.ok) {
@@ -126,10 +131,12 @@
   const errBox = (host, e, retry) => UI.cardError ? UI.cardError(host, retry, e.message) : host.replaceChildren(h('p', { class: 'field-err', text: e.message }));
 
   /* ------------------------------------------------------------ the token, asked once */
+  const bar = () => { const main = root.closest('main'), old = main.querySelector(':scope > .adm-bar'); if (old) old.replaceWith(AD.nav()); else main.prepend(AD.nav()); };
   function gate(msg) {
+    bar();
     const f = h('input', { class: 'field', type: 'password', autocomplete: 'current-password', 'aria-label': 'Admin token', placeholder: 'SATF_ADMIN_TOKEN' });
     const err = h('p', { class: 'field-err', role: 'alert', hidden: !msg, text: msg || '' });
-    const go = () => { if (!f.value.trim()) return; tok.set(f.value.trim()); start(); };
+    const go = () => { if (!f.value.trim()) return; tok.set(f.value.trim()); signedIn = null; AD.forget(); start(); };
     f.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
     root.replaceChildren(h('div', { class: 'ad-head' }, h('h1', { text: 'Reports' })),
       h('div', { class: 'ad-gate' }, h('label', { class: 'label', text: 'Admin token' }), h('div', { class: 'ad-row' }, f, btn('Open', go, 'pill sm')), err,
@@ -143,8 +150,24 @@
   let listState = { status: '', category: '', kind: '', template: '' };
   const panels = {};
 
+  // who is asking: the token, else a signed-in admin (GET /api/admin/me); without the reports right, a plain message
+  let signedIn = null;
+  async function refused() {
+    signedIn = null;
+    AD.forget();
+    try { await AD.who(); } catch (_) { return gate(''); }
+    bar();
+    AD.noAccess(root, 'Reports', () => gate(''));
+  }
   async function start() {
-    if (!tok.get()) return gate();
+    bar();
+    if (!tok.get()) {
+      if (!signedIn) {
+        try { signedIn = await AD.who(); } catch (_) { return gate(); }
+      }
+      bar();
+      if (!AD.can('reports')) return AD.noAccess(root, 'Reports', () => gate(''));
+    }
     root.replaceChildren(h('div', { class: 'ad-head' }, h('h1', { text: 'Reports' })), h('div', {}, UI.skel(null, 'table:6')));
     try { meta = await A('/reports?limit=1'); }
     catch (e) {
@@ -158,8 +181,7 @@
     }
     const head = h('div', { class: 'ad-head' },
       h('div', { class: 'grow' }, h('h1', { text: 'Reports' }),
-        h('p', { class: 'meta', text: `Mail: ${meta.mail || 'outbox'} · new-report notices ${meta.reports_to ? 'on (SATF_REPORTS_TO)' : 'off: SATF_REPORTS_TO is unset'}` })),
-      btn('Forget the token', () => { tok.set(''); gate(); }, 'quiet'));
+        h('p', { class: 'meta', text: `Mail: ${meta.mail || 'outbox'} · new-report notices ${meta.reports_to ? 'on (SATF_REPORTS_TO)' : 'off: SATF_REPORTS_TO is unset'}` })));
     const counts = meta.counts || {};
     const stats = h('div', { class: 'stats' }, ...Object.entries(meta.statuses).map(([k, label]) =>
       h('button', { type: 'button', class: 'stat', onclick: () => { listState.status = k; tabsApi.set('reports'); if (reportsView.seg) reportsView.seg.set(k, true); loadList(); } },
@@ -307,7 +329,7 @@
   async function fileEl(f) {
     const cap = h('figcaption', { text: `${f.name} · ${bytes(f.size)}` });
     try {
-      const r = await fetch(f.url, { headers: { 'X-Admin': tok.get() } });
+      const r = await fetch(f.url, { headers: await AD.headers() });
       if (!r.ok) throw new Error(r.status);
       const url = URL.createObjectURL(await r.blob());
       const media = f.type.startsWith('video/') ? h('video', { src: url, controls: true, preload: 'metadata' }) : h('img', { src: url, alt: f.name });

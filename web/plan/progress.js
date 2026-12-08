@@ -91,7 +91,7 @@
     // this subject's tests only (a full SAT's aim is a total, not on this scale)
     const aims = d.days.filter(x => x.kind === 'test').map(x => { const tk = x.tasks.find(k => k.kind === 'test' && (k.subject || 'math') === s); return tk && tk.aim ? { day: x.date, value: Math.round(tk.aim / 10) * 10, beaten: tk.result && tk.result.verdict === 'beat' } : null; }).filter(Boolean);
     const proj = pick(d.projection);
-    const tgt = d.target ? Math.min(d.target, 780) : null;          // a section without a target draws none
+    const tgt = d.target ? Math.min(d.target, 800) : null;          // a section without a target draws none
     const begun = d.start !== null && d.start !== undefined;
     // the y-axis spans the plan's own range, not 200-800
     const lows = [...(tgt ? [tgt] : []), ...(begun ? [d.start] : []), ...sits.map(x => x.low).filter(v => v > 0), ...aims.map(x => x.value)];

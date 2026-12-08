@@ -454,8 +454,10 @@ def orders() -> None:
     class Poison(dict):
         def get(self, *_):
             raise AssertionError("the Test-day key read exposure")
+    # draws scale with the pool: a template misses n draws with odds (1 - 1/len)^n, so 25 per template
+    # leaves about e^-25 per template (200 fixed draws left ~6 of a 79-template pool never first)
     firsts = {sorted(pool, key=blueprint.order_key("shuffle", {}, f"s5-shuffle-{s}", Poison()))[0]
-              for s in range(200)}
+              for s in range(25 * len(pool))}
     assert firsts == set(pool), f"{len(set(pool) - firsts)} of {len(pool)} never ranked first"
     print("ok  S5 X2: Training brings the least-met type, the Test-day key is fair and blind to exposure")
 
@@ -520,7 +522,9 @@ def papers_check(c) -> None:
     ma, mb = live(sa), live(sb)
     assert [(x["key"], x["difficulty"], x["type"]) for x in ma] == [(x["key"], x["difficulty"], x["type"]) for x in mb]
     assert sum(x["seed"] != y["seed"] for x, y in zip(ma, mb)) >= 20
-    assert [s[0] for s in q["sections"][0]["module1"]] == [x["key"] for x in ma], "slots follow the paper"
+    # a slot whose template was later replaced by a corrected sibling (meeting 2026-12-07 task 5) serves the sibling
+    assert [s[0] for s in q["sections"][0]["module1"]] == [practice.parent_of(x["key"]) or x["key"] for x in ma], \
+        [(s[0], x["key"]) for s, x in zip(q["sections"][0]["module1"], ma) if s[0] != (practice.parent_of(x["key"]) or x["key"])]
     g = ok(c.get(f"/api/session/{sa}", headers=H(a)))
     assert g["paper"] == 1 and g["section"].startswith("Paper #1 · Math · Module 1 of 2") and not leaks(g)
 

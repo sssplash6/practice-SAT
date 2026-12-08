@@ -19,6 +19,7 @@ import statistics
 import sys
 import threading
 import time
+import zlib
 from collections import Counter, defaultdict
 
 from fastapi import HTTPException
@@ -204,6 +205,7 @@ def _daily_slots(day: dt.date) -> list[list]:
              for i, (domain, tier) in enumerate(zip(domains, challenge.LADDER))]
     shapes = _supply_shapes("daily")
     b = practice.Builder("contest:daily:" + day.isoformat(), set(), set(), dedupe="question")
+    b.variants = False    # contests share slots and re-offer named traps: no scenario variants (2026-12-07)
     cards = blueprint.fill(slots, blueprint.by_domain(), b, shapes, log=lambda *_: None)
     if len(cards) != 10 or any(card.key not in pool("daily", card.item.difficulty) for card in cards):
         raise HTTPException(409, "daily twin supply is too small")
@@ -269,15 +271,18 @@ def trap_families() -> dict:
             if not any(t == tier for t, _ in info["kinds"]):
                 continue
             matched = set()
+            # meeting 2026-12-08: REPLACED. A slot named by a retired parent serves its sibling (_pinned), and
+            # twin_questions keeps only a card offering the family: survey what the slot serves, not the parent
+            serves = practice.replaced(name)
             for seed in range(18):
                 try:
-                    item = practice.generate(name, seed)
+                    item = practice.generate(serves, seed)
                 except Exception:
                     continue
                 if item.difficulty != tier:
                     continue
                 reasons = list(item.reasons) + [mistake[0] for mistake in
-                                                 practice.spr_reasons(name, seed, item)]
+                                                 practice.spr_reasons(serves, seed, item)]
                 matched.update(_habit_id(progress.norm(reason)) for reason in reasons if reason)
             for fid in matched & found.keys():
                 found[fid]["tiers"][tier].add(name)
@@ -363,15 +368,37 @@ def _trap_slots(week: str, theme: dict, floor: int) -> list[list]:
     return chosen
 
 
-def _module_slots(form: str, module: int, salt: str) -> list[list]:
+def _module_slots(form: str, module: int, salt: str, avoid=()) -> list[list]:
     b = practice.Builder("contest:" + salt, set(), set(), dedupe="question")
+    b.variants = False    # contests share slots and re-offer named traps: no scenario variants (2026-12-07)
     kind = "final" if salt.startswith("final-") else "weekly"
     cards = blueprint.fill(blueprint.slots(form, module), blueprint.by_domain(), b,
-                           _supply_shapes(kind), log=lambda *_: None)
+                           _supply_shapes(kind), log=lambda *_: None, avoid=avoid)
     if len(cards) != blueprint.MODULE_SIZE or any(card.key not in pool(kind, card.item.difficulty)
                                                   for card in cards):
         raise HTTPException(409, "module twin supply is too small")
     return [[c.key, c.item.difficulty, c.item.fmt] for c in cards]
+
+
+def _slots_avoid(slots: list[list], seeds: int = 12) -> blueprint.Avoid:
+    """A module 1 slot list as what its module 2 must not repeat: its templates' families, and the
+    masked stems a few seeds of each show (every entrant has their own seed)."""
+    looks = set()
+    for template, *_ in slots:
+        for seed in range(seeds):
+            try:
+                looks.add(blueprint.look(practice.generate(template, seed).stem))
+            except Exception:
+                continue
+    return blueprint.Avoid([s[0] for s in slots], looks)
+
+
+def final_slots(cid: str) -> tuple[list[list], dict[str, list[list]]]:
+    """The Season Final's module 1 slots and each route's module 2 slots, none of module 1's families
+    or stems in module 2 (the same wording with new numbers reads as the same question)."""
+    m1 = _module_slots("module1", 1, cid)
+    avoid = _slots_avoid(m1)
+    return m1, {route: _module_slots("module2_" + route, 2, cid + route, avoid) for route in ("lower", "upper")}
 
 
 # ------------------------------------------------------------------ Reading and Writing
@@ -548,13 +575,13 @@ def _ensure_unlocked(at: dt.datetime | None = None, tz: int = 0) -> list[dict]:
         if db.one("SELECT 1 FROM contests WHERE id=?", cid):
             continue
         extra = {"sat_date": final_date} if final_date else {}
-        if final_date:
-            extra["slots_m2"] = {route: _module_slots("module2_" + route, 2, cid + route)
-                                 for route in ("lower", "upper")}
         # One module a weekend, the subjects taking turns (odd ISO weeks R&W): two each weekend would double
         # the sitting and split a small field. The Season Final stays the routed Math section.
         rw = not final_date and first.isocalendar().week % 2 == 1
-        slots = _rw_module_slots(cid) if rw else _module_slots("module1", 1, cid)
+        if final_date:
+            slots, extra["slots_m2"] = final_slots(cid)
+        else:
+            slots = _rw_module_slots(cid) if rw else _module_slots("module1", 1, cid)
         _insert(cid, kind, "Season Final" if final_date else "Weekly Module",
                 dt.datetime.combine(weekend, dt.time(), dt.timezone.utc),
                 dt.datetime.combine(weekend + dt.timedelta(days=2), dt.time(12), dt.timezone.utc),
@@ -592,11 +619,35 @@ def contest(cid: str, tz: int = 0):
     return row
 
 
+AVOID_SKIPS = 40       # seeds passed over for repeating module 1's stem before a repeat is served (never a 409)
+
+
+def _pinned(cid: str, slot: int, key: str) -> str:
+    """The template a contest slot serves, the same for every entrant: a REPLACED parent's sibling, and a
+    VARIANTS parent's variant chosen once per contest and slot by share (satbank/serving.py), where the
+    Builder would choose per learner."""
+    from satbank import serving
+    for _ in range(4):
+        options = serving.VARIANTS.get(key) if practice.VARIANTS_ON else None
+        if options:
+            roll = (zlib.crc32(f"{cid}:{slot}:{key}".encode()) % 10_000) / 10_000
+            pick = next((v for v, share in options if (roll := roll - share) < 0), None)
+            if pick:
+                key = pick
+                continue
+        if key not in serving.REPLACED:
+            break
+        key = serving.REPLACED[key]
+    return key
+
+
 def twin_questions(learner: str, cid: str, slots: list[list], start_slot: int = 1,
-                   family: str | None = None) -> list[dict]:
-    """Same types and order for everyone, with a unique rendered item per slot."""
+                   family: str | None = None, avoid: blueprint.Avoid | None = None) -> list[dict]:
+    """Same types and order for everyone, with a unique rendered item per slot. avoid (the Final's
+    module 2): a seed whose stem or question this sitting's module 1 showed is passed over."""
     seen, _ = db.seen_for(learner)
     b = practice.Builder(learner, seen, set(), dedupe="question")
+    b.variants = False    # contests share slots and re-offer named traps: no scenario variants (2026-12-07)
     out = []
     rw_seen, mine = None, set()
     for i, (key, tier, fmt) in enumerate(slots, start_slot):
@@ -617,22 +668,34 @@ def twin_questions(learner: str, cid: str, slots: list[list], start_slot: int = 
         used = {r["qhash"] for r in db.rows("SELECT qhash FROM contest_items WHERE contest=? AND slot=?",
                                              cid, i)}
         card = None
+        serve = _pinned(cid, i, key)          # every entrant gets the same template, sibling or not
+        skipped = 0
         for _ in range(120):
-            candidate = blueprint.draw_matching(b, key, tier, fmt, tries=20)
+            candidate = blueprint.draw_matching(b, serve, tier, fmt, tries=20)
             if candidate is None:
-                if key in b.spent:
+                if serve in b.spent:
                     break
+                continue
+            if candidate.key != serve:        # the Builder chose a variant for this learner: the contest's pin wins
+                b.keep(candidate)
                 continue
             if family and not any(_habit_id(norm) == family for norm in
                                   progress.offered_of(practice.to_question(candidate, i))):
+                b.keep(candidate)
+                continue
+            # a slot of module 1's family (a Final built before final_slots) keeps its template: same for all
+            if avoid and not avoid.clash(key) and avoid.hits(candidate) and skipped < AVOID_SKIPS:
+                skipped += 1                  # after AVOID_SKIPS a stem repeat is served rather than a 409
                 b.keep(candidate)
                 continue
             qhash = practice.question_hash(candidate.item)
             if qhash in used:
                 b.keep(candidate)
                 continue
+            # the template that made the item (a serving sibling, not the slot's parent), so deps._protected
+            # and the row's regeneration find this very question
             written = db.run("INSERT OR IGNORE INTO contest_items(contest,template,seed,slot,qhash)"
-                             " VALUES (?,?,?,?,?)", cid, key, candidate.seed, i, qhash)
+                             " VALUES (?,?,?,?,?)", cid, candidate.key, candidate.seed, i, qhash)
             if written.rowcount:
                 card = candidate
                 b.keep(card)
@@ -741,6 +804,7 @@ def rush_next(sid: str, learner: str) -> dict:
         preferred.sort(key=lambda cell: (blueprint.kinds()[cell[0]]["domain"] != next_domain,
                                          abs(cell[2] - cfg["target"]), cell[0]))
     b = drill._builder(learner, dedupe="question")
+    b.variants = False    # contests: no scenario variants (2026-12-07)
     chosen = None
     for name, tier, value in preferred:
         card = drill._fresh(b, name, {tier}, {"formats": ["mcq", "spr"]})
@@ -1376,6 +1440,7 @@ def rematch_items(sitting) -> tuple[list[list], list[dict]]:
     originals = _questions(sitting)
     attempts = {a["qid"]: a for a in db.rows("SELECT * FROM attempts WHERE session=?", sitting["id"])}
     b = practice.Builder(sitting["learner"], *db.seen_for(sitting["learner"]), dedupe="question")
+    b.variants = False    # contests share slots and re-offer named traps: no scenario variants (2026-12-07)
     items = []
     mapping = []
     rw_seen = None
@@ -1418,8 +1483,10 @@ def rematch_items(sitting) -> tuple[list[list], list[dict]]:
         if not picked:
             raise HTTPException(409, {"reason": "rematch_supply", "slot": index + 1,
                                       "template": key, "norm": norm})
-        items.append([key, picked.seed])
-        mapping.append({"original": qid, "template": key, "tier": tier, "format": fmt,
+        # the card's own template: a replaced slot template is served as its corrected sibling, and the seed
+        # was found on that sibling (meeting 2026-12-07; storing the slot's name regenerated the old template)
+        items.append([picked.key, picked.seed])
+        mapping.append({"original": qid, "template": picked.key, "tier": tier, "format": fmt,
                         "norm": norm, "pts": {"easy": 10, "medium": 20, "hard": 30}.get(tier, 20)})
     return items, mapping
 

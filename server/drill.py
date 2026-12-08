@@ -112,6 +112,7 @@ FIELDS = {"topics", "templates", "exclude", "want", "count", "tiers", "levels",
 TIER_BUDGET = {"math": {"easy": 65_000, "medium": 95_000, "hard": 126_000},   # P16, R34
                "rw": {"easy": 49_000, "medium": 71_000, "hard": 94_000}}      # R&W: 64 min for 54, Math's spread
 ZONES = {"warm": .87, "stretch": .70, "challenge": .47}                        # P11 centres
+ZONE_SLACK = .10                                                               # R&W: odds this far past the zone's best still fit
 ZONE_WORD = {"warm": "Warm-up", "stretch": "Stretch", "challenge": "Challenge"}
 MUTABLE = ("repair", "end_repairs", "later_repairs", "items", "queue", "trap_queue", "turn",
            "seconds", "clock_log", "more", "review_slots", "final_queue", "slot_plan", "segments",
@@ -986,7 +987,11 @@ def resolve(learner: str, body: dict, out: dict | None = None) -> dict:
     if any(deps.subject_of(t) != subject for t in topics):
         _invalid("topics", "a topic of the other subject")
     templates = _list(body.get("templates", []), "templates")
-    if any(not isinstance(t, str) or t not in {n for v in cat["by_topic"].values() for n in v} for t in templates):
+    # meeting 2026-12-08: a serving sibling (satbank/serving.py) is a known template when its parent is in the
+    # bank: it is what the student was served (a 'like' twin of the day's question, a type from their history)
+    known_t = {n for v in cat["by_topic"].values() for n in v}
+    known_t |= {s for s, p in practice.serving.sibling_of().items() if p in known_t}
+    if any(not isinstance(t, str) or t not in known_t for t in templates):
         _invalid("templates", "unknown template")
     templates = list(dict.fromkeys(templates))
     if len(templates) > 120 or any(deps.subject_of(topic_of(t)) != subject for t in templates):
@@ -1030,6 +1035,7 @@ def resolve(learner: str, body: dict, out: dict | None = None) -> dict:
     if not isinstance(want, dict):
         _invalid("want", "expected {template: norm}")
     names = {n for v in cat["by_topic"].values() for n in v}
+    names |= {s for s, p in practice.serving.sibling_of().items() if p in names}   # 2026-12-08: served siblings
     for t, pattern in list(want.items()):
         want[t] = want_regex(pattern)
         if t not in names or want[t] is None:
@@ -1158,6 +1164,9 @@ def resolve(learner: str, body: dict, out: dict | None = None) -> dict:
     queue, items, why = _shape(learner, body, cfg, queue, items, why)
     # every pool (mistakes, seen, saved, ...) keeps to the set's subject and to the bank's templates
     known = {n for v in cat["by_topic"].values() for n in v}
+    # meeting 2026-12-07 tasks 3 and 5: a serving sibling is out of the pools but is what the student was
+    # served, so its mistakes, saved items and seen items stay in these pools when its parent is in the bank
+    known |= {s for s, p in practice.serving.sibling_of().items() if p in known}
     queue = [t for t in queue if t in known and deps.subject_of(t) == subject]
     items = [p for p in items if p[0] in known and deps.subject_of(p[0]) == subject]
     if cfg["templates"]:
@@ -1413,7 +1422,13 @@ def _fresh(b: practice.Builder, template: str, allowed: set[str] | None,
     # A named repair or fix walks further for a served form that offers its norm
     # (F4 only lowers owed then); failing that, the plain seed with trap_true
     # False, as for any want (G3 rule 3), so a set never stops on it.
-    for _ in range(600 if required_norm else 60 if wanted else 24):
+    walk = 600 if required_norm else 60 if wanted else 24
+    if allowed and topic.startswith("rw_"):
+        # an R&W type's written items cycle through its tiers, and a type mostly of hard items holds its easy
+        # ones near the start: 24 seeds from a learner's offset seldom met one, so an easy or medium set
+        # never dealt that type (a placed student's Boundaries sets lost periods, colons, adverbs; task 4)
+        walk = max(walk, RW_WALK)
+    for _ in range(walk):
         card = b.draw(template, topic)
         if card is None:
             break
@@ -1464,6 +1479,9 @@ def _fresh(b: practice.Builder, template: str, allowed: set[str] | None,
         return _fresh(b, template, allowed, {**cfg, "adaptive_state": {}},
                       required_norm=required_norm, prefer_mcq=prefer_mcq)
     return None
+
+
+RW_WALK = 320                   # seeds an R&W type is walked for a tier: more than its largest type holds items
 
 
 def _removed(template: str, seed: int) -> bool:
@@ -1539,6 +1557,10 @@ def _slot_card(b: practice.Builder, cfg: dict, slot: dict) -> practice.Card | No
         if best:
             return best[1]
     card = _fresh(b, slot["template"], {slot["tier"]} if slot.get("tier") else None, walk)
+    for _ in range(4):           # meeting 2026-12-08: walk on for the slot's own tier and format before any other
+        if card is not None:     # shape (one 24-seed walk could come back empty; a rematch then served easy grid-in)
+            break
+        card = _fresh(b, slot["template"], {slot["tier"]} if slot.get("tier") else None, walk)
     for alt in slot.get("alts") or ():          # an index twin: the skill's next closest type, same tier
         if card is not None:
             break
@@ -1597,14 +1619,39 @@ def _aim(row, cfg: dict, served: list[dict], topic: str, pool: list[str], allowe
         "SELECT template,tier,rating FROM item_ratings WHERE template IN (" + ",".join("?" for _ in pool) + ")", *pool)} \
         if pool else {}
     best = None
+    rw = topic.startswith("rw_")
+    if rw:
+        # R&W (task 4): a written type is one rule, so the zone picking the type nearest its odds dealt the same
+        # few types again and again (a placed student's grammar sets lost colons, adverbs and modifiers). The
+        # least used type of the set, then of its rule family, comes first, among the (type, tier) pairs whose
+        # odds lie within ZONE_SLACK of the zone's best (so Warm-up and Challenge still set the difficulty: many
+        # grammar types are hard only). In a grammar skill a family's uses count against its official share and
+        # its types are drawn by their weight (blueprint.rw_weights), so a set keeps College Board's rule mix.
+        rules = Counter(practice.rw_rule_of(k) for k in used.elements())
+        shares = blueprint.RW_RULE_SHARE.get(topic)
+        weights = blueprint.rw_weights() if shares else {}
+
+        def load(t):
+            rule = practice.rw_rule_of(t)
+            n = rules.get(rule, 0)
+            return n / (shares.get((rule or ":").split(":")[1], 1) / sum(shares.values())) if shares and n else n
+
+        order = {t: (used.get(t, 0), load(t),
+                     blueprint.weighted_key(row["id"], t, weights.get(t, 0.0)) if shares
+                     else zlib.crc32(f"{row['id']}:{t}".encode())) for t in pool}
+    pairs = []
     for t in pool:
         for tier in _tiers_of(t) & allowed:
             if fmt and (tier, fmt) not in blueprint.abilities().get(t, ()):
                 continue                  # a format tilt (spr_share) narrows the zone's pairs
-            p = ratings.expected(rated.get((t, tier), ratings.TIER_PRIOR[tier]), skill)
-            score = abs(p - centre) + 0.05 * used.get(t, 0)
-            if best is None or score < best[0]:
-                best = (score, t, tier, p)
+            pairs.append((t, tier, ratings.expected(rated.get((t, tier), ratings.TIER_PRIOR[tier]), skill)))
+    if rw and pairs:
+        gap = min(abs(p - centre) for _, _, p in pairs) + ZONE_SLACK
+        pairs = [x for x in pairs if abs(x[2] - centre) <= gap]
+    for t, tier, p in pairs:
+        score = (order[t], abs(p - centre)) if rw else abs(p - centre) + 0.05 * used.get(t, 0)
+        if best is None or score < best[0]:
+            best = (score, t, tier, p)
     if not best:
         return None
     return {"template": best[1], "tier": best[2],
@@ -1774,7 +1821,9 @@ def _pick(row, cfg: dict, served: list[dict], b: practice.Builder):
         cfg["turn"] = cfg.get("turn", 0) + 1
         pool = [t for t in by_topic.get(topic, []) if _tiers_of(t) & allowed]
         if cfg.get("templates"):
-            pool = [t for t in pool if t in cfg["templates"]]
+            # the named templates themselves: a serving sibling (the day's question, a type from history) is
+            # out of the catalogue's pools but is what was asked for (meeting 2026-12-08: REPLACED)
+            pool = [t for t in cfg["templates"] if topic_of(t) == topic and _tiers_of(t) & allowed]
         elif cfg.get("pool") not in (None, "new") and cfg.get("pool_templates"):
             pool = [t for t in pool if t in cfg["pool_templates"]]
         if cfg.get("order") == "ramp":
@@ -1791,7 +1840,9 @@ def _pick(row, cfg: dict, served: list[dict], b: practice.Builder):
         # (offering its trap when a seed in the chosen formats does, so a clean
         # right pays it down)
         for trap in progress.open_traps(learner, topic):
-            if trap["template"] in pool and trap["template"] not in last_keys:
+            # a serving sibling (satbank/serving.py) is out of the pool; its mistake counts as its parent's
+            if (trap["template"] in pool or practice.parent_of(trap["template"]) in pool) \
+                    and trap["template"] not in last_keys:
                 walk = cfg
                 if progress.named(trap["norm"]) and trap["template"] not in cfg.get("want", {}):
                     walk = {**cfg, "want": {**cfg.get("want", {}),
@@ -1823,7 +1874,11 @@ def _pick(row, cfg: dict, served: list[dict], b: practice.Builder):
         # sessions do not open on the same one
         salt = row["id"]
 
+        weights = blueprint.rw_weights() if topic in blueprint.RW_RULE_SHARE else None
+
         def rank(names):
+            if weights is not None:        # a grammar skill: the session's draw weighted to the official rule mix
+                return sorted(names, key=lambda t: (used[t], blueprint.weighted_key(salt, t, weights.get(t, 0.0))))
             return sorted(names, key=lambda t: (used[t], zlib.crc32(f"{salt}:{t}".encode())))
         # spr_share picks the slot's format first, so the candidates carry it; a
         # format tilt outranks the planned tier (a tier with no grid-in widens)
@@ -1842,8 +1897,10 @@ def _pick(row, cfg: dict, served: list[dict], b: practice.Builder):
             if cards:
                 break
         if cards:
+            # an R&W type's "reasons" are its sampled items' own wrong-answer notes, so their count says
+            # nothing about the type; weighed in, it dealt the types with the shortest notes most (task 4)
             return min(cards, key=lambda c: practice.penalty(c, recent, dict(used)) +
-                       3 * len(blueprint.kinds()[c.key]["reasons"]) +
+                       (0 if c.topic.startswith("rw_") else 3 * len(blueprint.kinds()[c.key]["reasons"])) +
                        (400 if wanted_share is not None and (c.item.fmt == "spr") != target_spr else 0)), False
     # R&W types hold a few written items: a set on chosen types that are spent (a twin, Prove it, again,
     # a worksheet) goes on with other types of the same skills, at the set's tiers, rather than ending
@@ -1890,7 +1947,7 @@ def _rungs(q: dict) -> list[str]:
 
 def _held(cfg: dict) -> set:
     """What a set still holds for later (exact items, /more's held cards, the pending preview), as
-    pairs and question hashes: an R&W example must not be one of them, or its key shows first."""
+    pairs and question hashes: an example must not be one of them, or its key shows first."""
     pairs = [tuple(p) for p in cfg.get("items") or () if isinstance(p, (list, tuple)) and len(p) == 2]
     pairs += [(a["template"], a["exact"]) for a in cfg.get("more") or () if a.get("exact") is not None]
     pend = (cfg.get("pending") or {}).get("q") or {}
@@ -1898,12 +1955,13 @@ def _held(cfg: dict) -> set:
         pairs.append((pend["key"], pend["seed"]))
     out: set = set()
     for t, seed in pairs:
-        if deps.subject_of(t) == "rw":
-            out.add((t, seed))
-            try:
-                out.add(practice.question_hash(generate(t, seed)))
-            except Exception:
-                pass
+        out.add((t, seed))
+        try:
+            item = generate(t, seed)
+            # both hashes: Builder.signature is the whole question for R&W, the stem for math
+            out |= {practice.question_hash(item), practice.stem_hash(item.stem)}
+        except Exception:
+            pass
     return out
 
 
@@ -1914,7 +1972,7 @@ def _example(template: str, n: int, avoid: str | None = None, b: practice.Builde
     reserved seed lands on a real one: for a learner (b) it is one they have not met,
     never the question queued behind it (avoid: its source id), and when the type has
     none left, one of another type of its skill. The caller remembers it as seen."""
-    names = [template]
+    names = [practice.replaced(template)]       # meeting 2026-12-08: REPLACED: a retired parent shows its sibling's
     if b is not None and deps.subject_of(template) == "rw":
         names += sorted((t for t in practice.catalogue()["by_topic"].get(topic_of(template), ()) if t != template),
                         key=lambda t: zlib.crc32(f"{b.learner}:{template}:{t}".encode()))
@@ -1927,7 +1985,7 @@ def _example(template: str, n: int, avoid: str | None = None, b: practice.Builde
                 continue
             if avoid is not None and getattr(item, "source_id", None) == avoid or tier and item.difficulty != tier:
                 continue
-            if b is not None and item.text and ((name, seed) in b.seen or b.signature(item) in b.seen_stems
+            if b is not None and ((name, seed) in b.seen or b.signature(item) in b.seen_stems
                                                 or (name, seed) in hold or b.signature(item) in hold
                                                 or deps._protected(b.learner, name, seed)):
                 continue
@@ -1974,6 +2032,11 @@ def _make(row, cfg: dict, served: list[dict]) -> tuple[dict | None, object]:
     if wc:
         return wc, None
     b = _builder(row["learner"], dedupe="question" if cfg.get("whole_question", True) else "stem")
+    # a set asked for by template, or built from the student's own questions (mistakes, history, saved), serves
+    # those templates (or their corrected REPLACED sibling), not a scenario variant
+    b.pinned = (set(cfg.get("templates") or ()) | set(cfg.get("queue") or ()) | {t for t, *_ in cfg.get("items") or ()}
+                | {sl["template"] for sl in cfg.get("slots") or () if isinstance(sl, dict) and sl.get("template")})
+    b.variants = not cfg.get("contest")      # contests: no scenario variants (2026-12-07); a rematch pins its slots
     ex = _example_due(row, cfg, served, b)
     if ex:
         return ex, None
@@ -2346,7 +2409,9 @@ def _aids(row, cfg: dict, q: dict) -> dict:
     except Exception:
         rules_on = True
     if rules_on:
-        rule = db.one("SELECT note, at FROM notes WHERE learner=? AND template=? AND seed=-1", learner, q["key"])
+        # a note on a template follows it to its serving sibling (meeting 2026-12-07 tasks 3 and 5)
+        rule = db.one("SELECT note, at FROM notes WHERE learner=? AND template IN (?,?) AND seed=-1 ORDER BY template=? DESC",
+                      learner, q["key"], practice.parent_of(q["key"]) or q["key"], q["key"])
         if rule and cfg.get("clean") and not row["finished"] and rule["at"] <= row["started"]:
             rule = None                  # P19: a Start clean copy hides rules from before
         if rule and rule["note"]:
@@ -3217,8 +3282,10 @@ def more(row, qid: str, step: int = 0, axis: str | None = None, want: str | None
                  "why": {"kind": "twin", "detail": f"Twin · as grid-in · of question {q.get('n')}"}}]
         slots = 1
     else:
+        # meeting 2026-12-08: REPLACED. Another ask on the same seed is a new question, so a retired parent's (an
+        # exact replay of a saved one) has none: its setup is the parent's
         values = [v for v in info.get("ask", []) if v != str((generate(q["key"], q["seed"]).params or {}).get("ask"))] \
-            if "ask" in info.get("axes", set()) else []
+            if "ask" in info.get("axes", set()) and practice.replaced(q["key"]) == q["key"] else []
         chosen = None
         for v in values:
             try:
@@ -3267,6 +3334,26 @@ def set_paused(row, on: bool) -> dict:
             "elapsed": elapsed_s(row, cfg)}
 
 
+# question.js isVerb: a reason reads after "if you" only when it starts with a verb (-ed, -n't, or a listed word)
+_VERBISH = set("read gave took found left kept did put set made saw chose wrote split lost forgot thought ran went got "
+               "held let mistook misread misunderstood overlooked cut hit spread drew fit bought sold brought meant built "
+               "began stuck threw knew told said undid withdrew rewrote understood overthought never only also just "
+               "first correctly incorrectly mistakenly still simply wrongly again then".split())
+
+
+def _is_verb(text: str) -> bool:
+    words = str(text or "").strip().split()
+    w = words[0].lower().rstrip(",:;") if words else ""
+    return bool(w) and (w.endswith("ed") or w.endswith("n\u2019t") or w.endswith("n't") or w in _VERBISH)
+
+
+def _strike_text(pick: int, reason: str) -> str:
+    """A Math strike's line, worded as question.js words it."""
+    low = reason[:1].lower() + reason[1:] if reason else ""
+    return (f"Struck {'ABCD'[pick]}: that's what you get if you {low}." if _is_verb(reason)
+            else f"Struck {'ABCD'[pick]}: a trap: {low}.")
+
+
 def hint(row, qid: str) -> dict:
     """P2's ladder: rule out a trap, the first step, a worked twin. Never the
     key of the question on screen."""
@@ -3310,10 +3397,13 @@ def hint(row, qid: str) -> dict:
             cfg.setdefault("strike", {}).setdefault(qid, []).append(pick)
             cfg["strike"][qid].sort()
             cfg.setdefault("strike_by", {}).setdefault(qid, {})[str(pick)] = "hint"
-            # an R&W reason is the option's own sentence ("A comma alone cannot join ..."), not a step to complete
-            out.update({"choice": pick, "reason": reasons[pick],
-                        "text": f"Struck {'ABCD'[pick]}: {reasons[pick]}" if q.get("text")
-                        else f"Struck {'ABCD'[pick]}: that's what you get if you {reasons[pick]}."})
+            # An R&W reason is the option's own sentence, and before the answer it often names the key ("the
+            # sentence needs 'Hence,'"): meeting 2026-12-07 task 5 measured it in about 28% of items. So an R&W
+            # strike says only that the option is a trap; its reason shows after answering, as every reason does.
+            if q.get("text"):
+                out.update({"choice": pick, "reason": None, "text": f"Struck {'ABCD'[pick]}: a trap, not the answer."})
+            else:
+                out.update({"choice": pick, "reason": reasons[pick], "text": _strike_text(pick, reasons[pick])})
     if kind == "step":
         out["step"] = (q.get("steps") or [None])[0]
     if kind == "example":

@@ -23,7 +23,8 @@ from collections import defaultdict
 import httpx
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-ROUTES = ("today", "shell", "me", "words", "drill", "test")
+ROUTES = ("today", "shell", "me", "words", "drill", "test", "mock", "static")
+PAGES = ("/", "/practice/", "/assets/ui.js", "/assets/question.js", "/assets/runner.js", "/assets/runner.css")
 
 
 def _port() -> int:
@@ -63,7 +64,7 @@ class Survey:
                 if len(self.errors[label]) < 20:
                     self.errors[label].append(f"HTTP {reply.status_code}: {reply.text[:100]}")
                 return None
-            result = reply.json()
+            result = reply.json() if path.startswith("/api") else {}
             self.samples[label].append((time.perf_counter() - start) * 1000)
             return result
         except (httpx.HTTPError, ValueError) as exc:
@@ -84,6 +85,23 @@ class Survey:
                                            {"question_id": made["question"]["id"], "answer": 0, "ms": 5000})
                 if answered:
                     await self.call("drill_next", "POST", f"/api/drill/{sid}/next", learner, {})
+        elif kind == "static":
+            for page in PAGES:
+                await self.call("static", "GET", page, learner)
+        elif kind == "mock":
+            # a whole section sitting: module 1, the route (module 2 built here), module 2, results
+            subject = "math" if sum(map(ord, learner)) % 2 else "rw"
+            made = await self.call("mock_new", "POST", "/api/mock/new", learner, {"kind": "section", "subject": subject})
+            if not made:
+                return
+            sid = made["id"]
+            for step in ("m1", "m2"):
+                st = await self.call(f"mock_begin_{step}", "POST", f"/api/session/{sid}/begin", learner, {})
+                for q in (st or {}).get("questions") or []:
+                    await self.call("mock_answer", "POST", f"/api/session/{sid}/answer", learner,
+                                    {"question_id": q["id"], "answer": "1" if q.get("type") == "spr" else 0})
+                await self.call(f"mock_finish_{step}", "POST", f"/api/session/{sid}/finish", learner, {})
+            await self.call("mock_results", "GET", f"/api/session/{sid}/results", learner)
         else:
             made = await self.call("test_start", "POST", "/api/session", learner, {})
             if made and made.get("questions"):
@@ -143,6 +161,14 @@ async def run(base: str, learners: list[str], seconds: float, timeout: float,
     return result
 
 
+def _learners(args) -> list[str]:
+    """Fresh codes, after any real ones from --learner-file."""
+    real = [line.strip() for line in args.learner_file.read_text().splitlines() if line.strip()] \
+        if args.learner_file else []
+    prefix = uuid.uuid4().hex[:8]
+    return (real + [f"a:load{prefix}{i:04d}" for i in range(args.learners)])[:args.learners]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seconds", type=float, default=8)
@@ -150,6 +176,9 @@ def main() -> int:
     parser.add_argument("--timeout", type=float, default=15)
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--json", type=pathlib.Path)
+    parser.add_argument("--learner-file", type=pathlib.Path,
+                        help="learner codes, one per line, used first (real histories on a database copy)")
+    parser.add_argument("--base", help="an already running server (e.g. a 4-worker copy on the VPS) instead of a temporary one")
     parser.add_argument("--server-log", type=pathlib.Path)
     parser.add_argument("--routes", default=",".join(ROUTES), help="comma-separated route groups")
     parser.add_argument("--stages", default="10,50,200", help="comma-separated concurrency levels")
@@ -164,11 +193,17 @@ def main() -> int:
     if not routes or any(route not in ROUTES for route in routes) or not stages or any(
             stage < 1 or stage > args.learners for stage in stages):
         parser.error("routes must be known groups and stages must be 1..learners")
+    if args.base:
+        report = asyncio.run(run(args.base, _learners(args), args.seconds, args.timeout, routes, stages))
+        if args.json:
+            args.json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return 0
     port = args.port or _port()
     with tempfile.TemporaryDirectory(prefix="satf-load-") as folder:
         root = pathlib.Path(folder)
         log_path = root / "server.log"
-        env = {**os.environ, "SATF_DB": str(root / "load.db"), "PYTHONFAULTHANDLER": "1"}
+        env = {**os.environ, "SATF_DB": str(root / "load.db"), "PYTHONFAULTHANDLER": "1", "SATF_EMAIL_ONLY": "0"}
         with log_path.open("w") as server_log:
             server = subprocess.Popen([sys.executable, "-m", "uvicorn", "server.app:app", "--host", "127.0.0.1",
                                        "--port", str(port), "--log-level", "error"], cwd=ROOT, env=env,
@@ -188,9 +223,7 @@ def main() -> int:
                     time.sleep(.2)
                 if not ready:
                     raise RuntimeError("server did not become ready: " + log_path.read_text()[-1200:])
-                prefix = uuid.uuid4().hex[:8]
-                learners = [f"a:load{prefix}{i:04d}" for i in range(args.learners)]
-                report = asyncio.run(run(base, learners, args.seconds, args.timeout, routes, stages))
+                report = asyncio.run(run(base, _learners(args), args.seconds, args.timeout, routes, stages))
                 report["server_exit_before_shutdown"] = server.poll()
             finally:
                 server.terminate()

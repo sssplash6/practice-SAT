@@ -419,6 +419,11 @@ def listed(email: str) -> str | None:
     return None if row is None else (row["name"] or "")
 
 
+STAFF_DOMAIN = "@freshman.academy"
+# Exports and the admin pages follow rights (server/rights.py, spec/admin-rights), no longer the domain: the
+# staff accounts there on 2026-11-20 became admins with Exports (db._staff_admins).
+
+
 @router.post("/api/account/beta")
 def beta_account(body: BetaIn, request: Request, x_learner: str | None = Header(default=None)) -> dict:
     """Email sign-in, the only way in since 2026-10-20 (the other ways need a learner already on this
@@ -443,7 +448,10 @@ def beta_account(body: BetaIn, request: Request, x_learner: str | None = Header(
     row = db.one("SELECT id,learner FROM users WHERE email=?", email)
     linked = row["learner"] if row and row["learner"] else None
     on_list = listed(email)
-    if linked is None and on_list is None and not known:
+    # a staff address or an admin's address opens admin pages, so a learner from before may not link one
+    # that is not on the list (an admin's address is listed when it is added, so its owner can sign in)
+    if linked is None and on_list is None and (not known or email.endswith(STAFF_DOMAIN)
+                                               or db.one("SELECT 1 FROM admins WHERE email=?", email)):
         raise HTTPException(403, {"reason": "not_registered"})
     target = linked or source
     new = linked is None and not known

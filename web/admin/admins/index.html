@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admins · SAT Freshman admin</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/head.js"></script>
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body data-page="admin">
+<main class="page" data-nofold>
+  <div class="adm" id="root"></div>
+</main>
+<script src="/assets/ui.js"></script>
+<script src="/assets/kit.js"></script>
+<script src="/admin/admin.js"></script>
+<script>
+/* Admins: who may use the admin pages and Exports, and with which rights (server/rights.py, api_admins.py).
+   One list, a switch per right; a switch saves at once. Add an admin opens a small form (address, name, rights);
+   an address that is an admin already edits that admin. Remove takes the admin row away after a plain confirm,
+   never the account. A signed-in admin can't change their own row and can only give or take rights they hold
+   themselves; the server refuses the rest too. */
+(() => {
+  const { h, api, boot, day, ago } = AD;
+  const root = document.getElementById('root');
+  const BY = w => (!w ? '' : w === 'owner' ? 'the owner' : w === 'migration' ? 'kept from staff' : w);
+  const byLine = w => (!w ? '' : w === 'migration' ? 'kept from the old staff rule' : `by ${BY(w)}`);
+  const ACTION = { 'admin add': 'Added', 'admin edit': 'Changed', 'admin remove': 'Removed' };
+
+  boot(root, 'Admins', async () => {
+    let d = await api('/admins');
+    const me = d.me, R = d.rights;
+    const mine = k => me.owner || me.rights.includes(k);
+    const label = k => (R.find(r => r.key === k) || {}).label || k;
+    const toast = t => (UI.toast ? UI.toast(t) : null);
+
+    // ---- the add form: closed until asked for
+    const addBtn = h('button', { type: 'button', class: 'pill sm', 'aria-expanded': 'false', 'aria-controls': 'adm-add' }, UI.icon('plus', 16), 'Add an admin');
+    const email = h('input', { id: 'adm-add-email', class: 'field', type: 'email', autocomplete: 'off', spellcheck: 'false', required: true, maxlength: 200, placeholder: 'name@example.com' });
+    const name = h('input', { id: 'adm-add-name', class: 'field', type: 'text', autocomplete: 'off', maxlength: 60, placeholder: 'Their name' });
+    const want = new Set();
+    const picks = R.map(r => {
+      const sw = UI.switch(null, { checked: false, ariaLabel: r.label, disabled: !mine(r.key), onChange: on => { if (on) want.add(r.key); else want.delete(r.key); } });
+      sw.el.setAttribute('aria-describedby', `adm-add-h-${r.key}`);
+      return { r, sw, el: h('label', { class: 'adm-pick', title: mine(r.key) ? null : 'You don’t hold this right, so you can’t give it' }, sw.el,
+        h('span', {}, h('b', { text: r.label }), h('small', { id: `adm-add-h-${r.key}`, text: r.help }))) };
+    });
+    const hint = h('p', { class: 'adm-sm', id: 'adm-add-hint', 'aria-live': 'polite' });
+    const err = h('p', { class: 'field-err', role: 'alert', hidden: true });
+    const save = h('button', { type: 'submit', class: 'pill sm', text: 'Add admin' });
+    const form = h('form', { class: 'adm-card adm-addform', id: 'adm-add', hidden: true, 'aria-labelledby': 'adm-add-t', novalidate: true },
+      h('header', {}, h('h2', { id: 'adm-add-t', text: 'Add an admin' })),
+      h('div', { class: 'adm-addgrid' },
+        h('div', {}, h('label', { class: 'label', for: 'adm-add-email', text: 'Email' }), email),
+        h('div', {}, h('label', { class: 'label', for: 'adm-add-name', text: 'Name' }), name)),
+      h('fieldset', { class: 'adm-picks' }, h('legend', { class: 'label', text: 'Rights' }), picks.map(p => p.el)),
+      hint, err,
+      h('div', { class: 'adm-acts' }, save, h('button', { type: 'button', class: 'quiet', text: 'Cancel', onclick: () => openForm(false) })));
+    const known = () => d.rows.find(r => r.email === email.value.trim().toLowerCase().replace(/\.$/, ''));
+    const setPicks = rs => { want.clear(); rs.forEach(k => want.add(k)); picks.forEach(p => p.sw.set(want.has(p.r.key))); };
+    const sayHint = () => {
+      const r = known();
+      hint.textContent = r ? (r.self && !me.owner ? 'That is you. Only the owner can change your own rights.' : `${r.name || r.email} is an admin already: saving changes their name and rights.`)
+        : 'Whoever signs in with this address gets these rights at once. If it can’t sign in yet, it goes on the approved list too.';
+      save.textContent = r ? 'Save changes' : 'Add admin';
+    };
+    let wasKnown = null;
+    email.addEventListener('input', () => {
+      const r = known();
+      if (r && r !== wasKnown) { setPicks(r.rights); if (!name.value.trim()) name.value = r.name; }
+      wasKnown = r || null;
+      err.hidden = true;
+      sayHint();
+    });
+    function openForm(on) {
+      form.hidden = !on;
+      addBtn.hidden = on;
+      addBtn.setAttribute('aria-expanded', String(on));
+      if (on) { email.value = ''; name.value = ''; setPicks([]); wasKnown = null; err.hidden = true; sayHint(); email.focus(); }
+      else addBtn.focus();
+    }
+    addBtn.addEventListener('click', () => openForm(true));
+    form.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); openForm(false); } });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const fail = t => { err.textContent = t; err.hidden = false; };
+      const addr = email.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr)) { email.setAttribute('aria-invalid', 'true'); email.focus(); return fail('Enter their email address.'); }
+      email.removeAttribute('aria-invalid');
+      if (!known() && !want.size) return fail('Pick at least one right.');
+      save.setAttribute('aria-busy', 'true');
+      const body = { email: addr, name: known() && !name.value.trim() ? null : name.value, rights: R.map(x => x.key).filter(k => want.has(k)) };
+      try {
+        let r;
+        try { r = await api('/admins', body, 'PUT'); }
+        catch (x) {
+          // the address already opens an account: say whose, and add only when they confirm it
+          const acct = x.data && x.data.detail && x.data.detail.reason === 'linked' ? x.data.detail.account : null;
+          if (!acct) throw x;
+          const ok = await UI.confirm({ title: 'This address already has an account', confirm: 'Give them these rights', cancel: 'Go back',
+            text: `${addr} opens ${acct.name || 'an account'}${acct.since ? `, on it since ${day(acct.since)}` : ''}${acct.last_login ? `, last signed in ${ago(acct.last_login)}` : ''}. Whoever uses that account gets the rights at once. Is that the person you mean?` });
+          if (!ok) { email.focus(); return; }
+          r = await api('/admins', { ...body, account_ok: true }, 'PUT');
+        }
+        const who = r.admin.name || r.admin.email;
+        toast(r.created ? `Added ${who}${r.listed ? '. Their address is on the approved list now, so they can sign in' : ''}.` : `Saved ${who}.`);
+        openForm(false);
+        await reload(r.admin.email);
+      } catch (x) { fail(x instanceof AD.NoRight ? 'Your account no longer has the Admins right. Reload the page.' : x.message); }
+      finally { save.removeAttribute('aria-busy'); }
+    });
+
+    // ---- the list: a row per admin, a switch per right, saved at once
+    const list = h('ul', { class: 'adm-adlist', 'aria-label': 'Admins' });
+    const head = h('li', { class: 'adm-adhead', 'aria-hidden': 'true' }, h('span', { text: 'Admin' }),
+      h('span', { class: 'adm-rs' }, R.map(r => h('span', { title: r.help, text: r.label }))), h('span', { text: 'Added' }), h('span', {}));
+    function row(a) {
+      const locked = a.self && !me.owner;
+      const who = a.name || a.email;
+      const cells = R.map(r => {
+        const can = !locked && mine(r.key);
+        const sw = UI.switch(null, { checked: a.rights.includes(r.key), ariaLabel: `${r.label} for ${who}`, disabled: !can, onChange: async on => {
+          try {      // one right on or off, so a page opened earlier can't undo someone else's change
+            const res = await api('/admins', { email: a.email, [on ? 'add' : 'drop']: [r.key] }, 'PUT');
+            a.rights = res.admin.rights;
+            toast(`${who}: ${r.label} ${on ? 'on' : 'off'}`);
+          } catch (x) { toast(x instanceof AD.NoRight ? 'Your account no longer has the Admins right. Reload the page.' : x.message || 'Not saved. Try again.'); throw x; }
+        } });
+        return h('label', { class: 'adm-r', title: locked ? 'Only the owner can change your own rights' : can ? r.help : 'You don’t hold this right, so you can’t change it' },
+          sw.el, h('span', { class: 'adm-r-k', text: r.label }));
+      });
+      const lacks = !me.owner && a.rights.some(k => !me.rights.includes(k));
+      const rm = locked ? null : h('button', { type: 'button', class: 'quiet', text: 'Remove', 'aria-label': `Remove ${who} as an admin`, disabled: lacks || null,
+        title: lacks ? 'They hold a right you don’t, so only the owner can remove them' : null, onclick: () => remove(a, rm) });
+      return h('li', { 'data-email': a.email },
+        h('div', { class: 'adm-who-col' },
+          h('span', { class: 'adm-name' }, who, a.self ? h('span', { class: 'adm-tag', text: 'You' }) : null),
+          a.name ? h('span', { class: 'adm-sm', text: a.email }) : null,
+          !a.signed_in ? h('span', { class: 'adm-sm', text: 'Hasn’t signed in yet' }) : null,
+          a.same_as.length ? h('span', { class: 'adm-sm', text: `Same account as ${a.same_as.join(', ')}` }) : null),
+        h('div', { class: 'adm-rs', role: 'group', 'aria-label': `Rights of ${who}` }, cells),
+        h('span', { class: 'adm-sm adm-added', title: a.added_by ? `Added by ${BY(a.added_by)}` : null }, day(a.added), a.added_by ? h('small', { text: BY(a.added_by) }) : null),
+        h('div', { class: 'adm-rm' }, locked ? h('span', { class: 'adm-sm', text: 'Owner only' }) : rm));
+    }
+    async function remove(a, btn) {
+      const who = a.name || a.email;
+      const ok = await UI.confirm({ title: `Remove ${who} as an admin?`, destructive: true, confirm: 'Remove admin', cancel: 'Keep',
+        text: `${a.email}${a.same_as.length ? ` and ${a.same_as.join(', ')} (the same account)` : ''} lose${a.same_as.length ? '' : 's'} every admin right at once. Their account, their progress and their place on the approved list stay, and you can add them again later.` });
+      if (!ok) { btn.focus(); return; }
+      try {
+        await api('/admins/remove', { email: a.email });
+        toast(`Removed ${who}.`);
+        await reload();
+      } catch (x) { toast(x instanceof AD.NoRight ? 'Your account no longer has the Admins right. Reload the page.' : x.message); }
+    }
+
+    // ---- the latest changes made here
+    const changes = h('section', { class: 'adm-card' }, h('header', {}, h('h2', { text: 'Recent changes' })));
+    const meta = h('p', { class: 'adm-meta' });
+    const card = h('section', { class: 'adm-card flush adm-adcard' });
+    function draw() {
+      meta.textContent = `${d.rows.length} admin${d.rows.length === 1 ? '' : 's'} · changes apply at once · `
+        + (me.owner ? 'the owner token holds every right and isn’t listed' : `you can give or take only the rights you hold (${me.rights.map(label).join(', ')})`);
+      list.replaceChildren(head, ...d.rows.map(row));
+      card.replaceChildren(d.rows.length ? list : h('p', { class: 'adm-empty adm-pad', text: 'No admins yet. Add one to give them rights.' }));
+      changes.replaceChildren(changes.firstChild, d.log.length ? h('ul', { class: 'adm-list adm-log' }, d.log.map(r => h('li', {},
+        h('div', {}, h('span', { text: `${ACTION[r.action] || r.action} ${r.target}` }), h('span', { class: 'adm-sm', text: [r.detail, byLine(r.who)].filter(Boolean).join(' · ') })),
+        h('span', { class: 'fact' }, h('small', { text: ago(r.at) })))))
+        : h('p', { class: 'adm-empty', text: 'Nothing changed here yet.' }));
+    }
+    async function reload(focusEmail) {
+      d = await api('/admins');
+      draw();
+      const li = focusEmail && [...list.children].find(x => x.dataset.email === focusEmail);
+      if (li) { li.classList.add('adm-new'); const s = li.querySelector('.switch:not(:disabled)'); if (s) s.focus(); }
+    }
+
+    root.replaceChildren(
+      h('div', { class: 'adm-head' }, h('div', {}, h('h1', { class: 'h1', text: 'Admins' }), meta), h('div', { class: 'adm-acts' }, addBtn)),
+      form, card, changes);
+    draw();
+    document.title = 'Admins · SAT Freshman admin';
+  });
+})();
+</script>
+</body>
+</html>

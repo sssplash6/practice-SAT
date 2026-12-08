@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/assets/head.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<title>Ink · SAT Freshman</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/ui.css">
+<style>
+  /* dev page for assets/ink.js: ?instant=1 draws at once, ?seed=N, ?speed=px/s, ?only=text|math|marks */
+  body { background: #f4f3ef; margin: 0; }
+  .ink-bar { display: flex; align-items: center; gap: 14px; padding: 14px 24px; }
+  .ink-bar .meta { font-size: 13px; color: #6b6b6b; }
+  .board { display: block; margin: 0 24px 24px; background: #fff; border-radius: 12px; box-shadow: 0 1px 0 rgba(0, 0, 0, .06), 0 6px 24px rgba(0, 0, 0, .05); }
+  .board text { font: 17px/1.4 Geist, system-ui, sans-serif; fill: #222; }
+  .board .lab { font-size: 11px; fill: #999; letter-spacing: .04em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="ink-bar">
+  <button class="pill sm" id="replay" type="button">Replay</button>
+  <span class="meta" id="status">loading</span>
+</div>
+<svg class="board" id="board" width="1240" height="1100" viewBox="0 0 1240 1100"></svg>
+<!-- no ink-font.js tag on purpose: ink.js loads it itself -->
+<script src="/assets/ink.js"></script>
+<script>
+(() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const q = new URLSearchParams(location.search);
+  const instant = q.get('instant') === '1', seed = +q.get('seed') || 0, speed = +q.get('speed') || undefined, only = q.get('only');
+  const board = document.getElementById('board'), status = document.getElementById('status');
+  const BLUE = '#1f3c88', RED = '#c62828';
+
+  const sentences = [
+    'Find the area of the circle using A = πr² with r = 21.',
+    'Set this equal to 5 and solve for c.',
+    'The two base angles are equal, so subtract both from 180°.',
+    'Same letters twice: aa ee gg tt 11 44 77 the the the',
+  ];
+  const lines = [
+    'A_{circle} = \\pi(21)^2 = 441\\pi',
+    '\\frac{30}{c} = 5 \\implies c = 6',
+    'f(9)=\\frac{(9-6)^2+60}{12}=\\frac{69}{12}=5.75',
+    's = \\sqrt{441\\pi} = 21\\sqrt{\\pi}',
+    '225^{2x+2} = (225^2)^{x+1} = 50{,}625^{x+1}',
+    'x \\le -3 \\text{ or } x \\ge 4',
+    'm\\angle ABC = 180^\\circ - 2(38^\\circ)',
+    '\\left|\\frac{x-3}{2}\\right| \\ne 1, \\; \\sqrt[3]{27} = 3',
+    '\\sin\\theta = \\frac{3}{5}, \\; \\triangle ABC \\sim \\triangle DEF, \\; \\overline{AB} \\parallel \\overline{CD}',
+    'y − 2 × 3 ≥ 4π, \\; x \\approx 0.33\\ldots, \\; \\alpha + \\beta = 90^\\circ',
+    '\\sqrt{\\frac{a^2+b^2}{4}} + (\\frac{1}{2})^2 - \\left\\{1, 2\\right\\} \\perp x_{n+1}',
+    'P(\\text{red}) = \\frac{\\frac{3}{4}}{2} \\cdot 100\\% = 37.5\\%',
+  ];
+
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || board).appendChild(e);
+    return e;
+  };
+  const label = (x, y, s) => { el('text', { x, y, class: 'lab' }).textContent = s; };
+  // a pen dot per section: filled while touching, a ring while travelling
+  const penDot = color => {
+    const c = el('circle', { r: 5, fill: color, stroke: color, 'stroke-width': 1.5, opacity: 0 });
+    return (x, y, down) => { c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('fill', down ? color : 'none'); c.setAttribute('opacity', 0.8); };
+  };
+
+  let ctl = null;
+  async function run() {
+    if (ctl) ctl.abort();
+    ctl = new AbortController();
+    const signal = ctl.signal;
+    board.textContent = '';
+    await HandInk.ready;
+    status.textContent = 'drawing';
+    const opt = (o) => Object.assign({ instant, speed, signal }, o);
+    const jobs = [];
+
+    if (!only || only === 'text') jobs.push((async () => {
+      label(30, 34, 'HandInk.text, size 20, maxWidth 420');
+      const pen = penDot(BLUE);
+      let y = 50;
+      for (const s of sentences) {
+        const L = HandInk.text(s, { size: 20, maxWidth: 420, seed });
+        await HandInk.draw(board, L, opt({ x: 30, y, color: BLUE, onPen: pen }));
+        y += L.h + 18;
+      }
+      label(30, y + 20, 'size 26');
+      const L = HandInk.text('Divide both sides by 3.', { size: 26, maxWidth: 420, seed });
+      await HandInk.draw(board, L, opt({ x: 30, y: y + 30, color: BLUE, onPen: pen }));
+    })());
+
+    if (!only || only === 'math') jobs.push((async () => {
+      label(500, 34, 'HandInk.math, size 26, maxWidth 700');
+      const pen = penDot(BLUE);
+      let y = 50;
+      for (const s of lines) {
+        const L = HandInk.math(s, { size: 26, maxWidth: 700, seed });
+        await HandInk.draw(board, L, opt({ x: 500, y, color: BLUE, onPen: pen }));
+        y += L.h + 16;
+      }
+    })());
+
+    if (!only || only === 'marks') jobs.push((async () => {
+      const top = only ? 60 : 560;
+      label(30, top - 16, 'HandInk.shape and HandInk.highlight on page text');
+      const t1 = el('text', { x: 40, y: top + 30 });
+      t1.textContent = 'A circle has a radius of 21 inches. What is its area?';
+      const choices = ['A) 42π', 'B) 441π', 'C) 21π', 'D) 84π'];
+      const ct = choices.map((c, i) => { const t = el('text', { x: 60, y: top + 80 + i * 44 }); t.textContent = c; return t; });
+      const r = t => { const b = t.getBBox(); return { x: b.x, y: b.y, w: b.width, h: b.height }; };
+      const sub = (t, from, to) => {
+        const a = t.getStartPositionOfChar(from), b = t.getEndPositionOfChar(to - 1), B = t.getBBox();
+        return { x: a.x, y: B.y, w: b.x - a.x, h: B.height };
+      };
+      const s1 = t1.textContent;
+      const pen = penDot(RED), mark = (kind, rect, color = RED) => HandInk.draw(board, HandInk.shape(kind, rect, { seed }), opt({ color, onPen: pen }));
+      await HandInk.draw(board, HandInk.highlight([sub(t1, s1.indexOf('What'), s1.length)], { seed }), opt({ color: 'rgba(255, 205, 0, .42)', onPen: pen }));
+      await mark('underline', sub(t1, s1.indexOf('radius'), s1.indexOf('radius') + 6));
+      await mark('circle', sub(t1, s1.indexOf('21'), s1.indexOf('21') + 2));
+      await mark('cross', r(ct[0]));
+      await mark('cross', sub(ct[2], 3, ct[2].textContent.length));
+      await mark('box', r(ct[1]));
+      await mark('tick', r(ct[1]));
+      // a note right of choice B, with an arrow from it pointing back at the choice
+      const note = HandInk.text('this one', { size: 18, seed }), nb = r(ct[1]), nx = nb.x + nb.w + 110, ny = nb.y + nb.h / 2 - note.h / 2;
+      await HandInk.draw(board, note, opt({ x: nx, y: ny, color: RED, onPen: pen }));
+      await mark('arrow', { x: nx, y: ny, w: note.w, h: note.h });
+      await mark('cross', r(ct[3]));
+
+      // two-line highlight and the shapes on plain rects
+      const t2 = el('text', { x: 40, y: top + 300 }), t3 = el('text', { x: 40, y: top + 326 });
+      t2.textContent = 'The price rose 20% in March and then fell';
+      t3.textContent = '20% in April. What is the net change?';
+      await HandInk.draw(board, HandInk.highlight([r(t2), sub(t3, 0, 12)], { seed }), opt({ color: 'rgba(255, 205, 0, .42)', onPen: pen }));
+      let x = 40;
+      for (const kind of ['underline', 'circle', 'box', 'cross', 'tick']) {
+        const rect = { x, y: top + 380, w: 70, h: 22 };
+        el('rect', { x: rect.x, y: rect.y, width: rect.w, height: rect.h, fill: '#eef1f7' });
+        await mark(kind, rect);
+        x += 92;
+      }
+    })());
+
+    await Promise.all(jobs);
+    if (!signal.aborted) status.textContent = 'done';
+  }
+  document.getElementById('replay').addEventListener('click', run);
+  run().catch(e => { status.textContent = 'error: ' + e.message; });
+})();
+</script>
+</body>
+</html>

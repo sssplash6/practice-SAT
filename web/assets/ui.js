@@ -2437,6 +2437,9 @@
       });
     } };
   }
+  // the first admin page this account holds a right for, or null (Exports alone has its own item)
+  const ADMIN_TABS = [['students', '/admin/'], ['tests', '/admin/tests/'], ['access', '/admin/access/'], ['reports', '/admin/reports/'], ['leads', '/admin/leads/'], ['admins', '/admin/admins/']];
+  const adminPage = me => { const t = ADMIN_TABS.find(([r]) => (me.admin || []).includes(r)); return t ? t[1] : null; };
   function accountItems() {
     const d = shellData || {}, me = d.me || {}, saved = !!me.linked;
     const items = [{ head: head(d) }];
@@ -2454,6 +2457,9 @@
       { label: d.report_replies ? ['Settings ', dot(), h('span', { class: 'sr', text: `, ${plural(d.report_replies, 'unread reply', 'unread replies')}` })] : 'Settings',
         icon: 'settings', href: '/me/settings/', kbd: 'G S' });
     if (!saved) items.push({ label: 'Sign in', icon: 'signin', href: '/signin/' });
+    // admin rights (server/rights.py, me.admin): the server checks them again on every request
+    if (adminPage(me)) items.push({ label: 'Admin', icon: 'shield', href: adminPage(me) });
+    if ((me.admin || []).includes('exports')) items.push({ label: 'Exports', icon: 'save', href: '/exports/' });
     items.push({ label: 'Help & FAQ', icon: 'help', href: '/help/', kbd: 'G H' },
       tourItem(),
       { label: 'Send feedback', icon: 'chat', onClick: feedback },
@@ -2528,6 +2534,8 @@
       row('Settings', 'settings', { href: '/me/settings/', current: here === 'me' && page() === 'settings', meta: d && d.report_replies ? dot() : null }),
       !saved && !shared ? row('Save your progress', 'save', { href: '/me/settings/#account', meta: dot() }) : null,
       !saved ? row('Sign in', 'signin', { href: '/signin/' }) : null,
+      adminPage(me) ? row('Admin', 'shield', { href: adminPage(me) }) : null,
+      (me.admin || []).includes('exports') ? row('Exports', 'save', { href: '/exports/' }) : null,
       row('Help & FAQ', 'help', { href: '/help/', current: here === 'help' }),
       tourPage ? row('Show this page’s tour', 'help', { onClick: () => need('tour').then(() => UI.tour.start(tourPage, { force: true })).catch(() => {}) }) : null,
       row('Send feedback', 'chat', { onClick: feedback })),

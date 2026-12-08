@@ -2,12 +2,173 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>SAT Freshman admin</title>
-<!-- /admin opens the students board; without this page /admin fell to the 404 page, whose shell sent a
-     browser that is not signed in as a student to the email sign-in -->
-<meta http-equiv="refresh" content="0; url=/admin/students/">
-<script>location.replace('/admin/students/' + location.search);</script>
+<title>Overview · SAT Freshman admin</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/head.js"></script>
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="stylesheet" href="/admin/admin.css">
 </head>
-<body><p><a href="/admin/students/">Admin</a></p></body>
+<body data-page="admin">
+<main class="page">
+  <div class="adm" id="root"></div>
+</main>
+<script src="/assets/ui.js"></script>
+<script src="/assets/kit.js"></script>
+<script src="/assets/charts.js"></script>
+<script src="/admin/admin.js"></script>
+<script>
+/* Overview: is the platform used, by whom, and is it working, over a date range against the one before.
+   Filters (dates, group, subject) stay in the address. Two requests run side by side: /overview (tiles,
+   activity, groups, who needs attention, practice and tests) and /overview/skills (weakest skills, missed
+   traps, reported questions), so each stays quick. */
+(() => {
+  const { h, api, boot, num, pct, ago, tone, student, filters, query, span, before, delta, hours, signed, riskTags, RISK } = AD;
+  const root = document.getElementById('root');
+  const card = (title, sub, ...kids) => h('section', { class: 'adm-card' }, h('header', {}, h('h2', { text: title }), sub ? h('p', { class: 'sub', text: sub }) : null), ...kids);
+  const who = (p, sub) => h('div', {}, h('a', { class: 'adm-name', href: student(p.ref), text: p.name || 'No name yet' }), sub ? h('span', { class: 'adm-sm', text: sub }) : null);
+  const fact = (big, small) => h('span', { class: 'fact' }, big, small ? h('small', { text: small }) : null);
+  const subj = s => (s === 'rw' ? 'R&W' : 'Math');
+  const ACTION = { add: 'Gave access', edit: 'Edited an address', group: 'Moved to a group', remove: 'Removed from the list', rename: 'Renamed', 'sign out': 'Signed out',
+    'admin add': 'Added an admin', 'admin edit': 'Changed an admin', 'admin remove': 'Removed an admin' };
+  const by = w => (!w ? null : w === 'owner' ? 'by the owner' : w === 'migration' ? 'kept from the old staff rule' : `by ${w}`);
+  let bar = null, metric = 'active';
+
+  const draw = async () => {
+    const v = bar ? bar.values() : Object.fromEntries(new URLSearchParams(location.search));
+    const qs = query(v, ['range', 'group', 'subject', 'status']);
+    const [d, k] = await Promise.all([api(`/overview${qs}`), api(`/overview/skills${qs}`)]);
+    const f = d.filters, t = d.tiles, at = d.attention;
+    if (!bar) bar = filters(null, ['range', 'group', 'subject', 'status'], { groups: d.groups, keep: ['range'], onChange: () => boot(root, 'Overview', draw) });
+    const link = (path, extra) => `${path}${query({ range: f.range, group: f.group, subject: f.subject, status: f.status, ...extra })}`;
+
+    const tiles = h('div', { class: 'stats adm-tiles' });
+    UI.tile(tiles, { label: 'Active students', value: t.active, sub: `of ${num(t.students)}${t.new ? ` · ${num(t.new)} new` : ''}`, delta: delta(t.active, t.active_prev) });
+    UI.tile(tiles, { label: 'Time answering', value: hours(t.minutes), sub: t.active ? `${hours(Math.round(t.minutes / t.active))} per active student` : null, delta: delta(t.minutes, t.minutes_prev) });
+    UI.tile(tiles, { label: 'Questions', value: t.answers, sub: t.active ? `${num(Math.round(t.answers / t.active))} per active student` : null, delta: delta(t.answers, t.answers_prev) });
+    UI.tile(tiles, { label: 'Accuracy', value: t.accuracy === null ? null : Math.round(t.accuracy * 100), unit: '%', delta: delta(t.accuracy, t.accuracy_prev, true) });
+    // the Tests page counts back from now, so it opens only for a range that ends today
+    const today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    UI.tile(tiles, { label: 'Tests finished', value: t.tests, href: f.to === today ? `/admin/tests/?hours=${Math.min(720, f.days * 24)}${f.group && f.group !== '-' ? `&group=${encodeURIComponent(f.group)}` : ''}` : null,
+      sub: [t.flagged ? `${num(t.flagged)} flagged` : 'none flagged', t.live ? `${num(t.live)} live now` : ''].filter(Boolean).join(' · '), delta: delta(t.tests, t.tests_prev) });
+
+    // activity, one measure at a time: a bar a day (a week past 92 days); each bar's tip has the rest
+    const weekly = d.bucket === 'week';
+    const act = card('Activity', weekly ? 'Each week of the range' : 'Each day of the range');
+    const plot = h('div');
+    const foot = h('p', { class: 'adm-count' });
+    const MET = {
+      active: { label: 'Students', unit: 'q', value: x => x.active, look: 'soft', name: 'Students active' },
+      answers: { label: 'Questions', unit: 'q', value: x => x.answers, look: 'soft', name: 'Questions answered' },
+      minutes: { label: 'Time', unit: 'min', value: x => x.minutes, look: 'soft', name: 'Time answering' },
+      accuracy: { label: 'Accuracy', unit: '%', value: x => (x.answers ? Math.round(x.right / x.answers * 100) : 0), look: 'soft', name: 'Accuracy' },
+    };
+    const paint = () => {
+      const m = MET[metric];
+      plot.replaceChildren();
+      UI.barChart(plot, d.series.map((x, i) => ({ day: x.day, value: m.value(x), today: !weekly && i === d.series.length - 1 && x.day === new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10),
+        tip: [`${num(x.active)} student${x.active === 1 ? '' : 's'}`, `${num(x.answers)} questions`, hours(x.minutes), x.answers ? `${pct(x.right / x.answers)} right` : ''].filter(Boolean).join(' · ') })),
+        { unit: m.unit, labels: 'date', today: 'amber', height: 180, series: [{ key: 'value', label: m.name, look: m.look }], legend: false, label: `${m.name}, ${span(f)}` });
+      foot.textContent = metric === 'active' && d.weeks.length ? `Different students each week: ${d.weeks.map(w => num(w.active)).join(' · ')}` : '';
+      foot.hidden = !foot.textContent;
+    };
+    act.append(h('div', { class: 'adm-segrow' }, UI.seg(null, Object.entries(MET).map(([value, m]) => ({ value, label: m.label })), { value: metric, label: 'Measure', onChange: x => { metric = x; paint(); } }).el), plot, foot);
+
+    // groups side by side; a row picks that group
+    const gt = card('Groups', `${span(f)}${f.subject ? `, ${subj(f.subject)}` : ''}. Score is the average now, change since each student's first test.`);
+    UI.table(gt, [
+      { key: 'group', label: 'Group', render: g => (g.group ? h('span', { class: 'adm-name', text: g.group }) : h('span', { class: 'adm-sm', text: 'No group' })) },
+      { key: 'students', label: 'Students', num: true },
+      { key: 'active_share', label: 'Active', num: true, render: g => pct(g.active_share), title: 'Share of the group that answered at least once in the range' },
+      { key: 'minutes_per_active', label: 'Time each', num: true, render: g => hours(g.minutes_per_active), title: 'Time answering per active student' },
+      { key: 'answers_per_student', label: 'Questions each', num: true },
+      { key: 'accuracy', label: 'Accuracy', num: true, render: g => h('span', { class: tone(g.accuracy), text: pct(g.accuracy) }) },
+      { key: 'score', label: f.subject ? `${subj(f.subject)} now` : 'Total now', num: true, render: g => (g.score ? num(g.score) : '-'), title: 'Average score now, of the students with one' },
+      { key: 'change', label: 'Change', num: true, render: g => signed(g.change), title: 'Average points gained since the first test, of students with two or more' },
+    ], d.by_group, { compact: true, sortable: true, empty: 'No students yet.', label: 'Groups', you: g => !!f.group && g.group === f.group,
+      onRow: g => bar.set('group', f.group === (g.group || '-') ? '' : (g.group || '-')) });
+
+    // who needs attention: each risk with its count (a link to that list), then the students with the most
+    const risks = [['quiet', 'inactive'], ['falling', 'falling'], ['plan', 'plan'], ['flagged', 'flagged']];
+    const attn = card('Needs attention', at.students ? `${num(at.students)} of ${num(t.students)} students have a risk flag` : 'Nobody has a risk flag in this range',
+      h('ul', { class: 'adm-list adm-risklist' }, risks.map(([status, key]) => h('li', {},
+        h('a', { class: 'adm-name', href: link('/admin/students/', { status }), text: RISK[key] }),
+        fact(num(at.counts[key])))),
+        at.not_started ? h('li', {}, h('a', { class: 'adm-name', href: link('/admin/students/', { status: 'not_started' }), text: 'Signed in, not started' }), fact(num(at.not_started))) : null,
+        at.not_joined ? h('li', {}, h('a', { class: 'adm-name', href: `/admin/access/?status=no${f.group ? `&group=${encodeURIComponent(f.group)}` : ''}`, text: 'Approved, never signed in' }), fact(num(at.not_joined))) : null),
+      at.rows.length ? h('ul', { class: 'adm-list' }, at.rows.slice(0, 5).map(p => h('li', {}, h('div', {}, who(p, p.group), riskTags(p.risks)), fact(ago(p.last), 'last active')))) : null,
+      at.students > 5 ? h('a', { class: 'quiet adm-more', href: link('/admin/students/', { status: 'risk' }), text: `All ${num(at.students)}` }) : null);
+
+    // where they are weak: skills from weakest up, or each domain
+    const weak = card('Weakest skills', `${span(f)}. Skills with 20 or more answers.`);
+    const wbody = h('div');
+    const showWeak = which => wbody.replaceChildren(which === 'domains'
+      ? AD.weakList(k.domains.map(x => ({ ...x, name: x.domain, domain: '' })), () => '', 'No answers in this range.')
+      : AD.weakList(k.skills, s => `${num(s.students)} student${s.students === 1 ? '' : 's'}`, 'Not enough answers in this range yet.'));
+    weak.querySelector('header').append(UI.seg(null, [{ value: 'skills', label: 'Skills' }, { value: 'domains', label: 'Domains' }], { value: 'skills', label: 'Show', onChange: showWeak }).el);
+    weak.append(wbody);
+    showWeak('skills');
+
+    const traps = card('Most-missed traps', 'A Math trap is the mistake the wrong option names; an R&W one is the question type.',
+      k.traps.length ? h('ul', { class: 'adm-list' }, k.traps.slice(0, 8).map(x => h('li', {},
+        h('div', {}, h('span', { class: 'adm-name', text: x.label }), h('span', { class: 'adm-sm', text: [subj(x.subject), x.skill].filter(Boolean).join(' · ') })),
+        fact(`${num(x.misses)}×`, `${num(x.students)} student${x.students === 1 ? '' : 's'}`)))) : h('p', { class: 'adm-empty', text: 'No missed traps in this range.' }));
+
+    // practice against tests, and where section scores landed
+    const mix = d.mix;
+    const tests = card('Practice and tests', `${num(mix.tests.sittings)} test${mix.tests.sittings === 1 ? '' : 's'} finished${mix.tests.discarded ? `, ${num(mix.tests.discarded)} discarded` : ''}`);
+    UI.stackBar(tests, [{ key: 'p', label: 'Practice', value: mix.practice.minutes, tip: `Practice · ${num(mix.practice.answers)} questions · ${hours(mix.practice.minutes)}` },
+      { key: 't', label: 'Tests', value: mix.tests.minutes, tip: `Tests · ${num(mix.tests.sittings)} sittings · ${hours(mix.tests.minutes)}` }],
+    { format: v => hours(v), label: 'Time in practice and in tests' });
+    const bandKeys = Object.keys(d.bands);
+    if (bandKeys.some(s => d.bands[s].some(b => b.n))) {
+      const bplot = h('div');
+      const drawBands = s => { bplot.replaceChildren(); UI.barChart(bplot, d.bands[s].map(b => ({ label: b.band, value: b.n, tip: `${num(b.n)} section${b.n === 1 ? '' : 's'}` })),
+        { labels: 'label', unit: 'q', height: 140, series: [{ key: 'value', label: 'Sections', look: 'soft' }], legend: false, label: `${subj(s)} section scores, ${span(f)}` }); };
+      const head = h('div', { class: 'adm-subhead' }, h('h3', { text: 'Section scores in the range' }),
+        bandKeys.length > 1 ? UI.seg(null, bandKeys.map(s => ({ value: s, label: subj(s) })), { value: bandKeys[0], label: 'Subject', onChange: drawBands }).el : null);
+      tests.append(head, bplot);
+      queueMicrotask(() => drawBands(bandKeys[0]));
+    }
+
+    const rep = card('Most-reported questions', `${num(t.reports_open)} report${t.reports_open === 1 ? '' : 's'} open in all`,
+      k.reported.length ? h('ul', { class: 'adm-list' }, k.reported.map(x => h('li', {},
+        h('div', {}, h('a', { class: 'adm-name', href: `/admin/reports/?template=${encodeURIComponent(x.template)}`, text: x.label }),
+          h('span', { class: 'adm-sm', title: x.template, text: [subj(x.subject), x.subject === 'rw' ? x.skill : x.template].filter(Boolean).join(' · ') })),
+        fact(num(x.reports), x.open ? `${num(x.open)} open` : 'none open')))) : h('p', { class: 'adm-empty', text: 'No question reports in this range.' }));
+
+    const log = card('Admin changes', 'Made from these pages, newest first',
+      d.log.length ? h('ul', { class: 'adm-list adm-log' }, d.log.map(r => h('li', {},
+        h('div', {}, h('span', { text: `${ACTION[r.action] || r.action}: ${r.target}` }), r.detail || r.who ? h('span', { class: 'adm-sm', text: [r.detail && r.detail.length > 90 ? r.detail.slice(0, 88) + '…' : r.detail, by(r.who)].filter(Boolean).join(' · ') }) : null),
+        h('span', { class: 'fact' }, h('small', { text: ago(r.at) }))))) : h('p', { class: 'adm-empty', text: 'Nothing changed here yet.' }));
+    if (d.log.length >= 6) log.append(h('button', { type: 'button', class: 'quiet adm-more', text: 'Show all', onclick: showLog }));
+
+    const title = f.group ? (f.group === '-' ? 'No group' : f.group) : 'Overview';
+    root.replaceChildren(
+      h('div', { class: 'adm-head' }, h('div', {}, h('h1', { class: 'h1', text: title }),
+        h('p', { class: 'adm-meta', text: `${span(f)} · ${num(t.students)} students${f.status ? ' with that status' : ''}${f.subject ? ` · ${subj(f.subject)} only` : ''} · against ${before(f)}` }))),
+      bar.el, tiles, act, gt,
+      h('div', { class: 'adm-grid' }, h('div', { class: 'adm-col' }, attn, weak), h('div', { class: 'adm-col' }, traps, tests, rep, log)),
+      h('p', { class: 'help adm-note', text: 'Active means answered at least one question. Time is time answering questions, each answer counted up to 10 minutes; nothing else on the site is timed. Accuracy counts first answers only (no repeats, disputed or voided questions). The range is compared with the same number of days just before it.' }));
+    queueMicrotask(paint);     // once the card is on the page, so the chart takes its real width
+    document.title = `${title} · SAT Freshman admin`;
+  };
+
+  async function showLog() {
+    const d = await api('/log?limit=200');
+    UI.sheet({ title: 'Admin changes', size: 'lg',
+      body: h('ul', { class: 'adm-list adm-log' }, d.rows.map(r => h('li', {},
+        h('div', {}, h('span', { text: `${ACTION[r.action] || r.action}: ${r.target}` }), h('span', { class: 'adm-sm', text: [r.detail, by(r.who), r.ip].filter(Boolean).join(' · ') })),
+        h('span', { class: 'fact' }, h('small', { text: new Date(r.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) }))))) });
+  }
+
+  boot(root, 'Overview', draw);
+})();
+</script>
+</body>
 </html>

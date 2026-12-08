@@ -1510,7 +1510,7 @@ def _pace_suggest(learner: str, row, subject: str = "math") -> tuple[dict | None
     """How the last three tests of a subject sit against the straight line from start to target; the
     mean as a range (scoring.band) for the track, and a new starting score when they drift 40 off."""
     cfg = cfg_of(row)
-    begin, goal = cfg.get(START[subject]), min(_goal(cfg, subject), 780)
+    begin, goal = cfg.get(START[subject]), min(_goal(cfg, subject), scoring.TOP)
     sit = [x for x in estimate._sittings(learner, subject) if x["at"] >= row["start"] and x["kind"] in deps.TEST_KINDS][:3]
     if not sit or begin is None:
         return None, None
@@ -2000,7 +2000,7 @@ def _verdict_levers(learner: str, row, days: list[dict], score_pace: dict | None
     for s in SUBJECTS:
         recent = estimate._mean3(estimate._sittings(learner, s))
         start_s = recent or cfg.get(START[s]) or 520
-        needs_s = round((min(_goal(cfg, s), 780) - start_s) / weeks_left, 1)
+        needs_s = round((min(_goal(cfg, s), scoring.TOP) - start_s) / weeks_left, 1)
         projected = estimate.projection(learner, exam, s)
         made = projected["slope_used"] if projected else None
         verdict[s] = {"kind": "on_pace" if made is not None and made >= needs_s else
@@ -2051,7 +2051,7 @@ def _verdict_levers(learner: str, row, days: list[dict], score_pace: dict | None
             effect = capacity(available + extra_days * cfg["minutes"], len(future) + extra_days, required)
             levers.append({"kind": "date", "label": f"Move to {later}",
                            "patch": {"exam_date": later},
-                           "effect": {"needs_per_week": round((min(cfg["target"], 780) - baseline) / later_weeks, 1),
+                           "effect": {"needs_per_week": round((min(cfg["target"], scoring.TOP) - baseline) / later_weeks, 1),
                                       **effect}})
     return verdict, levers[:3], workload
 
@@ -2084,9 +2084,9 @@ def propose(learner: str, tz: int = 0) -> dict:
     rw_current = (estimate._mean3(rw_sittings) or (round(rw_sittings[0]["mid"] / 10) * 10 if rw_sittings else None)
                   or (row["rw_now"] if row else None))
     cfg = {"current": current, "measure": current is None,
-           "target": row["target"] if row and row["target"] else min(round((current or 500) / 10) * 10 + 100, 780) if current else 600,
+           "target": row["target"] if row and row["target"] else min(round((current or 500) / 10) * 10 + 100, scoring.TOP) if current else 600,
            "rw_current": rw_current,
-           "rw_target": row["rw_target"] if row and row["rw_target"] else min(rw_current + 100, 780) if rw_current else 600,
+           "rw_target": row["rw_target"] if row and row["rw_target"] else min(rw_current + 100, scoring.TOP) if rw_current else 600,
            "exam_date": row["exam_date"] if row and row["exam_date"] and row["exam_date"] > today(tz).isoformat() else published[0],
            "minutes": row["minutes"] if row and row["minutes"] else snapped,
            "days": row["days"] if row and row["days"] else pattern,
@@ -2145,7 +2145,7 @@ def preview(learner: str, cfg: dict, tz: int = 0) -> dict:
         kind, _, minutes = kind_of(cfg, start, d)
         week.append({"date": d.isoformat(), "kind": kind, "minutes": minutes,
                      "topics": allocation.get(d.isoformat(), [])})
-    rw_note = scoring.fraction_for(_goal(cfg, "rw"))
+    rw_note = scoring.fraction_for(_goal(cfg, "rw"), "rw")
     return {"study_days": study_days, "tests": {"count": len(tests), "size": cfg["test_size"],
                                                    "weekday": cfg["test_day"]},
             "hours": hours, "questions": sum(math.floor(m * 60 * (by_subject["math"] / deps.PACE["math"] +
@@ -2293,7 +2293,7 @@ def _payload(learner: str, tz: int = 0, pid: str | None = None, *, shared: bool 
         drift = paces[s][1]
         if drift:
             old_needs = verdict[s]["needs_per_week"]
-            new_needs = round((min(_goal(cfg, s), 780) - drift["current"]) /
+            new_needs = round((min(_goal(cfg, s), scoring.TOP) - drift["current"]) /
                               max(1 / 7, (exam - today(tz)).days / 7), 1)
             drift["preview"] = (f"{'' if s == 'math' else 'R&W: '}Start from {drift['current']}"
                                 f" · needs +{new_needs} a week instead of +{old_needs}")

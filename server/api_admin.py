@@ -1,99 +1,172 @@
-"""The students board for the admin: who is on the platform and how each one is doing.
+"""The admin pages' API: how the academy, each group and each student is doing, and the approved list.
 
-Behind SATF_ADMIN_TOKEN (sent as X-Admin, like the reports inbox):
-  GET /api/admin/students        one row per student
-  GET /api/admin/students/{id}   everything about one student, grouped
-  GET /api/admin/access          the approved list for email sign-in
-  POST /api/admin/access         add pasted addresses to it
-Only the approved list is written here; the rest reads what the app already records.
+Each route needs one right (rights.need: the owner token, sent as X-Admin, or a signed-in admin), shown here:
+  students  GET  /api/admin/overview                  the platform over a date range (admin_stats.py)
+  students  GET  /api/admin/students                  one row per student over a date range (admin_stats.py)
+  students  GET  /api/admin/students/{ref}            everything about one student, grouped, and their range stats
+  students  PUT  /api/admin/students/{ref}            rename, move to a group
+  students  POST /api/admin/students/{ref}/signout    sign out every device of theirs
+  students  GET  /api/admin/students/{ref}/pdf        their progress PDF
+  students  GET  /api/admin/log                       the changes made here: each row only with its page's right
+  tests     GET  /api/admin/tests                     every test sitting in a window, integrity first
+  access    GET  /api/admin/access                    the approved list for email sign-in
+  access    POST /api/admin/access                    add pasted addresses to it
+  access    PUT  /api/admin/access                    edit one address
+  access    POST /api/admin/access/group              move addresses to a group
+  access    POST /api/admin/access/remove             take addresses that never signed in off the list
+  (the Admins page's routes: api_admins.py; Reports: reports.py)
+A student's group is the group of their address on the approved list. A student is addressed by `ref`, a
+hash of the learner id, never the id: an `a:` id from before email sign-in is itself a sign-in credential.
+Every write is kept in admin_log with who made it. Overview, the students table and the student page share
+admin_stats.py's filters (range, group, subject, q, status); its router is included in this one.
 """
 
 from __future__ import annotations
 
 import datetime as dt
-import hmac
+import hashlib
 import json
-import os
 import re
 
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 
-from . import account, api_me, api_tests, db, progress, scoring
+from . import account, api_me, api_tests, db, deps, progress, rights, scoring
+from .rights import need
 
 router = APIRouter()
+STUDENTS, TESTS_R, ACCESS = (Depends(need(r)) for r in ("students", "tests", "access"))
 
 COUNTED = progress.COUNTED
 TESTS = ("mock", "section", "module", "paper", "twin", "custom", "diagnostic", "shared")
 SKIP = ("gone:", "sample:")
-
-
-def _admin(x_admin: str | None) -> None:
-    want = os.environ.get("SATF_ADMIN_TOKEN")
-    if not want:
-        raise HTTPException(404, "Not Found")
-    if not x_admin or not hmac.compare_digest(x_admin.encode(), want.encode()):
-        raise HTTPException(403, "wrong admin token")
+REF = re.compile(r"^[0-9a-f]{16}$")
 
 
 def _minutes(ms) -> int:
     return round((ms or 0) / 60000)
 
 
-@router.get("/api/admin/students")
-def students(x_admin: str | None = Header(default=None)) -> dict:
-    _admin(x_admin)
-    att = {r["learner"]: r for r in db.rows(
-        f"SELECT learner, COUNT(*) n, SUM(correct) rt, MAX(at) last, MIN(at) first, SUM(MIN(COALESCE(ms,0),600000)) ms,"
-        f" COUNT(DISTINCT substr(at,1,10)) days FROM attempts WHERE {COUNTED} GROUP BY learner")}
-    tests = {r["learner"]: r["n"] for r in db.rows(
-        f"SELECT learner, COUNT(*) n FROM sessions WHERE finished IS NOT NULL AND abandoned IS NULL"
-        f" AND kind IN ({','.join('?' * len(TESTS))}) GROUP BY learner", *TESTS)}
-    mistakes = {r["learner"]: r["n"] for r in db.rows(
-        "SELECT learner, COUNT(*) n FROM traps WHERE closed IS NULL GROUP BY learner")}
-    emails = {}
-    for r in db.rows("SELECT learner, email, verified FROM users WHERE learner IS NOT NULL ORDER BY verified, created"):
-        emails[r["learner"]] = r["email"]
+def _ago(**kw) -> str:
+    return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(**kw)).isoformat(timespec="seconds")
+
+
+def ref(learner: str) -> str:
+    return hashlib.sha256(learner.encode()).hexdigest()[:16]
+
+
+def _learner(r: str):
+    """The learner row behind a ref, or 404."""
+    if REF.match(r or ""):
+        lid = next((x["id"] for x in db.rows("SELECT id FROM learners") if ref(x["id"]) == r), None)
+        if lid:
+            return db.one("SELECT * FROM learners WHERE id=?", lid)
+    raise HTTPException(404, "no such student")
+
+
+PRIMARY = "ORDER BY u.verified DESC, u.created"     # a learner's own address: verified first, the oldest of those
+
+
+def _emails() -> dict[str, str]:
+    """Each learner's address, the one every admin view and the parent view show (detail() orders the same)."""
+    out: dict[str, str] = {}
+    for r in db.rows(f"SELECT u.learner, u.email FROM users u WHERE u.learner IS NOT NULL {PRIMARY}"):
+        out.setdefault(r["learner"], r["email"])
+    return out
+
+
+def _groups() -> dict[str, str]:
+    """Each learner's group: the approved list's group for their address, else for another address of theirs."""
+    out: dict[str, str] = {}
+    for r in db.rows("SELECT u.learner, a.grp FROM users u JOIN email_allow a ON a.email=lower(u.email)"
+                     f" WHERE u.learner IS NOT NULL AND COALESCE(a.grp,'')<>'' {PRIMARY}"):
+        out.setdefault(r["learner"], r["grp"])
+    return out
+
+
+def _week(x_tz: int = 0) -> tuple[str, str]:
+    """This week and last, as every admin view counts them: from local midnight 6 days ago (today and the 6 days
+    before it, the admin's days by X-Tz), and the 7 days before that. UTC stamps, compared with attempts.at."""
+    today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=x_tz)).date()
+    start = dt.datetime.combine(today - dt.timedelta(days=6), dt.time(), dt.timezone.utc) + dt.timedelta(minutes=x_tz)
+    return start.isoformat(timespec="seconds"), (start - dt.timedelta(days=7)).isoformat(timespec="seconds")
+
+
+def _log(request: Request, action: str, target: str = "", detail: str = "") -> None:
+    db.run("INSERT INTO admin_log(at,ip,action,target,detail,who) VALUES (?,?,?,?,?,?)",
+           deps.now(), account._ip(request), action, target[:200], detail[:500], rights.caller(request).by)
+
+
+def _log_right(r) -> str:
+    """The right a log row belongs to: who may read it."""
+    if r["action"].startswith("admin "):
+        return "admins"
+    if r["action"].startswith("lead "):
+        return "leads"
+    if r["action"] in ("add", "edit", "remove") or (r["action"] == "group" and " address" in (r["target"] or "")):
+        return "access"
+    return "students"       # rename, a student's group, sign out
+
+
+def log_rows(request: Request, limit: int, ip: bool = True) -> list[dict]:
+    """The latest admin_log rows the caller may see: each only with the right of the page that made it; who made
+    it and from where only for the owner and holders of admins (an admin's address opens their account)."""
+    me = rights.caller(request)
+    see_who = me.owner or "admins" in me.rights
     out = []
-    guardians = {r["parent"] for r in db.rows("SELECT DISTINCT parent FROM guardians")}
-    for l in db.rows("SELECT id, name, handle, country, created, target, exam_date, rating, rated FROM learners"):
-        if l["id"].startswith(SKIP):
+    for r in db.rows("SELECT at, ip, action, target, detail, who FROM admin_log ORDER BY id DESC LIMIT 2000"):
+        if _log_right(r) not in me.rights:
             continue
-        a = att.get(l["id"])
-        if l["id"] in guardians and not a:
-            continue                       # a parent's own account, not a student
-        t = tests.get(l["id"], 0)
-        if not a and not t and not emails.get(l["id"]) and not l["name"]:
-            continue                       # opened the site and did nothing: not a student yet
-        n = a["n"] if a else 0
-        out.append({"id": l["id"], "name": l["name"] or l["handle"] or "", "handle": l["handle"], "email": emails.get(l["id"]),
-                    "country": l["country"], "joined": l["created"], "last": a["last"] if a else None,
-                    "answers": n, "accuracy": round((a["rt"] or 0) / n, 3) if n else None,
-                    "minutes": _minutes(a["ms"]) if a else 0, "days": a["days"] if a else 0, "tests": t,
-                    "open_mistakes": mistakes.get(l["id"], 0), "target": l["target"], "exam_date": l["exam_date"],
-                    "rating": round(l["rating"]) if l["rated"] else None})
-    out.sort(key=lambda x: x["last"] or x["joined"] or "", reverse=True)
-    week = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)).isoformat()
-    return {"students": out, "total": len(out), "active_7d": sum(1 for x in out if (x["last"] or "") >= week),
-            "answers": sum(x["answers"] for x in out)}
+        row = dict(r)
+        if not (ip and see_who):
+            row.pop("ip")
+        if not see_who:
+            row.pop("who")
+        out.append(row)
+        if len(out) >= max(1, min(limit, 500)):
+            break
+    return out
 
 
-@router.get("/api/admin/students/{learner}")
-def student(learner: str, x_admin: str | None = Header(default=None)) -> dict:
-    _admin(x_admin)
-    l = db.one("SELECT * FROM learners WHERE id=?", learner)
-    if l is None:
-        raise HTTPException(404, "no such student")
-    return detail(l)
+def _fuller(request: Request, learner: str) -> None:
+    """A student account that is also an admin holding a right the caller lacks is the owner's (or a fuller
+    admin's) to rename, regroup or sign out."""
+    me = rights.caller(request)
+    lack = set(rights.rights_of(learner)) - me.rights
+    if not me.owner and lack:
+        raise HTTPException(403, "This account is an admin with rights you don't hold, so only the owner can change it.")
 
 
-def detail(l) -> dict:
-    """Everything about one learner row, grouped. The admin page shows it whole, the parent view a part."""
+def _group_names() -> list[str]:
+    return [r["grp"] for r in db.rows("SELECT DISTINCT grp FROM email_allow WHERE COALESCE(grp,'')<>'' ORDER BY grp")]
+
+
+@router.get("/api/admin/students/{r}", dependencies=[STUDENTS])
+def student(r: str, rng: str | None = Query(None, alias="range"), subject: str = "", x_tz: int = Depends(deps.tz_of)) -> dict:
+    """detail() and, under `stats`, the range's numbers (admin_stats.student_stats): the student page."""
+    from . import admin_stats
+    l = _learner(r)
+    stats = admin_stats.student_stats(l["id"], rng, subject, x_tz)      # a bad range or subject is a 422 before any work
+    out = detail(l, x_tz)
+    learner = l["id"]
+    out["profile"]["group"] = _groups().get(learner) or ""
+    out["devices"] = [{"label": d["label"], "method": d["method"], "created": d["created"], "last_seen": d["last_seen"],
+                       "shared": bool(d["session_only"]), "revoked": d["revoked"]}
+                      for d in db.rows("SELECT label, method, created, last_seen, session_only, revoked FROM devices"
+                                       " WHERE learner=? ORDER BY revoked IS NOT NULL, COALESCE(last_seen, created) DESC LIMIT 20", learner)]
+    out["groups"] = _group_names()
+    out["stats"] = stats
+    return out
+
+
+def detail(l, tz: int = 0) -> dict:
+    """Everything about one learner row, grouped. The admin page shows it whole, the parent view a part.
+    `tz` (X-Tz) makes last30 the reader's own days; the parent view keeps UTC days."""
     learner = l["id"]
     users = [dict(r) for r in db.rows(
         "SELECT email, verified, created, last_login FROM users WHERE learner=? ORDER BY verified DESC, created", learner)]
     plan = db.one("SELECT 1 FROM plans WHERE learner=? LIMIT 1", learner) if _has_table("plans") else None
-    profile = {"id": l["id"], "name": l["name"], "handle": l["handle"], "country": l["country"], "joined": l["created"],
+    profile = {"ref": ref(l["id"]), "name": l["name"], "handle": l["handle"], "country": l["country"], "joined": l["created"],
                "email": users[0]["email"] if users else None, "email_verified": bool(users and users[0]["verified"]),
                "last_login": users[0]["last_login"] if users else None, "exam_date": l["exam_date"], "target": l["target"],
                "current": l["current"], "rw_target": l["rw_target"], "rw_now": l["rw_now"],
@@ -108,12 +181,13 @@ def detail(l) -> dict:
                 "minutes": _minutes(tot["ms"]), "active_days": tot["days"] or 0,
                 "hard_answers": tot["hard"] or 0, "hard_accuracy": round((tot["hard_rt"] or 0) / tot["hard"], 3) if tot["hard"] else None,
                 "hints_used": tot["hints"] or 0}
-    since = (dt.date.today() - dt.timedelta(days=29)).isoformat()
+    today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=tz)).date()
     by_day = {r["d"]: r for r in db.rows(
-        f"SELECT substr(at,1,10) d, COUNT(*) n, SUM(correct) rt FROM attempts WHERE learner=? AND {COUNTED} AND at>=? GROUP BY d", learner, since)}
+        f"SELECT date(at, ?) d, COUNT(*) n, SUM(correct) rt FROM attempts WHERE learner=? AND {COUNTED} AND at>=? GROUP BY d",
+        f"{-tz:+d} minutes", learner, _ago(days=31))}
     last30 = []
     for i in range(30):
-        d = (dt.date.today() - dt.timedelta(days=29 - i)).isoformat()
+        d = (today - dt.timedelta(days=29 - i)).isoformat()
         r = by_day.get(d)
         last30.append({"day": d, "answers": r["n"] if r else 0, "right": (r["rt"] or 0) if r else 0})
     try:
@@ -230,33 +304,92 @@ def _has_table(name: str) -> bool:
     return bool(db.one("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", name))
 
 
+# ------------------------------------------------------------------ one student: changes
+
+class StudentIn(BaseModel):
+    name: str | None = Field(None, max_length=80)
+    group: str | None = Field(None, max_length=80)
+
+
+@router.put("/api/admin/students/{r}", dependencies=[STUDENTS])
+def edit_student(r: str, body: StudentIn, request: Request, x_tz: int = Depends(deps.tz_of)) -> dict:
+    """A new name (the one the student and the boards see) or group (kept on their address in the approved
+    list, which is added for an address from before the list)."""
+    l = _learner(r)
+    _fuller(request, l["id"])
+    who = l["name"] or ref(l["id"])
+    if body.name is not None:
+        name = " ".join(body.name.split())
+        if not deps.NAME_OK.fullmatch(name) or len(name) > 40:
+            raise HTTPException(422, "A name is letters and spaces, at most 40 characters.")
+        if name != (l["name"] or ""):
+            db.run("UPDATE learners SET name=?, updated=? WHERE id=?", name, deps.now(), l["id"])
+            _log(request, "rename", who, name)
+            who = name
+    if body.group is not None:
+        grp = " ".join(body.group.split())[:40]
+        email = _emails().get(l["id"])
+        if not email:
+            raise HTTPException(422, "This student has no email address, and a group is kept on the address.")
+        email = email.strip().lower()
+        db.run("INSERT OR IGNORE INTO email_allow(email,name,grp,added) VALUES (?,?,?,?)", email, l["name"] or "", grp, deps.now())
+        db.run("UPDATE email_allow SET grp=? WHERE email IN (SELECT lower(email) FROM users WHERE learner=?)", grp, l["id"])
+        _log(request, "group", who, grp or "no group")
+    return student(r, None, "", x_tz)
+
+
+@router.post("/api/admin/students/{r}/signout", dependencies=[STUDENTS])
+def sign_out(r: str, request: Request) -> dict:
+    """Every device of theirs signed out, and a code from before email sign-in retired (as Settings' Sign out
+    everywhere else does). Only with an address to sign back in with: without one the old code is the only key."""
+    l = _learner(r)
+    _fuller(request, l["id"])
+    if not _emails().get(l["id"]):
+        raise HTTPException(409, "This student has no email address to sign back in with.")
+    n = db.run("UPDATE devices SET revoked=? WHERE learner=? AND revoked IS NULL", deps.now(), l["id"]).rowcount
+    db.run("UPDATE learners SET swap_until=? WHERE id=?", deps.now(), l["id"])
+    _log(request, "sign out", l["name"] or ref(l["id"]), f"{n} device{'' if n == 1 else 's'}")
+    return {"devices": n}
+
+
+@router.get("/api/admin/students/{r}/pdf", dependencies=[STUDENTS])
+def student_pdf(r: str, lang: str = "en", x_tz: int = Depends(deps.tz_of)) -> Response:
+    from . import progress_pdf
+    if lang not in progress_pdf.LANGS:
+        raise HTTPException(422, "lang is one of uz, en, ru")
+    l = _learner(r)
+    return Response(progress_pdf.build(l["id"], x_tz, lang), media_type="application/pdf",
+                    headers={"Content-Disposition": 'attachment; filename="progress.pdf"', "Cache-Control": "no-store"})
+
+
 # ------------------------------------------------------------------ access (the approved list)
 
-@router.get("/api/admin/access")
-def access(x_admin: str | None = Header(default=None)) -> dict:
-    """Every approved address, newest first, and whether it has signed in yet."""
-    _admin(x_admin)
-    joined = {r["e"] for r in db.rows("SELECT lower(email) e FROM users WHERE email IS NOT NULL AND learner IS NOT NULL")}
+@router.get("/api/admin/access", dependencies=[ACCESS])
+def access() -> dict:
+    """Every approved address, newest first, and whether it has signed in yet (with the student it opens)."""
+    joined = {r["e"]: r["learner"] for r in db.rows(
+        "SELECT lower(email) e, learner FROM users WHERE email IS NOT NULL AND learner IS NOT NULL")}
     rows = [{"email": r["email"], "name": r["name"] or "", "group": r["grp"] or "", "added": r["added"],
-             "joined": r["email"] in joined}
+             "joined": r["email"] in joined, "ref": ref(joined[r["email"]]) if r["email"] in joined else None}
             for r in db.rows("SELECT email, name, grp, added FROM email_allow ORDER BY added DESC, email")]
-    return {"total": len(rows), "joined": sum(r["joined"] for r in rows), "rows": rows}
+    return {"total": len(rows), "joined": sum(r["joined"] for r in rows), "rows": rows, "groups": _group_names()}
 
 
 class AccessIn(BaseModel):
     text: str = Field(min_length=1, max_length=200_000)
+    update: bool = False
 
 
 _LETTER = re.compile(r"[^\W\d_]")
 
 
-@router.post("/api/admin/access")
-def give_access(body: AccessIn, x_admin: str | None = Header(default=None)) -> dict:
+@router.post("/api/admin/access", dependencies=[ACCESS])
+def give_access(body: AccessIn, request: Request) -> dict:
     """A pasted roster, one person a line: an address, optionally with a name and a group, split by
     commas, semicolons or tabs (a spreadsheet or document table pastes tabs, often with a row number
     and a phone too: the address is the part with an @, the name and group the first parts with
-    letters). New addresses are added; listed ones are left exactly as they were."""
-    _admin(x_admin)
+    letters). New addresses are added; listed ones keep their row unless `update`, which fills in the
+    name and group given (an empty part leaves that one as it was)."""
     out: dict[str, list[str]] = {"added": [], "already": [], "invalid": []}
     for line in body.text.splitlines():
         parts = [p.strip() for p in re.split(r"[\t,;]", line) if p.strip()]
@@ -264,21 +397,95 @@ def give_access(body: AccessIn, x_admin: str | None = Header(default=None)) -> d
             continue
         email = next((p for p in parts if "@" in p), parts[0])
         words = [p for p in parts if p is not email and _LETTER.search(p)]
-        got = account.allow(email, *(words + ["", ""])[:2], update=False)
-        out[got].append(email.strip().lower().rstrip(".") if got != "invalid" else line.strip()[:80])
-    return {**out, "total": db.one("SELECT COUNT(*) n FROM email_allow")["n"]}
+        got = account.allow(email, *(words + ["", ""])[:2], update=body.update)
+        out[got].append(email.strip().lower().rstrip(".") if got != "invalid" else line.strip())
+    if out["added"] or (body.update and out["already"]):
+        _log(request, "add", f"{len(out['added'])} added", ", ".join(out["added"][:20])
+             + (f"; {len(out['already'])} updated" if body.update and out["already"] else ""))
+    return {**out, "updated": body.update, "total": db.one("SELECT COUNT(*) n FROM email_allow")["n"]}
+
+
+class AccessEdit(BaseModel):
+    email: str = Field(max_length=200)
+    new_email: str | None = Field(None, max_length=200)
+    name: str | None = Field(None, max_length=80)        # None keeps what is there
+    group: str | None = Field(None, max_length=80)
+
+
+def _joined(email: str) -> bool:
+    return bool(db.one("SELECT 1 FROM users WHERE lower(email)=? AND learner IS NOT NULL", email))
+
+
+@router.put("/api/admin/access", dependencies=[ACCESS])
+def edit_access(body: AccessEdit, request: Request) -> dict:
+    """One address: its name and group, and (while nobody has signed in with it) the address itself, for a typo."""
+    email = body.email.strip().lower()
+    row = db.one("SELECT * FROM email_allow WHERE email=?", email)
+    if row is None:
+        raise HTTPException(404, "That address is not on the list.")
+    keep = lambda v, old: (old or "") if v is None else " ".join(v.split())[:40]
+    name, grp = keep(body.name, row["name"]), keep(body.group, row["grp"])
+    new = (body.new_email or email).strip().lower().rstrip(".")
+    if new != email:
+        if not account.EMAIL_SHAPE.match(new):
+            raise HTTPException(422, "That is not an email address.")
+        if _joined(email):
+            raise HTTPException(409, "Someone has signed in with this address, so it stays as it is.")
+        if db.one("SELECT 1 FROM email_allow WHERE email=?", new):
+            raise HTTPException(409, "That address is on the list already.")
+        if _joined(new):
+            raise HTTPException(409, "Another student signs in with that address.")
+    db.run("UPDATE email_allow SET email=?, name=?, grp=? WHERE email=?", new, name, grp, email)
+    changes = [f"{k} {a or '-'} -> {b or '-'}" for k, a, b in (("email", email, new), ("name", row["name"] or "", name),
+                                                               ("group", row["grp"] or "", grp)) if (a or "") != b]
+    if changes:
+        _log(request, "edit", email, "; ".join(changes))
+    return {"email": new, "name": name, "group": grp}
+
+
+class Emails(BaseModel):
+    emails: list[str] = Field(min_length=1, max_length=5000)
+    group: str = Field("", max_length=80)
+
+
+@router.post("/api/admin/access/group", dependencies=[ACCESS])
+def group_access(body: Emails, request: Request) -> dict:
+    grp = " ".join(body.group.split())[:40]
+    emails = sorted({e.strip().lower() for e in body.emails})
+    n = sum(db.run("UPDATE email_allow SET grp=? WHERE email=?", grp, e).rowcount for e in emails)
+    _log(request, "group", f"{n} address{'' if n == 1 else 'es'}", f"to {grp or 'no group'}: {', '.join(emails[:20])}")
+    return {"updated": n, "group": grp}
+
+
+@router.post("/api/admin/access/remove", dependencies=[ACCESS])
+def remove_access(body: Emails, request: Request) -> dict:
+    """Off the list, for an address nobody has signed in with (a typo, a student who never came). One that
+    has been used is kept: the account behind it opens with or without the list, and its group lives there."""
+    removed, kept = [], []
+    for e in sorted({e.strip().lower() for e in body.emails}):
+        if _joined(e):
+            kept.append(e)
+        elif db.run("DELETE FROM email_allow WHERE email=?", e).rowcount:
+            removed.append(e)
+    if removed:
+        _log(request, "remove", f"{len(removed)} address{'' if len(removed) == 1 else 'es'}", ", ".join(removed[:20]))
+    return {"removed": removed, "kept": kept}
+
+
+@router.get("/api/admin/log", dependencies=[STUDENTS])
+def admin_log(request: Request, limit: int = 100) -> dict:
+    return {"rows": log_rows(request, limit)}
 
 
 # ------------------------------------------------------------------ tests and integrity (proctoring)
 
-@router.get("/api/admin/tests")
-def tests(hours: int = 24, x_admin: str | None = Header(default=None)) -> dict:
+@router.get("/api/admin/tests", dependencies=[TESTS_R])
+def tests(hours: int = 24) -> dict:
     """Every test sitting started in the last `hours` (live ones too), with who sat it, where it stands and
     its integrity: flagged first, then the most time outside the test. A teacher's view during a mock."""
-    _admin(x_admin)
-    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=max(1, min(hours, 24 * 30)))).isoformat(timespec="seconds")
+    since = _ago(hours=max(1, min(hours, 24 * 30)))
     names = {r["id"]: r["name"] for r in db.rows("SELECT id, name FROM learners")}
-    emails = {r["learner"]: r["email"] for r in db.rows("SELECT learner, email FROM users WHERE learner IS NOT NULL ORDER BY verified, created")}
+    emails, groups = _emails(), _groups()
     rows = []
     for r in db.rows(f"SELECT * FROM sessions WHERE started>=? AND kind IN ({','.join('?' * len(TESTS))})"
                      " AND learner IS NOT NULL ORDER BY started DESC LIMIT 1000", since, *TESTS):
@@ -290,12 +497,22 @@ def tests(hours: int = 24, x_admin: str | None = Header(default=None)) -> dict:
         status = ("discarded" if r["abandoned"] else "finished" if r["finished"]
                   else f"module {r['module'] or 1}" if r["module_started"] else "not begun")
         full = cfg.get("full") if isinstance(cfg.get("full"), dict) else {}
-        rows.append({"id": r["id"], "learner": r["learner"], "name": names.get(r["learner"]) or "",
-                     "email": emails.get(r["learner"]) or "", "kind": api_tests.kind_label(r), "subject": r["subject"] or "math",
+        rows.append({"id": r["id"], "ref": ref(r["learner"]), "name": names.get(r["learner"]) or "",
+                     "email": emails.get(r["learner"]) or "", "group": groups.get(r["learner"]) or "",
+                     "kind": api_tests.kind_label(r), "subject": r["subject"] or "math",
                      "full": full.get("number") if full else None, "started": r["started"], "finished": r["finished"],
                      "status": status, "right": res.get("right"), "asked": res.get("asked"),
                      "low": est.get("low"), "high": est.get("high"),
                      "integrity": res.get("integrity") or api_tests.integrity_of(r)})
     rows.sort(key=lambda x: (not x["integrity"]["flagged"], -x["integrity"]["left_ms"], -(dt.datetime.fromisoformat(x["started"]).timestamp())))
     return {"hours": hours, "rows": rows, "flagged": sum(x["integrity"]["flagged"] for x in rows),
-            "live": sum(x["status"].startswith("module") for x in rows)}
+            "live": sum(x["status"].startswith("module") for x in rows), "groups": _group_names()}
+
+
+# Overview and the students table (admin_stats.py), under this router's guard as well as their own
+from . import admin_stats as _stats  # noqa: E402
+
+router.include_router(_stats.router)
+from . import api_admins as _admins  # noqa: E402
+
+router.include_router(_admins.router)

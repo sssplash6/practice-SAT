@@ -15,90 +15,235 @@
 <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body data-page="admin">
-<main class="page" data-nofold>
+<main class="page">
   <div class="adm" id="root"></div>
 </main>
 <script src="/assets/ui.js"></script>
 <script src="/assets/kit.js"></script>
+<script src="/assets/charts.js"></script>
 <script src="/admin/admin.js"></script>
 <script>
+/* One student (?s=<ref>): who they are, and over a date range (?range, ?subject, as on Overview and Students)
+   how much and how well they work against the period before, day by day and on a 26-week calendar, their
+   skills from weakest up, mistakes by trap and by cause, plan progress, scores over time and recent tests;
+   then the account. The admin's moves: edit the name or group, download the progress PDF, sign them out. */
 (() => {
-  const { h, api, boot, num, pct, dur, day, ago, tone } = AD;
+  const { h, api, boot, num, pct, dur, day, ago, tone, save, filters, query, span, before, delta, hours, signed, riskTags } = AD;
   const root = document.getElementById('root');
-  const id = new URLSearchParams(location.search).get('id');
+  const ref = new URLSearchParams(location.search).get('s');
   const KINDS = { mock: 'Full section', section: 'Full section', module: 'Module', paper: 'Paper', twin: 'Twin', custom: 'Custom test', diagnostic: 'Diagnostic', shared: 'Shared test' };
   const SUBJ = { total: 'Total', rw: 'R&W', math: 'Math' };
+  const CAUSE = { slip: 'Slip', rushed: 'Rushed', misread: 'Misread', trap: 'Fell for a trap', fell: 'Fell for a trap', gap: 'Did not know it', clock: 'Ran out of time', ran_long: 'Ran out of time', entry: 'Entry mistake', changed: 'Changed a right answer', 'not said': 'Not said' };
+  const LANGS = [['en', 'English'], ['uz', 'Oʻzbekcha'], ['ru', 'Русский']];
   const testName = t => (t.kind === 'full' ? 'Full SAT' : `${t.subject === 'rw' ? 'R&W' : 'Math'} · ${KINDS[t.kind] || t.kind}${t.number ? ` #${t.number}` : ''}`);
-  const tile = (v, l) => h('div', { class: 'adm-tile' }, h('b', { text: v }), h('span', { text: l }));
-  const card = (title, sub, ...kids) => h('section', { class: 'adm-card' }, h('h2', { text: title }), sub ? h('p', { class: 'sub', text: sub }) : null, ...kids);
+  const card = (title, sub, ...kids) => h('section', { class: 'adm-card' }, h('header', {}, h('h2', { text: title }), sub ? h('p', { class: 'sub', text: sub }) : null), ...kids);
   const kv = pairs => h('dl', { class: 'adm-kv' }, pairs.flatMap(([k, v]) => [h('dt', { text: k }), h('dd', { text: v === null || v === undefined || v === '' ? '-' : String(v) })]));
   const meter = x => h('span', { class: 'adm-meter' }, h('i', { style: `width: ${Math.round((x || 0) * 100)}%` }));
   const table = (head, rows, right = 1) => h('div', { class: 'adm-wrap' }, h('table', { class: 'adm-t' },
     head ? h('thead', {}, h('tr', {}, head.map((t, i) => h('th', { class: i >= right ? 'n' : '', text: t })))) : null, h('tbody', {}, rows)));
-  boot(root, 'Student', async () => {
-    if (!id) { location.href = '/admin/students/'; return; }
-    const d = await api(`/students/${encodeURIComponent(id)}`);
-    const p = d.profile, a = d.activity, c = d.compete, w = d.words, m = d.mistakes;
+  let bar = null, metric = 'minutes';
+
+  const load = async () => {
+    if (!ref) { location.href = '/admin/students/'; return; }
+    const v = bar ? bar.values() : Object.fromEntries(new URLSearchParams(location.search));
+    paint(await api(`/students/${encodeURIComponent(ref)}${query(v, ['range', 'subject'])}`));
+  };
+  boot(root, 'Student', load);
+
+  function paint(d) {
+    const p = d.profile, a = d.activity, c = d.compete, w = d.words, m = d.mistakes, st = d.stats, f = st.filters, tot = st.totals, pr = tot.prev;
+    if (!bar) bar = filters(null, ['range', 'subject'], { keep: ['range', 'subject'], onChange: () => boot(root, 'Student', load) });
     document.title = `${p.name || 'Student'} · SAT Freshman admin`;
+    const only = f.subject ? ` · ${SUBJ[f.subject]} only` : '';
 
-    const max = Math.max(1, ...d.last30.map(x => x.answers));
-    const bars = h('div', { class: 'adm-bars', role: 'img', 'aria-label': 'Questions answered per day over the last 30 days' },
-      d.last30.map(x => h('i', { class: x.answers ? 'on' : '', style: `height: ${Math.max(2, Math.round(x.answers / max * 100))}%`, title: `${day(x.day)}: ${x.answers} answered, ${x.right} right` })));
-    // a pointer or a tap names its day in the axis row (a fixed slot); at rest, the 30-day total
-    const n30 = d.last30.length, total = d.last30.reduce((s, x) => s + (x.answers || 0), 0);
-    const read = h('span', { class: 'adm-read', 'aria-hidden': 'true' });
-    const say = k => {
-      const x = k === null ? null : d.last30[k];
-      read.textContent = x ? `${day(x.day)}: ${num(x.answers)} answered, ${num(x.right)} right` : `${num(total)} in ${n30} days`;
-      [...bars.children].forEach((b, i) => b.toggleAttribute('data-at', i === k));
+    const tiles = h('div', { class: 'stats adm-tiles' });
+    UI.tile(tiles, { label: 'Time answering', value: hours(tot.minutes), sub: tot.active_days ? `${hours(Math.round(tot.minutes / tot.active_days))} a day active` : null, delta: delta(tot.minutes, pr.minutes) });
+    UI.tile(tiles, { label: 'Questions', value: tot.answers, delta: delta(tot.answers, pr.answers) });
+    UI.tile(tiles, { label: 'Accuracy', value: tot.accuracy === null ? null : Math.round(tot.accuracy * 100), unit: '%', delta: delta(tot.accuracy, pr.accuracy, true) });
+    UI.tile(tiles, { label: 'Active days', value: tot.active_days, sub: `of ${num(f.days)}`, delta: delta(tot.active_days, pr.active_days) });
+    UI.tile(tiles, { label: 'Tests', value: st.tests.sittings, sub: st.tests.flagged ? `${num(st.tests.flagged)} flagged` : (st.tests.sittings ? 'none flagged' : 'none in the range') });
+
+    // day by day over the range (time or questions), and the 26-week calendar under it
+    const act = card('Activity', span(f) + only);
+    const plot = h('div');
+    const MET = { minutes: ['Time', 'min', x => x.minutes], answers: ['Questions', 'q', x => x.answers] };
+    const drawAct = () => {
+      const [label, unit, val] = MET[metric];
+      plot.replaceChildren();
+      UI.barChart(plot, st.days.map(x => ({ day: x.day, value: val(x), tip: x.answers ? `${num(x.answers)} questions · ${hours(x.minutes)} · ${pct(x.right / x.answers)} right` : 'Nothing answered' })),
+        { unit, labels: 'date', height: 150, series: [{ key: 'value', label, look: 'soft' }], legend: false, label: `${label} per day, ${span(f)}` });
     };
-    const at = e => { const r = bars.getBoundingClientRect(); return r.width ? Math.max(0, Math.min(n30 - 1, Math.floor((e.clientX - r.left) / r.width * n30))) : null; };
-    bars.addEventListener('pointermove', e => say(at(e)));
-    bars.addEventListener('pointerdown', e => say(at(e)));
-    bars.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') say(null); });
-    say(null);
+    act.querySelector('header').append(UI.seg(null, Object.entries(MET).map(([value, [label]]) => ({ value, label })), { value: metric, label: 'Measure', onChange: x => { metric = x; drawAct(); } }).el);
+    const cal = h('div', { class: 'adm-cal' });
+    act.append(plot, h('div', { class: 'adm-subhead' }, h('h3', { text: 'The last 26 weeks' })), cal);
 
-    const doms = {};
-    d.skills.forEach(s => { (doms[s.domain || 'Other'] = doms[s.domain || 'Other'] || []).push(s); });
-    const skillRows = Object.entries(doms).flatMap(([dom, list]) => [
-      h('tr', {}, h('td', { colspan: 4, class: 'adm-dom', text: dom })),
-      ...list.map(s => h('tr', {}, h('td', { text: s.name }), h('td', { class: 'n', text: num(s.answers) }),
-        h('td', { class: `n ${tone(s.accuracy)}` }, meter(s.accuracy), pct(s.accuracy)), h('td', { class: 'n', text: ago(s.last) })))]);
+    // skills from weakest up, in the range
+    const skillRows = st.skills.map(s => h('tr', {}, h('td', {}, s.name, h('span', { class: 'adm-sm', text: [SUBJ[s.subject], s.domain].filter(Boolean).join(' · ') })),
+      h('td', { class: 'n', text: num(s.answers) }), h('td', { class: `n ${tone(s.accuracy)}` }, meter(s.accuracy), pct(s.accuracy)),
+      h('td', { class: 'n', text: s.seconds ? `${s.seconds} s` : '-' }), h('td', { class: 'n', text: ago(s.last) })));
 
-    const sit = d.tests.sittings.map(t => h('tr', {}, h('td', { text: day(t.finished) }), h('td', { text: testName(t) }),
+    // the 10 weakest, the rest behind Show all
+    const skillsCard = card('Skills', `Weakest first, ${span(f)}`, st.skills.length ? table(['Skill', 'Answers', 'Accuracy', 'Time each', 'Last'], skillRows.slice(0, 10)) : h('p', { class: 'adm-empty', text: 'No answers in this range.' }));
+    if (skillRows.length > 10) {
+      const all = h('button', { type: 'button', class: 'quiet adm-more', text: `Show all ${skillRows.length}` });
+      all.addEventListener('click', () => { skillsCard.querySelector('tbody').append(...skillRows.slice(10)); all.remove(); });
+      skillsCard.append(all);
+    }
+    const sit = d.tests.sittings.filter(t => !f.subject || t.subject === f.subject || t.subject === 'both').map(t => h('tr', {}, h('td', { class: 'nw', text: day(t.finished) }), h('td', { text: testName(t) }),
       h('td', { class: 'n', text: t.low ? `${t.low}–${t.high}` : (t.asked ? `${t.right} / ${t.asked}` : '-') }), h('td', { class: 'n', text: t.minutes === null ? '-' : `${t.minutes} min` }),
       h('td', { class: `n${t.integrity && t.integrity.flagged ? ' low' : ''}`, text: AD.integrity(t.integrity) })));
-    // scores side by side, College Board's order (Total, R&W, Math): now as the server's 20-point range, the target, and that subject's answers
-    const sc = d.scores || {}, subs = a.subjects || {};
-    const scRows = ['total', 'rw', 'math'].map(k => {
-      const x = sc[k] || {}, s = k === 'total' ? { answers: a.answers, accuracy: a.accuracy } : (subs[k] || {});
+    // scores side by side, College Board's order: now (the server's 20-point range), the target, the change since the first test
+    const sc = d.scores || {};
+    const scRows = ['total', 'rw', 'math'].filter(k => !f.subject || k === f.subject).map(k => {
+      const x = sc[k] || {};
       const now = x.low !== null && x.low !== undefined ? `${x.low}–${x.high}${x.source === 'yours' ? ' (typed)' : x.source && x.source !== 'measured' ? ` (${x.source})` : ''}` : '-';
       return h('tr', {}, h('td', { text: SUBJ[k] }), h('td', { class: 'n', text: now }), h('td', { class: 'n', text: x.target ? String(x.target) : '-' }),
-        h('td', { class: 'n', text: num(s.answers || 0) }), h('td', { class: `n ${tone(s.accuracy)}`, text: pct(s.accuracy) }));
+        h('td', { class: 'n', text: signed(st.change[k]) }));
     });
+
+    // the plan: the range's planned study days, kept or not, as a strip; the next days planned
+    let plan = null;
+    if (st.plan) {
+      const P = st.plan;
+      plan = card('Study plan', P.exam_date ? `SAT ${day(P.exam_date)}${P.days_left !== null && P.days_left >= 0 ? `, ${P.days_left} days left` : ''}` : null);
+      if (P.days) {
+        UI.meter(plan, { label: `Kept ${num(P.done)} of ${num(P.days)} planned days`, value: P.done, max: P.days, text: pct(P.adherence),
+          tickStates: P.marks.map(x => (x.status === 'done' ? 'done' : x.status === 'partial' ? 'partial' : 'missed')) });
+        plan.append(h('p', { class: 'adm-sm', text: `${num(P.partial)} partly done · a day is kept when its answering time reaches 80% of the plan` }));
+      } else plan.append(h('p', { class: 'adm-empty', text: 'No planned study days in this range yet.' }));
+      if (P.next && P.next.length) plan.append(table(null, P.next.map(x => h('tr', {}, h('td', { text: day(x.day) }), h('td', { text: x.kind === 'rest' ? 'Rest' : x.kind === 'test' ? 'Test day' : 'Practice' }),
+        h('td', { class: 'n', text: x.minutes ? `${x.minutes} min` : '-' })))));
+    } else if (p.has_plan) plan = card('Study plan', null, h('p', { class: 'adm-empty', text: 'Has a plan, none active now.' }));
+
+    // mistakes in the range: by trap, and by the cause the student gave
+    const causeSegs = Object.entries(st.causes).map(([k2, n]) => ({ key: k2, label: CAUSE[k2] || k2, value: n }));
+    const mistakes = card('Mistakes', `${span(f)}${only}. ${num(m.open)} open, ${num(m.fixed)} fixed in all.`,
+      st.traps.length ? h('ul', { class: 'adm-list' }, st.traps.slice(0, 8).map(x => h('li', {},
+        h('div', {}, h('span', { text: x.label }), h('span', { class: 'adm-sm', text: [SUBJ[x.subject], x.skill].filter(Boolean).join(' · ') })),
+        h('span', { class: 'fact', text: `${num(x.misses)}×` })))) : h('p', { class: 'adm-empty', text: 'No missed traps in this range.' }));
+    if (causeSegs.some(x => x.value)) {
+      mistakes.append(h('div', { class: 'adm-subhead' }, h('h3', { text: 'Why, as they said' })));
+      UI.stackBar(mistakes, causeSegs, { noun: 'misses', warm: true, label: 'Wrong answers by the cause the student gave' });
+    }
+
+    const edit = h('button', { type: 'button', class: 'btn sm' }, UI.icon('edit', 16), 'Edit');
+    edit.addEventListener('click', () => editSheet(d));
+    const pdf = h('button', { type: 'button', class: 'btn sm dd' }, UI.icon('sheet', 16), 'Progress PDF');
+    UI.menu.bind(pdf, LANGS.map(([lang, label]) => ({ label, onClick: () => getPdf(p, lang, pdf) })), { label: 'Progress PDF language' });
 
     root.replaceChildren(
       h('a', { class: 'quiet adm-back', href: '/admin/students/' }, UI.icon('caret_left', 16), 'All students'),
-      h('div', {}, h('h1', { class: 'h1', text: p.name || 'No name yet' }),
-        h('p', { class: 'adm-empty', text: [p.email, p.handle && `@${p.handle}`, `joined ${day(p.joined)}`, `last active ${ago(a.last)}`].filter(Boolean).join('  ·  ') })),
-      h('div', { class: 'adm-tiles' }, tile(num(a.answers), 'questions answered'), tile(pct(a.accuracy), 'accuracy'), tile(dur(a.minutes), 'study time'),
-        tile(num(a.active_days), 'active days'), tile(a.streak === null || a.streak === undefined ? '-' : num(a.streak), 'day streak'), tile(num(d.tests.sittings.length), 'tests taken')),
+      h('div', { class: 'adm-head' }, h('div', {}, h('h1', { class: 'h1', text: p.name || 'No name yet' }),
+        h('p', { class: 'adm-meta', text: [p.email || 'no email', p.group || 'no group', `joined ${day(p.joined)}`, `last active ${ago(a.last)}`].join('  ·  ') }),
+        riskTags(st.risks)),
+        h('div', { class: 'adm-acts' }, edit, pdf)),
+      h('div', { class: 'adm-filterline' }, bar.el, h('p', { class: 'adm-meta', text: `${span(f)}${only} · against ${before(f)}` })),
+      tiles,
       h('div', { class: 'adm-grid' },
         h('div', { class: 'adm-col' },
-          card('Last 30 days', 'Questions answered each day', bars, h('div', { class: 'adm-axis' }, h('span', { text: day(d.last30[0].day) }), read, h('span', { text: 'today' }))),
-          card('Skills', `${d.skills.length} skills practised`, d.skills.length ? table(['Skill', 'Answers', 'Accuracy', 'Last'], skillRows) : h('p', { class: 'adm-empty', text: 'No answers yet.' })),
-          card('Tests', `${d.tests.practice_sets} practice sets finished`, sit.length ? table(['Date', 'Test', 'Score', 'Time', 'Integrity'], sit, 2) : h('p', { class: 'adm-empty', text: 'No tests taken yet.' }))),
-        h('div', { class: 'adm-col' },
-          card('Scores', null, table(['', 'Now', 'Target', 'Answers', 'Accuracy'], scRows)),
-          card('Mistakes', `${m.open} open, ${m.fixed} fixed`, m.top.length ? table(null, m.top.map(t => h('tr', {}, h('td', {}, t.label, h('span', { class: 'adm-sm', text: t.skill })), h('td', { class: 'n', text: `${t.hits}×` })))) : h('p', { class: 'adm-empty', text: 'No open mistakes.' })),
+          act,
+          history(d, st, f),
+          skillsCard,
           card('Compete', null, kv([['Rating', c.rating ? `${c.rating} (${c.rated_sittings} rated sittings)` : 'not rated yet'], ['Contests played', c.contests_played], ['Daily challenges', c.daily_challenges]]),
             c.recent.length ? table(null, c.recent.map(r => h('tr', {}, h('td', { text: r.title }), h('td', { class: 'n', text: r.points === null ? '-' : `${r.points} pts` }), h('td', { class: 'n', text: ago(r.at) })))) : null),
-          card('Words', null, kv([['Words touched', num(w.touched)], ['Reviews', num(w.reviews)], ['Lapses', num(w.lapses)], ['Saved', num(w.saved)], ['Due now', num(w.due_now)]])),
+          card('Words', null, kv([['Words touched', num(w.touched)], ['Reviews', num(w.reviews)], ['Lapses', num(w.lapses)], ['Saved', num(w.saved)], ['Due now', num(w.due_now)]]))),
+        h('div', { class: 'adm-col' },
+          card('Scores', 'Now, the target, and the change since the first test', table(['', 'Now', 'Target', 'Change'], scRows)),
+          plan,
+          mistakes,
           card('Goals and account', null, kv([['SAT date', p.exam_date && day(p.exam_date)], ['Daily minutes', p.daily_minutes], ['Study plan', p.has_plan ? 'yes' : 'no'],
             ['Hard questions', a.hard_answers ? `${num(a.hard_answers)} answered, ${pct(a.hard_accuracy)} right` : 'none yet'], ['Hints used', num(a.hints_used)], ['Badges earned', d.badges],
-            ['Email', p.email ? `${p.email}${p.email_verified ? '' : ' (not verified)'}` : 'none'], ['Country', p.country], ['Parents', d.parents.length ? d.parents.map(x => x.name || x.email || 'unnamed').join(', ') : 'none'], ['Learner id', p.id]]),
-            d.reports.length ? h('p', { class: 'adm-empty', text: `Sent ${d.reports.length} report${d.reports.length === 1 ? '' : 's'}: ${d.reports.map(r => r.title || r.kind).join('; ')}` }) : null))));
-  });
+            ['Email', p.email ? `${p.email}${p.email_verified ? '' : ' (not verified)'}` : 'none'], ['Group', p.group || 'none'], ['Country', p.country],
+            ['Parents', d.parents.length ? d.parents.map(x => x.name || x.email || 'unnamed').join(', ') : 'none']]),
+            d.reports.length ? h('p', { class: 'adm-empty', text: `Sent ${d.reports.length} report${d.reports.length === 1 ? '' : 's'}: ${d.reports.map(r => r.title || r.kind).join('; ')}` }) : null),
+          devices(d))),
+      card('Tests', `Latest first. ${num(d.tests.practice_sets)} practice sets finished in all.`, sit.length ? h('div', { class: 'adm-wrap' }, h('table', { class: 'adm-t wide' },
+        h('thead', {}, h('tr', {}, ['Date', 'Test', 'Score', 'Time', 'Integrity'].map((x, i) => h('th', { class: i >= 2 ? 'n' : '', text: x })))), h('tbody', {}, sit)))
+        : h('p', { class: 'adm-empty', text: 'No tests taken yet.' })),
+      h('p', { class: 'help adm-note', text: 'Time is time answering questions, each answer counted up to 10 minutes. A missed trap is the mistake the wrong option names (Math) or the question type (R&W). Score now is the latest up to 3 tests and logged scores; change is against the first one in that subject.' }));
+    queueMicrotask(() => {     // once the cards are on the page, at their real width
+      drawAct();
+      UI.heatmap(cal, st.calendar, { weeks: 26, legend: false });
+    });
+  }
+
+  // scores over time, as Results draws them: a subject's sittings and logged scores on 200-800, the total from full SATs on 400-1600
+  function history(d, st, f) {
+    const full = d.tests.sittings.filter(t => t.kind === 'full' && t.low);
+    const views = [['total', 'Total', full.slice().reverse().map(t => ({ id: t.id, at: t.finished, low: t.low, high: t.high, kind: 'full', label: 'Full SAT', detail: t.asked ? `${t.right} / ${t.asked} right` : '' }))]]
+      .concat(['rw', 'math'].map(k => [k, SUBJ[k], (st.history[k] || []).map(x => ({ id: x.id, at: x.at, low: x.low, high: x.high, kind: x.outside ? 'outside' : 'mock',
+        outside: x.outside ? (x.source || true) : undefined, label: x.outside ? (x.source || 'Logged score') : 'Test' }))]))
+      .filter(([k, , pts]) => pts.length && (!f.subject || k === f.subject));
+    if (!views.length) return null;
+    const el = card('Score history', 'Every scored test and logged score');
+    const plot = h('div');
+    const draw = k => {
+      const [, label, pts] = views.find(v => v[0] === k);
+      const sc = d.scores[k] || {};
+      plot.replaceChildren();
+      UI.bandChart(plot, pts, Object.assign(k === 'total' ? { min: 400, max: 1600 } : {}, { target: sc.target || null, grid: 200, legend: false, height: 180, label: `${label} over time` }));
+    };
+    if (views.length > 1) el.querySelector('header').append(UI.seg(null, views.map(([value, label]) => ({ value, label })), { value: views[0][0], onChange: draw, label: 'Subject' }).el);
+    el.append(plot);
+    queueMicrotask(() => draw(views[0][0]));
+    return el;
+  }
+
+  // where they are signed in; sign them out everywhere (a lost phone, a shared computer)
+  function devices(d) {
+    const live = d.devices.filter(x => !x.revoked);
+    const el = card('Devices', live.length ? `Signed in on ${live.length} device${live.length === 1 ? '' : 's'}` : 'Not signed in anywhere',
+      d.devices.length ? h('ul', { class: 'adm-list' }, d.devices.slice(0, 6).map(x => h('li', {},
+        h('div', {}, h('span', { text: x.label || 'Browser' }), h('span', { class: 'adm-sm', text: `${x.method || 'sign-in'}${x.shared ? ' · shared computer' : ''} · since ${day(x.created)}` })),
+        h('span', { class: 'fact' }, x.revoked ? h('small', { text: 'signed out' }) : h('small', { text: `seen ${ago(x.last_seen || x.created)}` })))))
+        : h('p', { class: 'adm-empty', text: 'No devices yet.' }));
+    if (live.length && d.profile.email) {
+      const b = h('button', { type: 'button', class: 'btn sm adm-more' }, UI.icon('signout', 16), 'Sign out everywhere');
+      b.addEventListener('click', async () => {
+        const ok = await UI.confirm({ title: `Sign ${d.profile.name || 'this student'} out everywhere?`, destructive: true, confirm: 'Sign out',
+          text: `Every device of theirs is signed out at once. They can sign in again with ${d.profile.email}; nothing they did is lost.` });
+        if (!ok) return;
+        try {
+          const r = await api(`/students/${encodeURIComponent(ref)}/signout`, {});
+          UI.toast(`Signed out of ${r.devices} device${r.devices === 1 ? '' : 's'}.`);
+          await load();
+        } catch (e) { UI.toast(e.message); }
+      });
+      el.append(b);
+    }
+    return el;
+  }
+
+  // name and group, in a sheet; a group is picked from the list or typed new
+  function editSheet(d) {
+    const p = d.profile;
+    const name = h('input', { class: 'field', id: 'ed-name', value: p.name || '', maxlength: 40, autocomplete: 'off' });
+    const grp = h('input', { class: 'field', id: 'ed-group', value: p.group || '', maxlength: 40, autocomplete: 'off', list: 'ed-groups', disabled: !p.email || null });
+    const body = h('div', { class: 'adm-form' },
+      h('div', {}, h('label', { class: 'label', for: 'ed-name', text: 'Full name' }), name, h('p', { class: 'help', text: 'What the student, their parents and the boards see.' })),
+      h('div', {}, h('label', { class: 'label', for: 'ed-group', text: 'Group' }), grp, h('datalist', { id: 'ed-groups' }, d.groups.map(g => h('option', { value: g }))),
+        h('p', { class: 'help', text: p.email ? `Kept on ${p.email} in the approved list. Leave it empty for no group.` : 'This student has no email address, so no group.' })));
+    UI.sheet({ title: 'Edit student', body, focus: name, actions: [
+      { label: 'Cancel', quiet: true },
+      { label: 'Save', primary: true, onClick: async () => {
+        const change = {};
+        if (name.value.trim() !== (p.name || '')) change.name = name.value;
+        if (p.email && grp.value.trim() !== (p.group || '')) change.group = grp.value;
+        if (!Object.keys(change).length) return true;
+        await api(`/students/${encodeURIComponent(ref)}`, change, 'PUT');     // a refusal shows in the sheet, which stays open
+        UI.toast('Saved.');
+        load();
+        return true;
+      } }] });
+  }
+
+  async function getPdf(p, lang, btn) {
+    btn.setAttribute('aria-busy', 'true');
+    try {
+      const blob = await api(`/students/${encodeURIComponent(ref)}/pdf?lang=${lang}`);
+      save(blob, `${(p.name || 'student').replace(/[\\/:*?"<>|]+/g, '').trim()} progress ${lang} ${new Date().toISOString().slice(0, 10)}.pdf`);
+    } catch (e) { UI.toast(e.message); } finally { btn.removeAttribute('aria-busy'); }
+  }
 })();
 </script>
 </body>

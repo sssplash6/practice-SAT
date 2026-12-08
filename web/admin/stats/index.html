@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Stats · SAT Freshman admin</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<script src="/assets/head.js"></script>
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body data-page="admin">
+<main class="page">
+  <div class="adm" id="root"></div>
+</main>
+<script src="/assets/ui.js"></script>
+<script src="/assets/kit.js"></script>
+<script src="/assets/charts.js"></script>
+<script src="/admin/admin.js"></script>
+<script>
+/* Stats: how the students spread out, where Overview gives totals and Students gives rows. Each card is a
+   histogram of one per-student number over the filters' range: time answering (the curve the owner asked for,
+   10 h and over against under 1 h), questions, accuracy, active days, score now, score change, plan kept, last
+   active and days to the SAT. All of it is binned here from GET /api/admin/students, the same rows the
+   Students page shows, so the two pages always agree. A bar opens the students in it. */
+(() => {
+  const { h, api, boot, num, pct, ago, student, filters, query, span, hours, signed } = AD;
+  const root = document.getElementById('root');
+  const card = (title, sub, ...kids) => h('section', { class: 'adm-card' }, h('header', {}, h('h2', { text: title }), sub ? h('p', { class: 'sub', text: sub }) : null), ...kids);
+  const subj = s => (s === 'rw' ? 'R&W' : 'Math');
+  let bar = null;
+
+  // the bucket a value falls in: cuts ascending, value < cuts[i] lands in i, past the last cut in the last
+  // bucket, so the buckets never overlap or leave a gap (labels has one more entry than cuts)
+  const bucket = (v, cuts) => { const i = cuts.findIndex(c => v < c); return i < 0 ? cuts.length : i; };
+  const median = xs => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  const mean = xs => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+  const share = (n, of) => (of ? ` (${Math.round(n / of * 100)}%)` : '');
+
+  // one histogram card: rows whose value(r) is a number, binned by cuts; a bar lists its students
+  function hist(title, rows, o) {
+    const have = rows.filter(r => o.value(r) !== null && o.value(r) !== undefined);
+    const groups = o.labels.map(() => []);
+    have.forEach(r => groups[bucket(o.value(r), o.cuts)].push(r));
+    const vals = have.map(o.value);
+    const sub = have.length ? o.sub(vals, have.length) : null;
+    const c = card(title, sub);
+    if (!have.length) { c.append(h('p', { class: 'adm-empty', text: o.none })); return c; }
+    const plot = h('div');
+    c.append(plot);
+    if (o.left && rows.length > have.length) c.append(h('p', { class: 'adm-count', text: o.left(rows.length - have.length) }));
+    const data = o.labels.map((label, i) => ({ label, value: groups[i].length, tip: `${num(groups[i].length)} student${groups[i].length === 1 ? '' : 's'}${share(groups[i].length, have.length)}` }));
+    queueMicrotask(() => UI.barChart(plot, data, { labels: 'label', unit: 'q', height: o.height || 150, legend: false, label: title,
+      series: [{ key: 'value', label: 'Students', look: 'soft' }],
+      onPick: (row, i) => groups[i].length && list(`${title}: ${row.label}`, groups[i], o) }));
+    return c;
+  }
+
+  // the students in one bar, highest value first, each opening their page
+  function list(title, rows, o) {
+    const sorted = [...rows].sort((a, b) => o.value(b) - o.value(a));
+    UI.sheet({ title, size: 'lg', body: h('div', {}, h('p', { class: 'adm-count', text: `${num(rows.length)} student${rows.length === 1 ? '' : 's'}` }),
+      h('ul', { class: 'adm-list' }, sorted.slice(0, 300).map(r => h('li', {},
+        h('div', {}, h('a', { class: 'adm-name', href: student(r.ref), text: r.name || 'No name yet' }), h('span', { class: 'adm-sm', text: [r.group, r.email].filter(Boolean).join(' · ') })),
+        h('span', { class: 'fact', text: o.show(r) })))),
+      rows.length > 300 ? h('p', { class: 'adm-count', text: `and ${num(rows.length - 300)} more: narrow the filters to see them` }) : null) });
+  }
+
+  const draw = async () => {
+    const v = bar ? bar.values() : Object.fromEntries(new URLSearchParams(location.search));
+    const d = await api(`/students${query(v, ['range', 'group', 'subject'])}`);
+    const f = d.filters, rows = d.students;
+    if (!bar) bar = filters(null, ['range', 'group', 'subject'], { groups: d.groups, keep: ['range'], onChange: () => boot(root, 'Stats', draw) });
+    const answered = rows.filter(r => r.answers > 0);
+    const mins = answered.map(r => r.minutes);
+    const ten = rows.filter(r => r.minutes >= 600).length, under = rows.filter(r => r.minutes < 60).length, none = rows.length - answered.length;
+    const accs = answered.filter(r => r.answers >= 20).map(r => r.accuracy);
+
+    const tiles = h('div', { class: 'stats adm-tiles' });
+    UI.tile(tiles, { label: 'Students answering', value: answered.length, sub: `of ${num(rows.length)} in view` });
+    UI.tile(tiles, { label: 'Median time', value: hours(median(mins) === null ? null : Math.round(median(mins))), sub: mins.length ? `average ${hours(Math.round(mean(mins)))}` : null });
+    UI.tile(tiles, { label: '10 h or more', value: ten, sub: rows.length ? `${Math.round(ten / rows.length * 100)}% of students` : null });
+    UI.tile(tiles, { label: 'Under 1 h', value: under, sub: rows.length ? `${Math.round(under / rows.length * 100)}%${none ? ` · ${num(none)} with none` : ''}` : null });
+    UI.tile(tiles, { label: 'Median accuracy', value: accs.length ? Math.round(median(accs) * 100) : null, unit: '%', sub: accs.length ? `students with 20+ answers` : null });
+
+    const H = ['None', 'Under 1 h', '1–2 h', '2–3 h', '3–4 h', '4–5 h', '5–6 h', '6–7 h', '7–8 h', '8–9 h', '9–10 h', '10 h+'];
+    const time = hist('Time answering per student', rows, {
+      value: r => r.minutes, cuts: [1, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600], labels: H, height: 190, show: r => hours(r.minutes),
+      sub: () => (mins.length ? `${span(f)}. Of the ${num(mins.length)} who answered: median ${hours(Math.round(median(mins)))}, average ${hours(Math.round(mean(mins)))}` : span(f)),
+      none: 'No students in this view.' });
+    // the top tenth's share of all the time: is the work spread out or carried by a few
+    const sortedMins = [...mins].sort((a, b) => b - a), top = sortedMins.slice(0, Math.max(1, Math.round(sortedMins.length / 10)));
+    const all = sortedMins.reduce((a, b) => a + b, 0);
+    if (all) time.append(h('p', { class: 'adm-count', text: `The top 10% of students (${num(top.length)}) did ${Math.round(top.reduce((a, b) => a + b, 0) / all * 100)}% of all answering time.` }));
+
+    const ys = rows;     // every chart below starts from the same rows
+    const q = hist('Questions answered', ys, {
+      value: r => r.answers, cuts: [1, 50, 100, 200, 500, 1000], labels: ['None', '1–49', '50–99', '100–199', '200–499', '500–999', '1,000+'], show: r => num(r.answers),
+      sub: () => (answered.length ? `Median ${num(Math.round(median(answered.map(r => r.answers))))} for those who answered` : null), none: 'No students in this view.' });
+    const acc = hist('Accuracy', ys.filter(r => r.answers >= 20), {
+      value: r => r.accuracy, cuts: [.3, .4, .5, .6, .7, .8, .9], labels: ['<30%', '30–39', '40–49', '50–59', '60–69', '70–79', '80–89', '90%+'], show: r => pct(r.accuracy),
+      sub: (xs, n) => `${num(n)} students with 20 or more answers. Median ${pct(median(xs))}`, none: 'Nobody has 20 answers in this range yet.' });
+    const days = hist('Active days', answered, {
+      value: r => r.active_days, cuts: [2, 4, 8, 15, 22], labels: ['1', '2–3', '4–7', '8–14', '15–21', '22+'], show: r => `${num(r.active_days)} day${r.active_days === 1 ? '' : 's'}`,
+      sub: (xs, n) => `Days with at least one answer, of the ${num(f.days)} in the range. Median ${num(median(xs))}`, none: 'Nobody answered in this range.' });
+    const sk = f.subject || 'total', total = sk === 'total';
+    const score = hist(total ? 'Total score now' : `${subj(sk)} score now`, ys, {
+      value: r => r.mid && r.mid[sk], show: r => num(r.mid[sk]),
+      cuts: total ? [800, 900, 1000, 1100, 1200, 1300, 1400, 1500] : [300, 400, 500, 600, 700],
+      labels: total ? ['<800', '800s', '900s', '1000s', '1100s', '1200s', '1300s', '1400s', '1500+'] : ['<300', '300s', '400s', '500s', '600s', '700s'],
+      sub: (xs, n) => `The estimate each student sees, middle of the range. Median ${num(Math.round(median(xs)))}, ${num(n)} students`,
+      left: n => `${num(n)} without a score yet`, none: 'Nobody has a score yet.' });
+    const change = hist('Score change since the first test', ys, {
+      value: r => r.change && r.change[sk], show: r => signed(r.change[sk]),
+      cuts: [-99, -49, 0, 1, 50, 100], labels: ['≤ −100', '−99…−50', '−49…−1', '0', '+1…+49', '+50…+99', '≥ +100'],
+      sub: (xs, n) => `${total ? 'Total' : subj(sk)}, students with two or more scores. Median ${signed(Math.round(median(xs)))}`,
+      left: n => `${num(n)} with fewer than two scores`, none: 'Nobody has two scores yet.' });
+    const plan = hist('Plan kept', ys.filter(r => r.plan && r.plan.adherence !== null), {
+      value: r => r.plan.adherence, cuts: [.25, .5, .75], labels: ['Under 25%', '25–49%', '50–74%', '75%+'], show: r => `${pct(r.plan.adherence)} of ${num(r.plan.days)} days`,
+      sub: (xs, n) => `${num(n)} students with planned days in the range. Median ${pct(median(xs))}`, none: 'Nobody had planned study days in this range.' });
+    const DAY = 864e5;
+    const last = hist('Last answered', ys, {
+      value: r => (r.last ? Math.floor((Date.now() - new Date(r.last).getTime()) / DAY) : 1e6), show: r => ago(r.last),
+      cuts: [1, 7, 14, 30, 1e6], labels: ['Today', '1–6 d', '7–13 d', '14–29 d', '30+ d', 'Never'],
+      sub: () => 'Days since each student last answered, whatever the range', none: 'No students in this view.' });
+    const today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    const sat = hist('Days to the SAT', ys.filter(r => r.exam_date && r.exam_date >= today), {
+      value: r => Math.round((new Date(`${r.exam_date}T12:00:00`) - new Date(`${today}T12:00:00`)) / DAY), show: r => AD.day(r.exam_date),
+      cuts: [15, 31, 61, 91, 181], labels: ['<2 wk', '2–4 wk', '1–2 mo', '2–3 mo', '3–6 mo', '6+ mo'],
+      sub: (xs, n) => `${num(n)} students with an upcoming SAT date set`, left: null, none: 'Nobody has an upcoming SAT date set.' });
+
+    root.replaceChildren(
+      h('div', { class: 'adm-head' }, h('div', {}, h('h1', { class: 'h1', text: 'Stats' }),
+        h('p', { class: 'adm-meta', text: `${span(f)} · ${num(rows.length)} students${f.group ? ` · ${f.group === '-' ? 'No group' : f.group}` : ''}${f.subject ? ` · ${subj(f.subject)} only` : ''}` }))),
+      bar.el, tiles, time,
+      h('div', { class: 'adm-grid even' }, h('div', { class: 'adm-col' }, q, days, change, last), h('div', { class: 'adm-col' }, acc, score, plan, sat)),
+      h('p', { class: 'help adm-note', text: 'Time is time answering questions in the range, each answer counted up to 10 minutes; nothing else on the site is timed, so a student who reads or watches without answering shows as none. Accuracy counts first answers only. Score now and score change are the same numbers as on the Students page. Click a bar to see the students in it.' }));
+    document.title = 'Stats · SAT Freshman admin';
+  };
+
+  boot(root, 'Stats', draw);
+})();
+</script>
+</body>
+</html>
