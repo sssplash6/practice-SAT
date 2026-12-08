@@ -187,12 +187,13 @@ def x_intercept(rng: random.Random, seed: int, *, mode=None, name=None, r1=None,
         rule = fn(name, "x", factored([(1, -r1, 1), (1, -r2, 1), (m, -r3, 1)]))
         key = point(trap, 0)
         pool = {
-            "first": (f"({num(r1)}, 0) is an x-intercept: the first factor is zero there",
+            "first": (f"missed that the first factor is zero at x = {num(r1)}, so "
+                      f"({num(r1)}, 0) is an x-intercept",
                       pair(point(r1, 0), r1, 0)),
-            "second": (f"({num(r2)}, 0) is an x-intercept: the second factor is zero "
-                       f"there", pair(point(r2, 0), r2, 0)),
-            "third": (f"({num(third)}, 0) is an x-intercept: the third factor is zero "
-                      f"there", pair(point(third, 0), third, 0)),
+            "second": (f"missed that the second factor is zero at x = {num(r2)}, so "
+                       f"({num(r2)}, 0) is an x-intercept", pair(point(r2, 0), r2, 0)),
+            "third": (f"missed that the third factor is zero at x = {num(third)}, so "
+                      f"({num(third)}, 0) is an x-intercept", pair(point(third, 0), third, 0)),
         }
         order = ["first", "second", "third"]
         why = (f"The zeros are {num(r1)}, {num(r2)} and {num(third)}; "
@@ -213,7 +214,8 @@ def x_intercept(rng: random.Random, seed: int, *, mode=None, name=None, r1=None,
     pool = {
         "vertex": ("gave the vertex's x-coordinate", h),
         "coef": ("gave the coefficient outside the square", a),
-        "half": ("halved the distance from the vertex to the origin", h / 2 + h),
+        "half": ("went past the vertex by half its distance from the origin instead of "
+                 "the whole distance", h / 2 + h),
         "shift": ("added the coefficient to the vertex instead of doubling it", h + a),
     }
     order = ["vertex", "coef", "half", "shift"]

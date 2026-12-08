@@ -15,7 +15,7 @@ from fractions import Fraction as Q
 
 from ....exact import E
 from ....item import Item, ItemError, Mis, assemble_text
-from .kit import (VARS, choices, dec, eq_of, num, paren, sent, side,
+from .kit import (VARS, choices, count_reasons, dec, eq_of, num, paren, sent, side,
                   sign_join, spr_mistakes, term)
 
 __all__ = ["count_solutions", "identity_constant", "no_solution_constant",
@@ -89,14 +89,8 @@ def count_solutions(rng: random.Random, seed: int, *, style=None, outcome=None,
     stem = (sent(f"How many solutions does the equation {eq} have?") if frame == "inline"
             else sent(f"{eq} How many solutions exist to the equation shown above?"))
     P.update({"kind": "lin1_count", "words": words})
-    reasons = {
-        "one": "solved as usual without noticing that the variable terms cancel",
-        "none": "saw the variable terms cancel and stopped before comparing the constants",
-        "many": "saw the same coefficient on both sides and called the equation an "
-                "identity without comparing the constants",
-        "two": "counted the terms rather than the solutions; a linear equation never "
-               "has more than one",
-    }
+    printed = sum(1 for x in (m1, k1, m2, k2) if x != 0) if style == "plain" else None
+    reasons = count_reasons(truth, var, w["two"], printed, one_sided=0 in (m1, m2))
     mistakes = [Mis(reasons[t], w[t]) for t in ("one", "none", "many", "two") if t != truth]
     ch, why, letter = assemble_text(key, mistakes, rng)
     said = {"one": "exactly one solution", "none": "no solution",
@@ -143,8 +137,8 @@ def identity_constant(rng: random.Random, seed: int, *, shape=None, var=None,
         P = {"a": float(a), "b": float(b), "c": float(c), "d": 1.0, "f": 1.0, "g": 0.0}
         # b/c + a is 2a, both readings of the coefficient summed: an option,
         # but no route a grid-in's typed answer can be put down to
-        added = Mis("divided the constant term by the number inside the "
-                    "parentheses and then added", b / c + a if c else None)
+        added = Mis(f"matched the {var}-terms and the constants separately, got {num(a)} "
+                    f"from each, and added the two", b / c + a if c else None)
         mistakes = [Mis("reported the constant term instead of the coefficient", b),
                     Mis("reported the number inside the parentheses", c),
                     added,
@@ -338,6 +332,46 @@ LABEL_REASON = {
 }
 
 
+# What believing each statement, or missing it, comes from (2026-12-07 task 5:
+# one fixed name per label could not say why a = 10 was chosen when the
+# statements themselves are drawn at random).
+TAKEN = {
+    "a_not_m": "took {t} as required, though no solution needs a = {m}",
+    "b_is_c": "took {t} as required, matching b to {c} without dividing by {m}",
+    "b_is_ratio": "took {t} as required, though equal constants mean infinitely many "
+                  "solutions",
+    "a_is_c": "took {t} as required, matching a to the constant {c}, not the "
+              "coefficient {m}",
+}
+MISSED = {
+    "a_is_m": "left out {t}, needed for the {v}-terms to cancel",
+    "b_not_ratio": "left out {t}, needed to keep the constants apart",
+    "ab_not_c": "left out {t}, needed to keep the constants apart",
+}
+
+
+def _label_reason(label: str, picks, texts, flags, m, c, var) -> str:
+    """The name of choosing `label`: each statement it wrongly takes and each
+    true one it leaves out, by its numeral and its text."""
+    chosen = LABEL_SETS_BY_NAME.get(label)
+    if chosen is None:
+        return LABEL_REASON.get(label, "picked a combination the algebra does not "
+                                       "support")
+    parts = []
+    for i, (k, t, ok) in enumerate(zip(picks, texts, flags)):
+        shown = f"{('I', 'II', 'III')[i]} ({t})"
+        if i in chosen and not ok:
+            parts.append(TAKEN[k].format(t=shown, m=num(m), c=num(c), v=var))
+        elif i not in chosen and ok:
+            parts.append(MISSED[k].format(t=shown, v=var))
+    return parts[0] if len(parts) == 1 else "; ".join(parts[:-1]) + "; and " + parts[-1]
+
+
+LABEL_SETS_BY_NAME = {"I only": {0}, "II only": {1}, "III only": {2},
+                      "I and II only": {0, 1}, "I and III only": {0, 2},
+                      "II and III only": {1, 2}, "I, II, and III": {0, 1, 2}}
+
+
 def _label(flags: list[bool]) -> str:
     names = [n for n, t in zip(("I", "II", "III"), flags) if t]
     if len(names) == 3:
@@ -378,8 +412,7 @@ def no_solution_conditions(rng: random.Random, seed: int, *, var=None, m=None, c
                 f"and b are constants, has no solutions. Which of the following must "
                 f"be true? {numbered}")
     pool_labels = options or [l for l in LABELS if l != key]
-    mistakes = [Mis(LABEL_REASON.get(l, "picked a combination the algebra does not "
-                                        "support"), l)
+    mistakes = [Mis(_label_reason(l, picks, texts, flags, m, c, var), l)
                 for l in pool_labels if l != key]
     rng.shuffle(mistakes)
     P = {"kind": "lin1_conditions", "m": float(m), "c": float(c), "picks": list(picks)}

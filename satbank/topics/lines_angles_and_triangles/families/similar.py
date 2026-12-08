@@ -21,7 +21,7 @@ from fractions import Fraction as Q
 from ....exact import E, Exact
 from ....item import Item, ItemError, Mis, assemble_text, unit_word
 from ..figures import Fig, P, along, dist, meet, polar, ray, triangle_pts
-from ..kit import dec, pick, plain, snap, unambiguous, whole
+from ..kit import both_sides, dec, pick, plain, snap, unambiguous, whole
 from .triangles import cosd, finish, sind
 
 __all__ = ["similar_angle", "similar_side", "shadow", "parallel_segments",
@@ -51,13 +51,20 @@ def _num(v) -> Exact:
 
 def similar_angle(rng: random.Random, seed: int, *, mode=None, angle=None, k=None,
                   shape=None, names=None, partner=None, side=None, fmt=None,
-                  unit=False, note=None, wrongs=None) -> Item:
+                  unit=False, note=None, wrongs=None, sibling=None) -> Item:
     """Similar figures have equal angles, whatever the scale factor is.
 
     The four modes are the four ways the source set hides that one fact: a
     drawn dilation, a ratio of side lengths written out, a symbolic scale
     factor whose options are left unevaluated, and a pair of quadrilaterals.
+
+    `sibling` names the corrected sibling (meeting 2026-12-07, task 5): the same
+    item, but its three wrong answers come from both sides of the key, never
+    "angle + k" beside "angle - k" (the key was their midpoint in four draws
+    of five), and never an angle of 180 degrees or more.
     """
+    name = sibling or "lat.similar_angle"
+    kind = "lat_" + name.split(".")[1]
     mode = mode or rng.choice(["dilate", "ratio", "expr", "quad"])
     angle = angle or rng.randrange(20, 141)
     k = k or rng.randrange(2, 9)
@@ -103,13 +110,17 @@ def similar_angle(rng: random.Random, seed: int, *, mode=None, angle=None, k=Non
         rationale = (f"Similar triangles have equal corresponding angles, so angle "
                      f"{Ca}{Aa}{Ea} measures {angle}° however long the sides are.")
         choices, reasons, letter = assemble_text(key_text, wrong, rng)
-        params = {"kind": "lat_similar_angle", "mode": mode, "angle": angle, "k": k}
-        return Item("lat.similar_angle", "angles under a dilation", "medium", seed,
+        params = {"kind": kind, "mode": mode, "angle": angle, "k": k}
+        return Item(name, "angles under a dilation", "medium", seed,
                     stem, "mcq", key, letter, rationale, choices, reasons,
                     list(choices), figure=fig, params=params)
 
     fig = None
     if mode == "dilate":
+        if sibling and side is None:
+            # the parent prints d = 16 in every free draw, so any draw with k = 3
+            # copies the official item 1.18 word for word and practice skips it
+            side = rng.choice([d for d in range(6, 31) if d != 16])
         shape = shape or rng.randrange(25, 120)
         if angle + shape >= 170 or shape < 20:
             raise ItemError("the two triangles would not be drawable")
@@ -174,10 +185,36 @@ def similar_angle(rng: random.Random, seed: int, *, mode=None, angle=None, k=Non
                      f"{k} changes the side lengths and nothing else.")
         skill = "angles under a similarity"
 
-    params = {"kind": "lat_similar_angle", "mode": mode, "angle": angle, "k": k}
-    return finish("lat.similar_angle", skill, "medium", seed, stem, key,
-                  pick(pool, order, wrongs), rng, rationale, unit=unit, figure=fig,
-                  params=params, fmt=fmt or "mcq")
+    params = {"kind": kind, "mode": mode, "angle": angle, "k": k}
+    if sibling and wrongs is None:
+        mistakes = both_sides(key, _similar_angle_pool(pool, mode, angle, k, side), rng,
+                              SIMILAR_ANGLE_PLACES)
+    else:
+        mistakes = pick(pool, order, wrongs)
+    return finish(name, skill, "medium", seed, stem, key, mistakes, rng, rationale,
+                  unit=unit, figure=fig, params=params, fmt=fmt or "mcq")
+
+
+# How often the corrected sibling asks for the key at A, B, C, D (when the draw
+# can reach that place): the mistakes above an angle are fewer, so A is helped.
+SIMILAR_ANGLE_PLACES = (3, 1, 1, 1)
+
+
+def _similar_angle_pool(pool, mode, angle, k, side) -> list[Mis]:
+    """The parent's mistakes, with the supplement added above the key and the
+    printed side d added below it, and no option that is not an angle."""
+    def angle_or_none(v):
+        w = whole(v)
+        return w if w is not None and float(w) < 180 else None
+    out = [pool["divide"], pool["sub"], pool["scale"],
+           Mis("multiplied the angle by the scale factor", angle_or_none(angle * k)),
+           Mis("gave the supplement of the angle instead of the angle itself",
+               angle_or_none(180 - angle) if angle < 90 else None),
+           Mis("added the scale factor to the angle", angle_or_none(angle + k))]
+    if mode == "dilate":
+        out.append(Mis("gave the side length d rather than the angle measure",
+                       whole(side or 16)))
+    return [m for m in out if m.value is not None]
 
 
 def similar_side(rng: random.Random, seed: int, *, side=None, k=None, names=None,
@@ -201,6 +238,10 @@ def similar_side(rng: random.Random, seed: int, *, side=None, k=None, names=None
                       "happens to an area", whole(side * k * k)),
     }
     order = ["sub", "same", "add", "divide", "square"]
+    # A named list (a source item) keeps the printed three. A free draw takes
+    # its three from both sides of the key, so the key is not always last.
+    mistakes = (pick(pool, order, wrongs) if wrongs is not None
+                else side_spread(side, k, key, rng))
     A, B, C = names
     X, Y, Z = partner
     stem = (f"Triangle {A}{B}{C} is similar to triangle {X}{Y}{Z}, such that {A}, "
@@ -212,8 +253,74 @@ def similar_side(rng: random.Random, seed: int, *, side=None, k=None, names=None
                  f"{k}({side}) = {side * k}.")
     params = {"kind": "lat_similar_side", "side": side, "k": k}
     return finish("lat.similar_side", "side lengths under a similarity", "medium",
-                  seed, stem, key, pick(pool, order, wrongs), rng, rationale,
+                  seed, stem, key, mistakes, rng, rationale,
                   unit=unit, params=params, fmt=fmt)
+
+
+# The largest wrong length a free draw offers: the area and volume mistakes
+# grow as k squared and k cubed, and a side of 40 times 7 cubed is a number no
+# student would believe.
+SIDE_CAP = 1000
+# The volume mistake is the weakest on a flat figure, so it is offered only for
+# a scale factor of 2 or 3 (8 or 27 times the side, at most 9 times the key),
+# and only when a draw needs a third overshoot to put the key first.
+CUBE_K = 3
+# How much more often than each other place a draw that can put the key first
+# gives it that place: only scale factors up to CUBE_K can, a third of draws.
+FIRST_WEIGHT = 5
+
+
+def _length(v, cap=SIDE_CAP):
+    """A whole positive length no larger than `cap`."""
+    v = Q(v)
+    return E(v) if 0 < v <= cap and v.denominator == 1 else None
+
+
+def side_spread(side, k, key, rng) -> list[Mis]:
+    """Three named wrong answers for a side scaled by k, drawn from both sides
+    of the key.
+
+    The mistakes that shrink or barely move the side (subtract k, keep it, add
+    k, divide by k) all land below the key, and the three that overshoot
+    (k + 1 times, k squared times, k cubed times) all land above it. The rng
+    chooses how many come from above, so the key's place among the four
+    ascending options varies. The k cubed mistake exists only for k up to
+    CUBE_K and is used only as the third overshoot, so a draw that can put the
+    key first is given that place FIRST_WEIGHT times as often as each other.
+    """
+    pool = {
+        "sub": Mis("subtracted the scale factor from the side", _length(side - k)),
+        "same": Mis("left the side unchanged, as if similar meant congruent",
+                    _length(side)),
+        "add": Mis("added the scale factor instead of multiplying by it",
+                   _length(side + k)),
+        "divide": Mis("divided by the scale factor instead of multiplying",
+                      _length(Q(side, k))),
+        "longer": Mis("multiplied by the scale factor and then added the original "
+                      "side, as if the new side were that many times longer than "
+                      "the old one", _length(side * (k + 1))),
+        "square": Mis("multiplied by the square of the scale factor, which is what "
+                      "happens to an area", _length(side * k * k)),
+        "cube": Mis("multiplied by the cube of the scale factor, which is what "
+                    "happens to a volume",
+                    _length(side * k ** 3) if k <= CUBE_K else None),
+    }
+    below, above, seen = [], [], {key}
+    for name in ("sub", "same", "add", "divide", "longer", "square", "cube"):
+        m = pool[name]
+        if m.value is None or m.value in seen:
+            continue
+        seen.add(m.value)
+        (below if m.value < key else above).append(m)
+    lo, hi = max(0, 3 - len(below)), min(3, len(above))
+    if lo > hi:
+        raise ItemError("fewer than three different named wrong answers")
+    counts = list(range(lo, hi + 1))
+    n_above = rng.choices(counts, [FIRST_WEIGHT if n == 3 else 1 for n in counts])[0]
+    rng.shuffle(below)
+    rng.shuffle(above)
+    above.sort(key=lambda m: m is pool["cube"])     # the volume mistake only when needed
+    return below[:3 - n_above] + above[:n_above]
 
 
 # ============================================================ shadows
@@ -404,10 +511,11 @@ def ratio_match(rng: random.Random, seed: int, *, a=None, names=None,
     key_text = f"{D}{F}/{D}{Ee}"
     wrong = [
         Mis("inverted the ratio", f"{D}{Ee}/{D}{F}"),
-        Mis(f"used the side opposite {D} instead of the hypotenuse, which gives a "
-            f"tangent rather than a sine", f"{D}{F}/{Ee}{F}"),
-        Mis(f"matched the marked angles instead of pairing each with the other's "
-            f"complement", f"{Ee}{F}/{D}{Ee}"),
+        Mis(f"divided by the leg {Ee}{F} instead of the hypotenuse {D}{Ee}",
+            f"{D}{F}/{Ee}{F}"),
+        Mis(f"paired angle {A} with angle {D} by position and took {Ee}{F}, the side "
+            f"opposite {D}; the {a}° angle of triangle {D}{Ee}{F} is at {Ee}, "
+            f"opposite {D}{F}", f"{Ee}{F}/{D}{Ee}"),
     ]
     one = triangle_pts(a, 90, 1.0)
     two = triangle_pts(b, 90, 1.0)
@@ -452,12 +560,13 @@ def similar_needed(rng: random.Random, seed: int, *, a=None, b=None, names=None,
     # phrases, and a lone option ending in one is visibly the odd one out
     key_text = "No additional information is needed"
     wrong = [
-        Mis(f"the third angle of a triangle is fixed by the other two, so angle {F} "
-            f"is already known", f"The measure of angle {F}"),
-        Mis(f"angle {T} is fixed in the same way, and knowing it adds nothing",
-            f"The measure of angle {T}"),
-        Mis("both third angles are already determined, so neither measurement adds "
-            "anything", f"The measure of angle {F} and the measure of angle {T}"),
+        Mis(f"thought angle {F} was needed, but angles {D} and {Ee} already fix it "
+            f"at {180 - a - b}°", f"The measure of angle {F}"),
+        Mis(f"thought angle {T} was needed, but angles {R} and {S} already fix it "
+            f"at {180 - a - b}°", f"The measure of angle {T}"),
+        Mis(f"thought both third angles were needed, but each is already "
+            f"{180 - a - b}°, and two pairs of equal angles make the triangles "
+            f"similar", f"The measure of angle {F} and the measure of angle {T}"),
     ]
     stem = (f"In triangle {D}{Ee}{F}, the measure of angle {D} is {a}° and the "
             f"measure of angle {Ee} is {b}°. In triangle {R}{S}{T}, the measure "
@@ -495,14 +604,14 @@ def similar_sufficient(rng: random.Random, seed: int, *, a=None, m=None, k=None,
     key_text = (f"The measures of angles {M} and {T} are {m}° and "
                 f"{third}°, respectively.")
     wrong = [
-        Mis(f"{M}{N} and {S}{T} lie opposite the angles that are given, so this is a "
-            f"side-side-angle pairing, which does not fix a triangle's shape",
+        Mis(f"took equal sides as proof, but {R}{T} is {k} times {L}{N}, so "
+            f"{M}{N} = {S}{T} rules similarity out",
             f"{M}{N} = {side} and {S}{T} = {side}"),
-        Mis(f"the ratio matches, but {M}{N} and {S}{T} are again opposite the given "
-            f"angles rather than beside them",
+        Mis(f"matched the ratio {k} with sides opposite the equal angles, which is "
+            f"side-side-angle and does not prove similarity",
             f"{M}{N} = {side} and {S}{T} = {side * k}"),
-        Mis(f"this would make triangle {R}{S}{T} have angles {a}°, {a}° "
-            f"and {180 - 2 * a}°, which does not match triangle {L}{M}{N}",
+        Mis(f"gave angle {S} the {a}° of angle {R}, but angle {S} corresponds to "
+            f"angle {M} and would have to be {m}°",
             f"The measures of angles {M} and {S} are {m}° and {a}°, "
             f"respectively."),
     ]

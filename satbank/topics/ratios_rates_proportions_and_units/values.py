@@ -25,7 +25,7 @@ from ...item import Item, ItemError, Mis, assemble, assemble_text, gridin_mistak
 
 __all__ = ["Q", "q", "Num", "dec", "frac_text", "places_needed", "grid",
            "tidy", "snap", "sig", "root", "mcq", "spr", "text_mcq",
-           "unambiguous"]
+           "unambiguous", "spread"]
 
 
 def q(v) -> Q:
@@ -321,6 +321,35 @@ def _options(key: Q, mistakes, rng: random.Random, style: str, places, cents,
     if len(set(shown)) != 4:
         raise ItemError("two options print as the same value once rounded")
     return shown, reasons, letter, Num(key, style, p, unit)
+
+
+def spread(key, mistakes, rng: random.Random, weights=(1, 1, 1, 1)) -> list:
+    """Three named wrong answers, chosen so the key's letter is not fixed.
+
+    The options print ascending, so a pool whose mistakes all fall below the
+    key keys D every time. This splits the pool at the key, lets `rng` choose
+    how many of the three come from below (weighted by `weights`, indexed by
+    that count, among the counts the pool can fill), then which ones. Values
+    that are not positive, repeat the key or an earlier value, or need more
+    than two decimals are left out, so the three returned are exactly the
+    three options printed and no filler is ever reached.
+    """
+    k = q(key)
+    seen = {k}
+    below, above = [], []
+    for reason, value in mistakes:
+        if value is None:
+            continue
+        v = q(value)
+        if v <= 0 or v in seen or (v * 100).denominator != 1:
+            continue
+        seen.add(v)
+        (below if v < k else above).append((reason, v))
+    counts = [b for b in range(4) if b <= len(below) and 3 - b <= len(above)]
+    if not counts:
+        raise ItemError("the pool cannot name three wrong answers")
+    b = rng.choices(counts, [weights[c] for c in counts])[0]
+    return rng.sample(below, b) + rng.sample(above, 3 - b)
 
 
 def mcq(template: str, skill: str, difficulty: str, seed: int, stem: str, key,

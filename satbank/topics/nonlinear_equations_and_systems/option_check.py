@@ -858,16 +858,17 @@ def check_function_meets(item) -> str:
     gm = re.search(r"g\(x\) = (.+?), what is", item.stem)
     if fm is None or gm is None:
         raise Unreadable(item.stem)
-    a = number(item.answer)
-    if a is None:
-        raise Unreadable(item.answer)
-    fa, ga = value(fm.group(1), x=a), value(gm.group(1), x=a)
-    if abs(fa - ga) > TOL * max(1.0, abs(fa)):
-        raise AssertionError(f"f({a}) = {fa} but g({a}) = {ga}")
     pic = Picture(item.figure)
-    if not pic.on_curve(a, fa):
-        raise AssertionError(f"({a}, {fa}) is not on the drawn graph of f")
-    return "the gridded value satisfies f(a) = g(a) and sits on the drawn curve"
+    for part in item.answer.split(", "):         # the key lists every right value
+        a = number(part)
+        if a is None:
+            raise Unreadable(item.answer)
+        fa, ga = value(fm.group(1), x=a), value(gm.group(1), x=a)
+        if abs(fa - ga) > TOL * max(1.0, abs(fa)):
+            raise AssertionError(f"f({a}) = {fa} but g({a}) = {ga}")
+        if not pic.on_curve(a, fa):
+            raise AssertionError(f"({a}, {fa}) is not on the drawn graph of f")
+    return "every gridded value satisfies f(a) = g(a) and sits on the drawn curve"
 
 
 def check_condition_value(item) -> str:
@@ -970,6 +971,389 @@ def check_sum_product(item) -> str:
     return "the gridded value belongs to a pair satisfying both equations"
 
 
+# ------------------------------------------------------------ the easy tier
+#
+# Three of the easy templates print their equation inside a sentence about a
+# situation, where `equations` (which skips prose) cannot see it. Each reader
+# below finds the equation in the printed sentence itself and then decides the
+# options exactly as its parent's reader does.
+
+_FORMULA = re.compile(r"\b([A-Za-z]) = ([A-Za-z0-9/()]+)")
+
+
+def check_literal_story(item) -> str:
+    """A formula printed in a sentence (or above it), rearranged for one letter."""
+    m = _FORMULA.search(item.stem)
+    if m is None:
+        raise Unreadable(f"no formula in {item.stem!r}")
+    from copy import copy
+    bare = copy(item)
+    bare.stem = f"{m.group(1)} = {m.group(2)}\n{question(item)}"
+    check_literal(bare)
+    return "exactly one printed option rearranges the formula in the situation"
+
+
+_SQUARE = re.compile(r"(\d*)([a-z])² = ([\d,]+)")
+
+
+def check_named_square(item) -> str:
+    """s² = A or 16t² = d in a sentence: a length or a time, so the positive root."""
+    m = _SQUARE.search(item.stem)
+    if m is None:
+        raise Unreadable(f"no squared unknown in {item.stem!r}")
+    var = m.group(2)
+    line = f"{m.group(1)}{var}² = {m.group(3).replace(',', '')}"
+    live = [r for r in printed_roots(line, var=var, degree=2) if r > 0]
+    if len(live) != 1:
+        raise AssertionError(f"{line!r} has {len(live)} positive solutions")
+    want = live[0]
+    if item.fmt == "spr":
+        got = number(item.answer)
+        if got is None or not _near(got, want):
+            raise AssertionError(f"gridded {item.answer!r}, the page gives {want!r}")
+        return "the gridded value is the positive solution of the printed equation"
+    hits = [c is not None and _near(c, want) for c in map(number, item.choices)]
+    one_hit(hits, item, f"equal the positive solution {want!r} of {line!r}")
+    return "exactly one printed option is the positive solution of the printed equation"
+
+
+_BARS = re.compile(r"\|x − (\d[\d,]*)\| = (\d[\d,]*)")
+_HIGH = ("greatest", "highest", "longest", "greater", "higher")
+_LOW = ("least", "lowest", "shortest", "smaller", "lower")
+
+
+def check_named_end(item) -> str:
+    """|x − h| = k in a sentence that asks for one end of the range by name.
+
+    Both candidates are put back into the printed equation, and the question's
+    own word (greatest, lowest, longest, ...) decides which end is asked for.
+    """
+    m = _BARS.search(item.stem)
+    if m is None:
+        raise Unreadable(f"no absolute value equation in {item.stem!r}")
+    line = m.group(0).replace(",", "")
+    h, k = float(m.group(1).replace(",", "")), float(m.group(2).replace(",", ""))
+    ends = [v for v in (h - k, h + k) if holds(line, x=v)]
+    if len(ends) != 2 or holds(line, x=h) or holds(line, x=h + 2 * k):
+        raise AssertionError(f"{line!r} does not have the two solutions h ± k")
+    # the asking sentence alone: the one before it names both ends
+    ask = re.split(r"(?<=\.) ", question(item))[-1].lower()
+    high, low = any(w in ask for w in _HIGH), any(w in ask for w in _LOW)
+    if high == low:
+        raise Unreadable(f"cannot tell which end {ask!r} asks for")
+    want = max(ends) if high else min(ends)
+    if item.fmt == "spr":
+        got = number(item.answer)
+        if got is None or not _near(got, want):
+            raise AssertionError(f"gridded {item.answer!r}, the page gives {want!r}")
+        return "the gridded value is the end of the range the question names"
+    hits = [c is not None and _near(c, want) for c in map(number, item.choices)]
+    one_hit(hits, item, f"equal the {'greater' if high else 'smaller'} solution "
+                        f"of {line!r}")
+    return "exactly one printed option is the end of the range the question names"
+
+
+def check_curve_line_easy(item) -> str:
+    """The easy line-and-parabola items: an ordered pair, or a value of x."""
+    # "If the ordered pair (x, y) satisfies ..." can still ask for x, so the
+    # options themselves say whether they are points
+    if item.fmt == "mcq" and all(c.startswith("(") for c in item.choices):
+        return check_points(item)
+    return check_system_value(item)
+
+
+# ---------------------------------------------------------- Bluebook kinds
+
+def _only_letter(line: str) -> str:
+    names = [n for n in _letters(line)]
+    if len(names) != 1:
+        raise Unreadable(f"{line!r} has {len(names)} letters, not one")
+    return names[0]
+
+
+def check_letter_substitution(item) -> str:
+    """check_substitution for an equation in any one letter, with the asks the
+    Bluebook kinds add: the sum, the smallest and the largest solution."""
+    line = equations(item)[0]
+    var = _only_letter(line)
+    ask = question(item)
+    if "sum of the solutions" in ask or "smallest" in ask or "largest" in ask:
+        roots = printed_roots(line, var=var)
+        if not roots:
+            raise AssertionError(f"{line!r} has no real solutions")
+        want = (sum(roots) if "sum" in ask else
+                min(roots) if "smallest" in ask else max(roots))
+        if item.fmt == "spr":
+            if not _near(number(item.answer), want):
+                raise AssertionError(f"gridded {item.answer!r}, the page gives {want}")
+            return "the gridded value is the quantity the printed equation gives"
+        hits = [c is not None and _near(c, want) for c in map(number, item.choices)]
+        one_hit(hits, item, f"equal {want!r}")
+        return "exactly one printed option is the quantity asked for"
+    sign = 1 if "positive solution" in ask else (-1 if "negative solution" in ask
+                                                 else 0)
+
+    def good(v):
+        if v is None or not holds(line, **{var: v}):
+            return False
+        return sign == 0 or (v > 0) == (sign > 0)
+
+    if item.fmt == "spr":
+        if not good(number(item.answer)):
+            raise AssertionError(f"the gridded {item.answer!r} does not satisfy "
+                                 f"{line!r}")
+        return "the gridded answer satisfies the printed equation"
+    one_hit([good(number(c)) for c in item.choices], item, f"satisfy {line!r}")
+    return "exactly one printed option satisfies the printed equation"
+
+
+_COUNTS = {"Zero": 0, "Exactly one": 1, "Exactly two": 2, "Exactly three": 3,
+           "Exactly four": 4, "Exactly five": 5, "Exactly six": 6,
+           "Exactly seven": 7, "Exactly eight": 8, "Exactly nine": 9,
+           "Exactly ten": 10}
+
+
+def check_which_count(item) -> str:
+    """Every option is an equation: count its real solutions off the page."""
+    ask = question(item)
+    want = (0 if "no real" in ask else 1 if "exactly one" in ask else
+            2 if "exactly two" in ask else None)
+    if want is None:
+        raise Unreadable(ask)
+    hits = [len(printed_roots(c, degree=2)) == want for c in item.choices]
+    one_hit(hits, item, f"have {want} real solutions")
+    return f"exactly one printed equation has the asked-for count ({want})"
+
+
+def check_count_words(item) -> str:
+    """A product set to zero: its distinct real roots, counted off the page."""
+    line = equations(item)[0]
+    n = len(printed_roots(line, degree=8))
+    hits = [_COUNTS.get(c) == n for c in item.choices]
+    one_hit(hits, item, f"give the count {n}")
+    return f"exactly one option gives the printed count ({n})"
+
+
+_IF_VALUE = re.compile(r"^If (.+?), what is the value of (.+?) \?$")
+
+
+def check_radical_value(item) -> str:
+    m = _IF_VALUE.match(item.stem.strip())
+    if m is None:
+        raise Unreadable(item.stem)
+    roots = printed_roots(m.group(1), var="x")
+    if len(roots) != 1:
+        raise AssertionError(f"{m.group(1)!r} has {len(roots)} solutions")
+    want = value(m.group(2), x=roots[0])
+    if item.fmt == "spr":
+        if not _near(number(item.answer), want):
+            raise AssertionError(f"gridded {item.answer!r}, the page gives {want}")
+        return "the gridded value is the expression asked for"
+    one_hit([c is not None and _near(c, want) for c in map(number, item.choices)],
+            item, f"equal {want!r}")
+    return "exactly one printed option is the expression asked for"
+
+
+_FORM = re.compile(r"written as (?:x = )?\((−?\d+) ([+−]) √k\)/(\d+)")
+
+
+def check_formula_constant(item) -> str:
+    """Put the gridded k into the printed form and the result into the equation."""
+    m = _FORM.search(item.stem)
+    if m is None:
+        raise Unreadable(item.stem)
+    head, sign, den = number(m.group(1)), m.group(2), number(m.group(3))
+    k = number(item.answer)
+    if k is None or k < 0:
+        raise AssertionError(f"k = {item.answer!r} cannot sit under a radical")
+    x = (head + (1 if sign == "+" else -1) * math.sqrt(k)) / den
+    line = equations(item)[0]
+    if not holds(line, x=x):
+        raise AssertionError(f"k = {item.answer} gives x = {x}, which does not "
+                             f"satisfy {line!r}")
+    return "the gridded k gives a solution of the printed equation"
+
+
+_RECT = re.compile(r"area of ([\d,]+) square (\w+)\. The length of the [\w ]+ is "
+                   r"(\d+) \w+ (more|less) than (\d+) times the width")
+
+
+def check_rectangle(item) -> str:
+    m = _RECT.search(item.stem)
+    if m is None:
+        raise Unreadable(item.stem)
+    area = number(m.group(1))
+    c = number(m.group(3)) * (1 if m.group(4) == "more" else -1)
+    mult = number(m.group(5))
+    line = f"w({_show_num(mult)}w + ({_show_num(c)})) = {_show_num(area)}"
+    roots = [r for r in printed_roots(line, var="w", degree=2) if r > 0]
+    if len(roots) != 1:
+        raise AssertionError(f"{len(roots)} positive widths")
+    want = roots[0] if "the width" in question(item).split(". ")[-1] \
+        else mult * roots[0] + c
+    if item.fmt == "spr":
+        if not _near(number(item.answer), want):
+            raise AssertionError(f"gridded {item.answer!r}, the page gives {want}")
+        return "the gridded value is the side the question asks for"
+    one_hit([c_ is not None and _near(c_, want) for c_ in map(number, item.choices)],
+            item, f"equal {want!r}")
+    return "exactly one printed option is the side the question asks for"
+
+
+def _show_num(v: float) -> str:
+    return repr(float(v))
+
+
+def check_group(item) -> str:
+    """`aj + b = <expr>`: solve the group for j and put it back into the formula."""
+    line = equations(item)[0]
+    group = item.choices[0].split(" = ", 1)[0].strip()
+    inner = _only_letter(group)
+    others = [l for l in _letters(line) if l != inner]
+    hits = None
+    for trial in range(4):
+        env = {l: 2.25 + 1.5 * i + 0.125 * trial for i, l in enumerate(others)}
+        g0, g1 = value(group, **{inner: 0.0}), value(group, **{inner: 1.0})
+        row = []
+        for opt in item.choices:
+            try:
+                g = value(opt.split(" = ", 1)[1], **env)
+            except (ParseError, ZeroDivisionError, ValueError):
+                row.append(False)
+                continue
+            j = (g - g0) / (g1 - g0)
+            row.append(holds(line, **dict(env, **{inner: j})))
+        hits = row if hits is None else [a and b for a, b in zip(hits, row)]
+    one_hit(hits, item, f"express {group} correctly")
+    return "exactly one printed option expresses the group correctly"
+
+
+def check_expression_letter(item) -> str:
+    """Options are bare expressions for a named letter, under printed conditions."""
+    line = equations(item)[0]
+    target = re.search(r"equivalent to (\w) \?", item.stem).group(1)
+    others = [l for l in _letters(line) if l != target]
+    hits = None
+    for t, w in ((2.25, 5.125), (1.5, 7.75), (3.5, 4.25)):
+        env = dict(zip(others, (t, w)))
+        row = []
+        for opt in item.choices:
+            try:
+                v = value(opt, **env)
+            except (ParseError, ZeroDivisionError, ValueError):
+                row.append(False)
+                continue
+            row.append(v > 0 and holds(line, **dict(env, **{target: v})))
+        hits = row if hits is None else [a and b for a, b in zip(hits, row)]
+    one_hit(hits, item, f"equal {target}")
+    return "exactly one printed option equals the letter asked for"
+
+
+def check_extreme_constant(item) -> str:
+    """Substitute the gridded constant: no real solution there, and some just
+    past it on the side the question says cannot be gone beyond."""
+    eqs = equations(item)
+    ask = question(item)
+    letter = "b" if "value of b" in ask else "k"
+    v = number(item.answer)
+
+    def roots_at(val):
+        if len(eqs) == 2:
+            h = value(sides(eqs[0])[1])
+            rhs = sides(eqs[1])[1]
+            line = f"{rhs.replace(letter, '(' + repr(val) + ')')} = {h!r}"
+        else:
+            line = eqs[0].replace(letter + "x", f"({val!r})x") \
+                if letter + "x" in eqs[0] else eqs[0].replace(letter, f"({val!r})")
+        return printed_roots(line, degree=2)
+
+    if v is None or roots_at(v):
+        raise AssertionError(f"{item.answer!r} leaves real solutions")
+    step = 1 if "greatest" in ask else -1
+    past = v + step
+    if not ("positive" in ask and past < 1) and not roots_at(past):
+        raise AssertionError(f"{past} also leaves no real solution, so "
+                             f"{item.answer!r} is not the extreme value")
+    return "the gridded constant is the last one that leaves no real solution"
+
+
+_CURVE = re.compile(r"the equation (y = .+?) intersects the line y = c")
+
+
+def check_horizontal_tangent(item) -> str:
+    m = _CURVE.search(item.stem)
+    if m is None:
+        raise Unreadable(item.stem)
+    rhs = sides(m.group(1))[1]
+
+    def once(c):
+        return c is not None and len(printed_roots(f"{rhs} = {c!r}", degree=2)) == 1
+
+    if item.fmt == "spr":
+        if not once(number(item.answer)):
+            raise AssertionError(f"y = {item.answer} does not touch the parabola once")
+        return "the gridded height touches the parabola once"
+    one_hit([once(number(c)) for c in item.choices], item,
+            "give a line that meets the parabola once")
+    return "exactly one printed height meets the parabola once"
+
+
+def check_roman(item) -> str:
+    line = equations(item)[0]
+    cands = re.findall(r"^(I{1,3})\. (.+)$", item.stem, re.M)
+    bound = number(re.search(r"a > (\d+)", item.stem).group(1))
+    held = None
+    for aval in (bound + 3.5, bound + 17.25):
+        ok = set()
+        for numeral, expr in cands:
+            x = value(expr, a=aval)
+            if holds(line, x=x, a=aval):
+                ok.add(numeral)
+        held = ok if held is None else held & ok
+    hits = [set(c.replace(",", "").split()) - {"and", "only"} == held
+            for c in item.choices]
+    one_hit(hits, item, f"name exactly {sorted(held)}")
+    return "exactly one option names the numerals that solve the printed equation"
+
+
+_RATIO = re.compile(r"^If (\w)/(\w) = (\d+) and (.+?) = (\d+), what is the value of n \?$")
+
+
+def check_ratio_substitution(item) -> str:
+    """Letters that satisfy the printed ratio, then n put into the printed quotient."""
+    m = _RATIO.match(item.stem.strip())
+    if m is None:
+        raise Unreadable(item.stem)
+    u, v, r, quotient, s = m.groups()
+    line = f"{quotient} = {s}"
+
+    def good(n):
+        return n is not None and all(
+            holds(line, **{u: float(r) * vv, v: vv, "n": n}) for vv in (1.5, 4.25))
+
+    if item.fmt == "spr":
+        if not good(number(item.answer)):
+            raise AssertionError(f"n = {item.answer} does not satisfy {line!r}")
+        return "the gridded n satisfies the printed quotient"
+    one_hit([good(number(c)) for c in item.choices], item, f"satisfy {line!r}")
+    return "exactly one printed option satisfies the printed quotient"
+
+
+def check_radical_symbolic(item) -> str:
+    line = equations(item)[0]
+    hits = None
+    for c in (1.5, 4.25):
+        row = []
+        for opt in item.choices:
+            try:
+                row.append(holds(line, x=value(opt, c=c), c=c))
+            except (ParseError, ZeroDivisionError, ValueError):
+                row.append(False)
+        hits = row if hits is None else [a and b for a, b in zip(hits, row)]
+    one_hit(hits, item, "solve the printed equation for every c")
+    return "exactly one printed option solves the equation for any c"
+
+
 CHECKS = {
     "nleq.isolate_sum": check_literal,
     "nleq.isolate_bracket": check_literal,
@@ -997,7 +1381,68 @@ CHECKS = {
     "nleq.discriminant_constant": check_condition_value,
     "nleq.symbolic_intersections": check_symbolic,
     "nleq.sum_product": check_sum_product,
+    "nleq.radical_equation_easy1": check_substitution,
+    "nleq.curve_line_system_easy1": check_curve_line_easy,
+    "nleq.isolate_factor_easy1": check_literal_story,
+    "nleq.factored_equation_easy1": check_substitution,
+    "nleq.square_equation_easy1": check_named_square,
+    "nleq.absolute_equation_easy1": check_named_end,
+    "nleq.square_fraction": check_letter_substitution,
+    "nleq.absolute_offset": check_letter_substitution,
+    "nleq.line_x_system": check_points,
+    "nleq.which_count_vertex": check_which_count,
+    "nleq.which_count_standard": check_which_count,
+    "nleq.difference_product": check_letter_substitution,
+    "nleq.radical_value": check_radical_value,
+    "nleq.formula_constant": check_formula_constant,
+    "nleq.rectangle_quadratic": check_rectangle,
+    "nleq.absolute_inside": check_letter_substitution,
+    "nleq.count_product_roots": check_count_words,
+    "nleq.isolate_radical": check_literal,
+    "nleq.isolate_group": check_group,
+    "nleq.isolate_letter_bracket": check_literal,
+    "nleq.isolate_reciprocals": check_expression_letter,
+    "nleq.isolate_offset": check_literal,
+    "nleq.extreme_integer_constant": check_extreme_constant,
+    "nleq.horizontal_tangent": check_horizontal_tangent,
+    "nleq.abs_radical": check_letter_substitution,
+    "nleq.solutions_roman": check_roman,
+    "nleq.radical_symbolic": check_radical_symbolic,
+    "nleq.graph_off_grid": check_graph_point,
+    "nleq.factored_three": check_letter_substitution,
+    "nleq.ratio_substitution": check_ratio_substitution,
+    # task 5 corrected siblings: the parent's page, read the parent's way
+    "nleq.cancel_squares_alt1": check_substitution,
+    "nleq.rational_combine_alt1": check_substitution,
+    "nleq.radical_equation_easy1_alt1": check_substitution,
+    "nleq.square_equation_easy1_alt1": check_named_square,
+    "nleq.absolute_offset_alt1": check_letter_substitution,
+    "nleq.square_fraction_alt1": check_letter_substitution,
+    "nleq.radical_value_alt1": check_radical_value,
+    "nleq.ratio_substitution_alt1": check_ratio_substitution,
+    "nleq.isolate_factor_alt1": check_literal,
+    "nleq.solutions_roman_alt1": check_roman,
+    "nleq.factored_equation_alt1": check_expression,
 }
+
+# task 3 wave 3 (families/scenario_w3.py): the scenario siblings print their equation in a
+# sentence as their parents do, so the parents' readers decide them
+CHECKS["nleq.absolute_equation_easy1_alt1"] = check_named_end
+CHECKS["nleq.isolate_factor_easy1_alt1"] = check_literal_story
+
+
+def check_square_side(item) -> str:
+    """nleq.square_equation_easy1_alt2: the positive root, and a question that asks for the side length, so the
+    situation rules out the negative root ("Which value of s satisfies s² = 289?" made −17 right too: review
+    W3f, blind solve). The corrected sibling's own reader is left as it is."""
+    out = check_named_square(item)
+    ask = re.split(r"(?<=\.) ", question(item))[-1].lower()
+    if "length" not in ask or "value of s" in ask or "satisf" in ask:
+        raise AssertionError(f"the question {ask!r} does not ask for a length, so a negative root also answers it")
+    return out
+
+
+CHECKS["nleq.square_equation_easy1_alt2"] = check_square_side
 
 def route(item):
     """The reader this item needs, chosen from what its page actually asks."""
@@ -1081,7 +1526,43 @@ def check_system_value(item) -> str:
     hits = [c is not None and any(_near(c, w) for w in wants)
             for c in map(number, item.choices)]
     one_hit(hits, item, f"give a value the printed system produces {wants!r}")
+    _check_coef_reasons(item, eqs)
     return "exactly one printed option answers the printed system"
+
+
+_COEF_REASONS = {
+    "read the coefficient of x in the line as the answer": (1, "x"),
+    "read the coefficient of x\u00b2 in the curve as the answer": (0, "x2"),
+}
+
+
+def _shown_coefs(line: str, mon: str) -> list:
+    """The coefficient of x (or x²) on each printed side that carries it."""
+    out = []
+    for side in sides(line):
+        def f(x, side=side):
+            return value(side, x=x, y=0.0)
+        if mon == "x":
+            if "x" not in side:
+                continue
+            out.append(f(1.0) - f(0.0))
+        elif "x\u00b2" in side or ")\u00b2" in side or ")(" in side:
+            out.append((f(1.0) + f(-1.0) - 2 * f(0.0)) / 2)
+    return out
+
+
+def _check_coef_reasons(item, eqs) -> None:
+    """A "read the coefficient" option shows the number the page prints, sign
+    included, recomputed here from the printed equation."""
+    for text, why in zip(item.choices, item.reasons or ()):
+        if why not in _COEF_REASONS:
+            continue
+        i, mon = _COEF_REASONS[why]
+        want = _shown_coefs(eqs[i], mon)
+        got = number(text)
+        if len(want) != 1 or got is None or not _near(got, want[0]):
+            raise AssertionError(f"{text!r} is labelled {why!r}, but {eqs[i]!r} "
+                                 f"prints {want!r}")
 
 
 # ------------------------------------------------------------------ the driver
@@ -1221,6 +1702,89 @@ def selftest() -> int:
     if bad_x is not None:
         cases.append(("a grid-in answer that makes a denominator zero",
                       _broken(it, answer=str(int(bad_x))), None))
+
+    # 8. the easy tier's own readers: a formula printed inside a sentence with
+    #    the key repeated in a different jacket
+    it = _first("nleq.isolate_factor_easy1",
+                lambda i: "formula" in i.stem or "then" in i.stem)
+    key = it.choices[keyed(it)]
+    target, rhs = key.split(" = ", 1)
+    spoiled = list(it.choices)
+    spoiled[(keyed(it) + 1) % 4] = f"{target} = ({rhs})/1"
+    cases.append(("a situation formula whose distractor is the key rewritten",
+                  _broken(it, choices=spoiled), None))
+
+    # 9. a side length or fall time keyed one option along
+    it = _first("nleq.square_equation_easy1", lambda i: i.fmt == "mcq")
+    cases.append(("a square in a situation keyed to the wrong letter",
+                  _broken(it, answer="ABCD"[(keyed(it) + 1) % 4]), None))
+
+    # 10. "the greatest" keyed to the least: the other end of the range
+    it = _first("nleq.absolute_equation_easy1",
+                lambda i: i.fmt == "mcq" and "greatest" in question(i).split(". ")[-1])
+    m = _BARS.search(it.stem)
+    low_end = str(int(m.group(1).replace(",", "")) - int(m.group(2)))
+    if low_end in it.choices:
+        cases.append(("the greatest acceptable value keyed to the least",
+                      _broken(it, answer="ABCD"[it.choices.index(low_end)]), None))
+
+    # 11. the Bluebook kinds: an equation-choice keyed one place along, a grid-in
+    #     constant one step past its boundary, and a Roman-numeral set moved
+    it = _first("nleq.which_count_vertex")
+    cases.append(("a which-equation item keyed to the wrong equation",
+                  _broken(it, answer="ABCD"[(keyed(it) + 1) % 4]), None))
+    it = _first("nleq.extreme_integer_constant",
+                lambda i: "greatest" in question(i))
+    cases.append(("a greatest constant moved one past the boundary",
+                  _broken(it, answer=str(int(number(it.answer)) + 1)), None))
+    it = _first("nleq.solutions_roman")
+    cases.append(("a Roman-numeral set keyed to the wrong combination",
+                  _broken(it, answer="ABCD"[(keyed(it) + 1) % 4]), None))
+
+    # 12. a ratio substituted into a quotient: the gridded n one too large
+    it = _first("nleq.ratio_substitution", lambda i: i.fmt == "spr")
+    cases.append(("a ratio item whose gridded n is one too large",
+                  _broken(it, answer=str(int(number(it.answer)) + 1)), None))
+
+    # 13. a "read the coefficient" option printed with the opposite sign (the
+    #     old curve_line_system defect: y = 4x − 1 offered as −4)
+    coef = "read the coefficient of x in the line as the answer"
+    it = _first("nleq.curve_line_system",
+                lambda i: i.fmt == "mcq" and coef in (i.reasons or ()), draws=1000)
+    j = it.reasons.index(coef)
+    flipped = number(it.choices[j]) and _show(-number(it.choices[j]))
+    spoiled = list(it.choices)
+    spoiled[j] = flipped
+    cases.append(("a coefficient option printed with the wrong sign",
+                  _broken(it, choices=spoiled),
+                  lambda f=flipped, c=it.choices: f not in c))
+
+    # 14. the wave-3 scenario siblings: a group's greatest value keyed to its least,
+    #     and a rectangle formula whose distractor is the key rewritten
+    it = _first("nleq.absolute_equation_easy1_alt1",
+                lambda i: i.fmt == "mcq" and "greatest" in question(i).split(". ")[-1])
+    m = _BARS.search(it.stem)
+    low_end = str(int(m.group(1).replace(",", "")) - int(m.group(2).replace(",", "")))
+    if low_end in it.choices:
+        cases.append(("a scenario group's greatest value keyed to its least",
+                      _broken(it, answer="ABCD"[it.choices.index(low_end)]), None))
+    else:
+        cases.append(("a scenario group's greatest value keyed one letter along",
+                      _broken(it, answer="ABCD"[(keyed(it) + 1) % 4]), None))
+    it = _first("nleq.isolate_factor_easy1_alt1")
+    key = it.choices[keyed(it)]
+    target, rhs = key.split(" = ", 1)
+    spoiled = list(it.choices)
+    spoiled[(keyed(it) + 1) % 4] = f"{target} = ({rhs})/1"
+    cases.append(("a scenario rectangle formula whose distractor is the key rewritten",
+                  _broken(it, choices=spoiled), None))
+    it = _first("nleq.square_equation_easy1_alt2", lambda i: i.fmt == "mcq")
+    cases.append(("a scenario square's side keyed to the wrong letter",
+                  _broken(it, answer="ABCD"[(keyed(it) + 1) % 4]), None))
+    m = _SQUARE.search(it.stem)
+    asked = re.sub(r"[^.?\n]*\?\s*$", f" Which value of s satisfies the equation {m.group(0)}?", it.stem)
+    cases.append(("a scenario square that asks only which value of s satisfies the equation",
+                  _broken(it, stem=asked), lambda a=asked: a.endswith("satisfies the equation " + m.group(0) + "?")))
 
     worst = 0
     for label, item, premise in cases:

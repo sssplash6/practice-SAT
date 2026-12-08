@@ -314,7 +314,7 @@ def bars(svg: str) -> list[tuple]:
     return out
 
 
-def panels(svg: str) -> list[tuple]:
+def panels(svg: str, least: int = 2) -> list[tuple]:
     """Histograms drawn to one scale, as [(label, edges, counts)].
 
     Each panel is found by the line its bars stand on; a label belongs to the
@@ -323,8 +323,8 @@ def panels(svg: str) -> list[tuple]:
     """
     boxes = [r for r in rects(svg) if r[0] == "bar"]
     floors = sorted({round(by + bh, 1) for _, bx, by, bw, bh in boxes})
-    if len(floors) < 2:
-        raise Unreadable(f"{len(floors)} histogram panels, not a pair")
+    if len(floors) < least:
+        raise Unreadable(f"{len(floors)} histogram panels, fewer than {least}")
 
     def floor_of(y: float) -> float:
         return min((f for f in floors if f >= y - 0.5), default=floors[-1])
@@ -628,6 +628,10 @@ def check_freq_stat(item) -> str | None:
         def measure(scaled):
             return mean_(scaled) - median_(scaled)
         what = "the mean less the median"
+    elif "difference between the mean and median" in item.stem:
+        def measure(scaled):
+            return abs(mean_(scaled) - median_(scaled))
+        what = "the distance between the mean and the median"
     else:
         m = FREQ_ASK.search(item.stem)
         if m is None:
@@ -718,7 +722,8 @@ def as_table(option: str) -> tuple[list[Q], list[Q]]:
 
 def check_freq_choose(item) -> str | None:
     """Four data sets as options, and one property that must pick out one."""
-    if "correctly represents the data" in item.stem:
+    if ("correctly represents the data" in item.stem
+            or "correctly lists each value in the data" in item.stem):
         data = sorted(listed_in(item.stem))
         hits = [sorted(expand(*as_table(c))) == data for c in item.choices]
         return verdict(item, hits, "the table that is the printed data")
@@ -1326,6 +1331,10 @@ COMBINED = re.compile(r"of (\d+) \w+ and has a mean of ([\d.,]+) \w+\. Data set 
                       re.S)
 
 
+COMBINED_COUNTS = re.compile(r"of (\d[\d,]*) [\w ]+? and (\d[\d,]*) [\w ]+?\.")
+MEAN_WAS = re.compile(r"mean \w+ of the (\d[\d,]*) [\w ]+? was ([\d.,]+) \w+")
+
+
 def check_mean_totals(item) -> str | None:
     """total = mean x count, run backwards."""
     if item.fmt != "mcq":
@@ -1338,9 +1347,18 @@ def check_mean_totals(item) -> str | None:
             return verdict(item, [num(c) == exact for c in item.choices],
                            "the value that was taken away")
     m = COMBINED.search(item.stem)
-    if m is None:
+    w = COMBINED_COUNTS.search(item.stem)
+    if m is not None:
+        n1, m1, n2, m2 = (num(m.group(i)) for i in (1, 2, 3, 4))
+    elif w is not None and len(MEAN_WAS.findall(item.stem)) == 2:
+        # "... of 240 seals from X and 120 seals from Y ... the mean length of the
+        # 240 ... was 88 inches and the mean length of the 120 ... was 94 inches"
+        n1, n2 = num(w.group(1)), num(w.group(2))
+        (c1, m1), (c2, m2) = ((num(a), num(b)) for a, b in MEAN_WAS.findall(item.stem))
+        if (c1, c2) != (n1, n2):
+            raise Unreadable(item.stem)
+    else:
         raise Unreadable(item.stem)
-    n1, m1, n2, m2 = (num(m.group(i)) for i in (1, 2, 3, 4))
     exact = (n1 * m1 + n2 * m2) / (n1 + n2)
     return verdict(item, [num(c) == exact for c in item.choices],
                    "the mean of the two sets together")
@@ -1591,6 +1609,658 @@ def _append_claim(statement: str, world: dict) -> bool:
     return fn(world[a]) < fn(world[b])
 
 
+# ======================================= math wave m1: alternates and easy tier
+#
+# The alternates print the same options as their parents, so most of them are
+# read by the parent's own check. Where an alternate words its stem in a way the
+# parent's reader does not know, the reader below takes the numbers from the
+# printed sentence by position or by phrase, never from the parameters.
+
+STAT_IN = re.compile(r"\b(mean|median|mode|range)\b", re.I)
+DIGITS = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def _last_sentence(text: str) -> str:
+    return re.split(r"(?<=[.?!])\s+", text.strip())[-1]
+
+
+def _stem_numbers(text: str) -> list[Q]:
+    return [num(m.group(0).rstrip(",")) for m in DIGITS.finditer(text)]
+
+
+def check_gridin(item) -> str | None:
+    """A grid-in prints no options; say so rather than pass quietly."""
+    if item.fmt != "spr":
+        raise Unreadable("this template only ever makes grid-ins")
+    return None
+
+
+def check_freq_stat_alt(item) -> str | None:
+    """The statistic the question names, of the data the table stands for."""
+    if item.fmt != "mcq":
+        return None
+    vals, freqs = freq_table(item)
+    question = _last_sentence(item.stem)
+    found = {w.lower() for w in STAT_IN.findall(question)}
+    if found == {"mean", "median"}:
+        if not re.search(r"exceed|greater", question):
+            raise Unreadable(question)
+        def measure(xs):
+            return mean_(xs) - median_(xs)
+        what = "the mean less the median"
+    elif len(found) == 1:
+        stat = found.pop()
+        measure = STAT_FN[stat]
+        what = f"the {stat} of the tabulated data"
+    else:
+        raise Unreadable(question)
+    exact = measure(expand(vals, freqs))
+    return verdict(item, [num(c) == exact for c in item.choices], what)
+
+
+def check_freq_two_alt(item) -> str | None:
+    """Two frequency columns: the medians differenced in the order the question
+    names them, or the one true comparison of the means."""
+    if item.fmt != "mcq":
+        return None
+    question = _last_sentence(item.stem)
+    if "median" not in question.lower():
+        return check_freq_two_groups(item)
+    rows = table_of(item)
+    vals = [num(r[0]) for r in rows[1:]]
+    cols = {re.sub(r"\s*frequency$", "", rows[0][k], flags=re.I):
+            expand(vals, [num(r[k]) for r in rows[1:]]) for k in (1, 2)}
+    low = question.lower()
+    named = sorted((c for c in cols if c.lower() in low), key=lambda c: low.index(c.lower()))
+    if len(named) != 2 or not re.search(r"greater|exceed", low):
+        raise Unreadable(question)
+    exact = median_(cols[named[0]]) - median_(cols[named[1]])
+    return verdict(item, [num(c) == exact for c in item.choices],
+                   f"the median of {named[0]} less the median of {named[1]}")
+
+
+def check_freq_choose_alt(item) -> str | None:
+    """Four data sets as options: the one that is the printed list, the one
+    greatest mean, or the one with its mean above its median."""
+    question = _last_sentence(item.stem).lower()
+    try:
+        tables = [as_table(c) for c in item.choices]
+    except Unreadable:
+        tables = None
+    if tables:
+        if any(VALUE_LINE.match(line) and line.count(",") >= 2
+               for line in item.stem.split("\n")):
+            data = sorted(listed_in(item.stem))
+            return verdict(item, [sorted(expand(*t)) == data for t in tables],
+                           "the table that is the printed data")
+        if not (re.search(r"\bmean\b", question) and "greatest" in question):
+            raise Unreadable(question)
+        means = []
+        for vals, freqs in tables:
+            if len(set(vals)) != len(vals):
+                raise Unreadable("an option lists a value twice")
+            means.append(mean_(expand(vals, freqs)))
+        top = max(means)
+        return verdict(item, [m == top for m in means], "the one greatest mean")
+    whole = item.stem.lower()
+    if not ("mean" in whole and "median" in whole and "greater" in whole):
+        raise Unreadable(item.stem)
+    sets = [numbers(c) for c in item.choices]
+    return verdict(item, [mean_(s) > median_(s) for s in sets],
+                   "the one right-skewed data set")
+
+
+def check_new_data_set_alt(item) -> str | None:
+    """The drawn plot, raised by the one number the stem prints or extended by it."""
+    a = dots(item.figure)
+    body = item.stem.split("\nI. ")[0]
+    found = _stem_numbers(body)
+    if len(found) != 1:
+        raise Unreadable(f"{len(found)} numbers in the stem, not one")
+    c = found[0]
+    if "\nI. " not in item.stem:
+        if not re.search(r"\b(more|bonus)\b", body):
+            raise Unreadable(f"no increase named in {body!r}")
+        sets = {"data set A": a, "data set B": [v + c for v in a]}
+        return verdict(item, [_pair_claim(o, sets) for o in item.choices],
+                       "the true comparison of the medians and the ranges")
+    b = a + [c]
+    truth = {}
+    for i, s in numbered_statements(item.stem).items():
+        found = STAT_WORD.findall(s)
+        if len(found) != 1:
+            raise Unreadable(f"{s!r} names {len(found)} measures")
+        fn = STAT_FN[found[0].replace("average", "mean")]
+        truth[i] = fn(b) > fn(a)
+    return verdict(item, roman_options(item, truth),
+                   "the measures the extra value actually lifts")
+
+
+MEAN_LINE = re.compile(r"^(\w+ \w+): ([\d.,]+) [a-z]+$", re.M)
+
+
+def check_must_be_true_alt(item) -> str | None:
+    """Each numbered statement decided by search over the data the stem allows."""
+    statements = numbered_statements(item.stem)
+    shown = MEAN_LINE.findall(item.stem)
+    if shown:
+        found = _stem_numbers(item.stem.split("\n")[0])
+        if len(found) != 1 or len(shown) != 2:
+            raise Unreadable(item.stem)
+        n = int(found[0])
+        names = [s[0] for s in shown]
+        shapes = [_shapes(num(s[1]), n) for s in shown]
+        worlds = [{names[0]: x, names[1]: y} for x in shapes[0] for y in shapes[1]]
+        judge = _two_mean_claim
+    else:
+        head = item.stem.split("\nI. ")[0]
+        found = _stem_numbers(head)
+        if len(found) != 4 or "must be greater" not in _last_sentence(head):
+            raise Unreadable(head)
+        size, lo, hi, extra = found
+        size = int(size)
+        rng = random.Random(7)
+        pools = [[lo] * size, [hi] * size,
+                 [lo + (hi - lo) * Q(i % 2) for i in range(size)]]
+        for _ in range(30):
+            pools.append(sorted(Q(rng.randint(int(lo), int(hi))) for _ in range(size)))
+        worlds = [{"original": p, "new": sorted(p + [extra])} for p in pools]
+
+        def judge(statement, world):
+            fn = {"the mean": mean_, "the median": median_}.get(
+                statement.strip().rstrip(".").lower())
+            if fn is None:
+                raise Unreadable(f"{statement!r} is not a measure this reader knows")
+            return fn(world["original"]) < fn(world["new"])
+    truth = {}
+    for i, s in statements.items():
+        outcomes = {judge(s, w) for w in worlds}
+        truth[i] = outcomes == {True}
+    return verdict(item, roman_options(item, truth),
+                   "the statements the stem actually forces")
+
+
+def check_freq_easy(item) -> str | None:
+    """A count read off a frequency table, or its most common value."""
+    data = expand(*freq_table(item))
+    question = _last_sentence(item.stem)
+    m = re.search(r"at least (\d+(?:\.\d+)?)", question)
+    if m:
+        v = num(m.group(1))
+        exact, what = Q(sum(1 for x in data if x >= v)), f"the count at or above {v}"
+    elif re.search(r"\bmost\b", question):
+        exact, what = mode_(data), "the most common value"
+    elif re.search(r"\bgreatest\b|\bmaximum\b", question):
+        exact, what = max(data), "the greatest value present"
+    else:
+        raise Unreadable(question)
+    if item.fmt != "mcq":
+        if num(item.answer) != exact:
+            raise AssertionError(f"the grid-in key is {item.answer}, the table says {exact}")
+        return None
+    return verdict(item, [num(c) == exact for c in item.choices], what)
+
+
+def check_dot_easy(item) -> str | None:
+    """A count read off the drawn dot plot or bar graph, or its tallest column.
+
+    The question names the value it asks about as its last number ("exactly 4
+    goals", "a charge of 0 kWh"); "more than" counts above it, and a question
+    naming no value asks for the most common one.
+    """
+    if '<circle class="pt"' in item.figure:
+        data = dots(item.figure)
+    else:
+        data = expand([num(lab) for lab, _ in bars(item.figure)],
+                      [h for _, h in bars(item.figure)])
+    question = _last_sentence(item.stem)
+    found = _stem_numbers(question)
+    if re.search(r"\bmost\b", question) and not found:
+        exact, what = mode_(data), "the tallest column"
+    elif found:
+        v = found[-1]
+        if re.search(r"more than", question):
+            exact, what = Q(sum(1 for x in data if x > v)), f"the count above {v}"
+        else:
+            exact, what = Q(sum(1 for x in data if x == v)), f"the count at {v}"
+    else:
+        raise Unreadable(question)
+    return verdict(item, [num(c) == exact for c in item.choices], what)
+
+
+def check_mean_totals_easy(item) -> str | None:
+    """A total from a mean and a count, or a mean from a total and a count."""
+    if item.fmt != "mcq":
+        return None
+    found = _stem_numbers(item.stem)
+    if len(found) != 2:
+        raise Unreadable(f"{len(found)} numbers in the stem, not two")
+    question = _last_sentence(item.stem).lower()
+    if re.search(r"\bmean\b", question):
+        exact, what = max(found) / min(found), "the total divided by the count"
+    elif re.search(r"\bin all\b|\btotal\b", question):
+        exact, what = found[0] * found[1], "the mean times the count"
+    else:
+        raise Unreadable(question)
+    return verdict(item, [num(c) == exact for c in item.choices], what)
+
+
+def check_unknown_easy(item) -> str | None:
+    """The one value that makes the printed list's mean the stated mean."""
+    if item.fmt != "mcq":
+        return None
+    listed = _listed_beside_x(item.stem)
+    after = item.stem.split("\n")[-1]
+    found = _stem_numbers(after)
+    if len(found) != 1:
+        raise Unreadable(f"{len(found)} numbers after the list, not one")
+    exact = found[0] * (len(listed) + 1) - sum(listed, Q(0))
+    return verdict(item, [num(c) == exact for c in item.choices],
+                   "the value the stated mean forces")
+
+
+
+# ----------------------------------------- math wave m1: Bluebook new kinds
+
+def check_table_gap(item) -> str | None:
+    """One printed row less another, in the order the question names them."""
+    rows = table_of(item)[1:]
+    question = _last_sentence(item.stem).lower()
+    named = sorted((r for r in rows if r[0].lower() in question),
+                   key=lambda r: question.index(r[0].lower()))
+    if len(named) != 2 or not re.search(r"greater|more|longer", question):
+        raise Unreadable(question)
+    exact = num(named[0][1]) - num(named[1][1])
+    return verdict(item, [num(c) == exact for c in item.choices],
+                   f"{named[0][0]} less {named[1][0]}")
+
+
+CHART_TEXT = re.compile(r'<text class="lb (xl|yl)" x="([-\d.]+)" y="([-\d.]+)"[^>]*>'
+                        r'([^<]*)</text>')
+
+
+def series_points(svg: str) -> list[tuple[Q, Q]]:
+    """A line graph on a stated window, as the (x, y) of every plotted point."""
+    marks = [(m.group(1), float(m.group(2)), float(m.group(3)), m.group(4))
+             for m in CHART_TEXT.finditer(svg)]
+    to_x, px = scale([(x, float(num(t))) for k, x, y, t in marks if k == "xl"])
+    to_y, py = scale([(y - 4, float(num(t))) for k, x, y, t in marks if k == "yl"])
+    pts = [(float(m.group(1)), float(m.group(2))) for m in
+           re.finditer(r'<circle class="pt" cx="([-\d.]+)" cy="([-\d.]+)"', svg)]
+    if not pts:
+        raise Unreadable("a line graph with no points")
+    return [(_tidy(to_x(cx), px, "point"), _tidy(to_y(cy), py, "point")) for cx, cy in pts]
+
+
+def check_line_read(item) -> str | None:
+    """The year of the lowest, or highest, drawn point."""
+    pts = series_points(item.figure)
+    question = _last_sentence(item.stem).lower()
+    low = re.search(r"smallest|least|fewest", question)
+    high = re.search(r"greatest|most", question)
+    if bool(low) == bool(high):
+        raise Unreadable(question)
+    best = (min if low else max)(y for _, y in pts)
+    years = [x for x, y in pts if y == best]
+    if len(years) != 1:
+        raise AssertionError(f"{len(years)} points share the extreme value")
+    return verdict(item, [num(c) == years[0] for c in item.choices],
+                   "the year of the extreme point")
+
+
+def check_grouped_median(item) -> str | None:
+    """The one option inside the interval that holds the middle value."""
+    rows = table_of(item)[1:]
+    bands, counts = [], []
+    for r in rows:
+        m = re.fullmatch(r"(\d+) to (\d+)", r[0].strip())
+        if m is None:
+            raise Unreadable(f"{r[0]!r} is not an interval")
+        bands.append((Q(int(m.group(1))), Q(int(m.group(2)))))
+        counts.append(int(num(r[1])))
+    total = sum(counts)
+    named = re.search(r"of the (\d+) ", item.stem)
+    if named and int(named.group(1)) != total:
+        raise AssertionError(f"the stem says {named.group(1)}, the table holds {total}")
+    if total % 2 == 0:
+        raise Unreadable("an even count")
+    pos, run = (total + 1) // 2, 0
+    for (lo, hi), c in zip(bands, counts):
+        run += c
+        if run >= pos:
+            break
+    return verdict(item, [lo <= num(c) <= hi for c in item.choices],
+                   "the one option in the median's interval")
+
+
+def dot_panels(svg: str) -> dict:
+    """Two dot plots drawn one above the other, by the title over each."""
+    found = re.findall(r'<g data-panel="([^"]+)"[^>]*>(.*?)</g>', svg)
+    if "<svg" in "".join(inner for _, inner in found):
+        raise AssertionError("a dot plot nested as its own svg; the site resizes it")
+    if len(found) != 2:
+        raise Unreadable(f"{len(found)} dot plots drawn, not two")
+    return {name.lower(): dots(inner) for name, inner in found}
+
+
+def _spread_claim(sentence: str, sets: dict) -> bool:
+    stat_a, who_a, rel, stat_b, who_b = comparison(sentence)
+    fn = {"standard deviation": var_, "median": median_, "mean": mean_}.get(stat_a)
+    if fn is None or stat_a != stat_b:
+        raise Unreadable(sentence)
+    return holds(rel, fn(which_set(who_a, sets)), fn(which_set(who_b, sets)))
+
+
+def check_dot_pair(item) -> str | None:
+    """Two drawn dot plots: which spread claim is true, or which statements are."""
+    sets = dot_panels(item.figure)
+    va, vb = (var_(v) for v in sets.values())
+    if va != vb and max(va, vb) < min(va, vb) * SPREAD_MARGIN:
+        raise AssertionError("the two spreads are too close to tell apart")
+    if "\nI. " in item.stem:
+        truth = {i: _spread_claim(t, sets) for i, t in numbered_statements(item.stem).items()}
+        return verdict(item, roman_options(item, truth),
+                       "the statements true of the drawn plots")
+    hits = [False if "not enough information" in c.lower() else _spread_claim(c, sets)
+            for c in item.choices]
+    return verdict(item, hits, "the true comparison of the drawn spreads")
+
+
+def check_hist_mean_gap(item) -> str | None:
+    """The smallest or largest gap between two means the drawn intervals allow."""
+    (_, ea, ca), (_, eb, cb) = panels(item.figure)
+    if ea != eb or sum(ca) != sum(cb):
+        raise Unreadable("the two histograms do not share intervals and size")
+    n = sum(ca)
+
+    def bounds(edges, counts):
+        return (sum((edges[i] * c for i, c in enumerate(counts)), Q(0)) / n,
+                sum(((edges[i + 1] - 1) * c for i, c in enumerate(counts)), Q(0)) / n)
+
+    (alo, ahi), (blo, bhi) = bounds(ea, ca), bounds(eb, cb)
+    question = _last_sentence(item.stem).lower()
+    if "smallest" in question:
+        exact = max(Q(0), alo - bhi, blo - ahi)
+    elif "largest" in question:
+        exact = max(ahi - blo, bhi - alo)
+    else:
+        raise Unreadable(question)
+    return verdict(item, [num(c) == exact for c in item.choices],
+                   "the gap the drawn intervals allow")
+
+
+
+# ----------------------------------------------------- math wave m2
+
+def check_hist_gap_alt(item) -> str | None:
+    """As check_hist_mean_gap, asked as least / minimum or greatest / maximum too."""
+    (_, ea, ca), (_, eb, cb) = panels(item.figure)
+    if ea != eb or sum(ca) != sum(cb):
+        raise Unreadable("the two histograms do not share intervals and size")
+    n = sum(ca)
+    stated = re.search(r"\b(\d+) ", item.stem)
+    if stated is None or int(stated.group(1)) != n:
+        raise AssertionError(f"the stem's count is not the {n} values drawn")
+
+    def bounds(edges, counts):
+        return (sum((edges[i] * c for i, c in enumerate(counts)), Q(0)) / n,
+                sum(((edges[i + 1] - 1) * c for i, c in enumerate(counts)), Q(0)) / n)
+
+    (alo, ahi), (blo, bhi) = bounds(ea, ca), bounds(eb, cb)
+    question = _last_sentence(item.stem).lower()
+    small = re.search(r"\b(smallest|least|minimum) possible", question)
+    large = re.search(r"\b(largest|greatest|maximum) possible", question)
+    if bool(small) == bool(large):
+        raise Unreadable(question)
+    exact = max(Q(0), alo - bhi, blo - ahi) if small else max(ahi - blo, bhi - alo)
+    return verdict(item, [num(c) == exact for c in item.choices],
+                   "the gap the drawn intervals allow")
+
+
+SYM_FREQ = re.compile(r"(\d*)([a-z])")
+
+
+def check_freq_symbolic(item) -> str | None:
+    """Frequencies printed as a, 2a, 3a: the asked measure, the same for every a."""
+    rows = table_of(item)[1:]
+    vals, coefs, letters = [], [], set()
+    for r in rows:
+        m = SYM_FREQ.fullmatch(r[1].strip())
+        if m is None:
+            raise Unreadable(f"{r[1]!r} is not a multiple of one unknown")
+        vals.append(num(r[0]))
+        coefs.append(int(m.group(1) or 1))
+        letters.add(m.group(2))
+    if len(letters) != 1:
+        raise Unreadable(f"frequencies in {sorted(letters)}, not one unknown")
+    (letter,) = letters
+    if f"{letter} is a positive integer" not in item.stem and \
+            f"{letter} represents a positive integer" not in item.stem:
+        raise AssertionError(f"the stem never says {letter} is a positive integer")
+    question = _last_sentence(item.stem)
+    gap = re.search(r"(?:How much greater is|By how much does) the (mean|median)\b",
+                    question)
+    plain = re.search(r"What is the (mean|median)\b", question)
+    if gap:
+        first = gap.group(1)
+        sign = 1 if first == "mean" else -1
+        measure = lambda d: sign * (mean_(d) - median_(d))
+        what = f"how much greater the {first} is"
+    elif plain:
+        measure = STAT_FN[plain.group(1)]
+        what = f"the {plain.group(1)}"
+    else:
+        raise Unreadable(question)
+    exact = measure(expand(vals, [Q(c) for c in coefs]))
+    for a in (2, 3, 5, 8):
+        if measure(expand(vals, [Q(c * a) for c in coefs])) != exact:
+            raise AssertionError(f"the answer changes when {letter} = {a}")
+    if gap and exact <= 0:
+        raise AssertionError(f"the {first} is not the greater measure")
+    return verdict(item, [num(c) == exact for c in item.choices], what + " (any a)")
+
+
+STATED_MEDIAN = re.compile(r"median [^.?]*? (?:was|is) ([\d,]+(?:\.\d+)?)")
+
+
+def check_median_against_all(item) -> str | None:
+    """The median of the printed rows against the median the stem states."""
+    rows = table_of(item)[1:]
+    vals = [num(r[1]) for r in rows]
+    ref = STATED_MEDIAN.search(item.stem)
+    if ref is None:
+        raise Unreadable(item.stem)
+    ref = num(ref.group(1))
+    med = median_(vals)
+    question = _last_sentence(item.stem)
+    shown = re.search(r"\b(\d+) [a-z]+ (?:in the table|shown)", question)
+    if shown is None or int(shown.group(1)) != len(vals):
+        raise AssertionError("the question does not name the rows the table prints")
+    if question.startswith("How much greater is"):
+        after = question.split("greater is", 1)[1]
+        table_first = after.find("table") < after.find(" all ")
+        exact = med - ref if table_first else ref - med
+        if exact <= 0:
+            raise AssertionError("the measure called greater is not greater")
+    elif "difference between" in question or "differ from" in question:
+        exact = abs(med - ref)
+    else:
+        raise Unreadable(question)
+    return verdict(item, [num(c) == exact for c in item.choices],
+                   "the printed rows' median against the stated one")
+
+ADDED = re.compile(r"(?:with|of|earns) (\d[\d,.]*) ")
+
+
+def _added_value(stem: str) -> Q:
+    for sentence in re.split(r"(?<=[.?])\s+", stem):
+        if "added" in sentence:
+            m = ADDED.search(sentence)
+            if m:
+                return num(m.group(1).rstrip(".,"))
+    raise Unreadable("no added value named")
+
+
+def check_append_compare(item) -> str | None:
+    """A value joins the printed data: the means compared, the mean and median
+    compared, or what must be true of a histogram's centre."""
+    x = _added_value(item.stem)
+    if item.figure:
+        (_, edges, counts), = panels(item.figure, least=1)
+        lows = [edges[i] for i, c in enumerate(counts) for _ in range(c)]
+        highs = [edges[i + 1] - 1 for i, c in enumerate(counts) for _ in range(c)]
+        rng = random.Random(3)
+        worlds = [lows, highs] + [[lo + Q(rng.randint(0, int(hi - lo)))
+                                   for lo, hi in zip(lows, highs)] for _ in range(40)]
+        # the two middle values pressed together, where their interval allows it
+        n = len(lows)
+        tight = list(lows)
+        for i in range(n):
+            if i >= n // 2 - 1:
+                tight[i] = max(lows[i], min(highs[i], lows[n // 2]))
+        worlds.append(sorted(tight))
+        truth = {}
+        for i, sentence in numbered_statements(item.stem).items():
+            stat = STAT_WORD.findall(sentence)
+            rel = re.search(r"is (less|greater) than", sentence)
+            if len(set(stat)) != 1 or rel is None:
+                raise Unreadable(sentence)
+            fn = STAT_FN[stat[0]]
+            want = rel.group(1)
+            truth[i] = all((fn(w + [x]) < fn(w)) if want == "less" else
+                           (fn(w + [x]) > fn(w)) for w in worlds)
+        return verdict(item, roman_options(item, truth),
+                       "the statements every data set the histogram allows obeys")
+    rows = table_of(item)
+    if rows[0][1].lower() == "frequency":
+        old = expand(*freq_table(item))
+    else:
+        old = [num(r[1]) for r in rows[1:]]
+    new = old + [x]
+    hits = []
+    for c in item.choices:
+        t = c.lower()
+        if "not enough information" in t:
+            hits.append(False)
+        elif t.startswith("the means of both"):
+            hits.append(mean_(old) == mean_(new))
+        elif t.startswith("the mean of the original"):
+            hits.append(holds(">" if "greater" in t else "<", mean_(old), mean_(new)))
+        elif t.startswith("the mean of the new"):
+            first, second = t.split(", and ")
+            m_ok = holds(">" if "greater" in first else "<", mean_(new), mean_(old))
+            if "medians of the two data sets are equal" in second:
+                d_ok = median_(new) == median_(old)
+            else:
+                d_ok = holds(">" if "greater" in second else "<", median_(new),
+                             median_(old))
+            hits.append(m_ok and d_ok)
+        else:
+            raise Unreadable(c)
+    return verdict(item, hits, "the true effect of the added value")
+
+
+
+# ------------------------------- meeting 2026-12-07 task 3: scenario siblings
+
+SCN_OTHER = re.compile(r"for (\d[\d,]*) other ")
+SCN_SHIFT = re.compile(r"Data set B is created by (adding|subtracting) (\d[\d,]*)(?: [A-Za-z ]+?)? (?:to|from) each of the values")
+SCN_FORM = re.compile(r"These (\d[\d,]*) values form data set A")
+SCN_APPEND = re.compile(r"a data value of (\d[\d,]*)\b[^.]*?creating a new data set of (\d[\d,]*) values")
+
+
+def check_hist_gap_scn(item) -> str | None:
+    """ovd.hist_mean_gap_alt3: the two drawn histograms, the group size the stem prints, and the smallest or
+    largest gap between the means that whole numbers in those intervals allow."""
+    (_, ea, ca), (_, eb, cb) = panels(item.figure)
+    if ea != eb or sum(ca) != sum(cb):
+        raise Unreadable("the two histograms do not share intervals and size")
+    n = sum(ca)
+    m = SCN_OTHER.search(item.stem)
+    if m is None:
+        raise Unreadable("no size printed for the second group")
+    if num(m.group(1)) != n or str(n) not in _stem_numbers_text(item.stem.split(". ")[0]):
+        raise AssertionError(f"the stem's group size is not the {n} values drawn")
+    if "whole number" not in item.stem or "left endpoint but not its right" not in item.stem:
+        raise Unreadable("the stem does not say what an interval holds")
+
+    def bounds(edges, counts):
+        return (sum((edges[i] * c for i, c in enumerate(counts)), Q(0)) / n,
+                sum(((edges[i + 1] - 1) * c for i, c in enumerate(counts)), Q(0)) / n)
+
+    (alo, ahi), (blo, bhi) = bounds(ea, ca), bounds(eb, cb)
+    question = _last_sentence(item.stem).lower()
+    small, large = "smallest possible" in question, "largest possible" in question
+    if small == large:
+        raise Unreadable(question)
+    exact = max(Q(0), alo - bhi, blo - ahi) if small else max(ahi - blo, bhi - alo)
+    return verdict(item, [num(c) == exact for c in item.choices], "the gap the drawn intervals allow")
+
+
+def _stem_numbers_text(text: str) -> list[str]:
+    return [str(int(x)) for x in _stem_numbers(text) if x.denominator == 1]
+
+
+def check_new_data_set_scn(item) -> str | None:
+    """ovd.new_data_set_alt2: the drawn dot plot, raised or lowered by the amount the stem prints (the medians and
+    the ranges), or extended by the one value it prints (which of the median and the mean grow)."""
+    a = dots(item.figure)
+    m = SCN_SHIFT.search(item.stem)
+    if m:
+        size = SCN_FORM.search(item.stem)
+        if size is None or num(size.group(1)) != len(a):
+            raise AssertionError(f"the stem's count of values is not the {len(a)} dots drawn")
+        c = num(m.group(2)) * (1 if m.group(1) == "adding" else -1)
+        if c == 0:
+            raise AssertionError("data set B is data set A")
+        sets = {"data set A": a, "data set B": [v + c for v in a]}
+        return verdict(item, [_pair_claim(o, sets) for o in item.choices],
+                       "the true comparison of the medians and the ranges")
+    m = SCN_APPEND.search(item.stem)
+    if m is None:
+        raise Unreadable(item.stem)
+    if num(m.group(2)) != len(a) + 1:
+        raise AssertionError(f"the new data set is not the {len(a)} dots drawn plus one")
+    b = a + [num(m.group(1))]
+    truth = {}
+    for i, s in numbered_statements(item.stem).items():
+        found = STAT_WORD.findall(s)
+        if len(found) != 1:
+            raise Unreadable(f"{s!r} names {len(found)} measures")
+        fn = STAT_FN[found[0].replace("average", "mean")]
+        truth[i] = fn(b) > fn(a)
+    return verdict(item, roman_options(item, truth), "the measures the extra value actually lifts")
+
+
+
+def check_dot_pair_scn(item) -> str | None:
+    """ovd.dot_pair_alt1: as check_dot_pair, and the two group sizes the stem prints are the dots drawn."""
+    sets = dot_panels(item.figure)
+    a, b = sets.get("group a"), sets.get("group b")
+    if a is None or b is None:
+        raise Unreadable(f"panels {list(sets)}, not group A and group B")
+    m = SCN_OTHER.search(item.stem)
+    if m is None or num(m.group(1)) != len(b):
+        raise AssertionError(f"the stem's size for group B is not the {len(b)} dots drawn")
+    if str(len(a)) not in _stem_numbers_text(item.stem.split(". ")[0]):
+        raise AssertionError(f"the stem's size for group A is not the {len(a)} dots drawn")
+    return check_dot_pair(item)
+
+
+
+def check_line_read_scn(item) -> str | None:
+    """ovd.line_read_alt4: as check_line_read, and the group size the stem prints is the sum of the drawn
+    counts, over the values the stem says the graph runs from and to."""
+    pts = series_points(item.figure)
+    total = sum(y for _, y in pts)
+    if str(int(total)) not in _stem_numbers_text(item.stem.split(". ")[0]):
+        raise AssertionError(f"the stem's group size is not the {total} members the graph counts")
+    m = re.search(r"with each value from (\d[\d,]*) to (\d[\d,]*)\.", item.stem)
+    if m is None or (num(m.group(1)), num(m.group(2))) != (min(x for x, _ in pts), max(x for x, _ in pts)):
+        raise AssertionError("the stem's run of values is not the graph's")
+    return check_line_read(item)
+
+
 CHECKS = {
     "ovd.list_stat": check_list_stat,
     "ovd.table_stat": check_table_stat,
@@ -1611,6 +2281,54 @@ CHECKS = {
     "ovd.mean_identity": check_mean_identity,
     "ovd.reason_center": check_reason_center,
     "ovd.must_be_true": check_must_be_true,
+    "ovd.shifted_mean_grid_alt1": check_gridin,
+    "ovd.scaled_range_grid_alt1": check_gridin,
+    "ovd.freq_stat_alt1": check_freq_stat_alt,
+    "ovd.freq_order_alt1": check_freq_order,
+    "ovd.freq_two_groups_alt1": check_freq_two_alt,
+    "ovd.freq_choose_alt1": check_freq_choose_alt,
+    "ovd.compare_sets_alt1": check_compare_sets,
+    "ovd.sd_compare_alt1": check_sd_compare,
+    "ovd.new_data_set_alt1": check_new_data_set_alt,
+    "ovd.must_be_true_alt1": check_must_be_true_alt,
+    "ovd.freq_stat_easy1": check_freq_easy,
+    "ovd.new_data_set_easy1": check_dot_easy,
+    "ovd.mean_totals_easy1": check_mean_totals_easy,
+    "ovd.unknown_value_easy1": check_unknown_easy,
+    "ovd.table_gap": check_table_gap,
+    "ovd.line_read": check_line_read,
+    "ovd.grouped_median": check_grouped_median,
+    "ovd.dot_pair": check_dot_pair,
+    "ovd.hist_mean_gap": check_hist_mean_gap,
+    "ovd.append_compare": check_append_compare,
+    "ovd.line_read_alt1": check_line_read,
+    "ovd.line_read_alt2": check_line_read,
+    "ovd.hist_mean_gap_alt1": check_hist_gap_alt,
+    "ovd.hist_mean_gap_alt2": check_hist_gap_alt,
+    "ovd.freq_stat_hard1": check_freq_symbolic,
+    "ovd.table_stat_hard1": check_median_against_all,
+    # meeting 2026-12-07 task 5: corrected siblings, read by their parents' checks
+    "ovd.line_read_alt3": check_line_read,
+    "ovd.sd_compare_alt2": check_sd_compare,
+    "ovd.sd_compare_alt3": check_sd_compare,
+    "ovd.box_read_alt1": check_box_read,
+    "ovd.mean_totals_alt1": check_mean_totals,
+    "ovd.unknown_value_alt1": check_unknown_value,
+    "ovd.compare_sets_alt2": check_compare_sets,
+    "ovd.compare_sets_alt3": check_compare_sets,
+    # meeting 2026-12-07 task 3: scenario siblings (families/scenario.py)
+    "ovd.hist_mean_gap_alt3": check_hist_gap_scn,
+    "ovd.new_data_set_alt2": check_new_data_set_scn,
+    "ovd.dot_pair_alt1": check_dot_pair_scn,
+    "ovd.freq_stat_alt2": check_freq_stat_alt,
+    "ovd.line_read_alt4": check_line_read_scn,
+    "ovd.box_compare_alt1": check_box_compare,
+    "ovd.box_read_alt2": check_box_read,
+    # task 5: siblings that never print an unnamed filler (families/fillers.py)
+    "ovd.list_stat_alt1": check_list_stat,
+    "ovd.table_stat_alt1": check_table_stat,
+    "ovd.freq_two_groups_alt2": check_freq_two_groups,
+    "ovd.freq_two_groups_alt3": check_freq_two_alt,
 }
 
 
@@ -1700,6 +2418,75 @@ def selftest() -> int:
                   _swap(item, (keyed(item) + 3) % 4,
                         f"{float(half):g}"), CHECKS["ovd.reason_center"]))
 
+    # 7. math wave m1: every new multiple-choice check, given the key on the
+    #    wrong letter and, separately, a copy of the key in a distractor's slot
+    for name in M1_MCQ:
+        item = _draw(name)
+        item.answer = LETTERS[(keyed(item) + 1) % 4]
+        cases.append((f"{name}: the key moved a letter", item, CHECKS[name]))
+        item = _draw(name)
+        twin = item.choices[keyed(item)]
+        twin = twin[:-1] + " ." if twin.endswith(".") else twin + ".0" \
+            if re.fullmatch(r"[\d,]+", twin) else twin + " "
+        cases.append((f"{name}: a second copy of the key", _swap(item, (keyed(item) + 1) % 4,
+                                                             twin), CHECKS[name]))
+
+    # 8. (task 3) scenario siblings: a histogram pair keyed one letter off, and a
+    #    shifted dot plot with a second true sentence (the key said from data set
+    #    A's side) in a distractor's slot
+    item = _draw("ovd.hist_mean_gap_alt3")
+    item.answer = LETTERS[(keyed(item) + 1) % 4]
+    cases.append(("ovd.hist_mean_gap_alt3: the key moved a letter", item,
+                  CHECKS["ovd.hist_mean_gap_alt3"]))
+    item = _draw("ovd.new_data_set_alt2", lambda it: "adding" in it.stem)
+    cases.append(("ovd.new_data_set_alt2: the key said from data set A's side",
+                  _swap(item, (keyed(item) + 1) % 4,
+                        "The median of data set A is less than the median of data set B, and "
+                        "the range of data set A is equal to the range of data set B."),
+                  CHECKS["ovd.new_data_set_alt2"]))
+    item = _draw("ovd.dot_pair_alt1")
+    item.stem = SCN_OTHER.sub(lambda m: f"for {int(num(m.group(1))) + 1} other ", item.stem, count=1)
+    cases.append(("ovd.dot_pair_alt1: group B's printed size is not the plot's", item,
+                  CHECKS["ovd.dot_pair_alt1"]))
+    item = _draw("ovd.freq_stat_alt2")
+    item.answer = LETTERS[(keyed(item) + 1) % 4]
+    cases.append(("ovd.freq_stat_alt2: the key moved a letter", item, CHECKS["ovd.freq_stat_alt2"]))
+    item = _draw("ovd.line_read_alt4")
+    first, rest = item.stem.split(". ", 1)
+    item.stem = re.sub(r"\b(\d+)\b", lambda m: str(int(m.group(1)) + 1), first, count=1) + ". " + rest
+    cases.append(("ovd.line_read_alt4: a group size the graph does not count", item,
+                  CHECKS["ovd.line_read_alt4"]))
+    for name in ("ovd.box_compare_alt1", "ovd.box_read_alt2"):
+        item = _draw(name)
+        item.answer = LETTERS[(keyed(item) + 1) % 4]
+        cases.append((f"{name}: the key moved a letter", item, CHECKS[name]))
+
+    # 9. (task 3, wave 3, W3a) families/scenario_w3.py: a group size the table does not hold, a second
+    #    right-skewed list, a grid-in answer that is not the stem's mean, and keys moved a letter
+    item = _draw("ovd.sd_compare_alt4")
+    item.stem = re.sub(r"group B consists of a second sample of (\d+) ",
+                       lambda m: f"group B consists of a second sample of {int(m.group(1)) + 1} ",
+                       item.stem, count=1)
+    cases.append(("ovd.sd_compare_alt4: group B's printed size is not the table's or the picture's", item,
+                  CHECKS["ovd.sd_compare_alt4"]))
+    item = _draw("ovd.freq_choose_alt2", lambda it: "mean greater than the median" in it.stem)
+    vals = numbers(item.choices[keyed(item)])
+    twin = ", ".join(str(int(v)) for v in vals[:-1] + [vals[-1] + 1])
+    cases.append(("ovd.freq_choose_alt2: a second list whose mean is above its median",
+                  _swap(item, (keyed(item) + 1) % 4, twin), CHECKS["ovd.freq_choose_alt2"]))
+    for seed in range(400):
+        item = generate("ovd.mean_totals_alt2", seed)
+        if item.fmt == "spr":
+            break
+    item.answer = str(num(str(item.answer)) + 1)
+    cases.append(("ovd.mean_totals_alt2: a grid-in answer one more than the stem's mean", item,
+                  CHECKS["ovd.mean_totals_alt2"]))
+    for name in ("ovd.table_stat_alt2", "ovd.reason_center_alt1", "ovd.grouped_median_alt1",
+                 "ovd.mean_totals_alt2"):
+        item = _draw(name)
+        item.answer = LETTERS[(keyed(item) + 1) % 4]
+        cases.append((f"{name}: the key moved a letter", item, CHECKS[name]))
+
     bad = 0
     for what, item, checker in cases:
         try:
@@ -1709,6 +2496,21 @@ def selftest() -> int:
         except (AssertionError, Unreadable) as exc:
             print(f"  ok   {what}: {exc}")
     return bad
+
+
+M1_MCQ = ["ovd.freq_stat_alt1", "ovd.freq_order_alt1", "ovd.freq_two_groups_alt1",
+          "ovd.freq_choose_alt1", "ovd.compare_sets_alt1", "ovd.sd_compare_alt1",
+          "ovd.new_data_set_alt1", "ovd.must_be_true_alt1", "ovd.freq_stat_easy1",
+          "ovd.new_data_set_easy1", "ovd.mean_totals_easy1", "ovd.unknown_value_easy1",
+          "ovd.table_gap", "ovd.line_read", "ovd.grouped_median", "ovd.dot_pair",
+          "ovd.hist_mean_gap", "ovd.append_compare",
+          # math wave m2
+          "ovd.line_read_alt1", "ovd.line_read_alt2", "ovd.hist_mean_gap_alt1",
+          "ovd.hist_mean_gap_alt2", "ovd.freq_stat_hard1", "ovd.table_stat_hard1",
+          # meeting 2026-12-07 task 5
+          "ovd.line_read_alt3", "ovd.sd_compare_alt2", "ovd.sd_compare_alt3",
+          "ovd.box_read_alt1", "ovd.mean_totals_alt1",
+          "ovd.compare_sets_alt2", "ovd.compare_sets_alt3"]
 
 
 # a finished item is stamped with the name of the frame it was drawn in, not
@@ -1728,7 +2530,12 @@ OWNER = [("ovd.list.", "ovd.list_stat"), ("ovd.table.", "ovd.table_stat"),
          ("ovd.mean.combined", "ovd.mean_totals"), ("ovd.mean.", "ovd.mean_identity"),
          ("ovd.reason.calculable", "ovd.reason_center"),
          ("ovd.reason.median_interval", "ovd.reason_center"),
-         ("ovd.reason.", "ovd.must_be_true")]
+         ("ovd.reason.", "ovd.must_be_true"),
+         ("ovd.table_gap", "ovd.table_gap"), ("ovd.line_read", "ovd.line_read"),
+         ("ovd.grouped_median", "ovd.grouped_median"), ("ovd.dot_pair", "ovd.dot_pair"),
+         ("ovd.hist_mean_gap", "ovd.hist_mean_gap"), ("ovd.append.", "ovd.append_compare"),
+         ("ovd.freq_stat_easy1", "ovd.freq_stat_easy1"),
+         ("ovd.new_data_set_easy1", "ovd.new_data_set_easy1")]
 
 
 def check_sources() -> int:
@@ -1808,6 +2615,206 @@ def main() -> int:
         worst |= 1 if bad else 0
     print(f"\n{read:,} option sets read back")
     return worst
+
+
+# ================================================ task 3, wave 3 (W3a): families/scenario_w3.py
+#
+# Each reader takes the printed stem, table and figure: the group sizes the stem prints are checked against what
+# the table or picture holds, and then every option is decided as the parent's reader decides it.
+
+W3_LEAD = re.compile(r"\$?(\d[\d,]*(?:\.\d+)?|\.\d+)")
+
+
+def _w3_num(text: str) -> Q:
+    """The number a printed quantity starts with: '12 pounds', '$3.50', '1,250 kilowatt-hours', '75 degrees
+    Fahrenheit'."""
+    m = W3_LEAD.match(text.strip())
+    if m is None:
+        raise Unreadable(f"{text!r} starts with no number")
+    return num(m.group(1))
+
+
+def _w3_first(stem: str) -> str:
+    return re.split(r"(?<=[.?!])\s+", stem.strip())[0]
+
+
+def _w3_says(sentence: str, n) -> bool:
+    """The sentence prints n, in digits or as a word."""
+    words = {w for w, v in WORDS.items() if v == n}
+    return any(x == Q(n) for x in _stem_numbers(sentence)) or any(
+        re.search(rf"\b{w}\b", sentence) for w in words)
+
+
+def check_sd_w3(item) -> str | None:
+    """ovd.sd_compare_alt4: the stem's two group sizes are the table's sample sizes or the drawn histograms'
+    totals, then check_sd_compare."""
+    other = re.search(r"group B consists of a second sample of (\d[\d,]*) ", item.stem)
+    if other is None:
+        raise Unreadable(item.stem)
+    if item.figure:
+        sizes = {label.lower(): sum(counts) for label, _, counts in panels(item.figure)}
+    else:
+        rows = table_of(item)
+        sizes = {f"group {r[0]}".lower(): int(num(r[1])) for r in rows[1:]}
+    if set(sizes) != {"group a", "group b"}:
+        raise Unreadable(f"groups {sorted(sizes)}")
+    if num(other.group(1)) != sizes["group b"]:
+        raise AssertionError(f"the stem says {other.group(1)} other members, group B holds {sizes['group b']}")
+    if not _w3_says(_w3_first(item.stem), sizes["group a"]):
+        raise AssertionError(f"the stem's first sentence does not say group A's {sizes['group a']}")
+    return check_sd_compare(item)
+
+
+def check_table_w3(item) -> str | None:
+    """ovd.table_stat_alt2: the statistic the question names of the values the table prints, or two rows of a
+    frequency table added; the group size the stem prints is the number of values (or the printed total)."""
+    rows = table_of(item)
+    m = re.search(r"was the value recorded either (.+?) or (.+?)\?$", item.stem)
+    if m:
+        body = [r for r in rows[1:] if r[0].lower() != "total"]
+        vals = [num(r[0]) for r in body]
+        counts = [num(r[1]) for r in body]
+        total = [r for r in rows[1:] if r[0].lower() == "total"]
+        if len(total) != 1 or num(total[0][1]) != sum(counts, Q(0)):
+            raise AssertionError("the printed total is not the sum of the rows")
+        if not _w3_says(_w3_first(item.stem), sum(counts, Q(0))):
+            raise AssertionError("the stem's group size is not the table's total")
+        want = [_w3_num(m.group(1)), _w3_num(m.group(2))]
+        picked = [vals.index(w) for w in want if w in vals]
+        if len(picked) != 2 or picked[0] == picked[1]:
+            raise Unreadable(f"the question's values {want} are not two rows of {vals}")
+        exact = counts[picked[0]] + counts[picked[1]]
+        return verdict(item, [num(c) == exact for c in item.choices], "two rows of the frequency table added")
+    m = re.search(r"What is the (mean|median|range)\b.*? of the (\w+) values in the table\?", item.stem)
+    if m is None:
+        raise Unreadable(item.stem)
+    if len(rows) == 2 and len(rows[0]) > 2:              # values across the page
+        values = [num(c) for c in rows[1][1:]]
+    else:
+        values = [num(r[1]) for r in rows[1:]]
+    if len(values) != _word_number(m.group(2)) or not _w3_says(_w3_first(item.stem), len(values)):
+        raise AssertionError(f"the stem's count is not the {len(values)} values printed")
+    exact = STAT_FN[m.group(1)](values)
+    return verdict(item, [num(c) == exact for c in item.choices], f"the {m.group(1)} of the printed values")
+
+
+def check_freq_choose_w3(item) -> str | None:
+    """ovd.freq_choose_alt2: the listed data are as many as the stem's group, then check_freq_choose."""
+    if "correctly lists each value in the data" in item.stem:
+        if not _w3_says(_w3_first(item.stem), len(listed_in(item.stem))):
+            raise AssertionError("the stem's group size is not the number of values listed")
+    return check_freq_choose(item)
+
+
+W3_BANDS = re.compile(r"(\d+) were less than (.+?), (\d+) were at least (.+?) but no more than (.+?), and "
+                      r"(\d+) were more than (.+?)\. Which")
+W3_TOTAL = re.compile(r"The (\d+) values recorded add up to (\S+)")
+W3_OPT = re.compile(r"^The (average|median|greatest|least) of the values for the (\d+) ")
+
+
+def check_reason_w3(item) -> str | None:
+    """ovd.reason_center_alt1: where the median must lie among three counted bands, or which measure a total
+    settles (two data sets with the printed count and total that differ in a measure show it is not settled)."""
+    m = W3_BANDS.search(item.stem)
+    if m:
+        c = [int(m.group(i)) for i in (1, 3, 6)]
+        b1, b1b, b2, b2b = (_w3_num(m.group(i)) for i in (2, 4, 5, 7))
+        if b1 != b1b or b2 != b2b or not b1 < b2:
+            raise AssertionError("the bands' bounds do not join up")
+        N = sum(c)
+        asked = re.search(r"of the (\d+) values\?$", item.stem)
+        if asked is None or int(asked.group(1)) != N or not _w3_says(_w3_first(item.stem), N):
+            raise AssertionError(f"the stem's group size is not the {N} the bands count")
+        if N % 2 == 0:
+            raise AssertionError("an even count leaves the median between two values")
+        pos = (N + 1) // 2
+        band = 0 if pos <= c[0] else (1 if pos <= c[0] + c[1] else 2)
+        ok = [(lambda x: x < b1), (lambda x: b1 <= x <= b2), (lambda x: x > b2)][band]
+        return verdict(item, [ok(num(o)) for o in item.choices], "the one option in the median's band")
+    m = W3_TOTAL.search(item.stem)
+    if m is None:
+        raise Unreadable(item.stem)
+    n, total = int(m.group(1)), _w3_num(m.group(2))
+    if n < 3 or total <= 0:
+        raise Unreadable(f"{n} values adding up to {total}")
+    flat, spike = [total / n] * n, [Q(0)] * (n - 1) + [total]
+    hits = []
+    for o in item.choices:
+        w = W3_OPT.match(o.strip())
+        if w is None or int(w.group(2)) != n:
+            raise Unreadable(f"{o!r} is not a quantity this reader knows")
+        fn = {"average": mean_, "median": median_, "greatest": max, "least": min}[w.group(1)]
+        hits.append(fn(flat) == fn(spike))
+    return verdict(item, hits, "the one quantity the total pins down")
+
+
+W3_REMOVED = re.compile(r"mean of these (\d+) values is (.+?)\. When the greatest of the values is removed, "
+                        r"the mean of the remaining (\d+) values is (.+?)\. What")
+W3_COMBINED = re.compile(r"For (\d+) of the .+?, the mean of the values is (.+?)\. For the other (\d+) .+?, the "
+                         r"mean of the values is (.+?)\. What is the mean.*? of all (\d+) values\?")
+
+
+def check_totals_w3(item) -> str | None:
+    """ovd.mean_totals_alt2: the value removed (options), or the mean of two groups put together (a grid-in: the
+    printed answer is the number the stem gives)."""
+    m = W3_REMOVED.search(item.stem)
+    if m:
+        n, k = int(m.group(1)), int(m.group(3))
+        m1, m2 = _w3_num(m.group(2)), _w3_num(m.group(4))
+        if k != n - 1 or not _w3_says(_w3_first(item.stem), n):
+            raise AssertionError("the counts before and after do not differ by the one value removed")
+        exact = n * m1 - (n - 1) * m2
+        if exact < m1:
+            raise AssertionError("the removed value is not the greatest")
+        return verdict(item, [num(c) == exact for c in item.choices], "the value that was taken away")
+    m = W3_COMBINED.search(item.stem)
+    if m is None:
+        raise Unreadable(item.stem)
+    n1, n2, n = int(m.group(1)), int(m.group(3)), int(m.group(5))
+    if n1 + n2 != n or not _w3_says(_w3_first(item.stem), n):
+        raise AssertionError(f"{n1} and {n2} are not the {n} values")
+    exact = (n1 * _w3_num(m.group(2)) + n2 * _w3_num(m.group(4))) / n
+    if item.fmt == "spr":
+        if num(str(item.answer)) != exact:
+            raise AssertionError(f"the grid-in answer {item.answer} is not {float(exact)}")
+        return "the mean of the two groups together (grid-in)"
+    return verdict(item, [num(c) == exact for c in item.choices], "the mean of the two groups together")
+
+
+def check_grouped_w3(item) -> str | None:
+    """ovd.grouped_median_alt1: the one option inside the interval that holds the middle value."""
+    rows = table_of(item)[1:]
+    bands, counts = [], []
+    for r in rows:
+        m = re.fullmatch(r"(\d[\d,]*) to (\d[\d,]*)", r[0].strip())
+        if m is None:
+            raise Unreadable(f"{r[0]!r} is not an interval")
+        bands.append((num(m.group(1)), num(m.group(2))))
+        counts.append(int(num(r[1])))
+    if any(b[0] > b[1] for b in bands) or any(bands[i][1] >= bands[i + 1][0] for i in range(len(bands) - 1)):
+        raise AssertionError("the intervals overlap or run backwards")
+    total = sum(counts)
+    asked = re.search(r"of these (\d+) values\?$", item.stem)
+    if asked is None or int(asked.group(1)) != total or not _w3_says(_w3_first(item.stem), total):
+        raise AssertionError(f"the stem's group size is not the {total} the table holds")
+    if total % 2 == 0:
+        raise AssertionError("an even count can put the median between two rows")
+    pos, run = (total + 1) // 2, 0
+    for (lo, hi), c in zip(bands, counts):
+        run += c
+        if run >= pos:
+            break
+    return verdict(item, [lo <= num(c) <= hi for c in item.choices], "the one option in the median's interval")
+
+
+CHECKS.update({
+    "ovd.sd_compare_alt4": check_sd_w3,
+    "ovd.table_stat_alt2": check_table_w3,
+    "ovd.freq_choose_alt2": check_freq_choose_w3,
+    "ovd.reason_center_alt1": check_reason_w3,
+    "ovd.mean_totals_alt2": check_totals_w3,
+    "ovd.grouped_median_alt1": check_grouped_w3,
+})
 
 
 if __name__ == "__main__":

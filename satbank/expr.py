@@ -353,6 +353,7 @@ _TOKEN = re.compile(r"""
   | (?P<space>\s+)
 """, re.X)
 
+_DIGITS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 _SUPER = {"⁰": 0, "¹": 1, "²": 2, "³": 3, "⁴": 4, "⁵": 5,
           "⁶": 6, "⁷": 7, "⁸": 8, "⁹": 9}
 
@@ -363,6 +364,8 @@ class ParseError(ValueError):
 
 def _lex(text: str) -> list:
     out, i = [], 0
+    # a printed power becomes a caret first: fold_entry's NFKC would turn x² into x2, read as x*2
+    text = re.sub("[⁰¹²³⁴⁵⁶⁷⁸⁹]+", lambda m: "^" + m.group().translate(_DIGITS), str(text))
     text = fold_entry(text).replace("×", "*").replace("·", "*")
     while i < len(text):
         m = _TOKEN.match(text, i)

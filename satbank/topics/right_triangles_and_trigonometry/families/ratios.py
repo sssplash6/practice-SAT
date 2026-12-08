@@ -125,11 +125,32 @@ def trig_ratio(rng: random.Random, seed: int, *, hyp=None, leg=None, mode=None,
                              _rational(ratios[(fn, other_at)]))
     pool["adjacent_as_hyp"] = Mis("used the adjacent leg as the hypotenuse",
                                   _rational(ratios[("tan", at)]) if fn == "sin" else None)
-    pool["diff_over_hyp"] = Mis("took the difference of the two given lengths for the "
-                                "third side", _rational(E(c - q_leg) / hyp_e))
-    pool["sum_over_hyp"] = Mis("took the sum of the two given lengths for the third "
-                               "side", _rational(E(c + q_leg) / hyp_e))
-    pool["unit_leg"] = Mis("took the unknown leg to be 1", _rational(E(1) / hyp_e))
+    # (c - q)/c, (c + q)/c and 1/c, named for what the student has on the page:
+    # two_sides labels q and c (q is the leg the ratio uses), third_side states
+    # p and leaves q to be found, triple labels all three sides
+    role = "opposite" if (fn, at) == ("sin", "p") else "adjacent"
+    q_seg = "".join(sorted((trio[0], trio[2])))
+    if mode == "two_sides":
+        diff_name = (f"subtracted the labelled leg from the hypotenuse and used the "
+                     f"result as the {role} leg")
+        sum_name = (f"added the labelled leg to the hypotenuse and used the result as "
+                    f"the {role} leg")
+        unit_name = f"used 1 as the {role} leg instead of the labelled leg"
+    elif mode == "third_side":
+        diff_name = (f"found {q_seg}, subtracted it from the hypotenuse and used the "
+                     f"result as {q_seg}")
+        sum_name = (f"found {q_seg}, added it to the hypotenuse and used the result "
+                    f"as {q_seg}")
+        unit_name = f"took the unknown leg {q_seg} to be 1"
+    else:
+        diff_name = (f"put the hypotenuse minus the side of length {q_leg} over the "
+                     "hypotenuse")
+        sum_name = (f"put the hypotenuse plus the side of length {q_leg} over the "
+                    "hypotenuse")
+        unit_name = "put 1 over the hypotenuse"
+    pool["diff_over_hyp"] = Mis(diff_name, _rational(E(c - q_leg) / hyp_e))
+    pool["sum_over_hyp"] = Mis(sum_name, _rational(E(c + q_leg) / hyp_e))
+    pool["unit_leg"] = Mis(unit_name, _rational(E(1) / hyp_e))
     pool["hyp_over_sum"] = Mis("divided the hypotenuse by the sum of the two legs",
                                _rational(attempt(lambda: hyp_e / (q_e + p_leg))))
 
@@ -287,13 +308,22 @@ def cofunction_match(rng: random.Random, seed: int, *, leg_p=None, leg_q=None, f
     g = "cos" if fn == "sin" else "sin"
     want = ratios[(fn, at)]
     key_text = f"{g} {P_ if other == 'p' else Q_}"
+    # tan at the vertex the stem names, and tan at the other vertex: the first
+    # keeps the angle and takes the ratio of the two legs for its sine or
+    # cosine, the second moves to the other angle correctly and then does that
+    here_v, there_v = (P_, Q_) if at == "p" else (Q_, P_)
+
+    def tan_name(v):
+        if v == here_v:
+            return (f"took {fn} {here_v} to be the ratio of the two legs, which is "
+                    f"tan {here_v}")
+        return (f"switched to angle {there_v} but used the ratio of the two legs, "
+                f"tan {there_v}, instead of {g} {there_v}")
     wrong = [
-        Mis("the tangent compares the two legs, not a leg with the hypotenuse",
-            f"tan {P_}"),
-        Mis("the tangent compares the two legs, not a leg with the hypotenuse",
-            f"tan {Q_}"),
-        Mis(f"used the other function at the same vertex instead of the same "
-            f"function at the other one", f"{g} {P_ if at == 'p' else Q_}"),
+        Mis(tan_name(P_), f"tan {P_}"),
+        Mis(tan_name(Q_), f"tan {Q_}"),
+        Mis(f"changed {fn} to {g} but kept angle {here_v}, so gave {g} {here_v} instead "
+            f"of {g} {there_v}", f"{g} {P_ if at == 'p' else Q_}"),
     ]
     for name, value in ((f"tan {P_}", ratios[("tan", "p")]),
                         (f"tan {Q_}", ratios[("tan", "q")]),

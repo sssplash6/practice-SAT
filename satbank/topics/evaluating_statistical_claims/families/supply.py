@@ -9,6 +9,20 @@ import random
 
 from ....exact import E
 from ....item import Item, Mis, assemble_text
+from .supply_alt import _why_conclusion
+
+# The mistake a student makes by choosing each biased method, as a verb phrase
+# ("you ..."), true of both the easy and the medium wording.
+WHY_METHOD = {
+    "voluntary": "trusted an opt-in poll, although people who choose to reply can "
+                 "differ from those who do not",
+    "convenience": "trusted the first people into one cafe to stand for the whole "
+                   "population",
+    "subgroup": "let one part of the population stand for all of it, although no "
+                "one from the other parts could be chosen",
+    "unequal_strata": "took the same number from each part, although the parts "
+                      "differ in size, so the small parts count too much",
+}
 
 
 def study_conclusion(rng: random.Random, seed: int) -> Item:
@@ -27,7 +41,10 @@ def study_conclusion(rng: random.Random, seed: int) -> Item:
     assigned_text = ("randomly assigned them to two tutoring programs" if assigned
                      else "let each student choose one of two tutoring programs")
     key_text = options[selected, assigned]
-    wrongs = [Mis("confused random selection with random assignment", text)
+    # each wrong conclusion is named by the claim it gets wrong (the same rule
+    # as the alt1 wording): a cause without random assignment, a reach without
+    # random selection, or the two swapped
+    wrongs = [Mis(_why_conclusion(state, (selected, assigned)), text)
               for state, text in options.items() if state != (selected, assigned)]
     choices, reasons, letter = assemble_text(key_text, wrongs, rng)
     return Item(
@@ -65,11 +82,7 @@ def sampling_method(rng: random.Random, seed: int) -> Item:
     key_text = options[0][1]
     choices, reasons, letter = assemble_text(
         key_text,
-        [Mis({"voluntary": "self-selected respondents can differ from the population",
-              "convenience": "a cafe sample does not cover the target population",
-              "subgroup": "one subgroup cannot represent the whole population",
-              "unequal_strata": "equal subgroup counts distort groups of different sizes"}[tag], text)
-         for tag, text in options[1:]], rng)
+        [Mis(WHY_METHOD[tag], text) for tag, text in options[1:]], rng)
     return Item(
         "esc.sampling_method_supply", "representative samples", tier, seed,
         f"A researcher wants to estimate the opinion of all {population} "

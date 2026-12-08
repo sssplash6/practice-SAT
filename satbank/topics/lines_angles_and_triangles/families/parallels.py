@@ -196,13 +196,14 @@ def transversal_proof(rng: random.Random, seed: int, *, given=None, labels=None,
 
     key = f"{w} = {given}"
     wrong = [
-        Mis(f"{x} is vertical to {w}, so this says the two lines make the "
-            f"supplementary angle, not the equal one", f"{x} = {180 - given}"),
-        Mis(f"{y} is vertical to the {given}° angle at the same crossing, so "
-            f"this is already true and says nothing about line {labels[0]}",
+        Mis(f"treated {x} and the {given}° angle as supplementary, but they are "
+            f"alternate interior angles, which are equal when the lines are parallel",
+            f"{x} = {180 - given}"),
+        Mis(f"chose a fact that is always true: {y} is vertical to the {given}° "
+            f"angle, so it says nothing about line {labels[0]}",
             f"{y} = {given}"),
-        Mis(f"{z} and the {given}° angle are a linear pair at the same "
-            f"crossing, so this is already true whatever line {labels[0]} does",
+        Mis(f"chose a fact that is always true: {z} and the {given}° angle form a "
+            f"straight angle on line {labels[1]}, whatever line {labels[0]} does",
             f"{z} = {180 - given}"),
     ]
     stem = (f"In the figure shown, line {cutter} intersects lines {labels[0]} and "
@@ -238,9 +239,11 @@ def transversal_inequality(rng: random.Random, seed: int, *, bound=None,
     wrong = [
         Mis(f"reversed the inequality: a smaller {y} forces a larger {x}",
             f"{x} < {other}"),
-        Mis(f"{x} + {y} is exactly 180, so it is never less than 180",
+        Mis(f"treated {x} + {y} as falling short of a straight angle, but {x} and "
+            f"{y} are supplementary, so the sum is exactly 180",
             f"{x} + {y} < 180"),
-        Mis(f"{x} + {y} is exactly 180, so it is never more than 180",
+        Mis(f"treated {x} + {y} as more than a straight angle, but {x} and {y} are "
+            f"supplementary, so the sum is exactly 180",
             f"{x} + {y} > 180"),
     ]
     stem = (f"In the figure shown, lines {labels[0]} and {labels[1]} are parallel, "
@@ -279,24 +282,29 @@ def eight_angles(rng: random.Random, seed: int, *, m=None, c=None, var="x",
     m = m or rng.randrange(3, 13)
     c = c or rng.randrange(40, 401)
     given = _lin(m, -c, var)
-    reach = {(4 * m, -4 * c): "all four of the angles equal to the given one",
+    reach = {(4 * m, -4 * c): "the four angles equal to the given one",
              (2 * m, 180 - 2 * c): "three angles equal to the given one and one "
                                    "equal to its supplement",
              (0, 360): "two angles of each size, which always make a full turn",
              (-2 * m, 540 + 2 * c): "one angle equal to the given one and three "
                                     "equal to its supplement",
-             (-4 * m, 720 + 4 * c): "all four angles equal to the supplement of the "
+             (-4 * m, 720 + 4 * c): "the four angles equal to the supplement of the "
                                     "given one"}
     key_pair = (-2 * m, 540 + 4 * c)
     if key_pair in reach:
         raise ItemError("the value picked for the key is in fact reachable")
     key_text = _lin(*key_pair, var)
+    # each wrong option is a sum that IS reachable, so the mistake is missing it
+    # (task 5, 2026-12-07: the names described the option, not the mistake)
+    def missed(pair):
+        return "missed that this is the sum of " + reach[pair]
     pool = {
-        "all_given": Mis(reach[(4 * m, -4 * c)], _lin(4 * m, -4 * c, var)),
-        "three_given": Mis(reach[(2 * m, 180 - 2 * c)], _lin(2 * m, 180 - 2 * c, var)),
-        "two_each": Mis(reach[(0, 360)], _lin(0, 360, var)),
-        "one_given": Mis(reach[(-2 * m, 540 + 2 * c)], _lin(-2 * m, 540 + 2 * c, var)),
-        "all_supp": Mis(reach[(-4 * m, 720 + 4 * c)], _lin(-4 * m, 720 + 4 * c, var)),
+        "all_given": Mis(missed((4 * m, -4 * c)), _lin(4 * m, -4 * c, var)),
+        "three_given": Mis(missed((2 * m, 180 - 2 * c)), _lin(2 * m, 180 - 2 * c, var)),
+        "two_each": Mis("missed that two angles of each size always add to a full "
+                        "turn, 360", _lin(0, 360, var)),
+        "one_given": Mis(missed((-2 * m, 540 + 2 * c)), _lin(-2 * m, 540 + 2 * c, var)),
+        "all_supp": Mis(missed((-4 * m, 720 + 4 * c)), _lin(-4 * m, 720 + 4 * c, var)),
     }
     order = ["three_given", "all_supp", "two_each", "all_given", "one_given"]
     stem = (f"A line intersects two parallel lines, forming four acute angles and "
@@ -591,8 +599,23 @@ def three_lines_point(rng: random.Random, seed: int, *, x=None, y=None, labels=N
                   figure=fig.render(), params=params, fmt=fmt)
 
 
+# CB's wording for the official reproduction (`frame="cb"`). Every given is in
+# the figure, so a free draw printed with it would repeat that stem word for
+# word, and the drill (P13) skips those; free draws take the bank's own.
+THREE_LINES_CB = ("Intersecting lines {r}, {s}, and {t} are shown below. What is "
+                  "the value of x ?")
+THREE_LINES_BANK = [
+    "In the figure, lines {r}, {s}, and {t} each cross the other two, and "
+    "the measures of two of the angles they form are given. What is the "
+    "value of x?",
+    "The figure shows three lines, {r}, {s}, and {t}, that intersect one "
+    "another. Based on the measures given, what is the value of x?",
+]
+
+
 def three_lines_triangle(rng: random.Random, seed: int, *, p=None, q=None,
-                         labels=None, fmt="spr", unit=False, wrongs=None) -> Item:
+                         labels=None, fmt="spr", unit=False, wrongs=None,
+                         frame=None) -> Item:
     """Three lines that make a triangle, with two of the outside angles given."""
     p = p or rng.randrange(95, 166)
     q = q or rng.randrange(15, 80)
@@ -620,8 +643,7 @@ def three_lines_triangle(rng: random.Random, seed: int, *, p=None, q=None,
                   f"{q}°", r=26, italic=False)
            .angle(st, P(0, 1.45), polar(st, gamma + 180, 0.4), "x°", r=19)
            .render())
-    stem = (f"Intersecting lines {r_l}, {s_l}, and {t_l} are shown below. What is the "
-            f"value of x ?")
+    stem = THREE_LINES_CB.format(r=r_l, s=s_l, t=t_l)
     rationale = (f"The three lines make a triangle with angles 180 − {p} = "
                  f"{at_sr}°, {q}° and {at_st}°, and x is the "
                  f"supplement of the last of those: x = {x}.")
@@ -633,9 +655,13 @@ def three_lines_triangle(rng: random.Random, seed: int, *, p=None, q=None,
                       whole(at_sr)),
         "sum": Mis("added the two given measures", whole(p + q)),
     }
-    return finish("lat.three_lines_triangle", "three intersecting lines", "hard",
+    item = finish("lat.three_lines_triangle", "three intersecting lines", "hard",
                   seed, stem, key, pick(pool, ["inside", "supp_p", "sum"], wrongs),
                   rng, rationale, unit=unit, figure=fig, params=params, fmt=fmt)
+    if frame is None:
+        # drawn last, so the figure, key and rationale stay as they were
+        item.stem = rng.choice(THREE_LINES_BANK).format(r=r_l, s=s_l, t=t_l)
+    return item
 
 
 # ======================================= a long chain hung off one line segment

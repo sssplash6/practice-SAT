@@ -29,6 +29,23 @@ FRAMES = {
                      "solution as the system of equations graphed above?",
 }
 
+# Free draws take the bank's own wording: the FRAMES above are College Board's
+# exact stems, and a practice draw that repeats one is skipped as official (P13).
+BANK_FRAMES = {
+    "pair": [
+        "Two lines are graphed in the xy-plane, as shown. Which ordered pair "
+        "(x, y) satisfies both equations represented by the lines?",
+        "The xy-plane shows the graphs of two linear equations. The two lines "
+        "meet at exactly one point. What are the coordinates of that point?",
+    ],
+    "system": [
+        "Two lines are graphed in the xy-plane, as shown. Which of the following "
+        "systems has the same solution as the system the lines represent?",
+        "The xy-plane shows the graphs of a system of two linear equations. Which "
+        "system below has the same solution as the graphed system?",
+    ],
+}
+
 
 def _ends(m, b, xmin, xmax, ymin, ymax):
     """Where the line leaves the drawn window, as the two points to draw between."""
@@ -83,21 +100,21 @@ def graph_solution(rng: random.Random, seed: int, *, m1=None, b1=None, m2=None,
     fig = coordinate_grid(xmin, xmax, ymin, ymax, segments=segs, step=step)
 
     offsets = offsets or [-1, 1, 2]
+    free = frame is None
     if ask == "pair":
         frame = frame or rng.choice(["shown", "below"])
         key = point(x0, y0)
+        l1, l2 = _which(m1, m2), _which(m2, m1)
         pool = {"swap": Mis("wrote the two coordinates in the wrong order",
                             point(y0, x0)),
-                "y_axis1": Mis("read where the first line meets the y-axis instead of "
-                               "where the two lines meet", point(0, b1)),
-                "y_axis2": Mis("read where the second line meets the y-axis instead "
-                               "of where the two lines meet", point(0, b2))}
+                "y_axis1": Mis(_y_axis(l1, b1, ymin, ymax), point(0, b1)),
+                "y_axis2": Mis(_y_axis(l2, b2, ymin, ymax), point(0, b2))}
         for i, t in enumerate(offsets, start=1):
             pool[f"on1_{i}"] = Mis(f"read the crossing point {_off(t)}, landing on "
-                                   "the first line but not the second",
+                                   f"{l1} but not {l2}",
                                    point(x0 + t, m1 * (x0 + t) + b1))
             pool[f"on2_{i}"] = Mis(f"read the crossing point {_off(t)}, landing on "
-                                   "the second line but not the first",
+                                   f"{l2} but not {l1}",
                                    point(x0 + t, m2 * (x0 + t) + b2))
     else:
         frame = frame or "same_solution"
@@ -113,17 +130,19 @@ def graph_solution(rng: random.Random, seed: int, *, m1=None, b1=None, m2=None,
                                    "rounded the fraction to a gridline",
                                    opt_pair(std(0, 1, floor), std(1, 0, y0))
                                    if floor != y0 else None),
-            "origin": Mis("read the point where the lines cross the axes rather than "
-                          "each other", opt_pair(std(0, 1, 0), std(1, 0, 0))
+            "origin": Mis("gave the point where the two axes cross, the origin, "
+                          "instead of where the two lines cross",
+                          opt_pair(std(0, 1, 0), std(1, 0, 0))
                           if (x0, y0) != (0, 0) else None),
         }
-    stem = sent(FRAMES[frame])
     P = {"kind": "sys_graph", "m1": _p(m1), "b1": _p(b1), "m2": _p(m2),
          "b2": _p(b2), "ask": ask}
     rationale = sent(f"The drawn lines are {_line(m1, b1)} and {_line(m2, b2)}; "
                      f"setting the two right-hand sides equal gives x = {num(x0)}, "
                      f"and putting that back gives y = {num(y0)}.")
     ch, why, letter = assemble_text(key, pick(pool, wrongs), rng)
+    # Drawn last, so the figure, options and key match the old draw at every seed.
+    stem = sent(rng.choice(BANK_FRAMES[ask]) if free else FRAMES[frame])
     return Item("sys.graph_solution", "reading a system off a graph", difficulty,
                 seed, stem, "mcq", E(1), letter, rationale, ch, why, ch,
                 figure=fig, params=P)
@@ -140,6 +159,25 @@ def _off(t: int) -> str:
         return f"well to the {side} of where the lines meet"
     unit = "gridline" if n == 1 else "gridlines"
     return f"{WORDS[n]} {unit} to the {side}"
+
+
+def _which(m, other) -> str:
+    """A drawn line named by what the picture shows, since the lines carry no labels."""
+    m, other = q(m), q(other)
+    if m == 0:
+        return "the horizontal line"
+    if other == 0 or (m > 0) != (other > 0):
+        return "the line that rises" if m > 0 else "the line that falls"
+    return "the steeper line" if abs(m) > abs(other) else "the less steep line"
+
+
+def _y_axis(line: str, b, ymin, ymax) -> str:
+    """Reading a y-intercept is only a misreading when the grid shows it."""
+    if ymin <= q(b) <= ymax:
+        return (f"read where {line} meets the y-axis instead of where the two lines "
+                "meet")
+    return (f"extended {line} past the edge of the grid to the y-axis instead of "
+            "finding where the two lines meet")
 
 
 def _line(m, b) -> str:

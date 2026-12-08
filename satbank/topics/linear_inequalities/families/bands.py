@@ -234,12 +234,14 @@ def band_scale(rng: random.Random, seed: int, *, scene=None, lo=None, hi=None,
                           "multiplied, which also turns the two ends round",
                           band(f"{show(rate)}/{_denom(show(hi))}", op, var, op,
                                f"{show(rate)}/{_denom(show(lo))}")),
-            "band_on_total": Mis("left the range on the total rather than on "
-                                 "the daily amount it describes",
+            "band_on_total": Mis(f"multiplied {var} by {show(rate)} instead of "
+                                 f"multiplying the two ends of the range by "
+                                 f"{show(rate)}",
                                  band(show(lo), op, f"{show(rate)}{var}", op,
                                       show(hi))),
-            "total_added": Mis("added the total to the range instead of "
-                               "multiplying the range by it",
+            "total_added": Mis(f"added {show(rate)} to {var} instead of "
+                               f"multiplying the two ends of the range by "
+                               f"{show(rate)}",
                                band(show(lo), op,
                                     f"{show(rate)} + {var}", op, show(hi))),
         }

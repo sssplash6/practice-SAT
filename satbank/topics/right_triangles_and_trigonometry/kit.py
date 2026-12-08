@@ -236,3 +236,122 @@ def exact_leg(hyp, leg) -> Exact:
 
 
 __all__ += ["leg_from", "exact_leg", "rational"]
+
+
+# ------------------------------------- fair option sets (meeting 2026-12-07, task 5)
+#
+# The trap review found keys a student could pick without the mathematics: the
+# one option the other three are a double, a half or a square of, the midpoint
+# of two others, and keys stuck on one letter because every pool printed the
+# same three mistakes in the same order around the key. `assemble_fair` takes a
+# pool of named mistakes on both sides of the key, picks three of them so the
+# key's place among the four varies from draw to draw, and refuses any set the
+# key can be read off by its looks.
+
+_SIMPLE = (2, 3, 4, 10, 100, 0.5, 1 / 3, 0.25, 0.1, 0.01, -1, -2, -0.5)
+
+
+def _related(a: float, b: float) -> bool:
+    """b is a double, half, triple, tenth, negative, reciprocal or square of a."""
+    if a == 0 or b == 0:
+        return False
+    r = b / a
+    return (any(abs(r - k) < 1e-9 * max(1, abs(k)) for k in _SIMPLE)
+            or abs(a * b - 1) < 1e-9 or abs(a * b + 1) < 1e-9
+            or abs(b - a * a) < 1e-9 * max(1, abs(b))
+            or abs(a - b * b) < 1e-9 * max(1, abs(a)))
+
+
+def gives_key_away(vals: list[float], ki: int) -> str | None:
+    """Why the four values single the key out by their looks alone, or None.
+
+    The key must not be the midpoint of two options, the middle of an evenly
+    spaced set, the hub two or more options are simple transforms of, or an
+    outlier three spreads from the rest.
+    """
+    k = vals[ki]
+    rest = [v for i, v in enumerate(vals) if i != ki]
+    tol = 1e-9 * max(1.0, abs(k))
+    for i in range(3):
+        for j in range(i + 1, 3):
+            if abs(k - (rest[i] + rest[j]) / 2) <= tol:
+                return "the key is the midpoint of two options"
+    s = sorted(vals)
+    d = [s[i + 1] - s[i] for i in range(3)]
+    if d[0] > 0 and all(abs(x - d[0]) <= 1e-9 * max(1.0, abs(d[0])) for x in d) \
+            and k in (s[1], s[2]):
+        return "the options are evenly spaced around the key"
+    edges = [sum(_related(vals[a], vals[b]) for b in range(4) if b != a) for a in range(4)]
+    if edges[ki] >= 2 and edges[ki] >= max(edges):
+        return "the other options are simple transforms of the key"
+    spread = max(rest) - min(rest)
+    if spread > 0 and min(abs(k - x) for x in rest) >= 3 * spread:
+        return "the key sits far from the other three"
+    return None
+
+
+def assemble_fair(key: Exact, mistakes, rng, *, fmt_value=None, signed=False,
+                  mag=50, tries=30, lean=(1, 1, 1, 1), only=None):
+    """Three named distractors, ascending, with no giveaway and a varying key letter.
+
+    Every candidate is a named mistake; nothing is patched with a near-miss.
+    The candidates are split into those below the key and those above it, the
+    number printed below the key is chosen among the splits the pool allows,
+    and a set is kept only if the key shares its printed form with a
+    distractor, does not stand alone in its shape and passes `gives_key_away`.
+    A wrong option `mag` times the key or more (or that fraction of it) reads
+    as a slip of scale rather than of the mathematics, so it is not offered.
+    `lean` weighs how often 0, 1, 2 or 3 of the named mistakes are taken from
+    below the key, for a pool whose mistakes mostly fall on one side of it;
+    `only` asks for exactly that many below it and refuses the draw otherwise,
+    so the registry redraws the numbers instead.
+    """
+    from ...item import hands_the_key_over
+    seen, cands = {key}, []
+    kf = float(key)
+    for m in mistakes:
+        v = None if m is None else m.value
+        if not isinstance(v, Exact) or v in seen:
+            continue
+        if not signed and float(v) <= 0:
+            continue
+        if kf and float(v) != 0:
+            r = abs(float(v) / kf)
+            if r >= mag or r <= 1 / mag:
+                continue
+        seen.add(v)
+        cands.append(m)
+    below = [m for m in cands if float(m.value) < kf]
+    above = [m for m in cands if float(m.value) > kf]
+    splits = [j for j in range(4) if len(below) >= j and len(above) >= 3 - j
+              and (only is None or j == only)]
+    if not splits:
+        raise ItemError("could not build three distinct named distractors")
+    order = []
+    while splits:                       # weighted order, without replacement
+        j = rng.choices(splits, weights=[lean[x] for x in splits])[0]
+        order.append(j)
+        splits.remove(j)
+    show = fmt_value or (lambda v: v.plain())
+    for j in order:
+        for _ in range(tries):
+            picked = rng.sample(below, j) + rng.sample(above, 3 - j)
+            if not any(m.value.form == key.form for m in picked):
+                continue
+            opts = sorted([(key, "")] + [(m.value, m.reason) for m in picked],
+                          key=lambda t: float(t[0]))
+            choices = [show(v) for v, _ in opts]
+            if len(set(choices)) < 4:
+                continue
+            ki = next(i for i, (_, r) in enumerate(opts) if r == "")
+            letter = "ABCD"[ki]
+            if hands_the_key_over(choices, letter):
+                continue
+            if gives_key_away([float(v) for v, _ in opts], ki):
+                continue
+            latex = [fmt_value(v) if fmt_value else v.latex() for v, _ in opts]
+            return choices, latex, [r for _, r in opts], letter
+    raise ItemError("no set of three named distractors leaves the key unguessable")
+
+
+__all__ += ["assemble_fair", "gives_key_away"]

@@ -77,7 +77,8 @@ On top of that, each template decides its four options from the printed page:
 | measure between three **named** points, because the asked angle is not marked | `vertical_isosceles`, `midsegment_angle`, `big_chain`, `exterior_angle` (extend_base) |
 | read the relation (equal / supplementary) off the two drawn marks | `transversal`, `transversal_proof`, `transversal_inequality` |
 | divide every printed length by its drawn pixel length and require one scale | `ratio_match`, `vertical_similar`, `altitude_legs`, `geometric_mean`, `parallel_segments` |
-| evaluate each option from the printed text alone | `eight_angles`, `similar_needed`, `similar_sufficient`, `isosceles_possible`, `shadow`, `similar_angle`, `similar_side`, `parallel_cut_area`, `area_range`, `triangle_sum` (the other frames) |
+| evaluate each option from the printed text alone | `eight_angles`, `similar_needed`, `similar_sufficient`, `isosceles_possible`, `shadow` (and `shadow_alt1`, `shadow_alt2`), `similar_angle`, `similar_side` (and `similar_side_alt1`, `similar_side_alt2`), `parallel_cut_area`, `area_range`, `triangle_sum` (the other frames) |
+| kinds found in the Bluebook tests | `triangle_marked` (marked unknown); `vertical_pair` (the wedge each printed 1 or 2 sits in); `transversal_algebra`, `transversal_compare` (relation read off the drawn marks); `correspond` (correspondence from the stem, right angles from the drawn squares); `angle_possible`, `parallel_cut_ratio`, `parallel_right_angle`, `parallel_sum_grid`, `coordinate_similar`, `congruent_sufficient`, `scale_factor`, `four_angles` (printed text) |
 
 Every route ends at `settle`: exactly one option is correct, and it is the one
 the key points at.
@@ -172,3 +173,22 @@ which the topic already used in `parallel_triangle`) and "stopped at the
 supplement of the apex angle" (`isosceles_cross`). That moved 88% to 90%. The
 remaining ten look like near-misses the item writer placed around the key, and
 inventing a route to them would only hollow the number out.
+
+## The corrected siblings (meeting 2026-12-07, task 5)
+
+The trap review replaced eight templates in serving with corrected siblings
+(`families/corrected.py`, `stories.shadow_alt3/alt4`). Each is read back here
+like its parent: `similar_angle_alt1`, `three_lines_point_alt1`,
+`isosceles_cross_alt1`, `transversal_algebra_alt1`, `shadow_alt3` and
+`shadow_alt4` by their parents' readers, and two by new ones:
+
+* `similar_needed_alt1` now gives each triangle one or two angles, so "No
+  additional information is needed" is right only some of the time. The reader
+  counts the angles the stem gives each triangle and accepts an option only
+  when it is exactly what brings both to two known angles.
+* `angle_possible_alt1` asks about an acute triangle. The reader accepts an
+  option only when it and the third angle it leaves are both under 90.
+
+`--selftest` gained a case for each: the other unknown angle of the second
+triangle offered beside the keyed one, and a second measure that keeps the
+triangle acute. Both are caught as two correct options.

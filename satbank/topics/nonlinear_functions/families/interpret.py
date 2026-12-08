@@ -26,6 +26,15 @@ def _pct(r) -> str:
     return (num(r) if r.denominator == 1 else dec(r)) + "%"
 
 
+def _article(text: str) -> str:
+    """'an' before a number said with a vowel sound (8, 11, 18, 80, 11,000), else 'a'."""
+    digits = text.replace(",", "").lstrip("$")
+    whole = digits.split(".")[0].rstrip("%")
+    if digits.startswith("8") or (whole[:2] in ("11", "18") and len(whole) % 3 == 2):
+        return "an"
+    return "a"
+
+
 # ------------------------------------------------ what f(a) = v is saying
 
 VALUE_CTX = [
@@ -71,7 +80,7 @@ VALUE_CTX = [
          stem="A sample of a certain isotope takes {half} years to decay to half its "
               "original mass. The function s(t) = {a}(0.5)^(t/{half}) gives the "
               "approximate mass of this isotope, in grams, that remains t years after "
-              "a {a}-gram sample starts to decay. Which statement is the best "
+              "{an_a} {a}-gram sample starts to decay. Which statement is the best "
               "interpretation of s({t}) = {v} in this context?",
          key="Approximately {v} grams of the sample remains {t} years after the "
              "sample starts to decay.",
@@ -139,7 +148,7 @@ def interpret_value(rng: random.Random, seed: int, *, ctx=None, a=None, b=None, 
         if v.denominator != 1:
             raise ItemError("the printed mass must be a whole number of grams")
         f = dict(t=num(tt), v=num(v), a=num(a), b="", half=num(half), thing=thing,
-                 who=who, cap=num(cap), MINUS=MINUS)
+                 who=who, cap=num(cap), MINUS=MINUS, an_a=_article(num(a)))
         vnum, tnum = v, tt
         inputs = {"a": [int(a), 1], "half": half, "steps": steps}
     else:
@@ -278,7 +287,14 @@ def interpret_initial(rng: random.Random, seed: int, *, ctx=None, a=None, b=None
     last = (q(a) * b ** (cap - 1) + Q(1, 2)).__floor__()
     f = dict(a=num(a), b=dec(b), y0=year(y0), cap=num(cap), last=num(last))
     key = d["key"].format(**f)
-    pool = {k_: (INITIAL_REASON[k_], pair(text.format(**f), k_))
+    # the printed value {last} is the model at x = cap − 1, not at the end of the period
+    named = dict(INITIAL_REASON,
+                 min_last=(f"read the y-intercept as a least value and gave the model's "
+                           f"value at x = {cap - 1} instead of at x = 0"),
+                 min_first=("read the y-intercept as the least value over the period "
+                            "rather than the value at the start"),
+                 last=f"attached the model's value at x = {cap - 1} to the first year")
+    pool = {k_: (named[k_], pair(text.format(**f), k_))
             for k_, text in d["wrong"].items()}
     order = list(d["wrong"])
     v = "t" if d["name"] in ("traffic", "employees") else "x"

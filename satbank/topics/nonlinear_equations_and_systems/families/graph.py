@@ -36,9 +36,49 @@ FRAMES = {
                 "two equations?",
 }
 
+# College Board's own wording is kept for the official reproductions, which pass
+# `frame=` explicitly. A random draw is worded by the bank instead: the drill
+# (P13) skips any practice item whose stem is an official one, and the three
+# frames above are exactly 1.2, 1.18 and 1.19, so a free draw printed with them
+# would never be served. These share no run of 40 characters with those stems.
+BANK_FRAMES = {
+    "parabola": [
+        "A parabola and a line are graphed in the xy-plane, as shown. Which "
+        "ordered pair (x, y) satisfies both equations represented by the graphs?",
+        "The xy-plane shows a line and the graph of a quadratic equation. The two "
+        "graphs meet at exactly one point. What are the coordinates of that "
+        "point?",
+    ],
+    "absolute": [
+        "A line and the graph of an absolute value function are shown in the "
+        "xy-plane. Which ordered pair (x, y) satisfies both equations "
+        "represented by the graphs?",
+        "The xy-plane shows the graph of an absolute value function and the graph "
+        "of a line. The two graphs meet at exactly one point. What are the "
+        "coordinates of that point?",
+    ],
+    "exponential": [
+        "An exponential curve and a line are graphed in the xy-plane, as shown. "
+        "Which ordered pair (x, y) satisfies both equations represented by the "
+        "graphs?",
+        "The xy-plane shows the graphs of an exponential equation and a linear "
+        "equation. The two graphs meet at exactly one point. What are the "
+        "coordinates of that point?",
+    ],
+}
+
 COUNT_FRAME = ("A system of equations consists of a quadratic equation and a "
                "linear equation. The equations in this system are graphed in the "
                "xy-plane above. How many solutions does this system have?")
+
+# COUNT_FRAME is 2.1 word for word, kept for that reproduction (`frame="official"`).
+# A random draw is worded by the bank, for the same P13 reason as BANK_FRAMES.
+COUNT_BANK_FRAMES = [
+    "A line and the graph of a quadratic equation are shown in the xy-plane. How "
+    "many ordered pairs (x, y) satisfy both equations?",
+    "The xy-plane shows a parabola and a line, each the graph of one equation in "
+    "a system. How many points do the two graphs have in common?",
+]
 
 
 # ---------------------------------------------------------------- the curves
@@ -128,9 +168,6 @@ def graph_solution(rng: random.Random, seed: int, *, kind=None, a=1, h=None, k=N
     fig = plane(xmin, xmax, ymin, ymax, curves=[_curve(kind, a, h, k)],
                 segments=[_line_ends(m, b, xmin, xmax, ymin, ymax)],
                 points=[(x0, y0)], step=step)
-    frame = frame or {"parabola": "quadratic", "absolute": "absolute",
-                      "exponential": "nonlinear"}[kind]
-    stem = sent(FRAMES[frame])
 
     offsets = offsets or [1, -1, 2]
     key = point(x0, y0)
@@ -138,8 +175,8 @@ def graph_solution(rng: random.Random, seed: int, *, kind=None, a=1, h=None, k=N
         "swap": Mis("wrote the two coordinates the wrong way round", point(y0, x0)),
         "origin": Mis("named the origin rather than the point the two graphs share",
                       point(0, 0) if (x0, y0) != (0, 0) else None),
-        "vertex": Mis("named the lowest point of the curve rather than where the "
-                      "line crosses it", point(h, k) if (h, k) != (x0, y0) else None),
+        "vertex": Mis(_vertex_name(kind, a, h, k),
+                      point(h, k) if (h, k) != (x0, y0) else None),
         "y_axis_line": Mis("read where the line meets the y-axis instead of where "
                            "it meets the curve", point(0, b) if b.denominator == 1
                            and x0 != 0 else None),
@@ -168,9 +205,23 @@ def graph_solution(rng: random.Random, seed: int, *, kind=None, a=1, h=None, k=N
                      f"line is y = {join([mono(m, 'x'), mono(b, '')])}; they meet "
                      f"at {key}.")
     ch, why, letter = text_choices(key, pick(pool, wrongs), rng, check=False)
+    # the wording is drawn last, so the figure and options stay as they were
+    stem = sent(FRAMES[frame] if frame else rng.choice(BANK_FRAMES[kind]))
     return Item("nleq.graph_solution", "reading a system off a graph", difficulty,
                 seed, stem, "mcq", E(1), letter, rationale, ch, why, list(ch),
                 figure=fig, params=dict(P, options=list(ch)))
+
+
+def _vertex_name(kind, a, h, k) -> str:
+    """What reading (h, k) off the picture is: the turning point of a parabola
+    or a V, but for an exponential a point one unit below the curve."""
+    if kind == "exponential":
+        return (f"read the curve's height at x = {num(h)} as {num(k)} instead of "
+                f"{num(k + 1)}")
+    end = "lowest" if a > 0 else "highest"
+    shape = "the parabola's vertex" if kind == "parabola" else "the corner of the V"
+    return (f"named {shape}, its {end} point, rather than where the line crosses "
+            f"the curve")
 
 
 def _value(kind, a, h, k, x):
@@ -243,7 +294,7 @@ def _off(t: int) -> str:
 # --------------------------------------------- how many times they meet
 
 def graph_count(rng: random.Random, seed: int, *, a=None, h=None, k=None, m=None,
-                b=None, window=None, step=5, wrongs=None,
+                b=None, window=None, step=5, wrongs=None, frame=None,
                 difficulty="medium") -> Item:
     """A drawn parabola and a drawn line; count the points they share."""
     a = Q(rng.choice([1, 1, 2, -1])) if a is None else q(a)
@@ -268,15 +319,31 @@ def graph_count(rng: random.Random, seed: int, *, a=None, h=None, k=None, m=None
             raise ItemError("a crossing falls outside the drawn window")
     fig = plane(xmin, xmax, ymin, ymax, curves=[_curve("parabola", a, h, k)],
                 segments=[_line_ends(m, b, xmin, xmax, ymin, ymax)], step=step)
-    stem = sent(COUNT_FRAME)
+    # each wrong count is named for the true count: the same slip gives a
+    # different number when the line misses, touches or crosses the curve
+    on_vertex = m * h + b == k
+    too_many = ("counted more shared points than a line and a parabola can have, "
+                "which is at most two")
+    names = {
+        0: {"one": "counted the curve's turning point as a point the two graphs "
+                   "share",
+            "two": "assumed that a line always crosses a parabola twice",
+            "three": too_many},
+        1: {"zero": "read the line as passing beside the curve where it touches it",
+            "two": "counted two crossings where the line only touches the curve",
+            "three": ("counted the touching point twice and the curve's turning "
+                      "point as well" if not on_vertex else too_many)},
+        2: {"zero": "read the two graphs as missing each other altogether",
+            "one": "counted only the crossing on one side of the curve's turning "
+                   "point",
+            "three": ("counted the curve's turning point as a crossing as well"
+                      if not on_vertex else too_many)},
+    }[count]
     pool = {
-        "zero": Mis("read the two graphs as missing each other altogether", Q(0)),
-        "one": Mis("counted only the crossing on one side of the curve's turning "
-                   "point", Q(1)),
-        "two": Mis("counted two crossings where the line only touches the curve",
-                   Q(2)),
-        "three": Mis("counted the curve's turning point as a crossing as well",
-                     Q(3)),
+        "zero": Mis(names.get("zero", ""), Q(0)),
+        "one": Mis(names.get("one", ""), Q(1)),
+        "two": Mis(names.get("two", ""), Q(2)),
+        "three": Mis(names.get("three", ""), Q(3)),
     }
     pool = {kk: v for kk, v in pool.items() if float(v.value) != count}
     P = {"kind": "nleq_graph_count", "a": _p(a), "h": _p(h), "k": _p(k), "m": _p(m),
@@ -288,6 +355,10 @@ def graph_count(rng: random.Random, seed: int, *, a=None, h=None, k=None, m=None
     keyx = E(Q(count))
     ch, tex, why, letter = choices(keyx, pick(pool, wrongs), rng, sign_rule=False,
                                    guard=wrongs is None)
+    if frame not in (None, "official"):
+        raise ItemError(f"unknown frame {frame!r}")
+    # the wording is drawn last, so the figure and options stay as they were
+    stem = sent(COUNT_FRAME if frame else rng.choice(COUNT_BANK_FRAMES))
     return Item("nleq.graph_count", "counting crossings on a graph", difficulty,
                 seed, stem, "mcq", keyx, letter, rationale, ch, why, tex,
                 figure=fig, params=P)
@@ -368,10 +439,11 @@ def function_meets(rng: random.Random, seed: int, *, a=None, h=None, k=None, m=N
                      f"{join([mono(m, 'x'), mono(b, '')])} and gathering gives "
                      f"{gathered} = 0, so a = {num(xs[0])} or a = {num(xs[1])}.")
     from ..kit import gridin, griddable
-    if not griddable(key):
+    if not all(griddable(x) for x in xs):
         raise ItemError("that answer could not be entered in the grid")
+    # "one possible value": either root is right, so the key lists both, as CB's keys do
     return Item("nleq.function_meets", "two functions that agree", difficulty, seed,
-                stem, "spr", E(key), gridin(key), rationale, figure=fig, params=P,
+                stem, "spr", E(key), ", ".join(gridin(x) for x in xs), rationale, figure=fig, params=P,
                 spr_mistakes=gridin_pool(E(key), [
                     Mis("used the midpoint of the two intersections and omitted the square-root term",
                         -B / (2 * A)),

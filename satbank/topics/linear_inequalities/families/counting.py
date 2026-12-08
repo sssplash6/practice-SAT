@@ -181,18 +181,23 @@ def whole_number_bound(rng: random.Random, seed: int, *, scene=None, fee=None,
     bare = limit / scale / rate
     pool = []
     if d.get("tiered"):
+        twice = limit / scale / (scale * rate)
+        times = (limit * scale - fee) / rate
+        down = lambda v: "" if Q(v).denominator == 1 else ", then rounded down"  # noqa: E731
         pool += [
             Mis("used the first block's hourly rate for the whole week and left "
                 "out the money already earned",
                 E(_ceil(limit / scale / kw.get("first_rate", 1)))),
             Mis("applied the savings fraction twice, once to the target and "
-                "once to the hourly pay", E(_floor(limit / scale / (scale * rate)))),
+                "once to the hourly pay, and left out the money already earned"
+                + down(twice), E(_floor(twice))),
             Mis("multiplied the target by the savings fraction instead of "
-                "dividing by it", E(_floor((limit * scale - fee) / rate)))]
+                "dividing by it" + down(times), E(_floor(times)))]
     if want == "greatest":
+        fixed = "the trailer's weight" if scene == "trailer" else "the fixed charge"
         pool += [Mis("rounded the quotient up instead of down", E(_ceil(edge))),
-                 Mis("left the fixed charge out of the total", E(_floor(bare))),
-                 Mis("left the fixed charge out and rounded up", E(_ceil(bare)))]
+                 Mis(f"left {fixed} out of the total", E(_floor(bare))),
+                 Mis(f"left {fixed} out and rounded up", E(_ceil(bare)))]
     else:
         pool += [Mis("rounded the quotient down instead of up", E(_floor(edge))),
                  Mis("reported the amount already accounted for rather than what "
@@ -260,6 +265,12 @@ def whole_number_bound(rng: random.Random, seed: int, *, scene=None, fee=None,
         return Item("ineq.whole_number_bound", "a whole-number bound",
                     d["tier"], seed, stem, "spr", ex, ex.gridin(), rationale,
                     params=P, spr_mistakes=gridin_mistakes(ex, named))
+    if op == ">" and key == edge + 1 and want == "least":
+        # an exact quotient under ">" is the break-even count, not a rounding
+        at = next(i for i, m in enumerate(pool)
+                  if m.reason.startswith("rounded the quotient down"))
+        pool[at] = Mis("counted the break-even number, where the two costs "
+                       "are equal", pool[at].value)
     ch, tex, wh, letter = value_choices(ex, [m for m in pool if m.value], rng)
     return Item("ineq.whole_number_bound", "a whole-number bound", d["tier"],
                 seed, stem, "mcq", ex, letter, rationale, ch, wh, tex, params=P)
@@ -289,8 +300,15 @@ def pair_max(rng: random.Random, seed: int, *, w1=None, w2=None, least=None,
     if key < 2 or key >= least:
         raise ItemError("the weight cap has to bite before the count does")
     ex = E(key)
-    pool = [Mis("rounded the number of swaps up instead of down", E(key + 1)),
-            Mis("stopped one swap short of the weight the load allows",
+    # an exact quotient leaves nothing to round: one more is then simply past
+    # the cap, and one fewer is what "at most" read as "less than" gives
+    exact = ((cap - w1 * least) / (w2 - w1)).denominator == 1
+    pool = [Mis(f"carried one more of the {num(w2)}-{unit} {thing} than "
+                f"the {num(cap)}-{unit} limit allows" if exact else
+                "rounded the number of swaps up instead of down", E(key + 1)),
+            Mis(f"read \"at most {num(cap)} {unit}s\" as \"less than {num(cap)} "
+                f"{unit}s\"" if exact else
+                "stopped one swap short of the weight the load allows",
                 E(key - 1)),
             Mis("divided the whole weight allowance by the heavier package and "
                 "ignored the smallest number of packages", E(_floor(cap / w2))),
@@ -380,6 +398,8 @@ def value_in_range(rng: random.Random, seed: int, *, scene=None, lo=None, hi=Non
                       f"by more than a degree")]
     if key > band_hi:
         raise ItemError("the keyed value is outside the band it must sit in")
+    opts = [opts[0]] + [(v, _one_end(v, band_lo, band_hi, n, unit, d["style"]))
+                        for v, _ in opts[1:]]
     vals = [v for v, _ in opts]
     if len(set(vals)) != 4:
         raise ItemError("two options carry the same value")
@@ -405,6 +425,24 @@ def value_in_range(rng: random.Random, seed: int, *, scene=None, lo=None, hi=Non
     return Item("ineq.value_in_range", "a value a range allows",
                 "easy", seed, stem, "mcq", E(key), letter, rationale, ch, wh,
                 tex, params=P)
+
+
+def _one_end(v, band_lo, band_hi, n, unit: str, style: str) -> str:
+    """A value outside the band passes one of its two ends: the slip is
+    checking only that end."""
+    if style == "count":
+        show = num
+        least = f"{num(band_lo)}, the fewest on {num(n)} trays"
+        most = f"{num(band_hi)}, the most on {num(n)} trays"
+    else:
+        show = dec
+        least = f"the lower end, {dec(band_lo)}{unit}"
+        most = f"the upper end, {dec(band_hi)}{unit}"
+    if v < band_lo:
+        return (f"checked only that {show(v)}{unit} is at most {most}, and not "
+                f"that it reaches {least}")
+    return (f"checked only that {show(v)}{unit} is at least {least}, and not "
+            f"that it stays within {most}")
 
 
 # -------------------------------------------- which interval clears a line
@@ -443,10 +481,11 @@ def which_interval(rng: random.Random, seed: int, *, scene=None, thr=None,
                  (max(1, thr - rng.randint(40, 80)), thr - rng.randint(5, 20)),
                  (max(1, thr - rng.randint(60, 100)), thr - rng.randint(10, 30))]
     spans = [(tuple(key), "")] + [
-        (tuple(w), "the interval stops at the threshold, so no value in it is "
-                   "more than the threshold" if w[1] == thr else
-                   f"the whole interval, from {num(w[0])} to {num(w[1])}, "
-                   f"lies below the threshold")
+        (tuple(w), f"treated an interval that ends at {num(thr)} as more than "
+                   f"{num(thr)}, although none of its values is more than "
+                   f"{num(thr)}" if w[1] == thr else
+                   f"read \"more than {num(thr)}\" as \"less than {num(thr)}\" "
+                   f"and chose the values from {num(w[0])} to {num(w[1])}")
         for w in wrong]
     seen = set()
     for (lo, hi), _ in spans:

@@ -64,8 +64,13 @@ def circle_from_points(rng: random.Random, seed: int, *, fmt=None, r=None,
                              f"coefficient instead", other),
         "centre_x": Mis("read the centre's x-coordinate off the grid instead of "
                         "measuring the circle", E(cx)),
-        "doubled": Mis("doubled the correct value", key * E(2)),
-        "off_by_one": Mis("miscounted the radius by one grid square",
+        # the trap names (task 5, meeting 2026-12-07) say what produces the printed number:
+        # twice 2r is the circumference of a circle whose radius is the diameter, and twice
+        # r² is the 2 of 2πr carried into the area formula
+        "doubled": Mis("used the diameter as the radius" if ask == "circumference" else
+                       "used 2πr² for the area, carrying the 2 of 2πr into the area formula",
+                       key * E(2)),
+        "off_by_one": Mis("counted the radius one grid square too long",
                           E(2 * (r + 1)) if ask == "circumference" else E((r + 1) ** 2)),
     }
     if fmt == "spr":
@@ -128,7 +133,8 @@ def triangle_from_points(rng: random.Random, seed: int, *, fmt=None, pts=None,
                         box / E(2)),
         "add_box": Mis("added the width and the height of the rectangle around the "
                        "triangle instead of multiplying them", wide + tall),
-        "box_minus": Mis("subtracted the bounding rectangle from the triangle", box - key),
+        "box_minus": Mis("subtracted the triangle from the bounding rectangle, giving the area "
+                         "outside the triangle", box - key),
     }
     if fmt == "spr":
         routes = {**pool, "box_minus": Mis("gave the area of the rectangle outside the "
@@ -201,7 +207,8 @@ def square_on_axes(rng: random.Random, seed: int, *, fmt="mcq", a=None, b=None,
                          "theorem", E(a + b)),
             "full_diagonal": Mis("used a full diagonal as the side", E(2) * side),
             "area": Mis("gave the area instead of a side", E(2 * a * b)),
-            "halved": Mis("halved the side", side / E(2)),
+            "halved": Mis("halved the half-diagonals again before using the Pythagorean "
+                          "theorem", side / E(2)),
         }
         rationale = (f"Half of each diagonal is {a} and {b}, so a side is "
                      f"√({a}² + {b}²) = {side.plain()}.")
@@ -268,7 +275,8 @@ def leg_from_area(rng: random.Random, seed: int, *, fmt="mcq", dx=None, dy=None,
     pool = {
         "no_doubling": Mis("divided the area by the leg without doubling", key / E(2)),
         "drawn_leg": Mis("gave the length of the drawn leg", leg1),
-        "half_area": Mis("halved the area instead of doubling it", area / E(2)),
+        "half_area": Mis("halved the area instead of doubling it, and never divided by the "
+                         "drawn leg", area / E(2)),
         "run": Mis("used the horizontal run as the drawn leg", E(2) * area / E(dx)),
         "rise": Mis("used the vertical rise as the drawn leg", E(2) * area / E(dy)),
     }

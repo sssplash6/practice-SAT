@@ -87,6 +87,32 @@ KINDS: dict[str, dict] = {
 }
 
 
+# The same mistakes, short, for a wrong option that gets two or more statements
+# wrong: its name lists every one of them, each with its numeral, so the name
+# gives exactly the printed set. Only the side a kind can be wrong on is here.
+SHORT: dict[str, dict] = {
+    "population_exact": dict(if_in="read the sample's percentage as the whole "
+                                   "population's"),
+    "repeat_exact": dict(if_in="expected a second sample to repeat the percentage "
+                               "exactly"),
+    "other_population": dict(if_in="carried the result to a population that was "
+                                   "never sampled"),
+    "sample_report": dict(if_out="rejected a statement that only restates what the "
+                                 "sample reported"),
+    "count_sample": dict(if_in="accepted a count that is not {p} of {n}",
+                         if_out="missed that {count} is exactly {p} of {n}"),
+    "majority_sample": dict(if_in="read {p} of those surveyed as more than half",
+                            if_out="missed that {p} of those surveyed is more "
+                                   "than half"),
+}
+
+
+def _series(parts: list[str]) -> str:
+    if len(parts) <= 2:
+        return " and ".join(parts)
+    return ", ".join(parts[:-1]) + ", and " + parts[-1]
+
+
 def _holds(kind: str, d: dict) -> bool:
     """Is this statement true of the study the stem describes?
 
@@ -269,9 +295,25 @@ def must_be_true(rng: random.Random, seed: int, *, ctx=None, n=None, p=None,
 
     wrong = []
     for s in picked:
-        i = next(i for i in range(total) if (i in s) != (i in truth))
-        side = "if_in" if i in s else "if_out"
-        wrong.append(Mis(KINDS[stmts[i]][side], _label(s, total)))
+        # every statement this set gets wrong: one mistake takes its full name;
+        # two or more are listed, each with its numeral, so the name gives
+        # exactly this set
+        off = [i for i in range(total) if (i in s) != (i in truth)]
+        if len(off) == 1 and stmts[off[0]] not in ("count_sample", "majority_sample"):
+            i = off[0]
+            why = KINDS[stmts[i]]["if_in" if i in s else "if_out"]
+        elif len(off) == 1:
+            # the arithmetic statements quote the page's own numbers (a 50% sample
+            # is no minority, so "read a minority as a majority" would be false)
+            i = off[0]
+            why = SHORT[stmts[i]]["if_in" if i in s else "if_out"].format(
+                p=_pct(sv, p), n=f"{n:,}", count=f"{d['count']:,}")
+        else:
+            why = _series([
+                SHORT[stmts[i]]["if_in" if i in s else "if_out"].format(
+                    p=_pct(sv, p), n=f"{n:,}", count=f"{d['count']:,}") + f" ({ROMAN[i]})"
+                for i in off])
+        wrong.append(Mis(why, _label(s, total)))
     choices, reasons, letter = assemble_text(_label(truth, total), wrong, rng)
 
     why = ("A single sample estimates the population but does not fix it, so "
@@ -393,7 +435,8 @@ def inference(rng: random.Random, seed: int, *, ctx=None, n=None, p=None, said=N
             "percentage as if it held exactly",
             QUANT["at_least"].format(pop=d["others"][0], verb=major, p=pm)),
         "read_strong": Mis(
-            "generalized to a population the sample was never drawn from",
+            "generalized to a population the sample was never drawn from, and "
+            "repeated the sample's percentage as if it held exactly",
             QUANT["at_least"].format(pop=d["others"][1], verb=major, p=pm)),
         "opposite_group": Mis(
             "swapped the group the sample came from for its complement, and the "

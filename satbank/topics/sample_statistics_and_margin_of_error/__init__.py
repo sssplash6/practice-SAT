@@ -46,6 +46,15 @@ from .families import design as D
 from .families import estimate as E
 from .families import interpret as I
 from .families import supply as U
+from .families import estimate_alt as EA
+from .families import bluebook_kinds as BK
+from .families import interpret_alt as IA
+from .families import supply_alt as UA
+from .families import depth as DP
+from .families import traps_alt as TA
+from .families import scenario as SC
+from .families import scenario_w3 as SW3
+from .families import fixes_t5 as T5F
 from .sources import ALL, EXCLUDED
 
 TEMPLATES = {
@@ -64,6 +73,48 @@ TEMPLATES = {
     "sstat.count_claim": I.count_claim,
     "sstat.plausible_count": D.plausible_count,
     "sstat.margin_size": D.margin_size,
+    # wave m1: the same mathematics in new situations and sentence shapes
+    "sstat.sample_percent_grid_alt1": UA.sample_percent_alt,
+    "sstat.population_estimate_grid_alt1": UA.population_estimate_alt,
+    "sstat.margin_lower_grid_alt1": UA.interval_lower_alt,
+    "sstat.scale_count_alt1": EA.scale_count_alt,
+    "sstat.scale_group_alt1": EA.scale_group_alt,
+    "sstat.scale_range_alt1": EA.scale_range_alt,
+    "sstat.scale_two_way_alt1": EA.scale_two_way_alt,
+    "sstat.scale_frequency_alt1": EA.scale_frequency_alt,
+    "sstat.interpret_table_alt1": IA.interpret_table_alt,
+    "sstat.subgroup_claim_alt1": IA.subgroup_claim_alt,
+    "sstat.count_claim_alt1": IA.count_claim_alt,
+    "sstat.margin_size_alt1": IA.margin_size_alt,
+    # wave m1 C2: new kinds met in the Bluebook practice tests
+    "sstat.poll_margin": BK.poll_margin,
+    "sstat.mean_money": BK.mean_money,
+    # wave m2 D: medium and hard depth
+    "sstat.interpret_mean_med1": DP.interpret_mean_med1,
+    "sstat.margin_lower_grid_med1": DP.margin_lower_grid_med1,
+    "sstat.count_interval": DP.count_interval,
+    "sstat.plausible_count_hard1": DP.plausible_count_hard1,
+    "sstat.count_interval_hard1": DP.count_interval_hard1,
+    # meeting 2026-12-07 task 5: corrected siblings, each replacing its
+    # parent(s) in serving (satbank.serving.REPLACED)
+    "sstat.scale_group_alt2": TA.scale_group_alt2,
+    "sstat.poll_margin_alt1": TA.poll_margin_alt1,
+    "sstat.scale_count_alt2": TA.scale_count_alt2,
+    "sstat.scale_count_alt3": TA.scale_count_alt3,
+    # meeting 2026-12-07 task 3 (group T7): scenario siblings that serve in a
+    # parent's place part of the time (satbank.serving.VARIANTS); situations
+    # from satbank/scenarios, structure survey (families/scenario.py)
+    "sstat.sample_percent_grid_alt2": SC.sample_percent_alt2,
+    "sstat.population_estimate_grid_alt2": SC.population_estimate_alt2,
+    "sstat.scale_count_alt4": SC.scale_count_alt4,
+    # meeting 2026-12-07 task 3 wave 3 (group W3g): scenario siblings, structure
+    # survey (families/scenario_w3.py)
+    "sstat.count_interval_alt1": SW3.count_interval_alt1,
+    "sstat.count_claim_alt2": SW3.count_claim_alt2,
+    "sstat.scale_two_way_alt2": SW3.scale_two_way_alt2,
+    # meeting 2026-12-07 task 5: corrected siblings, served in place of their
+    # parents (families/fixes_t5.py; satbank.serving.REPLACED)
+    "sstat.scale_two_way_alt3": T5F.scale_two_way_alt3,
 }
 
 TOPIC = Topic(

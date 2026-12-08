@@ -60,7 +60,8 @@ def degree_radian(rng: random.Random, seed: int, *, mode=None, deg=None, num=Non
         ]
         if ask == "coefficient":
             stem = rng.choice([
-                f"The number of radians in a {deg}-degree angle can be written as api, where "
+                f"The number of radians in {'an' if str(deg)[0] == '8' or deg in (11, 18) else 'a'} "
+                f"{deg}-degree angle can be written as api, where "
                 f"a is a constant. What is the value of a ?",
                 f"An angle measures {deg} degrees. Its measure in radians can be written as "
                 f"api, where a is a constant. What is the value of a ?",
@@ -222,11 +223,11 @@ def coterminal(rng: random.Random, seed: int, *, spot=None, radius=None, k=None,
         if lands == (spot + 2) % 4:
             continue                    # that measure would also reach the far point
         if lands == spot % 4:
-            why = (f"an even multiple of π is a whole number of full turns, which ends "
-                   f"back at {f}")
+            why = (f"counted only whole turns, which end back at {f}, and left out the half "
+                   f"turn to {h}")
         else:
-            why = (f"a half-integer multiple of π stops a quarter turn away, at "
-                   f"{_at(lands, radius)}")
+            why = (f"placed {h} a quarter turn from {f}, at {_at(lands, radius)}, instead of "
+                   f"at the far end of the diameter")
         mistakes.append(Mis(why, E(c, 1)))
 
     axis = "y" if spot % 2 == 0 else "x"
@@ -299,9 +300,11 @@ def exact_trig(rng: random.Random, seed: int, *, fn=None, num=None, den=None,
     other = _sin(deg) if fn == "cos" else _cos(deg)
     sign = E(1) if key.coef > 0 else E(-1)
     partner = sign * (HALF_ROOT2 if key.rad == 3 else HALF_ROOT3)
+    true_ref = 45 if key.rad == 2 else (60 if fn == "sin" else 30)
+    used_ref = 45 if key.rad == 3 else (60 if fn == "sin" else 30)
     mistakes = [
-        Mis("used the 45-degree reference value" if key.rad == 3 else
-            "used the 30-degree reference value", partner),
+        Mis(f"used the {used_ref}-degree reference value instead of the {true_ref}-degree one",
+            partner),
         Mis(f"gave the {'sine' if fn == 'cos' else 'cosine'} of the angle instead", other),
         Mis("dropped the 2 in the denominator of the reference value", key * E(2)),
         Mis("subtracted the wrong number of full turns and landed on 0 radians",

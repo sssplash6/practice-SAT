@@ -183,8 +183,11 @@ def similar_area(rng: random.Random, seed: int, *, direction=None, shape=None,
         P = {"kind": "similar_area", "mode": "ratio_from_sides", "k": float(k)}
         pool = {
             "linear": Mis("gave the length ratio instead of the area ratio", E(k)),
-            "double": Mis("doubled the length ratio", E(2 * k)),
-            "half": Mis("halved the length ratio", E(Fraction(k, 2))),
+            "double": Mis("doubled the length ratio instead of squaring it", E(2 * k)),
+            # k/2 is √k only when k = 4; otherwise it is a halving where a squaring belongs
+            "half": Mis("took the square root of the length ratio instead of squaring it"
+                        if k == 4 else "divided the length ratio by 2 instead of squaring it",
+                        E(Fraction(k, 2))),
             "cube": Mis("cubed the ratio as if it were a volume", E(k ** 3)),
         }
         rationale = f"Area ratio is the square of the length ratio: {k}² = {key.plain()}."
@@ -265,9 +268,12 @@ def solid_scaling(rng: random.Random, seed: int, *, mode=None, fmt="mcq",
     pool = {
         "swapped": Mis(f"swapped the factors ({b}² × {a} = {b*b*a}, not {mult})",
                        f"R = {b}r and H = {a}h"),
-        "square_height": Mis("squared the height factor instead of the radius factor",
+        # R × H = {b} × {a*a} = mult only when nothing is squared (task 5 name)
+        "square_height": Mis(f"matched R × H to {mult:,} without squaring the radius factor "
+                             f"({b} × {a*a} = {mult:,}, but {b}² × {a*a} = {b*b*a*a:,})",
                              f"R = {b}r and H = {a*a}h"),
-        "square_both": Mis("put the squared factor on the radius as well",
+        "square_both": Mis(f"put {a}² = {a*a} on the radius, which the volume squares again "
+                           f"({a*a}² × {b} = {a**4*b:,}, not {mult:,})",
                            f"R = {a*a}r and H = {b}h"),
     }
     choices, reasons, letter = assemble_text(key_text, pick(pool, wrongs), rng)

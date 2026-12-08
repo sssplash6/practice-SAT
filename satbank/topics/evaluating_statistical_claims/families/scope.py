@@ -93,8 +93,11 @@ def _why(sc, cand: dict, frame: dict, generalizes: bool) -> str:
                 f"at random earns the population they were drawn from")
     spec = cand["spec"]
     if not generalizes:
+        # every population is out of reach here, so the name says which one
+        # this option reaches for
         return ("read a sample that was not selected at random as if it had been, "
-                "and generalized from it")
+                "and generalized from it to " + cand["text"][0].lower()
+                + cand["text"][1:])
     if within(sc, spec, frame):
         return ("named a population the sample can speak for, but not the largest "
                 "one it can speak for")
@@ -103,10 +106,13 @@ def _why(sc, cand: dict, frame: dict, generalizes: bool) -> str:
              and descends(d, cf[d.name], cs[d.name])]
     apart = [d for d in sc.dims if cs[d.name] != cf[d.name]
              and not descends(d, cf[d.name], cs[d.name])]
+    place = any(d.slot == "place" for d in wider)
+    if apart and place:
+        return ("applied the result to a group the sample was never drawn from, "
+                "in a wider place than the one sampled")
     if apart:
         return ("applied the result to a group the sample was never drawn from, "
                 "rather than to the group it was drawn from")
-    place = any(d.slot == "place" for d in wider)
     trait = any(d.slot != "place" for d in wider)
     if place and trait:
         return ("generalized past the sampling frame twice over, to a wider group in "

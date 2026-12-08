@@ -37,7 +37,17 @@ from .families import claims as C
 from .families import conclude as K
 from .families import method as M
 from .families import scope as G
+from .families import quality_easy as QE
 from .families import supply as U
+from .families import supply_alt as UA
+from .families import table_alt as TA
+from .families import generalize_med as GM
+from .families import inference_med as IM
+from .families import mean_claims as MC
+from .families import table_wide as TW
+from .families import supply_method_alt2 as UM
+from .families import quality_easy_alt as QA
+from .families import scenario as SC
 from .sources import ALL, EXCLUDED
 
 TEMPLATES = {
@@ -49,6 +59,33 @@ TEMPLATES = {
     "esc.inference": C.inference,
     "esc.sample_quality": M.sample_quality,
     "esc.conclusion": K.conclusion,
+    # wave m1: new wording (alt) and the easy tier (easy)
+    "esc.study_conclusion_supply_alt1": UA.study_conclusion_alt,
+    "esc.sampling_method_supply_alt1": UA.sampling_method_alt,
+    "esc.generalize_table_alt1": TA.generalize_table_alt,
+    "esc.sample_quality_easy1": QE.sample_quality_easy1,
+    "esc.sample_quality_easy2": QE.sample_quality_easy2,
+    # wave m2: the medium tier (items 2.1, 2.2, 2.3)
+    "esc.generalize_med1": GM.generalize_med1,
+    "esc.inference_med1": IM.inference_med1,
+    "esc.mean_claims": MC.mean_claims,
+    # meeting 2026-12-07 task 5: corrected siblings that replace a parent in
+    # serving (satbank/serving.py REPLACED); the parents still generate by seed
+    "esc.generalize_table_alt2": TW.generalize_table_wide,
+    "esc.generalize_table_alt3": TW.generalize_table_wide_alt,
+    "esc.sampling_method_supply_alt2": UM.sampling_method_alt2,
+    "esc.sample_quality_easy1_alt1": QA.sample_quality_easy1_alt1,
+    "esc.sample_quality_easy2_alt1": QA.sample_quality_easy2_alt1,
+    # meeting 2026-12-07 task 3 (group T7): scenario siblings that serve in a
+    # parent's place part of the time (satbank.serving.VARIANTS); situations
+    # from satbank/scenarios, structure survey (families/scenario.py)
+    "esc.inference_alt1": SC.inference_alt1,
+    "esc.inference_med1_alt1": SC.inference_med1_alt1,
+    "esc.sample_quality_alt1": SC.sample_quality_alt1,
+    "esc.sampling_method_supply_alt3": SC.sampling_method_alt3,
+    "esc.generalize_alt1": SC.generalize_alt1,
+    "esc.must_be_true_alt1": SC.must_be_true_alt1,
+    "esc.sample_quality_easy1_alt2": SC.sample_quality_easy1_alt2,
 }
 
 TOPIC = Topic(

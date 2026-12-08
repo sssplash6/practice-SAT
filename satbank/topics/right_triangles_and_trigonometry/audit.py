@@ -324,6 +324,160 @@ def parallel_similar(p: dict) -> float:
             "de": ce - cd}[p["ask"]]
 
 
+# ============================== math wave m1: the Bluebook practice-test kinds
+
+def right_area(p: dict) -> float:
+    m = p["m"]
+    sides = sorted([p["k1"] * math.sqrt(m), p["k2"] * math.sqrt(m),
+                    math.sqrt((p["k1"] ** 2 + p["k2"] ** 2) * m)])
+    if not close(sides[0] ** 2 + sides[1] ** 2, sides[2] ** 2):
+        raise AuditError("the three sides are not a right triangle")
+    return sides[0] * sides[1] / 2.0
+
+
+TRIG = {"sin": math.sin, "cos": math.cos, "tan": math.tan}
+
+
+def special_ratio(p: dict) -> float:
+    if p["value"] <= 0:
+        raise AuditError("a side has positive length")
+    deg = p["alpha"] if p["ask_at"] == "q" else 90 - p["alpha"]
+    return TRIG[p["fn"]](math.radians(deg))
+
+
+def scaled_hypotenuse(p: dict) -> float:
+    r = math.sqrt(p["n"])
+    return math.hypot(p["a"] * r, p["b"] * r)
+
+
+def hypotenuse_radicand(p: dict) -> float:
+    return (math.hypot(p["a"], p["b"]) / p["g"]) ** 2
+
+
+def cofunction_expression(p: dict) -> str:
+    """The all-cosine spelling, accepted only once it is shown to be equal."""
+    a = p["a"]
+    b = 90 - a
+    r = math.radians
+    target = math.sin(r(a)) * math.cos(r(b)) + math.cos(r(a)) * math.sin(r(b))
+    if not close(math.cos(r(b)) ** 2 + math.cos(r(a)) ** 2, target):
+        raise AuditError("the cosine form is not equal to the expression")
+    return f"(cos {b}°)^2 + (cos {a}°)^2"
+
+
+def ratio_perimeter(p: dict) -> float:
+    r = p["num"] / p["den"]
+    th = {"tan": math.atan, "sin": math.asin, "cos": math.acos}[p["fn"]](r)
+    if p["given"] == "opp":
+        opp = p["length"]
+        adj, hyp = opp / math.tan(th), opp / math.sin(th)
+    else:
+        adj = p["length"]
+        opp, hyp = adj * math.tan(th), adj / math.cos(th)
+    return opp + adj + hyp
+
+
+def equilateral_radical(p: dict) -> float:
+    s = p["perimeter"] / 3.0
+    h = s * math.sqrt(3.0) / 2.0
+    measure = {"height": h, "circumradius": 2.0 * h / 3.0, "inradius": h / 3.0}[p["ask"]]
+    return measure / math.sqrt(3.0)
+
+
+def letters_expression(p: dict) -> str:
+    if p["mode"] == "hyp":
+        return f"sqrt({p['a']}^2 + {p['other']}^2)"
+    if p["other"] <= p["a"]:
+        raise AuditError("the hypotenuse is the longest side")
+    return f"sqrt({p['other']}^2 - {p['a']}^2)"
+
+
+def decimal_leg(p: dict) -> float:
+    h, leg = float(F(p["hyp"])), float(F(p["leg"]))
+    if h <= leg:
+        raise AuditError("the hypotenuse is the longest side")
+    return math.sqrt(h * h - leg * leg)
+
+
+def complement_value(p: dict) -> float:
+    v = float(F(p["given"][0])) * math.sqrt(p["given"][1])
+    if not 0 < v < 1:
+        raise AuditError("a sine or cosine of an acute angle is between 0 and 1")
+    r = math.asin(v) if p["given_fn"] == "sin" else math.acos(v)
+    return TRIG[p["ask_fn"]](math.pi / 2.0 - r)
+
+
+def side_expression(p: dict) -> str:
+    """Found by matching: the one form that gives the asked side at two angles."""
+    v, at = p["value"], p["at"]
+
+    def length(th):
+        sides = {"opp": math.sin(th), "adj": math.cos(th), "hyp": 1.0}
+        return v * sides[p["ask"]] / sides[p["given"]]
+    found = []
+    for fn in ("sin", "cos", "tan"):
+        for op in ("mul", "div"):
+            ok = all(close(v * TRIG[fn](th) if op == "mul" else v / TRIG[fn](th),
+                           length(th)) for th in (0.4, 1.1))
+            if ok:
+                found.append(f"{v} {fn} {at}" if op == "mul" else f"{v}/{fn} {at}")
+    if len(found) != 1:
+        raise AuditError(f"{len(found)} forms give the asked side")
+    return found[0]
+
+
+def altitude_tangent(p: dict) -> float:
+    """On coordinates: W at the origin, X above it, the known vertex to its left."""
+    X, K = (0.0, float(p["alt"])), (-float(p["foot"]), 0.0)
+    O = (p["alt"] ** 2 / p["foot"], 0.0)        # where XO is perpendicular to XK
+    dot = (K[0] - X[0]) * (O[0] - X[0]) + (K[1] - X[1]) * (O[1] - X[1])
+    if abs(dot) > 1e-9 * p["alt"] ** 2:
+        raise AuditError("the angle at X is not right")
+    V = K if p["at_known"] else O
+    adj = math.dist(V, X)
+    hyp = math.dist(K, O)
+    opp = math.dist(X, O if p["at_known"] else K)
+    return {"sin": opp / hyp, "cos": adj / hyp, "tan": opp / adj}[p["fn"]]
+
+
+# ==================================================== math wave m2: the medium tier
+
+def cofunction_med(p: dict) -> float:
+    """Root-found: the x at which sin of the stated angle meets cos of (mx + b).
+
+    The two acute angles are found where sin(g) - cos(mx + b) changes sign,
+    with mx + b kept between 0 and 90, rather than by subtracting from 90.
+    """
+    g, m, b = p["g"], p["m"], p["b"]
+    if not 0 < g < 90 or m <= 0:
+        raise AuditError("the stated angle is not acute")
+    lo, hi = (0 - b) / m, (90 - b) / m            # where mx + b runs over (0, 90)
+    f = lambda x: math.sin(math.radians(g)) - math.cos(math.radians(m * x + b))
+    if f(lo) * f(hi) > 0:
+        raise AuditError("no acute angle satisfies the equation")
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if (f(lo) < 0) == (f(mid) < 0):
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def equilateral_med(p: dict) -> float:
+    """On coordinates: base from (0, 0) to (s, 0), apex where both sides are s."""
+    if p["ask"] == "side":
+        s = p["height"] / math.sin(math.radians(60))
+        return s / math.sqrt(3.0)
+    s = float(p["side"])
+    apex = (s / 2.0, math.sqrt(s * s - (s / 2.0) ** 2))
+    if not close(math.dist(apex, (0.0, 0.0)), s):
+        raise AuditError("the triangle is not equilateral")
+    height = apex[1]
+    measure = height if p["ask"] == "height" else 0.5 * s * height
+    return measure / math.sqrt(3.0)
+
+
 AUDITS = {
     "rtt_supply_hyp": supply_hyp,
     "rtt_supply_leg": supply_leg,
@@ -347,4 +501,43 @@ AUDITS = {
     "rtt_altitude_special": altitude_special,
     "rtt_nested_similar": nested_similar,
     "rtt_parallel_similar": parallel_similar,
+    # math wave m1: the siblings state the same mathematics in the same params,
+    # so each new kind is re-derived by the solver written for its parent
+    "rtt_hyp_story": supply_hyp,
+    "rtt_leg_story": supply_leg,
+    "rtt_sine_story": supply_sine,
+    "rtt_rect_story": rectangle_diagonal,
+    "rtt_logo_story": equilateral_logo,
+    "rtt_special_easy": special_triangle,
+    "rtt_trig_easy": trig_ratio,
+    "rtt_similar_easy": similar_ratio,
+    # the Bluebook practice-test kinds
+    "rtt_right_area": right_area,
+    "rtt_special_ratio": special_ratio,
+    "rtt_scaled_hypotenuse": scaled_hypotenuse,
+    "rtt_hypotenuse_radicand": hypotenuse_radicand,
+    "rtt_cofunction_expression": cofunction_expression,
+    "rtt_ratio_perimeter": ratio_perimeter,
+    "rtt_equilateral_radical": equilateral_radical,
+    "rtt_letters_expression": letters_expression,
+    "rtt_decimal_leg": decimal_leg,
+    "rtt_complement_value": complement_value,
+    "rtt_side_expression": side_expression,
+    "rtt_altitude_tangent": altitude_tangent,
+    # math wave m2: the story sibling states the same triangle in the same params
+    "rtt_cofunction_med": cofunction_med,
+    "rtt_equilateral_med": equilateral_med,
+    "rtt_ratio_story": ratio_to_side,
+    # meeting 2026-12-07 task 5: the corrected siblings state their parents'
+    # mathematics in their parents' params, so each is re-derived the same way
+    "rtt_rectangle_t5": rectangle_diagonal,
+    "rtt_logo_t5": equilateral_logo,
+    "rtt_special_t5": special_triangle,
+    "rtt_special_easy_t5": special_triangle,
+    "rtt_complement_value_t5": complement_value,
+    "rtt_ratio_perimeter_t5": ratio_perimeter,
+    "rtt_scaled_hypotenuse_t5": scaled_hypotenuse,
+    "rtt_cofunction_angles_t5": cofunction_angles,
+    "rtt_trig_ratio_t5": trig_ratio,
+    "rtt_trig_easy_t5": trig_ratio,
 }

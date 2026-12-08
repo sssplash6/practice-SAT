@@ -19,6 +19,9 @@ from __future__ import annotations
 import re
 
 from ...audit import AuditError
+from .families.generalize_med import GEN_MED
+from .families.table_alt import TABLES_ALT
+from .families.table_wide import TABLES_ALT_WIDE, TABLES_WIDE
 from .world import SCOPES, TABLES
 
 __all__ = ["AUDITS"]
@@ -43,10 +46,52 @@ def supply_method(p: dict) -> str:
     raise AuditError("none of the methods covers the target population")
 
 
+def _supply_conclusion_alt1(p: dict) -> str:
+    """Read each printed conclusion as two claims, a cause and a reach, and keep
+    the one whose claims match the design: random assignment earns the cause,
+    random selection earns the population."""
+    hits = []
+    for text in p["texts"]:
+        if p["pop"] not in text:
+            raise AuditError(f"{text!r} names no population of this study")
+        cause = ("may have caused" in text, "causation" in text and "not supported" in text
+                 or text.startswith("Neither causation"))
+        reach = ("may apply to" in text,
+                 text.startswith("Neither") or "but generalizing to" in text)
+        if cause[0] == cause[1] or reach[0] == reach[1]:
+            raise AuditError(f"{text!r} does not make one claim of each kind")
+        if cause[0] == bool(p["assigned"]) and reach[0] == bool(p["selected"]):
+            hits.append(text)
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} of the conclusions fit the design")
+    return hits[0]
+
+
+def _supply_method_alt1(p: dict) -> str:
+    """A method is unbiased when it draws at random either from a list of the
+    whole population, or from every part of it in proportion to the part's
+    size. Equal counts from parts of different sizes, one part alone, whoever
+    replies and whoever is at hand are all biased."""
+    if len(p["methods"]) != 4:
+        raise AuditError("four sampling methods are required")
+    good = []
+    for text in p["texts"]:
+        at_random = text.startswith("Randomly select")
+        whole = text.endswith(f"from {p['whole']}.")
+        parts = " from each " in text
+        if at_random and ((whole and not parts) or (parts and "in proportion to" in text)):
+            good.append(text)
+    if len(good) != 1:
+        raise AuditError(f"{len(good)} of the methods are unbiased")
+    return good[0]
+
+
 # ------------------------------------------------------- reading a population
 
 def _worlds(name: str):
-    return SCOPES.get(name) or TABLES[name]
+    return (SCOPES.get(name) or TABLES.get(name) or TABLES_ALT.get(name)
+            or TABLES_WIDE.get(name) or TABLES_ALT_WIDE.get(name)
+            or GEN_MED[name])
 
 
 def _up(dim, value: str) -> list[str]:
@@ -270,6 +315,28 @@ def _sample_quality(p) -> str:
     return hits[0]
 
 
+def _sample_quality_remedy(p) -> str:
+    """The same rule for the corrected easy siblings, which also print a random
+    draw from the group that was already asked. "Selected at random from F" is
+    a remedy only when F is the population the question is about."""
+    sound = p["method"] == "random"
+    remedy = "The survey sample should have been selected at random from "
+    hits = []
+    for text in p["statements"]:
+        kind = next((k for k, rx in METHOD_SAYS if rx.match(text)), None)
+        if kind is None:
+            continue
+        if kind == "random_remedy" and text[len(remedy):] != p["pop_all"] + ".":
+            continue                        # a random draw from the wrong group
+        if (kind == "not_flawed") == sound:
+            hits.append(text)
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} of the four statements hold of this method")
+    if hits[0] not in p["texts"]:
+        raise AuditError("the statement that holds was not printed as an option")
+    return hits[0]
+
+
 # ------------------------------------------------- association against cause
 
 CAUSE = re.compile(r"^The (?P<t>.+) causes an increase in (?P<o>.+) for "
@@ -300,6 +367,175 @@ def _conclusion(p) -> str:
     return top[0][2]
 
 
+# ------------------------------------------- wave m2: the medium tier
+
+def _inference_med1(p) -> str:
+    """The parent's rule, from a count: the majority is whichever response more
+    than half of the sample gave, and only "most" of the sampled group may be
+    said to give it."""
+    n, k = int(p["n"]), int(p["k"])
+    if not 0 < k < n or 2 * k == n:
+        raise AuditError("the reported count does not settle a majority")
+    reported = p["verbs"][int(p["said"])]
+    other = p["verbs"][1 - int(p["said"])]
+    major = reported if 2 * k > n else other
+    hits = []
+    for text in p["texts"]:
+        m = MOST.match(text)
+        if not (m or ATLEAST.match(text) or EVERY.match(text)):
+            raise AuditError(f"{text!r} is not an inference this reader knows")
+        if m and m.group("pop") == p["frame"] and m.group("verb") == major:
+            hits.append(text)
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} of the four inferences are licensed")
+    return hits[0]
+
+
+MEAN_FALSE = (re.compile(r"^The mean .* for all\b"), re.compile(r"^If another\b"),
+              re.compile(r"^If [\d,]+ .* from (a|the harvest at a) different\b"),
+              re.compile(r"^Each of the\b"))
+MEAN_SAME = re.compile(r"^The mean .* for the (?P<n>[\d,]+) \w+ in the sample is "
+                       r"(?P<m>[\d,]+(?:\.\d)?)\.$")
+MEAN_SOME = re.compile(r"^At least one of the (?P<n>[\d,]+) \w+ in the sample \D*?"
+                       r"(?P<m>\d[\d,]*(?:\.\d)?) \D*\b(or more|or longer)\b")
+MEAN_EST = re.compile(r"^The sample’s mean is an estimate of the mean .* for all\b"
+                      r"(?!.*\bdifferent\b)")
+MEAN_TOTAL = re.compile(r"^Together, the (?P<n>[\d,]+) \w+ in the sample \D*?"
+                        r"(?P<t>\d[\d,]*(?:\.\d)?) \D*\.$")
+
+
+def _mean_claims(p) -> str:
+    """One sample's mean estimates the population's and fixes nothing else; it
+    says nothing about any one unit, some unit is at or above it, and the total
+    is the mean times the count."""
+    from fractions import Fraction
+    n, mean = int(p["n"]), Fraction(int(p["m10"]), 10)
+
+    def num(s: str) -> Fraction:
+        return Fraction(s.replace(",", ""))
+
+    truth = []
+    for i, line in enumerate(p["lines"]):
+        if any(rx.match(line) for rx in MEAN_FALSE):
+            holds = False
+        elif MEAN_EST.match(line):
+            holds = True        # a random sample's mean estimates its population's
+        elif MEAN_SAME.match(line):
+            g = MEAN_SAME.match(line)
+            holds = int(num(g["n"])) == n and num(g["m"]) == mean
+        elif MEAN_SOME.match(line):
+            g = MEAN_SOME.match(line)
+            holds = int(num(g["n"])) == n and num(g["m"]) <= mean
+        elif MEAN_TOTAL.match(line):
+            g = MEAN_TOTAL.match(line)
+            holds = int(num(g["n"])) == n and num(g["t"]) == n * mean
+        else:
+            raise AuditError(f"no rule for the statement {line!r}")
+        if holds:
+            truth.append(i)
+    want = _label(tuple(truth), len(p["lines"]))
+    if want not in p["texts"]:
+        raise AuditError(f"the printed options do not offer {want!r}")
+    return want
+
+
+
+# --------------------------------------- meeting 2026-12-07 task 3 (scenarios)
+
+def _inference_alt1(p) -> str:
+    """The parent's rule, worded for one named population: the sample was drawn
+    at random from the N units the stem names, so only a claim about those N is
+    licensed, only in the direction the majority of the sample went, and only as
+    strong as "most" (or "fewer than half")."""
+    pct = int(p["p"])
+    if 35 < pct < 65:
+        raise AuditError("a percentage this close to half supports no 'most' claim")
+    return _infer_one(p, pct)
+
+
+def _infer_one(p, pct: int) -> str:
+    frame = "the {:,} {}".format(int(p["N"]), p["many"])
+    tail = f" {p['trait']}."
+    hits = []
+    for text in p["texts"]:
+        if not text.endswith(tail):
+            raise AuditError(f"{text!r} is not about the reported trait")
+        head = text[:-len(tail)]
+        m = re.match(r"^(Most of|Fewer than half of|At least \d+% of|At most \d+% of|All of|None of) "
+                     r"(.+)$", head)
+        if not m:
+            raise AuditError(f"{text!r} is not an inference this reader knows")
+        if m.group(2) != frame:
+            raise AuditError(f"{text!r} names a group the sample was not drawn from")
+        if (m.group(1) == "Most of" and pct > 50) or (m.group(1) == "Fewer than half of" and pct < 50):
+            hits.append(text)
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} of the four inferences are licensed")
+    return hits[0]
+
+
+def _generalize_alt1(p) -> str:
+    """A random sample from one age group reaches that age group; volunteers
+    reach only the people who answered. Each printed option is read for the
+    group it names: the sample, one age group, or the whole population."""
+    random_ = p["method"] == "random"
+    want_group = f"the {p['end']} age group"
+    hits = []
+    for text in p["texts"]:
+        if text.endswith(" who answered"):
+            names = "sample"
+        elif text.endswith(" age group"):
+            names = "frame" if text.endswith(want_group) else "other"
+        elif text.startswith("All of the {:,} ".format(int(p["N"]))):
+            names = "whole"
+        else:
+            raise AuditError(f"{text!r} names no group this study has")
+        if names == ("frame" if random_ else "sample"):
+            hits.append(text)
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} of the groups are the largest the study reaches")
+    return hits[0]
+
+
+def _inference_med1_alt1(p) -> str:
+    """The same rule, with the sample's percent worked out from its count."""
+    pct = 100 * int(p["k"]) / int(p["n"])
+    if pct != int(pct):
+        raise AuditError("the count is not a whole percent of the sample")
+    if 35 < pct < 65:
+        raise AuditError("a count this close to half supports no 'most' claim")
+    return _infer_one(p, int(pct))
+
+
+_MBT_ANY = re.compile(r"^In any other random sample\b")
+_MBT_HALF = re.compile(r"^More than half of the ([\d,]+) .+ in the sample\b")
+_MBT_SAMPLE = re.compile(r"^Of the ([\d,]+) .+? in the sample, ([\d,]+)(%?) ")
+
+
+def _must_be_true_alt1(p) -> str:
+    """The parent's rule on the scenario wording: a statement about all the
+    population, or about any other sample, need not hold; a statement about the
+    sample is arithmetic on the printed n and p."""
+    n, pct = int(p["n"]), int(p["p"])
+    truth = []
+    for i, line in enumerate(p["lines"]):
+        if OF_ALL.match(line) or _MBT_ANY.match(line):
+            holds = False
+        elif _MBT_HALF.match(line):
+            holds = 2 * pct > 100
+        else:
+            m = _MBT_SAMPLE.match(line)
+            if not m or int(m.group(1).replace(",", "")) != n:
+                raise AuditError(f"no rule for the statement {line!r}")
+            v = int(m.group(2).replace(",", ""))
+            holds = v == pct if m.group(3) else v * 100 == pct * n
+        if holds:
+            truth.append(i)
+    want = _label(tuple(truth), len(p["lines"]))
+    if want not in p["texts"]:
+        raise AuditError(f"the printed options do not offer {want!r}")
+    return want
+
 AUDITS = {
     "esc_supply_conclusion": supply_conclusion,
     "esc_supply_method": supply_method,
@@ -309,4 +545,29 @@ AUDITS = {
     "esc.inference": _inference,
     "esc.sample_quality": _sample_quality,
     "esc.conclusion": _conclusion,
+    "esc_supply_conclusion_alt1": _supply_conclusion_alt1,
+    "esc_supply_method_alt1": _supply_method_alt1,
+    "esc.generalize_table_alt1": _scope,
+    "esc.sample_quality_easy1": _sample_quality,
+    "esc.sample_quality_easy2": _sample_quality,
+    "esc.generalize_med1": _scope,
+    "esc.inference_med1": _inference_med1,
+    "esc.mean_claims": _mean_claims,
+    "esc.generalize_table_alt2": _scope,
+    "esc.generalize_table_alt3": _scope,
+    # the same rule: a random draw from the list of everyone, or from every part
+    # in proportion to its size; a quota filled by whoever is at hand is not one
+    "esc_supply_method_alt2": _supply_method_alt1,
+    "esc.sample_quality_easy1_alt1": _sample_quality_remedy,
+    "esc.sample_quality_easy2_alt1": _sample_quality_remedy,
+    # meeting 2026-12-07 task 3: scenario siblings. sample_quality and the
+    # sampling method keep their parents' rule and statements, so the parents'
+    # solvers re-derive them from the printed statements in params
+    "esc.inference_alt1": _inference_alt1,
+    "esc.inference_med1_alt1": _inference_med1_alt1,
+    "esc.sample_quality_alt1": _sample_quality,
+    "esc_supply_method_alt3": _supply_method_alt1,
+    "esc.generalize_alt1": _generalize_alt1,
+    "esc.must_be_true_alt1": _must_be_true_alt1,
+    "esc.sample_quality_easy1_alt2": _sample_quality_remedy,
 }

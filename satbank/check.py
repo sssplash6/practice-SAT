@@ -180,7 +180,10 @@ def _acceptance(topic: Topic, key: dict, tr: dict) -> Result:
             continue
         want = official_answers(rec, k["answer"])
         got = engine_answer(item)
-        if any(_same(got, w) for w in want):
+        # a grid-in may key several values ("7, 8, 13"), as CB's own keys do: each must be official
+        gots = [g.strip() for g in re.split(r",\s+", got) if g.strip()] if item.fmt == "spr" else [got]
+        if any(_same(got, w) for w in want) or (
+                len(gots) > 1 and all(any(_same(g, w) for w in want) for g in gots)):
             ok += 1
         else:
             detail.append(f"{s.id} ({k['cb_id']}): official {'/'.join(want)!r}, engine {got!r}")
@@ -333,6 +336,8 @@ _PLACEHOLDER = re.compile(r"\{\s*\}|\{[^}]*[!:][^}]*\}|\{\s*[A-Za-z_]\w*\s*\}"
 # degree symbol when entering your answer.)" -- so the sentence that ends the
 # stem may be the one inside the brackets.
 _ENDS_SENTENCE = re.compile(r"[?.:]\s*\)?\s*$")
+# CB prints "...must be true? I. c < 0 II. a ≥ 1": a question followed by a Roman-numeral statement list
+_ROMAN_LIST = re.compile(r"\?\s+I\.\s+\S.*\sII\.\s+\S[^?]*$")
 
 
 def _prose(item, name: str, seed: int) -> list[str]:
@@ -342,7 +347,7 @@ def _prose(item, name: str, seed: int) -> list[str]:
         out.append(f"{name} seed {seed}: stem has an unrendered placeholder: {text[:90]!r}")
     if "  " in text:
         out.append(f"{name} seed {seed}: doubled space in the stem")
-    if not _ENDS_SENTENCE.search(text):
+    if not _ENDS_SENTENCE.search(text) and not _ROMAN_LIST.search(text):
         out.append(f"{name} seed {seed}: stem does not end a sentence: {text[-40:]!r}")
     if item.fmt == "mcq":
         for c in item.choices:

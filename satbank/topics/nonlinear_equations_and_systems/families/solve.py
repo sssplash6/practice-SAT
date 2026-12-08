@@ -583,11 +583,15 @@ def quadratic_formula(rng: random.Random, seed: int, *, a=None, b=None, c=None,
         pool = {
             "b_as_a": Mis("used the coefficient of x² where the formula wants the "
                           "coefficient of x", _formula(-a, b * b, -4 * a * c, 2 * a)),
-            "disc_sign": Mis("subtracted four times the product of the outer "
-                             "coefficients when the formula adds it",
+            "disc_sign": Mis("changed the sign of the −4ac term under the radical"
+                             if a * a == b * b else
+                             "squared the coefficient of x² instead of the "
+                             "coefficient of x under the radical, and changed the "
+                             "sign of the −4ac term",
                              _formula(-b, a * a, 4 * a * c, 2 * a)),
-            "both": Mis("used the wrong coefficient in front and got the sign of "
-                        "the discriminant wrong as well",
+            "both": Mis("used the coefficient of x² in place of the coefficient of "
+                        "x, both in front and under the radical, and changed the "
+                        "sign of the −4ac term",
                         _formula(-a, a * a, 4 * a * c, 2 * a)),
             "denominator": Mis("divided by the coefficient of x² instead of twice it",
                                _formula(-b, b * b, -4 * a * c, a)),
@@ -1136,7 +1140,9 @@ def rational_linear(rng: random.Random, seed: int, *, p=None, a=None, b=None,
           f"{num(r)} + {num(-m)}/{paren(den)}"
     stem = displayed(eq(lhs, rhs), ASKS[ask])
     pool = {
-        "drop_bracket": Mis("multiplied only the first term by the denominator",
+        # (rb − m − a)/(p − r) solves px + a = r(x + b) − m
+        "drop_bracket": Mis("multiplied only the x in the bracket by the number in "
+                            "front of it",
                             (r * b - m - a) / (p - r) if p != r else None),
         "sign_m": Mis("added the second fraction instead of subtracting it",
                       (r * b + m - p * a) / (p - r)),
@@ -1153,11 +1159,6 @@ def rational_linear(rng: random.Random, seed: int, *, p=None, a=None, b=None,
                       (-m - p * a) / p if p else None),
         "negate": Mis("solved for the wrong sign of x", -key),
     }
-    if fmt == "spr":
-        # (rb − m − a)/(p − r) solves px + a = r(x + b) − m
-        pool["drop_bracket"] = Mis("multiplied only the x in the bracket by the "
-                                   "number in front of it",
-                                   pool["drop_bracket"].value)
     P = {"kind": "nleq_rational_linear", "p": _p(p), "a": _p(a), "b": _p(b),
          "r": _p(r), "m": _p(m)}
     rationale = sent(f"Multiplying through by {den} gives "

@@ -235,8 +235,8 @@ def exp_evaluate(rng: random.Random, seed: int, *, a=None, base=None, x0=None,
     pool = {
         "no_coefficient": ("gave the power alone, leaving the coefficient out",
                            base ** int(x0)),
-        "linear": ("multiplied by the base once for each unit of the input instead "
-                   "of raising it to that power", a * base * x0),
+        "linear": ("multiplied the base by the exponent instead of raising the base "
+                   "to that power", a * base * x0),
         "product_power": ("raised the coefficient to the power as well as the base",
                           (a * base) ** int(x0)),
         "times_base": ("multiplied by the base once regardless of the exponent",
@@ -361,8 +361,8 @@ def param_value(rng: random.Random, seed: int, *, K=None, v=None, m=None, name=N
     pool = {
         "stated": ("gave the stated value again", v),
         "no_square": ("did not square the difference", ((m - c) + K) / (2 * c)),
-        "no_shift": ("used the input itself rather than its distance from c",
-                     (m + K) / (2 * c)),
+        "no_shift": ("used the input itself rather than its distance from c, and did "
+                     "not square it", (m + K) / (2 * c)),
         "squared_input": ("squared the input instead of its distance from c",
                           (m ** 2 + K) / (2 * c)),
     }

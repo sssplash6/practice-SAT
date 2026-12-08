@@ -64,6 +64,16 @@ def _art(word: str) -> str:
         else "a"
 
 
+def _art_num(v) -> str:
+    """'a' or 'an' before a printed whole number, by how it is read aloud:
+    an 8,400-square-foot room, an 11,280-square-foot room, a 5,400-square-foot
+    room."""
+    s = str(abs(int(q(v))))
+    if s[0] == "8" or (len(s) % 3 == 2 and s[:2] in ("11", "18")):
+        return "an"
+    return "a"
+
+
 # -------------------------------------------------------------- UNIT RATE
 
 def unit_rate(rng: random.Random, seed: int, *, frame=None, total=None, per=None,
@@ -121,10 +131,10 @@ def unit_rate(rng: random.Random, seed: int, *, frame=None, total=None, per=None
         who, event = ctx or rng.choice(HOSTS)
         per = q(per) if per is not None else q(rng.choice([6, 8, 9, 10, 12, 15]))
         total = q(total) if total is not None else per * q(rng.randrange(40, 900))
-        stem = (f"{who} is planning {event} in a {dec(total, 0)}-square-foot "
-                f"room. If there should be at least {dec(per, 0)} square feet per "
-                f"person, what is the maximum number of people that could attend "
-                f"this {event.split(' ', 1)[1]}?")
+        stem = (f"{who} is planning {event} in {_art_num(total)} "
+                f"{dec(total, 0)}-square-foot room. If there should be at least "
+                f"{dec(per, 0)} square feet per person, what is the maximum number "
+                f"of people that could attend this {event.split(' ', 1)[1]}?")
         order = ["product", "minus", "plus", "rate_itself"]
         one, ones, many = "person", "people", "square feet"
         skill = "a count from a rate"
@@ -185,25 +195,45 @@ def unit_rate(rng: random.Random, seed: int, *, frame=None, total=None, per=None
          "total": float(total), "count": float(count),
          "per": float(per if ask != "rate" else key),
          "vol": float(vol) if vol is not None else 0.0}
+    # The names follow the frame. In the price frame the total is the key, so
+    # "minus" and "plus" print the cost of one unit too few or too many; in the
+    # turbine frame the divisor is the minutes, not a rate.
+    if frame == "turbine":
+        inverted_why = (f"divided the minutes by the {many}, giving minutes for "
+                        f"one {many[:-1]} rather than {many} in one minute")
+        product_why = (f"multiplied the {many} by the minutes where they had to "
+                       "be divided")
+    else:
+        inverted_why = ("divided the two the wrong way round, giving the days for "
+                        "one mile rather than the miles in one day")
+        product_why = "multiplied where the total had to be divided by the rate"
+    if ask == "total":
+        minus_why = (f"multiplied the price by {dec(count - 1, 0)} "
+                     f"{one if count == 2 else ones} instead "
+                     f"of {dec(count, 0)}, one {one} too few")
+        plus_why = (f"multiplied the price by {dec(count + 1, 0)} {ones} instead "
+                    f"of {dec(count, 0)}, one {one} too many")
+    else:
+        minus_why = ("subtracted one given number from the other, treating a rate "
+                     "as a difference")
+        plus_why = "added the two given numbers, treating a rate as a sum"
     pool = {
-        "inverted": ("divided the two the wrong way round, giving the days for "
-                     "one mile rather than the miles in one day", count / total),
+        "inverted": (inverted_why, count / total),
         "per_hour": ("divided by the hours in those days rather than by the days "
                      "themselves", total / (24 * count) if count else None),
-        "minus": ("subtracted one given number from the other, treating a rate "
-                  "as a difference", abs(total - (per if ask != "rate" else count))),
-        "plus": ("added the two given numbers, treating a rate as a sum",
-                 total + (per if ask != "rate" else count)),
-        "product": ("multiplied where the total had to be divided by the rate",
-                    total * (per if ask != "rate" else count)),
+        "minus": (minus_why, abs(total - (per if ask != "rate" else count))),
+        "plus": (plus_why, total + (per if ask != "rate" else count)),
+        "product": (product_why, total * (per if ask != "rate" else count)),
         "rate_itself": ("repeated the rate the item already gave", per),
         "quotient": ("divided the two given numbers instead of multiplying them",
                      (count / per) if ask == "total" and per else None),
         "vol_over_total": ("divided the cubic centimeters by the fluid ounces in "
-                           "the pitcher, two measures that do not divide",
+                           "the pitcher, two measures that do not divide, and "
+                           "rounded to the nearest whole number",
                            snap(vol / total, 1) if vol else None),
-        "vol_floor": ("did that and dropped the fraction rather than counting "
-                      "whole glassfuls", ((vol / total).numerator
+        "vol_floor": ("divided the cubic centimeters by the fluid ounces in the "
+                      "pitcher, two measures that do not divide, and dropped the "
+                      "fraction", ((vol / total).numerator
                                           // (vol / total).denominator) if vol else None),
     }
     mistakes = [(pool[name][0], pool[name][1]) for name in order
@@ -426,8 +456,8 @@ def rate_product(rng: random.Random, seed: int, *, frame=None, first=None,
         mistakes = [
             (f"gave the power capacity itself, never multiplying by the "
              f"{dec(second, 0)} hours it ran for", sig(first, 2)),
-            ("used the capacity of all twenty projects rather than the nine",
-             sig(other, 2)),
+            (f"gave the capacity of all twenty projects, using neither the nine "
+             f"nor the {dec(second, 0)} hours", sig(other, 2)),
             (f"divided by the {dec(second, 0)} hours where the hours multiply",
              sig(first / second, 2)),
             ("multiplied the twenty projects by the hours instead",
@@ -733,8 +763,8 @@ def table_unit_price(rng: random.Random, seed: int, *, amounts=None, costs=None,
         ("gave the ratio the other way round", _ratio_text(r2 / r1)),
         (f"compared the two amounts of {nutrient} and never brought the costs in",
          _ratio_text(a1 / a2)),
-        ("compared the two costs, ignoring how much each food carries",
-         _ratio_text(c2 / c1)),
+        (f"compared the two costs the other way round, {two} to {one}, ignoring "
+         f"how much {nutrient} each food carries", _ratio_text(c2 / c1)),
         ("divided each amount by its cost, the unit rate upside down",
          _ratio_text((a1 / c1) / (a2 / c2))),
     ]
@@ -787,7 +817,8 @@ def exchange_fee(rng: random.Random, seed: int, *, amount=None, rate=None,
          "rate": [rate.numerator, rate.denominator], "fee": float(fee)}
     mistakes = [
         ("converted correctly but never took the fee off", converted),
-        ("moved the decimal point one place in the rate", converted * 10),
+        ("moved the decimal point one place in the rate and never took the fee "
+         "off", converted * 10),
         (f"divided by the {dec(rate, places_needed(rate, 4))} where each "
          f"{single} buys that many dollars and so multiplies",
          (amount / rate) * (1 - fee / 100)),

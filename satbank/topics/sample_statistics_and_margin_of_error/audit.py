@@ -35,11 +35,15 @@ from .families.design import DESIGNS, PLAUSIBLE
 from .families.estimate import FREQ, GROUP, RANGE, SCALE, TWO_WAY
 from .world import (COUNT_SCENES, MEAN_SCENES, PCT_SCENES, SUBGROUP_SCENES,
                     TABLE_SCENES)
+from .world_alt import SUBGROUP_SCENES_ALT, TABLE_SCENES_ALT
 
 __all__ = ["AUDITS"]
 
 ALL_SCENES = {**PCT_SCENES, **MEAN_SCENES, **TABLE_SCENES, **SUBGROUP_SCENES,
               **COUNT_SCENES}
+# the wave m1 siblings' scenes, by key; no key is shared with the above
+ALT_SCENES = {**TABLE_SCENES_ALT, **SUBGROUP_SCENES_ALT}
+assert not set(ALT_SCENES) & set(ALL_SCENES)
 
 
 def supply_percent(p: dict) -> float:
@@ -395,6 +399,201 @@ def _margin_size(p: dict) -> str:
     return hits[0]
 
 
+# ------------------------------------------- the wave m1 siblings' solvers
+#
+# Same mathematics as the parents, so most share a solver. The ones that
+# differ read a value the parent kept in its scenario table out of the params
+# instead, or parse the scenario's own label.
+
+def _sentences_alt(p: dict) -> str:
+    return _one(p, p["texts"], ALT_SCENES[p["scene"]])
+
+
+def _count_claim_alt(p: dict) -> str:
+    right = Q(p["size"]) * Q(p["k"], p["n"])
+    good = []
+    for t in p["texts"]:
+        v = _nums(t)[-1]
+        certain = bool(re.search(r"\bmust\b|\bexactly\b", t, re.I))
+        if not certain and v == right:
+            good.append(t)
+    if len(good) != 1:
+        raise AuditError(f"{len(good)} of the four count sentences hold")
+    return good[0]
+
+
+def _scale_range_alt(p: dict) -> str:
+    vals, width = p["vals"], p["width"]
+    est = Q(sum(vals), len(vals)) * p["T"]
+    hits = []
+    for text in p["choices"]:
+        a, b = (Q(x.replace(",", "")) for x in text.split(" to "))
+        if b - a != width:
+            raise AuditError(f"the range {text!r} is not {width} wide")
+        if a <= est <= b:
+            hits.append(text)
+    if len(hits) != 1:
+        raise AuditError(f"the estimate {float(est)} lies in {len(hits)} of the "
+                         f"printed ranges")
+    return hits[0]
+
+
+def _scale_frequency_alt(p: dict) -> float:
+    f = p["freq"]
+    d = sum(f[i] for i in p["plus"]) - sum(f[i] for i in p["minus"])
+    v = Q(d * p["P"], sum(f))
+    w = v.numerator // v.denominator
+    return float(w + (1 if 2 * (v - w) >= 1 else 0))
+
+
+def _margin_size_alt(p: dict) -> str:
+    ma, mb = Q(p["ma"]), Q(p["mb"])
+    a, b = p["names"]
+    who_re = "|".join(re.escape(x) for x in (a, b))
+    hits = []
+    for text in p["texts"]:
+        m = re.match(rf"^{re.escape(p['label'])} ({who_re}) had a "
+                     rf"(smaller|larger) sample size\.$", text)
+        if not m:
+            continue
+        mine, other = (ma, mb) if m.group(1) == a else (mb, ma)
+        if (m.group(2) == "smaller") == (mine > other):
+            hits.append(text)
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} of the printed reasons hold")
+    return hits[0]
+
+
+# ---------------------------------- the Bluebook new kinds (wave m1, C2)
+
+def _poll_margin(p: dict) -> float:
+    a, b, N = p["a"], p["b"], p["N"]
+    return float(Q((a - b) * N, a + b))
+
+
+_USD = r"\$(\d[\d,]*\.\d\d)"
+
+
+def _cents(text: str) -> Q:
+    return Q(text.replace(",", "")) * 100
+
+
+def _money_claim(text: str):
+    """(modality, value set) for one "It is ..." sentence about a mean price."""
+    m = re.fullmatch(rf"It is either less than {_USD} or greater than {_USD}\.", text)
+    if m:
+        return "plausible", ("outside", _cents(m.group(1)), _cents(m.group(2)))
+    m = re.fullmatch(rf"It is between {_USD} and {_USD}\.", text)
+    if m:
+        return "plausible", ("band", _cents(m.group(1)), _cents(m.group(2)))
+    m = re.fullmatch(rf"It is exactly {_USD}\.", text)
+    if m:
+        return "certain", ("only", _cents(m.group(1)))
+    m = re.fullmatch(rf"It is (less|greater) than {_USD}\.", text)
+    if m:
+        v = _cents(m.group(2))
+        return "plausible", (("band", None, v) if m.group(1) == "less"
+                             else ("band", v, None))
+    raise AuditError(f"unreadable statement {text!r}")
+
+
+def _mean_money(p: dict) -> str:
+    """A random sample with a margin supports exactly the plausible interval."""
+    est, m = Q(p["estimate"]), Q(p["margin"])
+    report = ("band", est - m, est + m)
+    good = []
+    for t in p["texts"]:
+        modality, vs = _money_claim(t)
+        if RANK[modality] <= RANK["plausible"] and _holds(vs, report):
+            good.append(t)
+    if len(good) != 1:
+        raise AuditError(f"{len(good)} of the four printed statements hold: {good}")
+    return good[0]
+
+
+# ---------------------------------- wave m2 D: medium and hard depth
+#
+# Written from the mathematics again: the sample's values are averaged here,
+# the percent is k/n here, and the printed sentences and ranges are read with
+# this file's own patterns. Nothing below imports `families/depth.py`.
+
+def _interpret_mean_med1(p: dict) -> str:
+    """Average the printed values; only the interval about the mean holds."""
+    vals = [Q(v) for v in p["vals"]]
+    mean, m = sum(vals) / len(vals), Q(p["margin"])
+    report = ("band", mean - m, mean + m)
+    subject = p["mean_np"].lower()
+    good = []
+    for t in p["texts"]:
+        if subject not in t.lower():
+            continue                # about individuals, which nothing reports
+        if re.search(r"\bexactly\b|not possible", t):
+            continue                # a sample never gives certainty
+        vs = _vset(t)
+        if vs is not None and _holds(vs, report):
+            good.append(t)
+    if len(good) != 1:
+        raise AuditError(f"{len(good)} of the four printed statements hold: {good}")
+    return good[0]
+
+
+def _supply_lower_med1(p: dict) -> float:
+    return p["N"] * (p["estimate"] - p["margin"]) / 100.0
+
+
+def _count_interval(p: dict) -> str:
+    """k of n as a percent, plus or minus the margin; no population size, so
+    no sentence about a count can hold."""
+    pct, m = Q(100 * p["k"], p["n"]), Q(p["margin"])
+    report = ("band", pct - m, pct + m)
+    good = []
+    for t in p["texts"]:
+        if p["count_np"] in t:
+            continue
+        if re.search(r"\bexactly\b", t):
+            continue
+        vs = _vset(t)
+        if vs is not None and _holds(vs, report):
+            good.append(t)
+    if len(good) != 1:
+        raise AuditError(f"{len(good)} of the four printed statements hold: {good}")
+    return good[0]
+
+
+def _count_interval_hard1(p: dict) -> float:
+    pct, m, N = Q(100 * p["k"], p["n"]), Q(p["margin"]), Q(p["N"])
+    lo, hi = N * (pct - m) / 100, N * (pct + m) / 100
+    hits = [Q(c.replace(",", "")) for c in p["choices"]
+            if lo <= Q(c.replace(",", "")) <= hi]
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} of the printed counts are plausible")
+    return float(hits[0])
+
+
+def _plausible_count_hard1(p: dict) -> str:
+    """The estimate is for the other group: its complement, then scaled."""
+    est, m, N = Q(p["estimate"]), Q(p["margin"]), Q(p["N"])
+    lo, hi = N * (100 - est - m) / 100, N * (100 - est + m) / 100
+    sym = re.escape(p["sym"])
+    hits = []
+    for text in p["texts"]:
+        m1 = re.match(rf"^([\d,]+) < {sym} < ([\d,]+)$", text)
+        if m1:
+            a, b = (Q(x.replace(",", "")) for x in m1.groups())
+            if a <= lo and b >= hi:
+                hits.append(text)
+            continue
+        m2 = re.match(rf"^{sym} ([<>]) ([\d,]+)$", text)
+        if not m2:
+            raise AuditError(f"unreadable option {text!r}")
+        v = Q(m2.group(2).replace(",", ""))
+        if (m2.group(1) == ">" and v <= lo) or (m2.group(1) == "<" and v >= hi):
+            hits.append(text)
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} of the four options hold: {hits}")
+    return hits[0]
+
+
 AUDITS = {
     "sstat_supply_percent": supply_percent,
     "sstat_supply_estimate": supply_estimate,
@@ -411,4 +610,40 @@ AUDITS = {
     "sstat.count_claim": _count_claim,
     "sstat.plausible_count": _plausible_count,
     "sstat.margin_size": _margin_size,
+    "sstat_supply_percent_alt1": supply_percent,
+    "sstat_supply_estimate_alt1": supply_estimate,
+    "sstat_supply_lower_alt1": supply_lower,
+    "sstat.scale_count_alt1": _scale_count,
+    "sstat.scale_group_alt1": _scale_group,
+    "sstat.scale_range_alt1": _scale_range_alt,
+    "sstat.scale_two_way_alt1": _scale_two_way,
+    "sstat.scale_frequency_alt1": _scale_frequency_alt,
+    "sstat.interpret_table_alt1": _sentences_alt,
+    "sstat.subgroup_claim_alt1": _sentences_alt,
+    "sstat.count_claim_alt1": _count_claim_alt,
+    "sstat.margin_size_alt1": _margin_size_alt,
+    "sstat.poll_margin": _poll_margin,
+    "sstat.mean_money": _mean_money,
+    "sstat.interpret_mean_med1": _interpret_mean_med1,
+    "sstat_supply_lower_med1": _supply_lower_med1,
+    "sstat.count_interval": _count_interval,
+    "sstat.count_interval_hard1": _count_interval_hard1,
+    "sstat.plausible_count_hard1": _plausible_count_hard1,
+    # meeting 2026-12-07 task 5: corrected siblings; the mathematics is the
+    # parents', so the parents' solvers re-derive them
+    "sstat.scale_group_alt2": _scale_group,
+    "sstat.poll_margin_alt1": _poll_margin,
+    "sstat.scale_count_alt2": _scale_count,
+    "sstat.scale_count_alt3": _scale_count,
+    # meeting 2026-12-07 task 3: scenario siblings; the parents' mathematics,
+    # so the parents' solvers re-derive them from the numbers in params
+    "sstat_supply_percent_alt2": supply_percent,
+    "sstat_supply_estimate_alt2": supply_estimate,
+    "sstat.scale_count_alt4": _scale_count,
+    # task 3 wave 3 (W3g): the parents' mathematics, re-derived by the parents' solvers
+    "sstat.count_interval_alt1": _count_interval,
+    "sstat.count_claim_alt2": _count_claim_alt,
+    "sstat.scale_two_way_alt2": _scale_two_way,
+    # meeting 2026-12-07 task 5 (families/fixes_t5.py): the parent's params, so the parent's solver
+    "sstat.scale_two_way_alt3": _scale_two_way,
 }

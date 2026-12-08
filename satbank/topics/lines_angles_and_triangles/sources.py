@@ -139,9 +139,11 @@ ALL: list[Source] = [
                                        fmt="spr", flip=True)),
     S("3.2", lambda r: big_chain(r, 0, at_q=48, at_x=86, at_w=85, at_t=162,
                                  fmt="spr")),
-    S("3.3", lambda r: three_lines_triangle(r, 0, p=106, q=23, fmt="spr")),
+    S("3.3", lambda r: three_lines_triangle(r, 0, p=106, q=23, fmt="spr",
+                                             frame="cb")),
     S("3.4", lambda r: vertical_isosceles(r, 0, apex=60, extra=70,
-                                          labels=("M", "N", "Q", "R", "P"))),
+                                          labels=("M", "N", "Q", "R", "P"),
+                                          frame="cb")),
     S("3.5", lambda r: altitude_legs(r, 0, triple=(3, 4, 5),
                                      labels=("M", "N", "P", "Q"),
                                      wrongs=["median", "leg_sq_short",
@@ -150,7 +152,7 @@ ALL: list[Source] = [
       "to no route through a 3-4-5 triangle; 2.5, the median from the right "
       "angle, is matched"),
     S("3.6", lambda r: isosceles_cross(r, 0, labels=("S", "T", "U", "R", "V"),
-                                       s=31, t=114, ask="v",
+                                       s=31, t=114, ask="v", frame="cb",
                                        wrongs=["apex_only", "apex_half",
                                                "base_only"]),
       "unreachable: 72 and 58 straddle 64 by eight and six degrees and answer "

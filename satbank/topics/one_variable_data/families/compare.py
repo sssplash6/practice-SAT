@@ -9,6 +9,7 @@ specific wrong idea about centre or spread, and the reason says which.
 from __future__ import annotations
 
 import random
+from collections import Counter
 from fractions import Fraction as F
 
 from ....exact import E
@@ -35,6 +36,37 @@ def one_two(key_text: str, why: dict, rng: random.Random):
         raise ItemError(f"no reason written for {missing}")
     return assemble_text(key_text, [Mis(why[o], o) for o in ONE_TWO if o != key_text],
                          rng)
+
+
+CLAIMS = {"I only": (True, False), "II only": (False, True), "I and II": (True, True),
+          "Neither I nor II": (False, False)}
+
+
+def _one_two_why(truth: tuple[bool, bool], means_equal: bool,
+                 medians_equal: bool) -> dict:
+    """What a student got wrong to choose each option, from which of the two
+    comparisons (I: the means, II: the medians) the option judges wrongly
+    (meeting 2026-12-07, task 5: the names used to be fixed per option text,
+    which only fit when the key was "I and II")."""
+    def slip(what: str, equal: bool, claimed: bool) -> str:
+        if equal:
+            return (f"treated the two equal {what}s as if one were greater" if claimed
+                    else "")
+        return f"compared the {what}s the wrong way round"
+    why = {}
+    for opt, claim in CLAIMS.items():
+        if claim == truth:
+            continue
+        wrong = [i for i in (0, 1) if claim[i] != truth[i]]
+        parts = [slip(("mean", "median")[i], (means_equal, medians_equal)[i], claim[i])
+                 for i in wrong]
+        if len(wrong) == 2 and not any(p == "" for p in parts) and \
+                not means_equal and not medians_equal:
+            why[opt] = "compared both the means and the medians the wrong way round"
+        else:
+            why[opt] = " and ".join(p for p in parts if p) or \
+                "judged the comparison of the centres wrongly"
+    return why
 
 
 def _text_item(name, skill, difficulty, seed, stem, options, reasons, letter,
@@ -123,17 +155,42 @@ def compare_sets(rng: random.Random, seed: int, *, a=None, b=None, ask=None,
                (True, False): "Only the medians are different.",
                (False, False): "Both the means and the medians are different."}[
                    (same_mean, same_med)]
-        why = {
-            "Only the means are different.":
-                "took the one value that stands apart to move the average only",
-            "Only the medians are different.":
-                "took the one value that stands apart to move the middle value rather "
-                "than the average",
-            "Both the means and the medians are different.":
-                "assumed any change to a data set moves both measures",
-            "Neither the means nor the medians are different.":
-                "saw the same repeated value in both data sets and stopped there",
-        }
+        # one data set is the other plus one extra value (the official item's
+        # frame): the mistakes are about what that one value moves. Otherwise
+        # the two lists are unrelated and the mistakes are about not working
+        # out both measures (task 5 review, meeting 2026-12-07)
+        ca, cb = Counter(A), Counter(B)
+        one_extra = (sum((cb - ca).values()) + sum((ca - cb).values()) == 1)
+        if one_extra:
+            why = {
+                "Only the means are different.":
+                    "took the one value that stands apart to move the average only",
+                "Only the medians are different.":
+                    "took the one value that stands apart to move the middle value "
+                    "rather than the average",
+                "Both the means and the medians are different.":
+                    "assumed any change to a data set moves both measures",
+                "Neither the means nor the medians are different.":
+                    "saw the same repeated value in both data sets and stopped there",
+            }
+        else:
+            why = {
+                "Only the means are different.":
+                    ("found that the means differ but took the medians to be equal "
+                     "without finding them" if not same_med else
+                     "swapped the two results: the medians differ and the means are "
+                     "equal"),
+                "Only the medians are different.":
+                    ("found that the medians differ but took the means to be equal "
+                     "without finding them" if not same_mean else
+                     "swapped the two results: the means differ and the medians are "
+                     "equal"),
+                "Both the means and the medians are different.":
+                    "assumed that when one measure differs the other must differ too",
+                "Neither the means nor the medians are different.":
+                    "assumed the two data sets share a centre without finding their "
+                    "means and medians",
+            }
         distractors = [Mis(w, t) for t, w in why.items() if t != key]
         stem = f"{head}\n" + (ask_phrase or f"Which of the following statements about "
                               f"the means and medians of data set {an} and data set "
@@ -147,12 +204,7 @@ def compare_sets(rng: random.Random, seed: int, *, a=None, b=None, ask=None,
         s1, s2 = statements or (
             f"The mean of {rn[0]} is greater than the mean of {rn[1]}.",
             f"The median of {rn[0]} is greater than the median of {rn[1]}.")
-        why = {
-            "I only": "compared the means and assumed the medians cannot agree",
-            "II only": "compared the medians and did not test the means",
-            "I and II": "assumed the medians must follow wherever the means lead",
-            "Neither I nor II": "assumed neither centre can be compared from the table",
-        }
+        why = _one_two_why(truth, ma == mb, da == db)
         stem = (f"{head} " if presentation == "table" else f"{head}\n") + (
             ask_phrase or "Which of the following statements are true?") + \
             f"\nI. {s1}\nII. {s2}"
@@ -221,8 +273,8 @@ def sd_compare(rng: random.Random, seed: int, *, presentation=None, n=None, mu=N
             Mis("read the larger standard deviation as naming the single most extreme "
                 f"value", f"Group {wide} contained the {ctx['super']} {ctx['one']}."),
             Mis("read the equal means as saying something about the medians",
-                f"The median {ctx['quantity'][:-1]} of Group {gb} is larger than the "
-                f"median {ctx['quantity'][:-1]} of Group {ga}."),
+                f"The median {_one(ctx['quantity'])} of Group {gb} is larger than the "
+                f"median {_one(ctx['quantity'])} of Group {ga}."),
         ]
         stem = (intro or "The results of two independent surveys are shown in the table "
                 "below.") + " " + (ask_phrase or "Which statement is true based on the "
@@ -296,6 +348,11 @@ def sd_compare(rng: random.Random, seed: int, *, presentation=None, n=None, mu=N
                       table=table)
 
 
+def _one(quantity: str) -> str:
+    """The singular of a plural measure: heights -> height, masses -> mass."""
+    return quantity[:-2] if quantity.endswith("sses") else quantity[:-1]
+
+
 def _bin_sd(mids, counts) -> F:
     total = sum(counts)
     if total <= 0:
@@ -329,6 +386,26 @@ CHANGED_WHY = {           # why a student wrongly calls this one unchanged
     "range": "assumed the range depends only on the greatest value",
     "sd": "assumed the spread cannot change while the values stay in the same order",
     "sum": "assumed the total is fixed by how many values there are",
+}
+
+# where the general reason above does not fit the edit (meeting 2026-12-07, task 5):
+# raising the greatest value is exactly what moves the range, and adding the same
+# number to every value moves the middle value and the average with it
+CHANGED_WHY_BY_EDIT = {
+    "raise_max": {
+        "range": "missed that the greatest value is one end of the range, so raising "
+                 "it widens the range",
+    },
+    "add_constant": {
+        "mean": "assumed adding the same number to every value leaves the average "
+                "where it was",
+        "median": "assumed the median stays the same because every value keeps its "
+                  "place in the order",
+    },
+    "spread_about_median": {
+        "range": "missed that the greatest value goes up and the least value goes "
+                 "down, which widens the range",
+    },
 }
 
 UNCHANGED_WHY = {         # why a student wrongly calls this one changed
@@ -410,8 +487,9 @@ def odd_measure(rng: random.Random, seed: int, *, values=None, target=None,
         raise ItemError(f"{len(odd)} measures differ from the stated value, not one")
     labels = {m: f"{m.capitalize()} of the {plural}" for m in pool}
     key = labels[odd[0]]
-    distractors = [Mis(f"the {m} of these {n} values is {num_str(target)}{unit}, so it "
-                       f"does match -- the question asks which does not",
+    distractors = [Mis(f"missed the NOT in the question: the {m} of these {n} values "
+                       f"is {num_str(target)}{unit}, so it is one of the measures that "
+                       f"does equal {num_str(target)}{unit}",
                        labels[m]) for m in pool if m != odd[0]]
     table = [[col] + [str(i + 1) for i in range(n)],
              [head] + [num_str(v) for v in vals]]
@@ -492,7 +570,7 @@ def measure_effect(rng: random.Random, seed: int, *, edit=None, ask=None, n=None
                                   if edit in ("correct_low", "raise_max") else
                                   "Which of the following measures has the same value "
                                   "in both the original and new data sets?")
-        why = CHANGED_WHY
+        why = {**CHANGED_WHY, **CHANGED_WHY_BY_EDIT.get(edit, {})}
     else:
         question = ask_phrase or ("Which of the following measures does NOT have the "
                                   "same value in both the original and new data sets?")

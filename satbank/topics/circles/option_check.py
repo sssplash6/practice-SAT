@@ -1051,6 +1051,465 @@ def check_transform(item) -> str:
                   f"the squared radius after scaling by {scale}")
 
 
+# ============================================ math wave m1: the new templates
+
+PI_AMOUNT = re.compile(rf"(\d[\d,]*){PI}")
+
+
+def _one_pi_amount(stem: str) -> Val:
+    """The single multiple of pi a supply stem prints: `26π inches` -> 26π."""
+    found = set(PI_AMOUNT.findall(stem))
+    if len(found) != 1:
+        raise Unreadable(f"{len(found)} different multiples of pi printed")
+    return value(found.pop() + PI)
+
+
+def check_supply_radius(item) -> str:
+    """Once around a circle is 2πr, whatever the circle is in the story."""
+    if "radius" not in question(item.stem):
+        raise Unreadable("the stem does not ask for a radius")
+    around = _one_pi_amount(item.stem)
+    return settle(item, value_hits(item, around / (Val.of(2) * VPI)),
+                  f"the radius of a circle {around} around")
+
+
+def check_supply_diameter(item) -> str:
+    """An area of πr² is a circle 2r across."""
+    if "diameter" not in question(item.stem):
+        raise Unreadable("the stem does not ask for a diameter")
+    area = _one_pi_amount(item.stem) / VPI
+    if not area.rational or area.coef <= 0:
+        raise AssertionError(f"the printed area {area}π is not a positive number times pi")
+    return settle(item, value_hits(item, Val.of(2) * Val.of(1, 0, area.coef)),
+                  f"the diameter of a circle of area {area}π")
+
+
+def check_arc_easy(item) -> str:
+    """The shorter arc a central angle cuts from a printed circumference."""
+    if item.figure:
+        return check_arc(item)
+    whole = amount(item.stem, r"a circumference of")
+    theta = degree(item.stem)
+    if not 0 < theta < 180:
+        raise AssertionError(f"a {theta}-degree angle does not cut off a shorter arc")
+    return settle(item, value_hits(item, whole * Val.of(Q(theta, 360))),
+                  f"the {theta}-degree arc of a circle measuring {whole}")
+
+
+def check_circumference_easy(item) -> str:
+    """2πr, from a printed radius or diameter."""
+    m = re.search(rf"a (radius|diameter) of\s*({TOKEN})", item.stem)
+    if m is None:
+        raise Unreadable("no radius or diameter printed")
+    size = value(m.group(2).rstrip(".,"))
+    r = size if m.group(1) == "radius" else size / Val.of(2)
+    return settle(item, value_hits(item, Val.of(2) * VPI * r),
+                  f"the circumference of a circle of radius {r}")
+
+
+# ========================================= Bluebook new kinds (math wave m1)
+
+def _float_hits(item, want: float) -> list[bool]:
+    out = []
+    for o in options(item):
+        try:
+            out.append(abs(float(value(o)) - want) < 1e-9)
+        except Unreadable:
+            out.append(False)
+    return out
+
+
+def check_exact_tan(item) -> str:
+    m = re.search(rf"value of tan ({TOKEN})", item.stem)
+    if m is None:
+        raise Unreadable("no tangent asked")
+    ang = value(m.group(1).rstrip(" ?,."))
+    if ang.pi_exp != 1 or ang.rad != 1:
+        raise Unreadable(f"{m.group(1)!r} is not a multiple of pi")
+    want = math.tan(math.pi * float(ang.coef % 1))      # tan repeats every half turn
+    return settle(item, _float_hits(item, want), f"tan of the angle, {want:.6f}")
+
+
+def check_point_range(item) -> str:
+    """A coordinate of a point on the circle lies within one radius of the center's."""
+    h, k, r2, sym = circle_of(item.stem)
+    r = math.sqrt(float(r2))
+    which = re.search(r"possible value for (a|b)\b", item.stem).group(1)
+    c = float(h if which == "a" else k)
+    hits = []
+    for o in options(item):
+        try:
+            hits.append(c - r - 1e-9 <= float(frac(o)) <= c + r + 1e-9)
+        except Unreadable:
+            hits.append(False)
+    return settle(item, hits, f"a value from {c - r:g} to {c + r:g}")
+
+
+def check_inscribed_rectangle(item) -> str:
+    stem = item.stem
+    if "twice the length of the shortest side" not in stem and \
+            "√3 times the length of the shorter side" not in stem:
+        raise Unreadable("the rectangle's shape is not stated in a way this reads")
+    area = frac(re.search(rf"area of the rectangle is ([\d,]+){ROOT}3", stem).group(1))
+    side = Val.of(1, 0, area)                  # area = s * s√3
+    if not side.rational:
+        raise AssertionError(f"the short side √{area} is not a whole length")
+    want = Val.of(2) * side if "of the diameter" in question(stem) else side
+    return settle(item, value_hits(item, want), f"the circle through the corners, {want}")
+
+
+def check_inscribed_square(item) -> str:
+    r = amount(item.stem, r"radius of the circle is")
+    return settle(item, value_hits(item, r * Val.of(1, 0, 2)),
+                  f"the side of a square with diagonal 2({r})")
+
+
+def check_tangent_point(item) -> str:
+    stem = item.stem
+    centre = point(re.search(r"center (?:at )?(\([^)]*\))", stem).group(1))
+    touch = point(re.search(r"tangent (?:to this circle )?at (?:the point )?(\([^)]*\))",
+                            stem).group(1))
+    rx, ry = touch[0] - centre[0], touch[1] - centre[1]
+    hits = []
+    for o in options(item):
+        try:
+            x, y = point(o)
+            hits.append((x - touch[0]) * rx + (y - touch[1]) * ry == 0 and (x, y) != touch)
+        except Unreadable:
+            hits.append(False)
+    return settle(item, hits, "a point at a right angle to the radius from the tangency")
+
+
+COEF_RE = re.compile(r"(?<![\d)])(\d+)(?=\(|[xy]" + SUP2 + ")")
+
+
+def _scaled_circle(eq: str) -> tuple[Q, Q, Q]:
+    """`2(x + 2)² + 2(y + 6)² = 9` or `... = (4)(9)`: centre and r²."""
+    leads = set(COEF_RE.findall(eq.split("=")[0]))
+    if len(leads) > 1:
+        raise Unreadable(f"{eq!r} has unequal leading coefficients")
+    lead = Q(leads.pop()) if leads else Q(1)
+    plain = COEF_RE.sub("", eq.split("=")[0]) + "=" + eq.split("=")[1]
+    h, k, rhs = standard(plain)
+    factors = re.findall(r"\(([\d,]+)\)", rhs)
+    value_ = Q(1)
+    if factors:
+        for f in factors:
+            value_ *= frac(f)
+    else:
+        value_ = frac(rhs)
+    return h, k, value_ / lead
+
+
+def check_shift_and_scale(item) -> str:
+    stem = item.stem
+    h, k, r2, _ = circle_of(stem)
+    d, n = re.search(r"shifting circle A (right|left|up|down) (\d+) units", stem).groups()
+    times = int(re.search(r"is (\d+) times the radius", stem).group(1))
+    ux, uy = STEPS[d]
+    want = (h + ux * int(n), k + uy * int(n), r2 * times * times)
+    hits = []
+    for o in options(item):
+        try:
+            hits.append(_scaled_circle(o) == want)
+        except Unreadable:
+            hits.append(False)
+    return settle(item, hits, f"centre ({want[0]}, {want[1]}), r² = {want[2]}")
+
+
+def check_right_chord(item) -> str:
+    m = re.search(rf"coordinates \(h ([+{MINUS}-]) ({ROOT}?)(\d+), k ([+{MINUS}-]) "
+                  rf"({ROOT}?)(\d+)\)", item.stem)
+    if m is None or not re.search(r"∠(\w)C(\w) is a right angle", item.stem):
+        raise Unreadable("the offsets of A or the right angle are not printed")
+    sq = [Q(int(m.group(3))) if m.group(2) else Q(int(m.group(3))) ** 2,
+          Q(int(m.group(6))) if m.group(5) else Q(int(m.group(6))) ** 2]
+    r2 = sum(sq)
+    return settle(item, value_hits(item, Val.of(1, 0, 2 * r2)),
+                  f"the chord of a right angle in a circle with r² = {r2}")
+
+
+CR_TERM = re.compile(rf"\((x|y) ([+{MINUS}-]) ([\w,]+)\){SUP2}")
+CR_SAYS = re.compile(r"The center is at \(([^,]+), ([^)]+)\) and the radius is ([\d,]+)\.")
+
+
+def check_center_radius(item) -> str:
+    eq = re.search(r"equation (.*?)\. Which", item.stem).group(1)
+    got = {}
+    for var, sign, body in CR_TERM.findall(eq):
+        if body.isalpha():
+            if sign != MINUS and sign != "-":
+                raise Unreadable("a letter coordinate printed with a plus")
+            got[var] = body
+        else:
+            n = frac(body)
+            got[var] = str(-n if sign == "+" else n)
+    r = math.isqrt(int(frac(eq.split("= ")[1])))
+    want = (got["x"], got["y"], r)
+    hits = []
+    for o in options(item):
+        m = CR_SAYS.fullmatch(o)
+        if m is None:
+            hits.append(False)
+            continue
+        cx, cy, rad = m.groups()
+        norm = [str(frac(c)) if not c.isalpha() else c for c in (cx, cy)]
+        hits.append((norm[0], norm[1], int(frac(rad))) == want)
+    return settle(item, hits, f"center ({want[0]}, {want[1]}), radius {r}")
+
+
+def check_radii_triangle(item) -> str:
+    stem = item.stem
+    if "perimeter" in stem:
+        r = amount(stem, r"radius of this circle is")
+        per = amount(stem, r"perimeter of")
+        return settle(item, value_hits(item, per - Val.of(2) * r),
+                      f"the perimeter less two radii")
+    c, a, b = re.search(r"In triangle (\w)(\w)(\w)", stem).groups()
+    central = int(re.search(rf"∠{a}{c}{b} is (\d+){DEG}", stem).group(1))
+    if not re.search(rf"∠{a}{b}{c}|∠{b}{a}{c}", question(stem)):
+        raise Unreadable("the angle asked for is not a base angle")
+    return settle(item, value_hits(item, Val.of(Q(180 - central, 2))),
+                  f"a base angle of an isosceles triangle with apex {central}")
+
+
+def check_radian_sum(item) -> str:
+    found = re.findall(rf"({TOKEN}) radians", item.stem)
+    if len(found) != 2:
+        raise Unreadable("two radian measures are not printed")
+    a, b = (value(t) / VPI for t in found)
+    sense = re.search(r"radians (greater|less) than", item.stem).group(1)
+    total = a + b if sense == "greater" else a - b
+    return settle(item, value_hits(item, total * Val.of(180)), "the angle in degrees")
+
+
+WORDS = {"twice": 2, "three times": 3, "four times": 4, "five times": 5}
+
+
+def check_diameters_arcs(item) -> str:
+    stem = item.stem
+    whole = amount(stem, r"circumference")
+    p, r, q, s = re.search(r"diameters (\w)(\w) and (\w)(\w)", stem).groups()
+    m = re.search(r"arc (\w)(\w) is (twice|three times|four times|five times) the length "
+                  r"of arc (\w)(\w)", stem)
+    big, small = {m.group(1), m.group(2)}, {m.group(4), m.group(5)}
+    times = WORDS[m.group(3)]
+    asked = set(re.search(r"length of arc (\w)(\w) \?", stem).groups())
+    d = dial(item.figure)
+    for x, y in ((p, r), (q, s)):
+        if not near(d.at(x) + 180.0, d.at(y)):
+            raise AssertionError(f"{x}{y} is not drawn as a diameter")
+    # vertical angles: the arc opposite a given arc across O has the same length
+    opposite = {p: r, r: p, q: s, s: q}
+    half = whole / Val.of(2)
+    one = half / Val.of(times + 1)
+    if asked == small or asked == {opposite[x] for x in small}:
+        want = one
+    elif asked == big or asked == {opposite[x] for x in big}:
+        want = one * Val.of(times)
+    else:
+        raise Unreadable("the arc asked for is not one of the four")
+    return settle(item, value_hits(item, want), f"arc {''.join(sorted(asked))}, {want}")
+
+
+def check_axis_tangent(item) -> str:
+    axis = re.search(r"the (x|y)-axis", item.stem).group(1)
+    hits = []
+    for o in options(item):
+        try:
+            h, k, rhs = standard(o)
+            r = math.sqrt(float(frac(rhs)))
+            hits.append(abs(abs(float(h if axis == "y" else k)) - r) < 1e-9)
+        except Unreadable:
+            hits.append(False)
+    return settle(item, hits, f"a circle exactly one radius from the {axis}-axis")
+
+
+def check_diameter_endpoints(item) -> str:
+    a, b = re.search(r"endpoints (\([^)]*\)) and (\([^)]*\))", item.stem).groups()
+    (x1, y1), (x2, y2) = point(a), point(b)
+    d2 = (x2 - x1) ** 2 + (y2 - y1) ** 2
+    m = re.search(r"circle is (.*?), where r is", item.stem)
+    h, k, _ = standard(m.group(1).replace("r²", "1"))
+    if (h, k) != ((x1 + x2) / 2, (y1 + y2) / 2):
+        raise AssertionError(f"the printed center ({h}, {k}) is not the diameter's midpoint")
+    return settle(item, value_hits(item, Val.of(1, 0, d2) / Val.of(2)),
+                  "half the length of the diameter")
+
+
+
+# ======================================= difficulty depth (math wave m2)
+
+def check_arc_hard1(item) -> str:
+    """An arc and its degree measure: the circle's radius, or its area."""
+    stem = item.stem
+    theta = degree(stem)
+    length = amount(stem, r"(?:the length of arc \w+ is|a length of|of length)")
+    r = length * Val.of(360) / Val.of(theta) / (Val.of(2) * VPI)
+    tail = question(stem)
+    if "area" in tail:
+        want = VPI * r ** 2
+    elif "radius" in tail:
+        want = r
+    else:
+        raise Unreadable("neither the area nor the radius is asked")
+    return settle(item, value_hits(item, want), f"the circle with radius {r}")
+
+
+def check_arc_pair_hard1(item) -> str:
+    """One arc and a central angle in radians give the other arc; the figure
+    must mark that angle and put each named arc's middle point on its side."""
+    stem = item.stem
+    m = re.search(rf"[Aa]ngle (\w)O(\w) (?:is|has a measure of) ({TOKEN}) radians", stem)
+    if m is None:
+        raise Unreadable("no central angle in radians")
+    a, c, ang = m.group(1), m.group(2), value(m.group(3))
+    if ang.pi_exp != 1 or ang.rad != 1:
+        raise Unreadable(f"{m.group(3)!r} is not a multiple of pi")
+    span = float(ang.coef) * 180.0
+    have = re.search(rf"(?:length of arc (\w{{3}}) is|arc (\w{{3}}) has a length of)", stem)
+    have = have.group(1) or have.group(2)
+    given = amount(stem, rf"(?:length of arc {have} is|arc {have} has a length of)")
+    want_name = re.search(r"of arc (\w{3}) \?", stem).group(1)
+    if {have[0], have[2]} != {a, c} or {want_name[0], want_name[2]} != {a, c}:
+        raise Unreadable("the arcs do not run between the angle's two points")
+    d = dial(item.figure)
+    if d.marked is None or not near(d.apart(a, c), span):
+        raise AssertionError(f"the figure does not mark angle {a}O{c} at {span:.1f} degrees")
+    def on_minor(name: str) -> bool:
+        turn = (d.at(name) - d.at(a)) % 360.0
+        sweep = (d.at(c) - d.at(a)) % 360.0
+        inside = 0 < turn < sweep
+        return inside if sweep <= 180.0 else not inside
+
+    if on_minor(have[1]) == on_minor(want_name[1]):
+        raise AssertionError("the given arc and the asked arc are drawn on the same side")
+    share = ang / (Val.of(2) * VPI)
+    if not on_minor(have[1]):
+        share = Val.of(1) - share
+    whole = given / share
+    return settle(item, value_hits(item, whole - given),
+                  f"the rest of a circle of circumference {whole}")
+
+
+def check_diameters_arcs_hard1(item) -> str:
+    """Two diameters and a ratio of arcs; one arc's length gives the circle."""
+    stem = item.stem
+    p, r, q, s = re.search(r"(\w)(\w) and (\w)(\w) (?:are diameters|of the circle)",
+                           stem).groups()
+    d = dial(item.figure)
+    for x, y in ((p, r), (q, s)):
+        if not near(d.at(x) + 180.0, d.at(y)):
+            raise AssertionError(f"{x}{y} is not drawn as a diameter")
+    m = re.search(r"[Aa]rc (\w)(\w) is (twice|three times|four times|five times) as long as "
+                  r"arc (\w)(\w)", stem)
+    long_arc, times, short_arc = {m.group(1), m.group(2)}, WORDS[m.group(3)], \
+        {m.group(4), m.group(5)}
+    g = re.search(r"(?:arc (\w)(\w) has a length of|length of arc (\w)(\w) is)", stem)
+    named = {x for x in g.groups() if x}
+    given = amount(stem, r"(?:has a length of|length of arc \w\w is)")
+    opposite = {p: r, r: p, q: s, s: q}
+    flip = {opposite[x] for x in named}
+    # the figure must split the half circle in the stated ratio
+    lx, ly = sorted(long_arc)
+    sx_, sy_ = sorted(short_arc)
+    if not near(d.apart(lx, ly), times * d.apart(sx_, sy_), 1.0):
+        raise AssertionError(f"the figure does not draw arc {lx}{ly} {times} times arc "
+                             f"{sx_}{sy_}")
+    if named in (long_arc, short_arc):
+        raise Unreadable("the given arc is one of the ratio's own arcs")
+    if flip == long_arc:
+        short = given / Val.of(times)
+    elif flip == short_arc:
+        short = given
+    else:
+        raise Unreadable("the given arc is not across from either arc of the ratio")
+    whole = short * Val.of(2 * (times + 1))
+    tail = question(stem)
+    want = whole if "circumference" in tail else whole / (Val.of(2) * VPI)
+    return settle(item, value_hits(item, want), f"from a circle of circumference {whole}")
+
+
+def check_inscribed_square_hard1(item) -> str:
+    """A square in a circle: the square's area is twice r², by its diagonal."""
+    stem = item.stem
+    tail = question(stem)
+    m = re.search(rf"area of the (circle|square) is ({TOKEN})", stem)
+    if m is None:
+        raise Unreadable("no area given")
+    given = value(m.group(2).rstrip(".,"))
+    if m.group(1) == "circle" and tail.rstrip(" ?").endswith("of the square"):
+        r2 = given / VPI
+        want = Val.of(2) * r2                      # (2r)² / 2
+    elif m.group(1) == "square" and tail.rstrip(" ?").endswith("of the circle"):
+        r2 = given / Val.of(2)                     # d² = 2 * area, r² = d² / 4
+        want = VPI * r2
+    else:
+        raise Unreadable("the area asked is not the other shape's")
+    return settle(item, value_hits(item, want), f"with r² = {r2}")
+
+
+AXIS_EQ = re.compile(rf"x{SUP2} ([+{MINUS}-]) ([\d,]+)x \+ y{SUP2} ([+{MINUS}-]) ([\d,]+)y = "
+                     rf"([a-z])\b")
+
+
+def check_axis_tangent_hard1(item) -> str:
+    """x² + dx + y² + ey = c meets an axis once: c from the radius that forces."""
+    stem = item.stem
+    m = AXIS_EQ.search(stem)
+    if m is None:
+        raise Unreadable("no general-form equation with a constant on the right")
+    d = frac(m.group(2)) * (1 if m.group(1) == "+" else -1)
+    e = frac(m.group(4)) * (1 if m.group(3) == "+" else -1)
+    h, k = -d / 2, -e / 2
+    axis = re.search(r"the (x|y)-axis", stem).group(1)
+    r = abs(k) if axis == "x" else abs(h)
+    want = r * r - h * h - k * k
+    hits = []
+    for o in options(item):
+        try:
+            hits.append(frac(o) == want)
+        except Unreadable:
+            hits.append(False)
+    return settle(item, hits, f"the constant for center ({h}, {k}) and radius {r}")
+
+
+def check_diameter_endpoints_hard1(item) -> str:
+    stem = item.stem
+    a, b = re.search(r"(\([^)]*\)) and (\([^)]*\))", stem).groups()
+    (x1, y1), (x2, y2) = point(a), point(b)
+    h, k = (x1 + x2) / 2, (y1 + y2) / 2
+    r2 = ((x2 - x1) ** 2 + (y2 - y1) ** 2) / 4
+    which = re.search(r"value of (a|b|c) \?", stem).group(1)
+    want = {"a": -2 * h, "b": -2 * k, "c": h * h + k * k - r2}[which]
+    hits = []
+    for o in options(item):
+        try:
+            hits.append(frac(o) == want)
+        except Unreadable:
+            hits.append(False)
+    return settle(item, hits, f"{which} of the circle through center ({h}, {k}), r² = {r2}")
+
+
+def check_diameter_endpoints_easy1(item) -> str:
+    a, b = re.search(r"(\([^)]*\)),? and (?:point B is at )?(\([^)]*\))", item.stem).groups()
+    (x1, y1), (x2, y2) = point(a), point(b)
+    return settle(item, point_hits(item, ((x1 + x2) / 2, (y1 + y2) / 2)), "the midpoint")
+
+
+def check_point_on_easy1(item) -> str:
+    h, k, r2, sym = circle_of(item.stem)
+    if sym:
+        raise Unreadable("a symbol on the right side")
+    hits = []
+    for o in options(item):
+        try:
+            x, y = point(o)
+            hits.append((x - h) ** 2 + (y - k) ** 2 == r2)
+        except Unreadable:
+            hits.append(False)
+    return settle(item, hits, f"a point at distance² {r2} from ({h}, {k})")
+
 CHECKS = {
     "circles.arc": check_arc,
     "circles.arc_pair": check_arc_pair,
@@ -1068,6 +1527,45 @@ CHECKS = {
     "circles.interior": check_interior,
     "circles.tangent_slope": check_tangent_slope,
     "circles.transform": check_transform,
+    "circles.radius_from_circumference_alt1": check_supply_radius,
+    "circles.radius_from_circumference_alt2": check_supply_radius,
+    "circles.radius_from_circumference_alt3": check_supply_radius,   # task 3 wave 2 scenario sibling
+    "circles.diameter_from_area_alt1": check_supply_diameter,
+    "circles.diameter_from_area_alt2": check_supply_diameter,
+    "circles.sector_alt1": check_sector,
+    "circles.arc_easy1": check_arc_easy,
+    "circles.equation_read_easy1": check_equation_read,
+    "circles.radius_from_circumference_easy1": check_circumference_easy,
+    "circles.exact_tan": check_exact_tan,
+    "circles.point_range": check_point_range,
+    "circles.inscribed_rectangle": check_inscribed_rectangle,
+    "circles.inscribed_square": check_inscribed_square,
+    "circles.tangent_point": check_tangent_point,
+    "circles.shift_and_scale": check_shift_and_scale,
+    "circles.right_chord": check_right_chord,
+    "circles.center_radius": check_center_radius,
+    "circles.radii_triangle": check_radii_triangle,
+    "circles.radian_sum": check_radian_sum,
+    "circles.diameters_arcs": check_diameters_arcs,
+    "circles.axis_tangent": check_axis_tangent,
+    "circles.diameter_endpoints": check_diameter_endpoints,
+    "circles.arc_hard1": check_arc_hard1,
+    "circles.arc_pair_hard1": check_arc_pair_hard1,
+    "circles.diameters_arcs_hard1": check_diameters_arcs_hard1,
+    "circles.inscribed_square_hard1": check_inscribed_square_hard1,
+    "circles.axis_tangent_hard1": check_axis_tangent_hard1,
+    "circles.diameter_endpoints_hard1": check_diameter_endpoints_hard1,
+    "circles.diameter_endpoints_easy1": check_diameter_endpoints_easy1,
+    "circles.point_on_easy1": check_point_on_easy1,
+    # meeting 2026-12-07 task 5: corrected siblings print the parent's stems
+    "circles.arc_fraction_alt1": check_arc_fraction,
+    "circles.arc_hard1_alt1": check_arc_hard1,
+    "circles.diameter_endpoints_alt1": check_diameter_endpoints,
+    "circles.diameters_arcs_alt1": check_diameters_arcs,
+    "circles.radian_sum_alt1": check_radian_sum,
+    "circles.right_chord_alt1": check_right_chord,
+    "circles.sector_alt2": check_sector,
+    "circles.sector_alt3": check_sector,
 }
 
 
@@ -1178,6 +1676,84 @@ def _spliced_unit_circle():
     return replace(item, figure=other.figure)
 
 
+def _wrong_radius_entered():
+    """A grid-in keyed to the diameter: the entered value is not the radius."""
+    item = generate("circles.radius_from_circumference_alt2", 0)
+    return replace(item, answer=str(int(item.answer) * 2))
+
+
+def _second_answer_easy_arc():
+    """The easy arc with its key printed a second time as a decimal."""
+    for seed in range(200):
+        item = generate("circles.arc_easy1", seed)
+        if item.fmt == "mcq" and not item.figure:
+            key = item.choices["ABCD".index(item.answer)]
+            return _swap(item, _not_key(item), key.replace(",", "") + ".0")
+    raise Unreadable("no text-frame multiple-choice easy arc in 200 seeds")
+
+
+def _second_point_on_tangent():
+    """Another point of the tangent line offered among the wrong ones."""
+    item = generate("circles.tangent_point", 0, h=-1, k=1, dx=6, dy=-5, step=1, label="t")
+    return _swap(item, _not_key(item), "(0, -10)")
+
+
+def _second_scaled_circle():
+    """Circle B again, with its right side multiplied out: (4)(9) written as 36."""
+    item = generate("circles.shift_and_scale", 0, h=-2, k=0, r=3, direction="down", shift=6,
+                    scale=2)
+    key = item.choices["ABCD".index(item.answer)]
+    return _swap(item, _not_key(item), key.replace("(4)(9)", "36"))
+
+
+def _second_axis_tangent():
+    """A second circle one radius from the y-axis, on the other side."""
+    item = generate("circles.axis_tangent", 0, r=4, axis="y", key_center=(4, 9), frame=0,
+                    centers={"far": (8, 8), "other_axis": (8, 4), "on_axis": (0, 9)})
+    return _swap(item, _not_key(item), "(x + 4)² + (y − 2)² = 16")
+
+
+def _first(name: str, want=lambda it: it.fmt == "mcq"):
+    for seed in range(400):
+        item = generate(name, seed)
+        if want(item):
+            return item
+    raise Unreadable(f"no suitable draw of {name} in 400 seeds")
+
+
+def _second_answer_arc_hard():
+    """The keyed area printed again with a space before pi, another spelling."""
+    item = _first("circles.arc_hard1", lambda it: it.fmt == "mcq" and "area" in it.stem)
+    v = value(item.choices["ABCD".index(item.answer)])
+    return _swap(item, _not_key(item), f"{v.coef} {PI}")
+
+
+def _spliced_radian_arc():
+    """Another draw's figure: the marked angle is not the stated one."""
+    item = _first("circles.arc_pair_hard1")
+    other = _first("circles.arc_pair_hard1",
+                   lambda it: it.fmt == "mcq" and it.figure != item.figure
+                   and re.search(r"(\d*)π/(\d+) radians", it.stem).group(0)
+                   != re.search(r"(\d*)π/(\d+) radians", item.stem).group(0))
+    return replace(item, figure=other.figure)
+
+
+def _second_point_on_easy_circle():
+    """Another point of the circle offered among the wrong ones."""
+    item = _first("circles.point_on_easy1")
+    h, k, r2, _ = circle_of(item.stem)
+    key = point(item.choices["ABCD".index(item.answer)])
+    twin = (2 * h - key[0], 2 * k - key[1])              # the far end of that diameter
+    return _swap(item, _not_key(item), f"({twin[0]}, {twin[1]})")
+
+
+def _second_constant_axis_tangent():
+    """The keyed constant again, typed with the keyboard hyphen."""
+    item = _first("circles.axis_tangent_hard1")
+    key = item.choices["ABCD".index(item.answer)]
+    return _swap(item, _not_key(item), key.replace(MINUS, "-"))
+
+
 INJECTIONS = [
     ("a second correct option: the key's value in the other pi spelling",
      _second_answer_arc),
@@ -1195,6 +1771,24 @@ INJECTIONS = [
     ("a spliced figure: the plotted circle is not the printed one", _spliced_grid),
     ("a spliced figure: the marked angles are not the stated ones",
      _spliced_unit_circle),
+    ("a grid-in keyed to the diameter where the radius is asked",
+     _wrong_radius_entered),
+    ("a second correct option: the easy arc's key as a decimal",
+     _second_answer_easy_arc),
+    ("a second correct option: another point of the tangent line",
+     _second_point_on_tangent),
+    ("a second correct option: circle B with its right side multiplied out",
+     _second_scaled_circle),
+    ("a second correct option: a circle touching the y-axis from the left",
+     _second_axis_tangent),
+    ("a second correct option: the arc_hard1 area spelled with a space before pi",
+     _second_answer_arc_hard),
+    ("a spliced figure: the marked radian angle is not the stated one",
+     _spliced_radian_arc),
+    ("a second correct option: the far end of the keyed point's diameter",
+     _second_point_on_easy_circle),
+    ("a second correct option: the tangent constant with an ASCII minus",
+     _second_constant_axis_tangent),
 ]
 
 
@@ -1255,6 +1849,24 @@ def check_sources(verbose: bool) -> tuple[int, int]:
     return made, bad
 
 
+def check_bluebook(verbose: bool) -> int:
+    """The same checks over the Bluebook practice-test items (bluebook.py)."""
+    from satbank.topics.circles.bluebook import ALL as BLUEBOOK
+    bad = 0
+    for src in BLUEBOOK:
+        item = src.build(random.Random(0))
+        try:
+            CHECKS[item.template](item)
+        except (AssertionError, Unreadable) as exc:
+            bad += 1
+            print(f"\n{src.id} ({item.template}): {exc}")
+            if verbose:
+                print(item.pretty())
+    mark = "  ok  " if not bad else " FAIL "
+    print(f"{mark} {'the Bluebook items':<26} {len(BLUEBOOK):>5,} items, {bad} defects")
+    return bad
+
+
 # =================================================================== driver
 
 def main() -> int:
@@ -1273,7 +1885,7 @@ def main() -> int:
     if args.selftest:
         return selftest()
     if args.sources:
-        return 1 if check_sources(True)[1] else 0
+        return 1 if check_sources(True)[1] or check_bluebook(True) else 0
 
     names = args.template or list(CHECKS)
     worst = 0
@@ -1301,7 +1913,17 @@ def main() -> int:
         worst |= 1 if bad else 0
     if not args.template:
         worst |= 1 if check_sources(args.all)[1] else 0
+        worst |= 1 if check_bluebook(args.all) else 0
     return worst
+
+
+# task 3 wave 2: the scenario sibling keyed to the diameter
+def _w2_radius_entered():
+    item = generate("circles.radius_from_circumference_alt3", 0)
+    return replace(item, answer=str(item.key.coef * 2).replace("/1", ""))
+
+
+INJECTIONS.append(("a scenario radius grid-in keyed to the diameter", _w2_radius_entered))
 
 
 if __name__ == "__main__":

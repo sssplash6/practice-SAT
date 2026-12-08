@@ -119,6 +119,27 @@ def nearest_row(p: dict) -> str:
     return TWO_WAY[p["scenario"]].rows[gaps.index(best)].label
 
 
+def three_groups(p: dict) -> float:
+    """The third group is what the two stated probabilities leave of the total."""
+    n, pa, pb = p["n"], Q(*p["p"]), Q(*p["p2"])
+    return float(n - pa * n - pb * n)
+
+
+def nearest_row_labels(p: dict) -> str:
+    """The m1 siblings record their own row labels, so the answer is read off
+    the params alone: the row whose count in column cj is uniquely nearest
+    frac of that column's total."""
+    cells, cj = p["cells"], p["cj"]
+    frac = Q(*p["frac"])
+    col = [r[cj] for r in cells]
+    target = frac * sum(col)
+    gaps = [abs(Q(v) - target) for v in col]
+    best = min(gaps)
+    if gaps.count(best) != 1:
+        raise ValueError("two rows are equally close")
+    return p["rows"][gaps.index(best)]
+
+
 # ------------------------------------------------------------- counts in a stem
 
 def bag(p: dict) -> float:
@@ -144,6 +165,12 @@ def grouped(p: dict) -> float:
     return float(Q(sum(counts[b:]), sum(counts[a:])))
 
 
+def grouped_closest(p: dict) -> float:
+    """The same share, printed as the nearest hundredth."""
+    counts, a, b = p["counts"], p["cut"], p["cut2"]
+    return float(_round(Q(sum(counts[b:]), sum(counts[a:])), Q(1, 100)))
+
+
 def count(p: dict) -> float:
     n, pr = p["n"], Q(*p["p"])
     if p["mode"] == "single":
@@ -165,6 +192,54 @@ def rate(p: dict) -> float:
     return float(Q(p["rate"] * p["days"], p["total"]))
 
 
+# ------------------------------------------------------------- wave m2 kinds
+
+def fill_conditional(p: dict) -> float:
+    """The page prints every cell but one and states the grand total. Recover
+    the hidden cell from the total, check it is the cell the table holds,
+    then the conditional is counted by hand as for any two-way item."""
+    cells, (hr, hc) = p["cells"], p["hidden"]
+    others = sum(v for i, r in enumerate(cells) for j, v in enumerate(r)
+                 if (i, j) != (hr, hc))
+    if p["total"] - others != cells[hr][hc]:
+        raise ValueError("the stated total does not recover the hidden cell")
+    return two_way(p)
+
+
+def reverse_conditional(p: dict) -> float:
+    """P(B | A) * |A| is the overlap; the overlap over |B| is P(A | B)."""
+    both = Q(*p["p"]) * p["n_given"]
+    if both.denominator != 1:
+        raise ValueError("the stated probability gives a fractional overlap")
+    return float(both / p["n_asked"])
+
+
+def count_hard1(p: dict) -> float:
+    """Only the later total counts; the earlier one is scenery."""
+    return float(_round(Q(*p["p"]) * p["n"], Q(1)))
+
+
+def missing_event_cell(p: dict) -> float:
+    """Solve p * (group total) = (event count in the group) for the one
+    unknown cell, which may sit in both sums: with S the known part of the
+    group, s the known part of the event inside it and e = 1 when x is in the
+    event, p(S + x) = s + e*x gives x = (s - pS) / (p - e)."""
+    cells, (hr, hc) = p["cells"], p["hidden"]
+    pr = Q(*p["p"])
+    g = [(i, j) for i in range(len(cells)) for j in range(len(cells[0]))
+         if (p["gv_rows"] is None or i in p["gv_rows"])
+         and (p["gv_cols"] is None or j in p["gv_cols"])]
+    ev = [(i, j) for (i, j) in g
+          if (p["ev_rows"] is None or i in p["ev_rows"])
+          and (p["ev_cols"] is None or j in p["ev_cols"])]
+    if (hr, hc) not in g:
+        raise ValueError("x is outside the group the stated probability is about")
+    S = sum(cells[i][j] for i, j in g if (i, j) != (hr, hc))
+    s = sum(cells[i][j] for i, j in ev if (i, j) != (hr, hc))
+    e = 1 if (hr, hc) in ev else 0
+    return float(Q(s - pr * S) / (pr - e))
+
+
 AUDITS = {
     "prob_two_way": two_way,
     "prob_missing_cell": missing_cell,
@@ -178,4 +253,45 @@ AUDITS = {
     "prob_count": count,
     "prob_symbolic": symbolic,
     "prob_rate": rate,
+    # wave m1 siblings: same mathematics and params as their parents
+    "prob_grouped_alt1": grouped,
+    "prob_grouped_alt2": grouped,
+    "prob_nearest_row_alt1": nearest_row_labels,
+    "prob_nearest_row_alt2": nearest_row_labels,
+    "prob_percent_columns_alt1": percent_columns,
+    "prob_percent_columns_alt2": percent_columns,
+    # wave m1 Bluebook kinds
+    "prob_marginal_alt1": two_way,
+    "prob_three_groups": three_groups,
+    # wave m2 hard kinds
+    "prob_cond_hard1": two_way,
+    "prob_fill_conditional": fill_conditional,
+    "prob_reverse_conditional": reverse_conditional,
+    "prob_count_hard1": count_hard1,
+    "prob_missing_event_cell": missing_event_cell,
+    # task 5 (2026-12-07) corrected siblings: the parents' mathematics and params
+    "prob_subset_alt1": bag,
+    "prob_data_set_alt1": data_set,
+    "prob_grouped_alt3": grouped,
+    "prob_grouped_alt4": grouped,
+    "prob_grouped_hard1": grouped_closest,
+    "prob_cell_total_alt1": cell_from_total,
+    "prob_joint_alt1": two_way,
+    # task 3 (2026-12-07): the parents' draws, never on a real-world table
+    "prob_marginal_alt2": two_way,
+    "prob_conditional_alt1": two_way,
+    "prob_missing_cell_alt1": missing_cell,
+    # task 3 group T5 scenario siblings: the same mathematics, numbers from scenario cases
+    "prob_grouped_alt5": grouped,
+    "prob_joint_alt2": two_way,
+    "prob_conditional_alt2": two_way,
+    "prob_cell_total_alt2": cell_from_total,
+    "prob_count_alt1": count,
+    "prob_grouped_two_way_alt1": two_way,
+    # task 3 wave 2 scenario siblings (families/scenario_w2.py): the parents' mathematics and params
+    "prob_marginal_alt3": two_way,
+    "prob_symbolic_alt1": symbolic,
+    "prob_rate_share_alt1": rate,
+    # task 3 wave 3 (W3g): scenario sibling; it records its own row labels
+    "prob_nearest_row_alt3": nearest_row_labels,
 }

@@ -455,14 +455,16 @@ def interior(rng: random.Random, seed: int, *, h=None, k=None, r=None, out=None,
 
     eq = standard_equation(h, k, str(r2))
     key_text = point(h + out[0], k + out[1])
+    sq_d = sq[0] ** 2 + sq[1] ** 2
     wrong = [
-        Mis("inside the circle: a student who compares the point's own coordinates with the "
-            "radius, rather than its distance from the center, calls this one outside",
+        Mis(f"compared a coordinate of the point with the radius, {r}, instead of its "
+            f"distance from the center, so this inside point looked outside",
             point(h + far[0], k + far[1])),
-        Mis("inside the circle: a student who compares the squared distance with the radius "
-            "instead of with the square of the radius calls this one outside",
+        Mis(f"compared the squared distance, {sq_d}, with the radius, {r}, instead of with "
+            f"{r2}, so this inside point looked outside",
             point(h + sq[0], k + sq[1])),
-        Mis("the center of the circle, which lies inside it", point(h, k)),
+        Mis("took the center, which is not on the circle, to be outside its interior",
+            point(h, k)),
     ]
     stem = rng.choice([
         f"A circle in the xy-plane has equation {eq}. Which of the following points does NOT "

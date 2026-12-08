@@ -200,12 +200,17 @@ def from_table(rng: random.Random, seed: int, *, m=None, b=None, xs=None, x0=Non
     else:
         key = f"{lhs} = {lin_text(m, b, var, coef)}"
         wrong_style = wrong_style or ("outputs" if xs[0] == 0 else "fit_first")
-        outputs = [Mis("read two of the table's outputs as the slope and the y-intercept",
+        outputs = [Mis(f"read the outputs {numtext(u, cell)} and {numtext(v, cell)} as the "
+                       f"slope and the y-intercept",
                        pair(f"{lhs} = {lin_text(u, v, var, coef)}", u, v))
                    for u, v in [(ys[0], ys[1]), (ys[-1], ys[0]), (ys[1], ys[-1])]]
+        # step + 1 is no route to a slope: the option is one that fits the first
+        # row and no other, so its name says that, with the row and the slope
         fitted = [Mis("fitted the first row only, using the step in x as the slope"
                       if s0 == step else
-                      "fitted the first row only, without checking the other rows",
+                      f"checked only the first row, ({numtext(xs[0], cell)}, "
+                      f"{numtext(ys[0], cell)}), which a slope of {numtext(s0, coef)} also "
+                      f"fits; the other rows rule it out",
                       pair(f"{lhs} = {lin_text(s0, ys[0] - s0 * xs[0], var, coef)}",
                            s0, ys[0] - s0 * xs[0]))
                   for s0 in (step, step + 1) if s0 != m and s0 != 0]
@@ -500,7 +505,8 @@ def x_intercept(rng: random.Random, seed: int, *, m=None, b=None, given=None, fm
     wrong = [("gave the y-intercept as the x-intercept", B),
              ("gave the slope as the x-intercept", M),
              ("divided without changing the sign", B / M),
-             ("stepped one row too far along the table", key - M)]
+             # key - M is no single slip; the name says only what was done
+             (f"subtracted the slope, {numtext(M)}, from the x-intercept", key - M)]
     if fmt == "spr":
         # key - M is not one row along the table, whose rows step by 1 in x, so
         # a grid-in never files a typed value under that slip

@@ -452,6 +452,176 @@ def supply_scaled_range(p: dict) -> float:
     return p["range"] * abs(p["factor"])
 
 
+# ------------------------------------------------ math wave m1: easy tier
+
+def freq_easy(p: dict):
+    data = _expand(p["values"], p["freqs"])
+    if p["ask"] == "mode":
+        return _mode(data)
+    if p["ask"] == "max":
+        return max(data)
+    v = float(p["v"])
+    return float(sum(1 for x in data if x >= v - 1e-12))
+
+
+def dot_easy(p: dict):
+    data = [float(x) for x in p["values"]]
+    if p["ask"] == "mode":
+        return _mode(data)
+    v = float(p["v"])
+    if p["ask"] == "exactly":
+        return float(sum(1 for x in data if abs(x - v) < 1e-12))
+    return float(sum(1 for x in data if x > v + 1e-12))
+
+
+def mean_totals_easy(p: dict):
+    n, m = int(p["n"]), float(p["m"])
+    total = sum(m for _ in range(n))
+    return total if p["ask"] == "total" else total / n
+
+
+def unknown_easy(p: dict):
+    known = [float(v) for v in p["known"]]
+    k = len(known) + 1
+    # x is the one value that brings the mean of all k values to the stated mean
+    return float(p["mean"]) * k - sum(known)
+
+
+# ------------------------------------- math wave m1: Bluebook new kinds
+
+def table_gap(p: dict):
+    v = [float(x) for x in p["values"]]
+    return v[int(p["a"])] - v[int(p["b"])]
+
+
+def line_read(p: dict):
+    vals = [float(v) for v in p["values"]]
+    best = min(vals) if p["ask"] == "least" else max(vals)
+    hits = [y for y, v in zip(p["years"], vals) if v == best]
+    if len(hits) != 1:
+        raise AuditError("two years tie for the extreme")
+    return float(hits[0])
+
+
+def grouped_median(p: dict):
+    counts = [int(c) for c in p["counts"]]
+    total = sum(counts)
+    if total % 2 == 0:
+        raise AuditError("an even count")
+    want = (total + 1) // 2
+    seen = 0
+    for i, c in enumerate(counts):
+        if seen < want <= seen + c:
+            lo = float(p["start"]) + i * float(p["width"])
+            hi = lo + float(p["width"]) - 1
+            break
+        seen += c
+    inside = [float(v) for v in p["options"] if lo <= float(v) <= hi]
+    if len(inside) != 1:
+        raise AuditError(f"{len(inside)} options in the median's interval")
+    return inside[0]
+
+
+def dot_pair(p: dict):
+    a, b = [float(v) for v in p["a"]], [float(v) for v in p["b"]]
+    va = sum((x - _mean(a)) ** 2 for x in a) / len(a)
+    vb = sum((x - _mean(b)) ** 2 for x in b) / len(b)
+    if p["ask"] == "sd":
+        return p["claim"].format(rel=_rel_than(round(va, 9), round(vb, 9)))
+    return _one_two(abs(_median(a) - _median(b)) < 1e-9, abs(va - vb) < 1e-9)
+
+
+def hist_mean_gap(p: dict):
+    e = [float(x) for x in p["edges"]]
+    ca, cb = p["counts_a"], p["counts_b"]
+    n = sum(ca)
+    lo_a = sum(e[i] * c for i, c in enumerate(ca)) / n
+    hi_a = sum((e[i + 1] - 1) * c for i, c in enumerate(ca)) / n
+    lo_b = sum(e[i] * c for i, c in enumerate(cb)) / n
+    hi_b = sum((e[i + 1] - 1) * c for i, c in enumerate(cb)) / n
+    if p["ask"] == "smallest":
+        return max(0.0, lo_a - hi_b, lo_b - hi_a)
+    return max(hi_a - lo_b, hi_b - lo_a)
+
+
+_MEANS = {1: "The mean of the original data set is greater than the mean of the new "
+             "data set.",
+          -1: "The mean of the original data set is less than the mean of the new data "
+              "set.",
+          0: "The means of both data sets are equal."}
+
+
+def append_compare(p: dict):
+    x = float(p["x"])
+    if p["show"] == "table":
+        m = _mean(p["values"])
+        return _MEANS[(m > x) - (m < x)]
+    if p["show"] == "freq":
+        old = _expand(p["values"], p["freqs"])
+        new = old + [x]
+        mean_word = "greater" if _mean(new) > _mean(old) else "less"
+        d = _median(new) - _median(old)
+        head = (f"The mean of the new data set is {mean_word} than the mean of the "
+                f"original data set, and ")
+        if abs(d) < 1e-12:
+            return head + "the medians of the two data sets are equal."
+        return head + (f"the median of the new data set is "
+                       f"{'greater' if d > 0 else 'less'} than the median of the "
+                       f"original data set.")
+    # a histogram: try the values at every place their intervals allow
+    e, counts = [float(v) for v in p["edges"]], p["counts"]
+    lows = [e[i] for i, c in enumerate(counts) for _ in range(c)]
+    highs = [e[i + 1] - 1 for i, c in enumerate(counts) for _ in range(c)]
+    worlds = [lows, highs, [lo if k % 2 else hi for k, (lo, hi) in
+                            enumerate(zip(lows, highs))]]
+    below = x < min(lows)
+    moved_med = all((_median(w + [x]) < _median(w)) if below else
+                    (_median(w + [x]) > _median(w)) for w in worlds)
+    # the two middle values may share an interval; then a world with them equal exists
+    s = sorted(lows)
+    n = len(s)
+    mids = (n // 2 - 1, n // 2) if n % 2 == 0 else (
+        ((n - 3) // 2, (n - 1) // 2) if below else ((n - 1) // 2, (n + 1) // 2))
+    same_bin = [i for i, c in enumerate(counts) for _ in range(c)]
+    if same_bin[mids[0]] == same_bin[mids[1]]:
+        moved_med = False
+    moved_mean = all((_mean(w + [x]) < _mean(w)) if below else
+                     (_mean(w + [x]) > _mean(w)) for w in worlds)
+    # a free draw may name the opposite direction in either statement; then it is false
+    natural = "less" if below else "greater"
+    d1, d2 = p.get("dirs", [natural, natural])
+    return _one_two(moved_med and d1 == natural, moved_mean and d2 == natural)
+
+
+
+# ----------------------------------------------------- math wave m2
+
+def freq_symbolic(p: dict):
+    """Frequencies c*a for an unknown positive integer a: the answer must not move."""
+    got = []
+    for a in (1, 2, 3, 4, 7):
+        data = _expand(p["values"], [int(c) * a for c in p["coefs"]])
+        m, md = _mean(data), _median(data)
+        got.append({"mean": m, "median": md, "mean_minus_median": m - md,
+                    "median_minus_mean": md - m}[p["ask"]])
+    if max(got) - min(got) > 1e-9:
+        raise AuditError("the answer depends on a, so the table does not fix it")
+    if p["ask"].endswith("_minus_mean") or p["ask"].endswith("_minus_median"):
+        if got[0] <= 0:
+            raise AuditError("the stem asks how much greater, and it is not greater")
+    return got[0]
+
+
+def median_against_all(p: dict):
+    """The median of the rows printed, against the stated median of the whole group."""
+    md, ref = _median(p["values"]), float(p["reference"])
+    if p["ask"] == "difference":
+        return abs(md - ref)
+    v = ref - md if p["ask"] == "all_minus_table" else md - ref
+    if v <= 0:
+        raise AuditError("the stem asks how much greater, and it is not greater")
+    return v
+
 AUDITS = {
     "ovd_supply_shift_mean": supply_shift_mean,
     "ovd_supply_scaled_range": supply_scaled_range,
@@ -474,4 +644,80 @@ AUDITS = {
     "ovd_mean_identity": mean_identity,
     "ovd_reason_center": reason_center,
     "ovd_must_be_true": must_be_true,
+    # math wave m1: each alternate keeps its parent's params, so its parent's solver
+    "ovd_supply_shift_mean_alt1": supply_shift_mean,
+    "ovd_supply_scaled_range_alt1": supply_scaled_range,
+    "ovd_freq_stat_alt1": freq_stat,
+    "ovd_freq_order_alt1": freq_order,
+    "ovd_freq_two_alt1": freq_two,
+    "ovd_freq_choose_alt1": freq_choose,
+    "ovd_compare_sets_alt1": compare_sets,
+    "ovd_sd_compare_alt1": sd_compare,
+    "ovd_new_data_set_alt1": new_data_set,
+    "ovd_must_be_true_alt1": must_be_true,
+    "ovd_freq_easy1": freq_easy,
+    "ovd_dot_easy1": dot_easy,
+    "ovd_mean_totals_easy1": mean_totals_easy,
+    "ovd_unknown_easy1": unknown_easy,
+    "ovd_table_gap": table_gap,
+    "ovd_line_read": line_read,
+    "ovd_grouped_median": grouped_median,
+    "ovd_dot_pair": dot_pair,
+    "ovd_hist_mean_gap": hist_mean_gap,
+    "ovd_append_compare": append_compare,
+    # math wave m2
+    "ovd_line_read_alt1": line_read,
+    "ovd_line_read_alt2": line_read,
+    "ovd_hist_mean_gap_alt1": hist_mean_gap,
+    "ovd_hist_mean_gap_alt2": hist_mean_gap,
+    "ovd_freq_stat_hard1": freq_symbolic,
+    "ovd_table_stat_hard1": median_against_all,
+    # meeting 2026-12-07 task 5: each corrected sibling keeps its parent's params
+    "ovd_line_read_alt3": line_read,
+    "ovd_sd_compare_alt2": sd_compare,
+    "ovd_sd_compare_alt3": sd_compare,
+    "ovd_box_read_alt1": box_read,
+    "ovd_mean_totals_alt1": mean_totals,
+    "ovd_unknown_value_alt1": unknown_value,
+    # meeting 2026-12-07 task 3: scenario siblings keep their parents' params (plus the case id)
+    "ovd_hist_mean_gap_alt3": hist_mean_gap,
+    "ovd_new_data_set_alt2": new_data_set,
+    "ovd_dot_pair_alt1": dot_pair,
+    "ovd_freq_stat_alt2": freq_stat,
+    "ovd_line_read_alt4": line_read,
+    "ovd_box_compare_alt1": box_compare,
+    "ovd_box_read_alt2": box_read,
+    # task 5: siblings that never print an unnamed filler
+    "ovd_list_stat_alt1": _centre,
+    "ovd_table_stat_alt1": _centre,
+    "ovd_freq_two_alt2": freq_two,
+    "ovd_freq_two_alt3": freq_two,
 }
+
+
+# meeting 2026-12-07 task 5, second pass: the compare_sets siblings, where two
+# different lists that share both their mean and their median make "neither"
+# the key of the which-differ frame
+def compare_sets_any(p: dict):
+    if p["ask"] != "which_differ":
+        return compare_sets(p)
+    A, B = [float(v) for v in p["a"]], [float(v) for v in p["b"]]
+    if sorted(A) == sorted(B):
+        raise AuditError("the two data sets are the same")
+    same = (abs(_mean(A) - _mean(B)) < 1e-9, abs(_median(A) - _median(B)) < 1e-9)
+    return {**WHICH_DIFFER,
+            (True, True): "Neither the means nor the medians are different."}[same]
+
+
+AUDITS["ovd_compare_sets_alt2"] = compare_sets_any
+AUDITS["ovd_compare_sets_alt3"] = compare_sets_any
+
+
+# meeting 2026-12-07 task 3, wave 3 (W3a): scenario siblings keep their parents' params (plus the case id), so
+# their parents' solvers
+AUDITS["ovd_sd_compare_alt4"] = sd_compare
+AUDITS["ovd_table_stat_alt2"] = _centre
+AUDITS["ovd_freq_choose_alt2"] = freq_choose
+AUDITS["ovd_reason_center_alt1"] = reason_center
+AUDITS["ovd_mean_totals_alt2"] = mean_totals
+AUDITS["ovd_grouped_median_alt1"] = grouped_median

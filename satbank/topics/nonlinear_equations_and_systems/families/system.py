@@ -213,8 +213,14 @@ FRAMES = {
 
 def curve_line_system(rng: random.Random, seed: int, *, curve=None, line=None,
                       ask=None, frame=None, fmt=None, branch=None, offsets=None,
-                      wrongs=None, sign_rule=True, difficulty="medium") -> Item:
-    """One quadratic and one linear equation, printed as the source prints them."""
+                      wrongs=None, sign_rule=True, difficulty="medium",
+                      coef_as_printed=True) -> Item:
+    """One quadratic and one linear equation, printed as the source prints them.
+
+    `coef_as_printed=False` keeps the old reduced-form coefficients in the
+    "read the coefficient" pool; only `curve_line_system_easy1` asks for it, so
+    that its output stays as it was (it redraws every draw where that value
+    would not match the page)."""
     if curve is None:
         curve, line = _draw(rng)
     A1, B1, C1, D1 = _reduce(curve)
@@ -254,7 +260,8 @@ def curve_line_system(rng: random.Random, seed: int, *, curve=None, line=None,
     if ask in ("which_pair", "the_pair", "which_pair_plain", "both_pairs"):
         return _pair_item(seed, stem, pts, curve, line, A1, B1, C1, D1, B2, C2, D2,
                           ask, branch, offsets, wrongs, rng, rationale, P, difficulty)
-    key, pool, admits = _value_key(ask, pts, xs, ys, A1, B2, C2, D2, branch, line)
+    key, pool, admits = _value_key(ask, pts, xs, ys, A1, B2, C2, D2, branch, line,
+                                   curve if coef_as_printed else None)
     if key is None:
         raise ItemError("this draw does not answer the question asked")
     if not key.rational:
@@ -291,7 +298,23 @@ def _printed_coef(spec, mon):
     return cs[0] if len(cs) == 1 and abs(cs[0]) != 1 else None
 
 
-def _value_key(ask, pts, xs, ys, A1, B2, C2, D2, branch, line):
+def _shown_coef(spec, mon):
+    """The coefficient of `mon` in the equation as printed, sign and all, or
+    None when the page shows no single one. Unlike `_printed_coef` a bare x or
+    x² counts (its coefficient is 1 or −1), and so does the x² of a bracketed
+    curve, whose expansion starts 1·x²."""
+    kind = spec[0]
+    if kind == "terms":
+        cs = [q(c) for c, m in spec[1] + spec[2] if m == mon]
+        return cs[0] if len(cs) == 1 and cs[0] else None
+    if kind in ("factored", "square"):
+        return Q(1) if mon == "x2" else None
+    if kind == "bracket":                        # p·y + k = c(x + d)
+        return q(spec[3]) if mon == "x" else None
+    return None
+
+
+def _value_key(ask, pts, xs, ys, A1, B2, C2, D2, branch, line, curve):
     """The keyed value and the pool of wrong ones, with every *right* value
     struck out of the pool first.
 
@@ -303,7 +326,7 @@ def _value_key(ask, pts, xs, ys, A1, B2, C2, D2, branch, line):
     than one pool entry at a time.
     """
     key, pool, correct = _value_pool(ask, pts, xs, ys, A1, B2, C2, D2, branch,
-                                     line)
+                                     line, curve)
     if key is None:
         return None, {}, ()
     return key, _drop_correct(pool, correct, key), correct
@@ -321,7 +344,7 @@ def _drop_correct(pool: dict, correct, key) -> dict:
     return out
 
 
-def _value_pool(ask, pts, xs, ys, A1, B2, C2, D2, branch, line):
+def _value_pool(ask, pts, xs, ys, A1, B2, C2, D2, branch, line, curve):
     lo, hi = xs[0], xs[-1]
     ylo, yhi = ys[0], ys[-1]
     one = len(set(xs)) == 1
@@ -349,10 +372,15 @@ def _value_pool(ask, pts, xs, ys, A1, B2, C2, D2, branch, line):
             "sign": Mis("lost the sign when dividing", _neg(key)),
             "const": Mis("read the constant from the line as the answer",
                          -D2 / C2),
+            # the number as the page prints it, sign included: the reduced
+            # A·x² + B·x + C·y + D = 0 form flips it whenever the term sits on
+            # the right (y = 3x + 9 has B = −3)
             "line_coef": Mis("read the coefficient of x in the line as the answer",
-                             B2 if B2 else None),
+                             _shown_coef(line, "x") if curve is not None
+                             else (B2 if B2 else None)),
             "curve_coef": Mis("read the coefficient of x² in the curve as the "
-                              "answer", A1),
+                              "answer", _shown_coef(curve, "x2")
+                              if curve is not None else A1),
         }
         if key is None:
             return None, {}, ()

@@ -46,6 +46,14 @@ PYTHONPATH=. python3 .../option_check.py --sources
   ok   lin1.percent_original          6,000 items, 0 defects
 ```
 
+**Correction (math wave m1, 2026-11-19).** The `lin1.context_solve` line
+above no longer held: the museum scene's reader expected an ASCII hyphen in
+"(profit = total revenue - total expenses)", but the finished item prints the
+typeset minus sign, so every museum draw was unreadable (13 in 200 draws). The
+pre-wave checker fails the same way, so this was not caused by the wave. The
+reader now accepts either sign, and `--draws 200` gives 123 items, 0 defects
+and 77 grid-ins; the template's output is unchanged.
+
 That is `--draws 6000`: 95,270 option sets read back. Every one of the eighteen
 templates, plus all 47 official multiple-choice option sets (`--sources`; the
 other 18 source items are grid-ins, which have no options at all).
@@ -234,3 +242,33 @@ live in parameter combinations no official item uses: the official
 back clean, while the defects were 174 items in a 2,500-draw sweep of every
 template and 7 more that only a 6,000-draw sweep of `model_context` reached.
 Raise `--draws` until the count stops moving.
+
+## Math wave m2: the hard tier
+
+Seven templates in `families/hard.py` (six hard; `distribute_decimal` was written
+as `distribute_hard1` and made medium in review) are read back the same way. Four
+reuse a reader above: `chunk_hard1` and `distribute_decimal` go through
+`check_asked_value` (the decimal equation is parsed as printed),
+`count_solutions_hard1` through `check_count_solutions`, and
+`identity_constant_hard1` through `check_constant` with the second constant left
+open. Three have readers of their own:
+
+| template | reader |
+|---|---|
+| `lin1.context_solve_hard1` | the four numbers the stem prints, in order (start, time of the first reading, the first reading, the target); the rate from the first two, then the time asked ("how many more" or since the start) |
+| `lin1.model_context_hard1` | the stem's rates read by situation; the value the words force; each option solved and compared |
+| `lin1.expression_in_terms_hard1` | n, the two amounts and the variable read by situation; each option read as a polynomial and compared with (p - q)v + qn |
+
+```
+  ok   lin1.context_solve_hard1         444 items, 0 defects, 156 grid-ins
+  ok   lin1.model_context_hard1         600 items, 0 defects
+  ok   lin1.chunk_hard1                 419 items, 0 defects, 181 grid-ins
+  ok   lin1.expression_in_terms_hard1   600 items, 0 defects
+  ok   lin1.count_solutions_hard1       600 items, 0 defects
+  ok   lin1.distribute_decimal          246 items, 0 defects, 354 grid-ins
+  ok   lin1.identity_constant_hard1     293 items, 0 defects, 307 grid-ins
+```
+
+That is `--draws 600`. `--selftest` gains three injected faults, all caught: a
+two-step model equation printed rearranged, the two-kinds total printed
+unexpanded as a second option, and a two-readings key moved to the wrong letter.

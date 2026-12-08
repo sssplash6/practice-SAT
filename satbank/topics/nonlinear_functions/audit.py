@@ -521,3 +521,502 @@ AUDITS = {
     "nlf_exp_power_table": exp_power_table,
     "nlf_zeros_constant": zeros_constant,
 }
+
+
+# ================================================================ wave m1
+#
+# The `_alt` siblings print new situations around the same mathematics, so
+# they reuse the original's solver: their params mean what the original's
+# mean. The `_easy` templates that share a skill and a parameter meaning with
+# an original reuse its solver too; the rest are re-derived here, again from
+# the mathematics alone.
+
+def evaluate_easy1(p):
+    form = p["form"]
+    if form == "fall":
+        t = F(int(p["t"]))
+        return float(16 * t * t)
+    if form == "cube":
+        return float(F(int(p["s"])) ** 3)
+    if form == "drop_time":
+        return float(isqrt_exact(F(int(p["h"]))) / 4)
+    if form == "revenue":
+        price = F(int(p["p"]))
+        return float(price * (int(p["n0"]) - int(p["m"]) * price))
+    if form == "shot":
+        t = F(int(p["t"]))
+        return float(-16 * t * t + int(p["b"]) * t + int(p["c"]))
+    if form == "cost":
+        x = F(int(p["x"]))
+        return float(F(1, 2) * x * x + int(p["k"]))
+    raise AuditError(f"unknown evaluate_easy1 form {form!r}")
+
+
+def evaluate_easy2(p):
+    x0 = F(int(p["x0"]))
+    return pick(p, S(x0, int(p["lead"]) * x0 ** int(p["n"]) + int(p["k"])))
+
+
+def quad_feature_easy1(p):
+    # the y-intercept is the model's value at x = 0, which only the constant
+    # term survives to
+    x = F(0)
+    y0 = r(p["lead"]) * x * x + int(p["b"]) * x + int(p["c"])
+    return pick(p, S("start", y0))
+
+
+def y_intercept_easy1(p):
+    return pick(p, S(0, F(int(p["lead"])) * F(0) ** int(p["n"]) + int(p["k"])))
+
+
+def exp_steps_easy1(p):
+    value = r(p["a"])
+    for _ in range(int(p["n"])):
+        value *= r(p["f"])
+    return float(value)
+
+
+def interpret_value_alt1(p):
+    t = r(p["t"])
+    if p["ctx"] == "kick":
+        v = -16 * t * t + r(p["b"]) * t + r(p["a"])
+    else:
+        exact = r(p["a"]) * r(p["b"]) ** int(t)
+        v = F((exact + F(1, 2)).__floor__())
+    return pick(p, S("value", v))
+
+
+AUDITS.update({
+    "nlf_exp_anchor_alt1": exp_anchor,
+    "nlf_exp_reach_alt1": exp_reach,
+    "nlf_interpret_rate_alt1": interpret_rate,
+    "nlf_graph_context_alt1": graph_context,
+    "nlf_graph_context_alt2": graph_context,
+    "nlf_interpret_value_alt1": interpret_value_alt1,
+    "nlf_exp_model_easy1": exp_model,
+    "nlf_exp_evaluate_easy1": exp_evaluate,
+    "nlf_evaluate_easy1": evaluate_easy1,
+    "nlf_evaluate_easy2": evaluate_easy2,
+    "nlf_quad_feature_easy1": quad_feature_easy1,
+    "nlf_quad_feature_easy2": quad_feature,
+    "nlf_y_intercept_easy1": y_intercept_easy1,
+    "nlf_exp_steps_easy1": exp_steps_easy1,
+})
+
+
+# ------------------------------------------------- wave m1: Bluebook kinds
+
+def _half_up(v: F, places: int = 0) -> F:
+    s = F(10) ** places
+    return F(math.floor(v * s + F(1, 2)), s)
+
+
+def interpret_statement(p):
+    ctx, t = p["ctx"], int(p["t"])
+    if ctx == "bank":
+        v = _half_up(F(int(p["a"])) * r(p["b"]) ** t)
+    elif ctx == "kinetic":
+        v = F(int(p["m"]), 2) * t * t
+    elif ctx == "mass":
+        c2, c1, c0 = (r(c) for c in p["c"])
+        w = F(t, 7)
+        v = _half_up(c2 * w * w + c1 * w + c0)
+    elif ctx == "rectangle":
+        v = F(int(p["k"]) * t * t)
+    else:
+        v = F(int(p["a"]))
+    return pick(p, S("key", t, v))
+
+
+def graph_meaning(p):
+    mode = p["mode"]
+    if mode == "x_int":
+        h0, pk = r(p["h0"]), r(p["p"])
+        g = 4.9
+        v0 = 2 * g * float(pk)
+        z = (v0 + math.sqrt(v0 * v0 + 4 * g * float(h0))) / (2 * g)
+        return pick(p, S("hit", F(math.floor(z * 10 + 0.5), 10)))
+    if mode == "y_int":
+        return pick(p, S("start", int(p["a"])))
+    return pick(p, S("point", r(p["x0"]), r(p["y0"])))
+
+
+def graph_read(p):
+    mode = p["mode"]
+    if mode == "increasing":
+        return pick(p, S(0, int(p["h"])))
+    if mode == "vertex":
+        return pick(p, S(int(p["h"]), int(p["k"])))
+    return pick(p, S(p["shape"]))
+
+
+def graph_values(p):
+    mode = p["mode"]
+    if mode == "start":
+        h = int(p["h"])
+        return float(int(p["top"]) - F(h * h, int(p["d"])))
+    if mode == "asym_int":
+        return pick(p, S(0, int(p["c"]) + int(p["d"])))
+    return pick(p, S(len({r(z) for z in p["roots"]})))
+
+
+def evaluate_easy3(p):
+    form = p["form"]
+    x = r(p["x0"])
+    if form == "power":
+        return float(r(p["a"]) * x ** int(r(p["n"])) + r(p["k"]))
+    if form == "quad":
+        return float(x * x + r(p["b"]) * x + r(p["k"]))
+    if form == "linear_den":
+        return float(r(p["k"]) / (r(p["m"]) * x + r(p["d"])))
+    return float(r(p["a"]) * (r(p["p"]) - x) ** 2 + r(p["k"]))
+
+
+def x_intercept_easy1(p):
+    if p.get("fmt") == "spr":
+        # every zero is a right grid-in answer, and the key lists them all
+        zs = [r(z) for z in p["roots"]]
+        return ", ".join(str(int(z)) if z == int(z) else str(z) for z in zs)
+    return float(r(p["roots"][0]))
+
+
+def shift_graph(p):
+    k = int(p["k"])
+    return pick(p, S("shift", k if p["up"] else -k))
+
+
+def y_intercept_easy2(p):
+    if p["mode"] == "initial":
+        return float(int(p["a"]))
+    return pick(p, S(0, int(p["a"]) * int(p["base"]) ** 0 + int(p["c"])))
+
+
+def factor_from_zeros(p):
+    return pick(p, S(int(p["zeros"][int(p["i"])])))
+
+
+def solve_quadratic(p):
+    if p["mode"] == "shift":
+        return float(isqrt_exact(F(int(p["target"]) - int(p["k"]))))
+    return float(isqrt_exact(F(int(p["b"]), 16)))
+
+
+def build_square(p):
+    return pick(p, S(1, F(int(p["d"]), 4)))
+
+
+def abs_solve(p):
+    k, m, target = int(p["k"]), int(p["m"]), int(p["target"])
+    return float(F(abs(m - k * m) - target, abs(1 - k)))
+
+
+def form_shows(p):
+    if p["mode"] != "quad":
+        return pick(p, S(-int(p["n"])))
+    a, r1, r2 = int(p["a"]), int(p["r1"]), int(p["r2"])
+    b, c = -a * (r1 + r2), a * r1 * r2
+    return pick(p, S("vertex", c - F(b * b, 4 * a)))
+
+
+def exp_doubling(p):
+    mode = p["mode"]
+    if mode == "time":
+        return float(int(p["k"]))
+    if mode == "equation":
+        return pick(p, S(2, int(p["k"])))
+    if mode == "back":
+        return float(F(int(p["final"]), 2 ** int(p["periods"])))
+    return pick(p, S(int(p["n0"]), F(1, 2)))
+
+
+def exp_fit(p):
+    if p["mode"] == "balance":
+        a, later, n = r(p["a"]), r(p["later"]), int(p["n"])
+        factor = F(round((float(later / a)) ** (1 / n) * 100), 100)
+        return pick(p, S(a, factor))
+    a = r(p["a"]) if isinstance(p["a"], list) else F(int(p["a"]))
+    return pick(p, S(a, 1 + r(p["r"])))
+
+
+def exp_model_alt1(p):
+    return pick(p, S(1 + r(p["r"])))
+
+
+def factored_param(p):
+    return float(int(p["p"]) * int(p["z"]))
+
+
+def quad_constants(p):
+    mode = p["mode"]
+    if mode == "vertex_sum":
+        h, k, j = int(p["h"]), int(p["k"]), int(p["j"])
+        a = F(j, (1 - h) ** 2)
+        if a <= 0 or k >= 0:
+            raise AuditError("the parabola must open upward from below the axis")
+        return float(a * (1 - h) ** 2 + k)
+    if mode == "zeros_sum":
+        return float(2 * (1 - (int(p["r1"]) + int(p["r2"]))))
+    if mode == "graph_bc":
+        A, h, c = int(p["A"]), int(p["h"]), int(p["c"])
+        return float(-2 * A * h * c)
+    if mode == "seal":
+        D, pk, t = r(p["depth"]), int(p["p"]), int(p["t"])
+        return float(_half_up(D - D * F(t - pk, pk) ** 2))
+    return pick(p, S(int(p["r1"]), int(p["r2"]), int(p["m"])))
+
+
+def exp_constants(p):
+    mode = p["mode"]
+    if mode == "sum":
+        b = int(p["y0"]) - 1
+        a = nth_root(F(int(p["v1"]) - b), int(p["e"]))
+        return float(a + b)
+    if mode == "next_value":
+        C, n, V = int(p["C"]), int(p["n"]), int(p["V"])
+        a = nth_root(F(V, C), n)
+        return float(C * a ** (n + 1))
+    return float(F(12 * int(p["q"]), int(p["p"])))
+
+
+def exp_roman(p):
+    good = {"min_at": "quad_up", "display_max": "decay", "y_display": "shifted"}
+    want = good[p["mode"]]
+    return pick(p, S(*(int(k == want) for k in p["kinds"])))
+
+
+def radical_must(p):
+    return pick(p, S("lt" if p["neg"] else "apos"))
+
+
+def shift_rule(p):
+    mode = p["mode"]
+    if mode == "input_sub":
+        return float(3 * int(p["c"]) - sum(int(z) for z in p["zeros"]))
+    if mode == "shift_right":
+        return float(sum(int(z) + int(p["shift"]) for z in p["zeros"]))
+    if mode == "vertex_shift":
+        return float(int(p["h"]) - int(p["shift"]))
+    if mode == "up_value":
+        v = 1
+        for z in p["zeros"]:
+            v *= -int(z)
+        return float(v + int(p["k"]))
+    return pick(p, S(int(p["C"]) - int(p["k"])))
+
+
+AUDITS.update({
+    "nlf_interpret_statement": interpret_statement,
+    "nlf_graph_meaning": graph_meaning,
+    "nlf_graph_read": graph_read,
+    "nlf_graph_values": graph_values,
+    "nlf_evaluate_easy3": evaluate_easy3,
+    "nlf_x_intercept_easy1": x_intercept_easy1,
+    "nlf_shift_graph": shift_graph,
+    "nlf_y_intercept_easy2": y_intercept_easy2,
+    "nlf_factor_from_zeros": factor_from_zeros,
+    "nlf_solve_quadratic": solve_quadratic,
+    "nlf_build_square": build_square,
+    "nlf_abs_solve": abs_solve,
+    "nlf_form_shows": form_shows,
+    "nlf_exp_doubling": exp_doubling,
+    "nlf_exp_fit": exp_fit,
+    "nlf_exp_model_alt1": exp_model_alt1,
+    "nlf_factored_param": factored_param,
+    "nlf_quad_constants": quad_constants,
+    "nlf_exp_constants": exp_constants,
+    "nlf_exp_roman": exp_roman,
+    "nlf_radical_must": radical_must,
+    "nlf_shift_rule": shift_rule,
+})
+
+
+# ------------------------------------------------- wave m2: alts and medium
+
+def build_square_alt1(p):
+    # perimeter grows by d, so each of the four sides grows by d/4
+    return pick(p, S(1, F(int(p["d"]), 4)))
+
+
+def exp_model_alt1_alt1(p):
+    return pick(p, S(F(1) + r(p["r"])))
+
+
+def graph_read_alt1(p):
+    # k − 5(x − h)² rises on x < h, so [0, h] is the interval that rises throughout
+    h, k = int(p["h"]), int(p["k"])
+    if k - 5 * h * h <= 0:
+        raise AuditError("the drawn height must start above the ground")
+    return pick(p, S(0, h))
+
+
+def graph_values_alt1(p):
+    top, h, d = int(p["top"]), int(p["h"]), int(p["d"])
+    v = F(top) - F((0 - h) ** 2, d)
+    if v.denominator != 1:
+        raise AuditError("the start must sit on a gridline")
+    return float(v)
+
+
+def y_intercept_easy2_alt1(p):
+    # A·a^0 = A for any positive a
+    return float(int(p["a"]))
+
+
+def exp_constants_alt1(p):
+    # (p/q)t rises by 1 when t rises by q/p long units, U short units each
+    pp, qq, U = int(p["p"]), int(p["q"]), int(p["U"])
+    return float(F(qq, pp) * U)
+
+
+def interpret_initial_alt1(p):
+    return pick(p, S("start"))
+
+
+def solve_value_alt1(p):
+    k, m, target = r(p["k"]), int(p["m"]), r(p["target"])
+    if k <= 0:
+        raise AuditError("the coefficient must be positive")
+    return float(nth_root(target / k, m))
+
+
+def evaluate_med1(p):
+    c, x = [r(v) for v in p["coef"]], r(p["x0"])
+    if x >= 0:
+        raise AuditError("the medium variant evaluates at a negative input")
+    total = F(0)
+    for i, ci in enumerate(c):
+        total += ci * x ** i
+    return float(total)
+
+
+def interpret_value_med1(p):
+    if p["grow"]:
+        exact = F(int(p["a"])) * r(p["b"]) ** int(p["t"])
+        v = F(math.floor(exact + F(1, 2)))
+    else:
+        v = F(int(p["a"]), 2 ** int(p["steps"]))
+    return pick(p, S("value", v))
+
+
+def quad_feature_med1(p):
+    return pick(p, S("initial_height"))
+
+
+def exp_rate_med1(p):
+    rate = r(p["r"])
+    return float(1 + rate if p["up"] else 1 - rate)
+
+
+AUDITS.update({
+    "nlf_build_square_alt1": build_square_alt1,
+    "nlf_exp_model_alt1_alt1": exp_model_alt1_alt1,
+    "nlf_graph_read_alt1": graph_read_alt1,
+    "nlf_graph_values_alt1": graph_values_alt1,
+    "nlf_y_intercept_easy2_alt1": y_intercept_easy2_alt1,
+    "nlf_exp_constants_alt1": exp_constants_alt1,
+    "nlf_interpret_initial_alt1": interpret_initial_alt1,
+    "nlf_solve_value_alt1": solve_value_alt1,
+    "nlf_evaluate_med1": evaluate_med1,
+    "nlf_interpret_value_med1": interpret_value_med1,
+    "nlf_quad_feature_med1": quad_feature_med1,
+    "nlf_exp_rate_med1": exp_rate_med1,
+})
+
+
+# meeting 2026-12-07 task 5: corrected siblings keep their parents' mathematics and
+# params, so each is re-derived by its parent's solver
+AUDITS.update({
+    "nlf_abs_solve_alt1": abs_solve,
+    "nlf_exp_evaluate_alt1": exp_evaluate,
+    "nlf_exp_steps_alt1": exp_steps,
+    "nlf_graph_context_alt3": graph_context,
+    "nlf_graph_context_alt4": graph_context,
+    "nlf_graph_context_alt5": graph_context,
+    "nlf_solve_value_alt2": solve_value,
+    "nlf_exp_constants_alt2": exp_constants,
+    "nlf_x_intercept_easy1_alt1": x_intercept_easy1,
+    "nlf_interpret_initial_alt2": interpret_initial,
+    # second batch (families/fixes_t5.py)
+    "nlf_y_intercept_easy2_alt3": y_intercept_easy2,
+})
+
+
+# meeting 2026-12-07 task 3: scenario siblings (families/scenario.py). Each is re-derived
+# from its own params by the parent's mathematics; none reads the scenario case.
+
+def exp_rate_alt1(p):
+    mode = p["mode"]
+    if mode == "base_from_percent":
+        return float(1 + int(p["sign"]) * r(p["r"]))
+    if mode == "percent_from_period":
+        # a year is k months, where the exponent m/k is 1: the year multiplies by the base
+        return float(100 * (1 - r(p["base"])))
+    return pick(p, S(1 if p["rising"] else -1))
+
+
+def exp_model_alt2(p):
+    factor = 1 + int(p["sign"]) * r(p["r"])
+    return pick(p, S(r(p["a"]), factor, p["var"]))
+
+
+def exp_reach_alt2(p):
+    return pick(p, S(r(p["b"]), r(p["a"]), r(p["factor"])))
+
+
+def exp_period_alt1(p):
+    return pick(p, S(r(p["a"]), r(p["factor"]), f"/{int(p['k'])}"))
+
+
+def interpret_value_alt2(p):
+    exact = r(p["a"]) * r(p["factor"]) ** int(p["t"])
+    return pick(p, S("value", F((exact + F(1, 2)).__floor__())))
+
+
+def quad_feature_alt1(p):
+    mode = p["mode"]
+    h0, v0, g = r(p["h0"]), r(p["v0"]), r(p["g"])
+    if mode == "number":
+        return pick(p, S("initial_height"))
+    if mode == "kick":
+        return float(h0)
+    if mode == "start":
+        return pick(p, S("start", h0))
+    if mode == "vertex":
+        # h0 + v0 t - g t^2 is greatest at t = v0/(2g)
+        t = v0 / (2 * g)
+        return pick(p, S("max", h0 + v0 * t - g * t * t))
+    return pick(p, S("ground_time"))
+
+
+def graph_context_alt6(p):
+    h0, v0, g = r(p["h0"]), r(p["v0"]), r(p["g"])
+    if p["mode"] == "start":
+        return float(h0)
+    step = r(p["xstep"])
+    return float(round(v0 / (2 * g) / step) * step)
+
+
+AUDITS.update({
+    "nlf_exp_rate_alt1": exp_rate_alt1,
+    "nlf_exp_model_alt2": exp_model_alt2,
+    "nlf_exp_reach_alt2": exp_reach_alt2,
+    "nlf_exp_period_alt1": exp_period_alt1,
+    "nlf_interpret_value_alt2": interpret_value_alt2,
+    "nlf_quad_feature_alt1": quad_feature_alt1,
+    "nlf_graph_context_alt6": graph_context_alt6,
+})
+
+
+# task 3 wave 2 scenario siblings: one solver module per writer, merged here
+from .audit_w2 import AUDITS as _W2            # noqa: E402
+from .audit_w2_exp import AUDITS as _W2X       # noqa: E402
+from .audit_w2_motion import AUDITS as _W2M    # noqa: E402
+
+AUDITS.update(_W2)
+AUDITS.update(_W2X)
+AUDITS.update(_W2M)
+
+# task 3 wave 3 scenario siblings, row W3b (families/scenario_w3.py)
+from .audit_w3 import AUDITS as _W3B           # noqa: E402
+
+AUDITS.update(_W3B)

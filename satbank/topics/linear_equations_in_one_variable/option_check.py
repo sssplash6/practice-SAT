@@ -407,6 +407,7 @@ def check_asked_value(item) -> str:
 # ------------------------------------------------------- how many solutions
 
 COUNT_STEMS = [R(r"^How many solutions does the equation (?P<eq>.+) have\?$"),
+               R(r"^(?P<eq>.+) How many solutions does the given equation have\?$"),
                R(r"^(?P<eq>.+) How many solutions exist to the equation shown above\?$")]
 COUNT_WORDS = {"zero": 0, "none": 0, "exactly one": 1, "exactly 1": 1,
                "exactly two": 2, "exactly 2": 2, "exactly three": 3, "exactly 3": 3,
@@ -906,7 +907,7 @@ CONTEXT_SCENES = [
                  rf"\w+, the [\w ]+ earned \$(?P<profit>{N}) in profit from renting "
                  rf"(?P=thing) after paying daily expenses of \$(?P<costs>{N})\. How "
                  rf"many (?P=thing) did the [\w ]+ rent on \w+\? \(profit = total "
-                 rf"revenue - total expenses\)\.$"),
+                 rf"revenue [-−] total expenses\)\.$"),
      lambda g: (g["profit"] + g["costs"]) / g["per"]),
     ("overtime", R(rf"^(?P<who>\w+)'s regular wage at her job is p dollars per hour for "
                    rf"the first (?P<base>{N}) hours of work in a day plus (?P<rate>{N}) "
@@ -957,13 +958,526 @@ def check_context_solve(item) -> str:
     raise Unreadable(f"no reader for {item.stem!r}")
 
 
+# ------------------------------------- math wave m1: the new templates' readers
+
+RATE_EQ = R(rf"(?P<r>{N})(?P<v>[a-z]) \+ (?P<s>{N}) = (?P<f>{N})")
+RATE_ASK = R(rf"(?:interpretation of (?:the number )?|what the number |does the number )"
+             rf"(?P<n>{N})")
+PERIOD = r"(?:week|minute|hour|day|month)"
+
+
+def _mentions(text: str, value: Q) -> int:
+    """How often a whole number is printed as a number of its own in the text."""
+    v = str(value.numerator) if value.denominator == 1 else None
+    if v is None:
+        return 0
+    return len(re.findall(rf"(?<![\d.]){v}(?![\d]|\.\d)", text))
+
+
+def check_interpret_rate(item) -> str:
+    """start + rate*periods = final. Each sentence claims the asked number is one
+    of four quantities, and each quantity is worked out from the printed
+    equation: the rate, the periods to double the start, the amount after one
+    period, the periods to reach the final amount from nothing. Exactly one of
+    those claims may come out equal to the asked number."""
+    text = plain(item.stem)
+    m = RATE_EQ.search(text)
+    ask = RATE_ASK.search(text)
+    if m is None or ask is None:
+        raise Unreadable(f"no reader for {item.stem!r}")
+    rate, start, final = num(m.group("r")), num(m.group("s")), num(m.group("f"))
+    want = num(ask.group("n"))
+    if rate != want:
+        raise AssertionError(f"the stem asks about {want}, but the equation's rate is "
+                             f"{rate}")
+    if (final - start) / rate <= 0 or ((final - start) / rate).denominator != 1:
+        raise AssertionError("the equation does not reach the final amount in whole "
+                             "periods")
+    prose = text.replace(m.group(0), " ")
+    for what, v in (("starting", start), ("final", final)):
+        if _mentions(prose, v) < 1:
+            raise AssertionError(f"the {what} amount {v} is in the equation but not in "
+                                 f"the words")
+    hits, kinds = [], []
+    for c in item.choices:
+        t = plain(c).strip()
+        if "double" in t:
+            kind, said = "double", start / rate
+        elif re.search(rf"\bafter 1 {PERIOD}\b", t):
+            kind, said = "at_one", start + rate
+        elif "would take" in t:
+            got = re.findall(rf"\$?({N})", t)
+            if len(got) != 1 or num(got[0]) != final:
+                raise AssertionError(f"{c!r} names an amount the stem does not reach")
+            kind, said = "to_final", final / rate
+        elif re.search(rf"\beach {PERIOD}\b", t):
+            kind, said = "rate", rate
+        else:
+            raise Unreadable(f"{c!r} is not a claim this reader knows")
+        kinds.append(kind)
+        hits.append(said == want)
+    if len(set(kinds)) != 4:
+        raise AssertionError(f"two options make the same kind of claim: {kinds}")
+    return verdict(item, hits, f"the number {want} is the rate")
+
+
+PROFIT_EQ = R(rf"(?P<eq>{N} = {N}[a-z] - {N}|{N}[a-z] - {N} = {N})")
+TERM_ASK = R(rf"(?:interpretation of|describes what) (?P<t>{N}[a-z]) ")
+
+
+def check_interpret_revenue(item) -> str:
+    """profit = price*v - costs. The asked term must be the price times v in the
+    printed equation; the only true sentence about it is the revenue from all v
+    units, not one unit and not a cost."""
+    text = plain(item.stem)
+    m, ask = PROFIT_EQ.search(text), TERM_ASK.search(text)
+    if m is None or ask is None:
+        raise Unreadable(f"no reader for {item.stem!r}")
+    term = ask.group("t")
+    var = term[-1]
+    lhs, rhs = m.group("eq").split("=")
+    sides = [poly(lhs), poly(rhs)]
+    model = [s_ for s_ in sides if len(s_) == 2]
+    if len(model) != 1:
+        raise AssertionError("exactly one side of the equation should hold the unknown")
+    rate = poly(term)
+    if len(rate) != 2 or rate[0] != 0 or unknowns(term) != {var}:
+        raise AssertionError(f"{term!r} is not a rate times {var}")
+    if model[0][1] != rate[1]:
+        raise AssertionError(f"{term!r} is not the term printed in the equation")
+    if model[0][0] >= 0:
+        raise AssertionError("the equation does not subtract a fixed cost")
+    profit = [s_ for s_ in sides if len(s_) == 1][0][0]
+    if profit <= 0:
+        raise AssertionError("the profit is not positive")
+    hits, kinds = [], []
+    for c in item.choices:
+        t = plain(c).strip()
+        what = ("revenue" if "revenue" in t and "cost" not in t else
+                "cost" if "cost" in t and "revenue" not in t else None)
+        scope = ("each" if re.search(r"\beach\b", t) else
+                 "all" if re.search(rf"\b{var}\b", t) else None)
+        if what is None or scope is None:
+            raise Unreadable(f"{c!r} is not a claim this reader knows")
+        kinds.append((what, scope))
+        hits.append((what, scope) == ("revenue", "all"))
+    if len(set(kinds)) != 4:
+        raise AssertionError(f"two options make the same kind of claim: {kinds}")
+    return verdict(item, hits, f"{term} is revenue across all {var}")
+
+
+EASY_CONTEXTS = [
+    R(rf"^A club ordered (?P<total>{N}) T-shirts for its members, and each shirt was "
+      rf"either (?P<c1>\w+) or (?P<c2>\w+)\. Of the shirts ordered, (?P<part>{N}) were "
+      rf"(?P=c1)\. How many (?P=c2) shirts did the club order\?$"),
+    R(rf"^A city bus had (?P<part>{N}) passengers when it left a station\. At the next "
+      rf"stop, some passengers got on the bus and no passengers got off\. The bus then "
+      rf"had (?P<total>{N}) passengers\. How many passengers got on the bus at that "
+      rf"stop\?$"),
+    R(rf"^A hiking trail is (?P<total>{N}) kilometers \(km\) long\. A hiker has already "
+      rf"walked (?P<part>{N}) km of the trail\. How many more kilometers must the hiker "
+      rf"walk to finish the trail\?$"),
+    R(rf"^(?P<who>\w+) wants to buy a bicycle that costs \$(?P<total>{N})\. So far, "
+      rf"(?P=who) has saved \$(?P<part>{N})\. How many more dollars does (?P=who) need "
+      rf"to save to buy the bicycle\?$"),
+    R(rf"^A basketball team scored (?P<total>{N}) points in a game\. The team scored "
+      rf"(?P<part>{N}) points in the first half of the game\. How many points did the "
+      rf"team score in the second half\?$"),
+    R(rf"^A weather station recorded a total of (?P<total>{N}) millimeters \(mm\) of "
+      rf"rain over two days\. On the first day, the station recorded (?P<part>{N}) mm of "
+      rf"rain\. How many millimeters of rain did the station record on the second "
+      rf"day\?$"),
+    R(rf"^A community garden received a donation of (?P<total>{N}) seed packets\. The "
+      rf"gardeners planted the seeds from (?P<part>{N}) of the packets in the spring and "
+      rf"saved the rest for the fall\. How many seed packets did the gardeners save for "
+      rf"the fall\?$"),
+    R(rf"^A total of (?P<total>{N}) people contributed to a charity event as either a "
+      rf"donor or a volunteer\. (?P<part>{N}) people contributed as a donor\. How many "
+      rf"people contributed as a volunteer\?$"),
+    R(rf"^An office printer prints (?P<rate>{N}) pages per minute\. At this rate, how "
+      rf"many minutes will it take the printer to print (?P<total>{N}) pages\?$"),
+    R(rf"^Tickets to a school concert cost \$(?P<rate>{N}) each\. (?P<who>\w+) paid "
+      rf"\$(?P<total>{N}) for tickets to the concert\. How many tickets did (?P=who) "
+      rf"buy\?$"),
+    R(rf"^A food bank volunteer packed (?P<total>{N}) cans of soup into boxes\. Each box "
+      rf"holds (?P<rate>{N}) cans, and every box the volunteer packed was full\. How many "
+      rf"boxes did the volunteer pack\?$"),
+    R(rf"^A cyclist rides at a constant speed of (?P<rate>{N}) miles per hour\. How many "
+      rf"hours will it take the cyclist to ride (?P<total>{N}) miles\?$"),
+    R(rf"^One lap around a running track is (?P<rate>{N}) meters\. How many laps must a "
+      rf"runner complete to run a total of (?P<total>{N}) meters\?$"),
+    R(rf"^A gardener planted (?P<total>{N}) tulip bulbs in rows, with (?P<rate>{N}) "
+      rf"bulbs in each row\. How many rows of tulip bulbs did the gardener plant\?$"),
+]
+
+
+def check_context_easy(item) -> str:
+    """A part of a whole, or a number of equal groups: the words say which."""
+    for pat in EASY_CONTEXTS:
+        m = pat.match(item.stem)
+        if m is None:
+            continue
+        g = {k: num(v) for k, v in m.groupdict().items() if k in ("total", "part", "rate")}
+        want = g["total"] - g["part"] if "part" in g else g["total"] / g["rate"]
+        if want <= 0 or want.denominator != 1:
+            raise AssertionError(f"the words give {want}, which is not a count")
+        return verdict(item, [num(c) == want for c in item.choices], f"{want}")
+    raise Unreadable(f"no reader for {item.stem!r}")
+
+
+EASY_MODELS = [
+    (R(rf"^(?P<a>{N}) times a number (?P<v>\w) is equal to (?P<t>{N})\. Which equation "
+       rf"represents this situation\?$"), lambda a, t: t / a),
+    (R(rf"^(?P<a>{N}) more than a number (?P<v>\w) is (?P<t>{N})\. Which equation "
+       rf"represents this situation\?$"), lambda a, t: t - a),
+    (R(rf"^(?P<a>{N}) less than a number (?P<v>\w) is (?P<t>{N})\. Which equation "
+       rf"represents this situation\?$"), lambda a, t: t + a),
+    (R(rf"^Each ticket to a science museum costs \$(?P<a>{N})\. \w+ spent a total of "
+       rf"\$(?P<t>{N}) on (?P<v>\w) tickets to the museum\. Which equation represents "
+       rf"this situation\?$"), lambda a, t: t / a),
+    (R(rf"^A teacher has (?P<v>\w) boxes of pencils\. Each box holds (?P<a>{N}) pencils, "
+       rf"and the teacher has (?P<t>{N}) pencils in all\. Which equation represents this "
+       rf"situation\?$"), lambda a, t: t / a),
+]
+
+
+def check_model_easy(item) -> str:
+    """Each option is solved; only the one the sentence forces may hold."""
+    for pat, fn in EASY_MODELS:
+        m = pat.match(item.stem)
+        if m is None:
+            continue
+        var, target = m.group("v"), fn(num(m.group("a")), num(m.group("t")))
+        hits = [eq_unknowns(c) == {var} and solution(c) == ("one", target)
+                for c in item.choices]
+        return verdict(item, hits, f"{var} = {target}")
+    raise Unreadable(f"no reader for {item.stem!r}")
+
+
+# ----------------------------- math wave m1 C2: readers for the Bluebook new kinds
+
+TIMES = R(rf"(?:(?P<twice>twice)|(?P<m>{N}) times) as many")
+MORE = R(rf"(?P<d>{N}) more ")
+
+
+def check_times_more(item) -> str:
+    """m times as many and d more: the smaller amount is d/(m - 1)."""
+    t, mo = TIMES.findall(item.stem), MORE.findall(item.stem)
+    if len(t) != 1 or len(mo) != 1:
+        raise Unreadable(f"no reader for {item.stem!r}")
+    m = Q(2) if t[0][0] else num(t[0][1])
+    want = num(mo[0]) / (m - 1)
+    return verdict(item, [num(c) == want for c in item.choices], f"{want}")
+
+
+NOSOL_GIVEN = R(r"^(?P<eq>.+) In the given equation, (?P<letter>\w) is a constant\. The "
+                r"equation has no solution\. What is the value of (?P=letter) ?\?$")
+
+
+def check_no_solution_given(item) -> str:
+    """Each printed value is put back into the printed equation; only one may
+    leave it with no solution."""
+    m = NOSOL_GIVEN.match(item.stem)
+    if m is None:
+        raise Unreadable(item.stem)
+    eq, letter = m.group("eq"), m.group("letter")
+    hits = [could_be(eq, {letter: num(c)}, None, "none") for c in item.choices]
+    return verdict(item, hits, f"no solution for one printed value of {letter}")
+
+
+SAME_STEM = R(r"^(?P<eq>.+) Which equation has the same solution as the given "
+              r"equation\?$")
+
+
+def check_same_solution(item) -> str:
+    """Same solution is the property itself, so every option is solved."""
+    m = SAME_STEM.match(item.stem)
+    if m is None:
+        raise Unreadable(item.stem)
+    want = solution(m.group("eq"))
+    return verdict(item, [solution(c) == want for c in item.choices],
+                   f"solution set {want}")
+
+
+DECREASES = [
+    (R(rf"inventory starts with (?P<s>{N}) paper cups, and the manager estimates that "
+       rf"(?P<r>{N}) of these paper cups are used each day\. .+ will the supply of paper "
+       rf"cups reach (?P<l>{N})\?$"), False),
+    (R(rf"^An office has (?P<s>{N}) sheets of printer paper\. The office uses about "
+       rf"(?P<r>{N}) sheets each day\. .+ will the office have (?P<l>{N}) sheets of "
+       rf"printer paper left\?$"), False),
+    (R(rf"^At the start of winter, a farm had (?P<s>{N}) bales of hay\. The farmer feeds "
+       rf"(?P<r>{N}) bales of hay to the cattle each day\. .+ will the farm have "
+       rf"(?P<l>{N}) bales of hay\?$"), False),
+    (R(rf"^A generator starts with (?P<s>{N}) gallons of fuel in its tank and uses "
+       rf"(?P<r>{N}) gallons of fuel each hour while it runs\. After how many hours of "
+       rf"running will (?P<l>{N}) gallons of fuel remain in the tank\?$"), False),
+    (R(rf"^A bowl contains (?P<s>{N}) ounces of water\. .+ decreases by 1 ounce every "
+       rf"(?P<r>{N}) days\. If (?P<l>{N}) ounces of water remain in this bowl, for how "
+       rf"many days has it been uncovered\?$"), True),
+    (R(rf"^A block of ice packed in a cooler weighs (?P<s>{N}) pounds\. .+ decreases by "
+       rf"1 pound every (?P<r>{N}) hours\. If the block now weighs (?P<l>{N}) pounds, for "
+       rf"how many hours has it been melting\?$"), True),
+    (R(rf"^A rain barrel held (?P<s>{N}) gallons of water .+ loses 1 gallon of water "
+       rf"every (?P<r>{N}) hours\. If (?P<l>{N}) gallons of water are left in the "
+       rf"barrel, for how many hours has the barrel been leaking\?$"), True),
+]
+
+
+def check_decrease(item) -> str:
+    for pat, every in DECREASES:
+        m = pat.search(item.stem)
+        if m is None:
+            continue
+        s_, r_, l_ = (num(m.group(k)) for k in ("s", "r", "l"))
+        want = (s_ - l_) * r_ if every else (s_ - l_) / r_
+        return verdict(item, [num(c) == want for c in item.choices], f"{want}")
+    raise Unreadable(f"no reader for {item.stem!r}")
+
+
+FIXED_RATES = [
+    R(rf"paid \$(?P<f>{N}) for the box of cereal and \$(?P<r>{N}) per pound for the "
+      rf"strawberries\. If \w+ paid a total of \$(?P<t>{N}) .+ to find (?P<v>\w), the "
+      rf"number of pounds"),
+    R(rf"paid a total of \$(?P<t>{N}) for a [\w ]+ by making a down payment of "
+      rf"\$(?P<f>{N}) plus (?P<v>\w) monthly payments of \$(?P<r>{N}) each\."),
+    R(rf"^A taxi ride costs \$(?P<f>{N}) plus \$(?P<r>{N}) for each mile driven\. \w+'s "
+      rf"taxi ride cost a total of \$(?P<t>{N})\. .+ to find (?P<v>\w), the number of "
+      rf"miles"),
+    R(rf"^A parking garage charges \$(?P<f>{N}) to enter plus \$(?P<r>{N}) for each "
+      rf"hour a car is parked\. \w+ paid \$(?P<t>{N}) to park in the garage\. Which "
+      rf"equation represents this situation, where (?P<v>\w) is the number of hours"),
+    R(rf"^A plumber charges a fee of \$(?P<f>{N}) for each visit plus \$(?P<r>{N}) per "
+      rf"hour of work\. The plumber's bill for one visit was \$(?P<t>{N})\. .+ to find "
+      rf"(?P<v>\w), the number of hours"),
+]
+
+
+def check_fixed_rate(item) -> str:
+    """fixed + rate*v = total: only the equation with that solution is right."""
+    for pat in FIXED_RATES:
+        m = pat.search(item.stem)
+        if m is None:
+            continue
+        var = m.group("v")
+        want = (num(m.group("t")) - num(m.group("f"))) / num(m.group("r"))
+        hits = [eq_unknowns(c) == {var} and solution(c) == ("one", want)
+                for c in item.choices]
+        return verdict(item, hits, f"{var} = {want}")
+    raise Unreadable(f"no reader for {item.stem!r}")
+
+
+COMBINED = R(rf"(?P<a>{N}) more than (?P<m>{N}) times")
+COMBINED_TOTAL = [R(rf"completed (?P<t>{N}) sales\."), R(rf"read (?P<t>{N}) books in"),
+                  R(rf"sold (?P<t>{N}) muffins"), R(rf"had (?P<t>{N}) visitors")]
+
+
+def check_combined(item) -> str:
+    """x + (m*x + a) = total: the smaller amount is (total - a)/(m + 1)."""
+    m = COMBINED.search(item.stem)
+    tot = [t.search(item.stem) for t in COMBINED_TOTAL]
+    tot = [t for t in tot if t]
+    if m is None or len(tot) != 1:
+        raise Unreadable(f"no reader for {item.stem!r}")
+    want = (num(tot[0].group("t")) - num(m.group("a"))) / (num(m.group("m")) + 1)
+    return verdict(item, [num(c) == want for c in item.choices], f"{want}")
+
+
+TWO_ITEMS = [
+    R(rf"for \$(?P<t>{N})\. Each package of party hats cost \$(?P<p1>{N}), and each "
+      rf"cupcake cost \$(?P<p2>{N})\. If \w+ bought (?P<n1>{N}) packages"),
+    R(rf"spent \$(?P<t>{N}) on notebooks and pens for a class\. Each notebook cost "
+      rf"\$(?P<p1>{N}), and each pen cost \$(?P<p2>{N})\. If \w+ bought (?P<n1>{N}) "
+      rf"notebooks"),
+    R(rf"bought (?P<n1>{N}) bags of soil and some flower plants and spent \$(?P<t>{N}) "
+      rf"in all\. Each bag of soil cost \$(?P<p1>{N}), and each flower plant cost "
+      rf"\$(?P<p2>{N})\."),
+    R(rf"spent \$(?P<t>{N}) on snacks for a team\. The coach bought (?P<n1>{N}) boxes "
+      rf"of granola bars for \$(?P<p1>{N}) each and spent the rest on bottles of water "
+      rf"that cost \$(?P<p2>{N}) each\."),
+]
+
+
+def check_two_items(item) -> str:
+    for pat in TWO_ITEMS:
+        m = pat.search(item.stem)
+        if m is None:
+            continue
+        g = {k: num(v) for k, v in m.groupdict().items()}
+        want = (g["t"] - g["p1"] * g["n1"]) / g["p2"]
+        return verdict(item, [num(c) == want for c in item.choices], f"{want}")
+    raise Unreadable(f"no reader for {item.stem!r}")
+
+
+# ------------------------------------------------ math wave m2: the hard tier
+
+def check_rate_readings(item) -> str:
+    """A start, a reading some time later, and a target. The stem prints the
+    four numbers in that order whatever the situation, so they are read off
+    the page in order, the rate is found from the first two readings, and the
+    asked time is solved for."""
+    found = [num(t) for t in re.findall(r"\$?\d[\d,]*", plain(item.stem))]
+    if len(found) != 4:
+        raise Unreadable(f"{len(found)} numbers in {item.stem!r}, not 4")
+    S, t1, M, L = found
+    per = (M - S) / t1
+    if per == 0:
+        raise AssertionError("the two readings show no change")
+    total = (L - S) / per
+    if total <= t1:
+        raise AssertionError("the target is reached before the first reading")
+    want = total - t1 if "how many more" in item.stem else total
+    return verdict(item, [num(c) == want for c in item.choices], f"{want}")
+
+
+MODEL_HARD = [
+    ("cost", R(rf"^An office prints an average of (?P<P>{N}) pages each week\. Its "
+               rf"printer uses one ink cartridge for every (?P<E>{N}) pages printed, "
+               rf"and each cartridge costs \$(?P<C>{N})\. The office manager wants to "
+               rf"lower the weekly cost of ink by \$(?P<cut>{N})\. .+?fewer pages, "
+               rf"(?P<v>\w), the office")),
+    ("cost", R(rf"^A tour boat travels an average of (?P<P>{N}) miles each week, and it "
+               rf"travels an average of (?P<E>{N}) miles on each gallon of fuel\. Fuel "
+               rf"for the boat costs \$(?P<C>{N}) per gallon\. The owner of the boat "
+               rf"wants to spend \$(?P<cut>{N}) less on fuel each week\. .+?fewer "
+               rf"miles, (?P<v>\w), the boat")),
+    ("cost", R(rf"^A landscaping company mows an average of (?P<P>{N}) acres of grass "
+               rf"each week\. Its mowers use 1 gallon of gasoline for every (?P<E>{N}) "
+               rf"acres mowed, and gasoline costs \$(?P<C>{N}) per gallon\. To cut its "
+               rf"weekly spending on gasoline by \$(?P<cut>{N}), .+?fewer acres, "
+               rf"(?P<v>\w), the company")),
+    ("net", R(rf"^An artist sells framed prints through a website\. Each print sells for "
+              rf"\$(?P<price>{N}), and the website keeps (?P<fee>{N})% of the sales price "
+              rf"of every print sold\. The materials for each print cost the artist "
+              rf"\$(?P<make>{N})\. .+?the number of prints, (?P<v>\w), the artist must "
+              rf"sell to make a profit of \$(?P<T>{N})\?$")),
+    ("net", R(rf"^A beekeeper sells jars of honey at a farmers market for "
+              rf"\$(?P<price>{N}) each\. The market charges sellers (?P<fee>{N})% of the "
+              rf"price of each jar sold, and filling and labeling each jar costs the "
+              rf"beekeeper \$(?P<make>{N})\. .+?the number of jars, (?P<v>\w), the "
+              rf"beekeeper must sell to earn a profit of \$(?P<T>{N})\?$")),
+    ("net", R(rf"^A band sells T-shirts at its concerts for \$(?P<price>{N}) each\. The "
+              rf"concert hall takes (?P<fee>{N})% of the price of each shirt sold, and "
+              rf"printing each shirt costs the band \$(?P<make>{N})\. .+?the number of "
+              rf"shirts, (?P<v>\w), the band must sell to make a profit of "
+              rf"\$(?P<T>{N})\?$")),
+]
+
+
+def check_model_hard(item) -> str:
+    """The words fix one value of the unknown; exactly one option must solve to it."""
+    for what, pat in MODEL_HARD:
+        m = pat.match(item.stem)
+        if m is None:
+            continue
+        g = {k: num(v) for k, v in m.groupdict().items() if k != "v"}
+        var = m.group("v")
+        if what == "cost":
+            # each thing costs C/E dollars, and the savings are `cut` dollars
+            target = g["cut"] / (g["C"] / g["E"])
+        else:
+            each = g["price"] * (1 - g["fee"] / 100) - g["make"]
+            if each <= 0:
+                raise AssertionError("every unit loses money")
+            target = g["T"] / each
+        hits = [eq_unknowns(c) == {var} and solution(c) == ("one", target)
+                for c in item.choices]
+        return verdict(item, hits, f"{var} = {target}")
+    raise Unreadable(f"no reader for {item.stem!r}")
+
+
+TWO_HARD = [
+    R(rf"^A science quiz has (?P<n>{N}) questions, and each question is worth either "
+      rf"(?P<p>{N}) points or (?P<q>{N}) points\. If (?P<v>\w) of the questions are worth "
+      rf"(?P<p2>{N}) points each,"),
+    R(rf"^A school is sending (?P<n>{N}) vehicles on a field trip\. Each vehicle is "
+      rf"either a bus that seats (?P<p>{N}) passengers or a van that seats (?P<q>{N}) "
+      rf"passengers\. If (?P<v>\w) of the vehicles are buses,"),
+    R(rf"^A community garden has (?P<n>{N}) rows, and each row is planted with either "
+      rf"tomatoes or peppers\. A row of tomatoes needs (?P<p>{N}) liters of water each "
+      rf"day, and a row of peppers needs (?P<q>{N}) liters of water each day\. If "
+      rf"(?P<v>\w) is the number of rows of tomatoes,"),
+    R(rf"^A banquet hall will set up (?P<n>{N}) tables for a dinner\. Each table is "
+      rf"either a round table that seats (?P<p>{N}) guests or a long table that seats "
+      rf"(?P<q>{N}) guests\. .+? if (?P<v>\w) of the tables are round\?$"),
+    R(rf"^A theater sold (?P<n>{N}) tickets for a play\. Each ticket was either a "
+      rf"balcony ticket that cost \$(?P<p>{N}) or a main-floor ticket that cost "
+      rf"\$(?P<q>{N})\. If (?P<v>\w) of the tickets sold were balcony tickets,"),
+    R(rf"^A library packed (?P<n>{N}) boxes of donated books\. Each box held either "
+      rf"(?P<p>{N}) hardcover books or (?P<q>{N}) paperback books, but not both\. If "
+      rf"(?P<v>\w) of the boxes held hardcover books,"),
+]
+
+
+def check_two_kinds(item) -> str:
+    """v of n at p each and the rest at q each is the polynomial (p - q)v + qn;
+    an option is right only when it reads back as that polynomial."""
+    for pat in TWO_HARD:
+        m = pat.match(item.stem)
+        if m is None:
+            continue
+        n, p_, q = (num(m.group(k)) for k in ("n", "p", "q"))
+        if "p2" in m.groupdict() and num(m.group("p2")) != p_:
+            raise AssertionError("the stem gives the first kind two amounts")
+        v = m.group("v")
+        want = p_trim([q * n, p_ - q])
+        hits = []
+        for c in item.choices:
+            try:
+                got = poly(c)
+            except NotPolynomial:
+                hits.append(False)
+                continue
+            hits.append(unknowns(c) <= {v} and p_trim(list(got)) == want)
+        return verdict(item, hits, f"the expression {p_ - q}{v} + {q * n}")
+    raise Unreadable(f"no reader for {item.stem!r}")
+
+
 CHECKS = {
+    "lin1.chunk_alt1": check_asked_value,
+    "lin1.reciprocal_alt1": check_asked_value,
+    "lin1.identity_constant_alt1": check_constant,
+    "lin1.then_value_easy1_alt1": check_asked_value,
+    "lin1.context_two_items_alt1": check_two_items,
+    "lin1.combined_total_alt1": check_combined,
+    "lin1.times_more_alt1": check_times_more,
+    "lin1.context_solve_easy2_alt1": check_context_easy,
+    "lin1.identity_constant_easy1_alt1": check_constant,
+    "lin1.no_solution_constant_alt1": check_constant,
+    "lin1.percent_original_alt1": check_percent,
+    "lin1.context_solve_alt1": check_context_solve,
+    "lin1.context_solve_hard1": check_rate_readings,
+    "lin1.model_context_hard1": check_model_hard,
+    "lin1.chunk_hard1": check_asked_value,
+    "lin1.expression_in_terms_hard1": check_two_kinds,
+    "lin1.count_solutions_hard1": check_count_solutions,
+    "lin1.identity_constant_hard1": check_constant,
+    "lin1.distribute_decimal": check_asked_value,
+    "lin1.times_more": check_times_more,
+    "lin1.no_solution_coef": check_no_solution_given,
+    "lin1.grouped_sum": check_asked_value,
+    "lin1.context_decrease": check_decrease,
+    "lin1.same_solution": check_same_solution,
+    "lin1.model_fixed_rate": check_fixed_rate,
+    "lin1.combined_total": check_combined,
+    "lin1.chunk_expression": check_asked_value,
+    "lin1.context_two_items": check_two_items,
+    "lin1.interpret_coefficient_alt1": check_interpret_rate,
+    "lin1.interpret_coefficient_alt2": check_interpret_revenue,
+    "lin1.context_solve_easy1": check_context_easy,
+    "lin1.context_solve_easy2": check_context_easy,
+    "lin1.then_value_easy1": check_asked_value,
+    "lin1.count_solutions_easy1": check_count_solutions,
+    "lin1.identity_constant_easy1": check_constant,
+    "lin1.model_context_easy1": check_model_easy,
+    "lin1.distribute_easy1": check_asked_value,
     "lin1.solve": check_asked_value,
     "lin1.distribute": check_asked_value,
     "lin1.then_value": check_asked_value,
     "lin1.chunk": check_asked_value,
     "lin1.reciprocal": check_asked_value,
     "lin1.count_solutions": check_count_solutions,
+    "lin1.count_solutions_alt1": check_count_solutions,
     "lin1.identity_constant": check_constant,
     "lin1.no_solution_constant": check_constant,
     "lin1.identity_pair": check_pair,
@@ -977,6 +1491,271 @@ CHECKS = {
     "lin1.interpret_coefficient": check_interpret,
     "lin1.percent_original": check_percent,
 }
+
+
+# ---- meeting 2026-12-07 task 3, group T4: scenario siblings (families/scenario.py)
+#
+# A scenario stem is assembled from a case's sentences, so these readers never look for a situation's own words.
+# They find the two amounts the setup prints and which one is the rate (the one whose sentence says per, each or
+# every one of the unit x counts), whether the amount grows or is used up (the words of the setup and of the
+# quantity asked about), and the total the question states; then they solve what the page says.
+
+_SN = r"(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"      # a number, never swallowing the comma after it
+
+
+def _alike(a, b):
+    """'hour' and 'hours', 'kilogram' and 'kilograms': a shared start of four letters, or a whole short word."""
+    if min(len(a), len(b)) >= 4:
+        return a[:4] == b[:4]
+    return a == b or (b.startswith(a) if len(a) < len(b) else a.startswith(b))
+
+
+def _counted(xdef):
+    """The noun x counts or measures in: 'the number of hours the car is parked' -> 'hours'."""
+    m = re.search(r"\bnumber of ([a-z\-]+)", xdef) or re.search(r"\bin ([a-z\-]+)", xdef)
+    if not m:
+        raise Unreadable(f"no counted noun in {xdef!r}")
+    return m.group(1)
+
+
+def _quantities(setup):
+    """Each printed amount in the setup, as (value, unit words, clause). A number joined to a word by a hyphen
+    or an age ('at age 3') is not an amount."""
+    out = []
+    for cl in re.split(r"(?<=\.)\s+|\s+(?:plus|and)\s+", setup):
+        for m in re.finditer(r"(\$?)" + _SN + r"(%?)(-?)((?:\s+[a-z\-]+){0,3})", cl):
+            if m.group(4) or re.search(r"\bages?\s+$", cl[:m.start()]):
+                continue
+            unit = {"$"} if m.group(1) else {"%"} if m.group(3) else set(m.group(5).split())
+            if unit:
+                out.append((num(m.group(2)), unit, cl))
+    return out
+
+
+def _rate_and_start(setup, noun):
+    qs = _quantities(setup)
+
+    def marked(cl, strict):
+        for words in re.findall(r"\b(?:per|each|every)((?:\s+[a-z\-]+){1,3})", cl, re.I):
+            if not strict or any(_alike(w, noun) for w in words.lower().split()):
+                return True
+        return False
+    rate = None
+    for strict in (True, False):
+        hits = [q_ for q_ in qs if marked(q_[2], strict)]
+        if len(hits) == 1:
+            rate = hits[0]
+            break
+        if len(hits) > 1:
+            raise Unreadable(f"{len(hits)} amounts read as an amount per unit")
+    if rate is None:
+        raise Unreadable("no amount reads as an amount per unit")
+    rest = [q_ for q_ in qs if q_ is not rate]
+    same = [q_ for q_ in rest if any(_alike(u, w) for u in q_[1] for w in rate[1])]
+    rest = same if len(same) == 1 else rest
+    if len(rest) != 1:
+        raise Unreadable(f"{len(rest)} other amounts, not one starting amount")
+    return rate[0], rest[0][0]
+
+
+_DOWN = re.compile(r"\b(left|still (?:in|on|to be|owes?)|remain\w*|owes?|drain\w*|drop\w*|fall\w*|fell|cool\w*|"
+                   r"melt\w*|evaporat\w*|los\w*|uses? up|used up|spends?|burn\w*|empties|emptied|unload\w*|"
+                   r"feeds?|pours?|hands? out|serves?|removes?|pays? down|decreas\w*|lower\w*|shrink\w*)\b", re.I)
+
+
+def _setup_input(setup, xdef, ydef, total):
+    """The input at which the setup's amount equals the stated total."""
+    rate, start = _rate_and_start(plain(setup), _counted(xdef))
+    slope = -rate if _DOWN.search(setup + " " + ydef) else rate
+    if slope == 0:
+        raise Unreadable("a zero rate")
+    return (total - start) / slope
+
+
+SOLVE_SCENARIO = R(rf"^(?P<setup>.*) If (?P<ydef>.+?) is (?P<t>{_SN}), what is (?P<xdef>.+?)\?$")
+
+
+def check_context_scenario(item) -> str:
+    """The setup and the stated total, solved; multiple choice or grid-in."""
+    m = SOLVE_SCENARIO.match(item.stem)
+    if not m:
+        raise Unreadable("not the scenario solve stem")
+    want = _setup_input(m.group("setup"), m.group("xdef"), m.group("ydef"), num(m.group("t")))
+    if item.fmt == "spr":
+        got = num(item.answer)
+        if got != want:
+            raise AssertionError(f"keyed {got}, but the setup reaches the total at {want}")
+        return f"scenario: {want}"
+    return verdict(item, [num(c) == want for c in item.choices], f"scenario: {want}")
+
+
+MODEL_SCENARIO = R(rf"^(?P<setup>.*) Which equation can be used to find (?P<v>\w), (?P<xdef>.+?), if "
+                   rf"(?P<ydef>.+?) is (?P<t>{_SN})\?$")
+
+
+def check_model_scenario(item) -> str:
+    """Each equation solved; exactly one gives the input the setup and the stated total force."""
+    m = MODEL_SCENARIO.match(item.stem)
+    if not m:
+        raise Unreadable("not the scenario model stem")
+    var = m.group("v")
+    want = _setup_input(m.group("setup"), m.group("xdef"), m.group("ydef"), num(m.group("t")))
+    hits = []
+    for c in item.choices:
+        if eq_unknowns(c) != {var}:
+            hits.append(False)
+            continue
+        hits.append(solution(c) == ("one", want))
+    return verdict(item, hits, f"{var} = {want}")
+
+
+CHECKS.update({
+    "lin1.context_solve_alt2": check_context_scenario,
+    "lin1.model_context_alt1": check_model_scenario,
+})
+
+# grid-in frames: the stem reader above also decides a typed answer
+SPR_CHECKS = {
+    "lin1.context_solve_alt2": check_context_scenario,
+}
+
+
+# second batch: lin1.interpret_coefficient_alt3, lin1.model_fixed_rate_alt1, lin1.context_decrease_alt1
+
+INTERPRET_SCENARIO = R(rf"^.+?\. The equation (?P<m>{_SN})(?P<v>[a-z]) \+ (?P<b>{_SN}) = (?P<t>{_SN}) can be used "
+                       rf"to find (?P=v), .+?, when (?P<ydef>.+?),? is (?P<t2>{_SN})\. Which of the following is the "
+                       rf"best interpretation of the number (?P<n>{_SN}) in this context\?$")
+
+
+def check_interpret_scenario(item) -> str:
+    """m*u + b = total. Each sentence claims the asked number is one quantity of the amount b + m*u, worked out
+    from the printed equation: the increase for one more unit, the units to double from b, the amount at 1, the
+    units to grow by a printed number. Exactly one claim may equal the asked number."""
+    m = INTERPRET_SCENARIO.match(plain(item.stem))
+    if not m:
+        raise Unreadable("not the scenario interpretation stem")
+    rate, start, total, want = (num(m.group(k)) for k in ("m", "b", "t", "n"))
+    if num(m.group("t2")) != total:
+        raise AssertionError("the equation's total is not the total the sentence states")
+    if rate != want:
+        raise AssertionError(f"the stem asks about {want}, but the coefficient is {rate}")
+    if (total - start) / rate <= 0:
+        raise AssertionError("the equation does not reach its total at a positive input")
+    ydef = m.group("ydef").lower()
+    hits = []
+    for c in item.choices:
+        t = plain(c).strip()
+        if ydef not in t.lower():
+            raise Unreadable(f"{c!r} is not about {ydef!r}")
+        if re.match(r"^The increase in .+ for each additional [a-z\- ]+$", t):
+            said = rate
+        elif re.match(r"^The number of [a-z\- ]+ it takes for .+ to double$", t):
+            said = start / rate
+        elif (g := re.match(rf"^The number of [a-z\- ]+ it would take for .+ to increase by (?P<k>{_SN})$", t)):
+            said = num(g.group("k")) / rate
+        elif re.search(r" when .+ is 1$", t):
+            said = start + rate
+        else:
+            raise Unreadable(f"{c!r} is not a claim this reader knows")
+        hits.append(said == want)
+    return verdict(item, hits, f"the number {want} is the rate")
+
+
+FIXED_SCENARIO = [
+    R(rf"^(?P<setup>.*?\.) (?P<ydef>[A-Z][^.]*?) is (?P<t>{_SN})\. Which equation represents this situation, "
+      rf"where (?P<v>\w) is (?P<xdef>.+?)\?$"),
+    R(rf"^(?P<setup>.*) If (?P<ydef>.+?) is (?P<t>{_SN}), which of the following equations can be used to find "
+      rf"(?P<v>\w), (?P<xdef>.+?)\?$"),
+]
+
+
+def check_fixed_rate_scenario(item) -> str:
+    """Each equation solved; exactly one gives the input the setup and the stated total force."""
+    for pat in FIXED_SCENARIO:
+        m = pat.match(item.stem)
+        if m:
+            break
+    else:
+        raise Unreadable("not a scenario fixed-rate stem")
+    var = m.group("v")
+    want = _setup_input(m.group("setup"), m.group("xdef"), m.group("ydef"), num(m.group("t")))
+    hits = [eq_unknowns(c) == {var} and solution(c) == ("one", want) for c in item.choices]
+    return verdict(item, hits, f"{var} = {want}")
+
+
+DECREASE_SCENARIO = R(rf"^(?P<setup>.*) What is (?P<xdef>.+?) when (?P<ydef>.+?) is (?P<t>{_SN})\?$")
+
+
+def check_decrease_scenario(item) -> str:
+    """The setup and the amount left, solved; multiple choice or grid-in. The setup must read as used up."""
+    m = DECREASE_SCENARIO.match(item.stem)
+    if not m:
+        raise Unreadable("not the scenario decrease stem")
+    if not _DOWN.search(m.group("setup") + " " + m.group("ydef")):
+        raise AssertionError("the setup does not read as an amount used up")
+    want = _setup_input(m.group("setup"), m.group("xdef"), m.group("ydef"), num(m.group("t")))
+    if item.fmt == "spr":
+        got = num(item.answer)
+        if got != want:
+            raise AssertionError(f"keyed {got}, but the amount reaches what is left at {want}")
+        return f"decrease: {want}"
+    return verdict(item, [num(c) == want for c in item.choices], f"decrease: {want}")
+
+
+CHECKS.update({
+    "lin1.interpret_coefficient_alt3": check_interpret_scenario,
+    "lin1.model_fixed_rate_alt1": check_fixed_rate_scenario,
+    "lin1.context_decrease_alt1": check_decrease_scenario,
+})
+SPR_CHECKS["lin1.context_decrease_alt1"] = check_decrease_scenario
+
+# task 3 wave 2 (families/scenario_w2.py): lin1.expression_in_terms_alt1, read from the printed page
+W2_RATE = R(r"^(?P<setup>.+?) If (?P<v>\w) is (?P<xdef>.+?), which of the following expressions represents "
+            r"(?P<ydef>.+?)\?$")
+W2_KINDS = R(rf"^.+? On one day, a total of (?P<n>{N}) (?P<ma>.+?) and (?P<mb>.+?) were sold\. "
+             rf"Each (?P<a>.+?) sold for \$(?P<pa>{N}), and each (?P<b>.+?) sold for \$(?P<pb>{N})\. "
+             rf"If (?P<v>\w) is (?P<xdef>.+?) that day, which of the following expressions represents the total "
+             rf"amount, in dollars, of that day's sales of (?P=ma) and (?P=mb)\?$")
+
+
+def _stems4(text: str) -> set:
+    return {w[:4] for w in re.findall(r"[a-z]+", text.lower()) if len(w) >= 4}
+
+
+def check_expression_alt1(item) -> str:
+    m = W2_KINDS.match(item.stem)
+    if m:
+        n, pa, pb, v = num(m.group("n")), num(m.group("pa")), num(m.group("pb")), m.group("v")
+        # which plural the definition names: "the number of quilts sold" holds "quilts", not "placemats"
+        xa, xb = (f" {m.group('ma')} " in f" {m.group('xdef')} "), (f" {m.group('mb')} " in f" {m.group('xdef')} ")
+        if xa == xb:
+            xa, xb = len(_stems4(m.group("xdef")) & _stems4(m.group("a"))), \
+                len(_stems4(m.group("xdef")) & _stems4(m.group("b")))
+        if xa == xb:
+            raise Unreadable(f"{m.group('xdef')!r} names both items or neither")
+        mine, other = (pb, pa) if xb > xa else (pa, pb)
+        want = (other * n, mine - other)          # x at its own price, the other n - x at theirs
+    else:
+        m = W2_RATE.match(item.stem)
+        if not m:
+            raise Unreadable(f"no reader for {item.stem!r}")
+        v = m.group("v")
+        nums = re.findall(rf"(?<![\w.]){N}", m.group("setup"))
+        if len(nums) != 1:
+            raise Unreadable(f"the setup prints {len(nums)} numbers, not one rate")
+        want = (Q(0), num(nums[0]))
+    hits = []
+    for c in item.choices:
+        try:
+            got = poly(c)
+        except NotPolynomial:
+            hits.append(False)
+            continue
+        hits.append(unknowns(c) == {v} and p_trim(list(got)) == p_trim(list(want)))
+    return verdict(item, hits, f"the expression {want[1]}{v} + {want[0]}")
+
+
+CHECKS["lin1.expression_in_terms_alt1"] = check_expression_alt1
 
 
 # ------------------------------------------------- proving the check bites
@@ -1075,6 +1854,128 @@ def selftest() -> int:
     cases.append(("two equations true for the same n", item,
                   CHECKS["lin1.model_count_mix"]))
 
+    # 8. math wave m1: a rate distractor that is also true of the number. At
+    #    3t + 9 = 21 the snow doubles its depth in 9/3 = 3 hours.
+    item = _draw("lin1.interpret_coefficient_alt1",
+                 lambda it: it.params["scene"] == "snow")
+    item.stem = ("When a snowstorm began, the snow on the ground at a weather station "
+                 "was 9 inches deep. Snow then fell at a constant rate until the snow was "
+                 "21 inches deep. The number of hours, t, that this took can be found "
+                 "with the equation 3t + 9 = 21. What does the number 3 represent in "
+                 "this equation?")
+    item.choices = ["The depth of the snow, in inches, after 1 hour of the storm",
+                    "The number of inches of snow that fell each hour",
+                    "The number of hours it would take for 21 inches of snow to fall on "
+                    "bare ground",
+                    "The number of hours it took for the depth of the snow to double"]
+    item.answer = "B"
+    cases.append(("a rate distractor also true of the number", item,
+                  CHECKS["lin1.interpret_coefficient_alt1"]))
+
+    # 9. two revenue-for-all claims, one of them the key
+    item = _draw("lin1.interpret_coefficient_alt2")
+    k = keyed(item)
+    item.choices[(k + 1) % 4] = item.choices[k].replace("The ", "The total ", 1)
+    cases.append(("a second revenue-for-all claim", item,
+                  CHECKS["lin1.interpret_coefficient_alt2"]))
+
+    # 10. an easy context with its key moved to the wrong letter
+    item = _draw("lin1.context_solve_easy1")
+    item.answer = "ABCD"[(keyed(item) + 1) % 4]
+    cases.append(("an easy key on the wrong letter", item,
+                  CHECKS["lin1.context_solve_easy1"]))
+
+    # 11. an easy model with a second equation that has the key's solution
+    item = _draw("lin1.model_context_easy1")
+    item.choices[(keyed(item) + 1) % 4] = _same_equation(item.choices[keyed(item)], 3)
+    cases.append(("an easy model rearranged", item, CHECKS["lin1.model_context_easy1"]))
+
+    # 12. C2: a second option with the same solution as the given equation
+    item = _draw("lin1.same_solution")
+    item.choices[(keyed(item) + 1) % 4] = _same_equation(item.choices[keyed(item)], 2)
+    cases.append(("a second same-solution equation", item,
+                  CHECKS["lin1.same_solution"]))
+
+    # 13. C2: the fixed-and-rate model printed rearranged
+    item = _draw("lin1.model_fixed_rate", lambda it: "." not in it.choices[keyed(it)])
+    item.choices[(keyed(item) + 2) % 4] = _same_equation(item.choices[keyed(item)], 1)
+    cases.append(("a fixed-rate model rearranged", item,
+                  CHECKS["lin1.model_fixed_rate"]))
+
+    # 14. C2: a time on the wrong letter
+    item = _draw("lin1.context_decrease")
+    item.answer = "ABCD"[(keyed(item) + 1) % 4]
+    cases.append(("a decrease key on the wrong letter", item,
+                  CHECKS["lin1.context_decrease"]))
+
+    # 15. m2: a second equation for the two-step model, printed rearranged
+    item = _draw("lin1.model_context_hard1")
+    item.choices[(keyed(item) + 1) % 4] = _same_equation(item.choices[keyed(item)], 2)
+    cases.append(("a two-step model rearranged", item, CHECKS["lin1.model_context_hard1"]))
+
+    # 16. m2: the two-kinds total written a second way among the options
+    item = _draw("lin1.expression_in_terms_hard1")
+    k = keyed(item)
+    v = item.params["var"]
+    n, p_, q = (int(item.params[x]) for x in ("n", "p", "q"))
+    item.choices[(k + 1) % 4] = f"{p_}{v} + {q}({n} - {v})"
+    cases.append(("the two-kinds total unexpanded", item,
+                  CHECKS["lin1.expression_in_terms_hard1"]))
+
+    # 17. m2: a rate-from-two-readings time on the wrong letter
+    item = _draw("lin1.context_solve_hard1")
+    item.answer = "ABCD"[(keyed(item) + 1) % 4]
+    cases.append(("a two-readings key on the wrong letter", item,
+                  CHECKS["lin1.context_solve_hard1"]))
+
+    # 18. task 3: a scenario model with a second equation that has the key's solution, and a scenario grid-in
+    #     keyed with the total divided by the rate (the start left in)
+    item = _draw("lin1.model_context_alt1")
+    item.choices[(keyed(item) + 1) % 4] = _same_equation(item.choices[keyed(item)], 2)
+    cases.append(("a scenario model rearranged", item, CHECKS["lin1.model_context_alt1"]))
+    item = next(it for it in (generate("lin1.context_solve_alt2", s) for s in range(400)) if it.fmt == "spr")
+    item.answer = str(Q(item.params["total"]).limit_denominator() / abs(Q(item.params["m"]).limit_denominator()))
+    cases.append(("a scenario grid-in keyed without taking off the start", item,
+                  SPR_CHECKS["lin1.context_solve_alt2"]))
+
+    # 19. task 3, second batch: an interpretation whose start is the square of the rate (so "the units to double"
+    #     is also true of the number), a fixed-rate model with a second equation that has the key's solution, and
+    #     a decrease grid-in keyed with the start divided by the rate (the amount left not taken off)
+    item = _draw("lin1.interpret_coefficient_alt3",
+                 lambda it: Q(it.params["coef"]).limit_denominator().denominator == 1
+                 and it.params["coef"] ** 2 < it.params["total"])
+    mm = int(item.params["coef"])
+    item.stem = re.sub(rf"(?<=\d{re.escape(item.params['var'])} \+ )[\d,.]+(?= = )", f"{mm * mm:,}", item.stem)
+    cases.append(("a scenario interpretation also true of the doubling", item,
+                  CHECKS["lin1.interpret_coefficient_alt3"]))
+    item = _draw("lin1.model_fixed_rate_alt1", lambda it: "." not in it.choices[keyed(it)])
+    item.choices[(keyed(item) + 1) % 4] = _same_equation(item.choices[keyed(item)], 2)
+    cases.append(("a scenario fixed-rate model rearranged", item, CHECKS["lin1.model_fixed_rate_alt1"]))
+    item = next(it for it in (generate("lin1.context_decrease_alt1", s) for s in range(400)) if it.fmt == "spr")
+    item.answer = str(Q(item.params["start"]).limit_denominator() / Q(item.params["rate"]).limit_denominator())
+    cases.append(("a scenario decrease grid-in keyed without taking off what is left", item,
+                  SPR_CHECKS["lin1.context_decrease_alt1"]))
+
+    # task 3 wave 2: a scenario expression keyed one letter off
+    item = _draw("lin1.expression_in_terms_alt1")
+    item.answer = "ABCD"[("ABCD".index(item.answer) + 1) % 4]
+    cases.append(("a scenario expression keyed one letter off", item, CHECKS["lin1.expression_in_terms_alt1"]))
+
+    # task 3 wave 3: a two-items count keyed one letter off; a two-reductions price with a second option as
+    # close to the page's value as the key
+    item = _draw("lin1.context_two_items_alt2")
+    item.answer = "ABCD"[("ABCD".index(item.answer) + 1) % 4]
+    cases.append(("a scenario two-items count keyed one letter off", item, CHECKS["lin1.context_two_items_alt2"]))
+    def _w3_want(it):
+        return Q(it.params["paid"]).limit_denominator(100) / (
+            (1 - Q(it.params["d1"]).limit_denominator(100)) * (1 - Q(it.params["d2"]).limit_denominator(100)))
+    item = _draw("lin1.percent_original_alt2", lambda it: _w3_want(it) != num(it.choices[keyed(it)]))
+    i = keyed(item)
+    # the key restated to the cent: exactly as close to the page's value as the key itself
+    item.choices[(i + 1) % 4] = item.choices[i] + ".00"
+    cases.append(("a scenario two-reductions price with a second option as close as the key", item,
+                  CHECKS["lin1.percent_original_alt2"]))
+
     bad = 0
     for what, item, checker in cases:
         try:
@@ -1161,7 +2062,93 @@ def main() -> int:
         tail = f", {skipped:,} grid-ins" if skipped else ""
         print(f"{mark} {name:<30} {made:>5,} items, {bad} defects{tail}   ({what})")
         worst |= 1 if bad else 0
+    for name, checker in SPR_CHECKS.items():           # task 3: grid-in frames read from the stem
+        if args.template and name not in args.template:
+            continue
+        made = bad = 0
+        for seed in range(args.draws):
+            try:
+                item = generate(name, seed)
+            except ItemError:
+                continue
+            if item.fmt != "spr":
+                continue
+            made += 1
+            try:
+                checker(item)
+            except (AssertionError, Unreadable) as exc:
+                bad += 1
+                if bad == 1 or args.all:
+                    print(f"\n{name} seed {seed}: {exc}")
+                    print(item.pretty())
+        print(f"{'  ok  ' if not bad else ' FAIL '} {name + ' [grid-in]':<30} {made:>5,} items, {bad} defects")
+        worst |= 1 if bad else 0
     return worst
+
+
+# task 3 wave 3, group W3c (families/scenario_w3.py): read from the printed page only
+
+import difflib  # noqa: E402  (this section's own import, kept beside the code it serves)
+
+W3_TWO = R(rf"Each (?P<a>.+?) (?:sells for|costs) \$(?P<pa>{N}), and each (?P<b>.+?) (?:sells for|costs) "
+           rf"\$(?P<pb>{N})\. If (?P<n1>{N}) (?P<m1>.+?) and some (?P<m2>.+?) are (?P<v>sold|bought|ordered) for a "
+           rf"total of \$(?P<t>{N}), how many (?P=m2) are (?P=v)\?$")
+
+
+def check_two_items_w3(item) -> str:
+    """The given count is of whichever item its plural names (the closer of the two printed singulars); the asked
+    count is what the money left buys at the other price."""
+    m = W3_TWO.search(item.stem)
+    if m is None:
+        raise Unreadable(f"no reader for {item.stem!r}")
+    pa, pb, n1, t = num(m.group("pa")), num(m.group("pb")), num(m.group("n1")), num(m.group("t"))
+
+    def near(x, y):
+        return difflib.SequenceMatcher(None, x, y).ratio()
+    to_a = near(m.group("m1"), m.group("a")) - near(m.group("m1"), m.group("b"))
+    back = near(m.group("m2"), m.group("b")) - near(m.group("m2"), m.group("a"))
+    if to_a == 0 or back == 0 or (to_a > 0) != (back > 0):
+        raise Unreadable("the two plurals do not tell the two items apart")
+    p1, p2 = (pa, pb) if to_a > 0 else (pb, pa)
+    want = (t - p1 * n1) / p2
+    if want <= 0 or want.denominator != 1:
+        raise AssertionError(f"the page gives {want} of an item")
+    if item.fmt == "spr":
+        if num(item.answer) != want:
+            raise AssertionError(f"keyed {item.answer}, but the page gives {want}")
+        return f"{want}"
+    return verdict(item, [num(c) == want for c in item.choices], f"{want}")
+
+
+W3_PCT = R(rf"is first reduced by (?P<d1>{N})%\. A customer then receives an additional (?P<d2>{N})% off the reduced "
+           rf"price and pays \$(?P<paid>{N})\. Which of the following best approximates .+, in dollars\?$")
+
+
+def check_percent_w3(item) -> str:
+    """'Best approximates' is decided by distance from what the page gives, so two equally close options fail."""
+    m = W3_PCT.search(item.stem)
+    if m is None:
+        raise Unreadable(f"no reader for {item.stem!r}")
+    left = (1 - num(m.group("d1")) / 100) * (1 - num(m.group("d2")) / 100)
+    if left <= 0:
+        raise AssertionError("the two reductions leave nothing to pay")
+    want = num(m.group("paid")) / left
+    gaps = [abs(num(c) - want) for c in item.choices]
+    return verdict(item, [g == min(gaps) for g in gaps], f"about {float(want):,.2f}")
+
+
+CHECKS.update({
+    "lin1.context_two_items_alt2": check_two_items_w3,
+    "lin1.percent_original_alt2": check_percent_w3,
+})
+SPR_CHECKS["lin1.context_two_items_alt2"] = check_two_items_w3
+
+
+# task 5: siblings that never print an unnamed filler (families/fillers.py)
+CHECKS.update({
+    "lin1.distribute_alt1": check_asked_value,
+    "lin1.then_value_alt1": check_asked_value,
+})
 
 
 if __name__ == "__main__":

@@ -31,7 +31,8 @@ from ...item import ItemError, Mis, assemble
 
 __all__ = ["q", "num_str", "MINUS", "year_text", "bow", "ascending", "snap", "assemble_num", "pick", "separated",
            "closest_guard", "regression", "fit_scatter", "balance", "clean",
-           "listing", "count_word", "ordinal", "cap_first", "plural"]
+           "listing", "count_word", "ordinal", "cap_first", "plural", "spread", "guarded",
+           "as_before", "interval_why", "interval_span", "extreme_why", "point_why"]
 
 MINUS = "−"          # U+2212, the minus sign the source items print
 
@@ -293,6 +294,121 @@ def pick(pool: dict, order, wrongs=None) -> list:
     return out
 
 
+def _printed(key, vals, places):
+    """How assemble_num prints the key and three distractors.
+
+    Its own choice of places never fires, since the values it counts include
+    the key, so each option prints at the places it is given.
+    """
+    return num_str(key, places), [num_str(v, places) for v in vals]
+
+
+def _looks(opt: str, signed: bool) -> tuple:
+    return ("/" in opt, "." in opt) + ((opt.startswith(MINUS),) if signed else ())
+
+
+def spread(rng: random.Random, pool: dict, key, order, *, signed: bool = False,
+           places: int | None = None, apart=None, ok=None,
+           weights=(1, 1, 1, 1)) -> list:
+    """A free draw's three misconceptions, chosen so the key can print in any place.
+
+    `pick` with a template's fixed order offers the same three mistakes in every
+    free draw, and when those three sit on one side of the key the key prints in
+    the same place every time: curve_read keyed B in 1,000 of 1,000 draws. Here
+    the draw lists every named mistake in the pool that could print beside this
+    key, splits them into those below the key and those above it, and lets the
+    rng choose first how many go below (which is the key's place among the four
+    ascending options) and then which ones. Options still print ascending and
+    every one is named; only which named mistakes a draw offers varies.
+
+    What is offered has to survive the checks that follow, so it is filtered
+    here rather than thrown away there, which would skew the places again:
+    `apart` is the gridline gap `separated` enforces, `ok` any further test of
+    one value (the closest guard), and a trio is refused when the key would be
+    the only option of its form or look (`assemble`, `assemble_num`, the
+    structure check) or the only one of its sign. `weights` tilts the choice of
+    place, for a pool that can fill some places only for some keys.
+
+    Returns a `wrongs` list for `pick` naming exactly the three chosen. A longer
+    list would let `assemble` prefer a fourth name of the key's own form over
+    one of the three, and the key would land somewhere else.
+    """
+    from itertools import combinations
+
+    key = q(key)
+    cands, seen = [], {key}
+    for name in order:
+        value = pool[name][1]
+        if value is None:
+            continue
+        x = q(value)
+        if x in seen or (not signed and x <= 0):
+            continue
+        if places is not None and _round(x, places) != x:
+            continue
+        if apart is not None and abs(x - key) < q(apart):
+            continue
+        if ok is not None and not ok(x):
+            continue
+        seen.add(x)
+        cands.append((name, x))
+    places_by_rank: dict = {}
+    for trio in combinations(cands, 3):
+        vals = [x for _, x in trio]
+        if signed and not any((x < 0) == (key < 0) for x in vals):
+            continue
+        if not any((x.denominator == 1) == (key.denominator == 1) for x in vals):
+            continue
+        ks, vs = _printed(key, vals, places)
+        if len(set(vs + [ks])) != 4:
+            continue
+        looks = [_looks(s, signed) for s in vs]
+        mine = _looks(ks, signed)
+        if sum(1 for s in looks if s[:2] == mine[:2]) == 0:
+            continue
+        if mine not in looks and max(looks.count(s) for s in looks) > 1:
+            continue
+        rank = sum(1 for x in vals if x < key)
+        places_by_rank.setdefault(rank, []).append([n for n, _ in trio])
+    if not places_by_rank:
+        raise ItemError("the pool cannot name three wrong answers for this key")
+    ranks = sorted(places_by_rank)
+    rank = rng.choices(ranks, weights=[weights[r] for r in ranks])[0]
+    trios = places_by_rank[rank]
+    return trios[rng.randrange(len(trios))]
+
+
+def as_before(key, mistakes, rng, *, apart, value, **kw) -> None:
+    """Refuse a free draw exactly when the template's fixed order refused it.
+
+    `spread` changes only which named mistakes a free draw offers. A draw the
+    fixed order could not print (two options closer than a gridline, a true
+    value too near the middle of two options, the key alone in its look) was
+    refused and redrawn before, so it is refused still: every seed keeps the
+    question, the figure and the key it always had, and a saved question comes
+    back as the same question with its wrong answers spread. `mistakes` are the
+    fixed order's picks and `kw` the template's own `assemble_num` keywords.
+    """
+    choices = assemble_num(key, mistakes, rng, **kw)[0]
+    pre, suf = kw.get("prefix", ""), kw.get("suffix", "")
+    vals = [q(c.removeprefix(pre).removesuffix(suf).replace(MINUS, "-").replace(",", ""))
+            for c in choices]
+    others = [v for v in vals if v != q(key)]
+    separated(key, others, apart)
+    closest_guard(value, key, others)
+
+
+def guarded(guard, *args):
+    """`guard(*args, [x])` as a yes or no, for `spread`'s `ok`."""
+    def ok(x):
+        try:
+            guard(*args, [x])
+        except ItemError:
+            return False
+        return True
+    return ok
+
+
 def ascending(choices, reasons, letter):
     """Put numeric options in the order the SAT prints them.
 
@@ -402,3 +518,92 @@ def year_text(v) -> str:
 
 def cap_first(s: str) -> str:
     return s[0].upper() + s[1:] if s else s
+
+
+# ------------------------------------------------------- naming the traps
+#
+# Meeting 2026-12-07, task 5: a trap name is the mistake that gives its option,
+# in this draw's own numbers. These build the names for the items that offer
+# one of several readings off a chart, so the parent templates and their
+# siblings name them the same way. They read the draw; they never touch `rng`.
+
+def interval_why(i: int, best: int, values: list, direction: str, worst: int,
+                 span, unit: str = "", step=None) -> str:
+    """Why a student picks interval i over the keyed interval `best`.
+
+    `values` are the readings, `span(i)` says where interval i is ("between 0
+    and 10 minutes", "from 2010 to 2011") and `worst` is the offered interval
+    that moves furthest against the asked direction. A change between readings
+    that are not on gridlines of `step` can only be read approximately, so it is
+    quoted as "about".
+    """
+    vals = [q(v) for v in values]
+    moves = [vals[t + 1] - vals[t] for t in range(len(vals) - 1)]
+    m, k = moves[i], moves[best]
+
+    def size(t):
+        exact = step is None or all((vals[u] / q(step)).denominator == 1 for u in (t, t + 1))
+        return f"{'' if exact else 'about '}{num_str(abs(moves[t]))}{unit}"
+
+    flat = f"picked the interval {span(i)}, where the reading does not change"
+    if direction == "either":
+        if m == 0:
+            return flat
+        return (f"misjudged the changes: the change {span(i)} is {size(i)}, but the "
+                f"change {span(best)} is {size(best)}")
+    noun, down = ("fall", True) if direction == "down" else ("rise", False)
+    against = m > 0 if down else m < 0
+    if against:
+        other = "rise" if down else "fall"
+        if i == worst:
+            return f"picked the biggest {other} among the choices instead of the biggest {noun}"
+        return f"picked the interval {span(i)}, where the reading {other}s instead of {noun}s"
+    if m == 0:
+        return flat
+    return (f"misjudged the {noun}s: the {noun} {span(i)} is {size(i)}, but the {noun} "
+            f"{span(best)} is {size(best)}")
+
+
+def interval_span(label: str, a: str, b: str, year: bool) -> str:
+    """Where an interval is, worded to follow "the fall" or "the rise"."""
+    return f"from {a} to {b}" if year else label[0].lower() + label[1:]
+
+
+def extreme_why(i: int, offer: list, vals: list, ask: str, name) -> str:
+    """Why a student picks offered label i when the question asks for the least
+    (or most) of the four readings offered."""
+    low = ask == "least"
+    word, other = ("lowest", "highest") if low else ("highest", "lowest")
+    rivals = [j for j in offer if j != i]
+    level = [j for j in rivals if vals[j] == vals[i]]
+    beyond = [j for j in rivals if (vals[j] > vals[i] if low else vals[j] < vals[i])]
+    # a reading level with another offered one is named by its place among the
+    # four, and the tie is said, so the name stays true for both labels
+    shared = f", shared by {name(i)} and {name(level[0])}," if level else ""
+    if not beyond:
+        return f"looked for the {other} of the four points{shared} instead of the {word}"
+    rank = 1 + sum(1 for j in rivals if (vals[j] < vals[i] if low else vals[j] > vals[i]))
+    nth = {2: "second", 3: "third"}[rank]
+    return f"took the {nth}-{word} of the four points{shared} for the {word}"
+
+
+def point_why(xs: list, ys: list, j: int, value, who, by_x: bool = False) -> str:
+    """Why a student gives `value` when asked for the reading of point j: it is
+    the reading of another plotted point.
+
+    That point is named by its own x-value where the axis labels every x
+    (`by_x`), and otherwise by where it sits beside the asked point, since an
+    x-value between gridlines is not something the page lets a student check.
+    """
+    at = [i for i in range(len(xs)) if i != j and q(ys[i]) == q(value)]
+    if not at:
+        return "read the height of a different plotted point"
+    i = min(at, key=lambda t: (abs(q(xs[t]) - q(xs[j])), t))
+    if by_x:
+        return f"read the point for {who(xs[i])} instead of {who(xs[j])}"
+    order = sorted(range(len(xs)), key=lambda t: q(xs[t]))
+    gap = order.index(i) - order.index(j)
+    side = "right" if gap > 0 else "left"
+    where = (f"the next point to the {side}" if abs(gap) == 1 else
+             f"the point {count_word(abs(gap))} places to the {side}")
+    return f"read {where} of the one for {who(xs[j])}"

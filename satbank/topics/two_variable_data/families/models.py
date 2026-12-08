@@ -86,11 +86,37 @@ MODEL_CTX = [
          arange=None, res=4),
 ]
 
+# Both asks above, with their intros, are College Board's stems word for word
+# (official 1.1 and 3.5), kept for those reproductions (`frame="official"`). A
+# free draw is worded by the bank instead: drill's P13 rule skips any practice
+# draw whose stem equals an official one, so every free draw printed with them
+# was skipped. One list per context, chosen last so only the stem changes.
+MODEL_BANK_FRAMES = {
+    0: [
+        "The scatterplot shows {n} data points in the xy-plane. Which of the "
+        "following quadratic equations is the best model for these data?",
+        "A set of {n} points is plotted in the xy-plane, as shown. Of the four "
+        "quadratic equations given, which one models the points most closely?",
+    ],
+    1: [
+        "Each dot in the scatterplot gives the electric energy, in millions of "
+        "megawatt-hours, that nuclear sources generated in one year of a {n}-year "
+        "span. Which equation below is the best model for these data?",
+        "For each year of a {n}-year span, the scatterplot shows how much electric "
+        "energy nuclear sources produced, in millions of megawatt-hours. Which of "
+        "the quadratic equations given models these data most closely?",
+    ],
+}
+
 
 def best_model(rng: random.Random, seed: int, *, ctx=None, a=None, b=None, c=None,
-               b2=None, c2=None, xs=None, jitter=None, wrongs=None) -> Item:
+               b2=None, c2=None, xs=None, jitter=None, wrongs=None,
+               frame=None) -> Item:
     """A parabola of points, and the four quadratics one of which drew it."""
-    d = MODEL_CTX[rng.randrange(len(MODEL_CTX))] if ctx is None else MODEL_CTX[ctx]
+    if frame not in (None, "official"):
+        raise ItemError(f"unknown frame {frame!r}")
+    k = rng.randrange(len(MODEL_CTX)) if ctx is None else ctx
+    d = MODEL_CTX[k]
     if a is None:
         a = Q(rng.randint(*d["arange"])) if d["arange"] else Q(rng.randint(-24, -12), 10)
     a = q(a)
@@ -152,7 +178,11 @@ def best_model(rng: random.Random, seed: int, *, ctx=None, a=None, b=None, c=Non
                          xlabel=d["xlabel"], ylabel=d["ylabel"], title=d["title"])
     P = dict(kind="tvdata.best_model", a=str(a), b=str(b), c=str(c),
              xs=[str(x) for x in xs], ys=[str(v) for v in ys], texts=list(choices))
-    stem = f"{d['intro'].format(n=count_word(n))} {d['ask']}".strip()
+    # Drawn last, so the figure, options and key match the old draw at every seed.
+    if frame:
+        stem = f"{d['intro'].format(n=count_word(n))} {d['ask']}".strip()
+    else:
+        stem = rng.choice(MODEL_BANK_FRAMES[k]).format(n=count_word(n))
     return Item("tvdata.best_model", "choosing a model", "easy", seed, stem, "mcq",
                 E(0), letter,
                 f"The dots meet the vertical axis near {num_str(c)} and turn at "
@@ -215,12 +245,16 @@ def growth_compare(rng: random.Random, seed: int, *, base=None, m=None, k=None) 
         "cross_back": (f"There is a constant c such that if 0 < {var} < c, then {exp} > "
                        f"{line}, but if {var} > c, then {exp} < {line}."),
     }
+    # each name is the mistake that leads to its sentence for this pair: the
+    # key is "greater" or "cross" (an exponential always ends up above a line)
     why = {
-        "less": f"tried a small {var} only, where the line is above the exponential",
+        "less": (f"tried a small {var} only, where the line is above the exponential"
+                 if shape == "cross" else
+                 "assumed the line grows faster than the exponential for every "
+                 f"{var} > 0"),
         "greater": f"tried a large {var} only, where the exponential is above the line",
-        "cross": f"has the exponential overtaking the line, which happens only when the "
-                 f"line starts above it",
-        "cross_back": "has the line overtaking the exponential, which a line never does",
+        "cross": "assumed the line starts above the exponential",
+        "cross_back": "assumed the line eventually grows faster than the exponential",
     }
     key = S[shape]
     wrong = [Mis(why[s], S[s]) for s in ("less", "greater", "cross", "cross_back")
@@ -238,6 +272,19 @@ def growth_compare(rng: random.Random, seed: int, *, base=None, m=None, k=None) 
 
 
 # ------------------------------------------ compound interest against a fee
+
+def invest_order_why(a: str, first_more: bool) -> str:
+    """Why a student says the compounded account earns more at first and less later.
+
+    When it really earns more from the first year on, the student expected the
+    fixed amount to catch up; when it earns less at first and more later, the
+    student put the crossing the wrong way round.
+    """
+    if first_more:
+        return "assumed the fixed amount eventually catches up with the compounded interest"
+    return f"reversed the order of the crossing: {a} earns less in the first year, not more"
+
+
 
 INVEST_CTX = [
     dict(intro="Two investments were made as shown in the table. The interest in Account "
@@ -274,12 +321,23 @@ def invest_compare(rng: random.Random, seed: int, *, ctx=None, pa=None, rate=Non
         "less_then_more": f"{A} earns less money per year than {B} at first but "
                           f"eventually earns more money per year.",
     }
+    # Each reason has to be true of the sentence it labels for these numbers:
+    # comparing only the amounts invested says "always more" only when A has
+    # more invested (and "always less" only when it has less), and comparing
+    # only the first year says "always less" only when A earns less that year.
+    first_more = first > fee
     why = {
-        "always_more": f"compares only the amounts invested, not what each account earns",
-        "always_less": f"compares only the first year, and then assumes nothing changes",
-        "more_then_less": f"has the compounded account falling behind a fixed amount, "
-                          f"which compounding never does",
-        "less_then_more": f"assumes the fixed amount is larger in the first year",
+        "always_more": ("compared only the amounts invested, not what each account earns"
+                        if pa > pb else
+                        "assumed the interest is larger than the fixed amount from the "
+                        "first year on"),
+        "always_less": ("compared only the amounts invested, not what each account earns"
+                        if pa < pb and first_more else
+                        "compared only the first year, and then assumed nothing changes"
+                        if not first_more else
+                        "assumed the fixed amount is always larger than the interest"),
+        "more_then_less": invest_order_why(A, first_more),
+        "less_then_more": "assumed the fixed amount is larger in the first year",
     }
     if first < fee:
         # a student has to see the crossing happen, so it must be inside the
@@ -315,9 +373,24 @@ def _pairs(xs, ys) -> str:
             f"y = {', '.join(num_str(v) for v in ys)}")
 
 
+# TABLE_FRAME is official 2.9 word for word, kept for that reproduction
+# (`frame="official"`). A free draw is worded by the bank, for the same P13
+# reason as MODEL_BANK_FRAMES.
+TABLE_FRAME = ("In which of the following tables is the relationship between the "
+               "values of x and their corresponding y-values nonlinear?")
+TABLE_BANK_FRAMES = [
+    "Each choice is a table of values pairing x with y. For which table is the "
+    "relationship between x and y not linear?",
+    "Each of the four tables gives y for the same values of x. Which table shows "
+    "a nonlinear relationship between x and y?",
+]
+
+
 def nonlinear_table(rng: random.Random, seed: int, *, xs=None, ratio=None, start=None,
-                    slopes=None, bases=None) -> Item:
+                    slopes=None, bases=None, frame=None) -> Item:
     """Four small tables of x against y; in one the relationship is not linear."""
+    if frame not in (None, "official"):
+        raise ItemError(f"unknown frame {frame!r}")
     xs = [q(v) for v in (xs if xs is not None else range(1, 5))]
     n = len(xs)
     if n < 4:
@@ -341,8 +414,9 @@ def nonlinear_table(rng: random.Random, seed: int, *, xs=None, ratio=None, start
                          for r in rows):
         raise ItemError("one of the three linear tables is not linear")
     key = texts[0]
-    wrong = [Mis("the y-values here go up by the same amount each step, so this "
-                 "relationship is linear", t) for t in texts[1:]]
+    dx = xs[1] - xs[0]
+    wrong = [Mis(f"missed the constant step: y goes up by {num_str(r[1] - r[0])} every "
+                 f"time x goes up by {num_str(dx)}", t) for t, r in zip(texts[1:], rows)]
     choices, reasons, letter = assemble_text(key, wrong, rng)
     shown = {t: r for t, r in zip(texts, [key_ys] + rows)}
     table = [[""] + [f"x = {num_str(v)}" for v in xs]]
@@ -350,9 +424,10 @@ def nonlinear_table(rng: random.Random, seed: int, *, xs=None, ratio=None, start
         table.append(["ABCD"[i]] + [num_str(v) for v in shown[t]])
     P = dict(kind="tvdata.nonlinear_table", xs=[str(v) for v in xs],
              texts=list(choices))
+    # Drawn last, so the table, options and key match the old draw at every seed.
+    stem = TABLE_FRAME if frame else rng.choice(TABLE_BANK_FRAMES)
     return Item("tvdata.nonlinear_table", "choosing a model", "medium", seed,
-                "In which of the following tables is the relationship between the "
-                "values of x and their corresponding y-values nonlinear?", "mcq",
+                stem, "mcq",
                 E(0), letter,
                 f"Those y-values multiply by {ratio} each step rather than adding a "
                 f"fixed amount.", choices, reasons, list(choices), table=table,

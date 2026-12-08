@@ -156,7 +156,7 @@ def marginal(rng: random.Random, seed: int, *, scenario=None, cells=None, axis=N
         raise ItemError("a probability of 0 or 1 is not what this question asks")
     guard_surface(num, N, surface, places, False)
 
-    pool = {"not": (f"found the probability of the complement \u2014 the "
+    pool = {"not": (f"found the probability of the complement, the "
                     f"{N - num:,} {c.units} the question does not count", (N - num, N)),
             "one": (f"treated the answer as one {c.unit} out of the {N:,}", (1, N))}
     for i, r in enumerate(c.rows):
@@ -367,7 +367,7 @@ def _conditional(name, rng, seed, *, scenario, cells, ev_axis, ev_idx, cd_idx,
         "joint": (f"divided by all {N:,} {c.units} instead of by the {den:,} {cd.g}",
                   (num, N)),
         "reverse": (f"divided by the number of {ev.g} instead of by the number of "
-                    f"{cd.g} — the conditional the other way round", (num, n_ev_all)),
+                    f"{cd.g} (the conditional the other way round)", (num, n_ev_all)),
         "event_over_grand": (f"used the number of {ev.g} over all {N:,} {c.units}, "
                              f"ignoring the condition", (n_ev_all, N)),
         "cond_over_grand": (f"found the probability of the condition itself, that "

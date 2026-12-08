@@ -685,7 +685,8 @@ def intercepts(rng: random.Random, seed: int, *, mode=None, m=None, b=None, A=No
     ks = sig("pt", 0, Bv)
     wrong = [Mis("changed the sign of the value read off the axis",
                  (point_text(0, -Bv), sig("pt", 0, -Bv))),
-             Mis("inverted the value read off the axis",
+             # trap name corrected (meeting 2026-12-07 task 5): the value is -1/b
+             Mis("inverted the value read off the axis and changed its sign",
                  (point_text(0, -1 / Bv), sig("pt", 0, -1 / Bv))),
              Mis("gave the origin rather than the point where the line meets the "
                  "vertical axis", (point_text(0, 0), sig("pt", 0, 0))),
@@ -736,8 +737,11 @@ def equivalent_system(rng: random.Random, seed: int, *, a=None, b=None, c=None,
              Mis("solved the equation for x but wrote that expression as the "
                  "y-coordinate", (f"(r, {_rterm(xr)} + {numtext(xc)})",
                                   sig("y_first", xr, xc))),
-             Mis("divided r by the multiplier between the two equations and used the "
-                 "two right-hand sides as the shifts",
+             # trap name corrected (meeting 2026-12-07 task 5): says where each
+             # coordinate's sign comes from
+             Mis(f"built the point from the two right-hand sides without solving either "
+                 f"equation: {numtext(C)} plus {_rterm(1 / K)} for x and {numtext(K * C)} "
+                 f"minus {_rterm(1 / K)} for y",
                  (f"({_rterm(1 / K)} + {numtext(C)}, {_rterm(-1 / K)} + "
                   f"{numtext(K * C)})", sig("scaled", 1 / K, C, K * C))),
              Mis("solved for y correctly but for the second equation's right-hand side",

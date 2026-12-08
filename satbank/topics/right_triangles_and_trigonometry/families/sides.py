@@ -409,7 +409,13 @@ def special_triangle(rng: random.Random, seed: int, *, alpha=None, given=None,
             "right_angle": Mis("gave the right angle rather than the marked one", E(90)),
             "side": Mis("gave the length of a side instead of the angle measure",
                         sides[given]),
-            "straight": Mis("subtracted from 180 instead of from 90",
+            # 180 minus the angle asked for: when the other marked angle is 45
+            # it is also 180 minus that one, so the slip reads as subtracting
+            # from 180 instead of from 90; otherwise it is the supplement
+            "straight": Mis("subtracted from 180 instead of from 90"
+                            if alpha == 45 and len(angle_marks) == 2 else
+                            "gave the supplement of the angle, 180 degrees minus its "
+                            "measure",
                             E(180) - E(alpha if ask.endswith("p") else beta)),
         }
     else:
@@ -444,8 +450,12 @@ def special_triangle(rng: random.Random, seed: int, *, alpha=None, given=None,
             "third_side": Mis("gave the third side of the triangle",
                               sides[next(k for k in ("p", "q", "hyp")
                                          if k not in (given, ask))]),
-            "reciprocal": Mis("multiplied by the ratio where it should have divided",
-                              sides[given] ** 2 / key),
+            # given²/key = given ÷ (key/given): the ratio between the two sides
+            # applied the wrong way round
+            "reciprocal": Mis("divided by the ratio of the sides where it should have "
+                              "multiplied" if float(key) > float(sides[given]) else
+                              "multiplied by the ratio of the sides where it should "
+                              "have divided", sides[given] ** 2 / key),
         }
     P = {"kind": "rtt_special_triangle", "alpha": alpha, "given": given,
          "value": float(val), "ask": ask}
@@ -637,17 +647,18 @@ def equilateral_logo(rng: random.Random, seed: int, *, count=None, perimeter=Non
     ])
     pool = {
         "one_triangle": Mis("found the area of one triangle only", one),
-        "half_triangle": Mis("halved a triangle's area, taking the shaded part to be "
-                             "half of each triangle", one / E(2)),
+        "half_triangle": Mis("found the area of one triangle only, using √3/4 times the "
+                             "side as its height instead of √3/2 times the side",
+                             one / E(2)),
         "square": Mis("used s² for the area, as though each triangle were a square",
                       s ** 2),
         "all_triangles": Mis("shaded every triangle instead of the ones that point "
                              "one way", E(count) * one),
         "other_half": Mis("shaded the triangles that point the other way",
                           E(down if shade == "up" else up) * one),
-        "perimeter_side": Mis("used the perimeter as the side length",
+        "perimeter_side": Mis("used the perimeter as the side of a single triangle",
                               E(Q(1, 4), 0, 3) * E(int(perimeter)) ** 2),
-        "no_root": Mis("used one half base times height without the √3 in the height",
+        "no_root": Mis("used the side length as each triangle's height",
                        E(n) * s ** 2 / E(2)),
     }
     fig = trapezoid_logo(count, shade=shade)

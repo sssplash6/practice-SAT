@@ -20,7 +20,7 @@ import math
 import re
 from fractions import Fraction as Q
 
-from ...audit import AuditError
+from ...audit import AuditError, solve_for
 from ...expr import ParseError, parse
 
 TOL = 1e-9
@@ -992,7 +992,325 @@ def _function_meets(p):
     xs = _real_roots([a * h * h + k - b, -(2 * a * h + m), a])
     if len(xs) != 2:
         raise AuditError("the two functions do not agree at two places")
-    return max(xs)
+    if any(abs(x - round(x)) > 1e-9 for x in xs):
+        raise AuditError("the two functions agree off the grid")
+    return ", ".join(str(int(round(x))) for x in sorted(xs))    # either root is a right answer
+
+
+# ================================================================ easy tier
+
+def _factored_easy(p):
+    """(a₁x + b₁)(a₂x + b₂) = 0, multiplied out and swept for its roots."""
+    coeffs = [Q(1)]
+    for a, b in p["factors"]:
+        a, b = _q(a), _q(b)
+        # (c₀ + c₁x + ...)(b + a x), lowest degree first
+        out = [Q(0)] * (len(coeffs) + 1)
+        for i, c in enumerate(coeffs):
+            out[i] += c * b
+            out[i + 1] += c * a
+        coeffs = out
+    return _pick(p["ask"], _real_roots(coeffs))
+
+
+def _absolute_easy(p):
+    """|x − h| = k read as two linear equations, one end of the range asked."""
+    h, k = float(_q(p["h"])), float(_q(p["k"]))
+    if k <= 0:
+        raise AuditError("an absolute value cannot be negative")
+    ends = [h - k, h + k]
+    if p["ask"] == "greatest":
+        return max(ends)
+    if p["ask"] == "least":
+        return min(ends)
+    raise AuditError(f"unknown question {p['ask']!r}")
+
+
+# ============================================================= Bluebook kinds
+
+def _square_fraction(p):
+    d, k = _q(p["d"]), _q(p["k"])
+    roots = _real_roots([-k, Q(0), 1 / d])
+    return _pick("which" if p["ask"] == "a_solution" else p["ask"], roots)
+
+
+def _absolute_offset(p):
+    """|v| + c = k, swept numerically rather than rearranged."""
+    c, k = float(_q(p["c"])), float(_q(p["k"]))
+    found = [v for v in (k - c, c - k) if abs(abs(v) + c - k) < TOL]
+    if not found:
+        raise AuditError("no solution")
+    return max(found)
+
+
+def _line_x(p):
+    pv, qv = _q(p["p"]), _q(p["q"])
+    x = float(qv - pv)
+    if p["shape"] == "square":
+        y = (x + float(pv)) ** 2
+    else:
+        y = float(_q(p["a"])) * x * x + float(_q(p["c"]))
+    return _pair_option(p["options"], [(x, y)])
+
+
+_WORDS_N = {"Zero": 0, "Exactly one": 1, "Exactly two": 2, "Exactly three": 3,
+            "Exactly four": 4, "Exactly five": 5, "Exactly six": 6,
+            "Exactly seven": 7, "Exactly eight": 8, "Exactly nine": 9,
+            "Exactly ten": 10}
+
+
+def _equation_count(option: str) -> int:
+    """Real solutions of a printed quadratic in x, read off the page."""
+    lhs, rhs = option.split(" = ", 1)
+
+    def f(x):
+        return _value_of(lhs, {"x": x}) - _value_of(rhs, {"x": x})
+
+    # a quadratic is fixed by three values, so read it back from three
+    c0 = f(0.0)
+    c1 = (f(1.0) - f(-1.0)) / 2
+    c2 = (f(1.0) + f(-1.0)) / 2 - c0
+    return _count_roots([c0, c1, c2])
+
+
+def _which_count(p):
+    hits = [o for o in p["options"] if _equation_count(o) == p["count"]]
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} options have the asked-for count")
+    return hits[0]
+
+
+def _difference_product(p):
+    r, c = _q(p["r"]), _q(p["c"])
+    # (x − r)(x + r) + c − c = x² − r²
+    roots = _real_roots([-r * r, Q(0), Q(1)])
+    ask = {"a_solution": "which"}.get(p["ask"], p["ask"])
+    return _pick(ask, roots)
+
+
+def _radical_value(p):
+    c, a, k, m = (float(_q(p[n])) for n in ("c", "a", "k", "m"))
+    x = solve_for(lambda v: c * math.sqrt(a * v), k)
+    return m * x
+
+
+def _formula_constant(p):
+    a, b, c = _q(p["a"]), _q(p["b"]), _q(p["c"])
+    head, den = float(_q(p["head"])), float(_q(p["den"]))
+    roots = _real_roots([c, b, a])
+    if len(roots) != 2:
+        raise AuditError("the equation does not have two real solutions")
+    # x = (head ± √k)/den  ->  √k = ±(den·x − head), which has to be non-negative
+    sign = 1 if p["branch"] == "+" else -1
+    ks = [(den * x - head) ** 2 for x in roots if sign * (den * x - head) >= -1e-9]
+    if len(ks) != 1:
+        raise AuditError("the printed form does not pick out one solution")
+    return ks[0]
+
+
+def _rectangle(p):
+    area, m, c = (float(_q(p[n])) for n in ("area", "m", "c"))
+    w = solve_for(lambda v: v * (m * v + c), area, lo=max(1e-9, -c / m + 1e-9))
+    return w if p["ask"] == "width" else m * w + c
+
+
+def _absolute_inside(p):
+    a, b, k = float(_q(p["a"])), float(_q(p["b"])), float(_q(p["k"]))
+    roots = sorted(((k - b) / a, (-k - b) / a))
+    return _pick(p["ask"], roots)
+
+
+def _count_product(p):
+    shapes = {"cube_plus": lambda v: [v ** 3, 0, 0, 1],
+              "cube_minus": lambda v: [-v ** 3, 0, 0, 1],
+              "quartic_minus": lambda v: [-v ** 4, 0, 0, 0, 1],
+              "quartic_plus": lambda v: [v ** 4, 0, 0, 0, 1],
+              "square_minus": lambda v: [-v ** 2, 0, 1],
+              "square_plus": lambda v: [v ** 2, 0, 1]}
+    total = set()
+    for kind, v in (p["first"], p["second"]):
+        total |= {round(r, 7) for r in _real_roots(shapes[kind](_q(v)))}
+    n = len(total)
+    hits = [o for o in p["options"] if _WORDS_N.get(o) == n]
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} options give the count {n}")
+    return hits[0]
+
+
+def _isolate_radical(p):
+    t, u, v = p["letters"]
+    env = _env([u, v])
+    pp, qq, c, d = (float(_q(p[n])) for n in ("p", "q", "c", "d"))
+    want = (pp * env[u] / (qq * env[v]) / c) ** 2 - d
+    return _decide(p["options"], dict(env), want, t)
+
+
+def _isolate_group(p):
+    inner, left, top = p["letters"]
+    env = _env([left, top])
+    return _decide(p["options"], dict(env), env[top] / env[left], inner)
+
+
+def _isolate_letter_bracket(p):
+    L, M, T = p["letters"]
+    env = _env([L, M])
+    c = float(_q(p["c"]))
+    r = env[L] / env[M]
+    want = {"c_minus": c - r, "minus_c": r + c, "plus_c": r - c}[p["shape"]]
+    return _decide(p["options"], dict(env), want, T)
+
+
+def _isolate_reciprocals(p):
+    n, t, w = p["letters"]
+    env = {t: 2.25, w: 5.125}
+    A, B = float(_q(p["A"])), float(_q(p["B"]))
+    want = A / (B / env[t] - B / env[w])
+    return _decide(p["options"], dict(env), want, n)
+
+
+def _isolate_offset(p):
+    t, a, b = p["letters"]
+    env = _env([a, b])
+    want = env[a] * env[b] - p["sign"] * float(_q(p["c"]))
+    return _decide(p["options"], dict(env), want, t)
+
+
+def _extreme_constant(p):
+    """Search the integers, testing each discriminant-free root count numerically.
+
+    The no-solution set is an interval of integers, so its far end is found by
+    doubling past it and then bisecting, rather than by any formula.
+    """
+    shape = p["shape"]
+    if shape == "middle":
+        a, c = float(_q(p["a"])), float(_q(p["c"]))
+        none = lambda b: _count_roots([c, b, a]) == 0       # noqa: E731
+        if not none(1):
+            raise AuditError("no positive b works")
+        lo, hi = 1, 2
+        while none(hi):
+            lo, hi = hi, hi * 2
+        while hi - lo > 1:                                    # none(lo), not none(hi)
+            mid = (lo + hi) // 2
+            lo, hi = (mid, hi) if none(mid) else (lo, mid)
+        return lo
+    if shape == "lead":
+        b, c = float(_q(p["b"])), float(_q(p["c"]))
+        none = lambda k: _count_roots([c, -b, k]) == 0       # noqa: E731
+    else:
+        b, h = float(_q(p["b"])), float(_q(p["height"]))
+        none = lambda k: _count_roots([k - h, b, 1.0]) == 0  # noqa: E731
+    if none(1):
+        return 1
+    lo, hi = 1, 2
+    while not none(hi):
+        lo, hi = hi, hi * 2
+    while hi - lo > 1:                                        # not none(lo), none(hi)
+        mid = (lo + hi) // 2
+        lo, hi = (lo, mid) if none(mid) else (mid, hi)
+    return hi
+
+
+def _horizontal_tangent(p):
+    a, b, d = _q(p["a"]), _q(p["b"]), _q(p["d"])
+    xv = _real_roots([b, 2 * a])[0]
+    return float(a) * xv * xv + float(b) * xv + float(d)
+
+
+def _abs_radical(p):
+    h, a, b = _q(p["h"]), _q(p["a"]), _q(p["b"])
+    roots = _real_roots([h * h - b, -2 * h - a, Q(1)])
+    live = [x for x in roots
+            if float(a) * x + float(b) >= -1e-9
+            and abs(abs(x - float(h)) - math.sqrt(max(0.0, float(a) * x + float(b))))
+            < 1e-6]
+    if not live:
+        raise AuditError("no solution survives")
+    return min(live) if p["ask"] == "smallest" else max(live)
+
+
+def _solutions_roman(p):
+    r = float(_q(p["r"]))
+    roman = ["I", "II", "III"]
+    held = set()
+    for aval in (r + 4.5, r + 11.25):
+        vals = {"a": aval, "a_plus": aval + 1, "a_minus": aval - 1, "r": r,
+                "r_plus": r + 1, "neg_r": -r}
+        ok = {roman[i] for i, kd in enumerate(p["candidates"])
+              if abs((vals[kd] - r) - (vals[kd] - aval) * (vals[kd] - r)) < 1e-9}
+        held = ok if not held else held & ok
+    for o in p["options"]:
+        words = set(o.replace(",", "").split()) - {"and", "only"}
+        if words == held:
+            return o
+    raise AuditError(f"no option names exactly {sorted(held)}")
+
+
+def _radical_symbolic(p):
+    k = float(_q(p["k"]))
+    hits = []
+    for o in p["options"]:
+        ok = True
+        for c in (1.5, 2.75):
+            try:
+                x = _value_of(o, {"c": c})
+            except (ParseError, ZeroDivisionError, ValueError):
+                ok = False
+                break
+            inside = x * x - c * c
+            if inside <= 0 or abs(x * x / math.sqrt(inside)
+                                  - (c * c / math.sqrt(inside) + k)) > 1e-7:
+                ok = False
+                break
+        if ok:
+            hits.append(o)
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} options solve the equation")
+    return hits[0]
+
+
+def _factored_three(p):
+    coeffs = [Q(1)]
+    for r in p["roots"]:
+        r = _q(r)
+        out = [Q(0)] * (len(coeffs) + 1)
+        for i, c in enumerate(coeffs):
+            out[i] += -r * c
+            out[i + 1] += c
+        coeffs = out
+    roots = _real_roots(coeffs)
+    if p["ask"] == "negative":
+        live = [x for x in roots if x < -SIGN_EPS]
+    else:
+        live = [x for x in roots if x > SIGN_EPS]
+    if len(live) != 1:
+        raise AuditError("not exactly one solution of the asked-for sign")
+    return live[0]
+
+
+def _ratio_substitution(p):
+    """Give the two letters values that satisfy the first equation, then solve the
+    second for n by root-finding."""
+    r, k, s = (float(_q(p[n])) for n in ("r", "k", "s"))
+    v = 2.25
+    u = r * v
+    # k·u/(n·v) falls as n grows, so solve its reciprocal, which rises
+    return solve_for(lambda n: n * v / (k * u), 1 / s)
+
+
+def _graph_off_grid(p):
+    a, h, k, m, b = (float(_q(p[n])) for n in ("a", "h", "k", "m", "b"))
+    pts = []
+    for branch in (1, -1):
+        slope = branch * a - m
+        if abs(slope) < 1e-12:
+            continue
+        x = (b - k + branch * a * h) / slope
+        if (branch == 1 and x >= h) or (branch == -1 and x <= h):
+            pts.append((x, m * x + b))
+    if len(pts) != 1:
+        raise AuditError(f"{len(pts)} crossings")
+    return _pair_option(p["options"], pts)
 
 
 AUDITS = {
@@ -1028,4 +1346,54 @@ AUDITS = {
     "nleq_graph_solution": _graph_solution,
     "nleq_graph_count": _graph_count,
     "nleq_function_meets": _function_meets,
+    # the easy tier: four kinds whose params mean what their parents' do
+    "nleq_radical_easy1": _radical,
+    "nleq_curve_line_easy1": _curve_line,
+    "nleq_isolate_factor_easy1": _isolate_factor,
+    "nleq_square_easy1": _square,
+    "nleq_factored_easy1": _factored_easy,
+    "nleq_absolute_easy1": _absolute_easy,
+    # Bluebook new kinds
+    "nleq_square_fraction": _square_fraction,
+    "nleq_absolute_offset": _absolute_offset,
+    "nleq_line_x": _line_x,
+    "nleq_which_count_vertex": _which_count,
+    "nleq_which_count_standard": _which_count,
+    "nleq_difference_product": _difference_product,
+    "nleq_radical_value": _radical_value,
+    "nleq_formula_constant": _formula_constant,
+    "nleq_rectangle": _rectangle,
+    "nleq_absolute_inside": _absolute_inside,
+    "nleq_count_product": _count_product,
+    "nleq_isolate_radical": _isolate_radical,
+    "nleq_isolate_group": _isolate_group,
+    "nleq_isolate_letter_bracket": _isolate_letter_bracket,
+    "nleq_isolate_reciprocals": _isolate_reciprocals,
+    "nleq_isolate_offset": _isolate_offset,
+    "nleq_extreme_constant": _extreme_constant,
+    "nleq_horizontal_tangent": _horizontal_tangent,
+    "nleq_abs_radical": _abs_radical,
+    "nleq_solutions_roman": _solutions_roman,
+    "nleq_radical_symbolic": _radical_symbolic,
+    "nleq_graph_off_grid": _graph_off_grid,
+    "nleq_factored_three": _factored_three,
+    "nleq_ratio_substitution": _ratio_substitution,
+    # task 5 corrected siblings: params mean what their parents' do
+    "nleq_cancel_squares_alt1": _cancel_squares,
+    "nleq_rational_combine_alt1": _rational_combine,
+    "nleq_radical_easy1_alt1": _radical,
+    "nleq_square_easy1_alt1": _square,
+    "nleq_absolute_offset_alt1": _absolute_offset,
+    "nleq_square_fraction_alt1": _square_fraction,
+    "nleq_radical_value_alt1": _radical_value,
+    "nleq_ratio_substitution_alt1": _ratio_substitution,
+    "nleq_isolate_factor_alt1": _isolate_factor,
+    "nleq_solutions_roman_alt1": _solutions_roman,
+    "nleq_factored_alt1": _factored,
+    "nleq_tangent_point_alt1": _tangent_point,
 }
+
+# task 3 wave 3 (families/scenario_w3.py): scenario siblings, params mean what their parents' do
+AUDITS["nleq_absolute_easy1_alt1"] = _absolute_easy
+AUDITS["nleq_isolate_factor_easy1_alt1"] = _isolate_factor
+AUDITS["nleq_square_easy1_alt2"] = _square

@@ -460,7 +460,12 @@ def model_value(rng: random.Random, seed: int, *, ctx=None, direction=None, b=No
                       b + m + x),
                      ("subtracted the total change instead of adding it", b - m * x),
                      ("left out the starting amount", m * x)]
-        mistakes = [Mis(r, q(round(v)) if d.get("approx") else v)
+        # b - m*x with m < 0 is b + |m|x: the rule prints a minus and the slip adds
+        flip = {"subtracted the change instead of adding it":
+                "added the change instead of subtracting it",
+                "subtracted the total change instead of adding it":
+                "added the total change instead of subtracting it"} if m < 0 else {}
+        mistakes = [Mis(flip.get(r, r), q(round(v)) if d.get("approx") else v)
                     for r, v in cands if v is not None]
         # a grid-in slip is rounded as a student rounds, half up, and in
         # b - 0.21x the sign slip adds the change, so it is named as added. The

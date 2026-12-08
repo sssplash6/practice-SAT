@@ -1,0 +1,26 @@
+# m1b roster: role  topic  status
+writer  probability  done
+writer  nonlinear_equations_and_systems  done
+writer  systems_of_linear_equations  done
+writer  ratios_rates_proportions_and_units  done
+writer  lines_angles_and_triangles  done
+writer  two_variable_data  done
+writer  one_variable_data (optional append_compare)  done
+pin-writer  nonlinear_equations_and_systems (graph_off_grid, graph_count)  done
+pin-writer  systems_of_linear_equations (sys.graph_solution)  done
+pin-writer  nonlinear_functions (nlfunc.graph_equation)  done
+pin-writer  lines_angles_and_triangles (vertical_isosceles, three_lines_triangle, isosceles_cross)  done
+pin-writer  two_variable_data (nonlinear_table, best_model)  done
+reviewer  probability  PASS
+reviewer  one_variable_data  PASS (1 wording fix)
+reviewer  systems_of_linear_equations  PASS (added hours_off)
+reviewer  lines_angles_and_triangles  PASS (cube limited, longer reworded)
+reviewer  nonlinear_equations_and_systems  PASS
+reviewer  ratios_rates_proportions_and_units  PASS
+reviewer  two_variable_data  PASS (several fixes)
+pin-reviewer  systems_of_linear_equations  PASS
+pin-reviewer  nonlinear_functions  PASS (1 wording fix)
+pin-reviewer  nonlinear_equations_and_systems  PASS
+pin-reviewer  lines_angles_and_triangles  PASS (1 wording fix)
+pin-reviewer  two_variable_data  PASS (1 wording fix)
+# 24 agents: 7 writers, 5 pin writers, 12 reviewers

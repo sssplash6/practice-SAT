@@ -233,16 +233,26 @@ def parallel_similar(rng: random.Random, seed: int, *, base=None, height=None,
         f"In the figure shown, {B}{Dp} is parallel to {A}{Ev}. What is the length of "
         f"{seg[ask]} ?",
     ])
+    # the side of the small triangle that matches the one asked for: CB for CA
+    # (and for AB = CA - CB), CD for CE; CD itself is the small triangle's side
+    match = {"ce": C + Dp, "ca": C + B, "ab": C + B, "cd": None}[ask]
     pool = {
         "small": Mis(f"gave {C}{Dp}, the corresponding side of the small triangle, "
-                     "without scaling it up", cd),
-        "added": Mis("added the two given lengths instead of scaling", cb + bd),
+                     "without scaling it up" if ask == "ce" else
+                     f"found {C}{Dp}, the hypotenuse of the small triangle, and gave it "
+                     f"for {seg[ask]}", cd),
+        "added": Mis(f"added {C}{B} and {B}{Dp}, the two legs of the small triangle",
+                     cb + bd),
         "scale": Mis("stopped at the scale factor", E(k) if k > 1 else None),
-        "wrong_side": Mis(f"scaled the wrong side of the small triangle", E(k) * bd),
-        "sum_scaled": Mis("added the scale factor instead of multiplying by it",
-                          cd + E(k)),
-        "difference": Mis("used the difference of the two parallel segments as the "
-                          "scale", ae - bd),
+        "wrong_side": Mis(f"scaled up {B}{Dp} instead of {match}, which only gives back "
+                          f"{A}{Ev}" if match else
+                          f"scaled up {B}{Dp}, which only gives back {A}{Ev}", E(k) * bd),
+        "sum_scaled": Mis("added the scale factor instead of multiplying by it"
+                          if ask == "ce" else
+                          f"added the scale factor to {C}{Dp}, the hypotenuse of the "
+                          "small triangle", cd + E(k)),
+        "difference": Mis(f"subtracted {B}{Dp} from {A}{Ev}, the two parallel segments",
+                          ae - bd),
     }
     rationale = (f"{B}{Dp} is parallel to {A}{Ev}, so triangle {C}{B}{Dp} is "
                  f"similar to triangle {C}{A}{Ev}, and its legs {cb.plain()} and "

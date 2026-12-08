@@ -139,23 +139,28 @@ def _mean_equals_median(rng, seed, values, wrong, intro, ask_phrase) -> Item:
     works: list[tuple[F, str]] = []
     low = 5 * k[1] - S
     if low <= k[1]:
-        works.append((low, "as the least of the five, leaving the middle value where "
-                           "it is"))
+        works.append((low, f"{num_str(low)} is {'below' if low < k[1] else 'equal to'} "
+                           f"{num_str(k[1])}, so the median is {num_str(k[1])}, and "
+                           f"the mean is {num_str(k[1])} too"))
     mid = S / 4
     if k[1] <= mid <= k[2]:
-        works.append((mid, "as the middle value of the five itself"))
+        works.append((mid, f"{num_str(mid)} is between {num_str(k[1])} and "
+                           f"{num_str(k[2])}, so it is the median itself, and the mean "
+                           f"is {num_str(mid)} too"))
     high = 5 * k[2] - S
     if high >= k[2]:
-        works.append((high, "as the greatest of the five, leaving the middle value "
-                            "where it is"))
+        works.append((high, f"{num_str(high)} is "
+                            f"{'above' if high > k[2] else 'equal to'} {num_str(k[2])}, "
+                            f"so the median is {num_str(k[2])}, and the mean is "
+                            f"{num_str(k[2])} too"))
     if len(works) < 3 or len({v for v, _ in works}) < 3:
         raise ItemError("this list does not give three separate possible values")
     lowest = min(v for v, _ in works)
     key = E(q(wrong) if wrong is not None else lowest - rng.randint(2, 8))
     if any(q(key.coef) == v for v, _ in works) or key.coef <= 0:
         raise ItemError("the value offered as impossible is in fact possible")
-    mistakes = [Mis(f"a value that does make the mean and the median equal, with x "
-                    f"{why}", E(v)) for v, why in works]
+    mistakes = [Mis(f"ruled out x = {num_str(v)}, which works: {why}", E(v))
+                for v, why in works]
     stem = (f"{values_line(values)}, x\n"
             + (intro or "The mean and the median of the five numbers above are equal.")
             + " " + (ask_phrase or "Which of the following is NOT a possible value of "
@@ -412,12 +417,12 @@ def reason_center(rng: random.Random, seed: int, *, mode=None, n=None, total=Non
                     f"The {word} number of {items} {verb} by one {one}".replace("  ", " "))
         key = opt("average")
         distractors = [
-            Mis(f"the median needs each {one}'s own count, which a total does not give",
-                opt("median")),
-            Mis(f"a total cannot say how much the busiest {one} accounted for",
-                opt("greatest")),
-            Mis(f"a total cannot say how little the quietest {one} accounted for",
-                opt("least")),
+            Mis(f"assumed the total settles the median, but the median needs each "
+                f"{one}'s own count", opt("median")),
+            Mis(f"assumed the total settles the greatest count, but it cannot say how "
+                f"much the busiest {one} accounted for", opt("greatest")),
+            Mis(f"assumed the total settles the least count, but it cannot say how "
+                f"little the quietest {one} accounted for", opt("least")),
         ]
         key = f"The average number of {items} {verb} per {one}".replace("  ", " ")
         stem = (intro or opening.format(n=n, t=f"{total:,}")) + " " + (
@@ -480,8 +485,11 @@ def reason_center(rng: random.Random, seed: int, *, mode=None, n=None, total=Non
     for v in others:
         v = q(v)
         if band != 0 and v <= b1:
-            mistakes.append(Mis(f"counted in from the wrong end, landing among the "
-                                f"{ctx['plural']} in {where[0]}", E(v)))
+            # counting in from either end reaches the same middle position, so
+            # the slip is stopping in the first group (task 5 review)
+            mistakes.append(Mis(f"picked a value from {where[0]}, but the "
+                                f"{ordinal(pos)} of {N} {ctx['plural']} is past "
+                                f"{where[0]}", E(v)))
         elif band != 2 and v > b2:
             why = (f"stepped just past the largest value {where[1]} holds"
                    if v - b2 <= 1 else
@@ -512,6 +520,38 @@ def reason_center(rng: random.Random, seed: int, *, mode=None, n=None, total=Non
                  f"which falls in {where[band]}.")
     return _num_item(rng, "ovd.reason.median_interval", "where a median must lie",
                      "medium", seed, stem, "mcq", key, mistakes, rationale, P)
+
+
+# what a student misjudges about one statement of an append_extreme item:
+# (measure, direction of the added value, what the student claimed)
+_EXTREME_SLIP = {
+    ("mean", "above", False): "missed that a value above every other one must raise "
+                              "the mean",
+    ("mean", "below", True): "read the direction backwards: a value below every other "
+                             "one pulls the mean down, not up",
+    ("median", "above", True): "took the extra value to raise the median for certain, "
+                               "but with one value added the median can stay on the "
+                               "same number",
+    ("median", "below", True): "assumed the extra value raises the median, but a value "
+                               "below every other one can only lower the median or "
+                               "leave it where it is",
+}
+
+
+def _append_extreme_why(direction: str, order: list[str], truth) -> dict:
+    """Name each wrong option by the statements it misjudges (meeting
+    2026-12-07, task 5): the option claims a statement must be true or not, and
+    each misjudged statement is one slip from `_EXTREME_SLIP`."""
+    claims = {"I only": (True, False), "II only": (False, True),
+              "I and II": (True, True), "Neither I nor II": (False, False)}
+    why = {}
+    for opt, claim in claims.items():
+        if claim == tuple(truth):
+            continue
+        slips = [_EXTREME_SLIP[(order[i], direction, claim[i])] for i in (0, 1)
+                 if claim[i] != truth[i]]
+        why[opt] = slips[0] if len(slips) == 1 else f"{slips[0]}, and also {slips[1]}"
+    return why
 
 
 # ----------------------------------------------------------- MUST BE TRUE
@@ -560,7 +600,7 @@ def must_be_true(rng: random.Random, seed: int, *, mode=None, n=None, m1=None, m
             Mis("assumed one mean below another orders the individuals and the medians "
                 "as well", "I, II, and III"),
         ]
-        stem = ((intro or f"Two different {g}s consisting of {n} {mems} each "
+        stem = ((intro or f"Two different {g}{'es' if g.endswith('s') else 's'} consisting of {n} {mems} each "
                  f"{ctx['doing']}. Each {mem}'s {ctx['time']} was recorded. The mean of "
                  f"the {ctx['times']} for each {g} was calculated and is shown below.")
                 + f"\n{g.capitalize()} {an}: {num_str(m1)} {ctx['unit']}"
@@ -593,22 +633,9 @@ def must_be_true(rng: random.Random, seed: int, *, mode=None, n=None, m1=None, m
     mean_true = (direction == "above")
     truth = (mean_true, False) if first == "mean" else (False, mean_true)
     key = one_two_options(truth)
-    why = {
-        "I only": "took the extra value to move the mean and the median together"
-                  if first == "median" else
-                  "read the direction backwards: a value below every other one pulls "
-                  "the mean down, so it is the larger data set that has the smaller "
-                  "mean",
-        "II only": "read the direction backwards: a value below every other one pulls "
-                   "the mean down, so it is the larger data set that has the smaller "
-                   "mean" if first == "median" else
-                   "took the extra value to move the middle of the list for certain, "
-                   "but with one value added the middle can land on the same number",
-        "I and II": "assumed one extra value outside the range moves both measures",
-        "Neither I nor II": "assumed one value among many can move neither measure",
-    }
     labels = {"mean": "The mean", "median": "The median"}
     order = [first, "median" if first == "mean" else "mean"]
+    why = _append_extreme_why(direction, order, truth)
     stem = ((intro or f"Data set {an} consists of {size} integers between {lo} and "
              f"{hi}. Data set {bn} consists of all the integers in data set {an} as "
              f"well as the integer {num_str(q(extra))}.") + " "

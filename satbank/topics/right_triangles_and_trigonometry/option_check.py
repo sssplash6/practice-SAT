@@ -1223,6 +1223,426 @@ def check_parallel_similar(item) -> str:
                   tol=1e-9)
 
 
+# ============================================ math wave m1: the new siblings
+#
+# The _alt templates state the same mathematics in a situation, so these read
+# the situation's printed numbers back. A radical is read whole (5√17 is one
+# number here, not 5 and √17), and nothing is taken from the item's params.
+
+STATED = re.compile(rf"\d[\d,]*{ROOT}\d+|{ROOT}\d+|\d[\d,]*(?:\.\d+)?")
+
+
+def _stated(stem: str) -> list[float]:
+    return [float(value(m.group(0))) for m in STATED.finditer(stem)]
+
+
+def check_hyp_story(item) -> str:
+    nums = _stated(item.stem)
+    assert len(nums) == 2, f"the stem states {len(nums)} lengths, not two legs"
+    return decide(item, math.hypot(*nums), "the hypotenuse", tol=1e-9)
+
+
+def check_leg_story(item) -> str:
+    nums = _stated(item.stem)
+    assert len(nums) == 2, f"the stem states {len(nums)} lengths, not two"
+    c, a = max(nums), min(nums)
+    assert c > a, "the hypotenuse is not longer than the leg"
+    return decide(item, math.sqrt(c * c - a * a), "the missing leg", tol=1e-9)
+
+
+# In each situation, the clause that names the side opposite the asked angle.
+OPPOSITE = [
+    re.compile(r"Its top is (\d[\d,]*) \w+ above the level ground"),        # ladder, ground
+    re.compile(r"the bottom of the ladder is (\d[\d,]*) \w+ from the wall"),  # ladder, wall
+    re.compile(r"rises (\d[\d,]*) \w+ vertically"),                         # rafter
+    re.compile(r"to a point (\d[\d,]*) \w+ above the ground"),              # drone
+    re.compile(r"The kite is (\d[\d,]*) \w+ above the ground"),             # kite
+    re.compile(r"The ramp is (\d[\d,]*) feet tall"),                         # ramp
+    re.compile(r"The top of the tree is (\d[\d,]*) \w+ higher"),            # tree
+    re.compile(r"The edge along the mast is (\d[\d,]*) \w+ long"),          # sail
+]
+
+
+def check_sine_story(item) -> str:
+    nums = _stated(item.stem)
+    assert len(nums) == 3, f"the stem states {len(nums)} lengths, not three"
+    x, y, h = sorted(nums)
+    assert abs(x * x + y * y - h * h) < 1e-9, \
+        f"{x:g}, {y:g} and {h:g} are not the sides of a right triangle"
+    hits = [m for m in (r.search(item.stem) for r in OPPOSITE) if m]
+    assert len(hits) == 1, f"{len(hits)} clauses name the side opposite the angle"
+    opp = float(hits[0].group(1).replace(",", ""))
+    assert opp in (x, y), "the side named as opposite is not a leg"
+    return decide(item, opp / h, "the sine of the angle", tol=1e-9)
+
+
+def check_rect_story(item) -> str:
+    nums = _stated(item.stem)
+    assert len(nums) == 2, f"the stem states {len(nums)} lengths, not a diagonal and a side"
+    d, other = max(nums), min(nums)
+    assert d > other, "the diagonal is not the longest length"
+    true = math.sqrt(d * d - other * other)
+    for word, longer in (("longer side?", True), ("shorter side?", False),
+                         ("longer side, in", True), ("shorter side, in", False)):
+        if word in item.stem:
+            assert (true > other) == longer, f"the stem asks for the {word[:7]} side, " \
+                                             f"but the missing side is {true:g}"
+    return decide(item, true, "the missing side", tol=1e-9)
+
+
+def check_logo_story(item) -> str:
+    svg = item.figure or ""
+    drawn = len(TRI.findall(svg))
+    shaded = len(SHADE.findall(svg))
+    assert drawn >= 3 and drawn % 2 == 1, f"{drawn} triangles are drawn"
+    assert 1 <= shaded < drawn, f"{shaded} of {drawn} triangles are shaded"
+    word = {"three": 3, "five": 5, "seven": 7, "nine": 9}
+    named = [v for k, v in word.items() if f"{k} congruent" in item.stem]
+    assert named == [drawn], f"the stem says {named} triangles and {drawn} are drawn"
+    nums = _stated(item.stem)
+    assert len(nums) == 1, f"the stem states {len(nums)} numbers, not one perimeter"
+    s = nums[0] / (drawn + 2)
+    return decide(item, shaded * math.sqrt(3.0) / 4.0 * s * s, "the shaded area",
+                  tol=1e-9)
+
+
+# ======================================= math wave m1: the Bluebook kinds
+
+def _expr(text: str, th: float | None = None) -> float:
+    """A printed expression evaluated as arithmetic: √((4)(5)), 18/sin Q, (cos 66°)².
+
+    Only the generator's own spellings reach this, so the translation is a
+    handful of substitutions and a restricted eval, never the renderer.
+    """
+    t = text.replace(MINUS, "-").replace("·", "*").replace(SUP2, "**2")
+    t = re.sub(r"(sin|cos|tan) (\d+)" + DEG, r"math.\1(math.radians(\2))", t)
+    if th is not None:
+        t = re.sub(r"(sin|cos|tan) [A-Z]\b", rf"math.\1({th!r})", t)
+    t = t.replace(ROOT + "(", "math.sqrt(")
+    t = re.sub(ROOT + r"(\d+)", r"math.sqrt(\1)", t)
+    t = re.sub(r"\)\s*\(", ")*(", t)
+    t = re.sub(r"(\d)\s*\(", r"\1*(", t)
+    t = re.sub(r"(\d)\s*math", r"\1*math", t)
+    if re.search(r"[A-Za-z]", t.replace("math.", "").replace("sqrt", "")
+                 .replace("sin", "").replace("cos", "").replace("tan", "")
+                 .replace("radians", "")):
+        raise Unreadable(f"{text!r} is not an expression this reads")
+    try:
+        return float(eval(t, {"math": math, "__builtins__": {}}))      # noqa: S307
+    except Exception as exc:                                            # noqa: BLE001
+        raise Unreadable(f"{text!r} does not evaluate: {exc}") from None
+
+
+def _hits_by_value(item, true: float, read=None) -> list[bool]:
+    read = read or (lambda c: float(value(c)))
+    out = []
+    for c in item.choices:
+        try:
+            v = read(c)
+        except Unreadable:
+            v = _expr(c)
+        out.append(abs(v - true) <= 1e-9 * max(1.0, abs(true)))
+    return out
+
+
+def check_right_area(item) -> str:
+    m = re.search(r"sides of length (\S+), (\S+), and (\S+) units", item.stem)
+    assert m, f"the stem states no three sides: {item.stem[:80]!r}"
+    x, y, h = sorted(float(value(g)) for g in m.groups())
+    assert abs(x * x + y * y - h * h) < 1e-9 * h * h, "the sides are not a right triangle"
+    return one_hit(item, _hits_by_value(item, x * y / 2), "the area")
+
+
+def check_special_ratio(item) -> str:
+    fig = figure(item.figure)
+    check_triangle(fig)
+    L = _solve_right(fig)
+    m = re.search(r"the value of (sin|cos|tan) ([A-Z]) \?", item.stem)
+    assert m, f"the stem asks for no ratio: {item.stem[-50:]!r}"
+    names = {fig.name(j): j for j in range(3) if fig.name(j)}
+    assert m.group(2) in names, f"{m.group(2)} is not a drawn corner"
+    v, i = names[m.group(2)], fig.right
+    assert v != i, "the stem asks for a ratio at the right angle"
+    o = next(j for j in range(3) if j not in (i, v))
+    opp = L[(min(i, o), max(i, o))]
+    adj = L[(min(i, v), max(i, v))]
+    hyp = L[(min(v, o), max(v, o))]
+    true = {"sin": opp / hyp, "cos": adj / hyp, "tan": opp / adj}[m.group(1)]
+    return one_hit(item, _hits_by_value(item, true), f"{m.group(1)} {m.group(2)}")
+
+
+def check_scaled_hypotenuse(item) -> str:
+    legs = re.findall(r"side [A-Z]{2} is (\d+)" + ROOT + r"(\d+)", item.stem)
+    assert len(legs) == 2, f"the stem states {len(legs)} legs"
+    true = math.hypot(*(int(c) * math.sqrt(int(n)) for c, n in legs))
+    return one_hit(item, _hits_by_value(item, true), "the hypotenuse")
+
+
+def check_hypotenuse_radicand(item) -> str:
+    m = re.search(r"lengths of (\d+) \w+ and (\d+) \w+\..*form (\d+)" + ROOT + "d",
+                  item.stem)
+    assert m, f"the stem states no legs and form: {item.stem[:90]!r}"
+    a, b, g = (int(x) for x in m.groups())
+    return decide(item, (a * a + b * b) / (g * g), "d", tol=1e-9)
+
+
+def check_cofunction_expression(item) -> str:
+    m = re.search(r"equivalent to (.+) \?$", item.stem)
+    assert m, f"the stem names no expression: {item.stem!r}"
+    target = _expr(m.group(1))
+    hits = [abs(_expr(c) - target) < 1e-12 for c in item.choices]
+    return one_hit(item, hits, "equivalent to the expression")
+
+
+def check_ratio_perimeter(item) -> str:
+    m = re.search(r"angle ([A-Z]) is a right angle and the length of ([A-Z])([A-Z]) is "
+                  r"(\d[\d,]*) \w+\. If (sin|cos|tan) ([A-Z]) = (\d+)/(\d+)", item.stem)
+    assert m, f"the stem does not read: {item.stem[:100]!r}"
+    right, s1, s2, n, fn, at = m.group(1), m.group(2), m.group(3), m.group(4), \
+        m.group(5), m.group(6)
+    length = float(n.replace(",", ""))
+    th = {"sin": math.asin, "cos": math.acos, "tan": math.atan}[fn](
+        int(m.group(7)) / int(m.group(8)))
+    assert right in (s1, s2), "the stated side is the hypotenuse"
+    if at in (s1, s2):                      # the side runs from the angle: adjacent
+        adj = length
+        opp, hyp = adj * math.tan(th), adj / math.cos(th)
+    else:
+        opp = length
+        adj, hyp = opp / math.tan(th), opp / math.sin(th)
+    return decide(item, opp + adj + hyp, "the perimeter", tol=1e-9)
+
+
+def check_equilateral_radical(item) -> str:
+    m = re.search(r"perimeter of (?:an equilateral triangle is )?(\d[\d,]*)", item.stem)
+    assert m, "the stem states no perimeter"
+    s = float(m.group(1).replace(",", "")) / 3
+    h = s * math.sqrt(3) / 2
+    if "height of this triangle" in item.stem:
+        measure, what = h, "the height"
+    elif "vertices of the triangle lie on a circle" in item.stem:
+        measure, what = 2 * h / 3, "the circumradius"
+    elif "touches each of its three sides" in item.stem:
+        measure, what = h / 3, "the inradius"
+    else:
+        raise Unreadable("the stem names no measure this reads")
+    return decide(item, measure / math.sqrt(3), what, tol=1e-9)
+
+
+def check_letters_expression(item) -> str:
+    fig = figure(item.figure)
+    check_triangle(fig)
+    i = fig.right
+    o = [n for n in range(3) if n != i]
+    assert fig.side(*o) == "c", "the side opposite the right angle is not labelled c"
+    given = dict(re.findall(r"([abc]) = (\d+)", item.stem))
+    want = re.search(r"value of ([abc]) \?", item.stem).group(1)
+    if want == "c":
+        true = math.hypot(int(given["a"]), int(given["b"]))
+    else:
+        known = int(given["a"] if want == "b" else given["b"])
+        true = math.sqrt(int(given["c"]) ** 2 - known ** 2)
+    hits = [abs(_expr(c) - true) < 1e-9 * true for c in item.choices]
+    return one_hit(item, hits, f"the value of {want}")
+
+
+def check_decimal_leg(item) -> str:
+    nums = _stated(item.stem)
+    assert len(nums) == 2, f"the stem states {len(nums)} lengths"
+    c, a = max(nums), min(nums)
+    return decide(item, math.sqrt(c * c - a * a), "the other leg", tol=1e-9)
+
+
+def check_complement_value(item) -> str:
+    m = re.search(r"angle ([A-Z]) and angle ([A-Z]) is 90 degrees\. The value of "
+                  r"(sin|cos)\(([A-Z])\) is (\S+)\. What is the value of (sin|cos|tan)"
+                  r"\(([A-Z])\) \?", item.stem)
+    assert m, f"the stem does not read: {item.stem!r}"
+    v = float(value(m.group(5)))
+    assert 0 < v < 1, "the stated ratio is not that of an acute angle"
+    th = math.asin(v) if m.group(3) == "sin" else math.acos(v)
+    if m.group(7) != m.group(4):
+        th = math.pi / 2 - th
+    true = {"sin": math.sin, "cos": math.cos, "tan": math.tan}[m.group(6)](th)
+    return decide(item, true, f"{m.group(6)}({m.group(7)})", tol=1e-9)
+
+
+def check_side_expression(item) -> str:
+    fig = figure(item.figure)
+    check_triangle(fig)
+    i = fig.right
+    names = {fig.name(j): j for j in range(3) if fig.name(j)}
+    seg = re.search(r"the length of ([A-Z])([A-Z]) \?", item.stem)
+    assert seg, "the stem asks for no segment"
+    labelled = [(k, v) for k, v in _sides_of(fig).items()]
+    assert len(labelled) == 1, f"{len(labelled)} sides carry a length"
+    (u, w), length = labelled[0]
+    at = {re.search(r"(?:sin|cos|tan) ([A-Z])", c).group(1) for c in item.choices}
+    assert len(at) == 1, "the options name different angles"
+    v = names[at.pop()]
+    assert v != i, "the options use the right angle"
+    o = next(j for j in range(3) if j not in (i, v))
+
+    def role(a, b):
+        k = {a, b}
+        return "hyp" if k == {v, o} else ("adj" if k == {i, v} else "opp")
+    given, asked = role(u, w), role(names[seg.group(1)], names[seg.group(2)])
+    assert given != asked, "the stem asks for the labelled side"
+
+    def true(th):
+        sides = {"opp": math.sin(th), "adj": math.cos(th), "hyp": 1.0}
+        return length * sides[asked] / sides[given]
+    angles = (0.35, 0.7, 1.2)
+    hits = [all(abs(_expr(c, th) - true(th)) < 1e-9 * true(th) for th in angles)
+            for c in item.choices]
+    # and the drawn triangle must be the one the key describes
+    drawn = math.radians(fig.corner(v))
+    k = _keyed(item)
+    ratio = fig.length(names[seg.group(1)], names[seg.group(2)]) / fig.length(u, w)
+    assert abs(_expr(item.choices[k], drawn) / length - ratio) < 5e-3 * ratio, \
+        "the keyed expression does not give the drawn side"
+    return one_hit(item, hits, f"the length of {seg.group(1)}{seg.group(2)}")
+
+
+def check_altitude_tangent(item) -> str:
+    m = re.search(r"measure of angle ([A-Z]) is 90°\. Point ([A-Z]) lies on segment "
+                  r"([A-Z])([A-Z]).* The length of segment ([A-Z])([A-Z]) is "
+                  r"(\d[\d,]*), and the length of segment ([A-Z])([A-Z]) is (\d[\d,]*)\. "
+                  r"What is the value of (sin|cos|tan) ([A-Z]) \?", item.stem)
+    assert m, f"the stem does not read: {item.stem[:120]!r}"
+    X, W, P1, P2 = m.group(1), m.group(2), m.group(3), m.group(4)
+    seg1 = (m.group(5), m.group(6))
+    alt_seg = {m.group(8), m.group(9)}
+    assert alt_seg == {W, X}, "the second segment is not the altitude"
+    known = next(c for c in seg1 if c != W)
+    foot = float(m.group(7).replace(",", ""))
+    alt = float(m.group(10).replace(",", ""))
+    pts = {W: (0.0, 0.0), X: (0.0, alt), known: (-foot, 0.0)}
+    far = P2 if known == P1 else P1
+    pts[far] = (alt * alt / foot, 0.0)
+    fn, at = m.group(11), m.group(12)
+    assert at in (P1, P2), "the stem asks about the right angle"
+    other = far if at == known else known
+    adj = math.dist(pts[at], pts[X])
+    opp = math.dist(pts[X], pts[other])
+    hyp = math.dist(pts[at], pts[other])
+    true = {"sin": opp / hyp, "cos": adj / hyp, "tan": opp / adj}[fn]
+    return decide(item, true, f"{fn} {at}", tol=1e-9)
+
+
+# ================================================= math wave m2: the medium tier
+
+LINEAR = re.compile(rf"(\d*)x (\+|{MINUS}) (\d+)")
+
+
+def check_cofunction_med(item) -> str:
+    """The printed x put back into the printed angles: acute, and sin meets cos."""
+    exprs = set(LINEAR.findall(item.stem))
+    assert len(exprs) == 1, f"the stem prints {len(exprs)} different expressions in x"
+    coef, op, const = next(iter(exprs))
+    m = int(coef) if coef else 1
+    b = int(const) * (1 if op == "+" else -1)
+    nums = [int(n) for n in re.findall(rf"(?<![\dx] )(?<!\d)(\d+){DEG}", item.stem)]
+    assert len(nums) == 1, f"the stem prints {len(nums)} angle measures in degrees"
+    g = nums[0]
+    assert re.search(r"\b(sin|cos)\b.*=.*\b(sin|cos)\b", item.stem), \
+        "the stem states no sine-cosine equation"
+    pair = re.search(r"(sin|cos)\b.*?= (sin|cos)\b", item.stem)
+    assert pair and pair.group(1) != pair.group(2), "the equation is not sine against cosine"
+    x = float(value(item.answer))
+    other = m * x + b
+    assert 0 < other < 90, f"at x = {x:g} the second angle measures {other:g} degrees"
+    assert abs(math.sin(math.radians(g)) - math.cos(math.radians(other))) < 1e-12, \
+        f"at x = {x:g}, sin {g} and cos {other:g} differ"
+    return "the value of x"
+
+
+def check_equilateral_med(item) -> str:
+    nums = _stated(item.stem.replace(f"k{ROOT}3", "k"))
+    assert len(nums) == 1, f"the stem states {len(nums)} lengths"
+    n = nums[0]
+    if re.search(r"height of (the tile|an equilateral triangle) is \d", item.stem):
+        side, what = n / math.sin(math.radians(60)), "the side"
+        measure = side
+    else:
+        side = n
+        height = side * math.sin(math.radians(60))
+        if "area" in item.stem:
+            measure, what = side * height / 2, "the area"
+        else:
+            assert re.search(r"height(?: of the triangle)? is k|support is k|straight down", item.stem), \
+                "the stem names no measure this reads"
+            measure, what = height, "the height"
+    return decide(item, measure / math.sqrt(3), what, tol=1e-9)
+
+
+# the clause that states a length, and the question that asks for one, by role
+STORY_GIVEN = {
+    "hyp": [r"The ladder is (N) feet long", r"to the top of the flagpole is (N) feet",
+            r"The zip line is (N) meters long", r"The ramp is (N) inches long",
+            r"The rafter is (N) feet long", r"The wire is (N) feet long",
+            r"travels (N) meters along its path", r"The escalator is (N) feet long"],
+    "adj": [r"bottom of the ladder is (N) feet from", r"The shadow is (N) feet long",
+            r"The anchor is (N) meters from", r"horizontal distance of (N) inches from",
+            r"horizontal distance of (N) feet from the wall",
+            r"The anchor is (N) feet from", r"horizontal distance of (N) meters",
+            r"covers a horizontal distance of (N) feet"],
+    "opp": [r"touches the wall (N) feet above", r"The flagpole is (N) feet tall",
+            r"tower is (N) meters above", r"truck is (N) inches above",
+            r"The peak is (N) feet higher", r"to the pole (N) feet above",
+            r"gains (N) meters of altitude", r"second floor is (N) feet above"],
+}
+STORY_ASKED = {
+    "hyp": [r"length of the ladder", r"from the tip of the shadow to the top",
+            r"is the zip line\?", r"length of the ramp", r"length of the rafter",
+            r"is the wire\?", r"travel along its path", r"is the escalator\?"],
+    "adj": [r"is the bottom of the ladder from", r"is the shadow\?",
+            r"is the anchor from the base of the tower", r"from the bottom of the ramp",
+            r"from the wall to the peak", r"is the anchor from the base of the pole",
+            r"distance, in meters, does the airplane cover",
+            r"distance, in feet, does the escalator cover"],
+    "opp": [r"does the top of the ladder touch", r"is the flagpole\?",
+            r"is the top of the tower\?", r"is the back of the truck\?",
+            r"is the peak than", r"is the wire attached", r"altitude does the airplane",
+            r"is the second floor\?"],
+}
+
+
+def check_ratio_story(item) -> str:
+    """Which length is stated and which is asked, read from the sentences."""
+    m = re.search(r"(sin|cos|tan) x° = (\d+)/(\d+)", item.stem)
+    assert m, f"the stem states no ratio: {item.stem[:90]!r}"
+    fn, r = m.group(1), int(m.group(2)) / int(m.group(3))
+    th = {"sin": math.asin, "cos": math.acos, "tan": math.atan}[fn](r)
+    found = [(role, float(h.group(1).replace(",", ""))) for role, pats in STORY_GIVEN.items()
+             for p in pats for h in [re.search(p.replace("N", r"\d[\d,]*"), item.stem)] if h]
+    assert len(found) == 1, f"{len(found)} clauses state a length: {found}"
+    role, n = found[0]
+    q = list(re.finditer(r"\b(?:[Ww]hat|[Hh]ow)\b", item.stem))
+    assert q, "the stem asks no question"
+    question = item.stem[q[-1].start():]
+    asked = [k for k, pats in STORY_ASKED.items() for p in pats if re.search(p, question)]
+    assert len(asked) == 1, f"{len(asked)} questions ask for a length: {asked}"
+    assert asked[0] != role, "the question asks for the length it states"
+    hyp = {"adj": n / math.cos(th), "opp": n / math.sin(th), "hyp": n}[role]
+    true = {"adj": hyp * math.cos(th), "opp": hyp * math.sin(th), "hyp": hyp}[asked[0]]
+    return decide(item, true, f"the {asked[0]} length", tol=1e-9)
+
+
+def check_rect_any(item) -> str:
+    """The rectangle sibling prints both the plain stems and the story ones."""
+    if "a rectangle's diagonal is" in item.stem or "A rectangle has a diagonal" in item.stem:
+        return check_rectangle_diagonal(item)
+    return check_rect_story(item)
+
+
+def check_logo_any(item) -> str:
+    """The logo sibling prints both the plain stems and the story ones."""
+    if "perimeter of the logo is" in item.stem:
+        return check_equilateral_logo(item)
+    return check_logo_story(item)
+
+
 CHECKS = {
     "rtt.pythagoras": check_pythagoras,
     "rtt.leg_expression": check_leg_expression,
@@ -1243,6 +1663,45 @@ CHECKS = {
     "rtt.altitude_special": check_altitude_special,
     "rtt.nested_similar": check_nested_similar,
     "rtt.parallel_similar": check_parallel_similar,
+    "rtt.hypotenuse_grid_alt1": check_hyp_story,
+    "rtt.hypotenuse_grid_alt2": check_hyp_story,
+    "rtt.missing_leg_grid_alt1": check_leg_story,
+    "rtt.missing_leg_grid_alt2": check_leg_story,
+    "rtt.sine_ratio_grid_alt1": check_sine_story,
+    "rtt.sine_ratio_grid_alt2": check_sine_story,
+    "rtt.rectangle_diagonal_alt1": check_rect_story,
+    "rtt.rectangle_diagonal_alt2": check_rect_story,
+    "rtt.equilateral_logo_alt1": check_logo_story,
+    "rtt.equilateral_logo_alt2": check_logo_story,
+    "rtt.special_triangle_easy1": check_special_triangle,
+    "rtt.trig_ratio_easy1": check_trig_ratio,
+    "rtt.similar_ratio_easy1": check_similar_ratio,
+    "rtt.right_area": check_right_area,
+    "rtt.special_ratio": check_special_ratio,
+    "rtt.scaled_hypotenuse": check_scaled_hypotenuse,
+    "rtt.hypotenuse_radicand": check_hypotenuse_radicand,
+    "rtt.cofunction_expression": check_cofunction_expression,
+    "rtt.ratio_perimeter": check_ratio_perimeter,
+    "rtt.equilateral_radical": check_equilateral_radical,
+    "rtt.letters_expression": check_letters_expression,
+    "rtt.decimal_leg": check_decimal_leg,
+    "rtt.complement_value": check_complement_value,
+    "rtt.side_expression": check_side_expression,
+    "rtt.altitude_tangent": check_altitude_tangent,
+    "rtt.cofunction_angles_med1": check_cofunction_med,
+    "rtt.equilateral_radical_med1": check_equilateral_med,
+    "rtt.ratio_to_side_alt1": check_ratio_story,
+    # meeting 2026-12-07 task 5: the corrected siblings print their parents' stems
+    "rtt.rectangle_diagonal_alt3": check_rect_any,
+    "rtt.equilateral_logo_alt3": check_logo_any,
+    "rtt.special_triangle_alt1": check_special_triangle,
+    "rtt.special_triangle_easy1_alt1": check_special_triangle,
+    "rtt.complement_value_alt1": check_complement_value,
+    "rtt.ratio_perimeter_alt1": check_ratio_perimeter,
+    "rtt.scaled_hypotenuse_alt1": check_scaled_hypotenuse,
+    "rtt.cofunction_angles_alt1": check_cofunction_angles,
+    "rtt.trig_ratio_alt1": check_trig_ratio,
+    "rtt.trig_ratio_easy1_alt1": check_trig_ratio,
 }
 
 
@@ -1358,7 +1817,86 @@ def _cut_not_parallel():
     return replace(item, figure=item.figure[:m.start()] + bad + item.figure[m.end():])
 
 
+def _first(name: str, fmt: str):
+    return next(it for it in (generate(name, s_) for s_ in range(50)) if it.fmt == fmt)
+
+
+def _story_cosine_keyed():
+    """A sine story whose grid-in answer is the cosine (adjacent over hypotenuse)."""
+    item = _first("rtt.sine_ratio_grid_alt1", "spr")
+    return replace(item, answer=item.spr_mistakes[0].value.gridin())
+
+
+def _story_key_moved():
+    """A rectangle story with its key letter moved to a distractor."""
+    item = _first("rtt.rectangle_diagonal_alt1", "mcq")
+    return replace(item, answer="ABCD"[_not_key(item)])
+
+
+def _story_shading_dropped():
+    """A logo story whose figure lost one shaded triangle."""
+    item = _first("rtt.equilateral_logo_alt2", "mcq")
+    m = SHADE.search(item.figure)
+    return replace(item, figure=item.figure[:m.start()] + item.figure[m.end():])
+
+
+def _expression_twice():
+    """A cofunction item offering a second form equal to the expression."""
+    item = generate("rtt.cofunction_expression", 0, a=24,
+                    wrongs=["doubled", "dropped_products", "squares_mixed"])
+    i = _not_key(item)
+    return _swap(item, i, "(sin 24°)² + (cos 24°)²")
+
+
+def _side_form_wrong():
+    """A side-expression item keyed to the form that multiplies."""
+    item = generate("rtt.side_expression", 0, given="opp", ask="hyp", value=18,
+                    angle=60, names=("R", "Q", "S"), layout="right", compare=True,
+                    wrongs=["mul_cos", "mul_sin", "div_cos"])
+    return replace(item, answer="ABCD"[item.choices.index("18 sin Q")])
+
+
+def _cofunction_set_equal():
+    """A medium cofunction item keyed to the x that makes the two angles equal."""
+    item = next(it for it in (generate("rtt.cofunction_angles_med1", s_)
+                              for s_ in range(50))
+                if any("set the two measures equal" in m.reason for m in it.spr_mistakes))
+    wrong = next(m for m in item.spr_mistakes if "set the two measures equal" in m.reason)
+    return replace(item, answer=wrong.value.gridin())
+
+
+def _equilateral_no_half():
+    """A medium equilateral item keyed to the area without the half."""
+    item = next(it for it in (generate("rtt.equilateral_radical_med1", s_)
+                              for s_ in range(50)) if "area" in it.stem)
+    return replace(item, answer=item.spr_mistakes[0].value.gridin())
+
+
+def _story_given_keyed():
+    """A ratio story keyed to the length the stem already states."""
+    item = _first("rtt.ratio_to_side_alt1", "mcq")
+    i = next(j for j, r in enumerate(item.reasons) if r and "the question states" in r) \
+        if any("the question states" in r for r in item.reasons) else _not_key(item)
+    return replace(item, answer="ABCD"[i])
+
+
 INJECTED = [
+    ("a medium cofunction item keyed to equal angles", _cofunction_set_equal,
+     "rtt.cofunction_angles_med1"),
+    ("a medium equilateral area keyed without the half", _equilateral_no_half,
+     "rtt.equilateral_radical_med1"),
+    ("a ratio story keyed to the stated length", _story_given_keyed,
+     "rtt.ratio_to_side_alt1"),
+    ("a second form equal to the cofunction expression", _expression_twice,
+     "rtt.cofunction_expression"),
+    ("a side expression keyed to multiplying by sine", _side_form_wrong,
+     "rtt.side_expression"),
+    ("a sine story keyed to the cosine", _story_cosine_keyed,
+     "rtt.sine_ratio_grid_alt1"),
+    ("a rectangle story with the key moved", _story_key_moved,
+     "rtt.rectangle_diagonal_alt1"),
+    ("a logo story with a shaded triangle missing", _story_shading_dropped,
+     "rtt.equilateral_logo_alt2"),
     ("the key a second time as √1,184 beside 4√74", _second_answer_radical,
      "rtt.pythagoras"),
     ("the key moved to another letter", _key_moved, "rtt.similar_sides_ratio"),
@@ -1434,6 +1972,30 @@ def check_sources(verbose: bool) -> tuple[int, int]:
     return made, bad
 
 
+def check_bluebook(verbose: bool) -> tuple[int, int]:
+    """The same checks over this topic's encoded Bluebook practice-test items."""
+    from satbank.topics.right_triangles_and_trigonometry.bluebook import ALL
+    made = bad = 0
+    for src in ALL:
+        try:
+            item = src.build(random.Random(0))
+        except Exception as exc:                                    # noqa: BLE001
+            print(f"\n{src.id}: template raised {type(exc).__name__}: {exc}")
+            bad += 1
+            continue
+        made += 1
+        try:
+            CHECKS[item.template](item)
+        except (AssertionError, Unreadable) as exc:
+            bad += 1
+            print(f"\n{src.id} ({item.template}): {exc}")
+            if verbose:
+                print(item.pretty())
+    mark = "  ok  " if not bad else " FAIL "
+    print(f"{mark} {'the Bluebook items':<28} {made:>5,} items, {bad} defects")
+    return made, bad
+
+
 # =================================================================== driver
 
 def main() -> int:
@@ -1448,11 +2010,15 @@ def main() -> int:
                     help="report every defect, not only the first of each kind")
     ap.add_argument("--sources", action="store_true",
                     help="check only the 33 official items")
+    ap.add_argument("--bluebook", action="store_true",
+                    help="check only the encoded Bluebook practice-test items")
     args = ap.parse_args()
     if args.selftest:
         return selftest()
     if args.sources:
         return 1 if check_sources(True)[1] else 0
+    if args.bluebook:
+        return 1 if check_bluebook(True)[1] else 0
 
     names = args.template or list(CHECKS)
     worst = 0
@@ -1480,6 +2046,7 @@ def main() -> int:
         worst |= 1 if bad else 0
     if not args.template:
         worst |= 1 if check_sources(args.all)[1] else 0
+        worst |= 1 if check_bluebook(args.all)[1] else 0
     return worst
 
 

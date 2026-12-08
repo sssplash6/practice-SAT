@@ -22,7 +22,7 @@ PYTHONPATH=. python3 satbank/topics/linear_inequalities/option_check.py
 PYTHONPATH=. python3 .../option_check.py --draws 1500
 PYTHONPATH=. python3 .../option_check.py --template ineq.model_system
 PYTHONPATH=. python3 .../option_check.py --sources     # the 46 official sets
-PYTHONPATH=. python3 .../option_check.py --selftest    # three injected faults
+PYTHONPATH=. python3 .../option_check.py --selftest    # nine injected faults (m1 and m2 added some)
 ```
 
 ```
@@ -138,7 +138,56 @@ capacity, because every one of those stops at the key.
 worth nothing: the key repeated as a distractor with its rows reordered, the key
 moved a letter, and a distractor rewritten as the key multiplied through by −2.
 All three are reported, and between them they exercise both halves of the
-assertion.
+assertion. Wave m1 added two more: an easy modelling item given a second
+correct option (the key doubled through), and a grid-in keyed one short.
+
+**Grid-ins (wave m1).** A grid-in has no options, so `SPR_CHECKS` recomputes
+the typed key from the numbers the stem prints, by trying whole numbers:
+`ineq.budget_max_grid_alt1`, `ineq.perimeter_limit_grid_alt1` and
+`ineq.whole_number_bound_easy2`.
+
+**Bluebook kinds (wave m1, C2).** The seven new kinds in
+`families/bluebook_kinds.py` are checked the same way. `ineq.table_solution`
+reads each "x: ...; y: ..." table and the printed rows above the question.
+`ineq.graph_shaded` reads its own SVG back: it gets the boundary from the
+drawn line's two ends (mapped through the printed axis labels), the shaded side
+from the middle of the shaded polygon, and strict or not from whether the line
+is dashed. A sixth injected fault (a dashed boundary redrawn solid) shows that
+this check fails when it should.
 
 **Nothing in the official sets.** `--sources` runs the same assertions over the
 46 transcribed option sets; all of them read back with exactly one right answer.
+
+**Depth kinds (wave m2).** The eight templates in `families/depth.py` are
+checked the same way, each from the page rather than from its parameters
+wherever the page carries the numbers:
+
+| template | property, decided by putting values in |
+|---|---|
+| `ineq.model_system_hard1` | cap and both rates read off the stem in print order, the k-times condition and its direction from its own words; the option's set equals that system's |
+| `ineq.y_range_from_system_hard1` | from the two printed rows: for y, move into the region the x-row allows and see which way the other row's line goes; for x, the set where the lower line is under the upper one |
+| `ineq.graph_shaded_hard1` | the figure read back by `check_graph`, compared with options printed in standard form |
+| `ineq.interpret_hard1` | the printed piece is read for what it is (one rate, or a count times a rate) and which group it belongs to (the group whose count sits next to it in the stem); each option sentence is read for the same two things |
+| `ineq.whole_number_bound_hard1` | the five dollar amounts in print order; the least count at which fee + charge·n is under the dearest price, by trying counts |
+| `ineq.band_formula_alt1`, `ineq.which_interval_alt1`, `ineq.model_one_var_med1` | the band, the threshold and its direction from the stem, and the payback relation from the three printed amounts |
+
+It caught one defect while the templates were written: a payback draw whose
+old yearly cost was exactly twice the new one, where "used only the new yearly
+cost as the yearly saving" describes the key's own set. The template now
+refuses that draw. Three more injected faults (`--selftest`, now nine): a graph
+option replaced by the key multiplied through by −1 with its relation turned,
+an interpretation key moved a letter, and a membership stem whose dearest
+price is changed so the key no longer follows from the page.
+
+**Corrected siblings (meeting 2026-12-07, task 5).** The seven templates in
+`families/traps.py` replace a parent in serving and ask the parent's question
+with new wrong options, so each reuses its parent's check:
+`ineq.band_scale_alt2` and `_alt3` (`check_band_scale`), `ineq.pair_max_alt2`
+and `_alt3` (`check_pair_max`), `ineq.value_in_range_alt1`
+(`check_value_in_range`), `ineq.whole_number_bound_alt1` (`check_whole_bound`,
+asked for option sets as its parent is) and
+`ineq.whole_number_bound_easy3_alt1` (`check_rate_goal`, which reads the rate
+and the goal off the stem, so a goal between two multiples of the rate is
+decided the same way). A tenth injected fault (`--selftest`) replaces a band
+sibling's distractor with the key's products worked out, and is caught as a
+second right answer.

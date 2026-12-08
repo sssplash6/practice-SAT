@@ -100,8 +100,10 @@ def cell_from_total(rng: random.Random, seed: int, *, scenario=None, cells=None,
     row, col = c.rows[hr], c.cols[hc]
 
     others = N - x
+    # task 5 (2026-12-07): a four-row table prints seven cells, not three
+    shown = {3: "three", 5: "five", 7: "seven"}.get(T.nr * T.nc - 1, T.nr * T.nc - 1)
     pool = {
-        "sum_others": (f"gave the total of the three cells that are printed",
+        "sum_others": (f"gave the total of the {shown} cells that are printed",
                        others),
         "minus_row": (f"subtracted only the {T.row_total(1 - hr) if T.nr == 2 else 0:,} "
                       f"in the other row from {N:,}",
@@ -114,7 +116,8 @@ def cell_from_total(rng: random.Random, seed: int, *, scenario=None, cells=None,
                        N - T.cells[1 - hr][hc] if T.nr == 2 else None),
         "minus_same_row": (f"subtracted only the rest of the same row from {N:,}",
                            N - (T.row_total(hr) - x)),
-        "half": (f"split the total evenly between the two columns",
+        "half": (f"split the total evenly among the {T.nc} columns" if T.nc != 2 else
+                 f"split the total evenly between the two columns",
                  N // T.nc if N % T.nc == 0 else None),
     }
     for k, v in list(pool.items()):
@@ -270,12 +273,15 @@ def nearest_row(rng: random.Random, seed: int, *, scenario=None, cells=None, cj=
          f"compared the total for each row with {FRACS[frac]} of the {col.label} "
          f"column instead of comparing only the {col.label} counts"),
         (nearest([T.cells[i][other] for i in range(T.nr)], target),
-         f"read the {c.cols[other].label} column instead of the {col.label} column"),
+         # task 5 (2026-12-07): the target stays one third (etc.) of THIS column
+         f"compared the {c.cols[other].label} counts, instead of the {col.label} "
+         f"counts, with {FRACS[frac]} of the {col.label} total"),
         (nearest(colv, frac * T.total),
          f"took {FRACS[frac]} of all {T.total:,} {c.units} instead of "
          f"{FRACS[frac]} of the {T.col_total(cj):,} {col.g}"),
         (nearest(colv, frac * target),
-         f"divided by {frac.denominator} a second time"),
+         f"divided by {frac.denominator} a second time" if frac.numerator == 1 else
+         f"took {FRACS[frac]} of the {col.label} total twice"),
         (max(range(T.nr), key=lambda i: colv[i]),
          f"chose the largest group rather than the one nearest {FRACS[frac]} of "
          f"the column"),

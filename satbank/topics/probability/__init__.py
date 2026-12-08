@@ -43,10 +43,17 @@ from __future__ import annotations
 
 from ...topic import Topic
 from .audit import AUDITS
+from .families import depth as H
 from .families import derived as D
 from .families import freq as F
+from .families import fictional as R
+from .families import scenario as SC
+from .families import scenario_w2 as SW2
+from .families import scenario_w3 as SW3
 from .families import simple as S
+from .families import traps as X
 from .families import twoway as T
+from .families import variety as V
 from .sources import ALL, EXCLUDED
 
 TEMPLATES = {
@@ -66,6 +73,47 @@ TEMPLATES = {
     "prob.two_way.cell_from_total": D.cell_from_total,
     "prob.two_way.percent_columns": D.percent_columns,
     "prob.two_way.nearest_row": D.nearest_row,
+    # wave m1: new situations and sentence frames for three one-voice templates
+    "prob.freq_grouped_alt1": V.freq_grouped_alt1,
+    "prob.freq_grouped_alt2": V.freq_grouped_alt2,
+    "prob.two_way.nearest_row_alt1": V.nearest_row_alt1,
+    "prob.two_way.nearest_row_alt2": V.nearest_row_alt2,
+    "prob.two_way.percent_columns_alt1": V.percent_columns_alt1,
+    "prob.two_way.percent_columns_alt2": V.percent_columns_alt2,
+    # wave m1 Bluebook: a larger two-way table, and the three-group count as mcq
+    "prob.two_way.marginal_alt1": V.marginal_alt1,
+    "prob.three_groups": V.three_groups,
+    # wave m2: hard kinds the topic asked only at easy or medium (official 3.2 to 3.9)
+    "prob.two_way.conditional_hard1": H.conditional_hard1,
+    "prob.two_way.fill_then_conditional": H.fill_then_conditional,
+    "prob.reverse_conditional": H.reverse_conditional,
+    "prob.count_from_prob_hard1": H.count_from_prob_hard1,
+    "prob.two_way.missing_event_cell": H.missing_event_cell,
+    # task 5 (2026-12-07): corrected traps, each replacing its parent in serving
+    "prob.subset_alt1": X.subset_alt1,
+    "prob.data_set_alt1": X.data_set_alt1,
+    "prob.freq_grouped_alt3": X.freq_grouped_alt3,
+    "prob.freq_grouped_alt4": X.freq_grouped_alt4,
+    "prob.freq_grouped_hard1": X.freq_grouped_hard1,
+    "prob.two_way.cell_from_total_alt1": X.cell_from_total_alt1,
+    "prob.two_way.joint_alt1": X.joint_alt1,
+    # task 3 (2026-12-07): served siblings that never print a real-world table with made-up cells
+    "prob.two_way.marginal_alt2": R.marginal_alt2,
+    "prob.two_way.conditional_alt1": R.conditional_alt1,
+    "prob.two_way.missing_cell_alt1": R.missing_cell_alt1,
+    # task 3 group T5: scenario siblings, situations from satbank/scenarios (families/scenario.py)
+    "prob.freq_grouped_alt5": SC.freq_grouped_alt5,
+    "prob.two_way.joint_alt2": SC.joint_alt2,
+    "prob.two_way.conditional_alt2": SC.conditional_alt2,
+    "prob.two_way.cell_from_total_alt2": SC.cell_from_total_alt2,
+    "prob.count_from_prob_alt1": SC.count_from_prob_alt1,
+    "prob.two_way.grouped_alt1": SC.grouped_alt1,
+    # task 3 wave 2: scenario siblings (families/scenario_w2.py)
+    "prob.two_way.marginal_alt3": SW2.marginal_alt3,
+    "prob.symbolic_alt1": SW2.symbolic_alt1,
+    "prob.rate_share_alt1": SW2.rate_share_alt1,
+    # task 3 wave 3 group W3g: scenario sibling (families/scenario_w3.py)
+    # "prob.two_way.nearest_row_alt3": SW3.nearest_row_alt3,  # lead 2026-12-07: unregistered with its VARIANTS line (asking which round is nearest a share has no purpose)
 }
 
 TOPIC = Topic(

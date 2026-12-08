@@ -364,7 +364,33 @@ def two_rates(rng: random.Random, seed: int, *, scene=None, v1=None, v2=None, m=
         "other": Mis("reported the slower leg instead", slow),
         "speed_share": Mis("split the total in the ratio of the two speeds",
                            m * v2 / (v1 + v2)),
+        # the five above all fall below the key, so a free draw keyed D every
+        # time; these three land above it, so the key's place can move
+        "total": Mis("reported the total distance for both legs", m),
+        "added_slow": Mis("found the slower leg, then added it to the total "
+                          "instead of taking it away", m + slow),
+        "added_k_slow": Mis("added the slower leg times the number of times to the "
+                            "total instead of taking it away", m + k * slow),
+        # above the key but below the total: solving for the slower leg's hours
+        # and subtracting them as if they were miles (whole in about 40% of draws)
+        "hours_off": Mis("found the hours on the slower leg, then took that number "
+                         "away from the total without converting hours into miles",
+                         m - slow / v1 if (slow / v1).denominator == 1 else None),
     }
+    if wrongs is None:
+        # j of the three printed wrong answers sit above the key, so the key is
+        # D, C, B or A; the five below keep their old order of preference. A key
+        # of A or B must not be the only option under the total, so those draws
+        # lead with hours_off; when it is not whole, A and B are drawn rarely
+        above = ["total", "added_slow", "added_k_slow"]
+        below = ["k_times_slow", "half", "total_minus", "other", "speed_share"]
+        rng.shuffle(above)
+        if pool["hours_off"].value is not None:
+            j = rng.choice([2, 3])
+            above = ["hours_off"] + above
+        else:
+            j = rng.choice([0] * 5 + [1] * 5 + [2, 3])
+        wrongs = above[:j] + below + above[j:]
     P = {"kind": "sys_two_rates", "scene": s["key"], "v1": _p(v1), "v2": _p(v2),
          "m": _p(m), "k": _p(k)}
     rationale = sent(f"An hour of the faster leg covers {num(v2 / v1)} times as far, "

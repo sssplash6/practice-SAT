@@ -17,13 +17,34 @@ from fractions import Fraction as Q
 from ....exact import E
 from ....item import Item, ItemError, Mis, assemble_text, gridin_mistakes
 from ....plot import chart_scatter, fmt_tick, ticks_between
-from ..common import (assemble_num, closest_guard, count_word, fit_scatter, num_str,
-                      pick, q, regression, separated, snap, wiggle)
+from ..common import (as_before, assemble_num, cap_first, closest_guard, count_word,
+                      fit_scatter, guarded, num_str, pick, q, regression, separated, snap,
+                      spread, wiggle)
 
-__all__ = ["predict_from_line", "fit_slope", "fit_equation", "residual", "slope_scaled"]
+__all__ = ["predict_from_line", "predict_from_line_alt2", "fit_slope", "fit_equation",
+           "residual", "slope_scaled"]
 
 
 _snap = snap
+
+
+def _drawn_run(m, b, x0, x1, y0, y1):
+    """How far along x the chart actually draws y = mx + b.
+
+    `plot.straight` clips the line where it leaves the window, so a steep line
+    can be drawn over less than the chart's width, and the finest slope a
+    reader can see is one gridline of rise over this run, not over the width.
+    """
+    m, b, x0, x1 = q(m), q(b), q(x0), q(x1)
+    xa, xb = x0, x1
+    for edge in (q(y0), q(y1)):
+        xe = (edge - b) / m
+        if x0 <= xe <= x1:
+            if (m > 0) == (edge == q(y0)):
+                xa = max(xa, xe)
+            else:
+                xb = min(xb, xe)
+    return xb - xa
 
 
 def _window(values, step, pad=1, every=1):
@@ -161,9 +182,16 @@ PREDICT_CTX = [
 
 def predict_from_line(rng: random.Random, seed: int, *, ctx=None, m=None, b=None,
                       xq=None, gap=None, xs=None, resid=None, n=None, fmt="mcq",
-                      round_to=None, wrongs=None) -> Item:
-    """A line of best fit is drawn; read the value it predicts at a given x."""
-    d = PREDICT_CTX[rng.randrange(len(PREDICT_CTX))] if ctx is None else PREDICT_CTX[ctx]
+                      round_to=None, wrongs=None, _kind="tvdata.predict_from_line",
+                      _gaps=None, _official=()) -> Item:
+    """A line of best fit is drawn; read the value it predicts at a given x.
+
+    `_kind`, `_gaps` and `_official` are for the corrected sibling
+    `predict_from_line_alt2` only: its name, its option spacing per context, and
+    the (context, x) pairs whose stem an official item prints.
+    """
+    c = rng.randrange(len(PREDICT_CTX)) if ctx is None else ctx
+    d = PREDICT_CTX[c]
     m = q(m) if m is not None else Q(rng.randint(*d["mnum"]), d["mden"])
     if m == 0:
         raise ItemError("a flat line of best fit predicts nothing")
@@ -181,7 +209,8 @@ def predict_from_line(rng: random.Random, seed: int, *, ctx=None, m=None, b=None
     if regression(pts) != (m, b):
         raise ItemError("the drawn points do not have the drawn line as their best fit")
 
-    step, gap = q(d["ystep"]), q(gap if gap is not None else d["gap"])
+    step = q(d["ystep"])
+    gap = q(gap if gap is not None else (_gaps or {}).get(c, d["gap"]))
     prec = q(d["prec"])
     if gap < step:
         raise ItemError("the options are spaced more finely than the chart's gridlines")
@@ -191,6 +220,8 @@ def predict_from_line(rng: random.Random, seed: int, *, ctx=None, m=None, b=None
             raise ItemError("no gridline inside the data to ask about")
         xq = inside[rng.randrange(len(inside))]
     xq = q(xq)
+    if (c, xq) in _official:
+        raise ItemError("this x-value prints an official item's stem word for word")
     if not q(d["x0"]) <= xq <= q(d["x1"]):
         raise ItemError("the question asks about an x outside the chart")
     if d.get("spr") and round_to is None:
@@ -205,38 +236,48 @@ def predict_from_line(rng: random.Random, seed: int, *, ctx=None, m=None, b=None
     ys = [p[1] for p in pts]
     xstep = q(d["xstep"])
 
+    # where no line is drawn (the grape juice chart) a student reads the trend
+    line = "trend" if d.get("no_line") else "line"
+
+    def off_by(times, off, way):
+        # a misread `times` options away: named in gridlines of this chart where it
+        # is a whole number of them (the Lake Tahoe options are two gridlines
+        # apart), and by its size where it is not
+        k = times * off / step
+        if k.denominator == 1:
+            size = f"{count_word(int(k))} gridline{'' if k == 1 else 's'}"
+        else:
+            size = num_str(times * off)
+        return f"read the {line} {size} {way} where it crosses the given x-value"
+
     def pool_at(off, fine, near):
-        # off: what one gridline up or down is; fine/near: what each misread is
+        # off: what one option step up or down is; fine/near: what each misread is
         # rounded to. Options sit on the option grid, a typed answer on the key's.
         return {
-            "one_low": ("read the line one gridline below where it crosses",
-                        E(key - off)),
-            "one_high": ("read the line one gridline above where it crosses",
-                         E(key + off)),
-            "two_low": ("read the line two gridlines below where it crosses",
-                        E(key - 2 * off)),
-            "two_high": ("read the line two gridlines above where it crosses",
-                         E(key + 2 * off)),
-            "x_left": ("read the line one gridline to the left of the given x-value",
+            "one_low": (off_by(1, off, "below"), E(key - off)),
+            "one_high": (off_by(1, off, "above"), E(key + off)),
+            "two_low": (off_by(2, off, "below"), E(key - 2 * off)),
+            "two_high": (off_by(2, off, "above"), E(key + 2 * off)),
+            "x_left": (f"read the {line} one gridline to the left of the given x-value",
                        E(_snap(m * (xq - xstep) + b, fine))),
-            "x_right": ("read the line one gridline to the right of the given x-value",
+            "x_right": (f"read the {line} one gridline to the right of the given x-value",
                         E(_snap(m * (xq + xstep) + b, fine))),
-            "x_left2": ("read the line two gridlines to the left of the given x-value",
+            "x_left2": (f"read the {line} two gridlines to the left of the given x-value",
                         E(_snap(m * (xq - 2 * xstep) + b, fine))),
-            "x_right2": ("read the line two gridlines to the right of the given "
+            "x_right2": (f"read the {line} two gridlines to the right of the given "
                          "x-value", E(_snap(m * (xq + 2 * xstep) + b, fine))),
-            "half_x": ("halved the given x-value before reading the line",
+            "half_x": (f"halved the given x-value before reading the {line}",
                        E(_snap(m * xq / 2 + b, near))),
-            "at_end": ("read the line where the data ends instead of at the given "
+            "at_end": (f"read the {line} where the data ends instead of at the given "
                        "x-value", E(_snap(m * xb + b, near))),
-            "at_start": ("read the line where the data starts instead of at the given "
+            "at_start": (f"read the {line} where the data starts instead of at the given "
                          "x-value", E(_snap(m * xa + b, near))),
-            "point_high": ("read the highest plotted point instead of the line",
+            "point_high": (f"read the highest plotted point instead of the {line}",
                            E(_snap(max(ys), near))),
-            "point_low": ("read the lowest plotted point instead of the line",
+            "point_low": (f"read the lowest plotted point instead of the {line}",
                           E(_snap(min(ys), near))),
             "near_point": ("read the plotted point nearest the given x-value instead "
-                           "of the line",
+                           f"of the {line}",
                            E(_snap(min(pts, key=lambda p: abs(p[0] - xq))[1], near))),
         }
     pool = pool_at(gap, prec, gap)
@@ -255,8 +296,9 @@ def predict_from_line(rng: random.Random, seed: int, *, ctx=None, m=None, b=None
                          line=None if d.get("no_line") else (m, b))
     ask = d["ask"].format(x=num_str(xq), n=count_word(n),
                           r=num_str(round_to) if round_to is not None else "")
-    stem = f"{d['intro'].format(n=count_word(n))} {ask}"
-    P = dict(kind="tvdata.predict_from_line", m=str(m), b=str(b), xq=str(xq),
+    # a count opens one intro ("Ten data points are shown ..."), as the source prints it
+    stem = cap_first(f"{d['intro'].format(n=count_word(n))} {ask}")
+    P = dict(kind=_kind, m=str(m), b=str(b), xq=str(xq),
              gap=str(q(round_to) if round_to is not None else prec),
              xs=[str(v) for v in xs], ys=[str(v) for v in ys])
     why = (f"The line of best fit passes {num_str(xq)} at about {num_str(key)}.")
@@ -283,9 +325,32 @@ def predict_from_line(rng: random.Random, seed: int, *, ctx=None, m=None, b=None
             # value a misread would also have given
             named = [Mis(n.reason.replace("instead of the line", "instead of the trend"),
                          n.value) for n in named if "plotted point" in n.reason]
-        return Item("tvdata.predict_from_line", "line of best fit", "easy", seed, stem,
+        return Item(_kind, "line of best fit", "easy", seed, stem,
                     "spr", E(key), E(key).gridin(), why, figure=fig, params=P,
                     spr_mistakes=named)
+    if wrongs is None and ctx is None:
+        # a free draw: the fixed order above keyed B in nearly every draw, so the
+        # draw chooses which named misreadings sit below the key and which above
+        # (D is weighted up: three readings below the key fit fewer charts)
+        as_before(key, pick(pool, order), rng, apart=step, value=true,
+                  suffix=d["suffix"])
+        # a misreading at another x is offered only where the chart shows the
+        # line at that x, as the typed-answer pool above already requires: half
+        # of an x near the left of a chart that starts at 24 or 6,000 is off it
+        left, right = q(d["x0"]), q(d["x1"])
+        read_at = {"x_left": xq - xstep, "x_right": xq + xstep, "half_x": xq / 2,
+                   "at_end": xb, "at_start": xa}
+        shown = [w for w in order if w not in read_at
+                 or (left <= read_at[w] <= right and y0 <= m * read_at[w] + b <= y1)]
+        try:
+            wrongs = spread(rng, pool, key, shown, apart=step,
+                            ok=guarded(closest_guard, true, key), weights=(1, 1, 1, 1.5))
+        except ItemError:
+            # rare (2 seeds in 1,000): the off-chart reading is the only other
+            # whole number beside a whole-number key, and refusing the draw
+            # would change the question this seed has always made, so it stays
+            wrongs = spread(rng, pool, key, order, apart=step,
+                            ok=guarded(closest_guard, true, key), weights=(1, 1, 1, 1.5))
     mistakes = pick(pool, order, wrongs)
     choices, latex, reasons, letter = assemble_num(key, mistakes, rng,
                                                    suffix=d["suffix"])
@@ -293,9 +358,27 @@ def predict_from_line(rng: random.Random, seed: int, *, ctx=None, m=None, b=None
     others = [v for v in vals if v != key]
     separated(key, others, step)
     closest_guard(true, key, others)
-    return Item("tvdata.predict_from_line", "line of best fit", "easy", seed, stem,
+    return Item(_kind, "line of best fit", "easy", seed, stem,
                 "mcq", E(key), letter, why, choices, reasons, latex, figure=fig,
                 params=P)
+
+
+# Meeting 2026-12-07, task 5: the corrected sibling. On the x-and-y chart with
+# x from 24 to 36 (context 3) the parent's options sit 0.9 apart while the
+# gridlines are 0.5 apart, so its "one gridline below" trap was 0.9 below: no
+# misreading of the chart gives it. Here those options sit one gridline (0.5)
+# apart, so every gridline trap is the misreading it names. Everything else is
+# the parent's. A draw whose stem an official item prints word for word is
+# refused, as practice never serves one.
+PREDICT_GAPS_ALT2 = {3: Q(1, 2)}
+PREDICT_OFFICIAL = frozenset({(0, Q(8_500)), (1, Q(6, 5)), (2, Q(1_200)), (3, Q(32)),
+                              (3, Q(51, 2)), (4, Q(32)), (5, Q(60))})
+
+
+def predict_from_line_alt2(rng: random.Random, seed: int, **kw) -> Item:
+    """The parent's prediction item with every misreading a whole gridline apart."""
+    return predict_from_line(rng, seed, _kind="tvdata.predict_from_line_alt2",
+                             _gaps=PREDICT_GAPS_ALT2, _official=PREDICT_OFFICIAL, **kw)
 
 
 # ---------------------------------------------------------------- the slope
@@ -334,6 +417,42 @@ SLOPE_CTX = [
 ]
 
 
+def slope_why(m, gap, ystep, xstep) -> dict:
+    """Names for the slips a fixed `gap` of slope away from the key.
+
+    A slope `gap` too steep or too shallow is one gridline of rise misread over a
+    run of ystep / gap, so where that run is a whole number of the chart's
+    vertical gridlines the slip is named as that misreading. Where it is not
+    (two charts gridlined every 1 whose options sit 0.8 apart) no gridline
+    misreading gives it, and the slip is named by its size.
+    """
+    run = q(ystep) / q(gap)
+    whole = (run / q(xstep)).denominator == 1
+    rising = q(m) > 0
+    what = "rise" if rising else "fall"
+
+    def slip(times, plus):
+        if whole:
+            # a rising line: a larger slope is a larger rise; a falling line: a
+            # larger (less negative) slope is a smaller fall
+            big = plus if rising else not plus
+            return (f"measured the {what} over a run of {num_str(run)} "
+                    f"{count_word(times)} gridline{'' if times == 1 else 's'} too "
+                    f"{'large' if big else 'small'}")
+        return f"estimated the slope {num_str(times * q(gap))} too {'high' if plus else 'low'}"
+
+    flip = "read the rising line as falling" if rising else "read the falling line as rising"
+    return {
+        "sign": f"{flip}, giving the slope the wrong sign",
+        "one_up": slip(1, True),
+        "one_down": slip(1, False),
+        "two_up": slip(2, True),
+        "two_down": slip(2, False),
+        "sign_two_up": f"{slip(2, True)} and gave the slope the wrong sign",
+        "sign_two_down": f"{slip(2, False)} and gave the slope the wrong sign",
+    }
+
+
 def fit_slope(rng: random.Random, seed: int, *, ctx=None, m=None, b=None, gap=None,
               xs=None, resid=None, n=None, places=None, wrongs=None) -> Item:
     """Measure the slope of the drawn line of best fit."""
@@ -357,35 +476,65 @@ def fit_slope(rng: random.Random, seed: int, *, ctx=None, m=None, b=None, gap=No
     key = snap(m, q(d["prec"]), strict=True)
     if key == 0:
         raise ItemError("a slope that rounds to zero is not an answer")
+    why = slope_why(m, gap, d["ystep"], d["xstep"])
     pool = {
-        "sign": ("read the line as rising when it falls, or the reverse", E(-key)),
+        "sign": (why["sign"], E(-key)),
         "times_ten": ("moved the decimal point one place", E(key * 10)),
         "sign_times_ten": ("moved the decimal point one place and lost the sign",
                            E(-key * 10)),
         "reciprocal": ("divided the run by the rise instead of the rise by the run",
                        E(_snap(1 / key, gap)) if key != 0 else None),
-        "one_up": ("counted one gridline too many in the rise", E(key + gap)),
-        "one_down": ("counted one gridline too few in the rise", E(key - gap)),
-        "two_up": ("counted two gridlines too many in the rise", E(key + 2 * gap)),
-        "two_down": ("counted two gridlines too few in the rise", E(key - 2 * gap)),
-        "sign_two_up": ("counted two gridlines too many in the rise and read the line "
-                        "as rising when it falls", E(-(key + 2 * gap))),
-        "sign_two_down": ("counted two gridlines too few in the rise and read the line "
-                          "as rising when it falls", E(-(key - 2 * gap))),
+        "one_up": (why["one_up"], E(key + gap)),
+        "one_down": (why["one_down"], E(key - gap)),
+        "two_up": (why["two_up"], E(key + 2 * gap)),
+        "two_down": (why["two_down"], E(key - 2 * gap)),
+        "sign_two_up": (why["sign_two_up"], E(-(key + 2 * gap))),
+        "sign_two_down": (why["sign_two_down"], E(-(key - 2 * gap))),
         "intercept": ("gave the value where the line meets the vertical axis",
                       E(_snap(b, gap))),
     }
     order = ["sign", "times_ten", "sign_times_ten", "one_up", "one_down", "two_up",
              "two_down", "sign_two_up", "sign_two_down", "reciprocal", "intercept"]
+    # one gridline over the whole width of the chart is the finest change of
+    # slope a reader could possibly see in the drawn line
+    finest = q(d["ystep"]) / (q(d["x1"]) - q(d["x0"]))
+    if wrongs is None and ctx is None:
+        # a free draw: the fixed order above put the key in one of two places,
+        # by its sign, so the draw chooses which named slips sit on each side
+        as_before(key, pick(pool, order), rng, apart=finest, value=m, signed=True,
+                  places=places)
+        # the intercept slip is offered only where the drawn line meets the
+        # drawn vertical axis: a line that leaves the window first is clipped
+        # there, and the page then shows no such value to read
+        lo, hi = _window([p[1] for p in pts], q(d["ystep"]), every=d["ylabel_every"])
+        meets = lo <= m * q(d["x0"]) + b <= hi
+        offered = [w for w in order if w != "intercept" or meets]
+        # and the slips it offers sit a gridline of rise apart over the run of
+        # the line as drawn, which a clipped steep line makes shorter
+        seen = q(d["ystep"]) / _drawn_run(m, b, d["x0"], d["x1"], lo, hi)
+        try:
+            wrongs = spread(rng, pool, key, offered, signed=True, places=places,
+                            apart=seen, ok=guarded(closest_guard, m, key))
+        except ItemError:
+            # never in seeds 0 to 999: rather than refuse a draw and change the
+            # question this seed makes, offer what the whole width allows
+            wrongs = spread(rng, pool, key, order, signed=True, places=places,
+                            apart=finest, ok=guarded(closest_guard, m, key))
     mistakes = pick(pool, order, wrongs)
     choices, latex, reasons, letter = assemble_num(key, mistakes, rng, signed=True,
                                                    places=places)
     vals = [q(c.replace("−", "-").replace(",", "")) for c in choices]
     others = [v for v in vals if v != key]
-    # one gridline over the whole width of the chart is the finest change of
-    # slope a reader could possibly see in the drawn line
-    separated(key, others, q(d["ystep"]) / (q(d["x1"]) - q(d["x0"])))
+    separated(key, others, finest)
     closest_guard(m, key, others)
+    # review (meeting 2026-12-07, task 5): the run-over-rise slip prints on the
+    # option grid; where another option sits nearer the reciprocal itself, the
+    # name also says the rounding that lands on the printed value
+    flip, t = pool["reciprocal"][0], 1 / key
+    for i, v in enumerate(vals):
+        if reasons[i] == flip and any(abs(o - t) < abs(v - t) for o in vals):
+            got = num_str(t) if (t * 100).denominator == 1 else f"about {num_str(t, 2)}"
+            reasons[i] = f"{flip}, which gives {got}, and then rounded that to {choices[i]}"
 
     ys = [p[1] for p in pts]
     y0, y1 = _window(ys, q(d["ystep"]), every=d["ylabel_every"])
@@ -614,23 +763,55 @@ def residual(rng: random.Random, seed: int, *, ctx=None, m=None, b=None, xs=None
     if key <= 0:
         raise ItemError("that point lies on the line, so there is no gap to measure")
 
+    def positive(v):
+        # a free draw may print 0 or a negative difference, but never a negative
+        # count of gridlines or a reading below the axis
+        return E(v) if v > 0 else None
+
+    # the gap a student measures at the wrong dot: the neighbours of the point
+    # named by its x-value, or the next highest point
+    if d["pickby"] == "highest":
+        second = sorted(range(n), key=lambda i: ys[i])[-2]
+        near = {"next_highest": ("measured the gap at the second highest point, not the "
+                                 "highest", E(_snap(abs(rs[second]), gap)))}
+    else:
+        near = {"left_point": ("measured the gap at the point to the left of the one "
+                               "named", E(_snap(abs(rs[j - 1]), gap)) if j > 0 else None),
+                "right_point": ("measured the gap at the point to the right of the one "
+                                "named",
+                                E(_snap(abs(rs[j + 1]), gap)) if j + 1 < n else None)}
     pool = {
-        "one_low": ("counted one gridline too few", E(key - gap)),
+        "one_low": ("counted one gridline too few",
+                    E(key - gap) if key - gap >= 0 else None),
         "one_high": ("counted one gridline too many", E(key + gap)),
         "two_high": ("counted two gridlines too many", E(key + 2 * gap)),
-        "two_low": ("counted two gridlines too few", E(key - 2 * gap)),
+        "two_low": ("counted two gridlines too few",
+                    E(key - 2 * gap) if key - 2 * gap >= 0 else None),
         "point_y": ("gave the y-coordinate of the point itself",
-                    E(_snap(ys[j], gap))),
+                    positive(_snap(ys[j], gap))),
         "line_y": ("gave the value the line predicts, not the gap",
-                   E(_snap(m * xs[j] + b, gap))),
+                   positive(_snap(m * xs[j] + b, gap))),
         "double": ("doubled the gap", E(2 * key)),
         "biggest": ("measured at the point furthest from the line, not the one named",
                     E(_snap(max(abs(v) for v in rs), gap))),
+        "reversed": ("subtracted the actual value from the predicted value", E(-key)),
+        **near,
     }
-    order = ["one_low", "one_high", "two_high", "two_low", "point_y", "double",
+    fixed = ["one_low", "one_high", "two_high", "two_low", "point_y", "double",
              "line_y", "biggest"]
+    order = fixed + ["reversed", *near]
+    free = wrongs is None and ctx is None
+    if free:
+        # a free draw: the fixed order put the key first or second, so the draw
+        # chooses which named slips sit below the key and which above; the key
+        # is one or two gridlines in most draws, so few slips fit below it and
+        # D is weighted up
+        as_before(key, pick(pool, fixed), rng, apart=q(d["ystep"]), value=rs[j],
+                  suffix=d.get("suffix", ""))
+        wrongs = spread(rng, pool, key, order, signed=True, apart=q(d["ystep"]),
+                        ok=guarded(closest_guard, rs[j], key), weights=(1, 1, 1, 2))
     mistakes = pick(pool, order, wrongs)
-    choices, latex, reasons, letter = assemble_num(key, mistakes, rng,
+    choices, latex, reasons, letter = assemble_num(key, mistakes, rng, signed=free,
                                                    suffix=d.get("suffix", ""))
     vals = [q(c.replace("−", "-").replace(",", "").rstrip("%")) for c in choices]
     others = [v for v in vals if v != key]

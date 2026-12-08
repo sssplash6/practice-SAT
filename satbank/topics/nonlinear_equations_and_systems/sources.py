@@ -125,7 +125,8 @@ ALL: list[Source] = [
     # ---------------------------------------------------------- medium (33)
     S("2.1", lambda r: graph_count(r, 0, a=F(1, 4), h=2, k=-4, m=F(1, 4), b=1,
                                    window=(-10, 10, -10, 10), step=5,
-                                   wrongs=["zero", "one", "three"])),
+                                   wrongs=["zero", "one", "three"],
+                                   frame="official")),
     S("2.2", lambda r: curve_line_system(
         r, 0, curve=T([(1, "y")], [(1, "x2"), (1, "x")]),
         line=T([(1, "y")], [(1, "x"), (1, "")]), ask="could_be_x",

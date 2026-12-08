@@ -174,6 +174,11 @@ def model_total(p: dict) -> str:
     return _both(count, value) if p["order"] == "count_first" else _both(value, count)
 
 
+def model_total_alt1(p: dict) -> str:
+    """model_total with the money total packed as [numerator, denominator] (it may carry cents)."""
+    return model_total(dict(p, t=_q(p["t"])))
+
+
 def model_relation(p: dict) -> str:
     vx, vy = p["vx"], p["vy"]
     if p["shape"] == "times_total":
@@ -278,6 +283,16 @@ def count_points(p: dict) -> float:
     return 0.0
 
 
+def count_points_alt1(p: dict) -> str:
+    """Lines p·y = m·x + b: by determinant, then by the constants if it vanishes."""
+    r1 = (-_q(p["m1"]), _q(p["p1"]), _q(p["b1"]))
+    r2 = (-_q(p["m2"]), _q(p["p2"]), _q(p["b2"]))
+    if r1[0] * r2[1] - r2[0] * r1[1] != 0:
+        return "Exactly one"
+    # parallel rows: one line exactly when the constants scale with them
+    return "Infinitely many" if r1[1] * r2[2] == r2[1] * r1[2] else "Zero"
+
+
 def unknown_coef(p: dict) -> float:
     c1, c2, k = _q(p["c1"]), _q(p["c2"]), _q(p["k"])
     if p["shape"] == "pair_ab":
@@ -342,6 +357,192 @@ def two_rates(p: dict) -> float:
     return float(fast)
 
 
+def purchase_easy(p: dict) -> float:
+    # unknowns (first, second): first + second = n, and p·first + q·second = t
+    n, pp, qq, t = _q(p["n"]), _q(p["p"]), _q(p["q"]), _q(p["t"])
+    first, second = _cramer((Q(1), Q(1), n), (pp, qq, t))
+    if first <= 0 or second <= 0 or first.denominator != 1 or second.denominator != 1:
+        raise AuditError("the counts are not positive whole numbers")
+    return float(first if p["ask"] == "first" else second)
+
+
+# ----------------------------------------- Bluebook kinds (wave m1, item C2)
+
+def _packed_row(eq, u: str, v: str) -> tuple:
+    """A packed [left terms, right terms] equation as the row (A, B, C).
+
+    Read here from the packing itself: a term is [[num, den], letter or None];
+    a letter's coefficient counts plus on the left and minus on the right, a
+    bare number the other way round.
+    """
+    A = B = C = Q(0)
+    for sgn, terms in ((1, eq[0]), (-1, eq[1])):
+        for c, w in terms:
+            c = _q(c) * sgn
+            if w is None:
+                C -= c
+            elif w == u:
+                A += c
+            elif w == v:
+                B += c
+            else:
+                raise AuditError(f"a third letter {w!r} in a two-letter system")
+    return A, B, C
+
+
+def arranged(p: dict):
+    u, v = p["u"], p["v"]
+    a, b = _cramer(_packed_row(p["e1"], u, v), _packed_row(p["e2"], u, v))
+    ask = p["ask"]
+    if ask == "pair":
+        return _point(a, b)
+    if ask == u:
+        return float(a)
+    if ask == v:
+        return float(b)
+    if ask == "kx":
+        return float(_q(p["k"]) * a)
+    raise AuditError(f"unknown quantity {ask!r}")
+
+
+def graph_value(p: dict) -> float:
+    x, y = _cramer((-_q(p["m1"]), Q(1), _q(p["b1"])), (-_q(p["m2"]), Q(1), _q(p["b2"])))
+    return float(x if p["ask"] == "x" else y)
+
+
+def graph_third(p: dict) -> str:
+    x, y = _cramer((-_q(p["m1"]), Q(1), _q(p["b1"])), (-_q(p["m2"]), Q(1), _q(p["b2"])))
+    A, B, C = _q(p["A"]), _q(p["B"]), _q(p["C"])
+    # two crossing lines share one point; the third keeps it or loses it
+    return "Exactly one" if A * x + B * y == C else "Zero"
+
+
+def bracket_pair(p: dict) -> float:
+    kk, c1, c2 = _q(p["kk"]), _q(p["c1"]), _q(p["c2"])
+    # unknowns (U, W) = (x + h, y + j): U − kk·W = c1 and U + kk·W = c2
+    U, W = _cramer((Q(1), -kk, c1), (Q(1), kk, c2))
+    return float(_q(p["mult"]) * (U if p["ask"] == "x_br" else W))
+
+
+def _ftimes(f, inner: str) -> str:
+    return f"{_n(f)}({inner})"
+
+
+def _plus(head: str, b) -> str:
+    b = Q(b)
+    if b == 0:
+        return head
+    return f"{head} - {_n(-b)}" if b < 0 else f"{head} + {_n(b)}"
+
+
+def partner(p: dict) -> str:
+    outcome, shape = p["outcome"], p["shape"]
+    if shape == "roman":
+        a, bb, c = _q(p["a"]), _q(p["bb"]), _q(p["c"])
+        ok = []
+        for A, B, C in p["rows"]:
+            A, B, C = _q(A), _q(B), _q(C)
+            crosses = a * B - A * bb != 0
+            same = not crosses and a * C - A * c == 0 and bb * C - B * c == 0
+            ok.append({"some": crosses or same, "none": not crosses and not same,
+                       "many": same, "one": crosses}[outcome])
+        return {(True, False): "I only", (False, True): "II only",
+                (True, True): "I and II", (False, False): "Neither I nor II"}[tuple(ok)]
+    m, b, f, d = _q(p["m"]), _q(p["b"]), _q(p["f"]), _q(p["d"])
+    given = (-m, Q(1), b)
+    if shape == "scaled":
+        mx = _term(m, "x")
+        inner = _plus(mx, b)
+        cands = [((-f * m, Q(1), b), f"y = {_plus(_ftimes(f, mx), b)}"),
+                 ((-f * m, Q(1), f * b), f"y = {_ftimes(f, inner)}"),
+                 ((-f * m, f, b), f"{_ftimes(f, 'y')} = {_plus(_ftimes(f, mx), b)}"),
+                 ((-f * m, f, f * b), f"{_ftimes(f, 'y')} = {_ftimes(f, inner)}")]
+    else:
+        cands = [((-m, Q(1), b), _eq(-m, 1, b)), ((-m, Q(1), d), _eq(-m, 1, d)),
+                 ((-2 * m, Q(1), 2 * b), _eq(-2 * m, 1, 2 * b)),
+                 ((-2 * m, Q(1), b), _eq(-2 * m, 1, b))]
+    hits = []
+    for (A, B, C), text in cands:
+        det = given[0] * B - A * given[1]
+        cons = given[0] * C - A * given[2] == 0 and given[1] * C - B * given[2] == 0
+        if (outcome == "many" and det == 0 and cons) or \
+                (outcome == "none" and det == 0 and not cons):
+            hits.append(text)
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} candidate equations give {outcome!r}")
+    return hits[0]
+
+
+def all_points_y(p: dict) -> str:
+    a, b, c, k = _q(p["a"]), _q(p["b"]), _q(p["c"]), _q(p["k"])
+    var = p["var"]
+    if a * (k * b) - (k * a) * b != 0 or a * (k * c) - (k * a) * c != 0:
+        raise AuditError("the two equations are not one line")
+    if a == 0:
+        raise AuditError("with no x-term the line is horizontal")
+    return f"({_frac_term(-b, a, var)} + {_n(c / a)}, {var})"
+
+
+def split_total(p: dict) -> float:
+    g, k, d = _q(p["g"]), _q(p["k"]), _q(p["d"])
+    # unknowns (x, y): x + y = g and x − k·y = d
+    x, y = _cramer((Q(1), Q(1), g), (Q(1), -k, d))
+    return float(x if p["ask"] == "x" else y)
+
+
+# ------------------------------------- wave m2 D (families/depth.py)
+
+def _whole_pair(r1, r2) -> tuple:
+    """The story's two quantities, which have to be positive whole numbers."""
+    x, y = _cramer(r1, r2)
+    if x <= 0 or y <= 0 or x.denominator != 1 or y.denominator != 1:
+        raise AuditError("the story's quantities are not positive whole numbers")
+    return x, y
+
+
+def relation_med(p: dict) -> str:
+    """Each stated relation, written as an equation from the story's numbers."""
+    vx, vy, k = p["vx"], p["vy"], _q(p["k"])
+    a, b = _q(p["a"]), _q(p["b"])
+    kv = f"{_n(k)}{vy}"
+    if p["shape"] == "times_plus":          # vx is a more than k times vy; total b
+        _whole_pair((Q(1), -k, a), (Q(1), Q(1), b))
+        return _both(f"{vx} = {kv} + {_n(a)}", _eq(1, 1, b, vx, vy))
+    if p["shape"] == "times_diff":          # vx is k times vy, and b more than it
+        _whole_pair((Q(1), -k, Q(0)), (Q(1), Q(-1), b))
+        return _both(f"{vx} = {kv}", _eq(1, -1, b, vx, vy))
+    if p["shape"] == "sum_times":           # vx + a is k times vy; vy is b less
+        _whole_pair((Q(1), -k, -a), (Q(-1), Q(1), -b))
+        return _both(f"{vx} + {_n(a)} = {kv}", f"{vy} = {vx} - {_n(b)}")
+    raise AuditError(f"unknown shape {p['shape']!r}")
+
+
+def total_med(p: dict) -> str:
+    """A count equation and a value equation; a penalty enters with a minus, and
+    a dollar total is counted in cents."""
+    vx, vy = p["vx"], p["vy"]
+    rate1, rate2, n, t = _q(p["p"]), _q(p["q"]), _q(p["n"]), _q(p["t"])
+    if p["shape"] in ("penalty", "times_minus"):
+        rate2 = -rate2
+    elif p["shape"] != "cents":
+        raise AuditError(f"unknown shape {p['shape']!r}")
+    _whole_pair((Q(1), Q(1), n), (rate1, rate2, t))
+    return _both(_eq(1, 1, n, vx, vy), _eq(rate1, rate2, t, vx, vy))
+
+
+def relation_easy(p: dict) -> float:
+    # unknowns (larger, smaller): larger − k·smaller = 0 and larger + smaller = g
+    big, small = _whole_pair((Q(1), -_q(p["k"]), Q(0)), (Q(1), Q(1), _q(p["g"])))
+    return float(big if p["ask"] == "first" else small)
+
+
+def model_purchase_alt1(p: dict) -> str:
+    """model_purchase with the two money totals packed as [numerator, denominator] (prices may carry cents),
+    the two equations joined by "and"."""
+    vx, vy, style = p["vx"], p["vy"], p["style"]
+    return f'{_eq(p["p1"], p["q1"], _q(p["t1"]), vx, vy, style)} and {_eq(p["p2"], p["q2"], _q(p["t2"]), vx, vy, style)}'
+
+
 AUDITS = {
     "sys_standard": standard,
     "sys_substitution": standard,
@@ -363,4 +564,38 @@ AUDITS = {
     "sys_purchase_solve": purchase_solve,
     "sys_relation_pair": relation_pair,
     "sys_two_rates": two_rates,
+    "sys_two_rates_alt1": two_rates,
+    "sys_two_rates_alt2": two_rates,
+    "sys_purchase_easy": purchase_easy,
+    "sys_arranged": arranged,
+    "sys_eliminate": arranged,
+    "sys_graph_value": graph_value,
+    "sys_graph_third": graph_third,
+    "sys_bracket_pair": bracket_pair,
+    "sys_partner": partner,
+    "sys_all_points_y": all_points_y,
+    "sys_no_solution_scattered": no_solution_gathered,
+    "sys_split_total": split_total,
+    "sys_graph_med": graph,
+    "sys_relation_med": relation_med,
+    "sys_total_med": total_med,
+    "sys_relation_easy1": relation_easy,
+    "sys_relation_easy1_alt1": relation_easy,
+    # meeting 2026-12-07 task 5: corrected siblings (families/corrected.py)
+    "sys_standard_alt1": standard,
+    "sys_substitution_alt1": standard,
+    "sys_pair_alt1": pair,
+    "sys_all_points_alt1": all_points,
+    "sys_count_points_alt1": count_points_alt1,
+    "sys_graph_value_alt1": graph_value,
+    "sys_purchase_easy_alt1": purchase_easy,
+    "sys_relation_pair_alt1": relation_pair,
+    # meeting 2026-12-07 task 3 group T8: scenario siblings (families/scenario_t8.py)
+    "sys_relation_pair_alt2": relation_pair,
+    "sys_model_total_alt1": model_total_alt1,
+    "sys_relation_easy1_alt2": relation_easy,
+    "sys_model_relation_alt1": model_relation,
+    # task 3 wave 3 (W3g): scenario siblings; purchase_solve_alt1 is the parent's count_value shape
+    "sys_purchase_solve_alt1": purchase_solve,
+    "sys_model_purchase_alt1": model_purchase_alt1,
 }

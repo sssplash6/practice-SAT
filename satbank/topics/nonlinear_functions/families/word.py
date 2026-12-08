@@ -247,11 +247,12 @@ def build_expression(rng: random.Random, seed: int, *, mode=None, d=None, h=None
         pool = {
             "plus": ("added the offset to the length instead of subtracting it",
                      pair(f"V(x) = {num(h)}x(x + {num(d)})", h, d, "plus")),
-            "height_factor": ("made the height a factor of the base instead of a "
-                              "separate dimension",
+            "height_factor": (f"used x + {num(h)}, the length plus the height, as a "
+                              f"factor instead of multiplying by the height, {num(h)}",
                               pair(f"V(x) = x(x + {num(h)})(x {MINUS} {num(d)})",
                                    h, d, "factor_minus")),
-            "both": ("made the height a factor and added the offset",
+            "both": (f"used x + {num(h)} as a factor instead of multiplying by the "
+                     f"height, and added the offset to the length instead of subtracting it",
                      pair(f"V(x) = x(x + {num(h)})(x + {num(d)})", h, d, "factor_plus")),
             "no_height": ("left the height out altogether",
                           pair(f"V(x) = x(x {MINUS} {num(d)})", 1, d, "none")),
@@ -287,8 +288,8 @@ def build_expression(rng: random.Random, seed: int, *, mode=None, d=None, h=None
                  pair(scaled(Q(1, den)), Q(1, den))),
         "raw_four": ("multiplied a by 4 rather than the edge by 4",
                      pair(scaled(4), 4)),
-        "six": ("used the 6 from the surface-area formula as the multiplier",
-                pair(scaled(6), 6)),
+        "six": ("took a as the edge and multiplied it by the 6 from the surface-area "
+                "formula", pair(scaled(6), 6)),
         "quarter": ("divided by 4 as well as by the printed denominator",
                     pair(scaled(Q(1, 4 * den)), Q(1, 4 * den))),
     }

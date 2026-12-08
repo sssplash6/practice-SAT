@@ -11,6 +11,8 @@ off the picture that the numbers do not say.
 
 from __future__ import annotations
 
+import math
+
 from .exact import MINUS
 
 from fractions import Fraction
@@ -42,10 +44,38 @@ def _nice(v: float) -> str:
     return out.replace("-", MINUS)
 
 
+def label_px(text: str, size: float = 11) -> float:
+    """The printed width, in pixels, of a tick label at `size` px in a sans-serif face: digits and most
+    letters 0.556 em, a comma, point or space 0.278 em, a minus sign 0.584 em."""
+    narrow = ",. "
+    return sum((0.278 if ch in narrow else 0.584 if ch == MINUS else 0.556) for ch in str(text)) * size
+
+
+def y_title(label_start: float, default: float) -> tuple:
+    """Where a rotated y-axis title goes, and how far the picture must grow to the left to hold it.
+
+    The title is drawn at x = `default` unless the widest tick label reaches into it; then it moves left of
+    that label (its glyphs run about 10 px left and 3 px right of the x it is drawn at). A title pushed past
+    the left edge widens the viewBox to the left by `grow` px, so nothing already drawn moves (meeting
+    2026-12-07: "1,250,000" printed as "250,000" under the title)."""
+    x = min(default, label_start - 6)
+    grow = max(0, math.ceil(11 - x))
+    return x, grow
+
+
+def widen_left(svg_head: str, grow: int, w: float, h: float) -> str:
+    """The opening <svg> tag with its viewBox and width grown `grow` px to the left."""
+    if not grow:
+        return svg_head
+    return (svg_head.replace(f'viewBox="0 0 {w} {h}"', f'viewBox="-{grow} 0 {w + grow} {h}"', 1)
+            .replace(f'width="{w}"', f'width="{w + grow}"', 1))
+
+
 class _Frame:
     """An axis box with a data-to-pixel map. Every chart is drawn inside one."""
 
-    def __init__(self, x0, x1, y0, y1, w=360, h=230, pad_l=46, pad_b=40, pad_t=16, pad_r=14):
+    def __init__(self, x0, x1, y0, y1, w=360, h=230, pad_l=46, pad_b=40, pad_t=16, pad_r=14, fit_title=False):
+        self.fit_title = fit_title          # opt in: existing templates' figures stay byte-identical
         self.x0, self.x1, self.y0, self.y1 = float(x0), float(x1), float(y0), float(y1)
         if self.x1 == self.x0:
             self.x1 += 1
@@ -77,6 +107,7 @@ class _Frame:
             self.out.append(f'<line class="gr" x1="{self.l}" y1="{py}" '
                             f'x2="{self.w - self.r}" y2="{py}"/>')
             lab = (ylabels[i] if ylabels else _nice(y))
+            self._ylw = max(getattr(self, "_ylw", 0), label_px(lab))
             self.out.append(f'<text class="lb" x="{self.l - 7}" y="{py + 4}" '
                             f'text-anchor="end">{lab}</text>')
         return self
@@ -91,11 +122,15 @@ class _Frame:
                             f'y="{self.h - 6}" text-anchor="middle">{xlabel}</text>')
         if ylabel:
             cy = (self.t + self.h - self.b) / 2
-            self.out.append(f'<text class="ti" x="12" y="{cy}" text-anchor="middle" '
-                            f'transform="rotate(-90 12 {cy})">{ylabel}</text>')
+            tx, self._grow = (y_title(self.l - 7 - getattr(self, "_ylw", 0), 12) if self.fit_title
+                              else (12, 0))
+            tx = f"{round(tx, 2):g}"
+            self.out.append(f'<text class="ti" x="{tx}" y="{cy}" text-anchor="middle" '
+                            f'transform="rotate(-90 {tx} {cy})">{ylabel}</text>')
         return self
 
     def done(self) -> str:
+        self.out[0] = widen_left(self.out[0], getattr(self, "_grow", 0), self.w, self.h)
         self.out.append("</svg>")
         return "".join(self.out)
 
@@ -354,7 +389,7 @@ def boxplots(summaries, labels, xlabel="", width=430) -> str:
 
 
 def histograms(edges, series, labels, xlabel="", ylabel="Frequency",
-                     width=400) -> str:
+                     width=400, fit_title=False) -> str:
     """One panel per series, all on the same bins and the same frequency scale.
 
     `edges` has one more entry than each series: the bin boundaries.
@@ -375,6 +410,7 @@ def histograms(edges, series, labels, xlabel="", ylabel="Frequency",
 
     out = [f'<svg viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
            f'role="img" xmlns="http://www.w3.org/2000/svg"><style>{_CSS}</style>']
+    grow = 0
     for k, (counts, lab) in enumerate(zip(series, labels)):
         base = (panel + gap) * k + head
         floor = base + panel
@@ -407,10 +443,14 @@ def histograms(edges, series, labels, xlabel="", ylabel="Frequency",
             out.append(f'<text class="lb" x="{px}" y="{floor + 17}" '
                        f'text-anchor="middle">{_nice(e)}</text>')
         cy = base + panel / 2
-        out.append(f'<text class="ti" x="12" y="{cy}" text-anchor="middle" '
-                   f'transform="rotate(-90 12 {cy})">{ylabel}</text>')
+        tx, g = y_title(left - 7 - max(label_px(_nice(t)) for t in ticks), 12) if fit_title else (12, 0)
+        grow = max(grow, g)
+        tx = f"{round(tx, 2):g}"
+        out.append(f'<text class="ti" x="{tx}" y="{cy}" text-anchor="middle" '
+                   f'transform="rotate(-90 {tx} {cy})">{ylabel}</text>')
         out.append(f'<text class="ti" x="{(left + width - right) / 2}" '
                    f'y="{floor + 36}" text-anchor="middle">{xlabel}</text>')
+    out[0] = widen_left(out[0], grow, width, height)
     out.append("</svg>")
     return "".join(out)
 
@@ -506,7 +546,8 @@ def ticks_between(lo, hi, step) -> list:
 class _Chart:
     """A stated window and its data-to-pixel map, in exact arithmetic."""
 
-    def __init__(self, x0, x1, y0, y1, w, h, pad):
+    def __init__(self, x0, x1, y0, y1, w, h, pad, fit_title=False):
+        self.fit_title = fit_title          # opt in: existing templates' figures stay byte-identical
         self.x0, self.x1 = Fraction(x0), Fraction(x1)
         self.y0, self.y1 = Fraction(y0), Fraction(y1)
         if self.x1 <= self.x0 or self.y1 <= self.y0:
@@ -553,6 +594,7 @@ class _Chart:
             self.out.append(f'<line class="gr" x1="{self.X(self.x0)}" y1="{py}" '
                             f'x2="{self.X(self.x1)}" y2="{py}"/>')
             if i % ylabel_every == 0:
+                self._ylw = max(getattr(self, "_ylw", 0), label_px(fmt_tick(y)))
                 self.out.append(f'<text class="lb yl" x="{self.l - 7}" y="{py + 4}" '
                                 f'text-anchor="end">{fmt_tick(y)}</text>')
         return self
@@ -567,8 +609,11 @@ class _Chart:
                             f'y="{self.h - 6}" text-anchor="middle">{xlabel}</text>')
         if ylabel:
             cy = (self.t + self.h - self.b) / 2
-            self.out.append(f'<text class="ti" x="13" y="{cy}" text-anchor="middle" '
-                            f'transform="rotate(-90 13 {cy})">{ylabel}</text>')
+            tx, self._grow = (y_title(self.l - 7 - getattr(self, "_ylw", 0), 13) if self.fit_title
+                              else (13, 0))
+            tx = f"{round(tx, 2):g}"
+            self.out.append(f'<text class="ti" x="{tx}" y="{cy}" text-anchor="middle" '
+                            f'transform="rotate(-90 {tx} {cy})">{ylabel}</text>')
         if title:
             self.out.append(f'<text class="ti" x="{(self.l + self.w - self.r) / 2}" '
                             f'y="13" text-anchor="middle">{title}</text>')
@@ -603,6 +648,7 @@ class _Chart:
         return self
 
     def done(self) -> str:
+        self.out[0] = widen_left(self.out[0], getattr(self, "_grow", 0), self.w, self.h)
         self.out.append("</svg>")
         return "".join(self.out)
 
@@ -622,7 +668,7 @@ def _gutter(y0, y1, ystep, ylabel_every, pad):
 
 def chart_scatter(points, *, x0, x1, y0, y1, xstep, ystep, xlabel="", ylabel="",
                   title="", line=None, xlabel_every=1, ylabel_every=1, xlabels=None,
-                  xgroup=True, width=390, height=272, pad=None) -> str:
+                  xgroup=True, width=390, height=272, pad=None, fit_title=False) -> str:
     """A scatterplot on a stated window, optionally with a line drawn through it.
 
     `line` is `(slope, intercept)` and is drawn exactly as given: nothing here
@@ -630,7 +676,7 @@ def chart_scatter(points, *, x0, x1, y0, y1, xstep, ystep, xlabel="", ylabel="",
     handed it the wrong line.
     """
     f = _Chart(x0, x1, y0, y1, width, height,
-               _gutter(y0, y1, ystep, ylabel_every, pad))
+               _gutter(y0, y1, ystep, ylabel_every, pad), fit_title)
     f.grid(xstep, ystep, xlabel_every, ylabel_every, xlabels, xgroup)
     f.axes(xlabel, ylabel, title)
     if line is not None:
@@ -641,10 +687,10 @@ def chart_scatter(points, *, x0, x1, y0, y1, xstep, ystep, xlabel="", ylabel="",
 
 def chart_series(points, *, x0, x1, y0, y1, xstep, ystep, xlabel="", ylabel="",
                  title="", xlabel_every=1, ylabel_every=1, xlabels=None, xgroup=True,
-                 width=390, height=272, pad=None) -> str:
+                 width=390, height=272, pad=None, fit_title=False) -> str:
     """A line graph on a stated window: the same points, joined in order."""
     f = _Chart(x0, x1, y0, y1, width, height,
-               _gutter(y0, y1, ystep, ylabel_every, pad))
+               _gutter(y0, y1, ystep, ylabel_every, pad), fit_title)
     f.grid(xstep, ystep, xlabel_every, ylabel_every, xlabels, xgroup)
     f.axes(xlabel, ylabel, title)
     f.path(points, "sr")
@@ -654,10 +700,10 @@ def chart_series(points, *, x0, x1, y0, y1, xstep, ystep, xlabel="", ylabel="",
 
 def chart_curve(fn, *, x0, x1, y0, y1, xstep, ystep, xlabel="", ylabel="", title="",
                 points=(), steps=96, xlabel_every=1, ylabel_every=1,
-                width=390, height=272, pad=None) -> str:
+                width=390, height=272, pad=None, fit_title=False) -> str:
     """y = fn(x) on a stated window, with the plotted observations over it."""
     f = _Chart(x0, x1, y0, y1, width, height,
-               _gutter(y0, y1, ystep, ylabel_every, pad))
+               _gutter(y0, y1, ystep, ylabel_every, pad), fit_title)
     f.grid(xstep, ystep, xlabel_every, ylabel_every)
     f.axes(xlabel, ylabel, title)
     span = Fraction(x1) - Fraction(x0)

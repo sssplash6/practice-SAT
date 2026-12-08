@@ -116,6 +116,7 @@ extraneous-root check earns most of its keep.
 | `scale_relation` | one coefficient triple is a positive multiple of the other, with the sense preserved |
 | `quadratic_formula` | each option, `±` expanded, is a root of the printed quadratic |
 | `curve_line_system` (pairs) | each printed point satisfies **both** printed equations |
+| `curve_line_system` (numeric asks, m1b) | an option labelled "read the coefficient of x in the line" or "of x² in the curve" equals that coefficient as the printed equation shows it, sign included (recomputed from the printed side; self-test case 13 flips the sign and is caught) |
 | `radical_equation` (solution set) | the set is the solution set exactly: no extraneous root kept, no genuine root dropped |
 | `count_*`, `symbolic_intersections` | the count is decided from the printed equations; the symbolic one by trying many positive values and requiring the count not to depend on which |
 | `discriminant_constant` | each printed constant is substituted back and the solutions of the result counted, because "no real solutions" is true of a whole range and an option set can easily print two that qualify |

@@ -77,7 +77,8 @@ def match_constant(rng: random.Random, seed: int, *, shape=None, var=None, lette
         mistakes = [
             Mis("reported the constant term of the expression instead", E(-d * k)),
             Mis("divided the constant term by the leading coefficient", E(-d * k / a)),
-            Mis("reported the constant already inside the first bracket", E(d)),
+            Mis("used the number in the first bracket and dropped its minus sign",
+                E(d)),
             Mis("reported the coefficient of the middle term", E(a * k - d)),
         ]
         # that constant is −d; a zero middle coefficient prints no middle term to report
@@ -124,10 +125,11 @@ def match_constant(rng: random.Random, seed: int, *, shape=None, var=None, lette
                     f"{letter} is a constant. What is the value of {letter}?")
         key = scale
         mistakes = [
-            Mis("matched only the leading coefficients and divided the wrong way",
+            Mis("reported the leading coefficient of the given expression",
                 E(scale * a)),
-            Mis("inverted the ratio", E(1 / scale) if scale else None),
-            Mis("used the middle coefficients rather than matching every term",
+            Mis("divided each coefficient in the parentheses by the given one, the "
+                "wrong way round", E(1 / scale) if scale else None),
+            Mis("reported the middle coefficient of the given expression",
                 E(scale * b)),
         ]
         off = (0, 2)       # scale·a is the given coefficient; the middle ratio is the key
@@ -151,12 +153,12 @@ def match_constant(rng: random.Random, seed: int, *, shape=None, var=None, lette
                     f"value of {letter} ?")
         key = k
         mistakes = [
-            Mis(f"reported the coefficient of {var} in the second expression",
-                E(abs(gathered))),
-            Mis(f"reported the number that multiplies {letter} after gathering",
-                E(e - m)),
-            Mis("used the constant term instead of the coefficient of the variable",
-                E(m * c)),
+            Mis(f"reported the coefficient of {var} in the second expression "
+                f"without its minus sign", E(abs(gathered))),
+            Mis(f"reported the number that multiplies {letter} after gathering, "
+                f"without its minus sign", E(e - m)),
+            Mis("reported the constant term of the second expression instead of "
+                "using the coefficient of the variable", E(m * c)),
             Mis(f"changed the sign of {letter}", E(-k)),
         ]
         # the coefficient and the multiplier are negative; matching the constant
@@ -187,8 +189,7 @@ def match_constant(rng: random.Random, seed: int, *, shape=None, var=None, lette
                 f"of {letter}", E(c * b)),
             Mis("reported the leading coefficient of the cubic", E(a * d)),
             Mis(f"reported {letter} + {other} rather than their product", E(a + b)),
-            Mis(f"multiplied {letter} by the leading coefficient of the second "
-                f"bracket", E(a * d * 2)),
+            Mis("doubled the leading coefficient of the cubic", E(a * d * 2)),
         ]
         off = (3,)                                   # that product is a·d, not 2ad
         why = (f"The leading term forces {letter} = {num(a)}, and the "

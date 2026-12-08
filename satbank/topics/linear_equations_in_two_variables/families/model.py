@@ -208,8 +208,9 @@ def model_standard(rng: random.Random, seed: int, *, ctx=None, a=None, b=None, c
                  f"{numtext(A, style, places)}", sig("sumrates", B, A)))
         if d.get("integer"):
             k = A + B
-            pool["prod"] = Mis("multiplied the two point values together and the two "
-                               "counts with them",
+            # trap name corrected (meeting 2026-12-07 task 5): k is the sum A + B
+            pool["prod"] = Mis(f"added the two point values, {numtext(A)} + "
+                               f"{numtext(B)}, and multiplied the two counts together",
                                (f"{numtext(k)}{xv}{yv} = {numtext(C)}",
                                 sig("prod", k, C)))
             pool["sumscale"] = Mis("added the two point values and gave every question "

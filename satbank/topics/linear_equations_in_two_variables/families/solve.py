@@ -26,6 +26,15 @@ def _article(text: str) -> str:
     return "an" if lead[:1] == "8" or lead[:2] == "11" or lead[:2] == "18" else "a"
 
 
+def _spoken_article(text: str) -> str:
+    """The article as the number is spoken, read on its first comma group: 'an 8',
+    'an 85', 'an 800', 'an 11,280', 'an 18,000', but 'a 1,148', 'a 110', 'a 180'.
+    Used by le2.substitute only (wave m1 typo fix); `_article` stays as it was for
+    the other templates that call it."""
+    lead = text.lstrip("-\N{MINUS SIGN}").split(",")[0].split(".")[0]
+    return "an" if lead[:1] == "8" or lead in ("11", "18") else "a"
+
+
 def _named(key, mistakes, whole=False, unique=False):
     """Drop the candidates that coincide with the key, repeat, or cannot be one.
 
@@ -110,7 +119,7 @@ SUBST = [
          a=1, b=1, glo=40, ghi=900, tlo=40, thi=900, places=None, whole=True,
          decoy="acres",
          stem="The given equation relates the total number of maple trees, x, and the "
-              "total number of birch trees, y, planted in a {acres}-acre forest "
+              "total number of birch trees, y, planted in {an_acres} {acres}-acre forest "
               "preserve. If {given} maple trees were planted in the forest preserve, "
               "how many birch trees were planted in the forest preserve?",
          x1="maple trees", y1="birch trees",
@@ -197,8 +206,8 @@ def substitute(rng: random.Random, seed: int, *, ctx=None, a=None, b=None, given
     acres = acres if acres is not None else rng.randint(5, 40)
     ct = numtext(C, style, places)
     stem = d["stem"].format(a=numtext(A, style, places), b=numtext(B, style, places),
-                            c=ct, given=numtext(g), eq=eq, an=_article(ct),
-                            acres=acres)
+                            c=ct, given=numtext(g), eq=eq, an=_spoken_article(ct),
+                            acres=acres, an_acres=_spoken_article(str(acres)))
     if d.get("display"):
         stem = head.format(a=numtext(A, style, places), b=numtext(B, style, places),
                            c=numtext(C, style, places), xv=d["xv"], yv=d["yv"]) \

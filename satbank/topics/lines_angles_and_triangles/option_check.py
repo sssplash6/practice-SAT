@@ -765,6 +765,18 @@ def check_similar_side(item) -> str:
     return check_answer(item, target, f"the side scales to {target}")
 
 
+def check_similar_side_story(item) -> str:
+    """The story siblings print two numbers: the scale factor before "times", and a side."""
+    m = re.search(r"(\d+) times", item.stem)
+    nums = numbers(item.stem)
+    if not m or len(nums) != 2:
+        raise Unreadable("this stem does not print one scale factor and one side")
+    k = float(m.group(1))
+    nums.remove(k)
+    target = k * nums[0]
+    return check_answer(item, target, f"the side scales to {target}")
+
+
 def check_shadow(item) -> str:
     nums = numbers(item.stem)
     if "Washington" in item.stem or "closest to the height" in item.stem:
@@ -830,6 +842,42 @@ def check_similar_needed(item) -> str:
     return settle(item, hits, "two equal pairs of angles already settle it")
 
 
+def check_similar_needed_counts(item) -> str:
+    """Count the angles the stem gives each triangle; an option is right when
+    it is the least that brings both to two known angles."""
+    known = {}
+    for sentence in re.split(r"(?<=\.) ", item.stem):
+        tri = re.search(r"In triangle ([A-Z]{3}),", sentence)
+        if tri:
+            known[tri.group(1)] = set(re.findall(r"angle ([A-Z]) is \d+" + DEG,
+                                                 sentence))
+    if len(known) != 2:
+        raise Unreadable("this stem does not describe two triangles")
+    (one, a), (two, b) = known.items()
+
+    def settled(extra: set) -> bool:
+        return all(len(k | (extra & set(t))) >= 2 for t, k in ((one, a), (two, b)))
+
+    hits = []
+    for text in options(item):
+        t = text.strip()
+        if t.startswith("No additional"):
+            hits.append(settled(set()))
+            continue
+        if t.startswith("The length of side"):
+            hits.append(False)
+            continue
+        angles = set(re.findall(r"angle ([A-Z])", t))
+        if not angles or not t.startswith("The measure of angle"):
+            raise Unreadable(f"option {t!r} is not a measurement")
+        new = angles - a - b
+        # right when it settles both triangles and none of it was already known
+        hits.append(settled(new) and not settled(set()) and new == angles
+                    and all(settled(new - {v}) is False for v in new))
+    return settle(item, hits, "only one option is exactly what settles both "
+                              "triangles")
+
+
 def check_similar_sufficient(item) -> str:
     m = re.search(r"angles ([A-Z]) and ([A-Z]) each have measure (\d+)", item.stem)
     if m is None:
@@ -860,6 +908,47 @@ def _settles(text: str, shared: float, M, N, S, T) -> bool:
     if second is None:
         return False
     return abs(first[M] - second[S]) < 1e-9 and abs(first[N] - second[T]) < 1e-9
+
+
+def check_similar_sufficient_strict(item) -> str:
+    """Stricter than the parent's check: an angle option is sufficient when it
+    makes the two triangles agree in angles in vertex order OR as a set, and a
+    pair of sides opposite the given angles is sufficient when their ratio
+    matches and the side opposite is at least the side beside the angle
+    (side-side-angle then fixes each triangle). Exactly one may hold."""
+    m = re.search(r"angles ([A-Z]) and ([A-Z]) each have measure (\d+)", item.stem)
+    first = re.search(r"triangles ([A-Z])([A-Z])([A-Z]) and ([A-Z])([A-Z])([A-Z])",
+                      item.stem)
+    sides = re.search(r"([A-Z]{2}) = (\d+), and ([A-Z]{2}) = (\d+)\.", item.stem)
+    if m is None or first is None or sides is None:
+        raise Unreadable("this stem does not print the shared angle, the triangles "
+                         "and the two sides")
+    shared = float(m.group(3))
+    L, M, N, R, S, T = first.groups()
+    ln, rt = float(sides.group(2)), float(sides.group(4))
+    hits = []
+    for text in options(item):
+        if _settles(text, shared, M, N, S, T):
+            hits.append(True)
+            continue
+        ang = re.fullmatch(r"The measures of angles ([A-Z]) and ([A-Z]) are (\d+)"
+                           + DEG + r" and (\d+)" + DEG + r", respectively\.",
+                           text.strip())
+        if ang is not None:
+            v1, v2, a1, a2 = ang.groups()
+            if v1 not in (M, N) or v2 not in (S, T):
+                hits.append(False)
+                continue
+            set1 = sorted([shared, float(a1), 180.0 - shared - float(a1)])
+            set2 = sorted([shared, float(a2), 180.0 - shared - float(a2)])
+            hits.append(all(abs(x - y) < 1e-9 for x, y in zip(set1, set2)))
+            continue
+        sd = re.fullmatch(r"([A-Z]{2}) = (\d+) and ([A-Z]{2}) = (\d+)", text.strip())
+        if sd is None:
+            raise Unreadable(f"an option this check cannot read: {text!r}")
+        mn, st = float(sd.group(2)), float(sd.group(4))
+        hits.append(abs(st * ln - mn * rt) < 1e-9 and mn >= ln)
+    return settle(item, hits, "only a second pair of angles proves it")
 
 
 def check_vertical_similar(item) -> str:
@@ -982,6 +1071,290 @@ def check_area_range(item) -> str:
     return f"x = {got} comes from y = {ok[0]}"
 
 
+# ================================ the kinds found in the Bluebook practice tests
+
+def check_correspond(item) -> str:
+    """Map the asked vertex back through the printed correspondence."""
+    stem = item.stem
+    tri = re.search(r"riangles? ([A-Z]{3})(?: is similar to triangle | and )([A-Z]{3})",
+                    stem)
+    if tri is None:
+        raise Unreadable("this stem does not name two triangles")
+    first, second = tri.group(1), tri.group(2)
+    back = {}
+    m = re.search(r"([A-Z]), ([A-Z]), and ([A-Z]) correspond to ([A-Z]), ([A-Z]), and "
+                  r"([A-Z])", stem)
+    if m:
+        back = {m.group(4 + i): m.group(1 + i) for i in range(3)}
+    m = m or re.search(r"([A-Z]) and ([A-Z]) correspond to ([A-Z]) and ([A-Z])", stem)
+    if m and not back:
+        back = {m.group(3): m.group(1), m.group(4): m.group(2)}
+    m1 = re.search(r"where ([A-Z]) corresponds to ([A-Z])", stem)
+    if m1:
+        back = {m1.group(2): m1.group(1)}
+    known = {v: float(d) for v, d in re.findall(
+        r"(?:[Aa]ngle |" + ANG + r")([A-Z]) (?:is|has a measure of) (\d+)" + DEG, stem)}
+    if "Right triangles" in stem and len(back) < 3:
+        if item.figure:
+            fig = Drawn(item.figure)
+            right = [n for n, pt in fig.points.items()
+                     if any(_dist(pt, v) < 3.0 for v in fig.squares)]
+            r1 = [n for n in right if n in first]
+            r2 = [n for n in right if n in second]
+            if len(r1) != 1 or len(r2) != 1:
+                raise Bad(f"the figure marks right angles at {right}")
+            back[r2[0]] = r1[0]
+            known[r1[0]] = 90.0
+    if len(back) == 2:
+        (x,) = set(second) - set(back)
+        (y,) = set(first) - set(back.values())
+        back[x] = y
+    asked = re.search(r"measure of (?:angle |" + ANG + r")([A-Z])\??$", stem)
+    if asked is None or asked.group(1) not in back:
+        raise Unreadable("the asked angle cannot be carried back")
+    src = back[asked.group(1)]
+    if src in known:
+        target = known[src]
+    elif len(known) == 2:
+        target = 180.0 - sum(known.values())
+    else:
+        raise Unreadable("not enough angles of the first triangle are known")
+    return check_answer(item, target, f"{asked.group(1)} corresponds to {src}: {target}")
+
+
+def _wedge_of(fig: Drawn, body: str) -> Mark:
+    pos = next((p for _, p, b in fig.texts if b == body), None)
+    if pos is None:
+        raise Unreadable(f"the figure prints no {body!r}")
+    best = None
+    for m in fig.marks:
+        mid = (m.d1 + ((m.d2 - m.d1) % 360.0 if (m.d2 - m.d1) % 360.0 <= 180.0
+                       else -((m.d1 - m.d2) % 360.0)) / 2.0) % 360.0
+        off = abs((_dir(m.vertex, pos) - mid + 180.0) % 360.0 - 180.0)
+        if best is None or off < best[0]:
+            best = (off, m)
+    if best is None or best[0] > 30.0:
+        raise Bad(f"the label {body!r} sits in no marked angle")
+    return best[1]
+
+
+def check_vertical_pair(item) -> str:
+    fig = Drawn(item.figure)
+    one, two = _wedge_of(fig, "1"), _wedge_of(fig, "2")
+    if one is two:
+        raise Bad("the two numbers name the same angle")
+    given = degrees_in(item.stem)
+    if len(given) != 1 or abs(one.span - given[0]) > TOL:
+        raise Bad(f"angle 1 is drawn {one.span:.1f} degrees, the stem says {given}")
+    return check_answer(item, round(two.span), f"angle 2 is drawn {two.span:.1f} degrees")
+
+
+def _relation(fig: Drawn, a: Mark, b: Mark) -> str:
+    if abs(a.span - b.span) <= TOL:
+        return "equal"
+    if abs(a.span + b.span - 180.0) <= TOL:
+        return "supplementary"
+    raise Bad(f"marks of {a.span:.1f} and {b.span:.1f} degrees are neither equal nor "
+              f"supplementary")
+
+
+def check_transversal_algebra(item) -> str:
+    fig = Drawn(item.figure)
+    mx, my, mz = (fig.one_marked(n + DEG) for n in "xyz")
+    marks = {m.label: m for m in fig.marks}
+    if _relation(fig, marks["x" + DEG], marks["y" + DEG]) != "equal":
+        raise Bad("x and y are not drawn as equal angles")
+    ex = re.search(r"x = (.+?) and y = (.+?), what", item.stem)
+    if ex is None:
+        raise Unreadable("this stem does not give x and y in k")
+    (a1, b1), (a2, b2) = (_linear(t.replace("k", "x")) for t in ex.groups())
+    k = (b2 - b1) / (a1 - a2)
+    x = a1 * k + b1
+    rel = _relation(fig, marks["x" + DEG], marks["z" + DEG])
+    target = x if rel == "equal" else 180.0 - x
+    return check_answer(item, round(target, 6), f"k = {k}, x = {x}, z is {rel} to x")
+
+
+def check_transversal_compare(item) -> str:
+    fig = Drawn(item.figure)
+    printed = [m for m in fig.marks if m.label and m.label.rstrip(DEG).isdigit()]
+    lettered = [m for m in fig.marks if m.label and not m.label.rstrip(DEG).isdigit()]
+    if len(printed) != 1 or len(lettered) != 1:
+        raise Unreadable("this figure does not mark one number and one letter")
+    given = float(printed[0].label.rstrip(DEG))
+    x = given if _relation(fig, printed[0], lettered[0]) == "equal" else 180.0 - given
+    hits = []
+    for text in options(item):
+        m = re.fullmatch(r"The value of [a-z] is (less than|greater than|equal to) "
+                         r"(\d+)\.", text)
+        if m is None:
+            if "cannot be determined" in text:
+                hits.append(False)
+                continue
+            raise Unreadable(f"option {text!r} is not a comparison")
+        n = float(m.group(2))
+        hits.append({"less than": x < n, "greater than": x > n,
+                     "equal to": abs(x - n) < 1e-9}[m.group(1)])
+    return settle(item, hits, f"the figure makes the unknown {x}")
+
+
+def check_angle_possible(item) -> str:
+    degs = degrees_in(item.stem)
+    if len(degs) != 1:
+        raise Unreadable("this stem does not print one angle")
+    room = 180.0 - degs[0]
+    return settle(item, [0 < (value(t) or -1) < room for t in options(item)],
+                  f"only one option is under {room}")
+
+
+def check_angle_possible_acute(item) -> str:
+    """An acute triangle: the option and the third angle it leaves are both
+    strictly between 0 and 90."""
+    degs = degrees_in(item.stem)
+    if len(degs) != 1 or "is acute" not in item.stem:
+        raise Unreadable("this stem does not print one angle of an acute triangle")
+    a = degs[0]
+    hits = []
+    for t in options(item):
+        v = value(t)
+        if v is None:
+            raise Unreadable(f"option {t!r} is not a measure")
+        hits.append(0 < v < 90 and 0 < 180 - a - v < 90)
+    return settle(item, hits, f"only one option keeps all three angles under 90 "
+                              f"beside {a}")
+
+
+def check_parallel_cut_ratio(item) -> str:
+    bc = re.search(r"([A-Z]{2}) = (\d+)\. Point", item.stem)
+    rel = re.search(r"and ([A-Z]{2}) = (\d+)([A-Z]{2})\. What", item.stem)
+    side = re.search(r"on side ([A-Z])([A-Z]) such", item.stem)
+    if not bc or not rel or not side:
+        raise Unreadable("this stem does not print the side and the ratio")
+    apex, n = side.group(1), float(rel.group(2))
+    # the cut segment is to the parallel side as the piece at the shared apex is
+    # to the whole side; the printed relation says which piece is n times the other
+    share = n / (n + 1) if apex in rel.group(1) else 1 / (n + 1)
+    target = float(bc.group(2)) * share
+    return check_answer(item, target, f"the cut segment is {share:.4f} of the side")
+
+
+def check_parallel_right_angle(item) -> str:
+    m = re.search(r"angle ([A-Z])([A-Z])([A-Z]) is (\d+)" + DEG, item.stem)
+    rt = re.search(r"angle ([A-Z]) is a right angle", item.stem)
+    if not m or not rt:
+        raise Unreadable("this stem does not print the given angle")
+    g = float(m.group(4))
+    vertex = m.group(2)
+    on_hyp = re.search(r"point ([A-Z]) lies on ([A-Z])([A-Z])", item.stem)
+    # the asked angle and the acute angle at the hypotenuse's end on the parallel
+    # leg are same-side interior angles; the other acute angle is its complement
+    leg_end = on_hyp.group(2)
+    target = 180.0 - g if vertex == leg_end else 180.0 - (90.0 - g)
+    return check_answer(item, target, f"the angle outside the small triangle is {target}")
+
+
+def check_parallel_sum_grid(item) -> str:
+    m = re.search(r"\((\d+)x " + MINUS + r" ([\d,]+)\)" + DEG, item.stem)
+    if m is None:
+        raise Unreadable("this stem does not print mx - c")
+    a, c = float(m.group(1)), float(m.group(2).replace(",", ""))
+    many = 4 if "all four" in item.stem else 3
+    same = 4 - many
+    one = -c                             # the given angle at x = 0
+    target = same * one + many * (180.0 - one)
+    return check_answer(item, target, f"the sum is {target} when x is 0")
+
+
+def check_coordinate_similar(item) -> str:
+    pts = [(float(a), float(b)) for a, b in
+           re.findall(r"\((\d+), (\d+)\)", item.stem)]
+    m = re.search(r"\((\d+), (\d+) \+ k\), and \((\d+) \+ k, (\d+)\)", item.stem)
+    g = re.search(r"measure of " + ANG + r"([A-Z]) is t" + DEG, item.stem)
+    asked = re.search(r"measure of " + ANG + r"([A-Z])\?$", item.stem)
+    if len(pts) < 4 or not m or not g or not asked:
+        raise Unreadable("this stem does not print both triangles")
+    names = re.search(r"Triangles ([A-Z]{3}) and ([A-Z]{3})", item.stem)
+    first, second = names.group(1), names.group(2)
+    P1, Q1, R1 = pts[0], pts[1], pts[2]
+    tri1 = dict(zip(first, (P1, Q1, R1)))
+
+    def ang(v, a, b):
+        u, w = (a[0] - v[0], a[1] - v[1]), (b[0] - v[0], b[1] - v[1])
+        return math.degrees(math.acos((u[0] * w[0] + u[1] * w[1])
+                                      / (math.hypot(*u) * math.hypot(*w))))
+    gv = g.group(1)
+    o = [tri1[n] for n in first if n != gv]
+    t = ang(tri1[gv], *o)
+    hits = [True] * 4
+    for k in (0.5, 2.0, 7.0):
+        L = pts[3]
+        M = (float(m.group(1)), float(m.group(2)) + k)
+        N = (float(m.group(3)) + k, float(m.group(4)))
+        tri2 = dict(zip(second, (L, M, N)))
+        av = asked.group(1)
+        o2 = [tri2[n] for n in second if n != av]
+        want = ang(tri2[av], *o2)
+        for i, text in enumerate(options(item)):
+            body = text.replace(MINUS, "-").replace(DEG, "")
+            if not re.fullmatch(r"[\d tk+\-()]+", body):
+                raise Unreadable(f"option {text!r} is not an expression in t and k")
+            got = eval(body, {"__builtins__": {}}, {"t": t, "k": k})   # noqa: S307
+            hits[i] = hits[i] and abs(got - want) < 1e-6
+    return settle(item, hits, "only one expression gives the asked angle for every k")
+
+
+def check_congruent_sufficient(item) -> str:
+    names = re.search(r"In triangles ([A-Z]{3}) and ([A-Z]{3})", item.stem)
+    if names is None:
+        raise Unreadable("this stem does not name two triangles")
+    first, second = set(names.group(1)), set(names.group(2))
+    if len(re.findall(r"each have measure", item.stem)) != 2:
+        raise Unreadable("this stem does not give two pairs of equal angles")
+    hits = []
+    for text in options(item):
+        m = re.fullmatch(r"The lengths of sides ([A-Z]{2}) and ([A-Z]{2})", text)
+        # with two pairs of angles equal the triangles are similar, so a length
+        # from each fixes the scale; anything else leaves it open
+        hits.append(bool(m) and set(m.group(1)) <= first and set(m.group(2)) <= second)
+    return settle(item, hits, "only a length from each triangle fixes the scale")
+
+
+def check_scale_factor(item) -> str:
+    if "is greater than the length" in item.stem:
+        hits = [(value(t) or 0) > 1 for t in options(item)]
+    elif "is less than the length" in item.stem:
+        hits = [0 < (value(t) or 0) < 1 for t in options(item)]
+    else:
+        raise Unreadable("this stem does not say longer or shorter")
+    return settle(item, hits, "only one factor moves the sides the stated way")
+
+
+def check_four_angles(item) -> str:
+    m = re.search(r"\((\d+)x " + MINUS + r" (\d+)\)" + DEG, item.stem)
+    if m is None:
+        raise Unreadable("this stem does not print mx - c")
+    a, c = float(m.group(1)), float(m.group(2))
+    reach = [(2 * a, -2 * c), (-2 * a, 360 + 2 * c), (0.0, 180.0)]
+
+    def possible(coef, const):
+        """A sum of two of the angles, for every x or for one x that makes the
+        angles real (the given angle strictly between 0 and 180, not 90)."""
+        for p, q in reach:
+            if abs(coef - p) < 1e-9:
+                if abs(const - q) < 1e-9:
+                    return True
+                continue
+            g = a * (q - const) / (coef - p) - c
+            if 1e-9 < g < 180 - 1e-9 and abs(g - 90) > 1e-9:
+                return True
+        return False
+    hits = []
+    for text in options(item):
+        coef, const = _linear(text.replace(DEG, "").strip("()"))
+        hits.append(not possible(coef, const))
+    return settle(item, hits, "only one expression is a sum of two of the four at no x")
+
+
 # ===================================================== the register of checks
 
 CHECKS = {
@@ -1016,6 +1389,39 @@ CHECKS = {
     "lat.geometric_mean": check_geometric_mean,
     "lat.parallel_cut_area": check_parallel_cut_area,
     "lat.area_range": check_area_range,
+    # the story siblings print the known height, its shadow and the second shadow
+    # in that order, as the parent does
+    "lat.shadow_alt1": check_shadow,
+    "lat.shadow_alt2": check_shadow,
+    "lat.similar_side_alt1": check_similar_side_story,
+    "lat.similar_side_alt2": check_similar_side_story,
+    # kinds found in the Bluebook practice tests
+    "lat.correspond": check_correspond,
+    "lat.vertical_pair": check_vertical_pair,
+    "lat.transversal_algebra": check_transversal_algebra,
+    "lat.transversal_compare": check_transversal_compare,
+    "lat.angle_possible": check_angle_possible,
+    "lat.parallel_cut_ratio": check_parallel_cut_ratio,
+    "lat.parallel_right_angle": check_parallel_right_angle,
+    "lat.parallel_sum_grid": check_parallel_sum_grid,
+    "lat.coordinate_similar": check_coordinate_similar,
+    "lat.congruent_sufficient": check_congruent_sufficient,
+    "lat.scale_factor": check_scale_factor,
+    "lat.triangle_marked": from_marked_unknown,
+    "lat.four_angles": check_four_angles,
+    # meeting 2026-12-07, task 5: the corrected siblings
+    "lat.similar_angle_alt1": check_similar_angle,
+    "lat.three_lines_point_alt1": from_marked_unknown,
+    "lat.similar_needed_alt1": check_similar_needed_counts,
+    "lat.angle_possible_alt1": check_angle_possible_acute,
+    "lat.isosceles_cross_alt1": from_marked_unknown,
+    "lat.transversal_algebra_alt1": check_transversal_algebra,
+    "lat.shadow_alt3": check_shadow,
+    "lat.shadow_alt4": check_shadow,
+    "lat.similar_sufficient_alt1": check_similar_sufficient_strict,
+    "lat.shadow_alt5": check_shadow,
+    "lat.isosceles_alt1": from_marked_unknown,
+    "lat.perp_transversal_alt1": from_marked_unknown,
 }
 
 
@@ -1107,6 +1513,37 @@ def _reachable_sum():
     return _swap(it, "ABCD".index(it.answer), f"{4 * a}x {MINUS} {4 * c:,}")
 
 
+def _sometimes_reachable():
+    """A keyed 2g + 180: never identically a sum, but 270 = 135 + 135 at g = 45."""
+    it = generate("lat.four_angles", 0)
+    m = re.search(r"\((\d+)x " + MINUS + r" (\d+)\)", it.stem)
+    a, c = int(m.group(1)), int(m.group(2))
+    const = 180 - 2 * c
+    sign = "+" if const >= 0 else MINUS
+    return _swap(it, "ABCD".index(it.answer),
+                 f"({2 * a}x {sign} {abs(const):,}){DEG}")
+
+
+def _other_third_angle():
+    """Both unknown angles of the second triangle offered: either one settles it."""
+    seed = 0
+    while True:
+        it = generate("lat.similar_needed_alt1", seed)
+        if it.params["frame"] == "one":
+            break
+        seed += 1
+    other = next(v for v in it.params["partner"][1:] if v != it.params["ask"])
+    return _swap(it, _not_key(it), f"The measure of angle {other}")
+
+
+def _acute_twice():
+    """A second measure strictly inside the acute range."""
+    it = generate("lat.angle_possible_alt1", 0)
+    a, b = it.params["a"], it.params["b"]
+    other = next(v for v in range(90 - a + 1, 90) if v != b)
+    return _swap(it, _not_key(it), str(other))
+
+
 CASES = [("a second option that is also correct", _second_answer),
          ("the key attached to the wrong letter", _moved_key),
          ("an arc bent away from its printed measure", _bent_arc),
@@ -1114,7 +1551,10 @@ CASES = [("a second option that is also correct", _second_answer),
          ("a figure left over from another draw", _stale_figure),
          ("a printed length the drawing does not use", _wrong_scale),
          ("a fourth possible measure where one must be impossible", _both_possible),
-         ("a key that is in fact one of the five reachable sums", _reachable_sum)]
+         ("a key that is in fact one of the five reachable sums", _reachable_sum),
+         ("a key that is a sum of two angles at one x", _sometimes_reachable),
+         ("the other unknown angle offered beside the keyed one", _other_third_angle),
+         ("a second measure that keeps the triangle acute", _acute_twice)]
 
 
 def selftest() -> int:

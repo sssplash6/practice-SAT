@@ -288,3 +288,42 @@ def choices(key: Exact, mistakes: list[Mis], rng: random.Random, fmt_value=None)
 def spr_mistakes(key: Exact, mistakes: list[Mis]) -> list[Mis]:
     """The options' own misconceptions, as a grid-in's named wrong answers."""
     return gridin_mistakes(key, [_exact(m) for m in mistakes])
+
+
+# ------------------------------------------------- how many solutions: names
+
+def count_reasons(truth: str, var: str, two: str = "Exactly two",
+                  terms: int | None = None, one_sided: bool = False) -> dict[str, str]:
+    """The mistake behind each wrong count, for the solution set the equation has.
+
+    Meeting 2026-12-07, task 5: one fixed set of names served every equation,
+    so an equation with one solution (8w + 28 = 6w + 10) told a student who
+    chose "Zero" that the variable terms had cancelled, which they cannot. The
+    names now depend on what the equation really does, and "Exactly two" names
+    the expectation that leads there instead of a term count that gives 4.
+    """
+    if truth == "one" and one_sided:
+        out = {"none": f"assumed the {var}-term cancels, though {var} appears on one "
+                       f"side only",
+               "many": f"assumed every value of {var} works, though {var} appears on one "
+                       f"side only"}
+    elif truth == "one":
+        out = {"none": f"assumed the {var}-terms cancel, though the two sides have "
+                       f"different coefficients of {var}",
+               "many": f"assumed the two sides are the same expression, though they "
+                       f"have different coefficients of {var}"}
+    else:
+        out = {"one": f"solved as usual without noticing that the {var}-terms cancel",
+               "none": "saw the variable terms cancel and stopped before comparing "
+                       "the constants",
+               "many": "saw the same coefficient on both sides and called the equation "
+                       "an identity without comparing the constants"}
+    if two == "Exactly 3" and terms == 3:
+        out["two"] = "counted the terms rather than the solutions"
+    elif two == "Exactly two":
+        out["two"] = ("expected two solutions, as a quadratic equation can have; a "
+                      "linear equation has at most one")
+    else:
+        out["two"] = ("expected more than one solution; a linear equation has at most "
+                      "one")
+    return out

@@ -68,8 +68,9 @@ COEF = [
     # 3 -- what the variable itself counts (2.23)
     dict(ask="variable", places=None, cplaces=None, xv="x", yv="y", which="x",
          order="asc", lo=Q(2), hi=Q(40), tlo=Q(1000), thi=Q(9000),
-         stem="A certain township consists of a {a}-hectare industrial park and a {b}-"
-              "hectare neighborhood. The total number of trees in the township is {c}. "
+         stem="A certain township consists of {an_a} {a}-hectare industrial park and "
+              "{an_b} {b}-hectare neighborhood. The total number of trees in the "
+              "township is {c}. "
               "The equation {eq} represents this situation. Which of the following is "
               "the best interpretation of x in this context?",
          opts=[("rate", "x", "The average number of trees per hectare in the "
@@ -104,6 +105,12 @@ COEF = [
          why="G is a count of green tokens, so the {a} multiplying it is the points one "
              "green token carries, and likewise {b} for a red one."),
 ]
+
+
+def _an(text: str) -> str:
+    """'a 12-hectare' but 'an 8-hectare', 'an 11-hectare', 'an 18-hectare'."""
+    t = text.replace(",", "")
+    return "an" if t[:1] == "8" or t[:2] in ("11", "18") and len(t) in (2, 5) else "a"
 
 
 def _draw(rng, d, a, b, c):
@@ -149,7 +156,7 @@ def interpret_coefficient(rng: random.Random, seed: int, *, ctx=None, a=None, b=
     at, bt = numtext(A, style, d["places"]), numtext(B, style, d["places"])
     ct = numtext(C, style, d["cplaces"])
     eq = std_text(A, B, C, xv, yv, style, d["places"], d["cplaces"])
-    stem = d["stem"].format(a=at, b=bt, c=ct, eq=eq)
+    stem = d["stem"].format(a=at, b=bt, c=ct, eq=eq, an_a=_an(at), an_b=_an(bt))
     if d.get("display"):
         stem = d["head"].format(a=at, b=bt, c=ct) + "\n" + stem
     why = d["why"].format(a=at, b=bt, c=ct, ax=f"{at}{xv}")
@@ -193,6 +200,15 @@ def interpret_coefficient(rng: random.Random, seed: int, *, ctx=None, a=None, b=
                              "rather than as an amount per one of them",
              ("count", "y"): "read the coefficient as a count of the second quantity "
                              "rather than as an amount per one of them"}
+    if d["ask"] == "variable":
+        # trap names corrected (meeting 2026-12-07 task 5): here the question is
+        # about x, not a coefficient, and the coefficients are the hectares
+        named = {("rate", "y"): f"matched x with the neighborhood, but x multiplies the "
+                                f"industrial park's {at} hectares",
+                 ("count", "x"): f"took x as the industrial park's total, but that total "
+                                 f"is {at}x, so x is the trees on each hectare",
+                 ("count", "y"): f"took x as a total, and for the wrong area: the "
+                                 f"neighborhood's total is {bt}y"}
     wrong = [Mis(named[(k, w)], (t, sig(k, w))) for k, w, t in opts if (k, w) != want]
     return text_item("le2.interpret_coefficient", "reading a coefficient", "medium",
                      seed, stem, key, sig(*want), wrong, rng, P, why)
@@ -304,6 +320,16 @@ def interpret_constant(rng: random.Random, seed: int, *, ctx=None, a=None, b=Non
         ("count", "x"): "gave the number of the other containers rather than what they "
                         "hold",
     }
+    if d["mode"] == "total":
+        # trap names corrected (meeting 2026-12-07 task 5): the two one-term options
+        # had one name between them, and in the triangle x is one side, not a term
+        named[("total", "x")] = ("gave what the x term alone comes to, not what the "
+                                 "two terms on the left come to together")
+        named[("total", "y")] = ("gave what the y term alone comes to, not what the "
+                                 "two terms on the left come to together")
+        if i == 2:
+            named[("total", "x")] = (f"took the constant as one side, x, though "
+                                     f"{at}x + y adds up all three sides")
     wrong = [Mis(named[(k, w)], (t, sig(k, w))) for k, w, t in opts if (k, w) != want]
     P = {"kind": "le2_const", "mode": d["mode"], "a": [A.numerator, A.denominator],
          "b": [B.numerator, B.denominator], "c": [C.numerator, C.denominator]}

@@ -103,7 +103,7 @@ def _frame(frame: str, label: str) -> str:
 def solve_standard(rng: random.Random, seed: int, *, a1=None, b1=None, c1=None,
                    a2=None, b2=None, c2=None, ask=None, k=None, frame=None,
                    fmt=None, style="frac", value_style=None, wrongs=None,
-                   difficulty="medium") -> Item:
+                   difficulty="medium", _alt=None) -> Item:
     """a₁x + b₁y = c₁ and a₂x + b₂y = c₂; report x, y, or an expression in both."""
     ask = ask or rng.choice(["x", "x", "y", "y", "sum", "diff", "prod", "k_sum"])
     frame = frame or rng.choice(FRAME_NAMES)
@@ -203,6 +203,10 @@ def solve_standard(rng: random.Random, seed: int, *, a1=None, b1=None, c1=None,
     # a grid-in prints its answer one way; the rationale must not print it another
     final = keyx.gridin().replace("-", MINUS) if fmt == "spr" else None
     rationale = _story(a1, b1, c1, a2, b2, c2, x0, y0, ask, k, label, style, final)
+    # task 5 (2026-12-07): a corrected sibling in corrected.py takes the draw from here
+    # with its own named mistakes; with _alt left as None nothing below changes.
+    if _alt is not None:
+        return _alt(locals())
     if fmt == "spr":
         if not griddable(key):
             raise ItemError("this answer could not be entered in the grid")
@@ -298,7 +302,7 @@ def _story(a1, b1, c1, a2, b2, c2, x0, y0, ask, k, label, style="frac",
 
 def solve_substitution(rng: random.Random, seed: int, *, e1=None, e2=None, ask=None,
                        k=None, frame=None, fmt=None, style="frac", value_style=None,
-                       wrongs=None, difficulty="medium") -> Item:
+                       wrongs=None, difficulty="medium", _alt=None) -> Item:
     """One equation gives a variable outright; substitute it into the other."""
     ask = ask or rng.choice(["x", "x", "y", "y", "sum", "diff", "kx"])
     k = Q(int(k) if k is not None else rng.choice([2, 3, 4, 5]))
@@ -338,6 +342,10 @@ def solve_substitution(rng: random.Random, seed: int, *, e1=None, e2=None, ask=N
     fmt = fmt or ("spr" if rng.random() < 0.3 else "mcq")
     final = keyx.gridin().replace("-", MINUS) if fmt == "spr" else None
     rationale = _sub_story(e1, e2, x0, y0, ask, k, label, final)
+    # task 5 (2026-12-07): a corrected sibling in corrected.py takes the draw from here
+    # with its own named mistakes; with _alt left as None nothing below changes.
+    if _alt is not None:
+        return _alt(locals())
     if fmt == "spr":
         if not griddable(key):
             raise ItemError("this answer could not be entered in the grid")
@@ -513,7 +521,7 @@ def _sub_story(e1, e2, x0, y0, ask, k, label, final=None) -> str:
 # --------------------------------------------------- the pair as the answer
 
 def solve_pair(rng: random.Random, seed: int, *, e1=None, e2=None, frame=None,
-               wrongs=None, offsets=None, difficulty="easy") -> Item:
+               wrongs=None, offsets=None, difficulty="easy", _alt=None) -> Item:
     """The answer is the ordered pair itself, so every option is a point."""
     if e1 is None or e2 is None:
         e1, e2 = _draw_pair(rng)
@@ -531,8 +539,10 @@ def solve_pair(rng: random.Random, seed: int, *, e1=None, e2=None, frame=None,
 
     pool = {
         "swap": Mis("wrote the two coordinates in the wrong order", point(y0, x0)),
-        "flip_y": Mis("lost the sign when dividing to find y", point(x0, -y0)),
-        "flip_x": Mis("lost the sign when dividing to find x", point(-x0, y0)),
+        "flip_y": Mis("got x right but wrote y with the wrong sign in the pair",
+                      point(x0, -y0)),
+        "flip_x": Mis("got y right but wrote x with the wrong sign in the pair",
+                      point(-x0, y0)),
         "coef_times_x": Mis("multiplied the coefficient of y by x instead of solving "
                             "for y", point(x0, abs(B1) * x0) if B1 else None),
         "neg_coef_times_x": Mis("multiplied the coefficient of y by x and kept the "
@@ -550,8 +560,12 @@ def solve_pair(rng: random.Random, seed: int, *, e1=None, e2=None, frame=None,
                                   "kept the stated y", point(m1, y0))
         pool["y_and_slope"] = Mis("wrote the pair in the wrong order and used the "
                                   "coefficient of x as y", point(y0, m1))
-        pool["lost_sign"] = Mis("lost the minus sign when dividing, so x came out "
-                                "positive", point(-x0, m1 * -x0 + b1))
+        pool["lost_sign"] = Mis(("lost the minus sign when dividing, so x came out "
+                                 "positive, and then found y from that x")
+                                if x0 < 0 else
+                                ("slipped a minus sign in when dividing, so x came out "
+                                 "negative, and then found y from that x"),
+                                point(-x0, m1 * -x0 + b1))
     for i, t in enumerate(offsets, start=1):
         pool[f"along1_{i}"] = Mis("picked a point that satisfies the first equation "
                                   "but not the second",
@@ -569,6 +583,10 @@ def solve_pair(rng: random.Random, seed: int, *, e1=None, e2=None, frame=None,
 
     P = {"kind": "sys_pair", "e1": _pack(e1), "e2": _pack(e2)}
     rationale = sent(f"{_pair_story(e1, e2)} so the pair is {point(x0, y0)}.")
+    # task 5 (2026-12-07): a corrected sibling in corrected.py takes the draw from here
+    # with its own named mistakes; with _alt left as None nothing below changes.
+    if _alt is not None:
+        return _alt(locals())
     ch, why, letter = assemble_text(point(x0, y0), pick(pool, wrongs), rng)
     return Item("sys.solve_pair", "the solution as an ordered pair", difficulty, seed,
                 stem, "mcq", E(1), letter, rationale, ch, why, ch, params=P)
@@ -607,14 +625,18 @@ def chunk(rng: random.Random, seed: int, *, total=None, mult=None, coefy=None,
         "coefy_total": Mis("multiplied the first total by the coefficient of y "
                            "instead of substituting it into the bracket",
                            coefy * total),
-        "total_minus": Mis("subtracted the first total once instead of the number of "
-                           "times the bracket calls for", grand - total),
+        "total_minus": Mis("put the first total in for the bracket without its "
+                           f"multiplier of {num(mult)}, then stopped before dividing by "
+                           "the coefficient of y", grand - total),
         "pre_divide": Mis("stopped before dividing by the coefficient of y",
                           grand - mult * total),
         "other": Mis("found the other unknown and reported that instead",
                      x0 if ask == "y" else y0),
-        "negate": Mis("moved the bracket across the equals sign without changing its "
-                      "sign", -key),
+        "negate": Mis("subtracted the wrong way round, the bracket's value minus the "
+                      "right-hand total, before dividing by the coefficient of y"
+                      if ask == "y" else
+                      "found y, then subtracted the wrong way round, y minus the first "
+                      "total, to find x", -key),
     }
     P = {"kind": "sys_chunk", "total": _p(total), "mult": _p(mult),
          "coefy": _p(coefy), "grand": _p(grand), "ask": ask}

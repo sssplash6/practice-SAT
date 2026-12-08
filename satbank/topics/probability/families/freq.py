@@ -217,13 +217,14 @@ def freq_grouped(rng: random.Random, seed: int, *, scenario=None, start=None,
     pool = {
         "joint": (f"divided by all {N:,} {units} instead of by the {den:,} at or "
                   f"above {a}", (num, N)),
-        "band": (f"divided by the {band:,} {unit_word(band, unit, units)} below {b} "
-                 f"instead of by the {den:,} at or above {a}",
+        # task 5 (2026-12-07): the band is the units from a up to b, not all below b
+        "band": (f"divided by the {band:,} {unit_word(band, unit, units)} at or above "
+                 f"{a} but below {b} instead of by the {den:,} at or above {a}",
                  (num, band)),
-        "complement_in": (f"counted the {units} that fall below {b} rather than the "
-                          f"ones at or above it", (den - num, den)),
-        "reverse": (f"divided by the {num:,} at or above {b} instead of by the "
-                    f"{den:,} at or above {a}", (den, num)),
+        "complement_in": (f"counted the {units} at or above {a} but below {b} rather "
+                          f"than the ones at or above {b}", (den - num, den)),
+        "reverse": (f"inverted the fraction, dividing the {den:,} at or above {a} by "
+                    f"the {num:,} at or above {b}", (den, num)),
         "one_band": (f"used only the single interval beginning at {b}",
                      (counts[cut2], den)),
         "above_over_all": (f"used the {num:,} at or above {b} over all {N:,} {units} "

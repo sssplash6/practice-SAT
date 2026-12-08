@@ -1,4 +1,4 @@
-# Two-Variable Data — handoff
+# Two-Variable Data: handoff
 
 **Resolved.** This note was written at a mid-wave pause. Everything it lists as
 outstanding is now done: `OPTION-CHECK.md` is written, and the full gate and the
@@ -23,7 +23,7 @@ Re-run in full after the cosmetic edits (axis-label thinning, shorter axis
 titles, realistic value bands in `interval_change`): **PASS, same 39/39 and 90%,
 capacity 19,216+**.
 
-## Templates — all 18 done
+## Templates: all 18 done
 
 `read.py` point_read · interval_change · series_extreme · curve_read ·
 rate_of_change
@@ -33,7 +33,7 @@ rate_of_change
 
 All 39 official items are encoded in `sources.py`; `EXCLUDED` is empty.
 
-## option_check.py — complete, and it has been seen to fail
+## option_check.py: complete, and it has been seen to fail
 
 * Covers **all 18 templates**. None uncovered.
 * Decides **every one of the four options**, not just the key, for every
@@ -56,12 +56,12 @@ All 39 official items are encoded in `sources.py`; `EXCLUDED` is empty.
 
 ### What it found while being written (all fixed)
 
-1. `ordinal(1)` printed **"11st"** — every 1st/2nd/3rd stem was malformed.
+1. `ordinal(1)` printed **"11st"**, so every 1st/2nd/3rd stem was malformed.
 2. `point_read` could name an x with three dots inside half a gridline of it:
    unanswerable.
 3. `residual` could name "the charity with the greatest percent" when two dots
    were within a quarter gridline of each other.
-4. `residual` printed a fractional x — "the data point with x = 5/7".
+4. `residual` printed a fractional x: "the data point with x = 5/7".
 5. `curve_read` rounded its key with Python's banker's rounding while the audit
    rounded half away from zero: the two disagreed on exact halves.
 6. `best_model` and `fit_equation` had no guard that a distractor misses the
@@ -71,7 +71,7 @@ All 39 official items are encoded in `sources.py`; `EXCLUDED` is empty.
    labels overlapping; two y-axis titles clipped by the frame; a stem saying
    "every 5 years" over a chart drawn every 10; a June temperature of 250 °F.
 
-## Gridline separation — enforced, in both places
+## Gridline separation: enforced, in both places
 
 `common.separated(key, others, step)` raises `ItemError` on any draw whose key
 is closer to another option than the chart's own gridline spacing, and it is

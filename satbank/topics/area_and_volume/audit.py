@@ -160,6 +160,150 @@ def formula_solve(p: dict):
     return round((p["b"] * p["volume"] / (p["a"] * math.pi)) ** (1 / 3), 2)
 
 
+# ------------------------------------------- math wave m1: Bluebook new kinds
+
+def removed_area(p: dict):
+    return float(p["whole"] - p["removed"])
+
+
+def open_box(p: dict):
+    l, w, h = p["l"], p["w"], p["h"]
+    return float(l * w + 2 * h * (l + w))       # the bottom and four sides, no lid
+
+
+def flux_squares(p: dict):
+    k, rate = p["k"], p["rate"]
+    area = p["total"] / rate                    # both squares together
+    small = area / (1 + k * k)
+    return rate * k * k * small
+
+
+def glued_prisms(p: dict):
+    n, d = p["ratio"]
+    H = p["H"]
+    # (2K - 2s^2)/K = n/d  <=>  2s^2/K = 2 - n/d, and 2s^2/K rises with s
+    found = solve_for(lambda x: 2 * x * x / (2 * x * x + 4 * x * H), 2 - n / d)
+    if not close(found, p["s"], 1e-6):
+        raise AuditError(f"the ratio gives a side of {found}, the item was built on {p['s']}")
+    return found
+
+
+def cube_minus_sphere(p: dict):
+    e = p["e"]
+    if p["r"] * 2 != e:
+        raise AuditError("the sphere does not touch every face of the cube")
+    return float(round(e ** 3 - 4.0 / 3.0 * math.pi * (e / 2.0) ** 3))
+
+
+def similar_solid_sum(p: dict):
+    k = math.sqrt(p["sy"] / p["sx"])
+    vx = p["vy"] / k ** 3
+    return vx + p["vy"] if p["ask"] == "sum" else vx
+
+
+def prism_surface(p: dict):
+    a, (n, d), h = p["a"], p["L"], p["h"]
+    L = n / d
+    width = a / L                                # coefficient of t
+    t_coef = 2 * a + 2 * width * h               # two bases and the two width faces
+    const = 2 * L * h                            # the two length faces
+    t_coef, const = round(t_coef), round(const)
+    return f"{t_coef:,}t + {const:,}" if const else f"{t_coef:,}t"
+
+
+# ------------------------------------------------ math wave m2: new templates
+
+def flux_squares_alt1(p: dict):
+    k, rate, ask = p["k"], p["rate"], p["ask"]
+    area = p["total"] / rate                    # both squares together
+    smaller = area / (1 + k * k)                # areas are k^2 : 1
+    return rate * smaller * (k * k if ask == "larger" else 1)
+
+
+def similar_solid_sum_alt1(p: dict):
+    k = math.sqrt(p["sy"] / p["sx"])            # length ratio from the area ratio
+    if p["ask"] == "large":
+        vx = p["given"]
+        vy = vx * k ** 3
+        return vy
+    vy = p["given"]
+    vx = vy / k ** 3
+    return vx + vy if p["ask"] == "sum" else vx
+
+
+def cylinder_volume_med1(p: dict):
+    r = p["d"] / 2.0
+    return math.pi * r * r * p["h"]
+
+
+def cylinder_inverse_med1(p: dict):
+    K = p["K"]                                   # the volume is K pi
+    if p["ask"] == "r":
+        h = p["h"]
+        return solve_for(lambda x: x * x * h, K)
+    r = p["r"]
+    return solve_for(lambda x: r * r * x, K)
+
+
+def square_chain_med2(p: dict):
+    g = p["given"]
+    if p["mode"] == "sq_p2a":
+        side = g / 4.0
+        return side * side
+    if p["mode"] == "sq_a2p":
+        return 4.0 * math.sqrt(g)
+    l = p["l"]
+    w = solve_for(lambda x: l * x, g)
+    return 2.0 * (l + w)
+
+
+def container_percent_med1(p: dict):
+    f = 1.0 + (p["pct"] if p["up"] else -p["pct"]) / 100.0
+    r, h = p["r"], p["h"]
+    if p["dim"] == "radius":
+        r *= f
+    else:
+        h *= f
+    return math.pi * r * r * h
+
+
+def tri_prism_volume(p: dict):
+    B, H, c, L = p["B"], p["H"], p["c"], p["L"]
+    half = B / 2.0 if p["shape"] == "iso" else B
+    if not close(half * half + H * H, c * c, 1e-12):
+        raise AuditError("the slanted side does not fit the base and height")
+    return 0.5 * B * H * L
+
+
+def circle_area_med1(p: dict):
+    return math.pi * p["r"] ** 2
+
+
+def similar_linear_med1(p: dict):
+    return p["x"] * p["b1"] / p["a1"]
+
+
+def relational_rect_easy4(p: dict):
+    w, d = p["w"], p["d"]
+    length = w + d if p["rel"] == "plus" else w * d
+    return float(length * w)
+
+
+def similar_linear_easy2(p: dict):
+    if p["p2"] != p["p1"] * p["k"]:
+        raise AuditError("the table's perimeters are not in the stated ratio")
+    return p["scaled"] * p["p2"] / p["p1"]
+
+
+def prism_edge_easy2(p: dict):
+    a, b = p["a"], p["b"]
+    return solve_for(lambda x: a * b * x, p["V"])
+
+
+def prism_volume_expr(p: dict):
+    return f"{p['l']}*{p['w']}*{p['h']}"
+
+
 AUDITS = {
     "measure_forward": measure_forward,
     "measure_inverse": measure_inverse,
@@ -180,4 +324,67 @@ AUDITS = {
     "equal_area_square": equal_area_square,
     "circle_convert": circle_convert,
     "formula_solve": formula_solve,
+    # math wave m1: each new template has its own kind; where its params mean
+    # the same mathematics as an original's, the original's solver re-derives it
+    "combined_area_alt1": combined_area,
+    "missing_side_alt1": missing_side,
+    "expression_measure_alt1": expression_measure,
+    "circle_convert_alt1": circle_convert,
+    "remaining_volume_alt1": remaining_volume,
+    "container_percent_alt1": container_percent,
+    "symbolic_volume_alt1": symbolic_volume,
+    "solid_scaling_alt1": solid_scaling,
+    "forward_easy1": measure_forward,
+    "forward_easy2": measure_forward,
+    "forward_easy3": measure_forward,
+    "inverse_easy1": measure_inverse,
+    "circle_convert_easy1": circle_convert,
+    "removed_area": removed_area,
+    "open_box": open_box,
+    "flux_squares": flux_squares,
+    "glued_prisms": glued_prisms,
+    "cube_minus_sphere": cube_minus_sphere,
+    "similar_solid_sum": similar_solid_sum,
+    "prism_surface": prism_surface,
+    # math wave m2
+    "flux_squares_alt1": flux_squares_alt1,
+    "glued_prisms_alt1": glued_prisms,
+    "prism_surface_alt1": prism_surface,
+    "similar_solid_sum_alt1": similar_solid_sum_alt1,
+    "cylinder_volume_med1": cylinder_volume_med1,
+    "cylinder_inverse_med1": cylinder_inverse_med1,
+    "square_chain_med2": square_chain_med2,
+    "container_percent_med1": container_percent_med1,
+    "similar_area_alt1": similar_area,
+    "open_box_alt1": open_box,
+    "tri_prism_volume": tri_prism_volume,
+    "circle_area_med1": circle_area_med1,
+    "similar_linear_med1": similar_linear_med1,
+    "relational_rect_easy4": relational_rect_easy4,
+    "similar_linear_easy1": similar_linear,
+    "similar_linear_easy2": similar_linear_easy2,
+    "prism_edge_easy2": prism_edge_easy2,
+    "equal_area_square_med1": equal_area_square,
+    "prism_volume_expr": prism_volume_expr,
+    # meeting 2026-12-07 task 5: corrected siblings, same mathematics as their parents
+    "removed_area_alt1": removed_area,
+    "open_box_alt2": open_box,
+    "flux_squares_alt2": flux_squares,
+    "glued_prisms_alt2": glued_prisms,
+    "cube_minus_sphere_alt1": cube_minus_sphere,
+    "combined_area_alt2": combined_area,
+    "combined_area_alt3": combined_area,
+    "circle_convert_alt2": circle_convert,
+    "equal_area_square_alt1": equal_area_square,
+    "leg_from_area_alt1": leg_from_area,
+    "forward_easy1_alt1": measure_forward,
+    "inverse_easy1_alt1": measure_inverse,
+    "similar_linear_alt1": similar_linear,
+    "similar_area_alt2": similar_area,
+    # meeting 2026-12-07 task 3 group T8: a scenario sibling, the parent's mathematics
+    "container_percent_alt2": container_percent,
+    "symbolic_volume_alt2": symbolic_volume,
+    "measure_forward_alt1": measure_forward,
+    # task 3 wave 3 (W3g): scenario sibling, the parent's mathematics
+    "equal_area_square_alt2": equal_area_square,
 }

@@ -626,6 +626,94 @@ def divide_remainder(p: dict):
     return coef_combination(p)
 
 
+
+# ------------------------------------------- the Bluebook kinds (math wave m1)
+
+def _int_options(opt: str, values: dict) -> Q | None:
+    """'b/h', '45/k': a printed quotient of a number or a letter by a letter."""
+    top, _, bot = opt.partition("/")
+    top, bot = top.strip(), bot.strip()
+    t = Q(int(top)) if top.lstrip("-").isdigit() else values[top]
+    return t / values[bot] if values[bot] != 0 else None
+
+
+def factor_unknown(p: dict):
+    """Which printed option survives every case the stem allows.
+
+    integer: run through every integer factorisation (hx + k)(x + j) of the
+    printed leading and constant coefficients and keep the option that is a
+    whole number in all of them. parameter: test each printed trinomial for a
+    zero at x = −s·b over the positive integers b, by direct substitution.
+    """
+    import re
+    if p["shape"] == "integer":
+        lead, const = int(p["lead"]), int(p["const"])
+        cases = []
+        for k in range(-abs(const), abs(const) + 1):
+            if k == 0 or const % k:
+                continue
+            j = const // k
+            cases.append({"h": Q(lead), "k": Q(k), "j": Q(j), "b": Q(lead * j + k)})
+        hits = []
+        for opt in p["options"]:
+            vals = [_int_options(opt, c) for c in cases]
+            if all(v is not None and v.denominator == 1 for v in vals):
+                hits.append(opt)
+        if len(hits) != 1:
+            raise AuditError(f"{len(hits)} options are always integers: {hits}")
+        return hits[0]
+    s = int(p["scale"])
+    hits = []
+    for opt in p["options"]:
+        m = re.fullmatch(r"(\d*)x² \+ (\d+)x \+ (\d+)b", opt)
+        if not m:
+            raise AuditError(f"cannot read the option {opt!r}")
+        L = int(m.group(1) or 1)
+        mid, M = int(m.group(2)), int(m.group(3))
+        ok = any(L * (s * b) ** 2 - mid * s * b + M * b == 0 for b in range(1, 3001))
+        if ok:
+            hits.append(opt)
+    if len(hits) != 1:
+        raise AuditError(f"{len(hits)} options have the factor: {hits}")
+    return hits[0]
+
+
+def exponent_solve(p: dict) -> float:
+    """Every exponent read back as a logarithm of a numerically computed power."""
+    sh = p["shape"]
+    if sh == "root_eq":
+        B = float(p["base"])
+        rhs = (B ** p["m"]) ** (1 / p["n"])
+        return _tidy(math.log(rhs) / (p["k"] * math.log(B)))
+    if sh == "chain":
+        pv = 1.7
+        left = (pv ** p["m"]) ** (1 / p["n"])
+        t = left ** (p["w"] / p["u"])                 # t^(u/w) = left
+        return _tidy((math.log(t) / math.log(pv) + p["d"]) / p["a"])
+
+    def f(x: float) -> float:
+        first = (p["q"] ** p["n"] * x ** (p["n"] * p["e"])) ** (1 / p["n"])
+        second = (p["k"] ** p["s"] * x) ** (1 / p["s"])
+        return p["c"] * first * second
+
+    x1, x2 = 1.3, 1.9
+    b = math.log(f(x2) / f(x1)) / math.log(x2 / x1)
+    a = f(x1) / x1 ** b
+    return _tidy(a + b)
+
+
+def growth_root(p: dict) -> float:
+    """p = 100((B)^(1/n) − 1), found by bisection on (1 + p/100)ⁿ = B."""
+    B, n = p["base"], p["n"]
+    lo, hi = 0.0, 1000.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if (1 + mid / 100) ** n < B:
+            lo = mid
+        else:
+            hi = mid
+    return float(round(lo))
+
 AUDITS = {
     "eqx_combine_like": equivalent,
     "eqx_add_polys": equivalent,
@@ -648,4 +736,22 @@ AUDITS = {
     "eqx_match_constant": match_constant,
     "eqx_factor_constant": factor_constant,
     "eqx_exponent_value": exponent_value,
+    "eqx_monomial_product_easy": equivalent,
+    "eqx_match_constant_easy": match_constant,
+    "eqx_radical_form_easy": equivalent,
+    "eqx_gcf_common": equivalent,
+    "eqx_gcf_constant": match_constant,
+    "eqx_combine_like_easy": equivalent,
+    "eqx_monomial_exponents": equivalent,
+    "eqx_factor_unknown": factor_unknown,
+    "eqx_rational_rewrite": equivalent,
+    "eqx_square_plus": equivalent,
+    "eqx_exponent_solve": exponent_solve,
+    "eqx_growth_root": growth_root,
+    "eqx_radical_rescale": equivalent,
+    # corrected siblings (meeting 2026-12-07, task 5)
+    "eqx_radical_form_easy_alt1": equivalent,
+    "eqx_growth_root_alt1": growth_root,
+    "eqx_match_constant_alt1": match_constant,
+    "eqx_factor_constant_alt1": factor_constant,
 }

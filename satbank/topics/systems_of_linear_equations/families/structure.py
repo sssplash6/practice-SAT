@@ -387,13 +387,14 @@ def pick_no_solution(rng: random.Random, seed: int, *, style=None, outcome=None,
 
     if outcome == "none":
         key = empty
-        pool["same_multiple"] = Mis("the second equation is the first one multiplied "
-                                    "through, so the two are one line and every point "
-                                    "on it solves both", same)
+        pool["same_multiple"] = Mis("chose a system whose second equation is the first "
+                                    "one multiplied through, which is one line with "
+                                    "infinitely many solutions, not none", same)
     else:
         key = same
-        pool = {"empty": Mis("the two equations describe parallel lines, so no pair "
-                             f"of values for {vx} and {vy} satisfies both", empty),
+        pool = {"empty": Mis("chose two parallel lines, which share no point, so that "
+                             "system has no solution rather than infinitely many",
+                             empty),
                 **{kk: vv for kk, vv in pool.items() if kk not in ONE_LINE}}
     named = "" if (vx, vy) == ("x", "y") else f" in {vx} and {vy}"
     head = ("Which of the following systems of linear equations"
@@ -418,21 +419,23 @@ def _pick_pool_lines(rng, given, m, b, d, vx, vy) -> dict:
     s1, s2, s3 = g("different_slopes", 3)
     v1, v2 = g("vertical_horizontal", 2)
     return {
-        "horizontal_slanted": Mis("a horizontal line always meets a slanted line, so "
-                                  "that system has exactly one solution",
+        "horizontal_slanted": Mis("missed that a horizontal line and a slanted line "
+                                  "always cross once",
                                   opt_pair(std(0, 1, h1, vx, vy),
                                            solved(1, vy, h2, vx, h3))),
-        "different_slopes": Mis(f"the two coefficients of {vx} differ, so those lines "
-                                "cross exactly once",
+        "different_slopes": Mis("matched the constant terms instead of the "
+                                f"coefficients of {vx}; with different coefficients of "
+                                f"{vx} the lines cross once",
                                 opt_pair(solved(1, vy, s1, vx, s3),
                                          solved(1, vy, s2, vx, s3))
                                 if s1 != s2 else None),
-        "vertical_horizontal": Mis("a vertical line and a horizontal line always "
-                                   "cross, so that system has exactly one solution",
+        "vertical_horizontal": Mis("missed that a vertical line and a horizontal line "
+                                   "always cross once",
                                    opt_pair(std(1, 0, v1, vx, vy),
                                             std(0, 1, v2, vx, vy))),
-        "same_line": Mis("the second equation is the first one multiplied through, so "
-                         "every point on the line solves both",
+        "same_line": Mis("chose a system whose second equation is the first one "
+                         "multiplied by 2, which is one line with infinitely many "
+                         "solutions, not none",
                          opt_pair(solved(1, vy, m, vx, b),
                                   solved(2, vy, 2 * m, vx, 2 * b))),
     }
@@ -445,30 +448,30 @@ def _pick_pool_std(rng, given, a, b, c, k, d, vx, vy) -> dict:
                                                rng.randint(-15, 15)]
     mult = given.get("same_line") or [int(a), int(b), int(c), -3]
     return {
-        "swapped_coefs": Mis(f"the second equation has the {vx}- and {vy}-coefficients "
-                             "swapped, which changes the slope, so those lines cross "
-                             "exactly once",
+        "swapped_coefs": Mis(f"missed that swapping the {vx}- and {vy}-coefficients "
+                             "changes the slope, so these lines cross once",
                              opt_pair(std(a, b, c, vx, vy), std(b, a, c, vx, vy))
                              if a * a != b * b else None),
-        "scaled_left_only": Mis(f"only the {vx}-term and the right-hand side were "
-                                "scaled, which changes the slope, so those lines "
-                                "cross exactly once",
+        "scaled_left_only": Mis(f"missed that multiplying only the {vx}-term and the "
+                                f"right-hand side by {num(k)} changes the slope, so these "
+                                "lines cross once",
                                 opt_pair(std(a, b, c, vx, vy),
                                          std(k * a, b, k * c, vx, vy))
                                 if k * b != b else None),
-        "same_line_neg": Mis("the second equation is the first one multiplied by "
-                             "\u22121, so the two are the same line and every point on it "
-                             "solves both",
+        "same_line_neg": Mis("chose a system whose second equation is the first one "
+                             "multiplied by \u22121, which is one line with infinitely "
+                             "many solutions, not none",
                              opt_pair(std(same[0], same[1], same[2], vx, vy),
                                       std(-same[0], -same[1], -same[2], vx, vy))),
-        "crossing_standard": Mis("the coefficients of those two equations are not "
-                                 "proportional, so the lines cross exactly once",
+        "crossing_standard": Mis("missed that the coefficients of those two equations "
+                                 "are not proportional, so the lines cross once",
                                  opt_pair(std(cross[0], cross[1], cross[2], vx, vy),
                                           std(cross[3], cross[4], cross[5], vx, vy))
                                  if cross[0] * cross[4] != cross[1] * cross[3]
                                  else None),
-        "same_line": Mis("the second equation is a multiple of the first, so the two "
-                         "are the same line and every point on it solves both",
+        "same_line": Mis("chose a system whose second equation is a multiple of the "
+                         "first, which is one line with infinitely many solutions, "
+                         "not none",
                          opt_pair(std(mult[0], mult[1], mult[2], vx, vy),
                                   std(mult[3] * mult[0], mult[3] * mult[1],
                                       mult[3] * mult[2], vx, vy))),
@@ -497,16 +500,17 @@ def other_equation(rng: random.Random, seed: int, *, a=None, b=None, c=None, g=N
                 f"has no solution. Which of the following could be the other equation "
                 f"in the system?")
     pool = {
-        "same_line": Mis("this is the given equation divided through by "
-                         f"{g}, so the two are the same line and every point on it "
-                         "solves both", std(a / g, b / g, c / g)),
-        "swapped_signs": Mis("swapping the coefficients and changing a sign changes "
-                             "the rate of change, so these lines still cross once",
-                             std(b, -a, 0)),
-        "swapped_coefs": Mis("swapping the two coefficients changes the rate of "
-                             "change, so these lines still cross once", std(b, a, c)),
-        "scaled_both": Mis("multiplying every term, the right-hand side included, "
-                           "leaves the same line rather than a parallel one",
+        "same_line": Mis(f"divided every term by {g}, the right-hand side included, "
+                         "which gives the same line again (infinitely many solutions), "
+                         "not a parallel one", std(a / g, b / g, c / g)),
+        "swapped_signs": Mis("swapped the two coefficients and changed a sign, which "
+                             "gives a perpendicular line, and that crosses the given "
+                             "line once", std(b, -a, 0)),
+        "swapped_coefs": Mis("swapped the two coefficients, which changes the slope, "
+                             "so these lines cross once", std(b, a, c)),
+        "scaled_both": Mis("multiplied every term by 2, the right-hand side included, "
+                           "which gives the same line again (infinitely many "
+                           "solutions), not a parallel one",
                            std(2 * a, 2 * b, 2 * c)),
     }
     P = {"kind": "sys_other_equation", "a": _p(a), "b": _p(b), "c": _p(c), "g": g,
@@ -654,7 +658,7 @@ def unknown_coefficient(rng: random.Random, seed: int, *, shape=None, p1=None,
 # --------------------------------- the two equations are one line: every point
 
 def all_solutions(rng: random.Random, seed: int, *, a=None, b=None, c=None, k=None,
-                  var="r", wrongs=None) -> Item:
+                  var="r", wrongs=None, _alt=None) -> Item:
     """a·x + b·y = c printed twice over; describe every point the two share."""
     a = Q(int(a) if a is not None else rng.choice([i for i in range(2, 13)]))
     b = Q(int(b) if b is not None else rng.choice([i for i in range(2, 13)]))
@@ -689,6 +693,10 @@ def all_solutions(rng: random.Random, seed: int, *, a=None, b=None, c=None, k=No
     rationale = sent(f"The second equation is {num(k)} times the first, so the two "
                      f"describe one line; solving {eq1} for y gives y = "
                      f"{_ratio(-a, b, 'x')} + {num(c / b)}.")
+    # task 5 (2026-12-07): a corrected sibling in corrected.py takes the draw from here
+    # with its own named mistakes; with _alt left as None nothing below changes.
+    if _alt is not None:
+        return _alt(locals())
     ch, why, letter = assemble_text(key, pick(pool, wrongs), rng)
     return Item("sys.all_solutions", "every point of a repeated line", "hard", seed,
                 stem, "mcq", E(1), letter, rationale, ch, why, ch, params=P)

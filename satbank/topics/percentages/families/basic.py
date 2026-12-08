@@ -79,6 +79,15 @@ def _article(word: str) -> str:
     return "an" if word[0].lower() in "aeiou" else "a"
 
 
+def _a_or_an(number: str) -> str:
+    """The article before a printed number, by how it is said aloud: an 8, an
+    11, an 18, an 80, an 800, but a 7.5 and a 1,800."""
+    lead = number.replace(",", "").split(".")[0]
+    said_with_vowel = (lead.startswith("8")
+                       or (lead[:2] in ("11", "18") and len(lead) % 3 == 2))
+    return "an" if said_with_vowel else "a"
+
+
 # ------------------------------------------------------------- PERCENT OF
 
 def percent_of(rng: random.Random, seed: int, *, pct=None, n=None, frame=None,
@@ -328,7 +337,7 @@ def increase_decrease(rng: random.Random, seed: int, *, n=None, pct=None, up=Non
         pct = q(pct if pct is not None else rng.choice(PCTS))
         n = n if n is not None else rng.randrange(20, 900, 5)
         word = "greater" if up else "less"
-        stem = f"What number is {dec(pct, places_needed(pct))}% {word} than {dec(n, 0)} ?"
+        stem = f"What number is {dec(pct, places_needed(pct))}% {word} than {dec(n, 0)}?"
         order = ["undo_the_change", "undo_the_other_way", "whole_plus_result",
                  "percent_as_count", "wrong_direction"]
     elif frame == "sales_tax":
@@ -337,7 +346,8 @@ def increase_decrease(rng: random.Random, seed: int, *, n=None, pct=None, up=Non
         pct = q(pct if pct is not None else rng.choice([3, 4, 5, 6, Q(15, 2), 8]))
         n = n if n is not None else rng.randrange(10, 300, 5)
         style = "money"
-        stem = (f"The cost of a certain {thing} is ${dec(n, places_needed(n))} before a "
+        stem = (f"The cost of a certain {thing} is ${dec(n, places_needed(n))} before "
+                f"{_a_or_an(dec(pct, places_needed(pct)))} "
                 f"{dec(pct, places_needed(pct))}% sales tax is added. What is the total "
                 f"cost, including sales tax, to purchase the {thing}?")
         # only the three decimal-place slips: a whole-dollar near-miss would be
@@ -351,7 +361,7 @@ def increase_decrease(rng: random.Random, seed: int, *, n=None, pct=None, up=Non
         style = "money"
         stem = (f"During a sale, the original prices of all the items in {shop} have "
                 f"been reduced by {dec(pct, places_needed(pct))}%. What is the sale price "
-                f"of a {thing} with an original price of ${dec(n, places_needed(n))} ?")
+                f"of a {thing} with an original price of ${dec(n, places_needed(n))}?")
         order = ["percent_as_count", "change_only", "wrong_direction",
                  "percent_as_dimes", "undo_the_change"]
     else:                                                      # projection

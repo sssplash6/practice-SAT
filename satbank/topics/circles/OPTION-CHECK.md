@@ -203,3 +203,34 @@ through the encoded source parameters, which `check` builds without auditing.
 The option check reads those two option sets and finds each one uniquely
 correct, which makes it the only thing in the repo that verifies them as
 mathematics. Worth knowing before anyone randomises `style`.
+
+## Math wave m2: the depth templates
+
+The eight templates in `families/depth.py` have their own readers, written from
+the printed text the same way:
+
+| template | what the reader decides from the page |
+|---|---|
+| `arc_hard1` | circumference from the arc and its degree measure, then the radius or πr² |
+| `arc_pair_hard1` | the radian angle as a share of 2π; the figure must mark that angle, and the given and asked arcs must be drawn on opposite sides of it |
+| `diameters_arcs_hard1` | both diameters drawn through the center, the drawn ratio of the two named arcs, then vertical angles carry the given arc across |
+| `inscribed_square_hard1` | the square's area is (2r)²/2 = 2r², in either direction |
+| `axis_tangent_hard1` | the center from the printed coefficients, the radius as the distance to the named axis, the constant as r² − h² − k² |
+| `diameter_endpoints_hard1` | midpoint and squared half-length from the printed ends, then the expanded coefficient asked |
+| `diameter_endpoints_easy1` | the midpoint of the printed ends |
+| `point_on_easy1` | each offered point tested against the printed equation |
+
+Four injections were added to `--selftest`: the arc_hard1 area spelled `36 π`
+beside `36π`, a radian figure spliced from another draw, the far end of the
+keyed point's diameter offered as a wrong point, and the tangent constant typed
+with the keyboard hyphen. All four are caught as defects.
+
+## Meeting 2026-12-07, task 5: the corrected siblings
+
+The eight siblings in `families/corrected.py` print their parents' stems
+exactly, so each one is read by its parent's reader: `arc_fraction_alt1`,
+`arc_hard1_alt1`, `diameter_endpoints_alt1`, `diameters_arcs_alt1`,
+`radian_sum_alt1` and `right_chord_alt1` by the reader of the template they are
+named for, and `sector_alt2` and `sector_alt3` by `check_sector`. Only the
+wrong options changed, which is exactly what this check is for: each new trap
+is read back from the page and found not to be the answer.

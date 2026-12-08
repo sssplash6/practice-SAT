@@ -18,7 +18,7 @@ import random
 
 from ....item import Item, ItemError
 from ..values import (Q, dec, frac_text, mcq, places_needed, q, root, sig,
-                      spr, unambiguous)
+                      spr, spread, unambiguous)
 
 __all__ = ["convert", "convert_chain", "pop_density", "cube_density"]
 
@@ -274,8 +274,13 @@ COASTALS = ["a coastal city", "an island borough", "a harbor district",
 
 def pop_density(rng: random.Random, seed: int, *, ask="area", density=None,
                 people=None, total=None, water=None, year=None, place=None,
-                fmt=None) -> Item:
-    """People per square mile against square miles, the two ways round."""
+                fmt=None, spread_keys=True) -> Item:
+    """People per square mile against square miles, the two ways round.
+
+    A drawn area item takes its three wrong answers from a pool with mistakes
+    on both sides of the key, so its letter varies; `spread_keys=False` keeps
+    the first three in order, which is how the official item 1.4 prints.
+    """
     if ask == "area":
         place = place or rng.choice(PLACES)
         density = q(density) if density is not None else q(rng.randrange(20, 900, 10))
@@ -306,6 +311,13 @@ def pop_density(rng: random.Random, seed: int, *, ask="area", density=None,
                      f"number of square miles is the population divided by that "
                      f"density: {dec(people, 0)} ÷ {dec(density, 0)} = "
                      f"{dec(key, 0)}.")
+        extra = [
+            ("moved the decimal point two places", key / 100),
+            (f"gave the density, {dec(density, 0)} people per square mile, as "
+             "the area", density),
+            (f"dropped the final zero of {dec(density, 0)} and divided by "
+             f"{dec(density / 10, 0)}", key * 10 if density % 10 == 0 else None),
+        ]
         skill = "an area from a population density"
         difficulty = "easy"
     else:
@@ -346,6 +358,10 @@ def pop_density(rng: random.Random, seed: int, *, ask="area", density=None,
     if fmt == "spr":
         return spr("rr.pop_density", skill, difficulty, seed, stem, key, rationale,
                    mistakes=mistakes, params=P)
+    if ask == "area" and spread_keys:
+        # three of the pool's mistakes fall below the key only when the
+        # density does, about half the time, so a key at D is weighted up
+        mistakes = spread(key, mistakes + extra, rng, weights=(1, 1, 1, 3))
     return mcq("rr.pop_density", skill, difficulty, seed, stem, key, mistakes, rng,
                rationale, params=P)
 

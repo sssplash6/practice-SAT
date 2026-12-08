@@ -362,8 +362,8 @@ def shift_max(rng: random.Random, seed: int, *, a=None, b=None, k=None,
 
 MUST = ("{rule} In the given quadratic function, a and c are constants. The graph of "
         "y = f(x) in the xy-plane is a parabola that opens upward and has a vertex at "
-        "the point (h, k), where h and k are constants. I. {one} II. {two} If k < 0 "
-        "and f({p}) = f({qv}), which of the following must be true?")
+        "the point (h, k), where h and k are constants. If k < 0 and f({p}) = f({qv}), "
+        "which of the following must be true? I. {one} II. {two}")
 MUST_ANSWERS = {(True, False): "I only", (False, True): "II only",
                 (True, True): "I and II", (False, False): "Neither I nor II"}
 
@@ -390,11 +390,28 @@ def quad_must_be_true(rng: random.Random, seed: int, *, b=None, p=None, qv=None,
     one_text, one_true = claims[first]
     two_text, two_true = f"a ≥ {num(t)}", a >= t
     key = MUST_ANSWERS[(bool(one_true), bool(two_true))]
+    axis = f"f({num(p)}) = f({num(qv)}) puts the vertex at h = {num(h)}"
+    # the mistake that counts each claim in (accept) or leaves it out (reject)
+    accept = {"c_neg": (f"took k < 0 to force c < 0, though k < 0 only needs "
+                        f"c < {num(b * b / (4 * a))}"),
+              "h_neg": f"took h to be negative, though {axis}"}
+    reject = {"a_pos": "missed that a parabola that opens upward has a > 0",
+              "h_neg": f"missed that {axis}, which is negative"}
+    two_acc = (f"took a ≥ {num(t)} to hold, though {axis} and so "
+               f"a = {num(b)}/(2 · {num(-h)}) = {num(a)}")
+    two_rej = (f"missed that {axis}, so a = {num(b)}/(2 · {num(-h)}) = {num(a)}, "
+               f"which is at least {num(t)}")
+    truth = (bool(one_true), bool(two_true))
     pool = {}
     for combo, text in MUST_ANSWERS.items():
         if text == key:
             continue
-        pool[text] = (f"claims {text}, which the printed facts do not force",
+        parts = []
+        if combo[0] != truth[0]:
+            parts.append(accept[first] if combo[0] else reject[first])
+        if combo[1] != truth[1]:
+            parts.append(two_acc if combo[1] else two_rej)
+        pool[text] = (" and ".join(parts),
                       pair(text, 1 if combo[0] else 0, 1 if combo[1] else 0))
     order = [t_ for t_ in ("I only", "II only", "I and II", "Neither I nor II")
              if t_ != key]

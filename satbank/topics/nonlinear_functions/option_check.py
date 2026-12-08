@@ -807,9 +807,16 @@ def check_exp_steps(item) -> str:
         raise Unreadable("the item carries no table")
     rows = [(num(d), _sci(v)) for d, v in item.table[1:]]
     ratio = rows[1][1] / rows[0][1]
-    target = _sci(re.search(r"reach (.+)\?", stem).group(1))
+    printed = re.search(r"reach (.+)\?", stem).group(1)
+    target = _sci(printed)
     n = math.log(float(target / rows[0][1]), float(ratio))
-    want = float(rows[0][0]) + n
+    # the total is printed to one decimal of its mantissa (5.1 × 10⁸ for 5.12 × 10⁸), so the day
+    # is the whole number of doublings whose count rounds to the printed total
+    mant = _SCI.search(printed)
+    tol = (Q(1, 2 * 10 ** len(mant.group(1).partition(".")[2])) * target / num(mant.group(1))
+           if mant else Q(0))
+    whole = [k for k in range(60) if abs(rows[0][1] * ratio ** k - target) <= tol]
+    want = float(rows[0][0]) + (whole[0] if len(whole) == 1 else n)
     hits = [near(num(c.replace("Day", "")), want, 1e-9) for c in item.choices]
     return one_hit(item, hits, "the day the printed count is reached",
                    f"; {n:g} doublings after day {rows[0][0]}")
@@ -941,7 +948,7 @@ def check_quad_must_be_true(item) -> str:
     if h == 0:
         raise Unreadable("the axis of symmetry sits on the y-axis")
     a = -b / (2 * h)
-    claims = re.findall(r"I+\. ([^I]+?)(?= II\.| If k)", stem)
+    claims = re.findall(r"I+\. ([^I]+?)(?= II\.|$)", stem)
     if len(claims) != 2:
         raise Unreadable(f"found {len(claims)} claims, not two")
     truth = tuple(_claim(c.strip(), a=a, h=h) for c in claims)
@@ -975,8 +982,8 @@ def check_quad_fit(item) -> str:
     stem = item.stem
     if "Which equation represents the height" in stem:
         k = stem_num(stem, rf"maximum height of ({N}) meters")
-        h = stem_num(stem, rf"above the ground at ({N}) seconds")
-        g = stem_num(stem, rf"hits the ground at ({N}) seconds")
+        h = stem_num(stem, rf"above the ground at ({N}) seconds?")
+        g = stem_num(stem, rf"hits the ground at ({N}) seconds?")
         hits = []
         for c in item.choices:
             v0 = defined_at(c, 0.0, "t")
@@ -1020,8 +1027,8 @@ def check_interpret_value(item) -> str:
         rf"annual revenue is approximately ({N}) dollars\.$",
         rf"^({N}) years after \w+ purchased the rare coin, its predicted value is "
         rf"approximately ({N}) dollars\.$",
-        rf"^The height of the object ({N}) seconds after being thrown straight up in "
-        rf"the air is ({N}) feet\.$",
+        rf"^The height of the object ({N}) seconds? after being thrown straight up in "
+        rf"the air is ({N}) (?:feet|foot)\.$",
     ]
     reversed_shape = (rf"^Approximately ({N}) grams of the sample remains ({N}) years "
                       rf"after the sample starts to decay\.$")
@@ -1135,7 +1142,7 @@ def check_quad_feature(item) -> str:
             if "minimum" in t:
                 hits.append(False)
                 continue
-            m = re.match(rf"The marble's height was ({N}) inches above the ground "
+            m = re.match(rf"The marble's height was ({N}) inch(?:es)? above the ground "
                          r"when it started moving\.", t)
             hits.append(bool(m) and near(num(m.group(1)), drawn, 1e-2))
         return one_hit(item, hits, "the drawn curve's height when x = 0",
@@ -1146,7 +1153,7 @@ def check_quad_feature(item) -> str:
         arg, val = _extreme(body, 0.0, 40.0, False)
         hits = []
         for c in item.choices:
-            m = re.match(rf"The metal ball's minimum height was ({N}) inches above "
+            m = re.match(rf"The metal ball's minimum height was ({N}) inch(?:es)? above "
                          r"the ground\.", c.strip())
             hits.append(bool(m) and near(num(m.group(1)), val, 1e-6))
         return one_hit(item, hits, "the least value the printed rule takes",
@@ -1246,6 +1253,834 @@ def _linear_roots(text: str) -> list:
     return [-r for r in out]
 
 
+# ============================================================ wave m1
+#
+# The `_alt` and `_easy` templates. Each reader below takes its numbers from
+# the printed stem and decides each option from its printed text, as the
+# checks above do; none of them reads a parameter or imports a template.
+
+def _plain_numbers(stem: str) -> tuple:
+    """The percents and the other numbers a stem prints, in order."""
+    pct, rest = [], []
+    for m in re.finditer(rf"({N})(%?)", stem):
+        (pct if m.group(2) else rest).append(num(m.group(1)))
+    return pct, rest
+
+
+def _option_var(item) -> str:
+    """The one variable every printed equation is raised to."""
+    found = {m.group(1) for c in item.choices
+             for m in [re.search(r"\^\(?([a-z])", c)] if m}
+    if len(found) != 1:
+        raise Unreadable(f"the options do not share one exponent variable: {found}")
+    return found.pop()
+
+
+def _factor_words(stem: str) -> Q:
+    """Doubles, triples or halves, as the printed words say."""
+    low = stem.lower()
+    found = [f for pat, f in ((r"doubl|twice", Q(2)), (r"tripl|\b3 times (?:the|as)\b", Q(3)),
+                              (r"\bhalf\b|\bhalved\b", Q(1, 2)))
+             if re.search(pat, low)]
+    if len(found) != 1:
+        raise Unreadable("the stem does not say doubles, triples or halves exactly once")
+    return found[0]
+
+
+def check_exp_anchor_alt1(item) -> str:
+    """The one printed count is a period in; the coefficient is not that count."""
+    pct, rest = _plain_numbers(item.stem)
+    if len(pct) != 1 or len(rest) != 1:
+        raise Unreadable(f"expected one percent and one count, read {pct} and {rest}")
+    factor, v = 1 + pct[0] / 100, rest[0]
+    var = _option_var(item)
+    if not re.search(rf"\b{var} (?:hours|days|weeks|months|years|quarters) after",
+                     item.stem):
+        raise Unreadable(f"the stem does not say what {var} counts")
+    hits = []
+    for c in item.choices:
+        f = fn_of(c, var)
+        try:
+            v0, v1, v2 = f(0.0), f(1.0), f(2.0)
+        except Exception:                                       # noqa: BLE001
+            hits.append(False)
+            continue
+        hits.append(bool(near(v1, float(v), 1e-9) and v0 != 0
+                         and near(v1 / v0, float(factor), 1e-9)
+                         and near(v2 / v1, float(factor), 1e-9)))
+    return one_hit(item, hits, "the model that gives the printed count one period in",
+                   f"; {v} at {var} = 1, growing by a factor of {factor}")
+
+
+def check_exp_reach_alt1(item) -> str:
+    """The amount to reach on the left; the right side grows from the amount now."""
+    pct, rest = _plain_numbers(item.stem)
+    if len(pct) != 1 or len(rest) != 2:
+        raise Unreadable(f"expected one percent and two amounts, read {pct}, {rest}")
+    factor, a, b = 1 + pct[0] / 100, min(rest), max(rest)
+    hits = []
+    for c in item.choices:
+        if c.count("=") != 1:
+            hits.append(False)
+            continue
+        lhs, rhs = c.split("=")
+        try:
+            left = float(num(lhs))
+            f = fn_of(rhs.strip(), "t")
+            v0, v1 = f(0.0), f(1.0)
+        except Exception:                                       # noqa: BLE001
+            hits.append(False)
+            continue
+        hits.append(bool(near(left, float(b), 1e-9) and near(v0, float(a), 1e-9)
+                         and v0 != 0 and near(v1 / v0, float(factor), 1e-9)))
+    return one_hit(item, hits, "the equation whose solution is the number of periods",
+                   f"; {b} = {a}({factor})^t")
+
+
+# what one unit of the model's input is, in the unit the options count in
+_STEPS = [("tens of thousands of miles", 10000), ("thousands of feet", 1000),
+          ("hundreds of meters", 100), ("tens of meters", 10),
+          ("25-cent increases", 25), ("t hours after", 60), ("w weeks after", 7),
+          ("number of years since", 12)]
+
+
+def check_interpret_rate_alt1(item) -> str:
+    """The base is a percent per input unit, said in the smaller unit."""
+    stem = item.stem
+    found = [n for phrase, n in _STEPS if phrase in stem]
+    if len(found) != 1:
+        raise Unreadable("the stem does not name the input's unit exactly once")
+    step = found[0]
+    m = re.search(rf"= ({N})\(({N})\)\^[a-z]", stem)
+    if m is None:
+        raise Unreadable("no printed model")
+    pct = 100 * (1 - num(m.group(2)))
+    hits = []
+    for c in item.choices:
+        amount = re.search(rf"decreases by ({N})(%?)", c)
+        every = re.search(rf"(?:every|increase of) ({N}) ", c)
+        if amount is None or (every is None and "each " not in c):
+            raise Unreadable(f"{c!r} is not a sentence this reader decides")
+        per = num(every.group(1)) if every else Q(1)
+        hits.append(per == step and amount.group(2) == "%"
+                    and near(num(amount.group(1)), pct))
+    return one_hit(item, hits, "the loss per input unit, in the options' unit",
+                   f"; {pct}% every {step}")
+
+
+def check_interpret_value_alt1(item) -> str:
+    """Exactly one sentence says the output is the model's value at the input."""
+    m = re.search(rf"[A-Za-z]\(({N})\) (?:is approximately equal to|≈|=) ({N})",
+                  item.stem)
+    if m is None:
+        raise Unreadable("the stem states no function value")
+    t, v = num(m.group(1)), num(m.group(2))
+    hits = []
+    for c in item.choices:
+        if any(w in c for w in ("total", "times", "%", "decreased", "increased",
+                                "speed")):
+            hits.append(False)
+            continue
+        vals = numbers_in(c)
+        hits.append(len(vals) >= 2 and vals[0] == t and vals[-1] == v)
+    return one_hit(item, hits, "the sentence that reads the value at the input",
+                   f"; input {t}, output {v}")
+
+
+def check_exp_model_easy1(item) -> str:
+    """The words give a start and a factor; exactly one equation is that model."""
+    start = numbers_in(item.stem)[0]
+    factor = _factor_words(item.stem)
+    var = _option_var(item)
+    hits = _model_hits(item, start, factor, var)
+    return one_hit(item, hits, "the model the printed words describe",
+                   f"; {start} multiplied by {factor} each {var}")
+
+
+def check_exp_evaluate_easy1(item) -> str:
+    """The printed model at the stem's last number, the input it asks about."""
+    m = re.search(rf"[A-Za-z]\(([a-z])\) = ({N})\(({N})\)\^([a-z])", item.stem)
+    if m is None or m.group(1) != m.group(4):
+        raise Unreadable("no printed model of the form F(t) = a(b)^t")
+    a, b = num(m.group(2)), num(m.group(3))
+    x0 = numbers_in(item.stem)[-1]
+    if x0.denominator != 1:
+        raise Unreadable("the input is not a whole number")
+    want = a * b ** int(x0)
+    all_distinct(item)
+    hits = [num(c) == want for c in item.choices]
+    return one_hit(item, hits, "the printed model at the printed input",
+                   f"; {a}({b})^{x0} = {want}")
+
+
+def check_evaluate_easy1(item) -> str:
+    """The printed rule at the stem's last number."""
+    m = re.search(r"([A-Za-z])\(([a-z])\) = (.+?)(?:\.\s| gives| models)", item.stem)
+    if m is None:
+        raise Unreadable("no printed rule")
+    var, body = m.group(2), m.group(3).strip()
+    x0 = numbers_in(item.stem)[-1]
+    want = value_at(body, float(x0), var)
+    all_distinct(item)
+    hits = [near(num(c), want, 1e-9) for c in item.choices]
+    return one_hit(item, hits, "the printed rule at the printed input",
+                   f"; {body} at {var} = {x0} is {want:g}")
+
+
+def check_evaluate_easy2(item) -> str:
+    """Exactly one printed point satisfies the printed rule."""
+    m = re.search(r"(?:[a-z]\(x\)|y) = (.+?)(?:\s+For the function|\.\s|"
+                  r"\s+in the xy-plane)", item.stem)
+    if m is None:
+        raise Unreadable("no printed rule")
+    body = m.group(1).strip()
+    hits = []
+    for c in item.choices:
+        x, y = point_of(c)
+        hits.append(near(value_at(body, float(x)), float(y), 1e-9))
+    return one_hit(item, hits, "the point on the printed curve", f"; y = {body}")
+
+
+def check_quad_feature_easy1(item) -> str:
+    """The model's value at x = 0, at the moment x counts from."""
+    stem = item.stem
+    m = re.search(r"y = (.+?)(?= [A-Za-z]{2,}|,)", stem)
+    if m is None:
+        raise Unreadable("no printed model")
+    c0 = value_at(m.group(1).strip(), 0.0)
+    lab = re.search(r"x (?:hours|days) after (?:it opens at )?"
+                    r"(\d{1,2}:00 a\.m\.|[A-Z][a-z]+ 1)(?=[,\s])", stem)
+    if lab is None:
+        raise Unreadable("the stem does not say when x = 0 is")
+    when = lab.group(1)
+    hits = []
+    for c in item.choices:
+        v = re.search(rf"\bwas ({N})", c)
+        if v is None:
+            raise Unreadable(f"{c!r} states no value")
+        hits.append(c.startswith((f"At {when},", f"On {when},"))
+                    and near(num(v.group(1)), c0)
+                    and not re.search(r"maximum|minimum|greatest|least", c))
+    return one_hit(item, hits, "the model's value at the moment x counts from",
+                   f"; {c0:g} at {when}")
+
+
+def check_quad_feature_easy2(item) -> str:
+    """The DRAWN curve's height on the vertical axis, said as the start."""
+    drawn = Figure(item.figure).at_axis()
+    hits = []
+    for c in item.choices:
+        v = re.search(rf"\bwas ({N})", c)
+        if v is None:
+            raise Unreadable(f"{c!r} states no value")
+        hits.append("minimum" not in c
+                    and not re.search(r"\d (?:seconds|hours) after", c)
+                    and near(num(v.group(1)), drawn, 1e-2))
+    return one_hit(item, hits, "the drawn curve's value when x = 0",
+                   f"; the picture reads {drawn:.3f}")
+
+
+def check_y_intercept_easy1(item) -> str:
+    """Exactly one option is (0, value of the printed rule at 0)."""
+    m = re.search(r"(?:[a-z]\(x\)|y) = (.+?)(?:\s+in the xy-plane|\s+intersect|\.\s)",
+                  item.stem)
+    if m is None:
+        raise Unreadable("no printed rule")
+    want = value_at(m.group(1).strip(), 0.0)
+    hits = []
+    for c in item.choices:
+        x, y = point_of(c)
+        hits.append(x == 0 and near(y, want))
+    return one_hit(item, hits, "the point (0, f(0)) of the printed rule",
+                   f"; f(0) = {want:g}")
+
+
+def check_exp_steps_easy1(item) -> str:
+    """The first number, multiplied by the stated factor once per step."""
+    vals = numbers_in(item.stem)
+    start, n = vals[0], vals[-1]
+    factor = _factor_words(item.stem)
+    if n.denominator != 1:
+        raise Unreadable("the number of steps is not whole")
+    want = start * factor ** int(n)
+    all_distinct(item)
+    hits = [num(c) == want for c in item.choices]
+    return one_hit(item, hits, "the amount after the printed number of steps",
+                   f"; {start} times {factor}^{n} = {want}")
+
+
+# ------------------------------------------- wave m1: Bluebook kinds
+
+_SUPX = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "0123456789+-")
+
+
+def _caret(text: str) -> str:
+    """'128(1.6)ˣ⁻¹' -> '128(1.6)^(x-1)': a superscript exponent back into a caret."""
+    m = re.search(r"ˣ([⁺⁻][⁰¹²³⁴⁵⁶⁷⁸⁹]+)?$", text)
+    if m is None:
+        return text
+    tail = (m.group(1) or "").translate(_SUPX)
+    return text[:m.start()] + (f"^(x{tail})" if tail else "^x")
+
+
+def check_interpret_statement(item) -> str:
+    """The one sentence that pairs the stem's input with its output."""
+    stem = item.stem
+    m = re.search(rf"[A-Za-z]\(({N})\) (?:is approximately equal to|=) ({N})", stem)
+    if m is None:
+        raise Unreadable("the stem states no function value")
+    t, v = num(m.group(1)), num(m.group(2))
+    if "bank account" in stem:
+        y0 = int(re.search(r"years after (\d{4})", stem).group(1))
+        shape = rf"^The value of the bank account is estimated to be approximately ({N}) dollars in (\d{{4}})\.$"
+        want = lambda g: num(g[0]) == v and int(g[1]) == y0 + int(t)
+    elif "kinetic energy" in stem:
+        shape = rf"^The object traveling at ({N}) meters per second has a kinetic energy of ({N}) joules\.$"
+        want = lambda g: num(g[0]) == t and num(g[1]) == v
+    elif "body mass" in stem:
+        shape = rf"^The predicted body mass of the animal was approximately ({N}) kg ({N}) days after it was born\.$"
+        want = lambda g: num(g[0]) == v and num(g[1]) == t
+    elif "area of a rectangle" in stem:
+        shape = rf"^If the width of the rectangle is ({N}) ft, then the area of the rectangle is ({N}) ft²\.$"
+        want = lambda g: num(g[0]) == t and num(g[1]) == v
+    elif "marine mammals" in stem:
+        shape = rf"^The estimated number of marine mammals in the area was ({N}) when the study began\.$"
+        want = lambda g: num(g[0]) == v
+    else:
+        raise Unreadable("a situation this reader does not know")
+    hits = []
+    for c in item.choices:
+        mm = re.match(shape, c.strip())
+        hits.append(bool(mm) and want(mm.groups()))
+    return one_hit(item, hits, "the sentence that reads the statement",
+                   f"; input {t}, output {v}")
+
+
+def check_graph_meaning(item) -> str:
+    """What the DRAWN x-intercept, y-intercept or marked point says."""
+    fig = Figure(item.figure)
+    stem = item.stem
+    if "x-intercept" in stem:
+        pts = fig.points()
+        zero = max(x for x, y in pts if y >= 0)
+        hits = []
+        for c in item.choices:
+            m = re.search(rf"at ({N}) seconds", c)
+            if m is None:
+                raise Unreadable(f"{c!r} names no time")
+            hits.append("hits" in c and "maximum" not in c
+                        and abs(float(num(m.group(1))) - zero) < 0.08)
+        return one_hit(item, hits, "the time the drawn height reaches zero",
+                       f"; the picture reaches 0 at {zero:.2f}")
+    if "y-intercept" in stem:
+        drawn = fig.at_axis()
+        hits = []
+        for c in item.choices:
+            m = re.search(rf"\$({N})", c)
+            hits.append(bool(m) and "when it was purchased" in c and "after it" not in c
+                        and "decreased" not in c and near(num(m.group(1)), drawn, 1e-2))
+        return one_hit(item, hits, "the drawn value at 0 months",
+                       f"; the picture reads {drawn:.2f}")
+    m = re.search(rf"the point \(({N}), ({N})\)", stem)
+    if m is None:
+        raise Unreadable("no marked point in the stem")
+    x0, y0 = num(m.group(1)), num(m.group(2))
+    if abs(fig.at(float(x0)) - float(y0)) > fig.grid_y() * 0.5:
+        raise AssertionError("the drawn curve does not pass through the printed point")
+    hits = []
+    for c in item.choices:
+        vals = numbers_in(c)
+        hits.append(not re.search(r"minimum|maximum", c) and len(vals) >= 2
+                    and vals[0] == x0 and vals[1] == y0)
+    return one_hit(item, hits, "the sentence that pairs the input with its output",
+                   f"; ({x0}, {y0})")
+
+
+def check_graph_read(item) -> str:
+    """Where the DRAWN curve rises, where its vertex is, or what kind it is."""
+    fig = Figure(item.figure)
+    stem = item.stem
+    if "increasing for the entire interval" in stem:
+        top = fig.peak()[0]
+        hits = []
+        for c in item.choices:
+            m = re.match(rf"From x = ({N}) to x = ({N})$", c.strip())
+            if m is None:
+                raise Unreadable(f"{c!r} is not an interval")
+            lo, hi = float(num(m.group(1))), float(num(m.group(2)))
+            hits.append(lo >= 0 and hi <= top + 0.05)
+        return one_hit(item, hits, "an interval left of the drawn peak",
+                       f"; the peak is at x = {top:.2f}")
+    if "vertex of the graph" in stem:
+        x, y = min(fig.points(), key=lambda p_: p_[1])
+        hits = [point_of(c) == (Q(round(x)), Q(round(y))) for c in item.choices]
+        return one_hit(item, hits, "the lowest drawn point",
+                       f"; the picture bottoms out at ({x:.2f}, {y:.2f})")
+    pts = sorted(fig.points())
+    n = len(pts)
+    a, b = pts[: n // 3], pts[-(n // 3):]
+
+    def slope(seg):
+        return (seg[-1][1] - seg[0][1]) / (seg[-1][0] - seg[0][0])
+    s1, s2 = slope(a), slope(b)
+    linear = abs(s1 - s2) <= 0.05 * max(abs(s1), abs(s2))
+    up = pts[-1][1] > pts[0][1]
+    want = f"{'Increasing' if up else 'Decreasing'} {'linear' if linear else 'exponential'}"
+    hits = [c.strip() == want for c in item.choices]
+    return one_hit(item, hits, "the kind and direction of the drawn curve",
+                   f"; the picture is {want.lower()}")
+
+
+def check_graph_values(item) -> str:
+    if "How many" in item.stem or "what is the predicted number" in item.stem:
+        return check_graph_context(item)
+    if "y-intercept" in item.stem:
+        return check_graph_intercept(item)
+    return check_graph_zeros(item)
+
+
+def _zeros_of(text: str) -> list:
+    return [-num(m.group(2)) if m.group(1) == "+" else num(m.group(2))
+            for m in re.finditer(rf"\(x ([+−-]) ({N})\)", text)]
+
+
+def check_x_intercept_easy1(item) -> str:
+    zs = set(_zeros_of(item.stem))
+    if len(zs) != 3:
+        raise Unreadable("the stem does not print three linear factors")
+    all_distinct(item)
+    hits = [num(c) in zs for c in item.choices]
+    return one_hit(item, hits, "a zero of the printed factors", f"; zeros {sorted(zs)}")
+
+
+def check_shift_graph(item) -> str:
+    m = re.search(r"f\(x\) = (.+?)\. In the xy-plane", item.stem)
+    k = re.search(rf"(up|down) ({N}) units", item.stem)
+    if m is None or k is None:
+        raise Unreadable("no printed rule or shift")
+    d = float(num(k.group(2))) * (1 if k.group(1) == "up" else -1)
+    hits = []
+    for c in item.choices:
+        ok = all(near(value_at(c, x), value_at(m.group(1), x) + d, 1e-9)
+                 for x in (0.5, 1.0, 2.0, 3.0))
+        hits.append(ok)
+    return one_hit(item, hits, "f shifted by the printed amount", f"; shift {d:g}")
+
+
+def check_y_intercept_easy2(item) -> str:
+    m = re.search(r"f\(x\) = (.+?)\. What", item.stem)
+    if m is None:
+        raise Unreadable("no printed rule")
+    want = value_at(m.group(1), 0.0)
+    hits = []
+    for c in item.choices:
+        x, y = point_of(c)
+        hits.append(x == 0 and near(y, want))
+    return one_hit(item, hits, "(0, f(0)) of the printed rule", f"; f(0) = {want:g}")
+
+
+def check_factor_from_zeros(item) -> str:
+    zs = {num(m.group(1)) for m in re.finditer(rf"\(({N}), 0\)", item.stem)}
+    if len(zs) != 3:
+        raise Unreadable("the stem does not print three points on the x-axis")
+    hits = []
+    for c in item.choices:
+        m = re.match(rf"x ([+−-]) ({N})$", c.strip())
+        if m is None:
+            raise Unreadable(f"{c!r} is not a linear factor")
+        z = -num(m.group(2)) if m.group(1) == "+" else num(m.group(2))
+        hits.append(z in zs)
+    return one_hit(item, hits, "a factor whose zero the graph passes through")
+
+
+def check_solve_quadratic(item) -> str:
+    stem = item.stem
+    all_distinct(item)
+    m = re.search(rf"[a-z]\(x\) = (x² \+ {N})\. For which value of x is [a-z]\(x\) = ({N})",
+                  stem)
+    if m:
+        body, target = m.group(1), num(m.group(2))
+        hits = [num(c) > 0 and near(value_at(body, float(num(c))), target, 1e-9)
+                for c in item.choices]
+        return one_hit(item, hits, "the positive solution", f"; target {target}")
+    b = stem_num(stem, rf"object is ({N}) feet above")
+    hits = [abs(16 * float(num(c)) ** 2 - float(b)) < 16 * 2 * 0.006 * float(num(c))
+            for c in item.choices]
+    return one_hit(item, hits, "the time the height reaches zero", f"; b = {b}")
+
+
+def check_build_square(item) -> str:
+    d = stem_num(item.stem, rf"perimeter that is ({N}) ")
+    hits = [all(near(value_at(c, x), (x + float(d) / 4) ** 2) for x in (1.0, 2.0, 5.0))
+            for c in item.choices]
+    return one_hit(item, hits, "the area of a side grown by a quarter of the perimeter")
+
+
+def check_abs_solve(item) -> str:
+    m = re.search(rf"\|x − ({N})x\|\. What value of a satisfies f\(({N})\) − f\(a\) = ({N})",
+                  item.stem)
+    if m is None:
+        raise Unreadable("no printed rule")
+    k, x1, t = (num(g) for g in m.groups())
+
+    def f(x):
+        return abs(x - k * x)
+    all_distinct(item)
+    hits = [f(x1) - f(num(c)) == t for c in item.choices]
+    return one_hit(item, hits, "a value of a that satisfies the equation")
+
+
+def check_form_shows(item) -> str:
+    stem = item.stem
+    m = re.search(rf"the value of ([a-z])\(({N})\) is", stem)
+    if m:
+        n = float(num(m.group(2)))
+        texts = [_caret(c).replace(",", "") for c in item.choices]
+        ref = [value_at(texts[0], x) for x in (0.0, 1.0, 2.5)]
+        hits = []
+        for c, t in zip(item.choices, texts):
+            if not all(near(value_at(t, x), r_, 1e-9) for x, r_ in zip((0.0, 1.0, 2.5), ref)):
+                raise AssertionError(f"{c!r} is not equivalent to the other options")
+            coef = numbers_in(t.split("=", 1)[1])[0]
+            hits.append(near(coef, value_at(t, n), 1e-9))
+        return one_hit(item, hits, "the form whose coefficient is the named value")
+    m = re.match(r"f\(x\) = (.+?) The function f", stem)
+    if m is None:
+        raise Unreadable("no printed rule")
+    body = m.group(1)
+    f = fn_of(body)
+    vals = [f(i / 20) for i in range(-600, 601)]
+    ext = max(vals) if "maximum" in stem else min(vals)
+    ext = round(ext)
+    hits = []
+    for c in item.choices:
+        if not all(near(value_at(c, x), value_at(body, x), 1e-9) for x in (0.0, 1.0, 3.0)):
+            raise AssertionError(f"{c!r} is not equivalent to the printed rule")
+        signed_text = re.sub(r"([−-])\s+(\d)", r"−\2", c.split("=", 1)[1])
+        hits.append(any(near(v, ext, 1e-9) for v in numbers_in(signed_text)))
+    return one_hit(item, hits, "the form that prints the extreme value", f"; {ext}")
+
+
+def check_exp_doubling(item) -> str:
+    stem = item.stem
+    if "to double" in stem:
+        k = stem_num(stem, rf"\^\(t/({N})\)")
+        all_distinct(item)
+        return one_hit(item, [num(c) == k for c in item.choices], "the doubling period")
+    if "eliminated at the end of round r" in stem:
+        n0 = stem_num(stem, rf"There are ({N}) players")
+        hits = [near(value_at(c, 1.0, "r"), float(n0) / 2)
+                and near(value_at(c, 2.0, "r"), float(n0) / 4) for c in item.choices]
+        return one_hit(item, hits, "half the players lost each round")
+    a = stem_num(stem, rf"initial value of \$({N})")
+    k = stem_num(stem, rf"doubled every ({N}) years")
+    hits = [near(value_at(c, 0.0, "t"), float(a))
+            and near(value_at(c, float(k), "t"), 2 * float(a))
+            and near(value_at(c, 2 * float(k), "t"), 4 * float(a)) for c in item.choices]
+    return one_hit(item, hits, "the model that doubles every period")
+
+
+def check_exp_fit(item) -> str:
+    stem = item.stem
+    var = _option_var(item)
+    if item.table:
+        rows = [(float(num(a)), float(num(b))) for a, b in item.table[1:]]
+        hits = [all(abs(value_at(c, x, var) - y) <= 0.0051 for x, y in rows)
+                for c in item.choices]
+        return one_hit(item, hits, "the equation that fits every printed row")
+    a0 = stem_num(stem, rf"initial balance of \$({N})")
+    n = stem_num(stem, rf"after ({N}) years")
+    later = stem_num(stem, rf"years is \$({N})")
+    # expr.parse reads "11,200.00" as a list, not a number: drop the separators
+    plain = [c.replace(",", "") for c in item.choices]
+    hits = [near(value_at(c, 0.0, "t"), float(a0))
+            and abs(value_at(c, float(n), "t") - float(later)) <= 0.0051
+            for c in plain]
+    return one_hit(item, hits, "the model through both printed balances")
+
+
+def check_exp_model_alt1(item) -> str:
+    start = numbers_in(item.stem)[0]
+    factor = 1 + _percent(item.stem)
+    hits = _model_hits(item, start, factor, _option_var(item))
+    return one_hit(item, hits, "the model the printed words describe",
+                   f"; {start} times {factor}")
+
+
+def check_quad_constants(item) -> str:
+    stem = item.stem
+    if item.table:
+        xs = [num(v) for v in item.table[0][1:]]
+        ys = [num(v) for v in item.table[1][1:]]
+        hits = [all(near(value_at(c, float(x)), float(y)) for x, y in zip(xs, ys))
+                for c in item.choices]
+        return one_hit(item, hits, "the equation through every printed point")
+    m = re.search(rf"vertex \(({N}), ({N})\)", stem)
+    all_distinct(item)
+    if m:
+        k = num(m.group(2))
+        # opens upward (vertex below the axis, two x-intercepts): f(1) > k
+        hits = [num(c) > k for c in item.choices]
+        return one_hit(item, hits, "a value above the vertex", f"; k = {k}")
+    zs = [num(g) for g in re.findall(rf"\(({N}), 0\)", stem)]
+    S_ = sum(zs)
+    hits = []
+    for c in item.choices:
+        a = num(c) / (1 - S_)
+        hits.append(a.denominator == 1 and a >= 2)
+    return one_hit(item, hits, "a + b for an integer a above 1", f"; zeros {zs}")
+
+
+def check_exp_constants(item) -> str:
+    p_ = re.search(rf"\^\(\(({N})/({N})\)t\)", item.stem)
+    if p_ is None:
+        raise Unreadable("no printed exponent")
+    frac = num(p_.group(1)) / num(p_.group(2))
+    all_distinct(item)
+    hits = [frac * num(c) / 12 == 1 for c in item.choices]
+    return one_hit(item, hits, "the months for one step of the exponent")
+
+
+def _roman_parts(stem: str) -> tuple:
+    m = re.search(r"I\. (.+?) II\. (.+)$", stem)
+    if m is None:
+        raise Unreadable("no I and II equations")
+    return m.group(1).strip(), m.group(2).strip()
+
+
+def _roman_hit(item, has) -> str:
+    want = {(True, False): "I only", (False, True): "II only", (True, True): "I and II",
+            (False, False): "Neither I nor II"}[has]
+    return one_hit(item, [c.strip() == want for c in item.choices],
+                   "the Roman-numeral answer the equations support", f"; {want}")
+
+
+def check_exp_roman(item) -> str:
+    stem = item.stem
+    one, two = _roman_parts(stem)
+    if "minimum value at" in stem:
+        c = stem_num(stem, rf"minimum value at ({N})\?")
+        xs = [i / 20 for i in range(-400, 401)]
+        has = []
+        for eq in (one, two):
+            f = fn_of(eq)
+            vals = [f(x) for x in xs]
+            i = min(range(len(vals)), key=vals.__getitem__)
+            has.append(0 < i < len(vals) - 1 and near(vals[i], c, 1e-6))
+        return _roman_hit(item, tuple(has))
+    if "maximum value" in stem:
+        xs = [i / 10 for i in range(0, 600)]
+        has = []
+        for eq in (one, two):
+            f = fn_of(eq)
+            vals = [f(x) for x in xs]
+            i = max(range(len(vals)), key=vals.__getitem__)
+            shown = numbers_in(eq.split("=", 1)[1])
+            has.append(i < len(vals) - 1 and any(near(v, vals[i], 1e-9) for v in shown))
+        return _roman_hit(item, tuple(has))
+    B = stem_num(stem, rf"f\(x\) = a\(({N})\^x")
+    has = []
+    for a_, b_ in ((2, 3), (3, 5)):
+        f = lambda x: a_ * (float(B) ** x + float(B) ** b_)
+        row = []
+        for eq in (one, two):
+            body = eq.split("=", 1)[1]
+            letter = re.findall(r"\b([km])\b", body)[0]
+            sub = lambda L: re.sub(rf"\b{letter}\b", f"({L})", re.sub(r"\ba\b", str(a_),
+                                                                      body))
+            f0, f1 = value_at(sub(0), 1.0), value_at(sub(1), 1.0)
+            L = (f(1.0) - f0) / (f1 - f0)
+            if not near(value_at(sub(L), 2.0), f(2.0), 1e-9):
+                raise AssertionError(f"{eq!r} is not equivalent to f")
+            row.append(near(f(0.0), L, 1e-9) or near(f(0.0), a_, 1e-9))
+        has.append(tuple(row))
+    if has[0] != has[1]:
+        raise Unreadable("whether a form shows the intercept depends on a and b")
+    return _roman_hit(item, has[0])
+
+
+def check_radical_must(item) -> str:
+    stem = item.stem
+    p_ = stem_num(stem, rf"point \(({N}), 0\)")
+    m = re.search(rf"f\(({N})\) ([<>]) 0", stem)
+    neg = m.group(2) == "<"
+    b = -p_
+    samples = [-0.5, -2, -7, -30] if neg else [0.5, 2, 7, 30]
+
+    def holds(c, a):
+        t = c.strip()
+        mm = re.match(rf"f\(0\) = ({N})$", t)
+        if mm:
+            return near(a * math.sqrt(float(b)), float(num(mm.group(1))))
+        return {"a < b": a < b, "a > b": a > b, "a > 0": a > 0, "a < 0": a < 0,
+                "b < 0": b < 0}[t]
+    hits = [all(holds(c, a) for a in samples) for c in item.choices]
+    return one_hit(item, hits, "the statement every allowed a satisfies")
+
+
+def check_shift_rule(item) -> str:
+    stem = item.stem
+    if "x-intercepts at (a, 0)" in stem:
+        zs = _zeros_of(stem.split("Function g")[0])
+        s_ = stem_num(stem, rf"f\(x − ({N})\)")
+        all_distinct(item)
+        return one_hit(item, [num(c) == sum(z + s_ for z in zs) for c in item.choices],
+                       "the sum of the shifted zeros")
+    if "reach its minimum" in stem:
+        body = re.match(r"f\(x\) = (.+?) The function g", stem).group(1)
+        s_ = float(stem_num(stem, rf"f\(x \+ ({N})\)"))
+        f = fn_of(body)
+        xs = [i / 20 for i in range(-800, 801)]
+        best = min(xs, key=lambda x: f(x + s_))
+        all_distinct(item)
+        return one_hit(item, [abs(float(num(c)) - best) < 0.02 for c in item.choices],
+                       "where the shifted quadratic is least", f"; {best:.2f}")
+    k = float(stem_num(stem, rf"f\(x\) \+ ({N}) is shown"))
+    pts = Figure(item.figure).points()
+    hits = []
+    for c in item.choices:
+        f = fn_of(c)
+        hits.append(max(abs(f(x) + k - y) for x, y in pts) < 0.1)
+    return one_hit(item, hits, "the equation whose shift is the drawn curve")
+
+
+# ------------------------------------------------ wave m2: alts and medium
+
+def check_build_square_alt1(item) -> str:
+    """The only number printed is the perimeter difference; the side grows by a quarter."""
+    nums = numbers_in(item.stem)
+    if len(nums) != 1:
+        raise Unreadable(f"expected one printed number, found {nums}")
+    d = float(nums[0])
+    hits = [all(near(value_at(c, x), (x + d / 4) ** 2) for x in (1.0, 2.0, 5.0))
+            for c in item.choices]
+    return one_hit(item, hits, "the area of a side grown by a quarter of the perimeter")
+
+
+def check_graph_read_alt1(item) -> str:
+    """An interval that lies wholly left of the DRAWN peak."""
+    fig = Figure(item.figure)
+    top = fig.peak()[0]
+    hits = []
+    for c in item.choices:
+        m = re.match(rf"From x = ({N}) to x = ({N})$", c.strip())
+        if m is None:
+            raise Unreadable(f"{c!r} is not an interval")
+        lo, hi = float(num(m.group(1))), float(num(m.group(2)))
+        hits.append(lo >= 0 and hi <= top + 0.05)
+    return one_hit(item, hits, "an interval left of the drawn peak",
+                   f"; the peak is at x = {top:.2f}")
+
+
+_UNITS = {("year", "month"): 12, ("day", "hour"): 24, ("hour", "minute"): 60,
+          ("week", "day"): 7}
+
+
+def check_exp_constants_alt1(item) -> str:
+    """n short units is the time for the exponent (p/q)t to rise by 1."""
+    stem = item.stem
+    p_ = re.search(rf"\^\(\(({N})/({N})\)t\)", stem)
+    long_ = re.search(r"\bt (year|day|hour|week)s\b", stem)
+    short = re.search(r"every n (month|hour|minute|day)s\b", stem)
+    if p_ is None or long_ is None or short is None:
+        raise Unreadable("no printed exponent or time units")
+    U = _UNITS.get((long_.group(1), short.group(1)))
+    if U is None:
+        raise Unreadable(f"no conversion from {long_.group(1)}s to {short.group(1)}s")
+    frac = num(p_.group(1)) / num(p_.group(2))
+    all_distinct(item)
+    hits = [frac * num(c) / U == 1 for c in item.choices]
+    return one_hit(item, hits, "the short units for one step of the exponent",
+                   f"; {U} {short.group(1)}s to a {long_.group(1)}")
+
+
+def check_interpret_initial_alt1(item) -> str:
+    """Exactly one sentence names the value at the start, and nothing else."""
+    y0 = re.search(r"(?:in|since|began in) (\d{4})", item.stem)
+    y0 = y0.group(1) if y0 else None
+    hits = []
+    for c in item.choices:
+        low = c.strip().rstrip(".").lower()
+        if any(w in low for w in ("each", "percent", " after", "since", "lasted",
+                                  "existed", "number of weeks", "number of months",
+                                  "number of years")):
+            hits.append(False)
+            continue
+        hits.append(" when " in low or (y0 is not None and low.endswith(f"in {y0}")))
+    return one_hit(item, hits, "the sentence naming the model's value at the start")
+
+
+def check_evaluate_med1(item) -> str:
+    """The printed polynomial at the printed input."""
+    m = re.search(r"([a-z])\(x\) = (.+?)(?:\. What|, what| What)", item.stem)
+    if m is None:
+        raise Unreadable("no printed rule")
+    name, body = m.group(1), m.group(2).strip()
+    at = re.search(rf"{name}\(({N})\)\?", item.stem) or re.search(rf"x = ({N})\?",
+                                                                  item.stem)
+    if at is None:
+        raise Unreadable("the stem names no input")
+    x0 = float(num(at.group(1)))
+    want = value_at(body, x0)
+    all_distinct(item)
+    hits = [near(num(c), want, 1e-9) for c in item.choices]
+    return one_hit(item, hits, "the printed rule at the printed input",
+                   f"; {name}({x0:g}) = {want:g}")
+
+
+def check_interpret_value_med1(item) -> str:
+    """A rising model's value names the year y0 + t; a decay's names what remains."""
+    stem = item.stem
+    m = re.search(rf"[a-zA-Z]\(({N})\) (?:is approximately equal to|=) ({N})", stem)
+    if m is None:
+        raise Unreadable("the stem states no function value")
+    t, v = num(m.group(1)), num(m.group(2))
+    hits = []
+    if "half-life" in stem or "to half its" in stem:
+        for c in item.choices:
+            mm = re.match(rf"^Approximately ({N}) .+ remains .+ ({N}) (?:hours|days) "
+                          rf"after .+\.$", c.strip())
+            hits.append(bool(mm) and num(mm.group(1)) == v and num(mm.group(2)) == t)
+        return one_hit(item, hits, "the amount that remains at the input",
+                       f"; {v} left at {t}")
+    y0 = re.search(r"after (\d{4})", stem)
+    if y0 is None:
+        raise Unreadable("the stem prints no starting year")
+    year_t = int(y0.group(1)) + t
+    for c in item.choices:
+        low = c.strip()
+        bad = any(w in low for w in ("total", "times", "%"))
+        mm = re.match(rf"^The .+ in (\d{{4}}) is approximately ({N})\.$", low)
+        hits.append(not bad and bool(mm) and int(mm.group(1)) == year_t
+                    and num(mm.group(2)) == v)
+    return one_hit(item, hits, "the value in the year the input names",
+                   f"; {v} in {year_t}")
+
+
+def check_quad_feature_med1(item) -> str:
+    """The constant term is the height at t = 0: a height, not a speed, peak or time."""
+    hits = []
+    for c in item.choices:
+        low = c.lower()
+        hits.append("height" in low and "maximum" not in low and "speed" not in low
+                    and "seconds" not in low and "at the moment" in low)
+    return one_hit(item, hits, "the height at the moment the object starts")
+
+
+def check_exp_rate_med1(item) -> str:
+    """The base is 1 plus or minus the printed percent as a decimal."""
+    r = _percent(item.stem)
+    if "increases by" in item.stem:
+        want = 1 + r
+    elif "decreases by" in item.stem:
+        want = 1 - r
+    else:
+        raise Unreadable("the stem says neither increases nor decreases")
+    all_distinct(item)
+    hits = [num(c) == want for c in item.choices]
+    return one_hit(item, hits, "the factor the printed percent gives", f"; a = {want}")
+
+
 CHECKS = {
     "nlfunc.evaluate": check_evaluate,
     "nlfunc.exp_evaluate": check_evaluate,
@@ -1280,11 +2115,683 @@ CHECKS = {
     "nlfunc.quad_word": check_quad_word,
     "nlfunc.build_expression": check_build_expression,
     "nlfunc.factor_from_table": check_factor_from_table,
+    # wave m1
+    "nlfunc.exp_anchor_alt1": check_exp_anchor_alt1,
+    "nlfunc.exp_reach_alt1": check_exp_reach_alt1,
+    "nlfunc.interpret_rate_alt1": check_interpret_rate_alt1,
+    "nlfunc.graph_context_alt1": check_graph_context,
+    "nlfunc.graph_context_alt2": check_graph_context,
+    "nlfunc.interpret_value_alt1": check_interpret_value_alt1,
+    "nlfunc.exp_model_easy1": check_exp_model_easy1,
+    "nlfunc.exp_evaluate_easy1": check_exp_evaluate_easy1,
+    "nlfunc.evaluate_easy1": check_evaluate_easy1,
+    "nlfunc.evaluate_easy2": check_evaluate_easy2,
+    "nlfunc.quad_feature_easy1": check_quad_feature_easy1,
+    "nlfunc.quad_feature_easy2": check_quad_feature_easy2,
+    "nlfunc.y_intercept_easy1": check_y_intercept_easy1,
+    "nlfunc.exp_steps_easy1": check_exp_steps_easy1,
+    # wave m1: Bluebook kinds
+    "nlfunc.interpret_statement": check_interpret_statement,
+    "nlfunc.graph_meaning": check_graph_meaning,
+    "nlfunc.graph_read": check_graph_read,
+    "nlfunc.graph_values": check_graph_values,
+    "nlfunc.evaluate_easy3": check_evaluate,
+    "nlfunc.x_intercept_easy1": check_x_intercept_easy1,
+    "nlfunc.shift_graph": check_shift_graph,
+    "nlfunc.y_intercept_easy2": check_y_intercept_easy2,
+    "nlfunc.factor_from_zeros": check_factor_from_zeros,
+    "nlfunc.solve_quadratic": check_solve_quadratic,
+    "nlfunc.build_square": check_build_square,
+    "nlfunc.abs_solve": check_abs_solve,
+    "nlfunc.form_shows": check_form_shows,
+    "nlfunc.exp_doubling": check_exp_doubling,
+    "nlfunc.exp_fit": check_exp_fit,
+    "nlfunc.exp_model_alt1": check_exp_model_alt1,
+    "nlfunc.quad_constants": check_quad_constants,
+    "nlfunc.exp_constants": check_exp_constants,
+    "nlfunc.exp_roman": check_exp_roman,
+    "nlfunc.radical_must": check_radical_must,
+    "nlfunc.shift_rule": check_shift_rule,
+    # wave m2
+    "nlfunc.build_square_alt1": check_build_square_alt1,
+    "nlfunc.exp_model_alt1_alt1": check_exp_model_alt1,
+    "nlfunc.graph_read_alt1": check_graph_read_alt1,
+    "nlfunc.graph_values_alt1": check_graph_context,
+    "nlfunc.exp_constants_alt1": check_exp_constants_alt1,
+    "nlfunc.interpret_initial_alt1": check_interpret_initial_alt1,
+    "nlfunc.evaluate_med1": check_evaluate_med1,
+    "nlfunc.interpret_value_med1": check_interpret_value_med1,
+    "nlfunc.quad_feature_med1": check_quad_feature_med1,
+    "nlfunc.exp_rate_med1": check_exp_rate_med1,
+    # meeting 2026-12-07 task 5: corrected siblings, read by their parents' checks
+    "nlfunc.abs_solve_alt1": check_abs_solve,
+    "nlfunc.exp_evaluate_alt1": check_evaluate,
+    "nlfunc.exp_steps_alt1": check_exp_steps,
+    "nlfunc.graph_context_alt3": check_graph_context,
+    "nlfunc.graph_context_alt4": check_graph_context,
+    "nlfunc.graph_context_alt5": check_graph_context,
+    "nlfunc.solve_value_alt2": check_solve_value,
+    "nlfunc.exp_constants_alt2": check_exp_constants,
+    "nlfunc.x_intercept_easy1_alt1": check_x_intercept_easy1,
+    "nlfunc.interpret_initial_alt2": check_interpret_initial,
 }
+
+
+# ---- meeting 2026-12-07 task 3: scenario siblings (families/scenario.py)
+#
+# The situation comes from a scenario case, so the stem's first sentences are a case's own words: the readers
+# below find the printed percent, whether the sentence that carries it says the amount goes up or down, and the
+# starting amount among the numbers the situation prints, and decide every option from those alone.
+
+_UP = re.compile(r"\b(increas\w*|rais\w*|rises?|risen|rising|rose|grow\w*|grew|gains?|doubl\w*|"
+                 r"go(?:es|ing|ne)? up|went up|more|greater|higher|interest|earns?|adds?|added)\b", re.I)
+_DOWN = re.compile(r"\b(decreas\w*|declin\w*|fell|falls?|falling|drop\w*|los(?:e|es|ing)|lost|"
+                   r"go(?:es|ing|ne)? down|went down|less|fewer|lower\w*|shrink\w*|reduc\w*|cuts?)\b", re.I)
+_TIME_WORDS = ("year", "month", "week", "day", "hour", "minute")
+_FITS_IN = {("year", "month"): 12, ("week", "day"): 7, ("day", "hour"): 24, ("hour", "minute"): 60}
+
+
+def _sentences(stem: str) -> list:
+    return re.split(r"(?<=[.?])\s+(?=[A-Z0-9“])", stem)
+
+
+def _situation(stem: str, ask: str) -> str:
+    """The case's sentences: everything before the template's own question sentence."""
+    at = stem.find(ask)
+    if at < 0:
+        raise Unreadable(f"no {ask!r} in the stem")
+    return stem[:at]
+
+
+def _rate_sentence(text: str) -> tuple:
+    """(percent as a fraction, +1 up or -1 down, the period it applies to) from the sentence with a %."""
+    for s in _sentences(text):
+        m = re.search(rf"({N})%", s)
+        if not m:
+            continue
+        up, down = bool(_UP.search(s)), bool(_DOWN.search(s))
+        if up == down:
+            raise Unreadable(f"cannot tell whether {s!r} goes up or down")
+        after = re.findall(r"\b(" + "|".join(_TIME_WORDS) + r")s?\b", s[m.end():])
+        before = re.findall(r"\b(" + "|".join(_TIME_WORDS) + r")s?\b", s[:m.start()])
+        period = after[0] if after else (before[-1] if before else None)
+        return num(m.group(1)) / 100, (1 if up else -1), period
+    raise Unreadable("the situation prints no percent")
+
+
+def _amounts(text: str) -> list:
+    """The amounts a situation prints: every number but the percent and a bare year."""
+    out = []
+    for m in re.finditer(rf"\$?({N})(%?)", text):
+        if m.group(2):
+            continue
+        raw = m.group(1)
+        if re.fullmatch(r"(19|20)\d\d", raw):
+            continue
+        out.append(num(raw))
+    return out
+
+
+def _is_model(text: str, var: str, starts, factor, every=1) -> bool:
+    f = fn_of(text, var)
+    try:
+        v0, v1, v2 = f(0.0), f(float(every)), f(2.0 * every)
+    except Exception:                                           # noqa: BLE001
+        return False
+    return any(near(v0, float(s), 1e-9) and near(v1, float(s) * float(factor), 1e-9)
+               and near(v2, float(s) * float(factor) ** 2, 1e-9) for s in starts)
+
+
+def check_exp_rate_alt1(item) -> str:
+    stem = item.stem
+    if "must be true" in stem:
+        rising = bool(re.search(r"increases by a fixed percent", stem))
+        if not rising and "decreases by a fixed percent" not in stem:
+            raise Unreadable("the stem does not say which way the amount moves")
+        hits = [_interval_holds(c, rising) for c in item.choices]
+        return one_hit(item, hits, "the range of r that makes the model " + ("rise" if rising else "fall"))
+    if "What is the value of a?" in stem:
+        r, way, _ = _rate_sentence(_situation(stem, "The function f defined"))
+        want = 1 + way * r
+        all_distinct(item)
+        hits = [near(num(c), want, 1e-9) for c in item.choices]
+        return one_hit(item, hits, "the factor the printed percent multiplies by", f"; {want}")
+    m = re.search(rf"= ({N})\(({N})\)\^\(m/12\)", stem)
+    if m is None or "What is the value of p?" not in stem:
+        raise Unreadable("no printed months model")
+    base = num(m.group(2))
+    if "decreases by p%" in stem:
+        want = 100 * (1 - base)
+    elif "increases by p%" in stem:
+        want = 100 * (base - 1)
+    else:
+        raise Unreadable("the stem does not say which way p goes")
+    all_distinct(item)
+    hits = [near(num(c), want, 1e-9) for c in item.choices]
+    return one_hit(item, hits, "the percent a whole year (m = 12) changes the amount by", f"; {want}")
+
+
+def check_exp_model_alt2(item) -> str:
+    stem = item.stem
+    m = re.search(r"in terms of ([a-z]),", stem)
+    if m is None:
+        raise Unreadable("the stem names no input variable")
+    var = m.group(1)
+    text = _situation(stem, "Which equation gives y")
+    r, way, _ = _rate_sentence(text)
+    factor = 1 + way * r
+    starts = _amounts(text)
+    hits = [_is_model(c, var, starts, factor) for c in item.choices]
+    return one_hit(item, hits, "the model the printed situation describes", f"; factor {factor}")
+
+
+def check_exp_reach_alt2(item) -> str:
+    stem = item.stem
+    m = re.search(rf"Which equation can be used to find ([a-z]),.* to reach \$?({N})", stem)
+    if m is None:
+        raise Unreadable("no target in the stem")
+    var, b = m.group(1), num(m.group(2))
+    text = _situation(stem, "Which equation can be used")
+    r, way, _ = _rate_sentence(text)
+    if way < 0:
+        raise Unreadable("a reach question needs a growing amount")
+    starts = _amounts(text)
+    hits = []
+    for c in item.choices:
+        if c.count("=") != 1:
+            hits.append(False)
+            continue
+        lhs, rhs = c.split("=")
+        try:
+            left = num(lhs)
+        except Unreadable:
+            hits.append(False)
+            continue
+        hits.append(near(left, float(b), 1e-9) and _is_model(rhs, var, starts, 1 + r))
+    return one_hit(item, hits, "the equation whose solution is the time to reach the target",
+                   f"; {b} from {starts} at {1 + r}")
+
+
+def check_exp_period_alt1(item) -> str:
+    stem = item.stem
+    if "Which equation defines f?" in stem:
+        text = _situation(stem, "The function f gives")
+        r, way, period = _rate_sentence(text)
+        m = re.search(r"where x is the number of (\w+?)s? ", stem)
+        if m is None or (period, m.group(1)) not in _FITS_IN:
+            raise Unreadable("cannot tell how many of the counted units make one period")
+        k = _FITS_IN[(period, m.group(1))]
+        hits = [_is_model(c, "x", _amounts(text), 1 + way * r, k) for c in item.choices]
+        return one_hit(item, hits, "the model that applies the factor once per period",
+                       f"; {1 + way * r} every {k} {m.group(1)}s")
+    m = re.search(rf"f\(([a-z])\) = ({N})\(({N})\)\^\1 models", stem)
+    if m is None:
+        raise Unreadable("no printed model to rescale")
+    a, b = num(m.group(2)), num(m.group(3))
+    big = re.search(rf"where {m.group(1)} is the number of (\w+?)s? ", stem)
+    small = re.search(r"best models .+, where ([a-z]) is the number of (\w+?)s? ", stem)
+    if big is None or small is None or (big.group(1), small.group(2)) not in _FITS_IN:
+        raise Unreadable("cannot tell the two units of time")
+    k = _FITS_IN[(big.group(1), small.group(2))]
+    hits = [_is_model(c, small.group(1), [a], b, k) for c in item.choices]
+    return one_hit(item, hits, "the model that reaches one period at the new unit's count",
+                   f"; {b} every {k}")
+
+
+def check_interpret_value_alt2(item) -> str:
+    m = re.search(rf"“f\(({N})\) is approximately equal to ({N})”", item.stem)
+    if m is None:
+        raise Unreadable("the stem states no function value")
+    t, v = num(m.group(1)), num(m.group(2))
+    hits = []
+    for c in item.choices:
+        mm = re.match(rf"^({N}) \w+ .+?, .+ would be approximately ({N})\.$", c.strip())
+        hits.append(bool(mm) and "by a total" not in c and num(mm.group(1)) == t
+                    and num(mm.group(2)) == v)
+    return one_hit(item, hits, "the sentence that reads the value at the input", f"; f({t}) = {v}")
+
+
+def check_quad_feature_alt1(item) -> str:
+    stem = item.stem.replace(MINUS, "-")
+    if "What does the number" in stem:
+        rule = re.search(r"h\(t\) = (.+?) models", stem)
+        c0 = stem_num(stem, rf"What does the number ({N}) represent")
+        if rule is None or not near(value_at(rule.group(1), 0.0, "t"), float(c0)):
+            raise Unreadable("the asked number is not the printed constant term")
+        hits = [c.strip().startswith("The initial height") for c in item.choices]
+        return one_hit(item, hits, "the constant term is the starting height")
+    if "from which" in stem:
+        rule = re.search(r"h = (.+?) represents", stem)
+        if rule is None:
+            raise Unreadable("no printed height model")
+        c0 = value_at(rule.group(1), 0.0, "t")
+        all_distinct(item)
+        hits = [near(num(x), c0) for x in item.choices]
+        return one_hit(item, hits, "the constant term of the printed model", f"; it is {c0:g}")
+    if "y-intercept of the graph of this equation" in stem:
+        rule = re.search(r"y = (.+?) models", stem)
+        if rule is None:
+            raise Unreadable("no printed height model")
+        h0 = value_at(rule.group(1), 0.0)
+        hits = []
+        for c in item.choices:
+            mm = re.match(rf"^The .+ was ({N}) (?:feet|foot|meters?) high at the moment of launch\.$",
+                          c.strip())
+            hits.append(bool(mm) and near(num(mm.group(1)), h0))
+        return one_hit(item, hits, "the model's height at x = 0", f"; {h0:g}")
+    if "vertex of the graph" in stem:
+        rule = re.search(r"h\(x\) = (.+?) gives", stem)
+        cap = stem_num(stem, rf"0 ≤ x ≤ ({N})")
+        if rule is None:
+            raise Unreadable("no printed height model")
+        _, top = _extreme(rule.group(1), 0.0, float(cap), True)
+        hits = []
+        for c in item.choices:
+            mm = re.match(rf"^The greatest height of .+ was ({N}) (?:feet|foot)\.$", c.strip())
+            hits.append(bool(mm) and near(num(mm.group(1)), top, 1e-6))
+        return one_hit(item, hits, "the greatest value the printed rule takes", f"; {top:g}")
+    if "positive x-intercept" in stem:
+        hits = [c.strip().startswith("The time at which") and c.strip().endswith(" lands")
+                for c in item.choices]
+        return one_hit(item, hits, "an x-intercept is where the height is zero")
+    raise Unreadable("not a frame this reader knows")
+
+
+CHECKS.update({
+    "nlfunc.exp_rate_alt1": check_exp_rate_alt1,
+    "nlfunc.exp_model_alt2": check_exp_model_alt2,
+    "nlfunc.exp_reach_alt2": check_exp_reach_alt2,
+    "nlfunc.exp_period_alt1": check_exp_period_alt1,
+    "nlfunc.interpret_value_alt2": check_interpret_value_alt2,
+    "nlfunc.quad_feature_alt1": check_quad_feature_alt1,
+    "nlfunc.graph_context_alt6": check_graph_context,
+})
+
+# ==== task 3 wave 2 readers, section W2 (lead writer: scenario2.py) BEGIN
+# (edit only inside your own section; re-read the file right before each edit)
+
+def _w2_interpret_rate(item) -> str:
+    """Only the percent, attached to the number of small units that make one unit of the input, is true."""
+    m = re.search(rf"f\(([a-z])\) = ({N})\(({N})\)\^\1 models .+, where \1 is the number of (\w+?)s? ", item.stem)
+    if m is None:
+        raise Unreadable("no printed model")
+    b, big = num(m.group(3)), m.group(4)
+    hits = []
+    for c in item.choices:
+        mm = re.match(rf"^An? (increase|decrease) of ({N})(%?) in .+ (?:each (\w+)|every ({N}) (\w+?)s)$",
+                      c.strip())
+        if mm is None:
+            raise Unreadable(f"{c!r} is not a change statement")
+        small = mm.group(4) or mm.group(6)
+        n = 1 if mm.group(4) else num(mm.group(5))
+        if (big, small) not in _FITS_IN:
+            raise Unreadable(f"cannot convert {small} to {big}")
+        k = _FITS_IN[(big, small)]
+        if not mm.group(3):
+            hits.append(False)           # a fixed amount each step is never an exponential's change
+            continue
+        sign = 1 if mm.group(1) == "increase" else -1
+        factor = float(b) ** (float(n) / k)
+        hits.append(near(factor, 1 + sign * float(num(mm.group(2))) / 100, 1e-9))
+    return one_hit(item, hits, "the percent that belongs to one unit of the input", f"; base {b} per {big}")
+
+
+def _w2_graph_meaning(item) -> str:
+    fig = Figure(item.figure)
+    if "x-intercept" in item.stem:
+        zero = max(x for x, y in fig.points() if y >= 0)
+        hits = []
+        for c in item.choices:
+            mm = re.search(rf" ({N}) seconds? after launch", c)
+            if mm is None:
+                raise Unreadable(f"{c!r} names no time")
+            hits.append(" lands " in c and abs(float(num(mm.group(1))) - zero) < 0.08)
+        return one_hit(item, hits, "the time the drawn height reaches zero", f"; the picture reaches 0 at {zero:.2f}")
+    drawn = fig.at_axis()
+    hits = []
+    for c in item.choices:
+        mm = re.match(rf"^The model estimates ({N}) for ", c.strip())
+        hits.append(bool(mm) and near(num(mm.group(1)), drawn, 1e-3) and not re.search(r"\d \w+ after ", c))
+    return one_hit(item, hits, "the drawn value where x = 0", f"; the picture reads {drawn:g}")
+
+
+CHECKS.update({
+    "nlfunc.interpret_rate_alt2": _w2_interpret_rate,
+    "nlfunc.graph_meaning_alt1": _w2_graph_meaning,
+})
+# ==== task 3 wave 2 readers, section W2 END
+
+
+# ==== task 3 wave 2 readers, section W2X (scenario2_exp.py) BEGIN
+# (edit only inside your own section; re-read the file right before each edit)
+#
+# families/scenario2_exp.py: exp_fit_alt1, interpret_initial_alt3, exp_steps_alt2. Every option is decided from
+# the printed page: a table's rows (to the rounding they are printed at), the values f(0) and f(n) a stem
+# states, a printed model, or a case's own percent sentence and starting amount (wave 1's readers above).
+
+def _w2x_places(text: str) -> int:
+    t = str(text).replace(",", "")
+    return len(t.split(".")[1]) if "." in t else 0
+
+
+def _w2x_through(text: str, var: str, points: list, tol: float) -> bool:
+    """The printed equation takes each (input, value) to within tol."""
+    for x, y in points:
+        got = defined_at(text, float(x), var)
+        if got is None or abs(got - float(y)) > tol:
+            return False
+    return True
+
+
+def _w2x_check_exp_fit(item) -> str:
+    stem = item.stem
+    if item.table:
+        var = item.table[0][0]
+        rows = [(num(x), num(y)) for x, y in item.table[1:]]
+        tol = 0.5 * 10.0 ** -max(_w2x_places(y) for _, y in item.table[1:]) + 1e-9
+        hits = [_w2x_through(c, var, rows, tol) for c in item.choices]
+        return one_hit(item, hits, "the model through every printed row, to its rounding", f"; rows {rows}")
+    m = re.search(rf"f\(0\) = ({N}) and f\((\d+)\) (=|is approximately) ({N})\. Which equation", stem)
+    v = re.search(r"where ([a-z]) is ", stem)
+    if m is None or v is None:
+        raise Unreadable("the stem states no start and later value")
+    a, n, later = num(m.group(1)), int(m.group(2)), num(m.group(4))
+    tol = (0.5 * 10.0 ** -_w2x_places(m.group(4)) if m.group(3) != "=" else 0.0) + 1e-6
+    hits = [_w2x_through(c, v.group(1), [(0, a), (n, later)], tol) for c in item.choices]
+    return one_hit(item, hits, "the model through f(0) and the later value", f"; f(0) = {a}, f({n}) ≈ {later}")
+
+
+def _w2x_check_interpret_initial(item) -> str:
+    stem = item.stem
+    m = re.search(rf"f\(([a-z])\) = ({N})\(({N})\)\^\1 (?:models|gives|estimates) (.+?), where \1 is (.+?)"
+                  rf"(?: and (?:0 ≤ )?\1 ≤ ({N}))?\. ", stem)
+    if m is None:
+        raise Unreadable("no printed model")
+    v, a, b = m.group(1), num(m.group(2)), num(m.group(3))
+    td = m.group(5).rstrip(",")
+    tm = re.fullmatch(r"the number of (\w+) after (.+)", td)
+    if tm is None:
+        raise Unreadable(f"the input is not counted from a stated moment: {td!r}")
+    rest = re.escape(tm.group(2))
+    at_start = rf"(?:in|at the time of|when) {rest}"         # the moment the input counts from: input 0
+
+    def f(t):
+        return a * b ** t
+
+    hits = []
+    if "y-intercept" in stem:
+        for c in item.choices:
+            c = c.strip()
+            at = re.fullmatch(rf"The model's estimate of .+ ({at_start}|({N}) \w+ after {rest}) is ({N})\.", c)
+            ext = re.fullmatch(rf"The model's (least|greatest) estimate of .+ for 0 ≤ x ≤ ({N}) is ({N})\.", c)
+            if at:                      # the value at one input, named in the situation's words
+                x = num(at.group(2)) if at.group(2) else 0
+                hits.append(abs(f(x) - num(at.group(3))) < Q(1, 2) and x == 0)
+            elif ext:                   # a true least or greatest value would also be a true statement: decide it
+                cap = num(ext.group(2))
+                pick_ = min if ext.group(1) == "least" else max
+                hits.append(abs(pick_(f(0), f(cap)) - num(ext.group(3))) < Q(1, 2))
+            else:
+                raise Unreadable(f"an option of no known shape: {c!r}")
+        return one_hit(item, hits, "the statement about the model's value at x = 0", f"; f(0) = {a}")
+    asked = stem_num(stem, rf"interpretation of (?:the number )?({N}) in this context")
+    if asked != a:
+        raise Unreadable("the asked number is not the printed coefficient")
+    for c in item.choices:
+        c = c.strip()
+        first = re.search(r"^The (increase|decrease) in .+ over the first \w+$", c)
+        pct = re.search(rf"^The percent (increase|decrease) in .+ (each \w+|every ({N}) \w+)$", c)
+        later = re.search(rf" ({N}) \w+ after {rest}$", c)
+        if first:                       # the change over the first period
+            hits.append(abs(f(1) - f(0)) == asked)
+        elif pct:                       # a percent change, per period or over a span
+            span = num(pct.group(3)) if pct.group(3) else 1
+            hits.append(100 * abs(b ** int(span) - 1) == asked)
+        elif c == td[:1].upper() + td[1:] or re.search(rf" {v} \w+ after {rest}$", c):
+            hits.append(False)          # the input itself, or the value at an unnamed input
+        elif later:                     # the value a stated number of periods in
+            hits.append(f(num(later.group(1))) == asked)
+        elif re.search(rf" {at_start}$", c):
+            hits.append(f(0) == asked)  # the value at the moment the input counts from
+        else:
+            raise Unreadable(f"an option of no known shape: {c!r}")
+    return one_hit(item, hits, "the statement the coefficient makes true (the value at 0)", f"; {a}")
+
+
+def _w2x_check_exp_steps(item) -> str:
+    stem = item.stem
+    if item.table:
+        var = item.table[0][0]
+        rows = [(int(num(x)), num(y)) for x, y in item.table[1:]]
+        (x1, y1), (_, y2), (_, y3) = rows
+        if y2 * y2 != y1 * y3:
+            raise Unreadable("the printed rows do not change by one factor")
+        step = y2 / y1
+        m = re.search(rf"would y be approximately ({N})\?", stem)
+        if m is None:
+            raise Unreadable("no printed target")
+        target, tol = num(m.group(1)), Q(1, 2 * 10 ** _w2x_places(m.group(1)))
+        reach = [x1 + k for k in range(60) if abs(y1 * step ** k - target) <= tol]
+        if len(reach) != 1:
+            raise Unreadable(f"{len(reach)} inputs give the printed target")
+        hits = []
+        for c in item.choices:
+            mm = re.fullmatch(rf"{var} = ({N})", c.strip())
+            if mm is None:
+                raise Unreadable(f"an option of no known shape: {c!r}")
+            hits.append(num(mm.group(1)) == reach[0])
+        return one_hit(item, hits, "the input at which the table's factor reaches the target", f"; {reach[0]}")
+    m = re.search(rf"What is the value of f\(({N})\)\?", stem)
+    if m is None:
+        raise Unreadable("no asked input")
+    n = int(num(m.group(1)))
+    text = _situation(stem, "Let f(")
+    r, way, _ = _rate_sentence(text)
+    wants = {s * (1 + way * r) ** n for s in _amounts(text)}
+    if item.fmt == "spr":
+        got = num(item.answer)
+        assert got in wants, f"the grid-in key {got} is not the start times the factor {n} times ({wants})"
+        return "the grid-in key is the printed start multiplied by the factor once per period"
+    all_distinct(item)
+    hits = [num(c) in wants for c in item.choices]
+    return one_hit(item, hits, "the printed start multiplied by the factor once per period", f"; {wants}")
+
+
+CHECKS.update({
+    "nlfunc.exp_fit_alt1": _w2x_check_exp_fit,
+    "nlfunc.interpret_initial_alt3": _w2x_check_interpret_initial,
+    "nlfunc.exp_steps_alt2": _w2x_check_exp_steps,
+})
+# ==== task 3 wave 2 readers, section W2X END
+
+
+# ==== task 3 wave 2 readers, section W2M (scenario2_motion.py) BEGIN
+# (edit only inside your own section; re-read the file right before each edit)
+
+_W2M_UNIT = r"(?:feet|foot)"
+
+
+def _w2m_vertex_time(item) -> str:
+    """nlfunc.vertex_value_alt1: the time the printed height model turns, found by search. The question must
+    ask for that time; in the standard-form frame the situation's two printed numbers must be the model's
+    value and slope at launch."""
+    stem = item.stem
+    m = re.search(r"h\(t\) = (.+?) models the height, in feet, of ", stem)
+    if m is not None:
+        body = m.group(1).replace("t", "x")
+        if not re.search(r"at what time t, in seconds after launch, does .+ reach the greatest height\?$", stem):
+            raise Unreadable("the question does not ask for the time of the greatest height")
+    else:
+        m = re.search(r"The equation y = (.+?) models the height y, in feet, of ", stem)
+        if m is None:
+            raise Unreadable("no printed height model")
+        body = m.group(1)
+        if not stem.endswith("at what value of x is the maximum of the graph?"):
+            raise Unreadable("the question does not ask where the maximum is")
+        f = fn_of(body)
+        start, slope = f(0.0), (f(1e-3) - f(-1e-3)) / 2e-3
+        said = _amounts(_situation(stem, "The equation y ="))
+        if not any(near(s, start) for s in said) or not any(near(s, slope, 1e-6) for s in said):
+            raise AssertionError(f"the situation does not print the model's launch height {start:g} and "
+                                 f"speed {slope:g}: {said}")
+    arg, top = _extreme(body, 0.0, 60.0, True)
+    all_distinct(item)
+    hits = [near(num(c), arg, 1e-6) for c in item.choices]
+    return one_hit(item, hits, "where the printed height model turns", f"; at {arg:g}, height {top:g}")
+
+
+def _w2m_fit_height(item) -> str:
+    """nlfunc.quad_fit_alt1: the parabola through the printed start with its vertex at the printed peak,
+    read at the printed later time. A grid-in's answer must be that number; an MCQ has it once, as the key."""
+    stem = item.stem
+    y0 = stem_num(stem, rf"an initial height of ({N}) {_W2M_UNIT} and that")
+    h = stem_num(stem, rf"that, ({N}) seconds? after launch, .+ reaches a maximum height")
+    k = stem_num(stem, rf"reaches a maximum height of ({N}) {_W2M_UNIT}\.")
+    t = stem_num(stem, rf"what is the height, in feet, of .+ ({N}) seconds? after launch\?$")
+    if h <= 0 or t <= h:
+        raise Unreadable("the asked time is not after the printed peak")
+    a = (y0 - k) / h ** 2
+    want = k + a * (t - h) ** 2
+    if item.fmt == "spr":
+        if num(item.answer) != want:
+            raise AssertionError(f"the grid-in answer {item.answer} is not the height at t = {t}, {want}")
+        return "the fitted parabola's value at the printed time (grid-in)"
+    all_distinct(item)
+    hits = [num(c) == want for c in item.choices]
+    return one_hit(item, hits, "the fitted parabola's value at the printed time", f"; a = {a}, height = {want}")
+
+
+CHECKS.update({
+    "nlfunc.vertex_value_alt1": _w2m_vertex_time,
+    "nlfunc.quad_fit_alt1": _w2m_fit_height,
+})
+# ==== task 3 wave 2 readers, section W2M END
+
+
+# ==== task 3 wave 3 readers, section W3B (scenario_w3.py) BEGIN
+# (edit only inside your own section; re-read the file right before each edit)
+
+def _w3b_exp_evaluate(item) -> str:
+    """nlfunc.exp_evaluate_easy1_alt1: the printed model at the input the question names, either as 'when t = n'
+    or as 'n years after X' where the model's t is 'the number of years after X'."""
+    stem = item.stem
+    m = re.search(rf"f\(([a-z])\) = ({N})\(({N})\)\^([a-z]) models ", stem)
+    if m is None or m.group(1) != m.group(4):
+        raise Unreadable("no printed model f(t) = a(b)^t")
+    var, a, b = m.group(1), num(m.group(2)), num(m.group(3))
+    ask = stem[stem.rfind("According to the model, what "):]
+    w = re.search(rf"when {var} = ({N})\?$", ask)
+    if w is not None:
+        n = num(w.group(1))
+    else:
+        w = re.search(rf"\b({N}) (\w+?)s? (after .+)\?$", ask)
+        if w is None:
+            raise Unreadable("the question names no input")
+        n = num(w.group(1))
+        if not re.search(rf"where {var} is the number of {w.group(2)}s {re.escape(w.group(3))}\.", stem):
+            raise Unreadable("the asked moment is not counted the way the model's input is")
+    if n.denominator != 1:
+        raise Unreadable("the input is not a whole number")
+    want = a * b ** int(n)
+    all_distinct(item)
+    hits = [num(c) == want for c in item.choices]
+    return one_hit(item, hits, "the printed model at the asked input", f"; {a}({b})^{n} = {want}")
+
+
+def _w3b_exp_anchor(item) -> str:
+    """nlfunc.exp_anchor_alt2: the one model that gives the printed value one period in and changes by the
+    printed percent each period."""
+    stem = item.stem
+    m = re.search(rf"A model predicts an? ({N})% (increase|decrease) each (\w+) in .+?, with a value of "
+                  rf"\$?({N})\b.*? one (\w+) ", stem)
+    if m is None or m.group(3) != m.group(5):
+        raise Unreadable("no printed percent per period and value one period in")
+    factor = 1 + (1 if m.group(2) == "increase" else -1) * num(m.group(1)) / 100
+    v = num(m.group(4))
+    t = re.search(r"in terms of ([a-z]), the number of (\w+?)s ", stem)
+    if t is None or t.group(2) != m.group(3):
+        raise Unreadable("the model's input does not count the printed period")
+    var = t.group(1)
+    hits = []
+    for c in item.choices:
+        f = fn_of(c.split("=", 1)[1], var)
+        try:
+            v0, v1, v2 = f(0.0), f(1.0), f(2.0)
+        except Exception:                                       # noqa: BLE001
+            hits.append(False)
+            continue
+        hits.append(bool(v0 != 0 and near(v1, float(v), 1e-9) and near(v1 / v0, float(factor), 1e-9)
+                         and near(v2 / v1, float(factor), 1e-9)))
+    return one_hit(item, hits, "the model through the printed value one period in",
+                   f"; {v} at {var} = 1, factor {factor}")
+
+
+def _w3b_y_intercept(item) -> str:
+    """nlfunc.y_intercept_easy2_alt2: a grid-in's answer is the printed coefficient (a^0 = 1 at x = 0); the
+    multiple-choice frame is the parent's, read by the parent's reader."""
+    if item.fmt != "spr":
+        return check_y_intercept_easy2(item)
+    m = re.search(rf"The equation y = ({N})\(a\)\^x, where a is a positive constant", item.stem)
+    if m is None or not item.stem.endswith("what is the value of y when x = 0?"):
+        raise Unreadable("no printed y = A(a)^x asked at x = 0")
+    want = num(m.group(1))
+    if num(item.answer) != want:
+        raise AssertionError(f"the grid-in answer {item.answer} is not the value at x = 0, {want}")
+    return "the printed coefficient, the value at x = 0 (grid-in)"
+
+
+def _w3b_build_expression(item) -> str:
+    """nlfunc.build_expression_alt1: the other factor of the printed area, or height × length × width with
+    the width the printed amount less than the length x."""
+    stem = item.stem
+    if "Which expression represents the length" in stem:
+        d = stem_num(stem, rf"the expression w\(w \+ ({N})\), where w is (?:its|the) width")
+        hits = [agree(c, f"w + {d}", variables=("w",)) for c in item.choices]
+        return one_hit(item, hits, "the other factor of the printed area")
+    h = stem_num(stem, rf"right rectangular prism with a (?:height|depth) of ({N}) ")
+    d = stem_num(stem, rf"is x \w+, which is ({N}) \w+ more than its width\.")
+    if not re.search(r"Which function V gives the volume, in cubic \w+, of .+ in terms of its length\?$", stem):
+        raise Unreadable("the question does not ask for the volume in terms of the length")
+    hits = [agree(c.split("=", 1)[1], f"{h}*x*(x - {d})") for c in item.choices]
+    return one_hit(item, hits, "height times length times width", f"; h = {h}, width x - {d}")
+
+
+CHECKS.update({
+    "nlfunc.exp_evaluate_easy1_alt1": _w3b_exp_evaluate,
+    "nlfunc.exp_anchor_alt2": _w3b_exp_anchor,
+    "nlfunc.y_intercept_easy2_alt2": _w3b_y_intercept,
+    "nlfunc.build_expression_alt1": _w3b_build_expression,
+})
+# ==== task 3 wave 3 readers, section W3B END
+
+
+# ==== task 5 second batch (families/fixes_t5.py)
+
+def check_y_intercept_easy2_alt3(item) -> str:
+    """The parent's reading, (0, f(0)) of the printed rule, and the key is not the one option whose number the
+    rule does not print: some wrong option is a number the student has to compute too. A negative coefficient
+    prints bare, as the SAT prints it."""
+    if item.fmt != "mcq":
+        raise Unreadable("the grid-in frame prints no options")
+    what = check_y_intercept_easy2(item)
+    if re.search(r"= \((?:−|-)\d+\)\(", item.stem):
+        raise AssertionError("the negative coefficient is printed in parentheses")
+    rule = re.search(r"f\(x\) = (.+?)\. What", item.stem).group(1)
+    shown = {v for t in re.findall(r"\d+", rule) for v in (num(t), -num(t))}
+    off = [i for i, c in enumerate(item.choices) if point_of(c)[1] not in shown]
+    if off == [keyed(item)]:
+        raise AssertionError("the key is the only option whose number the rule does not print")
+    return what + "; a wrong option is not printed in the rule either"
+
+
+CHECKS["nlfunc.y_intercept_easy2_alt3"] = check_y_intercept_easy2_alt3
+
 
 # Templates that only ever answer with a grid-in: there is no option set to
 # read back, and saying so is better than a silent pass.
-GRID_ONLY = ["nlfunc.abs_value", "nlfunc.exp_power_table", "nlfunc.zeros_constant"]
+GRID_ONLY = ["nlfunc.abs_value", "nlfunc.exp_power_table", "nlfunc.zeros_constant",
+             "nlfunc.factored_param", "nlfunc.y_intercept_easy2_alt1",
+             "nlfunc.solve_value_alt1"]
 
 
 # --------------------------------------------------- proving it can fail
@@ -1311,7 +2818,8 @@ def first(name, want=lambda it: True):
 def selftest() -> int:
     """A check nobody has seen fail is worth nothing.
 
-    Six faults, one of each kind the assertions are for: the same model
+    Six faults, one of each kind the assertions are for (wave m1 adds two
+    more, for its own readers): the same model
     written a second way, an equivalent rewriting of an exponential's base, the
     right answer under the wrong letter, a figure spliced in from another item,
     a distractor moved inside what the picture can resolve, and a sentence
@@ -1381,6 +2889,144 @@ def selftest() -> int:
     twin[other] = twin[other].replace("brachiopod", "coral")
     cases.append(("the key repeated under another species name",
                   broken(item, choices=twin), check_interpret_rate))
+
+    # 7. wave m1: the key's equation restated with the factor written as 1 + r
+    item = first("nlfunc.exp_reach_alt1")
+    i = keyed(item)
+    m = re.match(rf"\s*({N}) = ({N})\(({N})\)\^t\s*$", item.choices[i])
+    if m is None:
+        raise RuntimeError("could not rewrite the reach equation")
+    rate = num(m.group(3)) - 1
+    twin = list(item.choices)
+    twin[(i + 1) % 4] = f"{m.group(1)} = {m.group(2)}(1 + {float(rate):g})^t"
+    cases.append(("a second correct equation, the factor written as 1 + r",
+                  broken(item, choices=twin), check_exp_reach_alt1))
+
+    # 8. wave m1: a figure spliced in from another drawn y-intercept item
+    a = first("nlfunc.quad_feature_easy2")
+    other_fig = next(it.figure for it in
+                     (generate("nlfunc.quad_feature_easy2", s) for s in range(1, 600))
+                     if it.figure and Figure(it.figure).at_axis() !=
+                     Figure(a.figure).at_axis())
+    cases.append(("a drawn y-intercept figure spliced in from another item",
+                  broken(a, figure=other_fig), check_quad_feature_easy2))
+
+    # 9. wave m2: a second sentence that names the right year and value
+    item = first("nlfunc.interpret_value_med1", lambda it: "half" not in it.stem)
+    i = keyed(item)
+    twin = list(item.choices)
+    twin[(i + 1) % 4] = item.choices[i].replace("The estimated", "The predicted") \
+        .replace("The modeled", "The predicted")
+    cases.append(("a second sentence naming the right year and value",
+                  broken(item, choices=twin), check_interpret_value_med1))
+
+    # 10. wave m2: the period key under the wrong letter
+    item = first("nlfunc.exp_constants_alt1")
+    cases.append(("the period key under the wrong letter",
+                  broken(item, answer="ABCD"[(keyed(item) + 1) % 4]),
+                  check_exp_constants_alt1))
+
+    # 11. wave m2: a rising-interval figure spliced in from an item with a later peak
+    a = first("nlfunc.graph_read_alt1", lambda it: it.params["h"] == 1)
+    other_fig = next(it.figure for it in
+                     (generate("nlfunc.graph_read_alt1", s) for s in range(1, 600))
+                     if it.params["h"] == 2)
+    cases.append(("a drawn height with a later peak spliced in",
+                  broken(a, figure=other_fig), check_graph_read_alt1))
+
+    # 12. wave m2: a polynomial value under the wrong letter
+    item = first("nlfunc.evaluate_med1")
+    cases.append(("a polynomial value under the wrong letter",
+                  broken(item, answer="ABCD"[(keyed(item) + 3) % 4]),
+                  check_evaluate_med1))
+
+    # 13. task 3: a scenario model's key written a second way (the factor as a fraction)
+    item = first("nlfunc.exp_model_alt2")
+    i = keyed(item)
+    m = re.match(rf"\s*y = ({N})\(({N})\)\^([a-z])\s*$", item.choices[i])
+    if m is None:
+        raise RuntimeError("could not rewrite the scenario model")
+    b = num(m.group(2))
+    twin = list(item.choices)
+    twin[(i + 1) % 4] = f"y = {m.group(1)}({b.numerator}/{b.denominator})^{m.group(3)}"
+    cases.append(("a scenario model's key written a second time as a fraction",
+                  broken(item, choices=twin), check_exp_model_alt2))
+
+    # 14. task 3: a launched object's chart spliced in from a draw with another starting height
+    a = first("nlfunc.graph_context_alt6", lambda it: "moment of launch" in it.stem)
+    other_fig = next(it.figure for it in
+                     (generate("nlfunc.graph_context_alt6", s) for s in range(1, 600))
+                     if "moment of launch" in it.stem
+                     and abs(Figure(it.figure).at_axis() - Figure(a.figure).at_axis()) > 1)
+    cases.append(("a launch chart spliced in from another draw",
+                  broken(a, figure=other_fig), check_graph_context))
+
+    # 15. task 3: the scenario rate key under the wrong letter
+    item = first("nlfunc.exp_rate_alt1", lambda it: "value of a?" in it.stem)
+    cases.append(("a scenario growth factor under the wrong letter",
+                  broken(item, answer="ABCD"[(keyed(item) + 1) % 4]), check_exp_rate_alt1))
+
+    # ==== task 3 wave 2 selftest faults, section W2 BEGIN
+    # task 3 wave 2: the scaled-rate key restated for a single small unit in a second option
+    item = first("nlfunc.interpret_rate_alt2")
+    i = keyed(item)
+    twin = list(item.choices)
+    twin[(i + 1) % 4] = re.sub(r"every ([\d,]+) (\w+?)s$", r"each \2", item.choices[i])
+    twin[(i + 2) % 4] = item.choices[i]
+    cases.append(("the scaled-rate key printed twice",
+                  broken(item, choices=twin), _w2_interpret_rate))
+    # ==== task 3 wave 2 selftest faults, section W2 END
+    # ==== task 3 wave 2 selftest faults, section W2X BEGIN
+    # task 3 wave 2 (W2X): a scenario grid-in keyed with one of its own named wrong values (the decrease or
+    # increase applied only once); main() reads multiple-choice items only, so this is where the grid-in reader
+    # is seen to fail
+    w2x_item = None
+    for w2x_seed in range(600):
+        try:
+            w2x_it = generate("nlfunc.exp_steps_alt2", w2x_seed)
+        except ItemError:
+            continue
+        if w2x_it.fmt == "spr" and w2x_it.spr_mistakes:
+            w2x_item = w2x_it
+            break
+    if w2x_item is None:
+        raise RuntimeError("no usable nlfunc.exp_steps_alt2 grid-in to break")
+    cases.append(("a scenario grid-in keyed with a named wrong value",
+                  broken(w2x_item, answer=w2x_item.spr_mistakes[0].value.gridin()), _w2x_check_exp_steps))
+    # ==== task 3 wave 2 selftest faults, section W2X END
+    # ==== task 3 wave 2 selftest faults, section W2M BEGIN
+    # task 3 wave 2 (W2M): a launched object's grid-in answer replaced by the greatest height the stem prints
+    w2m_item = next(it for it in (generate("nlfunc.quad_fit_alt1", s) for s in range(200)) if it.fmt == "spr")
+    w2m_top = stem_num(w2m_item.stem, rf"maximum height of ({N}) (?:feet|foot)\.")
+    cases.append(("a launched object's grid-in answer replaced by its greatest height",
+                  broken(w2m_item, answer=str(w2m_top)), _w2m_fit_height))
+    # ==== task 3 wave 2 selftest faults, section W2M END
+    # ==== task 3 wave 3 selftest faults, section W3B BEGIN
+    # task 3 wave 3 (W3B): a box's volume key written a second time, multiplied out
+    w3b_item = first("nlfunc.build_expression_alt1", lambda it: "right rectangular prism" in it.stem)
+    w3b_h = stem_num(w3b_item.stem, rf"prism with a (?:height|depth) of ({N}) ")
+    w3b_d = stem_num(w3b_item.stem, rf"which is ({N}) \w+ more than its width")
+    w3b_twin = list(w3b_item.choices)
+    w3b_twin[(keyed(w3b_item) + 1) % 4] = f"V(x) = {w3b_h}x² {MINUS} {w3b_h * w3b_d}x"
+    cases.append(("a box's volume key written a second time, multiplied out",
+                  broken(w3b_item, choices=w3b_twin), _w3b_build_expression))
+    # task 3 wave 3 (W3B): a starting-value grid-in keyed with its named wrong value, a^0 = 1
+    w3b_spr = next(it for it in (generate("nlfunc.y_intercept_easy2_alt2", s) for s in range(200))
+                   if it.fmt == "spr")
+    cases.append(("a starting-value grid-in keyed with a^0 = 1",
+                  broken(w3b_spr, answer="1"), _w3b_y_intercept))
+    # ==== task 3 wave 3 selftest faults, section W3B END
+    # task 5 second batch: the y-intercept sibling with its computed slip swapped back for a printed number, as the
+    # parent offered, so the key is again the only option not printed in the rule
+    t5b_item = first("nlfunc.y_intercept_easy2_alt3")
+    t5b_ys = {point_of(c)[1] for c in t5b_item.choices}
+    t5b_base = next(v for v in (num(t) for t in re.findall(r"\((\d+)\)\^x", t5b_item.stem)))
+    t5b_twin = list(t5b_item.choices)
+    for t5b_i, t5b_c in enumerate(t5b_twin):
+        if t5b_i != keyed(t5b_item) and "multiplied the coefficient by the base" in t5b_item.reasons[t5b_i]:
+            t5b_twin[t5b_i] = f"(0, {t5b_base})" if t5b_base not in t5b_ys else f"(0, {-t5b_base})"
+    cases.append(("a y-intercept whose key is the only option not printed in the rule",
+                  broken(t5b_item, choices=t5b_twin), check_y_intercept_easy2_alt3))
 
     worst = 0
     for what, bad, checker in cases:

@@ -616,7 +616,7 @@ _add(_ctx(
 
 _add(_ctx(
     "blood",
-    "Human blood can be classified into four common blood types—A, B, AB, and O. It "
+    "Human blood can be classified into four common blood types: A, B, AB, and O. It "
     "is also characterized by the presence (+) or absence (−) of the rhesus factor. "
     "The table shows the distribution of blood type and rhesus factor for a group of "
     "people.",

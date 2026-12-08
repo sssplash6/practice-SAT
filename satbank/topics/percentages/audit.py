@@ -197,6 +197,36 @@ def pct_conclusion(p: dict):
             f"{who} {lo}.")
 
 
+def pct_conclusion_alt2(p: dict):
+    """The same comparison, in whichever of its two wordings the item printed."""
+    if p["form"] == 0:
+        return pct_conclusion(p)
+    who, name = p["who"], p["name"]
+    hi, lo = ((p["phr_a"], p["phr_b"]) if p["rate_a"] >= p["rate_b"]
+              else (p["phr_b"], p["phr_a"]))
+    if p["rate_a"] == p["rate_b"]:
+        raise AuditError("neither group prefers the choice more strongly")
+    return f"{name[0].upper() + name[1:]} did better among {who} {hi} than among {who} {lo}."
+
+
+# ------------------------------------------------- wave m1 new kinds
+
+def pct_result_of_increase(p: dict):
+    return solve_for(lambda x: x + x * p["p"] / 100.0, p["result"])
+
+
+def pct_growth_factor(p: dict):
+    v = 1.0
+    for one in p["pcts"]:
+        v = v + v * one / 100.0
+    return v
+
+
+def pct_cost_from_sale(p: dict):
+    sale = p["regular"] - p["regular"] * p["off"] / 100.0
+    return solve_for(lambda c: c + c * p["markup"] / 100.0, sale)
+
+
 AUDITS = {
     "pct_of": pct_of,
     "pct_find": pct_find,
@@ -216,4 +246,53 @@ AUDITS = {
     "pct_percent_table": pct_percent_table,
     "pct_series": pct_series,
     "pct_conclusion": pct_conclusion,
+    # wave m1 siblings: their params mean what the original's do, so the
+    # original's solver re-derives them
+    "pct_percent_table_alt1": pct_percent_table,
+    "pct_reverse_alt1": pct_reverse,
+    "pct_repeated_alt1": pct_repeated,
+    "pct_remainder_alt1": pct_remainder,
+    "pct_conclusion_alt1": pct_conclusion,
+    "pct_find_easy1": pct_find,
+    "pct_of_easy1": pct_of,
+    "pct_result_of_increase": pct_result_of_increase,
+    "pct_growth_factor": pct_growth_factor,
+    "pct_cost_from_sale": pct_cost_from_sale,
+    "pct_shift_easy1": pct_shift,
+    # meeting 2026-12-07 task 5: corrected siblings, same mathematics
+    "pct_find_alt1": pct_find,
+    "pct_find_easy1_alt1": pct_find,
+    "pct_of_easy1_alt1": pct_of,
+    "pct_result_of_increase_alt1": pct_result_of_increase,
+    "pct_chain_alt1": pct_chain,
+    "pct_two_step_alt1": pct_two_step,
+    "pct_repeated_alt2": pct_repeated,
+    "pct_repeated_alt3": pct_repeated,
+    "pct_remainder_alt2": pct_remainder,
+    # task 5: siblings that never print an unnamed filler (params as their parents')
+    "pct_change_alt1": pct_change,
+    "pct_of_alt1": pct_of,
+    "pct_shift_alt1": pct_shift,
+    "pct_table_alt1": pct_table,
+    "pct_remainder_alt3": pct_remainder,
+    "pct_percent_table_alt2": pct_percent_table,
+    "pct_percent_table_alt3": pct_percent_table,
+    "pct_series_alt1": pct_series,
+    "pct_conclusion_alt2": pct_conclusion_alt2,
+    # meeting 2026-12-07 task 3 group T8: a scenario sibling, the parent's mathematics
+    "pct_growth_factor_alt1": pct_growth_factor,
 }
+
+
+# task 3 wave 3, group W3d (families/scenario_w3.py): pct.reverse_alt2 carries the parent's params (pct_reverse
+# root-finds the start); the survey conclusion is decided from the two rates, never from the case
+def pct_conclusion_alt3(p: dict):
+    if p["rate_a"] == p["rate_b"]:
+        raise AuditError("neither group gave the answer more often")
+    hi, lo = ((p["way_a"], p["way_b"]) if p["rate_a"] > p["rate_b"] else (p["way_b"], p["way_a"]))
+    many = p["many"]
+    return f"{many[:1].upper() + many[1:]} who answered {hi} were more likely than {many} who answered {lo} to {p['to_say']}."
+
+
+AUDITS["pct_reverse_alt2"] = pct_reverse
+AUDITS["pct_conclusion_alt3"] = pct_conclusion_alt3

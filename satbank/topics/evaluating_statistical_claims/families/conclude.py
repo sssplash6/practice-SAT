@@ -237,14 +237,27 @@ def conclusion(rng: random.Random, seed: int, *, ctx=None, n=None, weeks=None,
     wrong = []
     for name in picked:
         c = claims[name]
+        if not at_random:
+            # two populations can lie beyond a sample that was not selected at
+            # random, so the name says which one this option reaches for
+            beyond = (f"generalized to {d[c['scope']]} from {d['unit']} not "
+                      f"selected at random, when the conclusion reaches only "
+                      f"the {d['unit']} in the study")
         wide = LEVEL[c["scope"]] > reach
         narrow = LEVEL[c["scope"]] < reach
         strong = c["strength"] == "cause" and not assignment
         weak = c["strength"] == "association" and assignment
         if strong and wide:
             why = f"read selection as assignment, and {beyond}"
+        elif strong and narrow:
+            why = ("read random selection as random assignment, and kept the "
+                   "conclusion inside the study although the units were selected "
+                   "at random from a whole group")
         elif strong:
             why = AS_ASSIGNED
+        elif weak and wide:
+            why = ("settled for an association although the units were randomly "
+                   f"assigned, and {beyond}")
         elif wide:
             why = beyond
         elif narrow and weak:

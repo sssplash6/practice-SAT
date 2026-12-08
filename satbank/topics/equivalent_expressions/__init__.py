@@ -19,6 +19,10 @@ from ...topic import Topic
 from .audit import AUDITS
 from .families import basics as B
 from .families import constants as C
+from .families import corrected as K
+from .families import corrected_factor as KF
+from .families import easy as EZ
+from .families import bluebook_kinds as BK
 from .families import factoring as F
 from .families import powers as W
 from .families import rational as R
@@ -49,6 +53,25 @@ TEMPLATES = {
     "eqx.divide_remainder": R.divide_remainder,
     "eqx.collect_coefficient": U.collect_coefficient,
     "eqx.distribute_coefficient": U.distribute_coefficient,
+    "eqx.monomial_power_easy1": EZ.monomial_product_easy,
+    "eqx.match_constant_easy1": EZ.match_constant_easy,
+    "eqx.radical_form_easy1": EZ.radical_form_easy,
+    # new kinds from the Bluebook practice tests (math wave m1, item C2)
+    "eqx.gcf_common": BK.gcf_common,
+    "eqx.gcf_constant": BK.gcf_constant,
+    "eqx.combine_like_easy1": BK.combine_like_easy,
+    "eqx.monomial_exponents": BK.monomial_exponents,
+    "eqx.factor_unknown": BK.factor_unknown,
+    "eqx.rational_rewrite": BK.rational_rewrite,
+    "eqx.square_plus": BK.square_plus,
+    "eqx.exponent_solve": BK.exponent_solve,
+    "eqx.growth_root": BK.growth_root,
+    "eqx.radical_rescale": BK.radical_rescale,
+    # corrected siblings that replace their parent in serving (meeting 2026-12-07, task 5)
+    "eqx.radical_form_easy1_alt1": K.radical_form_easy_alt1,
+    "eqx.growth_root_alt1": K.growth_root_alt1,
+    "eqx.match_constant_alt1": K.match_constant_alt1,
+    "eqx.factor_constant_alt1": KF.factor_constant_alt1,
 }
 
 TOPIC = Topic(

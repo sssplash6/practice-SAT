@@ -87,8 +87,9 @@ def freq_stat(rng: random.Random, seed: int, *, values=None, freqs=None, ask=Non
         key = E(clean(mu - med))
         below = [v for v in vals if v < med]
         cands = {
-            "row_above": Mis("read the row above the middle one as the mean",
-                             E(mu - below[-1]) if below else None),
+            "row_above": Mis(f"subtracted {num_str(below[-1])}, the value just below "
+                             f"the median, instead of the median itself"
+                             if below else "", E(mu - below[-1]) if below else None),
             "max_gap": Mis("compared the greatest value with the median instead of the "
                            "mean", E(max(vals) - med)),
             "mean_itself": Mis("reported the mean itself, not the amount by which it "
@@ -116,10 +117,16 @@ def freq_stat(rng: random.Random, seed: int, *, values=None, freqs=None, ask=Non
                         _safe_mode(data)),
             "mean": Mis("found the mean instead", E(mu)),
             "median": Mis("found the median instead", E(med)),
+            # named for the measure asked about (task 5 review): the range of the
+            # frequencies is a slip in a range question, not in a median one
             "freq_median": Mis("found the median of the frequencies instead of the "
-                               "values", E(median([q(f) for f in fs]))),
+                               + ("values" if ask == "median" else
+                                  f"{ask} of the values"),
+                               E(median([q(f) for f in fs]))),
             "freq_range": Mis("found the range of the frequencies instead of the "
-                              "values", E(spread([q(f) for f in fs]))),
+                              + ("values" if ask == "range" else
+                                 f"{ask} of the values"),
+                              E(spread([q(f) for f in fs]))),
             "total": Mis("reported the total of the values instead",
                          E(sum(data, F(0)))),
             "value_range": Mis("found the range of the values instead",
@@ -310,12 +317,11 @@ def freq_two_groups(rng: random.Random, seed: int, *, values=None, fa=None, fb=N
     key = (f"The mean of data set {an} is "
            f"{'greater' if greater else 'less'} than the mean of data set {bn}.")
     distractors = [
-        Mis("weighted the values the wrong way round: the frequencies say how many of "
-            "each value there are, not how large they are",
+        Mis(_backwards_why(vals, [int(f) for f in fa], [int(f) for f in fb], greater,
+                           an, bn),
             f"The mean of data set {an} is {'less' if greater else 'greater'} than the "
             f"mean of data set {bn}."),
-        Mis("saw the same values and the same set of frequencies in both columns and "
-            "concluded the means must match",
+        Mis(_equal_why([int(f) for f in fa], [int(f) for f in fb], who),
             f"The mean of data set {an} is equal to the mean of data set {bn}."),
         Mis("assumed a frequency table does not pin down a mean",
             "There is not enough information to compare the means of the data sets."),
@@ -329,6 +335,41 @@ def freq_two_groups(rng: random.Random, seed: int, *, values=None, fa=None, fb=N
     return Item("ovd.freq.compare_means", "comparing two frequency tables", "hard",
                 seed, stem, "mcq", E(0), letter, rationale, options, reasons,
                 list(options), table=table, params=P)
+
+
+def _backwards_why(vals, fa, fb, greater: bool, an: str, bn: str) -> str:
+    """The comparison that really points the wrong way in this table (meeting
+    2026-12-07, task 5): the counts, the totals or the greatest value's
+    frequency, whichever of them favours the data set whose mean is smaller."""
+    lo, hi = (bn, an) if greater else (an, bn)          # hi has the greater mean
+    fl, fh = (fb, fa) if greater else (fa, fb)
+    tl = sum(v * f for v, f in zip(vals, fl))
+    th = sum(v * f for v, f in zip(vals, fh))
+    if sum(fl) > sum(fh) and tl > th:
+        return (f"compared the totals instead of the means: data set {lo} has more "
+                f"values, so its total is larger even though its mean is smaller")
+    if sum(fl) > sum(fh):
+        return (f"compared how many values each data set has instead of their means: "
+                f"data set {lo} has more values")
+    top, low = vals.index(max(vals)), vals.index(min(vals))
+    if fl[top] > fh[top]:
+        return (f"looked only at the greatest value, {num_str(vals[top])}, which data "
+                f"set {lo} has more of, without weighing the rest of the table")
+    if fl[low] < fh[low]:
+        return (f"looked only at the least value, {num_str(vals[low])}, which data set "
+                f"{lo} has fewer of, without weighing the rest of the table")
+    return "found the two means but read the comparison the wrong way round"
+
+
+def _equal_why(fa, fb, who: str) -> str:
+    if sorted(fa) == sorted(fb):
+        return ("saw the same values and the same set of frequencies in both columns "
+                "and concluded the means must match")
+    if sum(fa) == sum(fb):
+        return (f"saw the same values and the same number of {who} in both data sets "
+                f"and concluded the means must match")
+    return ("saw the same values listed for both data sets and concluded the means "
+            "must match")
 
 
 # --------------------------------------------------------- FOUR TABLES
@@ -353,18 +394,26 @@ def _pick_skewed(rng, seed, lists, ask_phrase) -> Item:
         raise ItemError(f"{len(ok)} of the four data sets have a mean above the median")
     key_i = ok[0]
     why = {}
+    # one list at most is named for its tail, the most lopsided one, so no two
+    # options carry the same name (meeting 2026-12-07, task 5)
+    below = [i for i, lst in enumerate(shaped) if i != key_i and mean(lst) < median(lst)]
+    tail = max(below, key=lambda i: (median(shaped[i]) - mean(shaped[i]))
+               / (max(shaped[i]) - min(shaped[i]))) if below else None
     for i, lst in enumerate(shaped):
         if i == key_i:
             continue
         if len(set(lst)) == 1:
-            why[i] = ("every value is the same, so the mean and the median are the "
-                      "same number")
+            why[i] = ("missed that when every value is the same, the mean and the "
+                      "median are the same number, so neither is greater")
         elif mean(lst) == median(lst):
-            why[i] = ("the values are spaced evenly about their middle, so the mean "
-                      "and the median agree exactly")
+            why[i] = ("missed that values spaced evenly about their middle make the "
+                      "mean and the median equal")
+        elif i == tail and median(lst) - min(lst) > max(lst) - median(lst):
+            why[i] = ("read the tail the wrong way round: the low values here pull the "
+                      "mean below the median, not above it")
         else:
-            why[i] = ("the long tail runs to the left here, which pulls the mean below "
-                      "the middle value, not above it")
+            why[i] = ("judged the shape by eye without working out the mean, which "
+                      "here falls below the median")
     key = values_line(shaped[key_i])
     distractors = [Mis(why[i], values_line(lst)) for i, lst in enumerate(shaped)
                    if i != key_i]
@@ -384,6 +433,29 @@ def _pick_skewed(rng, seed, lists, ask_phrase) -> Item:
 def _table_text(values, freqs) -> str:
     return ", ".join(f"{num_str(q(v))} (frequency {int(f)})"
                      for v, f in zip(values, freqs))
+
+
+def _greatest_mean_why(vals, tables: dict) -> dict:
+    """Why a student picks each wrong list when asked for the greatest mean
+    (meeting 2026-12-07, task 5). A list that alone holds the most values is
+    what comparing sizes picks; otherwise each list is named for what it shows."""
+    counts = {k: sum(f) for k, f in tables.items()}
+    why = {}
+    for k in ("flat", "cup_a", "cup_b"):
+        mid = num_str(mean(expand(vals, tables[k])))
+        if all(counts[k] > c for o, c in counts.items() if o != k):
+            why[k] = ("picked the list with the most values in it, as if more values "
+                      "meant a greater mean")
+        elif k == "flat":
+            why[k] = (f"assumed giving every value the same frequency favors the large "
+                      f"values, but then the mean is just {mid}, the middle of the "
+                      f"values")
+        else:
+            f = tables[k]
+            why[k] = (f"saw the greatest value's large frequency, {f[-1]}, and missed "
+                      f"that the least value has the same frequency, which balances "
+                      f"the mean at {mid}")
+    return why
 
 
 def freq_choose(rng: random.Random, seed: int, *, ask=None, values=None, freqs=None,
@@ -448,15 +520,11 @@ def freq_choose(rng: random.Random, seed: int, *, ask=None, values=None, freqs=N
         if means[0] <= max(means[1:]):
             raise ItemError("the rising table does not have the greatest mean")
         key = _table_text(vals, rising)
-        distractors = [
-            Mis("every value occurs equally often, so its mean is the middle of the "
-                "values, not the greatest mean here", _table_text(vals, flat)),
-            Mis("gives the greatest value its largest frequency, but gives the least "
-                "value the same one, so its mean is still the middle value",
-                _table_text(vals, cup_a)),
-            Mis("holds the most values of any list, chosen by comparing totals rather "
-                "than means", _table_text(vals, cup_b)),
-        ]
+        tables = {"rising": rising, "flat": flat, "cup_a": cup_a, "cup_b": cup_b}
+        why = _greatest_mean_why(vals, tables)
+        distractors = [Mis(why["flat"], _table_text(vals, flat)),
+                       Mis(why["cup_a"], _table_text(vals, cup_a)),
+                       Mis(why["cup_b"], _table_text(vals, cup_b))]
         stem = (ask_phrase or "Each of the following lists the values in a data set "
                 "and their frequencies. Which data set has the greatest mean?")
         rationale = ("Only one list gives the larger values the larger frequencies; "

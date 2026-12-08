@@ -11,7 +11,7 @@ hole is structural, not a gap someone forgot to fill: an option that no code eve
 solves cannot be found wrong by any amount of solving the key.
 
 `option_check.py` closes it for this topic. It parses the four printed option
-strings — and, for the graph items, the drawn SVG — back into linear algebra,
+strings (and, for the graph items, the drawn SVG) back into linear algebra,
 decides each option's status from that algebra alone, and asserts that exactly
 one option has the property the stem asks for and that it is the keyed one.
 
@@ -31,7 +31,7 @@ PYTHONPATH=. python3 .../option_check.py --draws 2000 --template sys.solve_pair
 ## What it parses
 
 The reader is deliberately naive. It knows how an SAT page prints a linear
-equation and nothing else — no `Poly`, no `Exact`, no `kit.py`. `generate` is the
+equation and nothing else: no `Poly`, no `Exact`, no `kit.py`. `generate` is the
 only thing it imports from the engine, and only to obtain the finished item, in
 the state a student would receive it.
 
@@ -41,7 +41,7 @@ the state a student would receive it.
 | `eq1, eq2` (one option) | a two-row system |
 | `(−4, −8)` | an ordered pair of exact Fractions |
 | `(r, −8r/7 + 9/7)` | two affine functions of the named parameter |
-| `−11`, `2,300`, `9/7`, `3.5`, `(1/2)x` | a Fraction — the typeset minus, thousands separators and bracketed fractions are all handled |
+| `−11`, `2,300`, `9/7`, `3.5`, `(1/2)x` | a Fraction: the typeset minus, thousands separators and bracketed fractions are all handled |
 | the SVG of a coordinate grid | two lines as `(slope, intercept)` |
 
 The grid reader is the part worth stealing. It locates the origin from the two
@@ -53,8 +53,8 @@ options against each other.
 
 ## What it asserts
 
-Every check is the same shape — classify all four, demand exactly one hit, demand
-it is the keyed one — so a second correct answer fails as loudly as a wrong key.
+Every check is the same shape (classify all four, demand exactly one hit, demand
+it is the keyed one), so a second correct answer fails as loudly as a wrong key.
 
 | template | property, decided from the printed text |
 |---|---|
@@ -68,7 +68,7 @@ it is the keyed one — so a second correct answer fails as loudly as a wrong ke
 
 **One live defect.** `sys.pick_no_solution` draws its stem between "no solution"
 and "infinitely many solutions". In the second case the pool still offered the
-distractor whose second equation is the first multiplied by −1 — which has
+distractor whose second equation is the first multiplied by −1, which has
 infinitely many solutions too. Two correct answers:
 
 ```
@@ -81,8 +81,8 @@ Which of the following systems of linear equations in t and w has infinitely man
 
 The full gate passes this item. Coverage, transcript, acceptance, audit,
 structure, prose and capacity are all green on it, because every one of them
-stops at the key. The fix was a set of pool keys — `same_line`, `same_line_neg`,
-`same_multiple` — that may never be offered against an "infinitely many" stem.
+stops at the key. The fix was a set of pool keys (`same_line`, `same_line_neg`,
+`same_multiple`) that may never be offered against an "infinitely many" stem.
 
 **Three injected faults**, because a check nobody has seen fail is worth nothing.
 Rebuilding the option set above by hand, swapping a graph item's answer letter,
@@ -99,7 +99,7 @@ things are needed.
    determinants; "which expression is equivalent" becomes evaluation at several
    values; "which statement must be true" becomes the statement tested against
    the parameters. If the property cannot be decided from the printed option,
-   the option set cannot be checked this way — say so rather than skipping
+   the option set cannot be checked this way; say so rather than skipping
    quietly.
 
 2. **A reader that shares nothing with the renderer.** Parse the string, do not
@@ -114,8 +114,75 @@ things are needed.
    letter. Checking only the second is what the engine already does.
 
 Two further notes from doing it here. Assert over generated *draws*, not over the
-source items — the official option sets are the ones most likely to be right, and
+source items: the official option sets are the ones most likely to be right, and
 the defect above only appeared in a stem variant no source item uses. And where a
 figure carries part of the question, read the figure: recovering the drawn lines
 from the SVG is the only check in this topic that can catch a picture and an
 answer drifting apart, which is a failure mode `satbank check` has no way to see.
+
+## Wave m1 additions (Bluebook kinds)
+
+| template | read from the page |
+|---|---|
+| `sys.solve_arranged`, `sys.solve_eliminate` | the two printed equations in any layout and letters; a pair option against both, or the value asked for (`39x`, `b`) against every option |
+| `sys.graph_value` | the drawn lines from the SVG; the asked coordinate of their crossing |
+| `sys.graph_third_line` | the drawn lines from the SVG and the third equation from the sentence; zero or exactly one |
+| `sys.partner_equation` | the given equation, the options or statements I and II with brackets multiplied out, and the solution set the sentence names |
+| `sys.all_solutions_y` | `check_all_points`, unchanged |
+
+Each new check was seen to fail: moving the key letter one place (or the grid-in
+key up by one) is caught on 200 of 200 draws for every template above.
+
+`lines_from_svg` now snaps a read slope and intercept to the nearest fraction
+with denominator 12 or less. `figures.py` rounds pixel coordinates to two
+decimals, so a drawn slope of 3 read back as 3.0004 and `sys.graph_solution`
+showed 163 false defects in 600 draws; the items themselves were right.
+
+## Wave m2 additions (families/depth.py)
+
+| template | read from the page |
+|---|---|
+| `sys.graph_solution_med1` | `check_graph`, unchanged: the drawn lines from the SVG, their crossing (now between gridlines, so a fraction), and exactly one option naming it as a pair or as the system `y = ..., x = ...` |
+| `sys.model_relation_med1` | the two stated facts, read from the stem by the grammar below, against each option's two equations (brackets multiplied out): exactly one option states both facts |
+| `sys.model_total_value_med1` | the count and the total, read the same way; a score that subtracts gives the second rate a minus, and a total in dollars beside prices in cents is counted in cents |
+
+The two story checks read the stem by a small grammar the scenes keep to, and
+`check_relation_med` and `check_total_med` refuse (as Unreadable) a stem that
+breaks it, so a new scene that drifts fails loudly rather than passing quietly:
+
+* the unknowns are the two letters the options use, taken in the order the stem
+  first names them (a letter beside an apostrophe, as in "Paolo's", is not a
+  mention);
+* the multiplier is a word ("twice", "three times") or a numeral before
+  "times"; every other number is a numeral, and its role comes from the words
+  right after it: "7 years younger", "6 centimeters shorter", "9 fewer" and
+  "$13 less" mark a gap, "19 more" an offset or a difference, "60 cents" a
+  price, "$14.50" a total in dollars;
+* a score stem says "loses" or "minus" for the kind that takes points away.
+
+An option is right when its two equations are the two stated facts up to a
+nonzero multiple, in either order. That makes the check about the mathematics
+rather than the printing: `0.6x + 0.85y = 14.5` would count as right beside
+`60x + 85y = 1,450`, and `y = x − 3` would count as right beside `x − y = 3`,
+which is exactly the second correct answer this check exists to catch.
+
+Each new check was seen to fail on 200 of 200 draws per template, two ways:
+moving the key letter one place, and replacing a wrong option with the key
+system written another way (its equations swapped and one of them doubled, as
+`c + m = 172, 2(c) = 2(2m + 19)`; for the graph item, the key printed twice).
+
+`sys.relation_pair_easy1` and `_alt1` print numbers, not text: `assemble`
+refuses two equal options and the audit re-derives the key, so they need no
+reader here.
+
+## Task 5 siblings (meeting 2026-12-07)
+
+The corrected siblings in `families/corrected.py` that print text or points reuse
+the readers above: `sys.solve_pair_alt1` (`check_pair`), `sys.all_solutions_alt1`
+(`check_all_points`) and `sys.graph_value_alt1` (`check_graph_value`, off the
+SVG). `sys.count_intersections_alt1` prints the four words Zero, Exactly one,
+Exactly two and Infinitely many; `check_count` reads the two equations out of
+the sentence, decides the solution set by determinant, and asserts exactly one
+option says so and that it is the keyed one. All four were seen to fail when
+the key letter is moved one place (30 of 30 draws for the text and point kinds,
+every multiple-choice draw of the graph kind).

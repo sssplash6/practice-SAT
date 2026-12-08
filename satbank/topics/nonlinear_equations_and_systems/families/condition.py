@@ -48,12 +48,52 @@ WHY = {
 
 def _statement_item(template: str, skill: str, difficulty: str, seed: int,
                     stem: str, key_label: str, others: list, rng, rationale: str,
-                    params: dict, wrongs=None) -> Item:
-    pool = {k: Mis(WHY[k], label) for k, label in others}
+                    params: dict, wrongs=None, why=None) -> Item:
+    why = why or WHY
+    pool = {k: Mis(why[k], label) for k, label in others}
     ch, why, letter = text_choices(key_label, pick(pool, wrongs), rng, check=False)
     return Item(template, skill, difficulty, seed, sent(stem), "mcq", E(1), letter,
                 sent(rationale), ch, why, list(ch),
                 params=dict(params, options=list(ch)))
+
+
+# The name under a wrong count depends on the true count: "counted the two
+# square roots as one" is the slip only when there are two roots to count.
+TOO_MANY = ("counted more meeting points than a line and a parabola can have, "
+            "which is at most two")
+
+
+def _count_why(count, disc: str, square=None) -> dict:
+    """Names for the wrong counts of a quadratic whose discriminant prints as
+    `disc`; `square` is the number a bare square equals, for (x − h)² = k."""
+    if square is not None:
+        k = square
+        return {
+            0: (f"took a square equal to {k} to have no solutions" if count == 1 else
+                f"took the square root of {k} as impossible, as though {k} were "
+                f"negative"),
+            1: (f"kept only the positive square root of {k}, which gives one "
+                f"solution" if count == 2 else
+                f"took a square equal to the negative number {k} to have one "
+                "solution, as a square equal to 0 does"),
+            2: (f"counted the one solution twice, once for each sign of the square "
+                "root of 0" if count == 1 else
+                f"took the square root of {k} as though it were positive"),
+            "many": "read the equation as an identity, true for every value of x",
+        }
+    return {
+        0: ("took a discriminant of 0 to mean there are no real solutions"
+            if count == 1 else
+            f"read the sign of the discriminant, {disc}, the wrong way round"),
+        1: (f"counted the two square roots of the discriminant, {disc}, as a "
+            f"single solution" if count == 2 else
+            "took a negative discriminant to mean one solution, as a "
+            "discriminant of 0 does"),
+        2: ("counted the repeated root twice, as two different solutions"
+            if count == 1 else
+            f"treated the negative discriminant, {disc}, as positive"),
+        "many": "read the equation as an identity, true for every value of x",
+    }
 
 
 # --------------------------------------------- how many solutions an equation has
@@ -69,6 +109,7 @@ def count_real_solutions(rng: random.Random, seed: int, *, shape="standard", a=N
         equation = eq(left, num(k))
         count = 0 if k < 0 else (1 if k == 0 else 2)
         disc_text = f"a square equal to {num(k)}"
+        why = _count_why(count, "", square=num(k))
     else:
         a = Q(rng.choice([1, 2, 3, 4, 5, -1, -2, -3])) if a is None else q(a)
         b = Q(rng.randint(-20, 20)) if b is None else q(b)
@@ -79,6 +120,7 @@ def count_real_solutions(rng: random.Random, seed: int, *, shape="standard", a=N
         d = b * b - 4 * a * c
         count = 0 if d < 0 else (1 if d == 0 else 2)
         disc_text = f"a discriminant of {num(d)}"
+        why = _count_why(count, num(d))
     stem = displayed(equation,
                      "How many distinct real solutions "
                      + ("are there to the given equation?" if shape == "standard"
@@ -96,7 +138,7 @@ def count_real_solutions(rng: random.Random, seed: int, *, shape="standard", a=N
                      f"{'solution' if count == 1 else 'solutions'}.")
     return _statement_item("nleq.count_real_solutions", "counting real solutions",
                            difficulty, seed, stem, key_label, others, rng,
-                           rationale, P, wrongs)
+                           rationale, P, wrongs, why)
 
 
 # ------------------------------------------ how many solutions a system has
@@ -127,9 +169,14 @@ def count_system_solutions(rng: random.Random, seed: int, *, a=None, b=None, c=N
                      f"{poly((c - d, b - m, a))} = 0, whose discriminant is "
                      f"{num(disc)}, so the graphs share "
                      f"{['no points', 'exactly one point', 'exactly two points'][count]}.")
+    why = _count_why(count, num(disc))
+    why[0] = why[0] + ", so concluded that the graphs never meet"
+    why[4] = ("counted the x-value and the y-value of each of the two points as "
+              "separate solutions" if count == 2 else TOO_MANY)
+    why["more"] = TOO_MANY
     return _statement_item("nleq.count_system_solutions", "counting a system's "
                            "solutions", difficulty, seed, stem, key_label, others,
-                           rng, rationale, P, wrongs)
+                           rng, rationale, P, wrongs, why)
 
 
 # --------------------------------- a system written entirely in constants
@@ -183,9 +230,20 @@ def symbolic_intersections(rng: random.Random, seed: int, *, pair=None, sign=Non
                      f"positive the right-hand side is "
                      f"{'positive' if count == 2 else 'negative'}, so the graphs "
                      f"meet {'twice' if count == 2 else 'nowhere'}.")
+    shown = f"{a}x{sup(2)} = {_need_text(need_a, a, need_c, c)}"
+    why = {
+        0: (f"read the right side of {shown} as negative, so concluded that the "
+            "graphs never meet"),
+        1: (f"kept only the positive square root in {shown}, so counted one "
+            "intersection" if count == 2 else
+            f"took {shown} to have the single solution x = 0"),
+        2: (f"treated the right side of {shown} as positive, which would give two "
+            "solutions"),
+        "more": "did not see that a horizontal line meets a parabola at most twice",
+    }
     return _statement_item("nleq.symbolic_intersections", "counting intersections "
                            "from the signs", difficulty, seed, stem, key_label,
-                           others, rng, rationale, P, wrongs)
+                           others, rng, rationale, P, wrongs, why)
 
 
 def _need_text(na, a, nc, c) -> str:

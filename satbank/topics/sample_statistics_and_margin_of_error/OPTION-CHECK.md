@@ -89,7 +89,7 @@ endpoints would pass unnoticed, and fault 3 below proves it would not now.
 * **Check generated draws, not the source items.** The defect below lives in
   a scene configuration no official item uses. The eighteen official items
   are read too, at the end, by the same readers.
-* **Prove the check can fail.** `--selftest` runs twenty-one injected faults
+* **Prove the check can fail.** `--selftest` runs thirty-three injected faults (twenty-one for the original templates, twelve for the wave m1 siblings)
   and every one is caught. Each injection asserts that it actually changed
   something before it runs, so a splice that silently matched nothing fails
   as loudly as a reader that missed it.
@@ -172,3 +172,30 @@ sentence's wording**: the readers are literal about what they parse, and a
 reader that has stopped matching prints `0 defects` in exactly the same words
 as one that checked everything. Watch the item counts too — a template that
 started refusing every draw also prints zero.
+
+## The wave m1 siblings
+
+The twelve `_alt1` templates (2026-11-19) have readers of their own, written
+against the shape of the numbers rather than one scenario's phrasing: the
+grid-in siblings are re-derived from the two numbers their stems print, the
+scale siblings take the sample, the population and the count by order or by
+size as each family's docstring states, and the table siblings re-add the
+printed table exactly as the parents' readers do. The sentence siblings run
+the parents' readers over the scenes in `world_alt.py`. Twelve more injected
+faults prove each sibling's reader can fail.
+
+## Wave m2 (depth): five more readers
+
+`families/depth.py` added two medium kinds, a medium grid-in and two hard kinds, and each has a reader that works from the printed stem:
+
+* `sstat.interpret_mean_med1` reads the printed list of sample values, checks it against the sample size the stem states, averages it, and judges every sentence against mean plus or minus the margin. Sentences that do not name the population mean are about individuals, and nothing reports on those.
+* `sstat.count_interval` reads k and n and works out the percent. A sentence about a count is never supported, because the page gives no population size.
+* `sstat.count_interval_hard1` reads k, n and N, scales the interval and finds the one printed count inside it. It also checks that the counts print in ascending order.
+* `sstat.plausible_count_hard1` decides from the wording whether the variable counts the estimate's own group or the rest, using the negation ("not", "fail to") in the variable's definition against the negation in the estimate's sentence. It then turns the interval around and checks the ranges.
+* `sstat.margin_lower_grid_med1` recomputes N(e - m)/100 from the two printed percents and the one printed count.
+
+`_m2_faults` adds thirteen injected faults to `--selftest`, and every one is caught. Among them: the key moved to the individuals sentence, to the median-centred interval, to the complement interval or to a near-miss count; a sample value, the margin or the sample count changed in the stem; and the negation removed from the complement question.
+
+## Task 5 (meeting 2026-12-07): the corrected siblings
+
+`families/traps_alt.py` holds two corrected siblings that replace their parents in serving: `sstat.scale_group_alt2` (for both `sstat.scale_group_alt1` and `sstat.scale_group`, over both scene tables) and `sstat.poll_margin_alt1` (for `sstat.poll_margin`). They print their parents' stems, so the parents' readers read them unchanged (`read_scale_group_alt` reads both group tables: the percent before "percent", the number of groups last, one group size). `_task5_faults` adds four injected faults to `--selftest` (each sibling keyed to one of its own named distractors), and every one is caught. Over 1,000 draws each, both read clean.

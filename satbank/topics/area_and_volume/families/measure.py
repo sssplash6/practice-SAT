@@ -629,8 +629,10 @@ def inverse(rng: random.Random, seed: int, *, shape_key=None, measure=None,
                              if len(known) > 1 else None),
             "multiply_known": Mis("multiplied the known dimensions instead of dividing "
                                   f"the {measure_noun} by them", coeff if p == 1 else None),
-            "subtract_coef": Mis(f"subtracted the height from the {measure_noun}, "
-                                 "leaving π out of it",
+            # names the dimension really subtracted (a cone's radius, not its height)
+            "subtract_coef": Mis(f"subtracted the {shape.dim(next(iter(known))).label} "
+                                 f"from the {measure_noun}, leaving π out of it"
+                                 if known else "",
                                  attempt(lambda: E(total.coef) - first_known)
                                  if first_known is not None and not total.is_rational
                                  else None),

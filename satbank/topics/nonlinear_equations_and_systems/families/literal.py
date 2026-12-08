@@ -272,11 +272,13 @@ def _sum_pool(target, coef, divisor, extras, other, style) -> dict:
     pool = {
         "sign": Mis("moved the term across the equals sign without changing its sign",
                     eq(target, _sum_over(moved + list(extras), coef, style))),
-        "negate_all": Mis("negated every term on the far side instead of the one "
-                          "being moved",
+        "negate_all": Mis("negated the terms on the far side as well as the one "
+                          "being moved" if extras else
+                          "changed the sign of every term on the other side, as "
+                          "though moving them across the equals sign",
                           eq(target, _sum_over(_neg(moved) + _neg(extras), coef, style))),
-        "negate_all_sign": Mis("negated the far side and kept the moved term's sign "
-                               "as well",
+        "negate_all_sign": Mis("negated the terms on the far side instead of the "
+                               "one being moved",
                                eq(target, _sum_over(_neg(moved) + list(extras), coef,
                                                     style))),
         "reversed": Mis("subtracted the two sides in the wrong order",
@@ -646,9 +648,22 @@ def _factor_pool(target, k, left_text, left_terms, top, bottom, up, style,
         return eq(target, _quotient(sc, u, d, left_text, left_terms, style, dist,
                                     rank))
 
+    kk = abs(q(k))
+    dropped = ("" if kk == 1 else
+               f", and dropped the {num(kk)}" if kk.denominator == 1 else
+               f", and dropped the division by {num(kk.denominator)}"
+               if kk.numerator == 1 else f", and dropped the {num(kk)}")
+    a = abs(q(scale))
+    if a.numerator == 1:
+        wrong_way = f"multiplied by {num(a.denominator)} instead of dividing by it"
+    elif a.denominator == 1:
+        wrong_way = f"divided by {num(a)} instead of multiplying by it"
+    else:
+        wrong_way = f"multiplied by {num(1 / a)} where the answer needs {num(a)}"
     pool = {
-        "invert": Mis("turned the fraction upside down",
-                      shown(scale, good_down or ["1"], good_up)),
+        "invert": Mis("turned the fraction upside down" if a == 1 else
+                      "turned the letters of the fraction upside down but not the "
+                      "number", shown(scale, good_down or ["1"], good_up)),
         "full_invert": Mis("wrote the whole right-hand side upside down",
                            shown(1 / scale, good_down or ["1"], good_up)),
         "divide_instead": Mis("divided by the letter that was dividing the unknown "
@@ -658,8 +673,8 @@ def _factor_pool(target, k, left_text, left_terms, top, bottom, up, style,
                                    "unknown and then wrote the fraction upside down",
                                    shown(1 / scale, moved, stay)
                                    if moved and stay else None),
-        "denom_swap": Mis("left the squared side under the line instead of bringing "
-                          "it up",
+        "denom_swap": Mis(f"left {left_text} under the line instead of bringing it "
+                          "up",
                           shown(scale, [u for u in good_up if u != left_text] or ["1"],
                                 good_down + [left_text])
                           if len(good_up) > 1 else None),
@@ -668,13 +683,13 @@ def _factor_pool(target, k, left_text, left_terms, top, bottom, up, style,
                           shown(scale, [u for u in good_up if u != left_text]
                                 + good_down, [left_text])
                           if len(good_up) > 1 and good_down else None),
-        "keep_coef": Mis("kept the coefficient on the side it started on instead of "
-                         "moving it across",
+        "keep_coef": Mis(wrong_way,
                          shown(1 / scale, good_up, good_down) if abs(k) != 1 else None),
         "product_all": Mis("multiplied every letter together instead of dividing",
                            shown(abs(k) if abs(k) != 1 else 1, [left_text] + others,
                                  [])),
-        "sum_all": Mis("added the letters instead of multiplying them",
+        "sum_all": Mis("added every letter together instead of undoing the "
+                       "multiplication" + dropped,
                        eq(target, signed_terms([(1, left_text)] +
                                                [(1, s) for s in others], style))
                        if others else None),
@@ -684,7 +699,8 @@ def _factor_pool(target, k, left_text, left_terms, top, bottom, up, style,
                             [(1, left_text)] + [(1 / abs(k) if i == 0 else 1, s)
                                                 for i, s in enumerate(others)], style))
                         if others and abs(k) != 1 else None),
-        "difference": Mis("subtracted one letter from the other instead of dividing",
+        "difference": Mis(f"subtracted the other letters from {left_text} instead "
+                          "of undoing the multiplication" + dropped,
                           eq(target, signed_terms([(1, left_text)] +
                                                   [(-1, s) for s in others], style))
                           if others else None),
@@ -833,13 +849,14 @@ def _den_pool(target, left_terms, head, top_c, top_s, sigma, style, ratio, trail
     return {
         "invert": Mis("turned the fraction upside down at the last step",
                       eq(target, over(base, top_text))),
-        "split": Mis("divided each term on the left by the numerator separately, "
-                     "keeping the constant's sign",
+        "split": Mis(f"divided {left_plain} by {top_text} first, then moved "
+                     f"{num(head)} across without changing its sign, and never took "
+                     "the reciprocal",
                      eq(target, _glue([over(left_plain, top_text),
                                        mono(head, "", style=style)]))
                      if head else None),
-        "split_minus": Mis("divided each term on the left by the numerator and "
-                           "subtracted the constant as well",
+        "split_minus": Mis(f"divided {left_plain} by {top_text} before moving "
+                           f"{num(head)} across, and never took the reciprocal",
                            eq(target, _glue([over(left_plain, top_text),
                                              mono(-head, "", style=style)]))
                            if head else None),
@@ -911,15 +928,21 @@ def scale_relation(rng: random.Random, seed: int, *, a=None, b=None, c=None, g=N
                      "Which inequality is equivalent to the given inequality?")
     key = f"{signed_terms([(a / g, vx), (-b / g, vy)])} {op} {num(c / g)}"
     pool = {
-        "divide_each": Mis("divided each term by its own coefficient instead of by "
-                           "the factor all three share",
+        "divide_each": Mis(f"divided each letter term by its own coefficient "
+                           f"instead of dividing both by {num(g)}" if a == g else
+                           f"divided each letter term by its own coefficient and "
+                           f"the constant by {num(a)}, instead of dividing all three "
+                           f"by {num(g)}",
                            f"{signed_terms([(1, vx), (-1, vy)])} {op} {num(c / a)}"),
         "swap_coefs": Mis("divided correctly but then exchanged the two "
                           "coefficients",
                           f"{signed_terms([(b / g, vx), (-a / g, vy)])} {op} "
                           f"{num(c / g)}"),
-        "reverse_terms": Mis("wrote the two terms the other way round and divided "
-                             "the constant by the first coefficient",
+        "reverse_terms": Mis("reversed the subtraction on the left without "
+                             "negating the right side or flipping the inequality"
+                             + ("" if a == g else
+                                f", and divided {num(c)} by {num(a)} instead of "
+                                f"by {num(g)}"),
                              f"{signed_terms([(b / g, vy), (-a / g, vx)])} {op} "
                              f"{num(c / a)}"),
         "half_divide": Mis("divided the two coefficients but left the constant "

@@ -14,6 +14,8 @@ own pixel geometry rather than from any parameter the template held.
 
 from __future__ import annotations
 
+from ...plot import label_px, widen_left, y_title
+
 __all__ = ["plane_curve", "context_curve"]
 
 _CSS = (".ax{stroke:currentColor;stroke-width:1.4;fill:none}"
@@ -124,7 +126,7 @@ def plane_curve(branches, xmin, xmax, ymin, ymax, xstep=1, ystep=1,
 
 
 def context_curve(fnc, x0, x1, y0, y1, xlabel="", ylabel="", xstep=2, ystep=5,
-                  dots=(), width=380, height=260) -> str:
+                  dots=(), width=380, height=260, fit_title=False) -> str:
     """A labelled chart: a curve over a context's own axes, both starting at 0.
 
     Used where the horizontal axis counts something -- years after 2010,
@@ -148,10 +150,12 @@ def context_curve(fnc, x0, x1, y0, y1, xlabel="", ylabel="", xstep=2, ystep=5,
         if abs(x - x0) > 1e-9:
             out.append(f'<text class="lb" x="{X(x)}" y="{Y(y0) + 16}" '
                        f'text-anchor="middle">{_group(x)}</text>')
+    ylw = 0.0
     for y in _frange(y0, y1, ystep):
         out.append(f'<line class="gr" x1="{X(x0)}" y1="{Y(y)}" '
                    f'x2="{X(x1)}" y2="{Y(y)}"/>')
         if abs(y - y0) > 1e-9:
+            ylw = max(ylw, label_px(_group(y)))
             out.append(f'<text class="lb" x="{X(x0) - 7}" y="{Y(y) + 4}" '
                        f'text-anchor="end">{_group(y)}</text>')
     out.append(f'<line class="ax" x1="{X(x0)}" y1="{Y(y0)}" '
@@ -176,10 +180,16 @@ def context_curve(fnc, x0, x1, y0, y1, xlabel="", ylabel="", xstep=2, ystep=5,
     if xlabel:
         out.append(f'<text class="ti" x="{(left + width - right) / 2}" '
                    f'y="{height - 8}" text-anchor="middle">{xlabel}</text>')
+    grow = 0
     if ylabel:
         cy = (top + height - bottom) / 2
-        out.append(f'<text class="ti" x="13" y="{cy}" text-anchor="middle" '
-                   f'transform="rotate(-90 13 {cy})">{ylabel}</text>')
+        # a wide tick label ("1,250,000") pushes the title left of it (meeting 2026-12-07)
+        # opt in (fit_title): existing templates' figures stay byte-identical
+        tx, grow = y_title(X(x0) - 7 - ylw, 13) if fit_title else (13, 0)
+        tx = f"{round(tx, 2):g}"
+        out.append(f'<text class="ti" x="{tx}" y="{cy}" text-anchor="middle" '
+                   f'transform="rotate(-90 {tx} {cy})">{ylabel}</text>')
+    out[0] = widen_left(out[0], grow, width, height)
     out.append("</svg>")
     return "".join(out)
 

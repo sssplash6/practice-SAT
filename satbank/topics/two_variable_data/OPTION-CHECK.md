@@ -5,7 +5,7 @@ distractor is *also* right, and it never looks at the figure at all.
 
 The clearest way to see what that costs is `tvdata.best_model`, before it was
 guarded. The item prints a scatter of dots and four quadratics, and asks which
-one models the data. Its key fitted the dots. So did one of its distractors —
+one models the data. Its key fitted the dots. So did one of its distractors:
 `y = 2x² − 11x + 20` against `y = 2x² − 11x + 18`, on a chart whose gridlines are
 two apart, is two curves nobody could tell apart. Every check was green:
 `coverage`, `transcript`, `acceptance` and `audit` all only ever asked about the
@@ -51,7 +51,7 @@ All eighteen templates are covered. None is exempt.
 
 ## Reading the chart
 
-The reader imports `generate` and `ItemError` from the engine and nothing else —
+The reader imports `generate` and `ItemError` from the engine and nothing else:
 no template, no renderer, no solver, no chart code. It gets the finished item in
 the state a student receives it, and everything after that comes from the printed
 stem, the printed options and the SVG's own pixels.
@@ -60,7 +60,7 @@ stem, the printed options and the SVG's own pixels.
 `chart()` collects every `class="gr"` gridline and every `class="lb xl"` /
 `class="lb yl"` label, pairs each label with its own pixel position, and fits the
 pixels-to-data map through the outermost pair. It then checks that map against
-every label it was *not* fitted through, to a thousandth of the axis — which is
+every label it was *not* fitted through, to a thousandth of the axis, which is
 the width of the SVG's own two-decimal-place rounding. An axis that was
 mislabelled, or labelled unevenly, fails there and nowhere else in the engine.
 
@@ -77,7 +77,7 @@ From that map it recovers, all in data coordinates:
 **Every line of best fit is refitted from the dots.** A line-of-best-fit item is
 answerable only if the drawn scatter really has the drawn line as its
 least-squares line. So `regression()` refits the recovered dots by the normal
-equations — `m = (nΣxy − ΣxΣy) / (nΣx² − (Σx)²)` — and `agrees()` demands that the
+equations (`m = (nΣxy − ΣxΣy) / (nΣx² − (Σx)²)`), and `agrees()` demands that the
 refit and the drawn line be within a two-hundredth of the chart's height of each
 other at both ends of the data. That is a pixel. It is checked for
 `predict_from_line`, `fit_slope`, `fit_equation`, `residual`, `slope_scaled` and
@@ -92,7 +92,7 @@ is actually drawn, which is what a reader measuring rise over run has; for a
 plotted point the rule is half a gridline in x, which is the gap at which one dot
 is visibly on a gridline and the next visibly is not. The templates enforce the
 same rule themselves through `common.separated`, so this is the second of two
-independent statements of it — a template that quietly stopped calling it would
+independent statements of it: a template that quietly stopped calling it would
 still be caught here.
 
 ## What it asserts
@@ -106,7 +106,7 @@ value the picture shows, to within half a gridline.
 |---|---|
 | `point_read` | the plotted y at the x the stem names, with no other dot within half a gridline of it |
 | `predict_from_line` | the refitted line's value at the x the stem names |
-| `fit_slope` | the drawn line's slope |
+| `fit_slope` | the drawn line's slope; an option whose reason reads where the line meets the vertical axis must be that reading, to half a gridline, on a line drawn as far as that axis |
 | `fit_equation` | each printed equation re-parsed and scored against the refitted line over the data's x-range |
 | `residual` | the gap between the named dot and the drawn line |
 | `curve_read` | the drawn curve interpolated at the speed (or the two speeds) in the stem |
@@ -116,11 +116,11 @@ value the picture shows, to within half a gridline.
 | `slope_scaled` | the slope and the step the stem states, and that the drawn line has that slope |
 | `association` | the sign of the refitted slope, against all four sentences |
 | `interpret_slope` | the slope in the stem's own equation, against "each year" and "every 10 years" in all four |
-| `model_type` | constant amount against constant percentage, rising against falling, read out of the scenario |
+| `model_type` | constant amount against constant percentage, rising against falling, read out of the scenario; each wrong option's printed reason must name exactly the slip from the scene's shape to it (kind, direction or both) |
 | `graph_statement` | the four statements re-decided against the recovered vertices |
 | `best_model` | each printed quadratic re-parsed and evaluated at every recovered dot |
 | `growth_compare` | `aˣ` against the printed line, sampled, with a touch point not counted as a crossing |
-| `invest_compare` | the principal, rate and fee read out of the printed table |
+| `invest_compare` | the principal, rate and fee read out of the printed table; each wrong sentence's printed reason must lead to that sentence with the table's numbers (comparing the amounts invested gives "always more" only when A has more invested, and so on) |
 | `nonlinear_table` | the differences of each printed table's own y-values |
 
 ## Proving it can fail
@@ -140,8 +140,13 @@ items and all four are caught:
          caught: 2 of the four tables are nonlinear
 ```
 
+Wave m1b (2026-11-19) added two injections: a model_type item and an
+invest_compare item each with two wrong options' reasons swapped. Both are
+caught, and the two reason checks fail the pre-m1b labels in 400 of 400
+model_type draws and 366 of 400 invest_compare draws.
+
 The second is the one to keep. Nothing is wrong with that item's parameters, its
-key or its audit — only twelve pixels of the picture were moved, and the drift
+key or its audit; only twelve pixels of the picture were moved, and the drift
 between the figure and the answer is caught because the dots were refitted rather
 than trusted.
 
@@ -158,7 +163,7 @@ Six live defects, none of which any of the seven checks could see.
 2. **`ordinal(1)` printed "11st".** The suffix table was keyed by the whole
    number rather than by its last digit, so every stem saying "during the 1st
    growing season" was malformed. Found by the checker failing to parse its own
-   stem — and then visible on the page, which is where a reader would have met it.
+   stem, and then visible on the page, which is where a reader would have met it.
 3. **A point_read naming an x with three dots inside half a gridline of it.** The
    question "how many books were borrowed on the day with 82 visitors" is
    unanswerable when the chart is gridlined every ten and the dots are two apart.
@@ -172,7 +177,7 @@ Six live defects, none of which any of the seven checks could see.
    would print. Its x-values now sit on the gridlines.
 6. **A banker's-rounding disagreement.** `curve_read` rounded its key with
    Python's `round`, which rounds halves to even, while the audit rounded halves
-   away from zero. On an exact half the two disagreed — and the item that printed
+   away from zero. On an exact half the two disagreed, and the item that printed
    was the one whose page cannot produce its own key. Both now use
    `common.snap`, and a stem saying *closest*, *nearest*, *approximately* or
    *best estimate* refuses an exact half outright rather than picking a
@@ -188,7 +193,7 @@ every 10, and a June temperature of 250 °F.
 
 This topic drew its own charts rather than calling `plot.scatter`. The reason
 is worth keeping, because it is the requirement the promoted version had to
-meet — and it now lives in `satbank/plot.py` as `chart_scatter`,
+meet, and it now lives in `satbank/plot.py` as `chart_scatter`,
 `chart_series` and `chart_curve`, with `fmt_tick` and `ticks_between` beside
 them. `charts.py` is gone; the families import from `plot` directly.
 
@@ -196,7 +201,7 @@ them. `charts.py` is gone; the families import from `plot` directly.
 that illustrates and wrong for a chart that is *the question*: two draws of the
 same item can end up gridlined differently, so what a reader can resolve stops
 being something the template knows. And because the gridlines carry no printed
-labels of their own, there is nothing in the SVG to recover a scale from — the
+labels of their own, there is nothing in the SVG to recover a scale from: the
 picture cannot be read back, so nothing can check that it still agrees with the
 answer. That older `scatter` is untouched and still there for a chart that only
 illustrates.
@@ -229,13 +234,13 @@ showed them missing.
 `plot._nice`, the label formatter for the older charts, typesets its minus;
 `charts.fmt_tick` spelled the same sign with the keyboard hyphen. Two
 formatters in one module disagreeing about a sign is exactly what the bank
-spent a wave removing, so the promoted `fmt_tick` typesets it — which moved
+spent a wave removing, so the promoted `fmt_tick` typesets it, which moved
 **1,028 axis labels across 600 draws of the eighteen templates**, in
 `fit_slope`, `best_model`, `predict_from_line` and `fit_equation`.
 
-That is the whole of the change. Fingerprinting every field of every item —
-stem, options, latex, answer, rationale, reasons, table, params and the figure
-itself — over 600 draws of all eighteen templates gives the identical digest
+That is the whole of the change. Fingerprinting every field of every item
+(stem, options, latex, answer, rationale, reasons, table, params and the figure
+itself) over 600 draws of all eighteen templates gives the identical digest
 before and after once the minus is folded back, so nothing else moved by a
 byte.
 
@@ -245,3 +250,33 @@ just that fold turns `fit_slope` from 0 defects in 600 draws to **600**,
 `best_model` to 241 and `predict_from_line` to 53. A checker that had quietly
 stopped parsing these labels would look exactly like one that passed, so the
 difference had to be shown rather than assumed.
+
+## Math wave m2: the hard templates and the new sibling
+
+Seven templates were added in `families/m2.py`. Three reuse an older check
+because they print the same kind of option: `fit_equation_alt1_alt1` and
+`fit_equation_alt1_hard1` use `check_fit_equation` (refit the dots from the
+pixels; exactly one printed line is within a fifth of the data's span of it),
+`best_model_hard1` uses `check_best_model`, and `nonlinear_table_hard1` uses
+`check_nonlinear`, which already divides each change in y by the change in x,
+so it reads the unevenly spaced tables correctly. Three are new:
+
+| check | template | what it decides from the page |
+|---|---|---|
+| `check_fit_slope_hard` | `fit_slope_hard1` | the drawn slope times the step of x the stem names, nearest one option, options a gridline of rise apart over the drawn run times that step |
+| `check_interpret_units` | `interpret_slope_hard1` | the printed slope (checked against the drawn line) converted with the "hundreds" or "thousands" the stem names; exactly one sentence states that rate |
+| `check_shifted_fit` | `shifted_fit` | the drawn line moved the way the stem moves the points (add to y, stretch x, add to x, decades, a new starting year); exactly one option is that line, and undoing the move on each wrong option gives a line at least a gridline off the drawn one |
+
+Last run: 400 draws of each, 0 defects. `--prove` gained eight injections (a
+change keyed to the wrong option, two lines tilted off their dots, a units item
+with a second true sentence, a moved-line item keyed to the wrong line, a
+moved-line item with a wrong line a third of a gridline from the key, a
+sign-pattern quadratic keyed to the wrong model, an uneven-x table item with
+two nonlinear tables) and catches all eight.
+
+Review: the gridline half of `check_shifted_fit` was added after 132 of 1,000
+`shifted_fit` draws offered a wrong line that a reader could reach by misreading
+the drawn line by under a gridline (a new start year with a slope near 1 makes
+"add c" and "add the slope times c" nearly the same line). The generator now
+drops such a wrong line before choosing three, the same quarter-of-the-spread
+rule the equation items use, never under one gridline.

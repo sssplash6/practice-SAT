@@ -131,8 +131,12 @@ def graph_intercept(rng: random.Random, seed: int, *, shape=None, c=None, d=None
 
     key = point(0, y0)
     pool = {
-        "asymptote": ("read the horizontal line the curve approaches instead of the "
-                      "y-intercept", None if asym is None or asym == y0
+        "asymptote": (("assumed the curve passes through the origin"
+                       if shape == "exp_decay" else
+                       f"used the horizontal line the curve approaches, y = {num(asym)}, "
+                       f"instead of where it crosses the y-axis")
+                      if asym is not None else "",
+                      None if asym is None or asym == y0
                       else pair(point(0, asym), 0, asym)),
         "origin": ("assumed the curve passes through the origin",
                    None if y0 == 0 else pair(point(0, 0), 0, 0)),
@@ -215,7 +219,7 @@ def graph_context(rng: random.Random, seed: int, *, mode=None, ctx=None, a=None,
                             dots=[(0, a)])
         gridline = q(step)
         pool = {
-            "later": ("read the value a few years along instead of at the start",
+            "later": ("read the curve at x = 4, four years along, instead of at x = 0",
                       q(round(a * float(base) ** 4 / step) * step)),
             "scale": ("misread the vertical scale by a factor of ten", q(a) / 10),
             "origin": ("read the value where the axes meet", q(0)),
@@ -255,7 +259,8 @@ def graph_context(rng: random.Random, seed: int, *, mode=None, ctx=None, a=None,
         "height": ("gave the greatest value rather than the input at which it happens",
                    q(top)),
         "far_end": ("read the far end of the horizontal axis", q(xmax)),
-        "first_mark": ("read the first gridline instead of the peak", q(xstep) / 2),
+        "first_mark": (f"read halfway to the first gridline, {num(xstep)}, instead of "
+                       f"the peak", q(xstep) / 2),
         "half_top": ("halved the greatest value", q(top) / 2),
     }
     order = ["height", "far_end", "first_mark", "half_top"]
@@ -310,7 +315,7 @@ def graph_zeros(rng: random.Random, seed: int, *, a=None, c=None, base=None,
         elif n_ == 2:
             why_ = "counted a second crossing that an exponential curve cannot have"
         else:
-            why_ = "counted the turning points of a polynomial, not of an exponential"
+            why_ = "counted the three constants a, b, and c as if each gave a zero"
         pool[WORDS[n_]] = (why_, pair(WORDS[n_], n_))
     order = [WORDS[n_] for n_ in (3, 2, 1, 0) if n_ != count]
     why = (f"The curve approaches the horizontal line y = {num(c)} and lies "
@@ -326,10 +331,18 @@ def graph_zeros(rng: random.Random, seed: int, *, a=None, c=None, base=None,
 # ------------------------------------------- matching an equation to a curve
 
 EQUATION = "Which of the following could be the equation of the graph shown in the xy-plane?"
+# free draws take the bank's own wording: P13 skips any draw whose stem is an
+# official item's exact stem, and EQUATION is College Board's
+EQUATION_BANK = [
+    "A polynomial function is graphed in the xy-plane, as shown. Which equation "
+    "could define this graph?",
+    "The curve shown in the xy-plane is the graph of a polynomial. Which of these "
+    "equations could the curve represent?",
+]
 
 
 def graph_equation(rng: random.Random, seed: int, *, r=None, p=None, lead=None,
-                   wrongs=None) -> object:
+                   wrongs=None, frame=None) -> object:
     """A quartic with one double zero; which factored equation is it?"""
     r = int(r if r is not None else rng.randint(2, 6))
     p = int(p if p is not None else rng.randint(2, 6))
@@ -376,6 +389,11 @@ def graph_equation(rng: random.Random, seed: int, *, r=None, p=None, lead=None,
            f"x = 0 and x = {num(r)}, so the factor (x + {num(p)}) is repeated.")
     P = {"kind": "nlf_graph_equation", "r": r, "p": p,
          "lead": [lead.numerator, lead.denominator]}
-    return text_item("nlfunc.graph_equation", "matching a polynomial to its graph",
-                     "medium", seed, EQUATION, key_text, sig(r, p, "second"),
-                     pick(pool, order, wrongs), rng, P, why, figure=fig)
+    it = text_item("nlfunc.graph_equation", "matching a polynomial to its graph",
+                   "medium", seed, EQUATION, key_text, sig(r, p, "second"),
+                   pick(pool, order, wrongs), rng, P, why, figure=fig)
+    # the wording is drawn last, so every seed keeps its figure, options and key
+    if frame not in (None, "official"):
+        raise ItemError("frame is None (bank wording) or 'official' (CB's stem)")
+    it.stem = EQUATION if frame == "official" else rng.choice(EQUATION_BANK)
+    return it

@@ -88,12 +88,14 @@ def solve_linear(rng: random.Random, seed: int, *, shape=None, var=None, op=None
             "reversed the inequality although both sides were divided by a "
             "positive number",
             rel(var, op if flipped else FLIP[op], num(x0))),
-        Mis("changed the sign of the boundary value when moving the constant "
-            "across", rel(var, key_op, num(-x0))),
-        Mis("changed the sign of the boundary value and did not reverse the "
-            "inequality" if flipped else
-            "changed the sign of the boundary value and reversed the "
-            "inequality", rel(var, op if flipped else FLIP[op], num(-x0))),
+        Mis("subtracted the two constants in the wrong order when gathering "
+            "them on one side", rel(var, key_op, num(-x0))),
+        Mis("subtracted the two constants in the wrong order and did not "
+            "reverse the inequality when dividing both sides by a negative "
+            "number" if flipped else
+            "subtracted the two constants in the wrong order and reversed the "
+            "inequality although both sides were divided by a positive number",
+            rel(var, op if flipped else FLIP[op], num(-x0))),
         Mis("included the boundary value, which a strict inequality leaves out"
             if key_op in STRICT else
             "left the boundary value out, although the inequality includes it",
@@ -204,8 +206,9 @@ def y_range_from_system(rng: random.Random, seed: int, *, m=None, c=None, n=None
             rel(v, ">", num(xb))),
         Mis(f"added the constant to the bound on {u} without multiplying by the "
             f"coefficient of {u}", rel(v, ">", num(xb + c))),
-        Mis(f"used the number the second inequality prints instead of the bound "
-            f"it gives for {u}", rel(v, ">", num(t - c))),
+        Mis(f"subtracted the constant, {num(c)}, from {num(t)}, the number the "
+            f"second inequality prints, instead of substituting the bound it "
+            f"gives for {u}", rel(v, ">", num(t - c))),
         Mis(f"multiplied the bound on {u} but left the constant out",
             rel(v, ">", num(m * xb))),
     ]

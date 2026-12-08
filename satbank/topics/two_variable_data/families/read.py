@@ -19,9 +19,10 @@ from fractions import Fraction as Q
 from ....exact import E
 from ....item import Item, ItemError, Mis, assemble_text, gridin_mistakes
 from ....plot import chart_curve, chart_scatter, chart_series
-from ..common import (ascending, assemble_num, cap_first, closest_guard, count_word,
-                      listing, num_str, ordinal, pick, plural, q, separated, snap,
-                      year_text)
+from ..common import (as_before, ascending, assemble_num, cap_first, closest_guard,
+                      count_word, extreme_why, guarded, interval_span, interval_why,
+                      listing, num_str, ordinal, pick, plural, point_why, q, separated,
+                      snap, spread, year_text)
 
 __all__ = ["point_read", "interval_change", "series_extreme", "curve_read",
            "rate_of_change"]
@@ -57,7 +58,7 @@ POINT_CTX = [
          ask="How many offspring did the {x}-pound gray wolf produce?",
          xlabel="Weight (pounds)", ylabel="Number of offspring",
          xstep=5, xlabel_every=2, ystep=1, ylabel_every=1,
-         x_lo=35, x_hi=70, y_lo=4, y_hi=9, spread=1),
+         x_lo=35, x_hi=70, y_lo=4, y_hi=9, spread=1, who="the {x}-pound wolf"),
     dict(intro="An orchard owner recorded the weight, in pounds, of all nectarines that "
                "grew on a dwarf nectarine tree during each growing season after the "
                "tree's transplantation. The scatterplot shows this weight, in pounds, "
@@ -67,21 +68,22 @@ POINT_CTX = [
          xlabel="Growing season after transplantation", ylabel="Weight of nectarines "
                                                                "(pounds)",
          xstep=1, xlabel_every=1, ystep=10, ylabel_every=1,
-         x_lo=1, x_hi=8, y_lo=1, y_hi=90, spread=10, consecutive=True),
+         x_lo=1, x_hi=8, y_lo=1, y_hi=90, spread=10, consecutive=True,
+         who="the {o} growing season"),
     dict(intro="The scatterplot shows the number of books borrowed from a library on "
                "each of {n} days, along with the number of visitors to the library that "
                "day.",
          ask="How many books were borrowed on the day with {x} visitors?",
          xlabel="Number of visitors", ylabel="Number of books borrowed",
          xstep=10, xlabel_every=2, ystep=5, ylabel_every=2,
-         x_lo=40, x_hi=140, y_lo=20, y_hi=95, spread=5),
+         x_lo=40, x_hi=140, y_lo=20, y_hi=95, spread=5, who="the day with {x} visitors"),
     dict(intro="A cyclist recorded the distance travelled, in kilometres, on each of {n} "
                "training rides, along with the time spent riding. The scatterplot shows "
                "the results.",
          ask="How far did the cyclist travel on the ride that lasted {x} minutes?",
          xlabel="Time (minutes)", ylabel="Distance (kilometres)",
          xstep=10, xlabel_every=2, ystep=2, ylabel_every=2,
-         x_lo=20, x_hi=110, y_lo=6, y_hi=38, spread=2),
+         x_lo=20, x_hi=110, y_lo=6, y_hi=38, spread=2, who="the {x}-minute ride"),
 ]
 
 
@@ -127,17 +129,26 @@ def point_read(rng: random.Random, seed: int, *, ctx=None, xs=None, ys=None,
         raise ItemError("too few other plotted values to offer as distractors")
     below = [v for v in others if v < key][-2:]
     above = [v for v in others if v > key][:2]
+
+    def who(x):
+        return d["who"].format(x=num_str(x), o=ordinal(int(x)))
+
+    def misread(v, extreme=None):
+        # each trap is the reading of another plotted point; the highest or
+        # lowest dot on the chart is named as that
+        if extreme is not None and (v > key if extreme == "highest" else v < key):
+            return f"read the {extreme} point on the chart instead of the one for {who(xs[j])}"
+        return point_why(xs, ys, j, v, who, by_x=d.get("consecutive", False))
+
     pool = {
-        "below": ("gave the reading of a point lower on the chart",
-                  E(below[-1]) if below else None),
-        "below2": ("gave the reading of a point further down the chart",
+        "below": (misread(below[-1]) if below else "", E(below[-1]) if below else None),
+        "below2": (misread(below[-2]) if len(below) > 1 else "",
                    E(below[-2]) if len(below) > 1 else None),
-        "above": ("gave the reading of a point higher on the chart",
-                  E(above[0]) if above else None),
-        "above2": ("gave the reading of a point further up the chart",
+        "above": (misread(above[0]) if above else "", E(above[0]) if above else None),
+        "above2": (misread(above[1]) if len(above) > 1 else "",
                    E(above[1]) if len(above) > 1 else None),
-        "largest": ("gave the greatest value on the chart", E(max(others))),
-        "smallest": ("gave the least value on the chart", E(min(others))),
+        "largest": (misread(max(others), "highest"), E(max(others))),
+        "smallest": (misread(min(others), "lowest"), E(min(others))),
         "x_value": ("gave the x-value the question supplies, not the reading",
                     E(q(xs[j])) if q(xs[j]) != key else None),
     }
@@ -184,7 +195,7 @@ CHANGE_CTX = [
          label="Between {a} and {b} minutes", direction="down", cooling=True,
          xlabel="Time since cup was removed from heat source (minutes)",
          ylabel="Temperature (°F)", kindly="scatter", gap=10, lo=70, hi=200,
-         xstep=2, xlabel_every=1, ystep=20, ylabel_every=1),
+         xstep=2, xlabel_every=1, ystep=20, ylabel_every=1, unit="°F"),
     dict(intro="The line graph shows the number of 3-D movies released each year from "
                "{first} to {last}.",
          ask="According to the line graph, between which two consecutive years was there "
@@ -199,7 +210,7 @@ CHANGE_CTX = [
          label="From x = {a} to x = {b}", direction="up",
          xlabel="Time (days since June 1)", ylabel="Temperature (°F)",
          kindly="scatter", gap=1, lo=55, hi=95, xstep=1, xlabel_every=1, ystep=5,
-         ylabel_every=2),
+         ylabel_every=2, unit="°F"),
     dict(intro="The line graph shows the number of members of a hiking club on January 1 "
                "of each year from {first} to {last}.",
          ask="According to the graph, between which two consecutive years was there the "
@@ -261,11 +272,13 @@ def interval_change(rng: random.Random, seed: int, *, ctx=None, values=None,
 
     key = label(best)
     worst = min((i for i in offer if i != best), key=lambda i: score[i])
-    wrong = [Mis("read the interval that moves furthest the other way"
-                 if i == worst and score[i] < 0 else
-                 "read an interval that moves the other way" if score[i] < 0 else
-                 "read an interval whose reading moves less than the answer's",
-                 label(i)) for i in offer if i != best]
+
+    def span(i):
+        return interval_span(label(i), show(xs[i]), show(xs[i + 1]), d.get("year", False))
+
+    wrong = [Mis(interval_why(i, best, values, d["direction"], worst, span,
+                              d.get("unit", ""), step), label(i))
+             for i in offer if i != best]
     choices, reasons, letter = assemble_text(key, wrong, rng)
     intro = d["intro"].format(gap=num_str(gap), first=show(xs[0]), last=show(xs[-1]))
     y0, y1 = _window(values, d["ystep"], every=d["ylabel_every"])
@@ -315,7 +328,7 @@ EXTREME_CTX = [
          most="greatest", least="least", kindly="series", year=True,
          xstep=1, xlabel_every=2, ystep=25, ylabel_every=2, lo=30, hi=190),
     dict(intro="The scatterplot shows the amount of rainfall, in millimetres, recorded at "
-               "a weather station in each month of {first}.",
+               "a weather station in each month {span}.",
          ask="Based on the scatterplot, in which month was the recorded rainfall the "
              "{word}?", year=True,
          xlabel="Month", ylabel="Rainfall (millimetres)",
@@ -361,24 +374,31 @@ def series_extreme(rng: random.Random, seed: int, *, ctx=None, values=None, x0=N
 
 
     key = name(best)
-    wrong = [Mis(f"gave a reading that is {'lower' if vals[i] < vals[best] else 'higher'} "
-                 f"on the chart than the one the question asks for", name(i))
+    wrong = [Mis(extreme_why(i, offer, vals, ask, name), name(i))
              for i in offer if i != best]
     choices, reasons, letter = ascending(*assemble_text(key, wrong, rng))
     y0, y1 = _window(vals, step, every=d["ylabel_every"])
     pts = list(zip(xs, vals))
     draw = chart_series if d["kindly"] == "series" else chart_scatter
-    fig = draw(pts, x0=xs[0] - 1, x1=xs[-1] + 1, y0=y0, y1=y1,
+    # A month axis gridlines only the months drawn, so no stray "0" or "13"
+    # prints at its ends, and is drawn wide enough to label every one of them.
+    pad, wide = (Q(1, 2), {"width": 460}) if d.get("month") else (1, {})
+    fig = draw(pts, x0=xs[0] - pad, x1=xs[-1] + pad, y0=y0, y1=y1,
                xstep=d["xstep"], ystep=step, xlabel_every=d["xlabel_every"],
                ylabel_every=d["ylabel_every"], xlabel=d["xlabel"], ylabel=d["ylabel"],
-               xlabels=labels, xgroup=False)
+               xlabels=labels, xgroup=False, **wide)
     P = dict(kind="tvdata.series_extreme", values=[str(v) for v in vals],
              offer=list(offer), ask=ask,
              labels=[name(i) for i in range(n)])
     word = d["least"] if ask == "least" else d["most"]
     year = 1_985 + rng.randrange(0, 34) if d.get("month") else None
+    # the stem names the months the chart shows: a whole year, or the run of
+    # months from January that was drawn
+    span = None if year is None else (
+        f"of {year_text(year)}" if n == 12 else
+        f"from {MONTHS[0]} through {name(n - 1)} of {year_text(year)}")
     intro = d["intro"].format(first=year_text(year) if year else name(0),
-                              last=name(n - 1))
+                              last=name(n - 1), span=span)
     return Item("tvdata.series_extreme", "reading a scatterplot", "easy", seed,
                 f"{intro} {d['ask'].format(word=word)}", "mcq", E(0), letter,
                 f"Of the four offered, {key} has the {word} reading, "
@@ -452,17 +472,28 @@ def curve_read(rng: random.Random, seed: int, *, ctx=None, a=None, c=None, x=Non
         "one_low": ("read the curve one gridline below where it passes", E(key - gap)),
         "one_high": ("read the curve one gridline above where it passes", E(key + gap)),
         "two_high": ("read the curve two gridlines above where it passes", E(key + 2 * gap)),
-        "double": ("doubled the reading", E(2 * key)),
-        "half": ("halved the reading", E(key / 2)),
+        "double": ("doubled the difference between the two readings" if x2 is not None
+                   else "doubled the reading", E(2 * key)),
+        "half": ("halved the difference between the two readings" if x2 is not None
+                 else "halved the reading", E(key / 2)),
         "x_value": ("gave the speed the question supplies, not the reading off the "
                     "vertical axis", E(x) if q(x) != key else None),
         "sum": ("added the two readings instead of subtracting them",
                 E(snap(f(x) + f(q(x2)), gap)) if x2 is not None else None),
         "one_only": ("read the curve at only one of the two speeds",
                      E(snap(f(x), gap)) if x2 is not None else None),
+        "two_low": ("read the curve two gridlines below where it passes",
+                    E(key - 2 * gap)),
     }
-    order = ["one_low", "one_high", "two_high", "double", "half", "sum", "one_only",
+    fixed = ["one_low", "one_high", "two_high", "double", "half", "sum", "one_only",
              "x_value"]
+    order = fixed + ["two_low"]
+    if wrongs is None and ctx is None:
+        # a free draw: the fixed order keyed B every time, so the draw chooses
+        # which named misreadings sit below the key and which above
+        as_before(key, pick(pool, fixed), rng, apart=step, value=exact)
+        wrongs = spread(rng, pool, key, order, apart=step,
+                        ok=guarded(closest_guard, exact, key))
     mistakes = pick(pool, order, wrongs)
     choices, latex, reasons, letter = assemble_num(key, mistakes, rng)
     vals = [q(v.replace("−", "-").replace(",", "")) for v in choices]

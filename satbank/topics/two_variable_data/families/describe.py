@@ -270,14 +270,27 @@ SHAPE_TEXT = {"linear_up": "A linear model with a positive slope",
               "exp_growth": "An exponential growth model",
               "exp_decay": "An exponential decay model"}
 
-SHAPE_WHY = {
-    "linear_up": "reads a quantity that grows by a fixed amount as one that grows by a "
-                 "fixed amount, but in the wrong direction",
-    "linear_down": "reads a quantity that falls by a fixed amount as one that falls by a "
-                   "fixed amount, but in the wrong direction",
-    "exp_growth": "reads a fixed amount per unit of time as a fixed percentage",
-    "exp_decay": "reads a fixed amount per unit of time as a fixed percentage, falling",
-}
+def shape_why(key: str, wrong: str) -> str:
+    """Why a student picks the `wrong` shape when the scene describes `key`.
+
+    The slip is in the kind of change (the same amount each unit of time, or the
+    same percentage), in its direction, or in both, so the reason depends on the
+    keyed shape as well as on the one picked.
+    """
+    linear = key.startswith("linear")
+    rising = key.endswith(("up", "growth"))
+    kind_slip = linear != wrong.startswith("linear")
+    way_slip = rising != wrong.endswith(("up", "growth"))
+    same, other = ("amount", "percentage") if linear else ("percentage", "amount")
+    missed = f"missed that the quantity {'increases' if rising else 'decreases'}"
+    kind = (f"mistook a change by the same {same} each unit of time for a change by "
+            f"the same {other}")
+    if kind_slip and way_slip:
+        return f"{kind}, and {missed}"
+    if kind_slip:
+        return kind
+    return (f"saw that the quantity changes by the same {same} each unit of time but "
+            f"{missed.replace('the quantity ', 'it ')}")
 
 
 def model_type(rng: random.Random, seed: int, *, scene=None, a=None, r=None) -> Item:
@@ -287,7 +300,8 @@ def model_type(rng: random.Random, seed: int, *, scene=None, a=None, r=None) -> 
     a = int(a if a is not None else rng.randrange(20, 240, 5))
     r = int(r if r is not None else rng.randrange(2, 30))
     key = SHAPE_TEXT[d["shape"]]
-    wrong = [Mis(SHAPE_WHY[s], SHAPE_TEXT[s]) for s in SHAPE_TEXT if s != d["shape"]]
+    wrong = [Mis(shape_why(d["shape"], s), SHAPE_TEXT[s]) for s in SHAPE_TEXT
+             if s != d["shape"]]
     choices, reasons, letter = assemble_text(key, wrong, rng)
     P = dict(kind="tvdata.model_type", shape=d["shape"], texts=list(choices))
     fixed = d["shape"].startswith("linear")
@@ -315,6 +329,26 @@ RUN_CTX = [
          ylabel="Speed (miles per hour)", ystep=1, ylabel_every=1, xstep=5,
          xlabel_every=1),
 ]
+
+
+def statement_why(ts, vs, segs, flat, up, down, t_top, late) -> list:
+    """The misreading behind each true statement, in the order the four are built.
+
+    Only a true statement is a wrong answer to "which is NOT true", so each name
+    is the feature of the graph a student missed in marking it untrue.
+    """
+    a, b = max(flat, key=lambda ab: ab[1] - ab[0])
+    last = segs[-1]
+    return [
+        f"missed the flat stretch from {num_str(a)} to {num_str(b)} minutes, where the "
+        f"speed holds at {num_str(vs[ts.index(a)])}",
+        f"miscounted the stretches: the speed rises for {num_str(up)} minutes in all "
+        f"and falls for {num_str(down)}",
+        f"misread the last stretch, a straight fall from {num_str(last[2])} to "
+        f"{num_str(last[3])}",
+        f"missed that the top speed, at {num_str(t_top)} minutes, comes in the last "
+        f"{count_word(int(late))} minutes",
+    ]
 
 
 def _segments(vs):
@@ -371,8 +405,8 @@ def graph_statement(rng: random.Random, seed: int, *, ctx=None, pts=None) -> Ite
         raise ItemError("exactly one of the four statements has to be false")
     k = false[0]
     key = facts[k][0]
-    wrong = [Mis("the graph does show this, so it is not the statement that is untrue",
-                 t) for i, (t, _) in enumerate(facts) if i != k]
+    why = statement_why(ts, vs, segs, flat, up, down, t_top, late)
+    wrong = [Mis(why[i], t) for i, (t, _) in enumerate(facts) if i != k]
     choices, reasons, letter = assemble_text(key, wrong, rng)
     ylo, yhi = _window(vs + [0], d["ystep"], every=d["ylabel_every"])
     fig = chart_series(pts, x0=0, x1=total, y0=ylo, y1=yhi, xstep=d["xstep"],

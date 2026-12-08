@@ -242,12 +242,42 @@ def similar_needed(p: dict) -> str:
     return "No additional information is needed"
 
 
+def similar_needed_alt1(p: dict) -> str:
+    """Count the known angles: a triangle is settled by two, and the item asks
+    for the least that settles both."""
+    if 180 - p["a"] - p["b"] <= 0:
+        raise AuditError("those two angles do not leave a third")
+    first, second = p["names"], p["partner"]
+    known = {"two": (2, 2), "one": (2, 1), "none": (1, 1)}[p["frame"]]
+    if known == (2, 2):
+        return "No additional information is needed"
+    if known == (2, 1):
+        if p["ask"] not in second[1:]:
+            raise AuditError("the angle asked for is not an unknown angle of the "
+                             "second triangle")
+        return f"The measure of angle {p['ask']}"
+    return (f"The measure of angle {first[1]} and the measure of angle "
+            f"{second[1]}")
+
+
 def similar_sufficient(p: dict) -> str:
     third = 180 - p["a"] - p["m"]
     if third <= 0:
         raise AuditError("those two angles do not leave a third")
     return (f"The measures of angles {p['names'][1]} and {p['partner'][2]} are "
             f"{p['m']}° and {third}°, respectively.")
+
+
+def similar_sufficient_alt1(p: dict) -> str:
+    """As the parent, and no wrong option may prove similarity as well: the
+    angles offered for M and S must not match triangle LMN even as a set, and
+    the side-side-angle option must fit two triangles."""
+    a, m = p["a"], p["m"]
+    if a in (m, 180 - a - m):
+        raise AuditError("the angles offered for M and S would match triangle LMN")
+    if not p["short"] * math.sin(math.radians(a)) < p["side"] < p["short"]:
+        raise AuditError("side-side-angle would fix the triangle, or fit none")
+    return similar_sufficient(p)
 
 
 def vertical_similar(p: dict) -> float:
@@ -292,6 +322,130 @@ def area_range(p: dict) -> float:
     return float(Q(p["d1"] * ys[0], base))
 
 
+# ============================================== kinds found in the Bluebook tests
+
+def correspond(p: dict) -> float:
+    mode, a = p["mode"], p["a"]
+    if mode == "congruent":
+        return _pos([a, p["b"], 180 - a - p["b"]][p["ask"]])
+    if mode == "right_other":
+        return _pos(90 - a)
+    return _pos(a)
+
+
+def vertical_pair(p: dict) -> float:
+    # angle 1 sits between two rays; angle 2 is across the vertex or beside it
+    return _pos(p["g"] if p["relation"] == "vertical" else 180 - p["g"])
+
+
+def transversal_algebra(p: dict) -> float:
+    k = Q(p["b2"] - p["b1"], p["a1"] - p["a2"])
+    x = p["a1"] * k + p["b1"]
+    xs = tuple(p["x_spot"])
+    theta = next((c for c in (float(x), 180.0 - float(x))
+                  if abs(_spot_angle(xs, c) - float(x)) < 1e-9), None)
+    if theta is None:
+        raise AuditError("no transversal makes x's spot measure x")
+    return _pos(round(_spot_angle(tuple(p["z_spot"]), theta), 9))
+
+
+def transversal_compare(p: dict) -> str:
+    given, gs = p["given"], tuple(p["given_spot"])
+    theta = next(c for c in (float(given), 180.0 - given)
+                 if abs(_spot_angle(gs, c) - given) < 1e-9)
+    ans = round(_spot_angle(tuple(p["ask_spot"]), theta), 9)
+    word = ("equal to" if abs(ans - given) < 1e-9 else
+            "less than" if ans < given else "greater than")
+    return f"The value of {p['u']} is {word} {given}."
+
+
+def angle_possible(p: dict) -> float:
+    v = 180 - p["a"] - p["d"]
+    if not 0 < v < 180 - p["a"]:
+        raise AuditError("the keyed measure leaves no third angle")
+    return float(v)
+
+
+def angle_possible_alt1(p: dict) -> float:
+    # an acute triangle: angle B under 90, and the third angle under 90 too
+    a, b = p["a"], p["b"]
+    if not (0 < b < 90 and 0 < 180 - a - b < 90 and 0 < a < 90):
+        raise AuditError("the keyed measure does not leave an acute triangle")
+    return float(b)
+
+
+def parallel_cut_ratio(p: dict) -> float:
+    n = p["n"]
+    ae_over_ac = Q(1, n + 1) if p["orient"] == "ce" else Q(n, n + 1)
+    return float(p["bc"] * ae_over_ac)
+
+
+def parallel_right_angle(p: dict) -> float:
+    # Y at the origin, X up the y-axis, Z along the x-axis; PQ is vertical
+    g = math.radians(p["g"] if p["given"] == "Z" else 90 - p["g"])
+    X, Z = (0.0, math.tan(g)), (1.0, 0.0)
+    Pp = (0.5 * (X[0] + Z[0]), 0.5 * (X[1] + Z[1]))
+    Qq = (Pp[0], 0.0)
+    u = (X[0] - Pp[0], X[1] - Pp[1])
+    v = (Qq[0] - Pp[0], Qq[1] - Pp[1])
+    ang = math.degrees(math.acos((u[0] * v[0] + u[1] * v[1])
+                                 / (math.hypot(*u) * math.hypot(*v))))
+    return _pos(round(ang, 6))
+
+
+def parallel_sum_grid(p: dict) -> float:
+    m, c, many = p["m"], p["c"], p["many"]
+
+    def total(x):
+        one = m * x - c
+        return (4 - many) * one + many * (180 - one)
+    return float(total(0))
+
+
+def coordinate_similar(p: dict) -> str:
+    def angle(v, a, b):
+        u, w = (a[0] - v[0], a[1] - v[1]), (b[0] - v[0], b[1] - v[1])
+        return math.degrees(math.acos((u[0] * w[0] + u[1] * w[1])
+                                      / (math.hypot(*u) * math.hypot(*w))))
+    x, y, a = p["p"], p["q"], p["a"]
+    P1, Q1, R1 = (x, y), (x, y + a), (x + a, y)
+    for k in (0.5, 1.0, 3.0):
+        L, M, N = (x, y), (x, y + a + k), (x + a + k, y)
+        t = angle(Q1, P1, R1) if p["given"] == "Q" else angle(R1, Q1, P1)
+        asked = angle(N, M, L) if p["given"] == "Q" else angle(M, L, N)
+        if abs(asked - (90 - t)) > 1e-9:
+            raise AuditError("the asked angle is not the complement of t")
+    return "(90 " + MINUS + " t)°"
+
+
+def congruent_sufficient(p: dict) -> str:
+    s = p["side"]
+    a = "".join(v for i, v in enumerate(p["names"]) if i != s)
+    b = "".join(v for i, v in enumerate(p["partner"]) if i != s)
+    return f"The lengths of sides {a} and {b}"
+
+
+def scale_factor(p: dict) -> float:
+    if p["p"] <= p["q"]:
+        raise AuditError("the fraction is not greater than 1")
+    up = Q(p["p"], p["q"])
+    return float(up if p["direction"] == "greater" else 1 / up)
+
+
+def triangle_marked(p: dict) -> float:
+    return _pos(180 - p["a"] - p["b"])
+
+
+def four_angles(p: dict) -> str:
+    m, c, var = p["m"], p["c"], p["var"]
+    reachable = {(2 * m, -2 * c), (-2 * m, 360 + 2 * c), (0, 180)}
+    key = {"drop360": (-2 * m, 2 * c), "neg_other": (2 * m, -2 * c - 360),
+           "plus360": (2 * m, 360 - 2 * c)}[p["key_form"]]
+    if key in reachable:
+        raise AuditError("the keyed sum is reachable")
+    return "(" + _term(key[0], key[1], var) + ")°"
+
+
 AUDITS = {
     "lat_supply_pair": supply_pair,
     "lat_supply_base": supply_base,
@@ -329,4 +483,36 @@ AUDITS = {
     "lat_geometric_mean": geometric_mean,
     "lat_parallel_cut_area": parallel_cut_area,
     "lat_area_range": area_range,
+    # the story siblings: the same params mean the same mathematics as the parent
+    "lat_shadow_alt1": shadow,
+    "lat_shadow_alt2": shadow,
+    "lat_similar_side_alt1": similar_side,
+    "lat_similar_side_alt2": similar_side,
+    # kinds found in the Bluebook practice tests
+    "lat_correspond": correspond,
+    "lat_vertical_pair": vertical_pair,
+    "lat_transversal_algebra": transversal_algebra,
+    "lat_transversal_compare": transversal_compare,
+    "lat_angle_possible": angle_possible,
+    "lat_parallel_cut_ratio": parallel_cut_ratio,
+    "lat_parallel_right_angle": parallel_right_angle,
+    "lat_parallel_sum_grid": parallel_sum_grid,
+    "lat_coordinate_similar": coordinate_similar,
+    "lat_congruent_sufficient": congruent_sufficient,
+    "lat_scale_factor": scale_factor,
+    "lat_triangle_marked": triangle_marked,
+    "lat_four_angles": four_angles,
+    # meeting 2026-12-07, task 5: corrected siblings
+    "lat_similar_angle_alt1": similar_angle,
+    "lat_three_lines_point_alt1": three_lines_point,
+    "lat_similar_needed_alt1": similar_needed_alt1,
+    "lat_angle_possible_alt1": angle_possible_alt1,
+    "lat_isosceles_cross_alt1": isosceles_cross,
+    "lat_transversal_algebra_alt1": transversal_algebra,
+    "lat_shadow_alt3": shadow,
+    "lat_shadow_alt4": shadow,
+    "lat_similar_sufficient_alt1": similar_sufficient_alt1,
+    "lat_shadow_alt5": shadow,
+    "lat_isosceles_alt1": isosceles,
+    "lat_perp_transversal_alt1": perp_transversal,
 }

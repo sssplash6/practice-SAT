@@ -268,6 +268,13 @@ def _two_group(rng, var, kw):
     return key, wrong, stem, P, rationale, "hard"
 
 
+def _a(n) -> str:
+    """The article before a number read aloud: an 8-minute walk, a 12-minute
+    ride. Prose only: it reads no rng and changes no number."""
+    text = str(int(n))
+    return "an" if text.startswith("8") or text in ("11", "18") else "a"
+
+
 def _race(rng, var, kw):
     var = var or "w"
     walk = kw.get("walk") or rng.choice([12, 15, 18, 20, 24, 25, 30, 35])
@@ -288,13 +295,13 @@ def _race(rng, var, kw):
                  rel(side([(1, var)], ride), "<", num(walk))),
              Mis("left the riding time out of the comparison altogether",
                  rel(var, ">", num(walk)))]
-    stem = (f"{name}'s school is a {num(walk)}-minute {slow} or a {num(ride)}"
-            f"-minute {fast} away from {name}'s house. The {vehicle} runs once "
-            f"every {num(every)} minutes, and the number of minutes, {var}, "
-            f"that {name} waits for the {vehicle} varies between 0 and "
-            f"{num(every)}. Which of the following inequalities gives the "
-            f"values of {var} for which it would be faster for {name} to "
-            f"{slow} to school?")
+    stem = (f"{name}'s school is {_a(walk)} {num(walk)}-minute {slow} or "
+            f"{_a(ride)} {num(ride)}-minute {fast} away from {name}'s house. "
+            f"The {vehicle} runs once every {num(every)} minutes, and the "
+            f"number of minutes, {var}, that {name} waits for the {vehicle} "
+            f"varies between 0 and {num(every)}. Which of the following "
+            f"inequalities gives the values of {var} for which it would be "
+            f"faster for {name} to {slow} to school?")
     P = {"walk": float(walk), "ride": float(ride), "var": var}
     rationale = (f"Taking the {vehicle} costs the wait plus the ride, "
                  f"{side([(1, var)], ride)} minutes, and the {slow} is faster "
@@ -328,7 +335,7 @@ def _mean(rng, var, kw):
     stem = (f"{name} scored {spelled} on the first {_count(n - 1)} exams in "
             f"{subject} class. Solving which inequality gives the score, {var}, "
             f"on {name}'s {_ordinal(n)} exam that will result in a mean score on "
-            f"all {_count(n)} exams of {WORD[op]} {num(target)} ?")
+            f"all {_count(n)} exams of {WORD[op]} {num(target)}?")
     P = {"scores": [float(s) for s in scores], "target": float(target),
          "op": op, "var": var}
     rationale = (f"The mean of the {_count(n)} scores is the sum divided by "

@@ -106,7 +106,10 @@ def graph_read(rng: random.Random, seed: int, *, ctx=None, m=None, b=None, x=Non
             raise ItemError("the requested input is off the drawn line")
         key = m * x + b
         stem = d["stem"].format(x=numtext(x))
-        mistakes = [Mis("read the value where the line meets the vertical axis", b),
+        # the frame starts at x0, so b is where the line meets the vertical axis
+        # only when x0 is 0; otherwise it is the line run back past the frame
+        mistakes = [Mis("read the value where the line meets the vertical axis" if x0 == 0
+                        else "extended the line back to x = 0 and gave the value there", b),
                     Mis("gave the rate rather than the value at that input", m),
                     Mis("divided the input by the value instead of reading the graph",
                         x / key if key != 0 else None),
@@ -115,7 +118,8 @@ def graph_read(rng: random.Random, seed: int, *, ctx=None, m=None, b=None, x=Non
         # the vertical axis is drawn at the frame's left edge, x0, where the line
         # reads m*x0 + b; and x/key needs the key itself, so it is no route to a
         # wrong answer a student types
-        spr = [Mis(mistakes[0].reason, m * x0 + b)] + mistakes[1:2] + mistakes[3:]
+        spr = [Mis("read the value where the line meets the vertical axis", m * x0 + b)
+               ] + mistakes[1:2] + mistakes[3:]
         # a value taken off the picture is read to within a fraction of a
         # gridline, so an option that sits nearer the key than half a gridline
         # is not a wrong answer -- it is the same reading printed twice
@@ -197,13 +201,14 @@ def graph_shifted(rng: random.Random, seed: int, *, m=None, c=None, k=None,
             f"defines "
             f"the linear function {name}?")
     key = f"{name}(x) = {lin_text(m, b)}"
-    wrongs = [Mis("subtracted the shift from the slope instead of the constant term",
+    kt = numtext(k)
+    wrongs = [Mis(f"added {kt} to the constant term but also subtracted {kt} from the slope",
                   pair(f"{name}(x) = {lin_text(m - k, b)}", m - k, b)),
-              Mis("used the shift itself as the constant term",
+              Mis(f"used the {MINUS}{kt} in y = {name}(x) {MINUS} {kt} as the constant term",
                   pair(f"{name}(x) = {lin_text(m, -k)}", m, -k)),
-              Mis("subtracted the shift from the slope and used it as the constant term",
+              Mis(f"subtracted {kt} from the slope and used {MINUS}{kt} as the constant term",
                   pair(f"{name}(x) = {lin_text(m - k, -k)}", m - k, -k)),
-              Mis("read the drawn constant term as the function's own",
+              Mis(f"gave the drawn line's equation without adding back the {kt}",
                   pair(f"{name}(x) = {lin_text(m, c)}", m, c))]
     P = {"kind": "lf_graph_shift", "m": [m.numerator, m.denominator],
          "c": [c.numerator, c.denominator], "k": [k.numerator, k.denominator]}

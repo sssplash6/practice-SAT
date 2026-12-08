@@ -250,6 +250,146 @@ def rr_cube_density(p: dict):
     return v if places is None else _round(v, int(places))
 
 
+# ------------------------------------------------- math wave m1 additions
+
+def rr_dimension_shift_alt1(p: dict):
+    """The first amount over the second, times the change in the second."""
+    shift = p["a"] / p["b"] * p["change"]
+    way = "increase" if p["up"] else "decrease"
+    unit = p["one"] if math.isclose(abs(shift), 1.0) else p["many"]
+    return f"It must {way} by {_short(shift)} {unit}."
+
+
+def rr_cube_density_easy1(p: dict):
+    """Mass is density times volume; the density is searched for, not divided."""
+    if p["ask"] == "mass":
+        return p["density"] * p["volume"]
+    return solve_for(lambda x: x * p["volume"], p["mass"])
+
+
+# ------------------------------------------- math wave m1, Bluebook new kinds
+
+def rr_area_convert(p: dict):
+    """Each square unit is the factor times the factor."""
+    v = p["n"] * p["factor"] * p["factor"]
+    return v if p["places"] is None else _round(v, int(p["places"]))
+
+
+def rr_ratio_expression(p: dict):
+    b, var = int(p["b"]), p["var"]
+    return f"{b}{var}" if p["given"] == "first" else f"{var}/{b}"
+
+
+def rr_rate_expression(p: dict):
+    """The amount per unit of time, times the new time; the y cancels."""
+    num, den = _reduce(int(p["a"]) * int(p["t2"]), int(p["t1"]))
+    top = "x" if num == 1 else f"{num}x"
+    return top if den == 1 else f"{top}/{den}"
+
+
+def rr_coverage_equation(p: dict):
+    per_coat = p["c"] / p["k"]
+    if abs(per_coat - round(per_coat)) > 1e-9:
+        raise AuditError("the coverage per coat is not whole")
+    return f"{p['out']} = {p['var']}/{round(per_coat)}"
+
+
+def rr_accel_convert(p: dict):
+    """Squared time: the minute is 60 seconds, and it is squared."""
+    return _round(p["v"] * (p["T"] ** 2) / p["D"], 1)
+
+
+def rr_pop_density_easy1(p: dict):
+    return solve_for(lambda x: x * p["area"], p["count"])
+
+
+def rr_part_rate(p: dict):
+    return p["base"] * p["p"] / p["q"] * p["periods"]
+
+
+# ---------------------------------------------------- math wave m2 additions
+
+def _per(c: float, var: str) -> str:
+    """'792x/5', '12x', 'x/18', 'x' -- a coefficient against a letter, the way
+    the Bluebook option prints it (unlike `_coef`, which brackets the fraction)."""
+    for d in range(1, 100000):
+        n = c * d
+        if abs(n - round(n)) < 1e-7 * max(1.0, abs(n)):
+            n = round(n)
+            top = var if n == 1 else f"{n}{var}"
+            return top if d == 1 else f"{top}/{d}"
+    raise AuditError(f"coefficient {c} is not a printable fraction")
+
+
+def rr_rate_expression_hard1(p: dict):
+    """The time t (as a multiple of y) at which the rate a/t1 reaches b."""
+    t = solve_for(lambda t: p["a"] / p["t1"] * t, p["b"])
+    return _per(t, "y")
+
+
+_SQFT = {"yard": 3.0 * 3.0, "foot": 1.0}
+
+
+def rr_coverage_equation_hard1(p: dict):
+    """Everything in square feet: k times the area, over the coverage."""
+    area = _SQFT[p["area_unit"]]
+    cover = p["c"] * _SQFT[p["cover_unit"]]
+    return f"{p['out']} = {_per(p['k'] * area / cover, p['var'])}"
+
+
+def rr_volume_cost(p: dict):
+    """The number of priced cubic units, then times the price. Going down to the
+    smaller unit multiplies by f three times; going up is searched for."""
+    f = p["f"]
+    if p["op"] == "mul":
+        units = p["V"] * f * f * f
+    else:
+        units = solve_for(lambda x: x * f * f * f, p["V"])
+    return units * p["price"]
+
+
+def rr_density_convert(p: dict):
+    """Per small unit to per big: the big square or cube holds f^power small ones."""
+    f, k = p["factor"], int(p["power"])
+    if p["op"] == "mul":
+        v = p["rate"] * f ** k
+    else:
+        v = solve_for(lambda x: x * f ** k, p["rate"])
+    return v if p["places"] is None else _round(v, int(p["places"]))
+
+
+def rr_scale_area(p: dict):
+    s, k = p["scale"], int(p["power"])
+    if p["op"] == "mul":
+        return p["given"] * s ** k
+    return solve_for(lambda x: x * s ** k, p["given"])
+
+
+def rr_ratio_difference(p: dict):
+    """One part is searched for from the difference, a - b parts."""
+    part = solve_for(lambda x: (p["a"] - p["b"]) * x, p["d"])
+    return part * (p["a"] if p["ask"] == "one" else p["b"])
+
+
+# ------------------------------------- meeting 2026-12-07, task 5: convert chain alt1
+
+def rr_convert_chain_alt1(p: dict):
+    """Both units stated against a shared unit; the shared amount is searched for.
+
+    "big": 1 shared = `given` of the given unit and `asked` of the asked unit, so
+    the shared amount is the x with x * given = n. "small": 1 given unit and
+    1 asked unit are `given` and `asked` of the shared unit, so the answer is the
+    y with y * asked = n * given. Root-found, not divided, so no step is shared
+    with the template's n * m / d.
+    """
+    n = p["n"][0] / p["n"][1]
+    g, a = float(p["given"]), float(p["asked"])
+    if p["shape"] == "big":
+        shared = solve_for(lambda x: x * g, n)
+        return shared * a
+    return solve_for(lambda y: y * a, n * g)
+
+
 AUDITS = {
     "rr_partner": rr_partner,
     "rr_equivalent": rr_equivalent,
@@ -273,4 +413,73 @@ AUDITS = {
     "rr_convert_chain": rr_convert_chain,
     "rr_pop_density": rr_pop_density,
     "rr_cube_density": rr_cube_density,
+    # same mathematics and the same params as the parent, so the parent's solver
+    "rr_table_constant_alt1": rr_table_constant,
+    "rr_multiple_alt1": rr_multiple,
+    "rr_table_unit_price_alt1": rr_table_unit_price,
+    "rr_growth_table_alt1": rr_growth_table,
+    "rr_cube_density_alt1": rr_cube_density,
+    "rr_equivalent_easy1": rr_equivalent,
+    "rr_dimension_shift_alt1": rr_dimension_shift_alt1,
+    "rr_cube_density_easy1": rr_cube_density_easy1,
+    # Bluebook new kinds; the two alts take their parent's solver
+    "rr_partner_alt1": rr_partner,
+    "rr_convert_alt1": rr_convert,
+    "rr_area_convert": rr_area_convert,
+    "rr_ratio_expression": rr_ratio_expression,
+    "rr_rate_expression": rr_rate_expression,
+    "rr_coverage_equation": rr_coverage_equation,
+    "rr_accel_convert": rr_accel_convert,
+    "rr_pop_density_easy1": rr_pop_density_easy1,
+    "rr_part_rate": rr_part_rate,
+    # math wave m2: the three alts keep their parent's params, so its solver
+    "rr_accel_convert_alt1": rr_accel_convert,
+    "rr_rate_expression_alt1": rr_rate_expression,
+    "rr_coverage_equation_alt1": rr_coverage_equation,
+    "rr_rate_expression_hard1": rr_rate_expression_hard1,
+    "rr_coverage_equation_hard1": rr_coverage_equation_hard1,
+    "rr_volume_cost": rr_volume_cost,
+    "rr_density_convert": rr_density_convert,
+    "rr_scale_area": rr_scale_area,
+    "rr_ratio_difference": rr_ratio_difference,
+    # meeting 2026-12-07, task 5: corrected siblings, the parent's question
+    "rr_exchange_fee_alt1": rr_exchange_fee,
+    "rr_rate_product_alt1": rr_rate_product,
+    "rr_cube_density_alt2": rr_cube_density,
+    "rr_cube_density_easy1_alt1": rr_cube_density_easy1,
+    "rr_area_convert_alt1": rr_area_convert,
+    "rr_part_rate_alt1": rr_part_rate,
+    "rr_chain_unknown_alt1": rr_chain_unknown,
+    "rr_repeated_factor_alt1": rr_repeated_factor,
+    "rr_convert_chain_alt1": rr_convert_chain_alt1,
+    # meeting 2026-12-07, task 3 group T8: scenario siblings, the parent's mathematics
+    "rr_rate_expression_alt2": rr_rate_expression,
+    "rr_coverage_equation_alt2": rr_coverage_equation,
+    "rr_rate_convert_alt1": rr_rate_convert,
 }
+
+
+# meeting 2026-12-07, task 3 wave 2 (families/scenario_w2.py): written from the mathematics
+def rr_rate_product_w2(p: dict):
+    """A rate times an amount: a result carried to a larger unit is divided by the factor; a time stated in a
+    larger unit is multiplied by it before it multiplies the rate."""
+    r = p["rate"][0] / p["rate"][1]
+    x = p["x"][0] / p["x"][1]
+    if p["frame"] == "convert":
+        return r * x / p["factor"]
+    return r * (x * p["factor"])
+
+
+AUDITS["rr_rate_product_alt2"] = rr_rate_product_w2
+
+
+# task 3 wave 3, group W3d (families/scenario_w3.py): rr.convert_alt2 carries the parent's params (n, factor, op,
+# power), so the parent's solver re-derives it; the extent from a total and a rate per unit of it is searched for
+def rr_pop_density_w3(p: dict):
+    rate = p["rate"][0] / p["rate"][1]
+    total = p["total"][0] / p["total"][1]
+    return solve_for(lambda x: x * rate, total)
+
+
+AUDITS["rr_convert_alt2"] = rr_convert
+AUDITS["rr_pop_density_alt1"] = rr_pop_density_w3

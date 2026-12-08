@@ -132,6 +132,15 @@ def residual(p) -> float:
     return float(_round(abs(ys[j] - (m * xs[j] + b)), _n(p["gap"])))
 
 
+def residual_signed(p) -> float:
+    """The named dot's y minus the refitted line's y there, sign kept (tvdata.residual_alt2 asks about dots
+    below the line too)."""
+    xs, ys = _ns(p["xs"]), _ns(p["ys"])
+    m, b = _fit(xs, ys)
+    j = p["j"]
+    return float(_round(ys[j] - (m * xs[j] + b), _n(p["gap"])))
+
+
 def slope_scaled(p) -> float:
     return float(abs(_n(p["m"])) * _n(p["k"]))
 
@@ -395,6 +404,122 @@ def _word(text: str, after: str) -> Q:
     return _n(tail)
 
 
+# ------------------------------------------------ math wave m2 additions
+
+def fit_slope_hard1(p) -> float:
+    """Refit the plotted points; the change over k units of x is |slope| times k."""
+    m, _ = _fit(_ns(p["xs"]), _ns(p["ys"]))
+    return float(_round(abs(m) * _n(p["k"]), _n(p["gap"])))
+
+
+UNIT_SAY = re.compile(r"increases by \$?([\d,.]+)\b.* for each additional (?:([\d,]+) )?")
+
+
+def interpret_slope_hard1(p) -> str:
+    """Refit the slope, convert it to one unit of x, and find the one true sentence."""
+    m, _ = _fit(_ns(p["xs"]), _ns(p["ys"]))
+    rate = m * _n(p["uy"]) / _n(p["ux"])
+    true = []
+    for t in p["texts"]:
+        hit = UNIT_SAY.search(t)
+        if hit is None:
+            raise AuditError(f"cannot read the sentence {t!r}")
+        per = _n(hit.group(2)) if hit.group(2) else Q(1)
+        if _n(hit.group(1)) / per == rate:
+            true.append(t)
+    if len(true) != 1:
+        raise AuditError(f"{len(true)} of the four sentences state the slope correctly")
+    return true[0]
+
+
+def shifted_fit(p) -> str:
+    """Move the recorded points of data set E, refit, and find the printed line."""
+    xs, ys = _ns(p["xs"]), _ns(p["ys"])
+    c, move = _n(p["c"]), p["move"]
+    if move == "add_y":
+        ys = [y + c for y in ys]
+    elif move == "scale_x":
+        xs = [x * c for x in xs]
+    elif move == "decades":
+        xs = [x / c for x in xs]
+    elif move == "add_x":
+        xs = [x + c for x in xs]
+    elif move == "new_start":
+        xs = [x - c for x in xs]
+    else:
+        raise AuditError(f"unknown move {move!r}")
+    m, b = _fit(xs, ys)
+    good = []
+    for text in p["texts"]:
+        mm, bb = _read_line(text, "x")
+        if abs(mm - m) <= Q(1, 200) and abs(bb - b) <= Q(1, 200):
+            good.append(text)
+    if len(good) != 1:
+        raise AuditError(f"{len(good)} of the four equations fit data set F")
+    return good[0]
+
+
+# ------------------------------------------------ math wave m1, C2 additions
+
+def model_type_alt1(p) -> str:
+    want = {"linear_up": "Increasing linear", "linear_down": "Decreasing linear",
+            "exp_growth": "Increasing exponential",
+            "exp_decay": "Decreasing exponential"}[p["shape"]]
+    if p["texts"].count(want) != 1:
+        raise AuditError("the four options do not name four different shapes once each")
+    return want
+
+
+def above_line(p) -> float:
+    """Refit the plotted points and count the residuals on the asked side."""
+    xs, ys = _ns(p["xs"]), _ns(p["ys"])
+    m, b = _fit(xs, ys)
+    rs = [y - (m * x + b) for x, y in zip(xs, ys)]
+    if any(r == 0 for r in rs):
+        raise AuditError("a plotted point lies on the line")
+    above = sum(1 for r in rs if r > 0)
+    return float(above if p["side"] == "above" else len(rs) - above)
+
+
+def scaled_fit(p) -> str:
+    """Scale the refitted line by k; one printed equation is that line, to the tenth."""
+    xs, ys = _ns(p["xs"]), _ns(p["ys"])
+    k = _n(p["k"])
+    m, b = _fit(xs, [k * y for y in ys])
+    good = []
+    for text in p["texts"]:
+        mm, bb = _read_line(text, "x")
+        if abs(mm - m) <= Q(1, 20) and abs(bb - b) <= Q(1, 20):
+            good.append(text)
+    if len(good) != 1:
+        raise AuditError(f"{len(good)} of the four equations fit the scaled data")
+    return good[0]
+
+
+
+# ------------------------------------------- meeting 2026-12-07, task 3 (families/scenario.py)
+
+SAYS = re.compile(r"^As .+ increases by (1|10) [^,]+, .+ is predicted to (increase|decrease) by "
+                  r"([\d,.]+)\b[^.]*\.$")
+
+
+def interpret_slope_scenario(p) -> str:
+    """The one sentence whose amount over its step of x is the slope, in the slope's direction."""
+    m = _n(p["m"])
+    true = []
+    for t in p["texts"]:
+        hit = SAYS.match(t)
+        if hit is None:
+            raise AuditError(f"cannot read the sentence {t!r}")
+        per, way, amount = int(hit.group(1)), hit.group(2), _n(hit.group(3))
+        signed = amount if way == "increase" else -amount
+        if signed / per == m:
+            true.append(t)
+    if len(true) != 1:
+        raise AuditError(f"{len(true)} of the four sentences are true of a slope of {m}")
+    return true[0]
+
+
 AUDITS = {
     "tvdata_supply_slope": supply_slope,
     "tvdata_supply_predict": supply_predict,
@@ -405,6 +530,7 @@ AUDITS = {
     "tvdata.curve_read": curve_read,
     "tvdata.rate_of_change": rate_of_change,
     "tvdata.predict_from_line": predict_from_line,
+    "tvdata.predict_from_line_alt2": predict_from_line,
     "tvdata.fit_slope": fit_slope,
     "tvdata.fit_equation": fit_equation,
     "tvdata.residual": residual,
@@ -417,4 +543,68 @@ AUDITS = {
     "tvdata.growth_compare": growth_compare,
     "tvdata.invest_compare": invest_compare,
     "tvdata.nonlinear_table": nonlinear_table,
+    # math wave m1 siblings: the params mean the same mathematics as the parent's
+    "tvdata_supply_predict_alt1": supply_predict,
+    "tvdata.interval_change_alt1": interval_change,
+    "tvdata.series_extreme_alt1": series_extreme,
+    "tvdata.curve_read_alt1": curve_read,
+    "tvdata.rate_of_change_alt1": rate_of_change,
+    "tvdata.fit_slope_alt1": fit_slope,
+    "tvdata.residual_alt1": residual,
+    "tvdata.slope_scaled_alt1": slope_scaled,
+    "tvdata.association_alt1": association,
+    "tvdata.interpret_slope_alt1": interpret_slope,
+    "tvdata.graph_statement_alt1": graph_statement,
+    "tvdata.best_model_alt1": best_model,
+    "tvdata.invest_compare_alt1": invest_compare,
+    "tvdata.fit_equation_alt1": fit_equation,
+    "tvdata.predict_from_line_alt1": predict_from_line,
+    "tvdata.model_type_alt1": model_type_alt1,
+    "tvdata.above_line": above_line,
+    "tvdata.scaled_fit": scaled_fit,
+    # math wave m2 (families/m2.py)
+    "tvdata.fit_equation_alt1_alt1": fit_equation,
+    "tvdata.fit_equation_alt1_hard1": fit_equation,
+    "tvdata.best_model_hard1": best_model,
+    "tvdata.fit_slope_hard1": fit_slope_hard1,
+    "tvdata.nonlinear_table_hard1": nonlinear_table,
+    "tvdata.interpret_slope_hard1": interpret_slope_hard1,
+    "tvdata.shifted_fit": shifted_fit,
+    # meeting 2026-12-07, task 3: scenario siblings, the parent's mathematics
+    "tvdata.interpret_slope_alt2": interpret_slope_scenario,
+    "tvdata.fit_slope_alt2": fit_slope,
+    "tvdata.best_model_alt2": best_model,
+    "tvdata.fit_equation_alt1_alt2": fit_equation,
+    "tvdata.association_alt2": association,
+    "tvdata.predict_from_line_alt3": predict_from_line,
+    # wave 2 (families/scenario2.py)
+    "tvdata.residual_alt2": residual_signed,
+    "tvdata.above_line_alt1": above_line,
+    "tvdata.fit_equation_alt2": fit_equation,
 }
+
+
+# ------------------------------------------- wave 3 (families/scenario_w3.py)
+
+def scaled_fit_scenario(p) -> str:
+    """Scale the refitted line by k; one printed equation is that line to three significant figures (half a
+    unit in the third figure is at most 0.5% of the coefficient)."""
+    xs, ys = _ns(p["xs"]), _ns(p["ys"])
+    k = _n(p["k"])
+    m, b = _fit(xs, [k * y for y in ys])
+    good = []
+    for text in p["texts"]:
+        mm, bb = _read_line(text, "x")
+        if abs(mm - m) <= abs(m) / 150 and abs(bb - b) <= abs(b) / 150:
+            good.append(text)
+    if len(good) != 1:
+        raise AuditError(f"{len(good)} of the four equations fit the converted data")
+    return good[0]
+
+
+AUDITS["tvdata.scaled_fit_alt1"] = scaled_fit_scenario
+AUDITS["tvdata.graph_statement_alt2"] = graph_statement
+
+# meeting 2026-12-07, task 5 (families/fixes_t5.py): the parents' items, so the parents' reading
+AUDITS["tvdata.graph_statement_alt3"] = graph_statement
+AUDITS["tvdata.graph_statement_alt4"] = graph_statement

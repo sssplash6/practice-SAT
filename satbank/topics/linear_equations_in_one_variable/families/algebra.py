@@ -46,6 +46,41 @@ def _stem(frame: str, eq: str, v: str) -> str:
 
 # ------------------------------------------------------------------ mistakes
 
+WRONG_ORDER = "subtracted the constants in the wrong order when gathering them"
+
+
+def _negated(shape: str, p: dict) -> str:
+    """What a student did to land on the key's negative, for the printed shape.
+
+    The solution is (right constant - left constant) / (left coefficient -
+    right coefficient), so -key is one of those two differences taken the
+    wrong way round. Which one a student can have reversed depends on what the
+    page prints: two constants to gather, a lone constant that crosses the
+    equals sign, two unknown terms, or nothing that crosses at all, where only
+    a dropped minus sign turns the answer over. (Meeting 2026-12-07, task 5:
+    "changed the sign when moving a term across" was the name for every case,
+    and no single move-across slip gives -key when both sides hold a constant.)
+    """
+    g = lambda k, d=0: Q(p.get(k, d))                                   # noqa: E731
+    if shape == "two_paren":                # every constant is on the left
+        return "moved the constants across the equals sign without changing their signs"
+    if shape in ("sum_left", "paren_right", "paren_sum", "paren_both"):
+        return WRONG_ORDER
+    if shape == "standard":
+        if g("b") and g("d"):
+            return WRONG_ORDER
+        if g("b"):
+            return "moved the constant across the equals sign without changing its sign"
+        if g("c"):
+            return "subtracted the variable terms in the wrong order when gathering them"
+    lead = g("a") if shape in ("standard", "over") else Q(1)
+    if lead < 0:
+        return "ignored the minus sign on the coefficient of the unknown"
+    if g("d") < 0:
+        return "dropped the minus sign on the number on the right"
+    return "divided by the opposite of the coefficient, which flips the sign of the answer"
+
+
 def _solve_mistakes(shape: str, p: dict, A: Q, C: Q, key: Q) -> dict[str, Mis]:
     """The wrong values a student actually produces when solving for the unknown.
 
@@ -133,15 +168,14 @@ def _solve_mistakes(shape: str, p: dict, A: Q, C: Q, key: Q) -> dict[str, Mis]:
             M += [("no_divide",
                    Mis("forgot to divide by the coefficient of the unknown", C)),
                   ("sign_flip",
-                   Mis("changed the sign when moving a term across the equals sign",
-                       -key)),
+                   Mis(_negated(shape, p), -key)),
                   ("times_coefficient",
                    Mis("multiplied by the coefficient instead of dividing by it", C * A))]
     if shape != "split":
         M += [("times_coefficient",
                Mis("multiplied by the coefficient instead of dividing by it", C * A)),
               ("sign_flip",
-               Mis("changed the sign when moving a term across the equals sign", -key)),
+               Mis(_negated(shape, p), -key)),
               ("reciprocal",
                Mis("divided the coefficient by the constant instead of the other way "
                    "round", Q(1) / key if key else None))]
@@ -168,7 +202,8 @@ def _dist_mistakes(shape: str, p: dict, A: Q, C: Q, key: Q,
         M += [Mis("forgot to divide by the combined coefficient of the unknown", C)]
         if not gridin:
             M.append(Mis("subtracted the number inside the parentheses from the total "
-                         "instead of the product", g("d") - g("c")))
+                         "instead of the product, and stopped without dividing",
+                         g("d") - g("c")))
         M += [Mis("reported the combined coefficient of the unknown rather than its value", A),
               Mis("multiplied only the unknown by the coefficient outside the "
                   "parentheses", part)]
@@ -176,13 +211,13 @@ def _dist_mistakes(shape: str, p: dict, A: Q, C: Q, key: Q,
         M += [Mis("reported the number inside the parentheses", g("d")),
               Mis("multiplied only the unknown by the coefficient outside the "
                   "parentheses", part),
-              Mis("changed the sign when moving a term across the equals sign", -key),
+              Mis(_negated(shape, p), -key),
               Mis("forgot to divide by the combined coefficient of the unknown", C)]
     else:
         M += [Mis("multiplied only the unknown by the coefficient outside the "
                   "parentheses", part),
               Mis("forgot to divide by the combined coefficient of the unknown", C),
-              Mis("changed the sign when moving a term across the equals sign", -key)]
+              Mis(_negated(shape, p), -key)]
     M += [Mis("multiplied by the combined coefficient instead of dividing by it", C * A),
           Mis("reported the combined coefficient of the unknown rather than its value", A),
           Mis("moved the constant across the equals sign without changing its sign",
@@ -366,14 +401,17 @@ def _then_mistakes(p, shape, A, C, x0, m, k, expr, var) -> list[Mis]:
     r = m / A if A else None
     b = Q(p.get("b", 0))
     named_x0 = Mis(f"solved for {var} but the question asked for {expr}", x0)
-    used_x0 = Mis(f"used {var} in place of the whole expression", x0 + k)
+    # x0 + k keeps the constant and drops the coefficient (2026-12-07 task 5:
+    # "used j in place of the whole expression" names x0, a different option)
+    used_x0 = Mis(f"dropped the coefficient and used {var} in place of {term(m, var)}",
+                  x0 + k)
     if k == 0 and r is not None and r != 1:
         M = [Mis("multiplied the unknown by the ratio of the two coefficients "
                  "instead of by the new one", r * x0),
              Mis("added the ratio of the coefficients instead of multiplying by it",
                  x0 + r),
-             Mis("applied the ratio to the number on the right instead of to the "
-                 "expression", D + r if D is not None else None),
+             Mis(f"added the ratio of the coefficients, {num(r)}, to the number on the "
+                 f"right instead of multiplying by it", D + r if D is not None else None),
              named_x0,
              Mis("reported the number on the right side of the equation", D)]
     elif r is not None and r != 1 and b == 0:
@@ -385,17 +423,28 @@ def _then_mistakes(p, shape, A, C, x0, m, k, expr, var) -> list[Mis]:
     elif r is not None and r != 1:
         # the asked expression is a multiple of the given one, so the wrong
         # routes stay in its own arithmetic: scaling the wrong way, or stopping
+        # D / r is the right reading reversed only when the asked expression
+        # is that multiple of the given side; otherwise it is the shortcut
+        # taken where none applies, and taken the wrong way
+        multiple = D is not None and k * A == m * b
         M = [named_x0,
              Mis("divided the number on the right by the ratio instead of "
-                 "multiplying by it", D / r if D is not None else None),
+                 "multiplying by it" if multiple else
+                 f"treated {expr} as a multiple of the left side and multiplied the "
+                 f"number on the right by {num(1 / r)}", D / r if D is not None else None),
              used_x0,
              Mis("left the constant term out of the expression", m * x0)]
     else:
         M = [named_x0,
              used_x0,
-             Mis("applied the constant to the number on the right instead of to the "
-                 "expression", D - k if D is not None else None),
-             Mis("subtracted the constant instead of adding it", m * x0 - k),
+             Mis(f"subtracted {num(k)} from the number on the right instead of "
+                 f"solving for {var} first" if k > 0 else
+                 f"added {num(-k)} to the number on the right instead of solving for "
+                 f"{var} first" if k < 0 else
+                 "reported the number on the right side of the equation",
+                 D - k if D is not None else None),
+             Mis("subtracted the constant instead of adding it" if k > 0 else
+                 "added the constant instead of subtracting it", m * x0 - k),
              Mis("reported the number on the right side of the equation", D),
              Mis("left the constant term out of the expression", m * x0),
              Mis("changed the sign of the whole expression", -(m * x0 + k))]
@@ -518,40 +567,75 @@ def chunk(rng: random.Random, seed: int, *, shape=None, var=None, ask=None, a=No
         return Item("lin1.chunk", "linear equation", "medium", seed, stem, "spr",
                     ex, ex.gridin(), rationale, params=P,
                     spr_mistakes=spr_mistakes(ex, named))
-    mistakes = _chunk_mistakes(ask, u, v0, c, coef, d, e, shape, wrong_coef, var, inner)
+    mistakes = _chunk_mistakes(ask, u, v0, c, coef, d, e, shape, wrong_coef, var, inner,
+                               a, b)
     ch, tex, why, letter = choices(ex, mistakes, rng)
     return Item("lin1.chunk", "linear equation", "medium", seed, stem, "mcq", ex,
                 letter, rationale, ch, why, tex, params=P)
 
 
-def _chunk_mistakes(ask, u, v0, c, coef, d, e, shape, wrong_coef, var, inner):
+def _chunk_mistakes(ask, u, v0, c, coef, d, e, shape, wrong_coef, var, inner,
+                    a=None, b=None):
+    """The option pool, each reason the route to its value from the numbers the
+    page prints (2026-12-07 task 5: the values are unchanged, the names now
+    follow the printed sign of the number inside the brackets).
+
+    The bracket prints (v + n) or (v - n) with n = |c|, so v = u - c, and a
+    student who solves for v moves n the way its printed sign says.
+    """
+    n = abs(c)
     adds = (v0 - c, u + c) if c < 0 else (u + c, v0 - c)
+    zero = ("reported the number inside the parentheses" if c < 0 else
+            f"reported {num(-c)}, the value of {var} that makes {inner} zero")
+    if c < 0:           # v - n = u, so v = u + n
+        add_names = (f"solved for {var} instead of {inner} and then added {num(n)} a "
+                     f"second time",
+                     f"solved for {var} instead of {inner}, subtracting {num(n)} "
+                     f"instead of adding it")
+    else:               # v + n = u, so v = u - n
+        add_names = (f"solved for {var} instead of {inner}, adding {num(n)} instead of "
+                     f"subtracting it",
+                     f"solved for {var} instead of {inner} and then subtracted {num(n)} "
+                     f"a second time")
     M: list[Mis] = []
     if ask == "chunk":
         M += [Mis(f"solved for {var} but the question asked for {inner}", v0),
-              Mis("reported the number inside the parentheses", -c),
-              Mis("added the number inside the parentheses instead of subtracting it",
-                  adds[0]),
-              Mis("added the number inside the parentheses to the wrong value", adds[1])]
+              Mis(zero, -c),
+              Mis(add_names[0], adds[0]),
+              Mis(add_names[1], adds[1])]
     elif ask == "var":
         M += [Mis(f"stopped at {inner} instead of solving for {var}", u),
-              Mis("reported the number inside the parentheses", -c),
-              Mis("added the number inside the parentheses instead of subtracting it",
+              Mis(zero, -c),
+              Mis("added the number inside the parentheses instead of subtracting it"
+                  if c > 0 else
+                  "subtracted the number inside the parentheses instead of adding it",
                   u + c),
-              Mis("changed the sign of the bracket when solving back", -v0)]
+              Mis("subtracted the wrong way round, taking the value of the bracket "
+                  "from the number inside it" if c > 0 else
+                  f"changed the sign of {var} when solving back from {inner}", -v0)]
     else:
         M += [Mis("reported the number already on the right side", d),
               Mis(f"solved for {var} but the question asked for {paren(coef, inner)}", v0),
-              Mis("added the number inside the parentheses to the answer", coef * u - c),
+              Mis(f"subtracted {num(n)}, the number inside the parentheses, from the "
+                  f"product" if c > 0 else
+                  f"added {num(n)}, the number inside the parentheses, to the product",
+                  coef * u - c),
               Mis(f"stopped at {inner} instead of the whole product", u)]
     if wrong_coef:
-        mixed = Mis("subtracted the two coefficients instead of adding them"
-                    if shape == "two_left" else
-                    "added the two coefficients instead of subtracting them",
+        # the printed coefficients: in a(v+c) + b(v+c) a negative b prints as a
+        # subtraction, so the right step there subtracts them
+        adds_ok = shape == "two_left" and b is not None and b > 0
+        slip = ("subtracted the two coefficients instead of adding them" if adds_ok
+                else "added the two coefficients instead of subtracting them")
+        mixed = Mis(slip if ask == "chunk" else f"{slip} and stopped at {inner}",
                     d / wrong_coef)
         M.insert(2, mixed) if ask == "var" else M.append(mixed)
-    M += [Mis("expanded the brackets but dropped the products of the constants", d),
-          Mis("divided by one coefficient only", d / coef if coef else None)]
+    M += [Mis("reported the number on the right side of the equation"
+              if shape == "two_left" else
+              f"reported {num(d)}, the constant printed beside the brackets", d),
+          Mis(f"divided {num(d)} by {num(coef)} instead of first subtracting it from "
+              f"{num(e)}" if shape == "single_right" and e is not None else
+              "divided by one coefficient only", d / coef if coef else None)]
     return [m for m in M if m.value is not None and m.value != 0]
 
 

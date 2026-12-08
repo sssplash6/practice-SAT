@@ -1351,6 +1351,527 @@ def check_interpret_x_intercept(item) -> str:
                    f"; the model reaches zero at {float(xi):.4f}")
 
 
+# ======================================================= m1 siblings
+#
+# The wave-m1 wording siblings (`_alt1`) and easy siblings (`_easy<k>`). Each
+# reads its own printed phrasing, which differs from its parent's, and decides
+# the four options exactly as the parent's check does.
+
+def check_affine_alt(item) -> str:
+    """rate(v - s) + t: a change in v moves the output by the rate times it."""
+    m = re.search(rf"= (\({N}\)|{N})\([a-z] - {N}\) \+ {N}", item.stem)
+    if m is None:
+        raise Unreadable("no shifted conversion printed")
+    rate = num(m.group(1))
+    d = re.search(rf"(?:rose by|rises by|worked|used|weighs) {N} (?:°F|kWh|more hours|"
+                  rf"more minutes|pounds more)", item.stem)
+    if d is None:
+        raise Unreadable("the stem states no change")
+    return one_number(item, rate * num(d.group(1)), "the rate times the change alone")
+
+
+XINT_TIME = re.compile(rf"(?:will run out|will run out of rice|will burn out|will reach the "
+                       rf"runway|will be completely melted) (?:about )?{N} "
+                       rf"(?:hours|days|minutes) after")
+
+
+def check_interpret_x_intercept_alt(item) -> str:
+    """Exactly one sentence says when the modelled quantity reaches zero."""
+    m = re.search(rf"= {N} - {N}x", item.stem)
+    if m is None:
+        raise Unreadable("no decreasing model printed")
+    b, rate = num(m.group(1)), num(m.group(2))
+    if rate == 0:
+        raise Unreadable("a flat model never reaches zero")
+    xi = b / rate
+    hits = []
+    for c in item.choices:
+        mm = XINT_TIME.search(c)
+        if mm:
+            # printed to the nearest tenth, so within a twentieth of the exact time
+            hits.append(abs(num(mm.group(1)) - xi) <= Q(1, 20))
+            continue
+        hits.append(bool(re.match(r"The number of seconds it took the train to stop", c)))
+    return one_hit(item, hits, "the time the quantity runs out",
+                   f"; the model reaches zero at {float(xi):.4f}")
+
+
+def check_tiered_alt(item) -> str:
+    """Exactly one option charges what the two printed prices come to."""
+    stem = item.stem
+    m = re.search(rf"\${N} (?:per \w+ |each )?for the first (?:{N} )?\w+", stem)
+    mb = re.search(rf"and \${N} for each additional", stem)
+    if m is None or mb is None:
+        raise Unreadable("an unfamiliar tiered-price situation")
+    a, k, b = num(m.group(1)), (num(m.group(2)) if m.group(2) else Q(1)), num(mb.group(1))
+
+    def total(n):
+        return k * a + b * (n - k)
+
+    tries = [k, k + 1, k + 4, k + 10]
+    hits = [ln is not None and all(ln[0] * n + ln[1] == total(n) for n in tries)
+            for ln in lines(item)]
+    return one_hit(item, hits, "the two printed prices at several sizes")
+
+
+def check_unit_relation_alt(item) -> str:
+    """A two-unit table: the factor between the units, or one count in terms of two."""
+    vals = [(num(r[1]), num(r[2])) for r in item.table[1:]]
+    stem = item.stem
+    solve = re.search(r"expresses ([a-z]) in terms of ([a-z]) and ([a-z])\?", stem)
+    if solve is None:
+        mm = re.search(r"\b([a-z]) (?:miles|kWh) is equivalent to ([a-z]) "
+                       r"|mass of ([a-z]) kilograms has a weight of ([a-z]) "
+                       r"|food calories, ([a-z]), to the equivalent number of "
+                       r"kilojoules, ([a-z])", stem)
+        if mm is None:
+            raise Unreadable("the stem names no pair of quantities")
+        u, w = [g for g in mm.groups() if g]
+        ratio = vals[0][1] / vals[0][0]
+        hits = []
+        for c in item.choices:
+            try:
+                coef, const = row(c)
+            except (Unreadable, ZeroDivisionError):
+                hits.append(False)
+                continue
+            if set(coef) != {u, w} or const != 0:
+                hits.append(False)
+                continue
+            got = [-coef[u] / coef[w] * t for t in (Q(1), Q(2), Q(7))]
+            hits.append(all(near(g, ratio * t, rel=0.02)
+                            for g, t in zip(got, (Q(1), Q(2), Q(7)))))
+        return one_hit(item, hits, "the second unit as the table's own multiple of the first",
+                       f"; the table gives {float(ratio):.3f}")
+    two, one, three = solve.groups()
+    total = stem_num(stem, rf"(?:total of|received) {N}")
+    ap, af, ac = vals[0][0], vals[1][0], vals[2][0]
+    hits = []
+    for c in item.choices:
+        try:
+            coef, const = row(c)
+        except (Unreadable, ZeroDivisionError):
+            hits.append(False)
+            continue
+        if set(coef) != {one, two, three}:
+            hits.append(False)
+            continue
+        scale = af / coef[two]
+        hits.append(coef[one] * scale == ap and coef[three] * scale == ac
+                    and const * scale == total)
+    return one_hit(item, hits, "the same plane as the table's own sum",
+                   f"; the sum is {ap}{one} + {af}{two} + {ac}{three} = {total}")
+
+
+def check_interpret_slope_easy(item) -> str:
+    """y = mx: exactly one sentence names m as the amount for each one unit."""
+    m = (re.search(rf"\b[a-z] = {N}[a-z]\b", item.stem)
+         or re.search(rf"= {N} \+ ({N})[a-z]\b", item.stem))
+    if m is None:
+        raise Unreadable("no rate printed")
+    rate = num(m.group(m.lastindex))
+    hits = []
+    for c in item.choices:
+        first = re.search(N, c)
+        claim = bool(re.search(r"\b(per|each)\b", c, re.I)) and "total" not in c.lower()
+        hits.append(claim and first is not None and num(first.group(1)) == rate)
+    return one_hit(item, hits, "the amount for each one unit of the input",
+                   f"; the printed rate is {rate}")
+
+
+CONST_START = ("when the storm ended", "when Jamal opened it", "when it was planted",
+               "before the truck was driven", "on December 1", "when Tavon purchased it",
+               "when it was first measured")
+
+
+def check_interpret_constant_easy(item) -> str:
+    """f(x) = b +/- mx: exactly one sentence names b as the amount at the start."""
+    stem = item.stem
+    body = re.search(rf"= {N} [+-] {N}[a-z]", stem)
+    if body is not None:
+        b = num(body.group(1))
+    else:
+        body = re.search(rf"= {N}[a-z] \+ {N}\b", stem)
+        if body is None:
+            raise Unreadable("no start-value model printed")
+        b = num(body.group(2))
+    asked = stem_num(stem, rf"(?:interpretation of|does) {N} (?:in this|represent)")
+    if asked != b:
+        raise AssertionError(f"the question asks about {asked}, not the constant term {b}")
+    hits = [any(s in c for s in CONST_START)
+            and not re.search(r"\b(each|total|end)\b", c) for c in item.choices]
+    return one_hit(item, hits, "the modelled quantity at the start")
+
+
+def check_interpret_point_easy(item) -> str:
+    """P(t) = v: exactly one sentence gives v in the year t years after the base year."""
+    stem = item.stem
+    m = re.search(rf"[A-Z]\([a-z]\) = {N} \+ {N}[a-z]", stem)
+    stated = re.search(rf"[A-Z]\({N}\) = {N}", stem)
+    if m is None or stated is None:
+        raise Unreadable("no model and stated value printed")
+    b, rate = num(m.group(1)), num(m.group(2))
+    t, v = num(stated.group(1)), num(stated.group(2))
+    if b + rate * t != v:
+        raise AssertionError(f"the model gives {b + rate * t}, not the printed {v}")
+    year = stem_num(stem, rf"(?:years|year) after {N}") + t
+    hits = []
+    for c in item.choices:
+        mm = re.search(rf"{N} [\w ]+? in (\d{{4}})\.", c)
+        hits.append(bool(mm) and num(mm.group(1)) == v and Q(mm.group(2)) == year)
+    return one_hit(item, hits, "the model's value in the right year",
+                   f"; the model gives {v} in {year}")
+
+
+VALUE_EASY_SITS = [
+    ("rent a bike", rf"charges \${N} to rent", rf"plus \${N} for each hour",
+     rf"for {N} hours"),
+    ("climbing gym", rf"fee of \${N}", rf"and \${N} for each visit", rf"and {N} visits"),
+    ("sunflower", rf"is {N} centimeters", rf"grows {N} cm each week", rf"after {N} weeks"),
+    ("field trip", rf"raised \${N} for", rf"raise \${N} more", rf"washing {N} cars"),
+    ("swimming pool", rf"contains {N} gallons", rf"rate of {N} gallons",
+     rf"after {N} minutes"),
+    ("film club", rf"club has {N} members", rf"semester, {N} new members",
+     rf"have {N} days after"),
+    ("bus is traveling", None, rf"d = {N}t", rf"bus be {N} seconds"),
+    ("accelerate", rf"s = {N} \+", rf"\+ {N}t", rf"car {N} seconds"),
+]
+
+
+def check_model_value_easy(item) -> str:
+    """A starting amount plus a rate times a count, read from the words."""
+    for marker, bp, mp, xp in VALUE_EASY_SITS:
+        if marker in item.stem:
+            b = stem_num(item.stem, bp) if bp else Q(0)
+            rate, x = (stem_num(item.stem, p) for p in (mp, xp))
+            return one_number(item, b + rate * x, "the model at the printed count")
+    raise Unreadable("an unfamiliar modelled situation")
+
+
+INVERSE_EASY_SITS = [
+    ("kayak", rf"C = {N} \+ {N}h", rf"paid \${N}"),
+    ("electrician", rf"fee of \${N} plus \${N} for each hour", rf"job was \${N}"),
+    ("savings account", rf"S = {N} \+ {N}w", rf"have \${N}"),
+    ("bean plant", rf"h = {N} \+ {N}d", rf"plant {N} cm tall"),
+    ("arcade", rf"f\(x\) = {N} \+ {N}x", rf"total cost of \${N}"),
+]
+
+
+def check_model_value_easy_inverse(item) -> str:
+    """A total run back through a fee plus a rate to the count that made it."""
+    for marker, model, tp in INVERSE_EASY_SITS:
+        if marker in item.stem:
+            b, rate = stem_num(item.stem, model), stem_num(item.stem, model, 2)
+            if rate == 0:
+                raise Unreadable("a zero rate cannot be inverted")
+            total = stem_num(item.stem, tp)
+            return one_number(item, (total - b) / rate, "the count the total implies")
+    raise Unreadable("an unfamiliar modelled situation")
+
+
+# ------------------------------------------- m1 Bluebook new kinds
+
+def _rule_line(rule: str, letter: str = "x") -> tuple[Q, Q]:
+    """A printed rule in one letter, as (slope, value at 0), by evaluating it."""
+    f0, f1 = at(rule, letter, Q(0)), at(rule, letter, Q(1))
+    if at(rule, letter, Q(5)) != f0 + 5 * (f1 - f0):
+        raise Unreadable(f"{rule!r} is not linear")
+    return f1 - f0, f0
+
+
+def check_solve_input(item) -> str:
+    """The printed rule set equal to the printed value, solved for the input."""
+    m = re.search(r"(?:defined by [a-z]\(x\) = |function p\(x\) = )(.+?)"
+                  r"(?:\. For what| to determine)", item.stem)
+    v = re.search(rf"[a-z]\(x\) = {N}\?", item.stem) or re.search(rf"profit of \${N}",
+                                                                   item.stem)
+    if m is None or v is None:
+        raise Unreadable("no rule and value printed")
+    slope, const = _rule_line(m.group(1))
+    if slope == 0:
+        raise Unreadable("a flat rule cannot be solved")
+    return one_number(item, (num(v.group(1)) - const) / slope, "the input the value needs")
+
+
+def check_coefficient_easy(item) -> str:
+    """f(x) = mx + b and one value of f: b is the value less m times the input."""
+    head = re.match(r"[a-z]\(x\) = (.*?) \+ b ", item.stem)
+    val = (re.search(rf"[a-z]\(({N})\) = ({N})\. What", item.stem)
+           or re.search(rf"When x = ({N}), [a-z]\(x\) = ({N})\.", item.stem))
+    if head is None or val is None:
+        raise Unreadable("no rule and value printed")
+    m = at(head.group(1), "x", Q(1))
+    x1, y1 = num(val.group(1)), num(val.group(3))
+    return one_number(item, y1 - m * x1, "the constant the value pins down")
+
+
+def check_y_intercept_easy(item) -> str:
+    """The point where the printed or drawn line meets the y-axis."""
+    if item.figure:
+        _, b = line_from_grid(item.figure)
+    else:
+        body = re.search(r"defined by [A-Za-z]\([a-z]\) = (.+?)\. What", item.stem)
+        if body is None:
+            raise Unreadable("no rule printed in the stem")
+        _, b = side(body.group(1))
+    hits = []
+    for c in item.choices:
+        try:
+            hits.append(point(c) == (Q(0), b))
+        except Unreadable:
+            hits.append(False)
+    return one_hit(item, hits, "the line's y-intercept", f"; the line meets x = 0 at {b}")
+
+
+def check_describe(item) -> str:
+    """Linear or exponential, up or down, from the printed table, line or sentence."""
+    stem = item.stem
+    if item.table:
+        ys = [num(r[1]) for r in item.table[1:]]
+        diffs = {b - a for a, b in zip(ys, ys[1:])}
+        ratios = {b / a for a, b in zip(ys, ys[1:]) if a != 0}
+        if len(diffs) == 1:
+            kind = "linear"
+        elif len(ratios) == 1:
+            kind = "exponential"
+        else:
+            raise Unreadable("the table is neither linear nor exponential")
+        up = ys[1] > ys[0]
+    elif item.figure:
+        slope, _ = line_from_grid(item.figure)
+        kind, up = "linear", slope > 0
+    elif re.search(rf"equals {N}% of x", stem):
+        kind, up = "linear", num(re.search(rf"equals {N}% of x", stem).group(1)) > 0
+    else:
+        pc = re.search(rf"\(x \+ 1\) is {N}% of", stem)
+        step = re.search(rf"\(x \+ 1\) is {N} (more|less) than", stem)
+        if pc:
+            kind, up = "exponential", num(pc.group(1)) > 100
+        elif step:
+            kind, up = "linear", step.group(2) == "more"
+        else:
+            raise Unreadable("no description printed")
+    want = f"{'Increasing' if up else 'Decreasing'} {kind}"
+    return one_hit(item, [c == want for c in item.choices], "the printed kind of change",
+                   f"; the item shows {want.lower()}")
+
+
+def check_slope_of_rule(item) -> str:
+    """The slope a printed rule carries, or the rate it falls at."""
+    par = re.match(r"[a-z]\(x\) = (.+?) For the given", item.stem)
+    if par:
+        coef, _ = side(par.group(1))
+        return one_number(item, coef.get("x", Q(0)), "the slope of the printed rule")
+    m = re.search(rf"= {N} - {N}t", item.stem)
+    if m is None:
+        raise Unreadable("no decreasing rule printed")
+    return one_number(item, num(m.group(2)), "the amount lost each unit of time")
+
+
+def check_fee_and_rate(item) -> str:
+    """Exactly one option is the fee plus the rate times the count, at several counts."""
+    rate = stem_num(item.stem, rf"\${N} (?:per day|for each lesson|for each hour)")
+    fee = stem_num(item.stem, rf"fee of \${N}")
+    hits = []
+    for c in item.choices:
+        rhs = c.split("=", 1)[1]
+        letters = set(re.findall(r"[a-z]", rhs))
+        if len(letters) != 1:
+            hits.append(False)
+            continue
+        v = letters.pop()
+        hits.append(all(at(rhs, v, Q(n)) == fee + rate * n for n in (0, 1, 5)))
+    return one_hit(item, hits, "the fee plus the rate at several counts")
+
+
+def check_intercept_sum(item) -> str:
+    """a + b from the printed rule's two intercepts."""
+    body = re.search(r"defined by [a-z]\(x\) = (.+?)\. The graph", item.stem)
+    if body is None:
+        raise Unreadable("no rule printed")
+    coef, c = side(body.group(1))
+    m = coef.get("x", Q(0))
+    if m == 0:
+        raise Unreadable("a flat line has no x-intercept")
+    return one_number(item, -c / m + c, "the sum of the two intercepts")
+
+
+def check_quotient_table(item) -> str:
+    """f(x) = g(x)(x + c) from the printed table; f's y-intercept."""
+    c = stem_num(item.stem, rf"/\(x \+ {N}\)")
+    rows = [(num(r[0]), num(r[1])) for r in item.table[1:]]
+    fs = [(x, g * (x + c)) for x, g in rows]
+    m, b = fit([x for x, _ in fs], [y for _, y in fs])
+    hits = []
+    for ch in item.choices:
+        try:
+            hits.append(point(ch) == (Q(0), b))
+        except Unreadable:
+            hits.append(False)
+    return one_hit(item, hits, "the y-intercept of the recovered f",
+                   f"; f(x) = {m}x + {b}")
+
+
+def check_table_shifted(item) -> str:
+    """The table fixes f; h is f less the printed shift."""
+    k = stem_num(item.stem, rf"h\(x\) = f\(x\) - {N}")
+    m, b = fit(*columns(item.table))
+    hits = [ln == (m, b - k) for ln in lines(item)]
+    return one_hit(item, hits, "the table's line lowered by the shift",
+                   f"; h(x) = {m}x + {b - k}")
+
+
+def check_parameter_value(item) -> str:
+    """b from g(c + p) = c/q, each option evaluated at several values of c."""
+    k = stem_num(item.stem, rf"g\(x\) = b - {N}x")
+    p = stem_num(item.stem, rf"g\(c \+ {N}\)")
+    qd = stem_num(item.stem, rf"\) = c/{N}")
+    hits = []
+    for ch in item.choices:
+        try:
+            hits.append(all(at(ch, "c", Q(v)) == Q(v) / qd + k * (v + p)
+                            for v in (1, 2, 5)))
+        except Unreadable:
+            hits.append(False)
+    return one_hit(item, hits, "the value of b at several values of c")
+
+
+def check_tiered_from_total(item) -> str:
+    """The one line that charges the fee at k hours and the total at n hours."""
+    fee = stem_num(item.stem, rf"charges \${N} for the first")
+    k = Q({"two": 2, "three": 3, "four": 4}[re.search(r"first (\w+) hours",
+                                                       item.stem).group(1)])
+    n = stem_num(item.stem, rf"(?:for|took|lasted) {N} hours")
+    total = stem_num(item.stem, rf"(?:is|cost) \${N}")
+    hits = [ln is not None and ln[0] * k + ln[1] == fee and ln[0] * n + ln[1] == total
+            for ln in lines(item)]
+    return one_hit(item, hits, "the fee at the block and the total at the stated hours")
+
+
+def check_shift_constant(item) -> str:
+    """A grid-in only: nothing printed to choose between."""
+    raise Unreadable("lin.shift_constant prints no options")
+
+
+# ------------------------------------------- m2 siblings and medium variants
+
+RATE_AMOUNT = re.compile(rf"\${N} (?:per|for each)\b")
+
+
+def check_fee_and_rate_alt(item) -> str:
+    """The rate is the amount printed per unit, the fee the other amount; exactly one
+    option is the fee plus the rate times the count, at several counts."""
+    amounts = re.findall(rf"\${N}", item.stem)
+    rates = RATE_AMOUNT.findall(item.stem)
+    if len(amounts) != 2 or len(rates) != 1:
+        raise Unreadable("the stem does not print one rate and one fee")
+    rate = num(rates[0])
+    others = [num(a) for a in amounts if num(a) != rate]
+    if len(others) != 1:
+        raise Unreadable("the fee and the rate print the same amount")
+    fee = others[0]
+    hits = []
+    for c in item.choices:
+        rhs = c.split("=", 1)[1]
+        letters = set(re.findall(r"[a-z]", rhs))
+        if len(letters) != 1:
+            hits.append(False)
+            continue
+        v = letters.pop()
+        hits.append(all(at(rhs, v, Q(n)) == fee + rate * n for n in (0, 1, 5)))
+    return one_hit(item, hits, "the fee plus the rate at several counts")
+
+
+def check_tiered_from_total_alt(item) -> str:
+    """The block fee is the first dollar amount and the total the second; the one
+    line that charges the fee at k units and the total at the stated units."""
+    stem = item.stem
+    dollars = re.findall(rf"\${N}", stem)
+    if len(dollars) != 2:
+        raise Unreadable("the stem does not print a fee and a total")
+    fee, total = num(dollars[0]), num(dollars[1])
+    k = stem_num(stem, r"x ≥ (\d+)")
+    word = re.search(r"first (two|three|four) ", stem)
+    if word is None or WORDS[word.group(1)] != k:
+        raise Unreadable("the block the fee covers is not the domain's lower end")
+    n = stem_num(stem, r"(\d+) (?:hours|days|sessions)\b")
+    hits = [ln is not None and ln[0] * k + ln[1] == fee and ln[0] * n + ln[1] == total
+            for ln in lines(item)]
+    return one_hit(item, hits, "the fee at the block and the total at the stated units")
+
+
+def check_x_intercept_med(item) -> str:
+    """Exactly one printed point is where the stated line meets the x-axis."""
+    stem = item.stem
+    mm = re.search(rf"slope of {N} and a y-intercept at \({N}, {N}\)", stem)
+    if mm:
+        if num(mm.group(2)) != 0:
+            raise Unreadable("the stated y-intercept is not on the y-axis")
+        m, b = num(mm.group(1)), num(mm.group(3))
+    else:
+        rule = re.search(r"The graph of [a-z]\(x\) = (.+?) is a line", stem)
+        if rule is None:
+            raise Unreadable("no slope, intercept or rule printed")
+        coef, b = side(rule.group(1))
+        m = coef.get("x", Q(0))
+    if m == 0:
+        raise Unreadable("a flat line has no single x-intercept")
+    hits = []
+    for c in item.choices:
+        try:
+            x, y = point(c)
+        except Unreadable:
+            hits.append(False)
+            continue
+        hits.append(y == 0 and m * x + b == 0)
+    return one_hit(item, hits, "the zero of the stated line", f"; y = {m}x + {b}")
+
+
+def check_two_points_med(item) -> str:
+    """Two dated readings, printed in a table or a sentence; exactly one option gives
+    the reading's value at several values of t, counted from the stated year."""
+    stem = item.stem
+    if item.table:
+        (y1, v1), (y2, v2) = [(num(r[0]), num(r[1])) for r in item.table[1:]]
+    else:
+        mm = re.search(rf"{N} [a-z][a-z ]*? in (\d{{4}}) and {N} [a-z][a-z ]*? in "
+                       rf"(\d{{4}})", stem)
+        if mm is None:
+            raise Unreadable("no two dated readings printed")
+        v1, y1, v2, y2 = (num(mm.group(i)) for i in (1, 2, 3, 4))
+    ref = stem_num(stem, r"t years after (\d{4})")
+    if y1 == y2:
+        raise Unreadable("the two readings share a year")
+    slope = (v2 - v1) / (y2 - y1)
+
+    def want(t):
+        return v1 + slope * (ref + t - y1)
+    hits = []
+    for c in item.choices:
+        try:
+            rhs = c.split("=", 1)[1]
+            hits.append(all(at(rhs, "t", Q(t)) == want(t) for t in (0, 1, 7)))
+        except Unreadable:
+            hits.append(False)
+    return one_hit(item, hits, "the two readings' line, counted from the stated year",
+                   f"; slope {slope}")
+
+
+def check_model_change(item) -> str:
+    """The printed rule, and the two inputs of the closing question, larger first."""
+    stem = item.stem
+    mm = re.search(rf"= {N}([a-z]) \+ {N}", stem)
+    if mm is None:
+        raise Unreadable("no rule mx + b printed")
+    m, b = num(mm.group(1)), num(mm.group(3))
+    last = stem.split(". ")[-1]
+    nums = [num(v) for v in re.findall(N, last)]
+    if len(nums) != 2 or nums[0] <= nums[1]:
+        raise Unreadable(f"the question does not name a larger and a smaller input: {last!r}")
+    x2, x1 = nums
+    return one_number(item, (m * x2 + b) - (m * x1 + b), "the change between the inputs")
+
+
 CHECKS = {
     "lin.evaluate": check_evaluate,
     "lin.coefficient": check_coefficient,
@@ -1375,7 +1896,401 @@ CHECKS = {
     "lin.parameter_intercept": check_parameter_intercept,
     "lin.affine_conversion": check_affine_conversion,
     "lin.unit_relation": check_unit_relation,
+    "lin.affine_conversion_alt1": check_affine_alt,
+    "lin.interpret_x_intercept_alt1": check_interpret_x_intercept_alt,
+    "lin.tiered_cost_alt1": check_tiered_alt,
+    "lin.unit_relation_alt1": check_unit_relation_alt,
+    "lin.interpret_slope_easy1": check_interpret_slope_easy,
+    "lin.interpret_constant_easy1": check_interpret_constant_easy,
+    "lin.interpret_constant_easy2": check_interpret_point_easy,
+    "lin.model_value_easy1": check_model_value_easy,
+    "lin.model_value_easy2": check_model_value_easy_inverse,
+    "lin.solve_input": check_solve_input,
+    "lin.coefficient_easy1": check_coefficient_easy,
+    "lin.y_intercept_easy1": check_y_intercept_easy,
+    "lin.describe_growth": check_describe,
+    "lin.slope_of_rule": check_slope_of_rule,
+    "lin.fee_and_rate": check_fee_and_rate,
+    "lin.intercept_sum": check_intercept_sum,
+    "lin.quotient_table": check_quotient_table,
+    "lin.table_shifted": check_table_shifted,
+    "lin.parameter_value": check_parameter_value,
+    "lin.tiered_from_total": check_tiered_from_total,
+    "lin.shift_constant": check_shift_constant,
+    "lin.fee_and_rate_alt1": check_fee_and_rate_alt,
+    "lin.tiered_from_total_alt1": check_tiered_from_total_alt,
+    "lin.shift_constant_alt1": check_shift_constant,
+    "lin.x_intercept_med1": check_x_intercept_med,
+    "lin.from_table_med1": check_from_table,
+    "lin.context_two_points_med1": check_two_points_med,
+    "lin.model_change": check_model_change,
+    # task-5 corrected siblings: the parents' stems, so the parents' readers
+    "lin.affine_conversion_alt2": check_affine_conversion,
+    "lin.combine_alt1": check_combine,
+    "lin.inner_scale_alt1": check_inner_scale,
+    "lin.x_intercept_alt1": check_x_intercept,
+    "lin.model_value_easy1_alt1": check_model_value_easy,
+    "lin.model_value_easy2_alt1": check_model_value_easy_inverse,
+    "lin.slope_of_rule_alt1": check_slope_of_rule,
+    "lin.graph_read_alt1": check_graph_read,
 }
+
+
+# ---- task 3 group T4 scenario siblings (families/scenario.py)
+#
+# A scenario stem is assembled from a case's sentences, so these readers never look for a situation's own words.
+# They find the two amounts the setup prints and which one is the rate (the one whose sentence says per, each or
+# every one of the unit x counts), whether the amount grows or is used up (the words of the setup and of the
+# quantity asked for), and the letters, equation or picture the question prints.
+
+_SN = r"(-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?)"     # a number, never swallowing the comma after it
+
+
+def _alike(a, b):
+    """'hour' and 'hours', 'kilogram' and 'kilograms': a shared start of four letters, or a whole short word."""
+    if min(len(a), len(b)) >= 4:
+        return a[:4] == b[:4]
+    return a == b or (b.startswith(a) if len(a) < len(b) else a.startswith(b))
+
+
+def _counted(xdef):
+    """The noun x counts or measures in: 'the number of hours the car is parked' -> 'hours', 'the weight, in
+    kilograms, of the shipment' -> 'kilograms'."""
+    m = re.search(r"\bnumber of ([a-z\-]+)", xdef) or re.search(r"\bin ([a-z\-]+)", xdef)
+    if not m:
+        raise Unreadable(f"no counted noun in {xdef!r}")
+    return m.group(1)
+
+
+def _quantities(setup):
+    """Each printed amount in the setup, as (value, unit words, clause). A number joined to a word by a hyphen
+    ('a 2,000-piece puzzle') or an age ('at age 3') is not an amount."""
+    out = []
+    for cl in re.split(r"(?<=\.)\s+|\s+(?:plus|and)\s+", setup):
+        for m in re.finditer(r"(\$?)" + _SN + r"(%?)(-?)((?:\s+[a-z\-]+){0,3})", cl):
+            if m.group(4) or re.search(r"\bages?\s+$", cl[:m.start()]):
+                continue
+            unit = {"$"} if m.group(1) else {"%"} if m.group(3) else set(m.group(5).split())
+            if unit:
+                out.append((num(m.group(2)), unit, cl))
+    return out
+
+
+def _rate_and_fixed(setup, noun):
+    """(rate, start): the rate is the amount whose clause says per, each or every one of x's units (failing
+    that, per, each or every of anything); the start is the other amount, in the rate's own unit if two remain."""
+    qs = _quantities(setup)
+
+    def marked(cl, strict):
+        for words in re.findall(r"\b(?:per|each|every)((?:\s+[a-z\-]+){1,3})", cl, re.I):
+            if not strict or any(_alike(w, noun) for w in words.lower().split()):
+                return True
+        return False
+    rate = None
+    for strict in (True, False):
+        hits = [q_ for q_ in qs if marked(q_[2], strict)]
+        if len(hits) == 1:
+            rate = hits[0]
+            break
+        if len(hits) > 1:
+            raise Unreadable(f"{len(hits)} amounts read as an amount per unit")
+    if rate is None:
+        raise Unreadable("no amount reads as an amount per unit")
+    rest = [q_ for q_ in qs if q_ is not rate]
+    same = [q_ for q_ in rest if any(_alike(u, w) for u in q_[1] for w in rate[1])]
+    rest = same if len(same) == 1 else rest
+    if len(rest) != 1:
+        raise Unreadable(f"{len(rest)} other amounts, not one starting amount")
+    return rate[0], rest[0][0]
+
+
+# an amount that is used up, paid down or left over, in the setup's words or the asked quantity's
+_DOWN = re.compile(r"\b(left|still (?:in|on|to be|owes?)|remain\w*|owes?|drain\w*|drop\w*|fall\w*|fell|cool\w*|"
+                   r"melt\w*|evaporat\w*|los\w*|uses? up|used up|spends?|burn\w*|empties|emptied|unload\w*|"
+                   r"feeds?|pours?|hands? out|serves?|removes?|pays? down|decreas\w*|lower\w*|shrink\w*)\b", re.I)
+
+
+def _setup_line(setup, xdef, ydef):
+    """(slope, start) of the situation the setup describes."""
+    rate, start = _rate_and_fixed(setup, _counted(xdef))
+    return (-rate if _DOWN.search(setup + " " + ydef) else rate), start
+
+
+def check_model_value_alt1(item) -> str:
+    """The setup's start and rate at the printed input; multiple choice or grid-in."""
+    m = re.search(rf"^(.*) What is (.+?) when (.+?) is {_SN}\?$", item.stem)
+    if not m:
+        raise Unreadable("not a 'what is <y> when <x> is <n>' stem")
+    setup, ydef, xdef, x = m.group(1), m.group(2), m.group(3), num(m.group(4))
+    slope, start = _setup_line(setup, xdef, ydef)
+    want = start + slope * x
+    if item.fmt == "spr":
+        got = num(item.answer)
+        assert got == want, f"keyed {got}, but the setup gives {want} at {x}"
+        return "the setup's total at the printed input"
+    return one_number(item, want, "the setup's total at the printed input")
+
+
+def _eq_line(eq):
+    """'C = 42n + 12' or 'B = 1,800 - 24d' -> (Y, X, slope, intercept)."""
+    m = re.fullmatch(rf"(\w) = {_SN}(\w) \+ {_SN}", eq)
+    if m:
+        return m.group(1), m.group(3), num(m.group(2)), num(m.group(4))
+    m = re.fullmatch(rf"(\w) = {_SN} - {_SN}(\w)", eq)
+    if m:
+        return m.group(1), m.group(4), -num(m.group(3)), num(m.group(2))
+    raise Unreadable(f"an unfamiliar equation {eq!r}")
+
+
+def _claim(option, xdef, ydef, slope, icpt):
+    """(true?, what it is about) for one sentence, decided from its own words: 'rate' (a change in one quantity
+    for each change in the other), 'y_at_x' (the value of y at a stated x), or 'x_at_y' (the x at a stated y,
+    with the stated y)."""
+    t = option.strip().rstrip(".")
+    low = t.lower()
+    xdef, ydef = xdef.rstrip(",").lower(), ydef.rstrip(",").lower()   # a definition closes its aside mid-sentence
+    m = re.fullmatch(rf"(.+?),? (increases|decreases) by {_SN} for each (increase|decrease) of {_SN} in (.+)", low)
+    if m:
+        a, sa, d, sb, k, b_ = m.groups()
+        ratio = num(d) / num(k) * (1 if sa == "increases" else -1) * (1 if sb == "increase" else -1)
+        if a == ydef and b_ == xdef:
+            return slope == ratio, "rate"
+        if a == xdef and b_ == ydef:
+            return slope != 0 and 1 / slope == ratio, "rate"
+        raise Unreadable(f"{option!r} names neither quantity pair")
+    m = re.fullmatch(rf"(.+?),? is {_SN} when (.+?),? is {_SN}", low)
+    if m:
+        a, v, b_, at_ = m.groups()
+        if a == ydef and b_ == xdef:
+            return icpt + slope * num(at_) == num(v), "y_at_x"
+        if a == xdef and b_ == ydef:
+            return icpt + slope * num(v) == num(at_), ("x_at_y", num(at_))
+        raise Unreadable(f"{option!r} does not pair the two quantities")
+    raise Unreadable(f"an unfamiliar interpretation {option!r}")
+
+
+def _claim_true(option, xdef, ydef, slope, icpt):
+    return _claim(option, xdef, ydef, slope, icpt)[0]
+
+
+INTERPRET_SCENARIO = (rf"The equation (.+?) models this situation, where (\w) is (.+?) and (\w) is (.+?)\. What is "
+                      rf"the best interpretation of {_SN} in this context\?$")
+
+
+def check_interpret_constant_alt1(item) -> str:
+    """Exactly one sentence is true of the printed equation, it is keyed, and the asked number is the
+    constant term."""
+    m = re.search(INTERPRET_SCENARIO, item.stem)
+    if not m:
+        raise Unreadable("not the scenario interpretation stem")
+    eq, Y, ydef, X, xdef, asked = m.groups()
+    Y2, X2, slope, icpt = _eq_line(eq)
+    if (Y2, X2) != (Y, X):
+        raise AssertionError(f"the equation's letters {Y2}, {X2} are not the defined {Y}, {X}")
+    if icpt != num(asked):
+        raise AssertionError(f"the asked number {asked} is not the constant term of {eq}")
+    hits = [_claim_true(c, xdef, ydef, slope, icpt) for c in item.choices]
+    return one_hit(item, hits, "the one true sentence, the value of y when x is 0")
+
+
+def check_interpret_x_intercept_alt2(item) -> str:
+    """Several sentences may be true of the line (its slope, its y-intercept); exactly one of them is about
+    the x-intercept (the value of x at which y is 0), and it is keyed."""
+    m = re.search(rf"The equation y = {_SN} - {_SN}x models this situation, where y is (.+?) and x is (.+?)\. "
+                  rf"The graph of this equation in the xy-plane is a line\. What is the best interpretation of the "
+                  rf"x-intercept of the graph in this context\?$", item.stem)
+    if not m:
+        raise Unreadable("not the scenario x-intercept stem")
+    b, mm, ydef, xdef = num(m.group(1)), num(m.group(2)), m.group(3), m.group(4)
+    hits = []
+    for c in item.choices:
+        true, kind = _claim(c, xdef, ydef, -mm, b)
+        if kind == "y_at_x":            # 'y is 0 when x is 25' (reviewer, 2026-12-07): about y = 0 only if it says 0
+            said = re.fullmatch(rf"(.+?),? is {_SN} when (.+?),? is {_SN}", c.strip().rstrip(".").lower())
+            hits.append(true and num(said.group(2)) == 0)
+        else:
+            hits.append(true and kind == ("x_at_y", 0))
+    return one_hit(item, hits, "the one true sentence about where y is 0")
+
+
+def check_fee_and_rate_alt2(item) -> str:
+    """Exactly one option is the setup's start plus its rate times the count, at several counts."""
+    m = re.search(r"^(.*) Which equation gives (\w), (.+?), in terms of (\w), (.+?)\?$", item.stem)
+    if not m:
+        raise Unreadable("not the scenario equation stem")
+    setup, Y, ydef, X, xdef = m.groups()
+    slope, start = _setup_line(setup, xdef, ydef)
+    if slope <= 0:
+        raise AssertionError("the setup reads as an amount that runs down")
+    return _one_setup_line(item, Y, X, slope, start)
+
+
+def check_model_equation_alt1(item) -> str:
+    """Exactly one option is the setup's start plus (or minus) its rate times the count, at several counts."""
+    m = re.search(r"^(.*) Which equation best represents this situation, where (\w) is (.+?) and (\w) is "
+                  r"(.+?)\?$", item.stem)
+    if not m:
+        raise Unreadable("not the scenario model stem")
+    setup, X, xdef, Y, ydef = m.groups()
+    slope, start = _setup_line(setup, xdef, ydef)
+    return _one_setup_line(item, Y, X, slope, start)
+
+
+def _one_setup_line(item, Y, X, slope, start) -> str:
+    hits = []
+    for c in item.choices:
+        lhs, rhs = (s_.strip() for s_ in c.split("=", 1))
+        if lhs != Y:
+            hits.append(False)
+            continue
+        hits.append(all(at(rhs, X, Q(n_)) == start + slope * n_ for n_ in (0, 1, 5)))
+    return one_hit(item, hits, "the start plus the rate at several counts")
+
+
+def check_interpret_slope_alt1(item) -> str:
+    """Exactly one sentence is true of the printed equation, it is keyed, and it is the asked number as the
+    rate (the change in y for each 1 of x)."""
+    m = re.search(rf"The equation (.+?) models this situation, where (\w) is (.+?) and (\w) is (.+?)\. What is "
+                  rf"the best interpretation of {_SN} in this context\?$", item.stem)
+    if not m:
+        raise Unreadable("not the scenario interpretation stem")
+    eq, Y, ydef, X, xdef, asked = m.groups()
+    Y2, X2, slope, icpt = _eq_line(eq)
+    if (Y2, X2) != (Y, X):
+        raise AssertionError(f"the equation's letters {Y2}, {X2} are not the defined {Y}, {X}")
+    if abs(slope) != num(asked):
+        raise AssertionError(f"the asked number {asked} is not the coefficient of {X} in {eq}")
+    hits = [_claim_true(c, xdef, ydef, slope, icpt) for c in item.choices]
+    return one_hit(item, hits, "the one true sentence, the change in y for each 1 of x")
+
+
+def check_graph_read_alt2(item) -> str:
+    """The drawn line at the printed input, told apart from every other option on the picture's own scale."""
+    m, b, gap, run = line_from_chart(item.figure)
+    x = stem_num(item.stem, rf"y when x is {_SN}\?$")
+    want, tol = m * float(x) + b, READ * gap
+    distinct_numbers(item)
+    got = numerals(item)
+    if "closest to" not in item.stem and abs(want / gap - round(want / gap)) > 0.02:
+        raise AssertionError(f"the stem asks for the value, but the line at x = {x} ({want:.3f}) does not pass "
+                             f"through a gridline crossing")
+    hits = [v is not None and abs(float(v) - want) < tol for v in got]
+    return one_hit(item, hits, "the drawn value at the stated input",
+                   f"; the picture gives {want:.4f}, and a reader can tell {tol:.4f} apart on it")
+
+
+def check_two_points_alt1(item) -> str:
+    """The rate from the two printed readings, carried to the asked input; multiple choice or grid-in."""
+    m = re.search(rf"It is {_SN} when (.+?) is {_SN} and {_SN} when (.+?) is {_SN}\. Based on this, what is "
+                  rf"(.+?) when (.+?) is {_SN}\?$", item.stem)
+    if not m:
+        raise Unreadable("not the scenario two-readings stem")
+    y1, xd1, x1, y2, xd2, x2, _, xd3, x3 = m.groups()
+    if not xd1 == xd2 == xd3:
+        raise AssertionError("the readings and the question name different inputs")
+    y1, x1, y2, x2, x3 = (num(v) for v in (y1, x1, y2, x2, x3))
+    if x1 == x2:
+        raise AssertionError("two readings at one input give no rate")
+    want = y1 + (y2 - y1) / (x2 - x1) * (x3 - x1)
+    if item.fmt == "spr":
+        got = num(item.answer)
+        assert got == want, f"keyed {got}, but the two readings give {want} at {x3}"
+        return "the two readings' line at the asked input"
+    return one_number(item, want, "the two readings' line at the asked input")
+
+
+CHECKS.update({
+    "lin.model_value_alt1": check_model_value_alt1,
+    "lin.interpret_slope_alt1": check_interpret_slope_alt1,
+    "lin.graph_read_alt2": check_graph_read_alt2,
+    "lin.interpret_constant_alt1": check_interpret_constant_alt1,
+    "lin.interpret_x_intercept_alt2": check_interpret_x_intercept_alt2,
+    "lin.fee_and_rate_alt2": check_fee_and_rate_alt2,
+    "lin.context_two_points_alt1": check_two_points_alt1,
+    "lin.model_equation_alt1": check_model_equation_alt1,
+})
+
+# grid-in frames: the stem reader above also decides a typed answer
+SPR_CHECKS = {
+    "lin.model_value_alt1": check_model_value_alt1,
+    "lin.context_two_points_alt1": check_two_points_alt1,
+}
+
+
+# ---- task 3 wave 3, group W3c (families/scenario_w3.py)
+#
+# The stems open with a case's actor and scene and then print the numbers in sentences of this module's own, so the
+# readers below look only for those sentences, never for a situation's words.
+
+W3_TIERED = (rf"is \${_SN} for the first (\w+) (.+?) plus a fixed charge for each additional (.+?)\. "
+             rf"For {_SN} (.+?), (.+?) is \${_SN}\. Which function f gives (.+?), where x is (.+?) and "
+             rf"x ≥ {_SN}\?$")
+
+
+def check_tiered_w3(item) -> str:
+    """The charge for the first k units and the total for n units, read off the page; exactly one printed line
+    gives both, and it is keyed."""
+    m = re.search(W3_TIERED, item.stem)
+    if not m:
+        raise Unreadable("not the scenario block-and-total stem")
+    fee, word, n, total, k = num(m.group(1)), m.group(2), num(m.group(5)), num(m.group(8)), num(m.group(11))
+    if Q(WORDS.get(word, 0)) != k and (not word.isdigit() or num(word) != k):
+        raise AssertionError(f"the block of {word} units is not the domain's lower end {k}")
+    if n <= k:
+        raise AssertionError("the stated total does not reach past the block")
+    hits = [ln is not None and ln[0] * k + ln[1] == fee and ln[0] * n + ln[1] == total for ln in lines(item)]
+    return one_hit(item, hits, "the charge at the block and the total at the stated units")
+
+
+W3_SHIFT = (rf"f\({_SN}\) = {_SN} and f\({_SN}\) = {_SN}\. The equation f\(x\) = {_SN}\(x - a\) \+ "
+            rf"{_SN} defines f, where a is a constant\. What is the value of a\?$")
+
+
+def check_shift_w3(item) -> str:
+    """A grid-in: a solved from the printed rule and the first printed value, the second value on the same line."""
+    m = re.search(W3_SHIFT, item.stem)
+    if not m:
+        raise Unreadable("not the scenario point-slope stem")
+    x1, y1, x2, y2, s, c = (num(v) for v in m.groups())
+    if s == 0:
+        raise AssertionError("a flat rule cannot locate a")
+    a = x1 - (y1 - c) / s                        # s(x1 - a) + c = y1
+    if s * (x2 - a) + c != y2:
+        raise AssertionError("the second printed value is not on the printed rule")
+    if item.fmt == "spr":
+        got = num(item.answer)
+        assert got == a, f"keyed {got}, but the printed rule and value give a = {a}"
+        return "a from the printed rule and value"
+    raise Unreadable("lin.shift_constant_alt2 prints no options")
+
+
+CHECKS.update({
+    "lin.tiered_from_total_alt2": check_tiered_w3,
+    "lin.shift_constant_alt2": check_shift_w3,
+    "lin.from_table_med1_alt1": check_from_table,
+})
+SPR_CHECKS["lin.shift_constant_alt2"] = check_shift_w3
+
+
+# ------------------------------------------- task 5 (families/fixes_t5.py)
+
+def check_tiered_from_total_alt3(item) -> str:
+    """The parent's reading (one line charges the fee at k hours and the total at n hours), and the key is not
+    the one option with its constant term or the one option with its rate: neither gives it away."""
+    what = check_tiered_from_total(item)
+    got = lines(item)
+    key = got[keyed(item)]
+    if key is None:
+        raise AssertionError("the keyed option is not a line")
+    rest = [ln for i, ln in enumerate(got) if i != keyed(item) and ln is not None]
+    if not any(ln[1] == key[1] for ln in rest):
+        raise AssertionError(f"the key is the only option with the constant {key[1]}")
+    if not any(ln[0] == key[0] for ln in rest):
+        raise AssertionError(f"the key is the only option with the rate {key[0]}")
+    return what + "; the key shares its constant and its rate with a wrong option"
+
+
+CHECKS["lin.tiered_from_total_alt3"] = check_tiered_from_total_alt3
 
 
 # --------------------------------------------------- proving it can fail
@@ -1496,6 +2411,120 @@ def selftest() -> int:
     cases.append(("two options a reader of the picture cannot separate",
                   broken(item, choices=twin), check_graph_read))
 
+    # 7. a sibling's second correct answer: the tiered key with its terms swapped
+    item = first("lin.tiered_cost_alt1")
+    i = keyed(item)
+    lhs, rhs = item.choices[i].split(" = ")
+    head, tail = rhs.split(" + ")
+    twin = list(item.choices)
+    twin[(i + 1) % 4] = f"{lhs} = {tail} + {head}"
+    cases.append(("a sibling's key restated with its terms swapped",
+                  broken(item, choices=twin), check_tiered_alt))
+
+    # 8. a sibling's key under the wrong letter
+    item = first("lin.interpret_x_intercept_alt1")
+    other = "ABCD"[(keyed(item) + 1) % 4]
+    cases.append(("a sibling's key under the wrong letter",
+                  broken(item, answer=other), check_interpret_x_intercept_alt))
+
+    # 9. (task 3) a scenario interpretation whose key moved a letter, and a scenario grid-in keyed with the
+    #    total for one more unit than the stem prints
+    item = first("lin.interpret_slope_alt1")
+    other = "ABCD"[(keyed(item) + 1) % 4]
+    cases.append(("a scenario interpretation keyed on the wrong letter",
+                  broken(item, answer=other), check_interpret_slope_alt1))
+    item = next(as_printed(it) for it in (generate("lin.model_value_alt1", s) for s in range(400))
+                if it.fmt == "spr")
+    slip = num(item.answer) + abs(Q(item.params["m"][0], item.params["m"][1]))
+    cases.append(("a scenario grid-in keyed one unit too far",
+                  broken(item, answer=str(slip)), check_model_value_alt1))
+    # 10. (task 3) an x-intercept item keyed on the slope's sentence, which is true of the line but not about
+    #     its x-intercept; and a scenario equation item with the key restated, terms swapped, in another slot
+    item = first("lin.interpret_x_intercept_alt2")
+    slope_at = item.params["roles"].index("rate") if "rate" in item.params["roles"] else None
+    if slope_at is not None:
+        cases.append(("an x-intercept item keyed on the slope's true sentence",
+                      broken(item, answer="ABCD"[slope_at]), check_interpret_x_intercept_alt2))
+    # (reviewer) and keyed on the y-intercept's sentence, which reads like the key ('<y> is <b> when <x> is 0')
+    init_at = item.params["roles"].index("initial") if "initial" in item.params["roles"] else None
+    if init_at is not None:
+        cases.append(("an x-intercept item keyed on the y-intercept's true sentence",
+                      broken(item, answer="ABCD"[init_at]), check_interpret_x_intercept_alt2))
+    # (blind solve, 2026-12-07) every option now reads '<y> is k when <x> is m': keyed on the y-intercept read as
+    # the x-intercept ('<y> is 0 when <x> is <b>')
+    item = first("lin.interpret_x_intercept_alt2", lambda it: "start_as_x" in it.params["roles"])
+    cases.append(("an x-intercept item keyed on the start read as the x-intercept",
+                  broken(item, answer="ABCD"[item.params["roles"].index("start_as_x")]),
+                  check_interpret_x_intercept_alt2))
+    item = first("lin.fee_and_rate_alt2")
+    i = keyed(item)
+    lhs, rhs = item.choices[i].split(" = ")
+    head, tail = rhs.split(" + ")
+    twin = list(item.choices)
+    twin[(i + 1) % 4] = f"{lhs} = {tail} + {head}"
+    cases.append(("a scenario equation's key restated in another slot",
+                  broken(item, choices=twin), check_fee_and_rate_alt2))
+    # 11. (task 3) a two-readings grid-in keyed with the value halfway between the two readings
+    item = next(as_printed(it) for it in (generate("lin.context_two_points_alt1", s) for s in range(400))
+                if it.fmt == "spr")
+    half = (Q(*item.params["y1"]) + Q(*item.params["y2"])) / 2
+    cases.append(("a two-readings grid-in keyed halfway between the readings",
+                  broken(item, answer=str(half)), check_two_points_alt1))
+    # 12. (task 3) a scenario graph with a second option within a gridline's reading of the key; a constant
+    #     interpretation keyed a letter off; a scenario model equation with its key restated in another slot
+    item = first("lin.graph_read_alt2")
+    i = keyed(item)
+    twin = list(item.choices)
+    twin[(i + 1) % 4] = str(num(item.choices[i]) + Q(1, 100))
+    cases.append(("a scenario graph option a reader cannot tell from the key",
+                  broken(item, choices=twin), check_graph_read_alt2))
+    item = first("lin.interpret_constant_alt1")
+    cases.append(("a constant interpretation keyed on the wrong letter",
+                  broken(item, answer="ABCD"[(keyed(item) + 2) % 4]), check_interpret_constant_alt1))
+    item = first("lin.model_equation_alt1", lambda it: " + " in it.choices[keyed(it)])
+    i = keyed(item)
+    lhs, rhs = item.choices[i].split(" = ")
+    head, tail = rhs.split(" + ")
+    twin = list(item.choices)
+    twin[(i + 3) % 4] = f"{lhs} = {tail} + {head}"
+    cases.append(("a scenario model equation's key restated in another slot",
+                  broken(item, choices=twin), check_model_equation_alt1))
+
+    # 13. (task 3 wave 3) a block-and-total key keyed a letter off; a point-slope grid-in keyed with the second
+    #     value's input; a decimal table with a second option that fits every row, written another way
+    item = first("lin.tiered_from_total_alt2")
+    cases.append(("a scenario block-and-total model keyed on the wrong letter",
+                  broken(item, answer="ABCD"[(keyed(item) + 1) % 4]), check_tiered_w3))
+    for seed in range(400):
+        try:
+            item = as_printed(generate("lin.shift_constant_alt2", seed))
+            break
+        except ItemError:
+            continue
+    cases.append(("a scenario point-slope grid-in keyed with the second input",
+                  broken(item, answer=str(Q(*item.params["x2"]))),
+                  check_shift_w3))
+    item = first("lin.from_table_med1_alt1")
+    i = keyed(item)
+    lhs, rhs = item.choices[i].split(" = ")
+    k = Q(*item.params["ys"][0]) / Q(*item.params["xs"][0])
+    twin = list(item.choices)
+    twin[(i + 1) % 4] = f"{lhs} = {2 * k}{rhs[-1]}/2"
+    cases.append(("a scenario decimal table with its key written a second way",
+                  broken(item, choices=twin), check_from_table))
+
+    # 14. (task 5) the corrected block-and-total sibling with the wrong option that shares the key's constant
+    #     given the constant 0 again, as the parent offered: the key is once more the only option with its constant
+    item = first("lin.tiered_from_total_alt3")
+    i = keyed(item)
+    got = lines(item)
+    twin = list(item.choices)
+    for j, ln in enumerate(got):
+        if j != i and ln is not None and ln[1] == got[i][1]:
+            twin[j] = f"f(x) = {ln[0]}x"
+    cases.append(("a block-and-total model whose key is the only option with its constant",
+                  broken(item, choices=twin), check_tiered_from_total_alt3))
+
     worst = 0
     for what, bad, checker in cases:
         try:
@@ -1559,6 +2588,28 @@ def main() -> int:
         tail = f", {skipped} unreadable" if skipped else ""
         print(f"{mark} {name:<26} {made:>5,} items, {bad} defects{tail}   ({what})")
         worst |= 1 if (bad or skipped) else 0
+    for name, checker in SPR_CHECKS.items():           # task 3: grid-in frames read from the stem
+        if args.template and name not in args.template:
+            continue
+        made = bad = 0
+        for seed in range(args.draws):
+            try:
+                raw = generate(name, seed)
+            except ItemError:
+                continue
+            if raw.fmt != "spr":
+                continue
+            made += 1
+            try:
+                what = checker(as_printed(raw)) or what
+            except (AssertionError, Unreadable) as exc:
+                bad += 1
+                if bad <= args.show:
+                    print(f"\n{name} seed {seed}: {exc}")
+                    print(raw.pretty())
+        total += made
+        print(f"{'  ok  ' if not bad else ' FAIL '} {name + ' [grid-in]':<26} {made:>5,} items, {bad} defects")
+        worst |= 1 if bad else 0
     print(f"\n{total:,} items read back")
     return worst
 

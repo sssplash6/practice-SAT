@@ -130,8 +130,9 @@ def _reason(rows, x, y, used: set) -> tuple[str, str]:
     tests = [
         ("boundary", on is not None and all(holds(_loosened(r), x, y)
                                             for r in rows),
-         f"the point lies on the boundary line {boundary(on)}, which a strict "
-         f"inequality leaves out" if on else ""),
+         f"counted a point on the boundary line {boundary(on)} as a "
+         f"solution, although a strict inequality leaves the line out"
+         if on else ""),
         ("swap", satisfies(rows, y, x),
          "substituted the coordinates in the other order, putting the "
          "y-value in for x"),
@@ -382,9 +383,9 @@ def _table(rng, kw):
             why = ("put every value of y on the wrong side of the boundary "
                    "line")
         elif len(misses) == 1:
-            why = (f"the pair at x = {num(misses[0][0])} lies on the wrong "
-                   f"side of the boundary line, although the other two are "
-                   f"solutions")
+            why = (f"checked the other two pairs but not the pair at x = "
+                   f"{num(misses[0][0])}, which lies on the wrong side of the "
+                   f"boundary line")
         else:
             hit = next(p for p in pairs if satisfies([row], *p))
             why = (f"checked the pair at x = {num(hit[0])} and stopped; the "

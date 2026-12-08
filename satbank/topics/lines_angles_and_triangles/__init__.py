@@ -21,8 +21,12 @@ from ...topic import Topic
 from .audit import AUDITS
 from .families import parallels as L
 from .families import similar as M
+from .families import stories as N
+from .families import bluebook_kinds as K
+from .families import corrected as C
 from .families import triangles as T
 from .families import supply as U
+from .families import fillers as F
 from .sources import ALL, EXCLUDED
 
 TEMPLATES = {
@@ -62,6 +66,38 @@ TEMPLATES = {
     "lat.geometric_mean": M.geometric_mean,
     "lat.parallel_cut_area": M.parallel_cut_area,
     "lat.area_range": M.area_range,
+    "lat.shadow_alt1": N.shadow_alt1,
+    "lat.shadow_alt2": N.shadow_alt2,
+    "lat.similar_side_alt1": N.similar_side_alt1,
+    "lat.similar_side_alt2": N.similar_side_alt2,
+    "lat.correspond": K.correspond,
+    "lat.vertical_pair": K.vertical_pair,
+    "lat.transversal_algebra": K.transversal_algebra,
+    "lat.transversal_compare": K.transversal_compare,
+    "lat.angle_possible": K.angle_possible,
+    "lat.parallel_cut_ratio": K.parallel_cut_ratio,
+    "lat.parallel_right_angle": K.parallel_right_angle,
+    "lat.parallel_sum_grid": K.parallel_sum_grid,
+    "lat.coordinate_similar": K.coordinate_similar,
+    "lat.congruent_sufficient": K.congruent_sufficient,
+    "lat.scale_factor": K.scale_factor,
+    "lat.triangle_marked": K.triangle_marked,
+    "lat.four_angles": K.four_angles,
+    # meeting 2026-12-07, task 5: corrected siblings, each serving in place of
+    # its parent (satbank/serving.py REPLACED)
+    "lat.similar_angle_alt1": C.similar_angle_alt1,
+    "lat.three_lines_point_alt1": C.three_lines_point_alt1,
+    "lat.similar_needed_alt1": C.similar_needed_alt1,
+    "lat.angle_possible_alt1": C.angle_possible_alt1,
+    "lat.isosceles_cross_alt1": C.isosceles_cross_alt1,
+    "lat.transversal_algebra_alt1": C.transversal_algebra_alt1,
+    "lat.shadow_alt3": N.shadow_alt3,
+    "lat.shadow_alt4": N.shadow_alt4,
+    "lat.similar_sufficient_alt1": C.similar_sufficient_alt1,
+    # task 5: siblings that never print an unnamed filler (families/fillers.py)
+    "lat.shadow_alt5": F.shadow_alt5,
+    "lat.isosceles_alt1": F.isosceles_alt1,
+    "lat.perp_transversal_alt1": F.perp_transversal_alt1,
 }
 
 TOPIC = Topic(

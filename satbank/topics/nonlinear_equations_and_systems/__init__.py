@@ -22,11 +22,16 @@ from __future__ import annotations
 
 from ...topic import Topic
 from .audit import AUDITS
+from .families import bluebook_kinds as BK
 from .families import condition as C
+from .families import easy as EZ
 from .families import graph as G
 from .families import literal as L
 from .families import solve as S
 from .families import system as Y
+from .families import traps_alt as TA
+from .families import fillers as FL
+from .families import scenario_w3 as SW3
 from .sources import ALL, EXCLUDED
 
 TEMPLATES = {
@@ -62,6 +67,58 @@ TEMPLATES = {
     "nleq.graph_solution": G.graph_solution,
     "nleq.graph_count": G.graph_count,
     "nleq.function_meets": G.function_meets,
+    # m1 easy tier: one-step versions of the official easy shapes
+    "nleq.radical_equation_easy1": EZ.radical_equation_easy1,
+    "nleq.curve_line_system_easy1": EZ.curve_line_system_easy1,
+    "nleq.isolate_factor_easy1": EZ.isolate_factor_easy1,
+    "nleq.factored_equation_easy1": EZ.factored_equation_easy1,
+    "nleq.square_equation_easy1": EZ.square_equation_easy1,
+    "nleq.absolute_equation_easy1": EZ.absolute_equation_easy1,
+    # m1 Bluebook new kinds (bluebook.py encodes the practice-test items)
+    "nleq.square_fraction": BK.square_fraction,
+    "nleq.absolute_offset": BK.absolute_offset,
+    "nleq.line_x_system": BK.line_x_system,
+    "nleq.which_count_vertex": BK.which_count_vertex,
+    "nleq.which_count_standard": BK.which_count_standard,
+    "nleq.difference_product": BK.difference_product,
+    "nleq.radical_value": BK.radical_value,
+    "nleq.formula_constant": BK.formula_constant,
+    "nleq.rectangle_quadratic": BK.rectangle_quadratic,
+    "nleq.absolute_inside": BK.absolute_inside,
+    "nleq.count_product_roots": BK.count_product_roots,
+    "nleq.isolate_radical": BK.isolate_radical,
+    "nleq.isolate_group": BK.isolate_group,
+    "nleq.isolate_letter_bracket": BK.isolate_letter_bracket,
+    "nleq.isolate_reciprocals": BK.isolate_reciprocals,
+    "nleq.isolate_offset": BK.isolate_offset,
+    "nleq.extreme_integer_constant": BK.extreme_integer_constant,
+    "nleq.horizontal_tangent": BK.horizontal_tangent,
+    "nleq.abs_radical": BK.abs_radical,
+    "nleq.solutions_roman": BK.solutions_roman,
+    "nleq.radical_symbolic": BK.radical_symbolic,
+    "nleq.graph_off_grid": BK.graph_off_grid,
+    "nleq.factored_three": BK.factored_three,
+    "nleq.ratio_substitution": BK.ratio_substitution,
+    # task 5 (meeting 2026-12-07): corrected siblings, each serving in place of
+    # its parent (satbank.serving.REPLACED)
+    "nleq.cancel_squares_alt1": TA.cancel_squares_alt1,
+    "nleq.rational_combine_alt1": TA.rational_combine_alt1,
+    "nleq.radical_equation_easy1_alt1": TA.radical_equation_easy1_alt1,
+    "nleq.square_equation_easy1_alt1": TA.square_equation_easy1_alt1,
+    "nleq.absolute_offset_alt1": TA.absolute_offset_alt1,
+    "nleq.square_fraction_alt1": TA.square_fraction_alt1,
+    "nleq.radical_value_alt1": TA.radical_value_alt1,
+    "nleq.ratio_substitution_alt1": TA.ratio_substitution_alt1,
+    "nleq.isolate_factor_alt1": TA.isolate_factor_alt1,
+    "nleq.solutions_roman_alt1": TA.solutions_roman_alt1,
+    # task 5: siblings that never print an unnamed filler (families/fillers.py)
+    "nleq.factored_equation_alt1": FL.factored_equation_alt1,
+    "nleq.tangent_point_alt1": FL.tangent_point_alt1,
+    # task 3 wave 3 (meeting 2026-12-07): scenario-driven siblings, served through
+    # satbank/serving.py VARIANTS (families/scenario_w3.py)
+    "nleq.absolute_equation_easy1_alt1": SW3.absolute_equation_easy1_alt1,
+    "nleq.isolate_factor_easy1_alt1": SW3.isolate_factor_easy1_alt1,
+    "nleq.square_equation_easy1_alt2": SW3.square_equation_easy1_alt2,
 }
 
 TOPIC = Topic(

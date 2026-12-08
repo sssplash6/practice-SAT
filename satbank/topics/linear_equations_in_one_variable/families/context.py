@@ -107,7 +107,7 @@ def _scene(rng: random.Random, scene: str, kw: dict) -> dict:
                 f"centimeters, what was the height, in centimeters, of the {plant} plant "
                 f"at the beginning of the study?")
         return {"stem": stem, "m": Q(1), "k": rate * days, "total": total, "dec": True,
-                "extra": [("added a day's growth instead of subtracting it",
+                "extra": [("added the total growth instead of subtracting it",
                            total + rate * days)],
                 "gridin_extra": [("added the total growth instead of subtracting it",
                                   total + rate * days)],
@@ -211,6 +211,18 @@ def _scene(rng: random.Random, scene: str, kw: dict) -> dict:
             "fixed": "added the two congruent sides and stopped"}
 
 
+ADDED = {
+    "plant": "added the total growth instead of subtracting it",
+    "isosceles": "added the two congruent sides to the perimeter instead of subtracting "
+                 "them",
+    "flags": "added the flags of the other colour to the total instead of subtracting "
+             "them",
+    "membership": "added the enrollment fee instead of subtracting it",
+    "coupon": "subtracted the coupon instead of adding it back",
+    "museum": "subtracted the expenses instead of adding them back",
+}
+
+
 def context_solve(rng: random.Random, seed: int, *, scene=None, fmt=None, **kw) -> Item:
     """A sentence that becomes m*u + k = total, solved for the unknown."""
     scene = scene or rng.choice(SCENES)
@@ -235,9 +247,16 @@ def context_solve(rng: random.Random, seed: int, *, scene=None, fmt=None, **kw) 
                  f"so u = {plainly(key)}.")
     ex = E(key)
     mistakes = [Mis(why, E(Q(v))) for why, v in s.get("extra", [])]
+    # 2026-12-07 task 5: each scene's own words for the two scene-dependent
+    # routes; a coupon or the expenses are taken off, so moving them the wrong
+    # way subtracts, and a candle's fixed amount is where it started
+    added = ADDED.get(scene, "added the fixed amount instead of subtracting it"
+                      if k > 0 else "subtracted the fixed amount instead of adding it back")
+    fixed = ("reported the starting amount given in the problem" if m < 0 else
+             s.get("fixed", "reported the fixed amount given in the problem"))
     mistakes += [
-        Mis("added the fixed amount instead of subtracting it", E((total + k) / m)),
-        Mis("reported the fixed amount given in the problem", E(k) if k else None),
+        Mis(added, E((total + k) / m)),
+        Mis(fixed, E(k) if k else None),
         Mis("reported the total given in the problem", E(total)),
         Mis("forgot to divide by the rate", E(total - k)),
         Mis("divided the total by the rate without removing the fixed amount",
@@ -385,8 +404,8 @@ def model_context(rng: random.Random, seed: int, *, shape=None, var=None, **kw) 
         mistakes = [
             Mis("multiplied the two numbers together instead of adding one of them",
                 f"({num(add)})({num(mlt)}){var} = {num(tot)}"),
-            Mis("added the smaller number to the wrong side of the equation",
-                f"{num(mlt)}{var} = {num(tot)} + {num(add)}"),
+            Mis(f"added {num(add)} to the other side of the equation instead of to "
+                f"{num(mlt)}{var}", f"{num(mlt)}{var} = {num(tot)} + {num(add)}"),
             Mis("swapped the multiplier and the number added",
                 f"{num(add)}{var} + {num(mlt)} = {num(tot)}")]
         root = (tot - add) / mlt
@@ -409,9 +428,11 @@ def model_context(rng: random.Random, seed: int, *, shape=None, var=None, **kw) 
                 f"${num(tot)}, which equation represents this situation?")
         key = f"{num(base)} + {num(rate)}({var} - {num(hrs)}) = {num(tot)}"
         mistakes = [
-            Mis("charged the flat fee for every hour and the hourly rate from the start",
+            Mis(f"multiplied the ${num(base)} flat fee by the hours after the first "
+                f"{num(hrs)} and charged the hourly rate for every hour",
                 f"{num(base)}({var} - {num(hrs)}) + {num(rate)}{var} = {num(tot)}"),
-            Mis("multiplied the hours by the opening period instead of subtracting it",
+            Mis(f"multiplied the ${num(base)} flat fee by {num(hrs)}{var} and charged the "
+                f"hourly rate for every hour",
                 f"{num(base)}({num(hrs)}{var}) + {num(rate)}{var} = {num(tot)}"),
             Mis("multiplied the hours by the opening period inside the brackets",
                 f"{num(base)} + {num(rate)}({num(hrs)}{var}) = {num(tot)}")]
@@ -440,9 +461,11 @@ def model_context(rng: random.Random, seed: int, *, shape=None, var=None, **kw) 
         mistakes = [
             Mis("inverted the rate, putting miles per gallon over dollars per gallon",
                 f"({num(mpg)}/{num(cost)}){var} = {num(cut)}"),
-            Mis("set the equation equal to the miles left rather than the dollars saved",
+            Mis("subtracted the dollars saved from the weekly miles and set the equation "
+                "equal to that instead of the dollars saved",
                 f"({num(cost)}/{num(mpg)}){var} = {num(miles - cut)}"),
-            Mis("inverted the rate and used the miles left rather than the dollars saved",
+            Mis("inverted the rate, and set the equation equal to the weekly miles minus "
+                "the dollars saved instead of the dollars saved",
                 f"({num(mpg)}/{num(cost)}){var} = {num(miles - cut)}")]
         root = cut * mpg / cost
         wrong = [cut * cost / mpg, (miles - cut) * mpg / cost,
@@ -471,12 +494,15 @@ def model_context(rng: random.Random, seed: int, *, shape=None, var=None, **kw) 
                 f"make a profit of ${num(tot)}?")
         key = f"({num(price)}(1 - {dec(comm)}) - {num(make)}){var} = {num(tot)}"
         mistakes = [
-            Mis("took the commission off the profit rather than off the sales price",
+            Mis(f"multiplied the price minus the cost by the commission's share, "
+                f"{dec(comm)}, instead of taking the commission off the price",
                 f"({num(price)} - {num(make)})(1 - {dec(1 - comm)}){var} = {num(tot)}"),
-            Mis("left the number of units off the cost of making the product",
+            Mis("multiplied only the cost of making the product by the number of units, "
+                "leaving the units off the price",
                 f"{dec(1 - comm)}({num(price)}) - {num(make)}{var} = {num(tot)}"),
-            Mis("added the commission to the cost instead of subtracting it from the "
-                "price", f"({dec(comm)}({num(price)}) + {num(make)}){var} = {num(tot)}")]
+            Mis("added the commission to the cost of making the product and used that "
+                "as the profit on each unit",
+                f"({dec(comm)}({num(price)}) + {num(make)}){var} = {num(tot)}")]
         root = tot / unit_profit
         wrong = [tot / ((price - make) * comm),
                  ((1 - comm) * price - tot) / make,
@@ -717,14 +743,17 @@ def percent_original(rng: random.Random, seed: int, *, group=None, target=None,
         return Q(round(float(v) / 100) * 100)
 
     key = to_hundred(paid / ((1 - d1) * (1 - d2)))
-    wrong = [("applied only the larger discount and stopped", to_hundred(paid / (1 - d1))),
-             ("applied only the additional discount", to_hundred(paid / (1 - d2))),
-             ("treated the first discount as the fraction that was paid, not the "
-              "fraction taken off", to_hundred(paid / d1)),
+    p1, p2 = num(d1 * 100), num(d2 * 100)
+    wrong = [(f"undid only the {p1}% discount and left out the additional {p2}%",
+              to_hundred(paid / (1 - d1))),
+             (f"undid only the additional {p2}% discount and left out the {p1}%",
+              to_hundred(paid / (1 - d2))),
+             (f"divided by {dec(d1)} as if {p1}% were the share paid, and left out the "
+              f"additional {p2}% discount", to_hundred(paid / d1)),
              ("added the two discounts and took them off once",
               to_hundred(paid / (1 - d1 - d2)) if d1 + d2 < 1 else None),
-             ("multiplied by the discounts instead of dividing",
-              to_hundred(paid * (1 - d1) * (1 - d2)))]
+             (f"multiplied the price paid by {dec(1 - d1)} and {dec(1 - d2)} instead of "
+              f"dividing by them", to_hundred(paid * (1 - d1) * (1 - d2)))]
     table = [["Property address", "Purchase price (dollars)", "Monthly rental price (dollars)"]]
     for s, p_, r_ in zip(streets, prices, rents):
         table.append([s, f"{int(p_):,}", f"{int(r_):,}"])

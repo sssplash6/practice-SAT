@@ -185,12 +185,17 @@ def which_table(rng: random.Random, seed: int, *, form=None, m=None, b=None, A=N
         eq = f"y = {lin_text(M, Bv)}"
         ys = [M * x + Bv for x in XS]
         pool = {
+            # trap names corrected (meeting 2026-12-07 task 5): row_add starts at the
+            # first input, which is not always 0, and with no 0 among the inputs
+            # row_mult is the coefficient times each input and nothing else
             "row_add": ([M + Bv * i for i in range(3)],
-                        "used the coefficient of x as the value at x = 0 and then added "
-                        "the constant term once for each row of the table"),
+                        "used the coefficient of x as the first y-value and then added "
+                        "the constant term once for each row after it"),
             "row_mult": ([M * (x if x != 0 else 1) for x in XS],
                          "used the coefficient of x as the value at x = 0 and then "
-                         "multiplied it by each input"),
+                         "multiplied it by each input" if 0 in XS else
+                         "multiplied each input by the coefficient of x and left the "
+                         "constant term out"),
             "m_minus_b": ([(M - Bv) * x + Bv for x in XS],
                           "subtracted the constant term from the coefficient of x and "
                           "used that as the slope"),
@@ -244,9 +249,10 @@ def which_table(rng: random.Random, seed: int, *, form=None, m=None, b=None, A=N
         wrong = [Mis(pool[k][1], (_pairs(XS, pool[k][0]), sig("pairs", *XS, *pool[k][0])))
                  for k in order if k in pool]
         swapped = _pairs(ys, XS)
-        wrong.insert(1, Mis("read the table the wrong way round, taking the y-values as "
-                            "the inputs", (swapped, sig("pairs", *ys, *XS))))
-        wrong.insert(2, Mis("read the table the wrong way round and in the wrong order",
+        wrong.insert(1, Mis("wrote each pair the wrong way round, putting the y-value "
+                            "first", (swapped, sig("pairs", *ys, *XS))))
+        wrong.insert(2, Mis("wrote each pair the wrong way round and paired the y-values "
+                            "with the inputs in the wrong order",
                             (_pairs(list(reversed(ys)), XS),
                              sig("pairs", *reversed(ys), *XS))))
         P = {"kind": "le2_which_table", "form": form,
@@ -297,8 +303,10 @@ def table_symbolic(rng: random.Random, seed: int, *, ask=None, step=None, d=None
                  Mis("divided one row's output by its own input instead of dividing the "
                      "changes", (f"(n + {numtext(D)})/({numtext(-S)})",
                                  sig("row", D, -S))),
-                 Mis("subtracted the two outputs the wrong way round, leaving an n "
-                     "behind", (f"(2n {MINUS} {numtext(D)})/{numtext(S)}",
+                 # trap name corrected (meeting 2026-12-07 task 5)
+                 Mis("subtracted one output from the next without carrying the minus "
+                     "sign to the n, so the two n's added instead of cancelling",
+                     (f"(2n {MINUS} {numtext(D)})/{numtext(S)}",
                                 sig("twon", D, S))),
                  Mis("changed the sign of the slope",
                      (numtext(Q(D, S)), sig("plain", Q(D, S))))]

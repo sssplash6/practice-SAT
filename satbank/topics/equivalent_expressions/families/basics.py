@@ -489,8 +489,10 @@ def product(rng: random.Random, seed: int, *, shape=None, var=None, var2=None,
                      lead_add),
             ],
             "crossterms": [
-                Slip("added the coefficients of the outer pair instead of "
-                     "multiplying them", outer),
+                Slip("added the coefficients of the inner pair instead of "
+                     "multiplying them" if b > 0 and c > 0 else
+                     "added the sizes of the inner pair's coefficients instead of "
+                     "multiplying them, keeping the sign of their product", outer),
                 Slip("multiplied the first terms and the last terms and left the "
                      "two middle products out", firstlast),
                 Slip("added the two expressions instead of multiplying them", summ),
@@ -518,13 +520,14 @@ def product(rng: random.Random, seed: int, *, shape=None, var=None, var2=None,
         expr = (f"({show_terms(left)})({show_terms(right)}) {MINUS} "
                 f"{mono(e, [Y])}({show_terms(tail)})")
         chosen = [
-            Slip("added the terms instead of multiplying the brackets out",
+            Slip(f"added {show_terms(left)} and {mono(-e, [Y])} instead of "
+                 f"multiplying the brackets out",
                  terms(*(list(left) + [((Y,), -e)]))),
-            Slip("used the minus sign in front of the second product twice -- once "
+            Slip("used the minus sign in front of the second product twice, once "
                  "inside it and once again when combining",
                  terms(*(list(prod1) + [(pw, -co) for pw, co in prod2]))),
-            Slip("multiplied the first brackets out but kept the sign of the last "
-                 "term of the second product",
+            Slip(f"multiplied the first brackets out but made {mono(-e, [Y])} times "
+                 f"{mono(g, [Y])} positive instead of negative",
                  terms(*(list(prod1) + [(pw, (-co if len(pw) == 1 and pw[0][0] == var2
                                               else co)) for pw, co in prod2]))),
             Slip("left the second product out altogether", prod1),
@@ -615,8 +618,8 @@ def expand_square(rng: random.Random, seed: int, *, shape=None, var=None, var2=N
         chosen = [
             Slip("doubled each term instead of squaring the binomial, so the middle "
                  "term never appeared", pc([2 * b - d, 0, 2 * a - c])),
-            Slip("doubled each term instead of squaring and then added the two "
-                 "constants rather than subtracting", pc([-2 * b - d, 0, 2 * a - c])),
+            Slip("doubled each term instead of squaring and then gave the doubled "
+                 "constant the wrong sign", pc([-2 * b - d, 0, 2 * a - c])),
             Slip("subtracted the two constant terms the wrong way round",
                  pc([d - b * b, 2 * a * b, a * a - c])),
             Slip("left out the middle term of the square", pc([b * b - d, 0, a * a - c])),
@@ -706,14 +709,14 @@ def substitute(rng: random.Random, seed: int, *, shape=None, var=None, var2=None
         expr = f"(({A} + {Bv}) − ({A} + {C}))²"
         key = terms((((Bv, 2),), 1), (((Bv, 1), (C, 1)), -2), (((C, 2),), 1))
         chosen = [
-            Slip(f"subtracted the wrong pair and used {A} − {C}, where the {A}-terms "
-                 f"do not cancel",
+            Slip(f"dropped {Bv} instead of cancelling the {A}-terms, and squared "
+                 f"{A} − {C}",
                  terms((((A, 2),), 1), (((A, 1), (C, 1)), -2), (((C, 2),), 1))),
-            Slip(f"added the two expressions instead of subtracting, so the "
-                 f"{A}-terms doubled, and multiplied {Bv} by {C} in the middle term",
+            Slip(f"squared 2{A} − {C} instead of {Bv} − {C} and then multiplied the "
+                 f"middle term by {Bv}",
                  terms((((A, 2),), 4), (((A, 1), (Bv, 1), (C, 1)), -4), (((C, 2),), 1))),
-            Slip(f"added the two expressions instead of subtracting and forgot to "
-                 f"double the middle term",
+            Slip(f"squared 2{A} − {Bv}{C} instead of {Bv} − {C} and did not double "
+                 f"the middle term",
                  terms((((A, 2),), 4), (((A, 1), (Bv, 1), (C, 1)), -2),
                        (((Bv, 2), (C, 2)), 1))),
             Slip("squared each term separately",
@@ -730,11 +733,11 @@ def substitute(rng: random.Random, seed: int, *, shape=None, var=None, var2=None
         expr = f"{var}² − {C}² − 2{C}{D} − {D}²"
         key = f"({var} + {A})({var} − {A})"
         chosen = [
-            Slip(f"read {C}² + 2{C}{D} + {D}² as a square but added it instead of "
-                 f"subtracting it", f"({var} + {A})²"),
-            Slip(f"wrote the difference of two squares as a square",
-                 f"({var} − {A})²"),
-            Slip(f"replaced 2{C}{D} with {A}{var} instead of completing the square",
+            Slip(f"wrote the difference of two squares {var}² − {A}² as the square "
+                 f"of a sum", f"({var} + {A})²"),
+            Slip(f"wrote the difference of two squares {var}² − {A}² as the square "
+                 f"of a difference", f"({var} − {A})²"),
+            Slip(f"replaced {C}² + {D}² with {A}² and 2{C}{D} with {A}{var}",
                  f"{var}² − {A}{var} − {A}²"),
             Slip(f"replaced only the first of the three subtracted terms",
                  f"{var}² − {A}² − 2{C}{D} − {D}²"),

@@ -206,3 +206,57 @@ read the count of items: a reader that has stopped matching reports `0
 defects` in exactly the same words as a reader that has checked everything.
 The `Unreadable` exception exists so that a sentence this file does not
 understand is a failure rather than a silence, and it must stay that way.
+
+## Wave m2: the medium tier
+
+Three medium templates, each with its own reader and its own injected fault
+(`--selftest` now proves 18; 19 after review):
+
+* `esc.generalize_med1` (item 2.2's shape) is read by `read_scope` over its
+  own catalogue `GEN_MED`. Fault 15 keys the frame stretched to the wider
+  place and is caught.
+* `esc.inference_med1` reports a count, not a percentage. `read_inference_med1`
+  reads the count and the response it belongs to off the page, works out the
+  majority from `2k > n`, and keeps only "Most <the sampled group> will <the
+  majority response>." Fault 16 moves the count to the other side of half and
+  leaves the key alone; it is caught.
+* `esc.mean_claims` prints numbered statements about a sample mean.
+  `read_mean_claims` takes the sample size and the one decimal mean from the
+  stem, decides each statement from its own sentence (population, second
+  sample, other population and "each of" are never established; the restated
+  mean, "at least one ... or more" and a total equal to n times the mean are),
+  and checks that exactly one printed set is the true one. Faults 17 (a total
+  bent by 2) and 18 (a true statement swapped in, key unchanged) are caught.
+* Review: every `esc.mean_claims` draw now prints at least one statement about
+  the population (a mean-only item, such as a total and "at least one", was
+  arithmetic, not this topic), and a true one joins them: "The sample's mean
+  is an estimate of the mean ... for all ...", which a random sample earns.
+  The reader keeps it true unless it names a different population. Fault 19
+  (that estimate rewritten as an exact claim, key unchanged) is caught, so
+  `--selftest` proves 19.
+
+Volume: 1,200 draws of each, 0 defects, 0 unreadable.
+
+## Meeting 2026-12-07, task 5: the corrected siblings
+
+Five siblings replace a parent in serving (`satbank/serving.py` REPLACED), each
+because the parent's key could be found without the mathematics. Each has its
+own reader and its own injected fault (`--selftest` now proves 23):
+
+* `esc.generalize_table_alt2` and `esc.generalize_table_alt3` print a
+  population wider than the frame beside the parents' wrong answers, so the
+  largest group on the page is never the key. `read_scope` reads them over
+  their own catalogues (`table_wide.TABLES_WIDE`, `TABLES_ALT_WIDE`). Faults
+  20 and 21 key the wider population and are caught.
+* `esc.sampling_method_supply_alt2` adds a random draw from one part's list,
+  a random draw from a list of only some members, and a quota filled by
+  whoever is at hand. `read_sampling_method_alt2` keeps only a random draw
+  from the list of everyone, or from every part in proportion to its size.
+  Fault 22 keys the quota and is caught.
+* `esc.sample_quality_easy1_alt1` and `esc.sample_quality_easy2_alt1` add
+  "should have been selected at random from all the <group already asked>".
+  `read_sample_quality_remedy` counts a remedy only when its population is
+  the one the stem asks about. Fault 23 keys the random draw from the wrong
+  group and is caught.
+
+Volume: 400 draws of each, 0 defects, 0 unreadable.

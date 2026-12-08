@@ -81,6 +81,51 @@ def expression_measure(rng: random.Random, seed: int, *, shape=None, measure=Non
                 E(0), letter, f"The correct expression is {key}.", choices, reasons, choices, params=P)
 
 
+def _symbolic_names(solid: str, relation: str, c: int) -> dict[str, str]:
+    """The trap names of expression.symbolic_volume for one stated height.
+
+    The wrong options are printed the same whatever the height's relation, so
+    the mistake that produces each one depends on the relation: V = πr³ − cπr²
+    is "subtracted instead of added" when the height is r + c, but "dropped the
+    2" when it is 2r − c. Each name here gives exactly its printed expression
+    under the stated height (task 5, meeting 2026-12-07).
+    """
+    x, edge = ("r", "the radius") if solid == "cylinder" else ("s", "the base edge")
+    base = "πr²" if solid == "cylinder" else "s²"
+    thin = "πr" if solid == "cylinder" else "s"
+    true_h = {"longer": f"{x} + {c}", "times": f"{c}{x}", "shorter": f"2{x} − {c}",
+              "twice_plus": f"2{x} + {c}"}[relation]
+    named = {
+        "times": (f"multiplied {edge} by {c} instead of adding {c} to it"
+                  if relation == "longer" else
+                  f"used {c}{x}, {c} times {edge}, as the height instead of {true_h}"),
+        "no_square": (f"multiplied the height {x} + {c} by {thin} instead of by {base}"
+                      if relation == "longer" else
+                      f"used {x} + {c} as the height instead of {true_h}, and {thin} "
+                      f"instead of {base} as the base area"),
+        "minus": {"longer": f"subtracted {c} from {edge} instead of adding it",
+                  "shorter": f"subtracted {c} from {edge} instead of from twice {edge}",
+                  "twice_plus": f"subtracted {c} from {edge} instead of adding {c} to twice "
+                                f"{edge}",
+                  "times": f"used {x} − {c} as the height instead of {c} times {edge}"}[relation],
+        "doubled": "cubed the diameter, 2r, instead of multiplying the base area πr² by the "
+                   "height",
+        "const": f"added {c} to the base area πr² instead of multiplying the base area by "
+                 f"the height",
+        "cubed": (f"cubed the height s + {c}, as if every edge of the prism were that long"
+                  if relation == "longer" else
+                  f"cubed s + {c}, as if the prism were a cube with edges {c} longer than the "
+                  f"base edge"),
+        "surface": {"longer": f"added the two square bases and one side face, 2s² + s(s + {c}), "
+                              f"instead of finding the volume",
+                    "twice_plus": f"added one square base and one side face, s² + s(2s + {c}), "
+                                  f"instead of finding the volume"}.get(
+            relation, f"added two square bases and one side face of height s + {c}, "
+                      f"2s² + s(s + {c}), instead of finding the volume"),
+    }
+    return named
+
+
 def symbolic_volume(rng: random.Random, seed: int, *, c=None, relation=None,
                     solid=None, wrongs=None) -> Item:
     """A solid whose height is stated in terms of another dimension; expand V.
@@ -94,6 +139,7 @@ def symbolic_volume(rng: random.Random, seed: int, *, c=None, relation=None,
     trade = rng.choice(["containers", "canisters", "tins", "boxes"]) if solid == "square_prism" \
         else rng.choice(["containers", "canisters", "drums", "tubes"])
 
+    named = _symbolic_names(solid, relation, c)
     if solid == "cylinder":
         var, unit, word = "r", "cubic inches", "radius"
         forms = {
@@ -107,17 +153,17 @@ def symbolic_volume(rng: random.Random, seed: int, *, c=None, relation=None,
                            f"V = 2πr³ + {c}πr²", lambda r: math.pi * r * r * (2 * r + c)),
         }
         wrong_pool = {
-            "times": (f"V = {c}πr³", "multiplied instead of expanding the sum",
+            "times": (f"V = {c}πr³", named["times"],
                       lambda r: c * math.pi * r ** 3),
             "no_square": (f"V = πr² + {c}πr",
-                          "did not square the radius in the second term",
+                          named["no_square"],
                           lambda r: math.pi * r * r + c * math.pi * r),
             "doubled": ("V = π(2r)³",
-                        "doubled the radius instead of using the stated height",
+                        named["doubled"],
                         lambda r: math.pi * (2 * r) ** 3),
-            "minus": (f"V = πr³ - {c}πr²", "subtracted where the height was added",
+            "minus": (f"V = πr³ - {c}πr²", named["minus"],
                       lambda r: math.pi * r ** 3 - c * math.pi * r * r),
-            "const": (f"V = πr² + {c}", "added the constant without the base area",
+            "const": (f"V = πr² + {c}", named["const"],
                       lambda r: math.pi * r * r + c),
         }
     else:
@@ -133,15 +179,15 @@ def symbolic_volume(rng: random.Random, seed: int, *, c=None, relation=None,
                            f"V = 2s³ + {c}s²", lambda x: x * x * (2 * x + c)),
         }
         wrong_pool = {
-            "times": (f"V = {c}s³", "multiplied instead of expanding the sum",
+            "times": (f"V = {c}s³", named["times"],
                       lambda x: c * x ** 3),
-            "no_square": (f"V = s² + {c}s", "did not square the edge in the second term",
+            "no_square": (f"V = s² + {c}s", named["no_square"],
                           lambda x: x * x + c * x),
-            "cubed": (f"V = (s + {c})³", "cubed the height instead of using it once",
+            "cubed": (f"V = (s + {c})³", named["cubed"],
                       lambda x: (x + c) ** 3),
-            "minus": (f"V = s³ - {c}s²", "subtracted where the height was added",
+            "minus": (f"V = s³ - {c}s²", named["minus"],
                       lambda x: x ** 3 - c * x * x),
-            "surface": (f"V = 3s² + {c}s", "used the surface area rather than the volume",
+            "surface": (f"V = 3s² + {c}s", named["surface"],
                         lambda x: 3 * x * x + c * x),
         }
 
@@ -435,16 +481,35 @@ def equal_area_square(rng: random.Random, seed: int, *, r=None, given=None,
     # Order matters for a free draw: `assemble` takes the first three that fit,
     # and at least one of them has to carry a radical, or the key is the only
     # option with a √ in it and the item is guessable.
+    # task 5 names: what gives each value from the measure the stem prints (an area
+    # of 841π gives 29π by rooting 841 and not π; a circumference gives πr by halving)
     pool = {
-        "radius_as_side": Mis("used the radius as the side length", r),
-        "sqrt_pi_r": Mis("found the area as πr, forgetting to square the radius, and "
-                         "then took the square root", (PI * r).sqrt()),
-        "pi_r": Mis("used πr, forgetting to square the radius or take the root", PI * r),
+        "radius_as_side": Mis("took the square root of the area's coefficient and dropped π"
+                              if given == "area" else "used the radius as the side length", r),
+        "sqrt_pi_r": Mis({"area": "took the square root of π times the radius",
+                          "circumference": "took the square root of half the circumference"}
+                         .get(given, "found the area as πr, forgetting to square the radius, "
+                                     "and then took the square root"), (PI * r).sqrt()),
+        "pi_r": Mis({"area": f"took the square root of {(r ** 2).plain()} but not of π",
+                     "circumference": "used half the circumference as the side length"}
+                    .get(given, "used πr, forgetting to square the radius or take the root"),
+                    PI * r),
         "other_measure": Mis("gave the perimeter instead of one side" if ask == "side"
                              else "gave one side instead of the perimeter",
                              E(4) * side if ask == "side" else side),
-        "circumference": Mis("used the circumference", E(2) * PI * r),
+        "circumference": Mis("made the square's perimeter equal to the circumference"
+                             if ask == "perimeter" else
+                             "gave the circumference, which was given"
+                             if given == "circumference" else
+                             "used the circumference of the circle as the side",
+                             E(2) * PI * r),
     }
+    if ask == "perimeter":
+        # these three values are sides, not perimeters: on a perimeter question the
+        # student also stopped at one side, and the name says so (task 5)
+        for k in ("radius_as_side", "sqrt_pi_r", "pi_r"):
+            pool[k] = Mis(pool[k].reason + ", and gave one side instead of the perimeter",
+                          pool[k].value)
     if given == "diameter":
         # using the diameter as the radius doubles the side, and so doubles
         # whichever of the side and the perimeter the item asks for
@@ -475,9 +540,16 @@ def circle_convert(rng: random.Random, seed: int, *, given=None, ask=None, r=Non
     stem = (f"A circle has {'an' if given == 'area' else 'a'} {given} of {gv.plain()} "
             f"{unit.many() if given in ('radius', 'diameter', 'circumference') else 'square ' + unit.many()}. "
             f"What is the {ask}, in {unit.many()}, of the circle?")
-    pool = {k: Mis(f"gave the {k} instead", v) for k, v in vals.items() if k != ask}
-    pool["quarter"] = Mis("halved when the value should have been doubled", key / E(4))
-    pool["quadruple"] = Mis("doubled when the value should have been halved", key * E(4))
+    # task 5 names: what really gives key/4 and 4 × key on each route (the halving and
+    # doubling slips exist only where the route halves or doubles)
+    pool = {k: Mis(f"gave the {k}, which was given" if k == given else f"gave the {k} instead",
+                   v) for k, v in vals.items() if k != ask}
+    pool["quarter"] = Mis({"diameter": "halved the radius instead of doubling it",
+                           "circumference": "halved πr instead of doubling it"}.get(
+                              ask, "divided the radius by 4 after finding it"), key / E(4))
+    pool["quadruple"] = Mis("doubled the diameter instead of halving it"
+                            if ask == "radius" and given != "area" else
+                            f"multiplied the {ask} by 4 after finding it", key * E(4))
     rationale = f"From {given} = {gv.plain()}, the radius is {rr.plain()}, so the {ask} is {key.plain()}."
     if fmt == "spr":
         if not key.is_rational:

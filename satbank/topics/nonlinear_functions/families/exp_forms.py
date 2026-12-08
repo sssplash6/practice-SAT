@@ -210,12 +210,6 @@ DISPLAY = ("The functions {n1} and {n2} are defined by the given equations, wher
            "where x ≥ 0?")
 ANSWERS = {(True, False): "I only", (False, True): "II only",
            (True, True): "I and II", (False, False): "Neither I nor II"}
-REASON = {
-    "I only": "only the first equation shows it",
-    "II only": "only the second equation shows it",
-    "I and II": "both equations show it",
-    "Neither I nor II": "neither equation shows it",
-}
 
 
 def exp_display(rng: random.Random, seed: int, *, A=None, base=None, form1=None,
@@ -263,15 +257,37 @@ def exp_display(rng: random.Random, seed: int, *, A=None, base=None, form1=None,
         raise ItemError("the two equations would say exactly the same thing")
     shows1, shows2 = m1 == 1, m2 == 1
     key = ANSWERS[(shows1, shows2)]
+    what = "maximum" if not rising else "minimum"
+
+    def misjudged(name, form, sh, c, said):
+        """The mistake that counts this equation in (said) or out (not said)."""
+        b = dec(base)
+        cc = dec(q(c) if c is not None else base ** sh)
+        at0 = {"plain": num(A), "shift_up": f"{num(A)}({b})^{num(sh)}",
+               "coef_down": f"{num(A)}({cc})({b})^({MINUS}{num(sh)})",
+               "coef_up": f"{num(A)}({cc})({b})^{num(sh)}"}[form]
+        if said:
+            return (f"took {num(A)} in {name} for its {what} value, though "
+                    f"{name}(0) = {at0}, not {num(A)}")
+        if form == "plain":
+            return (f"missed that {name}(0) = {num(A)}, the coefficient printed in "
+                    f"{name}")
+        if form == "coef_down":
+            return (f"missed that in {name} the factor {cc} cancels "
+                    f"({b})^({MINUS}{num(sh)}) at x = 0, so {name}(0) = {num(A)}")
+        return f"missed that {at0} comes to {num(A)}, so {name}(0) = {num(A)}"
+
+    eqs = ((n1, form1, s1, c1, shows1), (n2, form2, s2, c2, shows2))
     pool = {}
     for combo, text in ANSWERS.items():
         if text == key:
             continue
-        pool[text] = (REASON[text] + ", which is not what the printed forms do",
+        parts = [misjudged(nm, fm, sh, cc, said)
+                 for (nm, fm, sh, cc, truth), said in zip(eqs, combo) if said != truth]
+        pool[text] = (" and ".join(parts),
                       pair(text, 1 if combo[0] else 0, 1 if combo[1] else 0))
     order = [t for t in ("I only", "II only", "I and II", "Neither I nor II")
              if t != key]
-    what = "maximum" if not rising else "minimum"
     why = (f"Both functions are {'increasing' if rising else 'decreasing'}, so each "
            f"takes its {what} value at x = 0; the answer is {key}.")
     P = {"kind": "nlf_exp_display", "A": A, "base": [base.numerator, base.denominator],
@@ -312,11 +328,12 @@ def exp_rewrite(rng: random.Random, seed: int, *, mode=None, m=None, j=None, A=N
             raise ItemError("the printed y-intercept would run to eleven digits")
         key = f"y = {num(s)}^(x + 1)"
         pool = {
-            "root_base": ("rewrote the base as its own root, which shows m rather "
-                          "than s",
+            "root_base": (f"rewrote the base {num(N)} as a power of {num(m)}, which "
+                          f"shows {num(m)} rather than s",
                           pair(f"y = {num(m)}^({num(j * kk)}x + {num(j * kk)})",
                                m, "root")),
-            "coefficient": ("collected a coefficient that comes to the base, not to s",
+            "coefficient": (f"wrote coefficients that multiply to {num(N)}, the base, "
+                            f"not to s",
                             pair(f"y = (1/{num(m)})({num(m ** (j + 1))})"
                                  f"({num(N)})^({num(kk)}x)", N, "coef")),
             "shift": ("moved one factor out of the exponent, which leaves the base on "
@@ -355,12 +372,14 @@ def exp_rewrite(rng: random.Random, seed: int, *, mode=None, m=None, j=None, A=N
         if c * ip % i:
             continue
         pool[f"base{ip}"] = (
-            f"shows {num(Q(i, c * ip))} as the coefficient of x rather than 1/c",
+            f"took {num(Q(i, c * ip))} for 1/c, but in that form x must rise by "
+            f"{num(Q(c * ip, i))} for a factor of {num(m ** ip)}, not {num(F)}",
             pair(form(ip), m ** ip, Q(i, c * ip)))
     if c % i == 0 and c // i >= 2:
         outer = Q(1, c // i)
         pool["nested"] = (
-            f"shows {num(Q(1, i))} inside the bracket rather than 1/c",
+            f"took the {num(Q(1, i))} inside the brackets for 1/c, missing the outer "
+            f"power {num(outer)} that also multiplies the exponent",
             pair(f"f(x) = {num(A)}({num(m ** i)}^(({num(Q(1, i))})x))^({num(outer)})",
                  m ** i, Q(1, i)))
     order = sorted(pool)

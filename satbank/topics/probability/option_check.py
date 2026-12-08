@@ -951,6 +951,270 @@ def check_nearest_row(item) -> list[str]:
     return bad
 
 
+# ------------------------------------------------------- wave m1 siblings
+#
+# The _alt templates ask their parents' questions in new situations and new
+# sentence frames, so the parents' readers, which match the parents' wording,
+# do not all fit. These read the same things from the page in a way that does
+# not depend on the frame: the condition is whatever comes before the asking
+# phrase, the event whatever comes after it.
+
+ASK_AT = re.compile(r"\bwhat fraction\b|\bwhat is the probability\b", re.I)
+AT_LEAST = re.compile(r"\bat least (\d[\d,]*)", re.I)
+
+
+ASK_CLOSE = re.compile(r"\bwhich of the following is closest to the "
+                       r"(?:fraction|probability)\b", re.I)
+
+
+def check_freq_grouped_alt(item, ask=ASK_AT) -> list[str]:
+    """Of those at least a (the clause before the ask), what share are at
+    least b (the clause after it)? Counted off the printed intervals. `ask`
+    is the asking phrase that splits the two (a "closest to" page has its own)."""
+    F = OneWay(item.table)
+    bad = F.closure()
+    text = QMARK.sub("", item.stem.replace("\n", " ")).strip()
+    asks = list(ask.finditer(text))
+    if len(asks) != 1:
+        raise Unreadable(f"expected one asking phrase, found {len(asks)}")
+    before, after = text[:asks[0].start()], text[asks[0].end():]
+    cond, ev = AT_LEAST.findall(before), AT_LEAST.findall(after)
+    if not cond or len(ev) != 1:
+        raise Unreadable(f"cannot find the condition {cond} and the event {ev}")
+    lo, hi = (float(cond[-1].replace(",", "")), float(ev[0].replace(",", "")))
+    spans = [label_span(lab) for lab in F.labels]
+    if any(t is None for t in spans):
+        raise Unreadable(f"a printed label is not an interval: {F.labels}")
+    starts = [t[0] for t in spans]
+    for cut in (lo, hi):
+        if cut not in starts:
+            bad.append(f"the cut {cut:g} falls inside a printed interval, so the "
+                       f"table cannot say which units lie above it")
+    inside = [k for k, t in zip(F.counts, spans) if t[0] >= lo]
+    above = [k for k, t in zip(F.counts, spans) if t[0] >= hi]
+    if not inside or sum(inside) == 0:
+        raise Unreadable("no printed interval falls inside the condition")
+    return bad + judge(item, Q(sum(above), sum(inside)))
+
+
+AS_MANY = re.compile(r"^\s*as many\b", re.I)
+
+
+def ratio_columns(stem: str, cols: list[str]):
+    """(bigger column, multiplier) from the sentence that compares the groups.
+
+    Two shapes are read. "B has three times as many X as A" and "three times
+    as many X at B as at A": the bigger group is named before the second
+    "as". "The number at B was three times the number at A": the bigger is
+    named before the multiplier. Either way both columns must be named, one
+    on each side, or the sentence is not read at all.
+    """
+    for sent in re.split(r"(?<=[.?])\s+", stem):
+        m = re.search(r"\b(twice|three times|four times)\b", sent, re.I)
+        if not m:
+            continue
+        left, right = sent[:m.start()], sent[m.end():]
+        if AS_MANY.match(right):
+            rest = AS_MANY.sub("", right)
+            k = rest.find(" as ")
+            if k < 0:
+                raise Unreadable(f"'as many' with no second 'as' in {sent!r}")
+            big_t, small_t = left + " " + rest[:k], rest[k + 4:]
+        else:
+            big_t, small_t = left, right
+        big, small = match_labels(big_t, cols), match_labels(small_t, cols)
+        if len(big) != 1 or len(small) != 1 or big == small:
+            raise Unreadable(f"{sent!r} names columns {big} and {small}")
+        return big[0], MULTS[m.group(1).lower()]
+    raise Unreadable("the ratio between the two columns is not printed")
+
+
+def check_percent_columns_alt(item) -> list[str]:
+    rows = item.table
+    labels = [r[0] for r in rows[1:-1]]
+    cols = rows[0][1:]
+    pct = [[Q(str(v).rstrip("%")) for v in r[1:]] for r in rows[1:-1]]
+    bad = []
+    for j, lab in enumerate(cols):
+        total = sum(r[j] for r in pct)
+        if total != 100:
+            bad.append(f"the {lab} column of percentages totals {total}%, not 100%")
+    big, mult = ratio_columns(QMARK.sub("", item.stem), cols)
+    qs = question(item.stem)
+    m = ASK_AT.search(qs)
+    if not m:
+        raise Unreadable(f"no asking phrase in {qs!r}")
+    hit = match_labels(qs[:m.start()], labels)
+    asked = match_labels(qs[m.end():], cols)
+    if len(hit) != 1 or len(asked) != 1:
+        raise Unreadable(f"the question names rows {hit} and columns {asked}")
+    w = [mult if j == big else 1 for j in range(len(cols))]
+    parts = [pct[hit[0]][j] * w[j] for j in range(len(cols))]
+    if sum(parts) == 0:
+        return bad + ["nobody is in this row, so the condition is empty"]
+    return bad + judge(item, parts[asked[0]] / sum(parts))
+
+
+
+# ------------------------------------------------------------ wave m2 kinds
+
+def _sentences(stem: str) -> list[str]:
+    return re.split(r"(?<=[.?])\s+(?=[A-Z])", QMARK.sub("", stem.replace("\n", " ")).strip())
+
+
+def check_fill_then(item) -> list[str]:
+    """One cell is a question mark and the prose states the grand total: fill
+    the cell from the total, then read the conditional as for any table."""
+    T = Printed(item.table)
+    if len(T.hidden) != 1:
+        raise Unreadable(f"{len(T.hidden)} cells are printed as unknown")
+    printed = T.total()
+    prose = " ".join(_sentences(item.stem)[:-1])
+    bigger = {int(t.replace(",", "")) for t in re.findall(r"\b(\d[\d,]*)\b", prose)
+              if int(t.replace(",", "")) > printed}
+    if len(bigger) != 1:
+        raise Unreadable(f"the prose names {sorted(bigger)} as possible grand totals")
+    x = bigger.pop() - printed
+    hr, hc = T.hidden[0]
+    if x < 1:
+        return [f"the stated total leaves {x} for the missing cell"]
+    T.cells[hr][hc] = x
+    T.hidden = []
+    er, ec, cr, cc = read_question(item.stem, T.row_labels, T.col_labels)
+    bad = []
+    if not ((cr is None or hr in cr) and (cc is None or hc in cc)):
+        bad.append("the missing cell lies outside the condition, so the question "
+                   "never needs it")
+    den = T.count(cr, cc)
+    if den == 0:
+        return bad + ["the condition the stem names covers no cells"]
+    return bad + judge(item, Q(T.count(meet(er, cr), meet(ec, cc)), den))
+
+
+REV_SAID = [re.compile(r"one of the (?P<g>.+?)(?: is selected at random|, chosen at "
+                       r"random),? .*?is (?P<p>0\.\d+|\d+/\d+)\.$"),
+            re.compile(r"^Of the (?P<g>.+?), (?P<pct>\d+(?:\.\d+)?)% also ")]
+REV_ASK = [re.compile(r"one of the (?P<g>.+?) (?:is selected|will be chosen) at random",
+                      re.I),
+           re.compile(r"What fraction of the (?P<g>.+?) also ")]
+
+
+def check_reverse(item) -> list[str]:
+    """Two group sizes and P(second | first) are printed; the answer is
+    P(first | second). Each group's size is the number printed right before
+    the group's own name, found by that name as the stem uses it."""
+    sents = _sentences(item.stem)
+    for i, sent in enumerate(sents):
+        m = next((r.search(sent) for r in REV_SAID if r.search(sent)), None)
+        if m:
+            break
+    else:
+        raise Unreadable("no stated probability on the page")
+    g_said = m.group("g")
+    p = Q(m.group("p")) if m.groupdict().get("p") else Q(m.group("pct")) / 100
+    rest = " ".join(sents[i + 1:])
+    a = next((r.search(rest) for r in REV_ASK if r.search(rest)), None)
+    if not a:
+        raise Unreadable(f"cannot find the group the question is about in {rest!r}")
+    g_ask = a.group("g")
+    if g_ask == g_said:
+        return ["the question conditions on the same group the stem already did"]
+    intro = " ".join(sents[:i])
+
+    def size(g):
+        hit = re.findall(r"([\d,]+) " + re.escape(g) + r"\b", intro)
+        if len(hit) != 1:
+            raise Unreadable(f"{len(hit)} counts printed before {g!r}")
+        return int(hit[0].replace(",", ""))
+
+    n_said, n_ask = size(g_said), size(g_ask)
+    both = p * n_said
+    if both.denominator != 1:
+        return [f"{p} of {n_said} is not a whole number of people in both groups"]
+    if both > n_ask:
+        return [f"the overlap {both} is larger than the {n_ask} in the second group"]
+    return judge(item, both / n_ask)
+
+
+def check_count_hard1(item) -> list[str]:
+    """Two totals and a probability; the probability is about the total the
+    stem says the number changed to (or the second one printed)."""
+    stem = item.stem
+    tot = [int(t.replace(",", "")) for t in
+           re.findall(r"\b([\d,]+) (?:million|thousand)\b", stem)]
+    if len(tot) != 2:
+        raise Unreadable(f"expected two totals, found {tot}")
+    m = re.search(r"(?:increased|decreased) to ([\d,]+)", stem)
+    n = int(m.group(1).replace(",", "")) if m else tot[1]
+    pm = re.search(r"\bis (0\.\d+)\.", stem)
+    if not pm:
+        raise Unreadable("no probability printed in the stem")
+    exact = Q(pm.group(1)) * n
+    if (exact - exact.numerator // exact.denominator) * 2 == 1:
+        return [f"{exact} sits exactly halfway between two whole numbers"]
+    if re.search(r"closest to", stem) and item.fmt == "mcq":
+        return judge(item, exact)
+    if not re.search(r"nearest whole number", stem):
+        raise Unreadable("the stem does not say how to round")
+    target = half_up(exact, Q(1))
+    if item.fmt == "spr":
+        return judge(item, target)
+    # "to the nearest whole number" asks for one value, not the nearest of four
+    # options; `judge` reads any "nearest" as the latter, so decide it here
+    vals = [option_value(c) for c in item.choices]
+    right = [i for i, v in enumerate(vals) if v == target]
+    if len(right) != 1:
+        return [f"{len(right)} of the four options equal {target} in {item.choices}"]
+    if right[0] != LETTERS.index(item.answer):
+        return [f"{item.choices[right[0]]!r} is {target} but "
+                f"{item.choices[LETTERS.index(item.answer)]!r} is keyed"]
+    return []
+
+
+EVENT_SAID = [
+    re.compile(r"If one of the (?P<cond>.+?) is chosen at random, the probability that "
+               r"(?P<ev>.+?) is (?P<p>\d+/\d+|0\.\d+)\."),
+    re.compile(r"Of the (?P<cond>.+?), exactly (?P<pct>\d+(?:\.\d+)?)% (?P<ev>.+?)\."),
+    re.compile(r"probability of selecting (?P<ev>.+?), given that (?P<cond>.+?), is "
+               r"(?P<p>\d+/\d+|0\.\d+)\."),
+]
+
+
+def check_missing_event(item) -> list[str]:
+    """A stated conditional probability and one cell printed as x, which may
+    sit inside the event: p(S + x) = s + e x, solved for x from the page."""
+    T = Printed(item.table)
+    if len(T.hidden) != 1:
+        raise Unreadable(f"{len(T.hidden)} cells are printed as unknown")
+    m = next((r.search(item.stem) for r in EVENT_SAID if r.search(item.stem)), None)
+    if not m:
+        raise Unreadable("no stated probability on the page")
+    p = Q(m.group("p")) if m.groupdict().get("p") else Q(m.group("pct")) / 100
+    cr, cc = match_labels(m.group("cond"), T.row_labels), match_labels(m.group("cond"),
+                                                                        T.col_labels)
+    er, ec = match_labels(m.group("ev"), T.row_labels), match_labels(m.group("ev"),
+                                                                      T.col_labels)
+    if bool(cr) == bool(cc) or bool(er) == bool(ec) or bool(cr) == bool(er):
+        raise Unreadable(f"the condition reads as rows {cr} cols {cc} and the event "
+                         f"as rows {er} cols {ec}")
+    grp = [(i, j) for i in range(T.nr) for j in range(T.nc)
+           if (not cr or i in cr) and (not cc or j in cc)]
+    evc = [(i, j) for (i, j) in grp if (not er or i in er) and (not ec or j in ec)]
+    hid = T.hidden[0]
+    if hid not in grp:
+        return ["the unknown cell is outside the group the stated probability is about"]
+    S = sum(T.cells[i][j] for i, j in grp if (i, j) != hid)
+    s_ = sum(T.cells[i][j] for i, j in evc if (i, j) != hid)
+    e = 1 if hid in evc else 0
+    if p == e:
+        return ["the stated probability does not determine x"]
+    x = (s_ - p * S) / (p - e)
+    if x.denominator != 1 or x < 1:
+        return [f"the stated probability gives x = {x}, not a positive whole number"]
+    if not question(item.stem).startswith("What is the value of x"):
+        raise Unreadable(f"unexpected question {question(item.stem)!r}")
+    return judge(item, x)
+
 READERS = {
     "prob.two_way.marginal": check_two_way,
     "prob.two_way.joint": check_two_way,
@@ -968,8 +1232,200 @@ READERS = {
     "prob.count_from_prob": check_count,
     "prob.symbolic": check_symbolic,
     "prob.rate_share": check_rate,
+    "prob.freq_grouped_alt1": check_freq_grouped_alt,
+    "prob.freq_grouped_alt2": check_freq_grouped_alt,
+    # the parent's reader already reads only the fraction words and the one
+    # column label in the question, which is all the siblings change
+    "prob.two_way.nearest_row_alt1": check_nearest_row,
+    "prob.two_way.nearest_row_alt2": check_nearest_row,
+    "prob.two_way.percent_columns_alt1": check_percent_columns_alt,
+    "prob.two_way.percent_columns_alt2": check_percent_columns_alt,
+    # the parents' readers read these from the page as they stand
+    "prob.two_way.marginal_alt1": check_two_way,
+    "prob.three_groups": check_count,
+    # wave m2 hard kinds
+    "prob.two_way.conditional_hard1": check_two_way,
+    "prob.two_way.fill_then_conditional": check_fill_then,
+    "prob.reverse_conditional": check_reverse,
+    "prob.count_from_prob_hard1": check_count_hard1,
+    "prob.two_way.missing_event_cell": check_missing_event,
+    # task 5 (2026-12-07) corrected siblings: the parents' pages, other wrong options
+    "prob.subset_alt1": check_subset,
+    "prob.data_set_alt1": check_data_set,
+    "prob.freq_grouped_alt3": check_freq_grouped,
+    "prob.freq_grouped_alt4": check_freq_grouped_alt,
+    "prob.freq_grouped_hard1": lambda it: check_freq_grouped_alt(it, ASK_CLOSE),
+    "prob.two_way.cell_from_total_alt1": check_cell_from_total,
+    "prob.two_way.joint_alt1": check_two_way,
+    # task 3 (2026-12-07): the parents' pages, never on a real-world table
+    "prob.two_way.marginal_alt2": check_two_way,
+    "prob.two_way.conditional_alt1": check_two_way,
+    "prob.two_way.missing_cell_alt1": check_missing_cell,
 }
 
+
+
+# ---- task 3 group T5 scenario siblings (families/scenario.py)
+#
+# The situation comes from a scenario case, so these readers never look for a situation's own words: they read
+# the cuts or the round the question names, the trait the intro sentence names ("sorted by whether they ...
+# (Yes) or not (No)"), and recount the printed table.
+
+ASK_T5 = r"(?:what is the probability|which of the following is closest to the probability)"
+LEAD_T5 = r"(?:To the nearest [a-z ]+, what percent|What fraction)"
+
+
+def check_grouped_alt5(item) -> list[str]:
+    """Of those at least a, what fraction are at least b: the cuts may print as money ("at least $1,250")."""
+    F = OneWay(item.table)
+    bad = F.closure()
+    qs = question(item.stem)
+    spans = [float(m.group(1).replace(",", "")) for m in re.finditer(r"at least \$?(\d[\d,]*)", qs)]
+    if len(spans) != 2:
+        raise Unreadable(f"expected two cuts in {qs!r}, found {spans}")
+    lo, hi = spans
+    if lo >= hi:
+        return bad + [f"the condition's cut {lo} is not below the event's cut {hi}"]
+    starts = [s[0] for lab in F.labels if (s := label_span(lab))]
+    if lo not in starts or hi not in starts:
+        return bad + [f"a cut ({lo} or {hi}) is not the start of a printed interval"]
+    inside = [F.counts[i] for i, lab in enumerate(F.labels) if (s := label_span(lab)) and s[0] >= lo]
+    above = [F.counts[i] for i, lab in enumerate(F.labels) if (s := label_span(lab)) and s[0] >= hi]
+    return bad + judge(item, Q(sum(above), sum(inside)))
+
+
+T5_FRAMES = [   # (pattern, what it asks): "joint", "yes_given_round", "round_given_yes"
+    (re.compile(r"^" + LEAD_T5 + r" of the ([\d,]+) .+? were chosen in round (\d) and (.+)\?$"), "joint"),
+    (re.compile(r"^If one of the ([\d,]+) .+? is selected at random, what is the probability that the "
+                r"selected .+? is one of the round (\d) .+? that (.+)\?$"), "joint"),
+    (re.compile(r"^" + LEAD_T5 + r" of the .+? chosen in round (\d) (.+)\?$"), "yes_given_round"),
+    (re.compile(r"^If one of the .+? chosen in round (\d) is selected at random, " + ASK_T5
+                + r" that the selected .+? is one of those that (.+)\?$"), "yes_given_round"),
+    (re.compile(r"^Of the .+? that (.+), what fraction were chosen in round (\d)\?$"), "round_given_yes"),
+    (re.compile(r"^To the nearest [a-z ]+, what percent of the .+? that (.+) were chosen in round (\d)\?$"),
+     "round_given_yes"),
+    (re.compile(r"^If one of the .+? that (.+) is selected at random, " + ASK_T5
+                + r" that the selected .+? was chosen in round (\d)\?$"), "round_given_yes"),
+]
+
+
+def check_survey_two_way(item) -> list[str]:
+    T = Printed(item.table)
+    bad = T.closure()
+    m = re.search(r"sorted by whether they (.+?) \(Yes\) or not \(No\)\.", item.stem)
+    if not m:
+        raise Unreadable("the intro does not say what the Yes and No rows count")
+    trait = m.group(1)
+    if T.row_labels != ["Yes", "No"]:
+        raise Unreadable(f"rows {T.row_labels}")
+    qs = question(item.stem)
+    for pat, what in T5_FRAMES:
+        q = pat.match(qs)
+        if not q:
+            continue
+        g = q.groups()
+        if what == "joint":
+            n, rnd, tr = int(g[0].replace(",", "")), g[1], g[2]
+            if n != T.total():
+                return bad + [f"the question counts {n} members but the table holds {T.total()}"]
+        elif what == "yes_given_round":
+            rnd, tr = g
+        else:
+            tr, rnd = g
+        if tr != trait:
+            continue                      # this frame's split put words of the question into the trait
+        lab = f"Round {rnd}"
+        if lab not in T.col_labels:
+            return bad + [f"the question names {lab}, which the table does not print"]
+        j = T.col_labels.index(lab)
+        cell = T.cells[0][j]
+        den = {"joint": T.total(), "yes_given_round": T.count(None, [j]),
+               "round_given_yes": T.count([0], None)}[what]
+        return bad + judge(item, Q(cell, den))
+    raise Unreadable(f"no T5 frame reads {qs!r}")
+
+
+def check_survey_cell(item) -> list[str]:
+    """One Yes cell is '?': the sample size the setup states, less the printed cells. The sample is the
+    smallest number the intro prints that is larger than the printed cells' sum (the population is larger
+    still)."""
+    T = Printed(item.table)
+    if T.row_labels != ["Yes", "No"] or len(T.hidden) != 1 or T.hidden[0][0] != 0:
+        raise Unreadable("expected one hidden cell in the Yes row")
+    m = re.search(r"sorted by whether they (.+?) \(Yes\) or not \(No\)\.", item.stem)
+    if not m:
+        raise Unreadable("the intro does not say what the Yes and No rows count")
+    q = re.match(r"^How many of the .+? chosen in round (\d) (.+)\?$", question(item.stem))
+    if not q or q.group(2) != m.group(1):
+        raise Unreadable(f"question {question(item.stem)!r}")
+    if T.col_labels.index(f"Round {q.group(1)}") != T.hidden[0][1]:
+        return [f"the question asks about Round {q.group(1)}, but the hidden cell is elsewhere"]
+    shown = T.total()
+    intro = item.stem[:m.start()]
+    nums = [int(t.replace(",", "")) for t in re.findall(r"\b\d[\d,]*\b", intro)]
+    big = [v for v in nums if v > shown]
+    if not big:
+        raise Unreadable("no stated sample size exceeds the printed cells")
+    return judge(item, Q(min(big) - shown))
+
+
+def check_survey_count(item) -> list[str]:
+    """'If one of the N ... is selected at random, the probability that ... is p. How many of the N ...?'"""
+    m = re.search(r"If one of the ([\d,]+) .+? is selected at random, the probability that the selected .+? is "
+                  r"one of those that (.+) is (\d*\.?\d+)\. How many of the ([\d,]+) (.+)\?$", item.stem)
+    if not m:
+        raise Unreadable("the stem does not have the survey count's shape")
+    n1, n2 = int(m.group(1).replace(",", "")), int(m.group(4).replace(",", ""))
+    if n1 != n2:
+        return [f"the probability is over {n1} members but the question asks about {n2}"]
+    if not m.group(5).endswith(" " + m.group(2)):
+        return [f"the probability names {m.group(2)!r} but the question asks about {m.group(5)!r}"]
+    return judge(item, Q(m.group(3)) * n1)
+
+
+T5_UNION = [   # grouped_alt1: the same frames with two rounds named together
+    (re.compile(r"^" + LEAD_T5 + r" of the .+? chosen in round (\d) or round (\d) (.+)\?$"), "yes_given"),
+    (re.compile(r"^If one of the .+? chosen in round (\d) or round (\d) is selected at random, " + ASK_T5
+                + r" that the selected .+? is one of those that (.+)\?$"), "yes_given"),
+    (re.compile(r"^" + LEAD_T5 + r" of the .+? that (.+) were chosen in round (\d) or round (\d)\?$"),
+     "rounds_given"),
+    (re.compile(r"^If one of the .+? that (.+) is selected at random, " + ASK_T5
+                + r" that the selected .+? was chosen in round (\d) or round (\d)\?$"), "rounds_given"),
+]
+
+
+def check_survey_union(item) -> list[str]:
+    T = Printed(item.table)
+    bad = T.closure()
+    m = re.search(r"sorted by whether they (.+?) \(Yes\) or not \(No\)\.", item.stem)
+    if not m or T.row_labels != ["Yes", "No"]:
+        raise Unreadable("the intro does not say what the Yes and No rows count")
+    qs = question(item.stem)
+    for pat, what in T5_UNION:
+        q = pat.match(qs)
+        if not q:
+            continue
+        g = q.groups()
+        a, b, tr = (g[0], g[1], g[2]) if what == "yes_given" else (g[1], g[2], g[0])
+        if tr != m.group(1):
+            continue
+        if a == b:
+            return bad + ["the question names the same round twice"]
+        cols = [T.col_labels.index(f"Round {a}"), T.col_labels.index(f"Round {b}")]
+        num = T.count([0], cols)
+        den = T.count(None, cols) if what == "yes_given" else T.count([0], None)
+        return bad + judge(item, Q(num, den))
+    raise Unreadable(f"no T5 union frame reads {qs!r}")
+
+
+READERS.update({
+    "prob.two_way.grouped_alt1": check_survey_union,
+    "prob.count_from_prob_alt1": check_survey_count,
+    "prob.two_way.cell_from_total_alt2": check_survey_cell,
+    "prob.freq_grouped_alt5": check_grouped_alt5,
+    "prob.two_way.joint_alt2": check_survey_two_way,
+    "prob.two_way.conditional_alt2": check_survey_two_way,
+})
 
 # ----------------------------------------------------------------- the sweep
 
@@ -980,11 +1436,11 @@ def inspect(item) -> list[str]:
     return reader(item)
 
 
-def sweep(per: int, verbose: bool = False):
+def sweep(per: int, verbose: bool = False, names=None):
     topic = load_topics()["probability"]
     read = made = 0
     defects, unread = [], []
-    for name in topic.templates:
+    for name in (names or topic.templates):
         for seed in range(per):
             try:
                 item = generate(name, seed)
@@ -1000,7 +1456,7 @@ def sweep(per: int, verbose: bool = False):
             for b in bad:
                 defects.append(f"{name} seed {seed}: {b}")
     import random as _r
-    for s in topic.sources:
+    for s in ([] if names else topic.sources):
         item = s.build(_r.Random(0))
         made += 1
         try:
@@ -1039,6 +1495,74 @@ def scenario_english() -> list[str]:
                             f"{key}.{axis} {sel.label or sel.n!r}: the {form} phrase "
                             f"{phrase!r} reads as {[labels[i] for i in got]}, not as "
                             f"{[labels[i] for i in sel.idx]}")
+    return bad
+
+
+def alt_english() -> list[str]:
+    """The m1 siblings' sentences, every scenario and every category, must name
+    exactly the printed label they stand for -- the same proof as
+    `scenario_english`, for the scenarios that live in `families/variety.py`."""
+    from satbank.topics.probability.families import variety as V
+    bad = []
+    for scen in (V.NEAR_ALT1, V.NEAR_ALT2):
+        for key, c in sorted(scen.items()):
+            labels = [lab for lab, _ in c.cols]
+            for j, (lab, phrase) in enumerate(c.cols):
+                for fw in V.FRAC_NAMES.values():
+                    qs = c.ask.format(col=phrase, frac=fw)
+                    got = match_labels(qs, labels)
+                    if got != (j,):
+                        bad.append(f"nearest {key}: {qs!r} reads as "
+                                   f"{[labels[i] for i in got]}, not [{lab!r}]")
+                    if [w for w in FRAC_WORDS if w in qs.lower()] != [fw]:
+                        bad.append(f"nearest {key}: {qs!r} names the wrong fraction")
+    for key, c in sorted(V.BIG.items()):
+        for axis, sels, labels in (("row", c.rows, [r.label for r in c.rows]),
+                                   ("col", c.cols, [x.label for x in c.cols])):
+            for sel in sels:
+                for form in ("n", "p", "g", "pl"):
+                    phrase = getattr(sel, form) or sel.p
+                    got = match_labels(phrase, labels)
+                    if got != tuple(sel.idx):
+                        bad.append(f"marginal {key}.{axis} {sel.label!r}: {phrase!r} "
+                                   f"reads as {[labels[i] for i in got]}")
+    for scen in (V.PCT_ALT1, V.PCT_ALT2):
+        for key, c in sorted(scen.items()):
+            rows = [lab for lab, _ in c.rows]
+            for mult, mw in V.MULT_WORDS.items():
+                sent = c.ratio.format(mult=mw, Mult=mw.capitalize())
+                try:
+                    got = ratio_columns(sent, list(c.cols))
+                except Unreadable as exc:
+                    bad.append(f"percent {key}: {exc}")
+                    continue
+                if got != (1, mult):
+                    bad.append(f"percent {key}: {sent!r} reads as {got}")
+            for i, (lab, phrase) in enumerate(c.rows):
+                qs = c.ask.format(row=phrase)
+                m = ASK_AT.search(qs)
+                r, k = match_labels(qs[:m.start()], rows), match_labels(qs[m.end():],
+                                                                        list(c.cols))
+                if r != (i,) or k != (1,):
+                    bad.append(f"percent {key}: {qs!r} reads as rows {r}, cols {k}")
+    return bad
+
+
+def depth_english() -> list[str]:
+    """The m2 tables (`families/depth.py`): every phrase of every category
+    names exactly its own printed label, the same proof as `scenario_english`."""
+    from satbank.topics.probability.families import depth as H
+    bad = []
+    for key, c in sorted(H.SCEN.items()):
+        for axis, sels, labels in (("row", c.rows, [r.label for r in c.rows]),
+                                   ("col", c.cols, [x.label for x in c.cols])):
+            for sel in sels:
+                for form in ("n", "p", "g", "pl"):
+                    phrase = getattr(sel, form) or sel.p
+                    got = match_labels(phrase, labels)
+                    if got != tuple(sel.idx):
+                        bad.append(f"depth {key}.{axis} {sel.label!r}: {phrase!r} "
+                                   f"reads as {[labels[i] for i in got]}")
     return bad
 
 
@@ -1249,15 +1773,201 @@ def f_symbolic():
     return "two algebraically equal options in terms of n", it
 
 
+ALTS_G = ["prob.freq_grouped_alt1", "prob.freq_grouped_alt2"]
+ALTS_N = ["prob.two_way.nearest_row_alt1", "prob.two_way.nearest_row_alt2"]
+ALTS_P = ["prob.two_way.percent_columns_alt1", "prob.two_way.percent_columns_alt2"]
+
+
+def f_grouped_alt_swap():
+    """The two cuts exchanged in a sibling's stem: the reader must take the
+    condition from the clause before the ask, not from the order of numbers."""
+    it = _first(lambda i: i.fmt == "mcq", ALTS_G, per=400)
+    a, b = AT_LEAST.findall(it.stem)[-2:]
+    it.stem = it.stem.replace(f"at least {a}", "at least @A").replace(
+        f"at least {b}", f"at least {a}").replace("at least @A", f"at least {b}")
+    return "a grouped sibling with its two cuts exchanged in the stem", it
+
+
+def f_nearest_alt():
+    """The second-nearest row keyed on a sibling."""
+    it = _first(lambda i: i.fmt == "mcq", ALTS_N, per=400)
+    ki = LETTERS.index(it.answer)
+    it.answer = LETTERS[(ki + 1) % 4]
+    return "the second-nearest row keyed on a nearest-row sibling", it
+
+
+def f_pct_alt_mult():
+    """A sibling's stated ratio between the groups changed after the answer."""
+    it = _first(lambda i: bool(i.table), ALTS_P, per=400)
+    swap = {"twice": "four times", "Twice": "Four times", "three times": "twice",
+            "Three times": "Twice", "four times": "three times",
+            "Four times": "Three times"}
+    m = re.search(r"\b(twice|three times|four times)\b", it.stem, re.I)
+    it.stem = it.stem[:m.start()] + swap[m.group(1)] + it.stem[m.end():]
+    return "a percent-columns sibling whose ratio between the groups changed", it
+
+
+def f_pct_alt_big():
+    """The sibling's comparison sentence names the groups the other way round."""
+    it = _first(lambda i: bool(i.table), ALTS_P, per=400)
+    a, b = it.table[0][1], it.table[0][2]
+    it.table[0][1], it.table[0][2] = b, a
+    return "a percent-columns sibling with its two column headers exchanged", it
+
+
+def f_three_groups():
+    """A stated probability changed after the options were chosen."""
+    it = _first(lambda i: i.fmt == "mcq", ["prob.three_groups"], per=400)
+    m = re.search(r"\b0\.(\d+)\b", it.stem)
+    it.stem = it.stem[:m.start()] + f"0.{int(m.group(1)) + 1}" + it.stem[m.end():]
+    return "a three-group page whose stated probability no longer fits the key", it
+
+
+def f_grouped_hard():
+    """The second-closest decimal keyed on the task-5 hard grouped page."""
+    it = _first(lambda i: i.fmt == "mcq", ["prob.freq_grouped_hard1"], per=400)
+    ki = LETTERS.index(it.answer)
+    it.answer = LETTERS[ki + 1 if ki < 3 else ki - 1]
+    return "a closest-to grouped page keyed on a neighbouring decimal", it
+
+
+DEPTH = ["prob.two_way.conditional_hard1", "prob.two_way.fill_then_conditional",
+         "prob.reverse_conditional", "prob.count_from_prob_hard1",
+         "prob.two_way.missing_event_cell"]
+
+
+def f_hard1_joint():
+    """A "closest to" conditional whose keyed option is replaced by the joint
+    probability, printed to the same two places."""
+    it = _first(lambda i: "closest" in i.stem, [DEPTH[0]])
+    T = Printed(it.table)
+    er, ec, cr, cc = read_question(it.stem, T.row_labels, T.col_labels)
+    num = T.count(meet(er, cr), meet(ec, cc))
+    total = sum(v for r in T.cells for v in r)
+    it.choices[LETTERS.index(it.answer)] = f"{float(Q(num, total)):.2f}"
+    it.latex_choices = list(it.choices)
+    return "a closest-to conditional keyed on the joint probability", it
+
+
+def f_fill_total():
+    """The stated grand total raised by ten after the options were chosen."""
+    it = _first(lambda i: i.fmt == "mcq", [DEPTH[1]])
+    T = Printed(it.table)
+    printed = T.total()
+    for t in re.findall(r"\b(\d[\d,]*)\b", it.stem):
+        if int(t.replace(",", "")) > printed:
+            it.stem = it.stem.replace(t, f"{int(t.replace(',', '')) + 10:,}", 1)
+            break
+    return "a missing-count page whose stated total no longer fits the key", it
+
+
+def f_reverse_sizes():
+    """The two group sizes exchanged in the reverse-conditional intro."""
+    it = _first(lambda i: i.fmt == "mcq", [DEPTH[2]])
+    first = _sentences(it.stem)[0]
+    a, b = re.findall(r"\b(\d[\d,]*)\b", first)[:2]
+    swapped = first.replace(a, "\0").replace(b, a).replace("\0", b)
+    it.stem = it.stem.replace(first, swapped, 1)
+    return "a reverse-conditional page with its two group sizes exchanged", it
+
+
+def f_count_later():
+    """The later total in a two-date count doubled."""
+    it = _first(lambda i: i.fmt == "mcq", [DEPTH[3]])
+    m = re.search(r"(?:increased|decreased) to ([\d,]+)", it.stem) or \
+        list(re.finditer(r"\b([\d,]+) (?:million|thousand)\b", it.stem))[1]
+    later = int(m.group(1).replace(",", ""))
+    it.stem = it.stem[:m.start(1)] + f"{later * 2:,}" + it.stem[m.end(1):]
+    return "a two-date count whose later total no longer fits the key", it
+
+
+def f_event_cell_p():
+    """The stated probability's denominator raised by one."""
+    it = _first(lambda i: i.fmt == "mcq" and re.search(r"is \d+/\d+\.", i.stem),
+                [DEPTH[4]])
+    m = re.search(r"is (\d+)/(\d+)\.", it.stem)
+    it.stem = (it.stem[:m.start()] + f"is {m.group(1)}/{int(m.group(2)) + 1}."
+               + it.stem[m.end():])
+    return "an x-in-the-event page whose stated probability no longer fits", it
+
+
+# ---- task 3 group T5 faults
+
+def f_t5_round():
+    """A survey conditional whose question names another round than the one keyed."""
+    def ok(i):
+        return i.fmt == "mcq" and i.params.get("k") is None and re.search(r"round \d", question(i.stem))
+    it = _first(ok, ["prob.two_way.conditional_alt2"], per=400)
+    T = Printed(it.table)
+    q = question(it.stem)
+    d = re.search(r"round (\d)", q).group(1)
+    for other in range(1, T.nc + 1):
+        if str(other) == d:
+            continue
+        j, o = T.col_labels.index(f"Round {d}"), T.col_labels.index(f"Round {other}")
+        if T.cells[0][j] * T.count(None, [o]) != T.cells[0][o] * T.count(None, [j]) and \
+                T.cells[0][j] * T.count([0], None) != T.cells[0][o] * T.count([0], None):
+            it.stem = it.stem.replace(q, q.replace(f"round {d}", f"round {other}"))
+            return "a survey conditional asked about another round", it
+    raise RuntimeError("no other round differs")
+
+
+def f_t5_rows():
+    """A survey joint table whose Yes and No rows are printed the wrong way round."""
+    def ok(i):
+        return i.fmt == "mcq" and i.table[1][1] != i.table[2][1]
+    it = _first(ok, ["prob.two_way.joint_alt2"], per=400)
+    it.table[1][0], it.table[2][0] = it.table[2][0], it.table[1][0]
+    it.table[1], it.table[2] = it.table[2], it.table[1]
+    it.table[1][0], it.table[2][0] = "Yes", "No"
+    return "a survey table with its Yes and No counts exchanged", it
+
+
+def f_t5_grouped():
+    """A scenario grouped table with one interval above the event's cut raised by one."""
+    it = _first(lambda i: i.fmt == "mcq" and i.table[-1][0] != "Total", ["prob.freq_grouped_alt5"])
+    it.table[-1][1] = str(int(it.table[-1][1].replace(",", "")) + 1)
+    return "a scenario grouped table with its top interval raised by one", it
+
+
+def f_t5_cell():
+    """A survey table with one printed No count raised by five, so the stated sample no longer fits the key."""
+    it = _first(lambda i: True, ["prob.two_way.cell_from_total_alt2"])
+    it.table[2][1] = str(int(it.table[2][1].replace(",", "")) + 5)
+    return "a survey table with a printed count raised by five", it
+
+
+def f_t5_count():
+    """A survey count whose stated probability is changed by 0.01."""
+    it = _first(lambda i: i.fmt == "mcq", ["prob.count_from_prob_alt1"])
+    m = re.search(r" is (\d*\.\d+)\. How many", it.stem)
+    p = Q(m.group(1)) + Q(1, 100)
+    it.stem = it.stem.replace(m.group(0), f" is {float(p):g}. How many")
+    return "a survey count whose stated probability moved by 0.01", it
+
+
+def f_t5_union():
+    """A merged-rounds conditional whose question names a different pair of rounds."""
+    it = _first(lambda i: i.fmt == "mcq", ["prob.two_way.grouped_alt1"])
+    q = question(it.stem)
+    a, b = re.search(r"round (\d) or round (\d)", q).groups()
+    c = next(str(x) for x in (1, 2, 3) if str(x) not in (a, b))
+    it.stem = it.stem.replace(q, q.replace(f"round {a} or round {b}", f"round {a} or round {c}"))
+    return "a merged-rounds conditional asked about another pair of rounds", it
+
+
 FAULTS = [f_margin, f_grand, f_key_letter, f_duplicate, f_reverse, f_swap_clauses,
           f_grid_reverse, f_grid_long, f_percent_round, f_closest_tie,
           f_second_closest, f_cell, f_freq_total, f_nearest_row, f_pct_column,
-          f_symbolic]
+          f_symbolic, f_grouped_alt_swap, f_nearest_alt, f_pct_alt_mult,
+          f_pct_alt_big, f_three_groups, f_hard1_joint, f_fill_total,
+          f_reverse_sizes, f_count_later, f_event_cell_p, f_grouped_hard,
+          f_t5_round, f_t5_rows, f_t5_grouped, f_t5_cell, f_t5_count, f_t5_union]
 
 
 def selftest() -> int:
     print("scenario English -> printed labels")
-    bad = scenario_english()
+    bad = scenario_english() + alt_english() + depth_english()
     for b in bad:
         print(f"  FAIL {b}")
     print(f"  {'FAIL' if bad else 'ok'}: every scenario phrase resolves to the "
@@ -1292,10 +2002,11 @@ def main() -> int:
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--per", type=int, default=300)
     ap.add_argument("--show", type=int, default=12)
+    ap.add_argument("--template", action="append", help="sweep only this template (repeatable)")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
-    made, read, defects, unread = sweep(a.per)
+    made, read, defects, unread = sweep(a.per, names=a.template)
     print(f"{made:,} items built, {read:,} read back from the page")
     for u in unread[:a.show]:
         print(f"  UNREAD {u}")
@@ -1307,6 +2018,160 @@ def main() -> int:
         print(f"  ... and {len(defects) - a.show:,} more defects")
     print(f"{len(unread):,} unreadable, {len(defects):,} defects")
     return 1 if (unread or defects) else 0
+
+
+# ---- task 3 wave 2 scenario siblings (families/scenario_w2.py): readers and one fault each
+
+W2_MARGINAL = [   # (pattern, what it asks)
+    (re.compile(r"^If one of the ([\d,]+) .+? is selected at random, what is the probability that the selected "
+                r".+? is (not )?one of the .+? that (.+)\?$"), "row"),
+    (re.compile(r"^If one of the ([\d,]+) .+? is selected at random, what is the probability that the selected "
+                r".+? was chosen in round (\d)\?$"), "col"),
+    (re.compile(r"^" + LEAD_T5 + r" of the ([\d,]+) .+? were chosen in round (\d)\?$"), "col"),
+    (re.compile(r"^" + LEAD_T5 + r" of the ([\d,]+) (.+)\?$"), "yes"),
+]
+
+
+def check_marginal_alt3(item) -> list[str]:
+    """One row or one column total over the whole sample, read from the printed table."""
+    T = Printed(item.table)
+    bad = T.closure()
+    m = re.search(r"sorted by whether they (.+?) \(Yes\) or not \(No\)\.", item.stem)
+    if not m or T.row_labels != ["Yes", "No"]:
+        raise Unreadable("the intro does not say what the Yes and No rows count")
+    trait = m.group(1)
+    qs = question(item.stem)
+    for pat, what in W2_MARGINAL:
+        q = pat.match(qs)
+        if not q:
+            continue
+        n = int(q.group(1).replace(",", ""))
+        if n != T.total():
+            return bad + [f"the question counts {n} members but the table holds {T.total()}"]
+        if what == "row":
+            if q.group(3) != trait:
+                return bad + [f"the question names the trait {q.group(3)!r}, the table {trait!r}"]
+            count = T.count([1 if q.group(2) else 0], None)
+        elif what == "yes":
+            if not q.group(2).endswith(" " + trait):
+                continue
+            count = T.count([0], None)
+        else:
+            lab = f"Round {q.group(2)}"
+            if lab not in T.col_labels:
+                return bad + [f"the question names {lab}, which the table does not print"]
+            count = T.count(None, [T.col_labels.index(lab)])
+        return bad + judge(item, Q(count, T.total()))
+    raise Unreadable(f"no marginal_alt3 frame reads {qs!r}")
+
+
+def check_symbolic_alt1(item) -> list[str]:
+    """'On one day, n A and k B were sold': the probability of the asked kind, decided for every option in n."""
+    m = re.search(r"On one day, (n|[\d,]+) (.+?) and (n|[\d,]+) (.+?) were sold\.", item.stem)
+    mm = re.search(r"probability of selecting an? (.+?), in terms of n\?$", item.stem)
+    if not m or not mm:
+        raise Unreadable(f"cannot read the two counts or the asked kind out of {item.stem!r}")
+    c1, g1, c2, g2 = m.groups()
+    if (c1 == "n") == (c2 == "n"):
+        raise Unreadable("the page must give exactly one count as n")
+    phrase = mm.group(1)
+    head = words(phrase.split(" of ")[0].split()[-1] if " of " in phrase else phrase.split()[-1])
+    asked = words(phrase)
+    # the head noun decides ('slice of pizza' is a slice, not a whole pizza), then the other words
+    s1 = (len(head & words(g1)), len(asked & words(g1)))
+    s2 = (len(head & words(g2)), len(asked & words(g2)))
+    if s1 == s2:        # a plural the stemmer leaves apart ('smoothie', 'smoothies'): the head word's first letters
+        h = (phrase.split(" of ")[0].split()[-1] if " of " in phrase else phrase.split()[-1])[:5]
+        s1, s2 = (any(w.startswith(h) for w in g1.split()),), (any(w.startswith(h) for w in g2.split()),)
+    if s1 == s2:
+        raise Unreadable(f"{mm.group(1)!r} names both kinds or neither")
+    mine = c1 if s1 > s2 else c2
+    k = int((c2 if c1 == "n" else c1).replace(",", ""))
+
+    def value(text, n):
+        t = text.replace("−", "-").replace(",", "")
+        if t.count("/") != 1 or not re.fullmatch(r"[0-9n+() /]+", t):
+            return None
+        a, b = (int(eval(x.replace("n", f"({n})"), {"__builtins__": {}}, {})) for x in t.split("/"))
+        return None if b == 0 else Q(a, b)
+
+    def want(n):
+        return Q(n if mine == "n" else k, n + k)
+    right = [i for i, ch in enumerate(item.choices)
+             if all((v := value(ch, n)) is not None and v == want(n) for n in (7, 13, 29))]
+    if len(right) != 1:
+        return [f"{len(right)} of the four options equal the probability in n: {item.choices}"]
+    if right[0] != LETTERS.index(item.answer):
+        return [f"the correct option is {item.choices[right[0]]!r} but "
+                f"{item.choices[LETTERS.index(item.answer)]!r} is keyed"]
+    return []
+
+
+def check_rate_share_alt1(item) -> list[str]:
+    """A rate per unit of time, a day's total and a first stretch: the fraction done, from the printed numbers."""
+    m = re.search(r" ([\d,]+) (?:[a-z\-]+ ){1,3}(?:by size )?(?:per|each) (minute|hour)\b", item.stem)
+    t = re.search(r"On a certain day, .+? ([\d,]+) [a-z]+ in all, working at this rate the whole time\.", item.stem)
+    d = re.search(r"at the end of the first (\d+) (minute|hour)s?\?$", item.stem)
+    if not (m and t and d):
+        raise Unreadable(f"cannot read the rate, the day's total and the stretch out of {item.stem!r}")
+    if m.group(2) != d.group(2):
+        return [f"the rate is per {m.group(2)} but the stretch is in {d.group(2)}s"]
+    rate, total, span = (int(x.replace(",", "")) for x in (m.group(1), t.group(1), d.group(1)))
+    if total % rate:
+        return [f"{total:,} is not a whole number of {m.group(2)}s at {rate:,} each"]
+    return judge(item, Q(rate * span, total))
+
+
+READERS.update({
+    "prob.two_way.marginal_alt3": check_marginal_alt3,
+    "prob.symbolic_alt1": check_symbolic_alt1,
+    "prob.rate_share_alt1": check_rate_share_alt1,
+})
+
+
+def f_w2_marginal():
+    """A scenario marginal page whose Yes and No rows are printed the wrong way round."""
+    it = _first(lambda i: i.fmt == "mcq" and i.params.get("ev_rows") == [0], ["prob.two_way.marginal_alt3"],
+                per=400)
+    it.table[1][1:], it.table[2][1:] = it.table[2][1:], it.table[1][1:]
+    return "a scenario marginal table with its Yes and No counts exchanged", it
+
+
+def f_w2_symbolic():
+    """Two algebraically equal options on a scenario 'in terms of n' page."""
+    it = _first(lambda i: i.fmt == "mcq", ["prob.symbolic_alt1"], per=400)
+    ki = LETTERS.index(it.answer)
+    wi = next(i for i in range(4) if i != ki)
+    top, bot = it.choices[ki].split("/", 1)
+    it.choices[wi] = f"({top})/{bot}"
+    it.latex_choices = list(it.choices)
+    return "two algebraically equal options on a scenario in-terms-of-n page", it
+
+
+def f_w2_rate_share():
+    """A scenario rate-share page keyed one letter off."""
+    it = _first(lambda i: i.fmt == "mcq", ["prob.rate_share_alt1"], per=400)
+    it.answer = LETTERS[(LETTERS.index(it.answer) + 1) % 4]
+    return "a scenario rate-share page keyed one letter off", it
+
+
+FAULTS.extend([f_w2_marginal, f_w2_symbolic, f_w2_rate_share])
+
+
+# ---- task 3 wave 3 group W3g (families/scenario_w3.py): the parent's reader reads the page as it is (the
+# question names one column by its printed label and one fraction; the options are the table's row labels)
+
+# READERS["prob.two_way.nearest_row_alt3"] = check_nearest_row  # unregistered by the lead 2026-12-07
+
+
+def f_w3g_nearest():
+    """A scenario nearest-round page keyed on the next round."""
+    it = _first(lambda i: i.fmt == "mcq", ["prob.two_way.nearest_row_alt3"], per=400)
+    it.answer = LETTERS[(LETTERS.index(it.answer) + 1) % 4]
+    return "a scenario nearest-round page keyed one letter off", it
+
+
+# FAULTS.append(f_w3g_nearest)  # unregistered by the lead 2026-12-07
 
 
 if __name__ == "__main__":

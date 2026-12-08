@@ -59,10 +59,10 @@ def rational_combine(rng: random.Random, seed: int, *, shape=None, var=None,
                     f"positive constants. What is the value of {n1}{n2} ?")
         key = r * t
         mistakes = [
-            Mis(f"gave {n2} the sign of the constant in the first denominator",
-                E(-r * t)),
+            Mis("read both denominator constants with the opposite sign when "
+                "multiplying across", E(-r * t)),
             Mis("multiplied the second numerator by the constant in its own "
-                "denominator instead of the other one", E(b * q)),
+                "denominator and reported that product", E(b * q)),
             Mis("multiplied the two numerators together and the two constants in "
                 "the denominators together, ignoring their signs",
                 E(abs(a * b * p * q))),
@@ -97,8 +97,9 @@ def rational_combine(rng: random.Random, seed: int, *, shape=None, var=None,
     chosen = [
         Slip("did not change the sign of the second numerator's constant when "
              "subtracting", f"{num(a * q + c * p)}/(({d2})({d1}))"),
-        Slip("did not change the sign of the constant and then dropped the minus "
-             "sign from the answer", f"{num(-(a * q + c * p))}/(({d2})({d1}))"),
+        Slip("did not change the sign of the second numerator's constant when "
+             "subtracting, and then made the answer negative",
+             f"{num(-(a * q + c * p))}/(({d2})({d1}))"),
         Slip("subtracted the numerators and the denominators term by term instead "
              "of using a common denominator",
              f"{num(a - c)}/({_lin(m - 1, p - q, var)})"),
@@ -184,10 +185,11 @@ def divide_remainder(rng: random.Random, seed: int, *, ask=None, var=None, frame
             Slip("used the divisor's constant with the wrong sign when finding the "
                  "quotient", (b - r, c + r * (b - r))),
             Slip("used the divisor's constant with the wrong sign, and then added "
-                 "the quotient's constant to the remainder instead of multiplying "
-                 "it by the divisor's root", (b - r, c + (b - r))),
-            Slip("subtracted the divisor's constant from the remainder instead of "
-                 "multiplying by it", (q0, c - r)),
+                 "the quotient's constant to the dividend's constant term instead of "
+                 "first multiplying it by the divisor's root", (b - r, c + (b - r))),
+            Slip("added the divisor's constant to the dividend's constant term "
+                 "instead of subtracting the divisor's constant times the quotient's "
+                 "constant", (q0, c - r)),
             Slip("left the divisor's constant out of the remainder altogether",
                  (q0, c)),
         ]
@@ -222,7 +224,8 @@ def divide_remainder(rng: random.Random, seed: int, *, ask=None, var=None, frame
     mistakes = [
         Mis(f"reported {n2} on its own", E(s)),
         Mis(f"reported {n1} on its own", E(1)),
-        Mis(f"took {n2} from the divisor rather than from the quotient", E(1 - r)),
+        Mis(f"took {n2} to be the divisor's root, {num(-r)}, instead of the "
+            f"quotient's constant", E(1 - r)),
         Mis(f"added the divisor's constant instead of the quotient's", E(1 + r)),
         Mis(f"multiplied {n1} and {n2} instead of adding them", E(s)),
     ]

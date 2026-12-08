@@ -146,9 +146,12 @@ def line_from_graph(rng: random.Random, seed: int, *, ask=None, m=None, b=None, 
                            opt(-1 / M, -Bv)),
         "double": Mis("counted the rise over two units along without halving it",
                       opt(2 * M, Bv)),
-        "negm": Mis("read the line as rising where it falls", opt(-M, Bv)),
+        # trap names corrected (meeting 2026-12-07 task 5): say which way the line runs
+        "negm": Mis("read the line as rising where it falls" if M < 0 else
+                    "read the line as falling where it rises", opt(-M, Bv)),
         "neg_double": Mis("doubled the slope and read the line as rising where it "
-                          "falls", opt(-2 * M, Bv)),
+                          "falls" if M < 0 else "doubled the slope and read the line "
+                          "as falling where it rises", opt(-2 * M, Bv)),
     }
     order = wrongs or ["invm", "swapinv", "swap", "negboth", "inv_negboth", "double",
                        "negm", "neg_double", "unit"]
@@ -268,13 +271,18 @@ def graph_combinations(rng: random.Random, seed: int, *, ctx=None, xi=None, yi=N
         stem = d["stem"]
         key = std_text(A, B, step, "x", "y")
         ks = sig("std", A, B, step)
-        wrong = [Mis("read the two coefficients as a slope and a y-intercept",
+        # trap names corrected (meeting 2026-12-07 task 5): no equation is printed,
+        # so the coefficients A and B exist only once the student has found them
+        wrong = [Mis(f"found the coefficients {numtext(A)} and {numtext(B)} but wrote "
+                     f"them as a slope and a y-intercept",
                      (f"y = {lin_text(A, B)}", sig("line", A, B))),
-                 Mis("read the two coefficients as a slope and a y-intercept, the wrong "
-                     "way round", (f"y = {lin_text(B, A)}", sig("line", B, A))),
-                 Mis("attached each price to the other kind of garment",
+                 Mis(f"found the coefficients {numtext(A)} and {numtext(B)} but wrote "
+                     f"them as a y-intercept and a slope",
+                     (f"y = {lin_text(B, A)}", sig("line", B, A))),
+                 Mis("read each intercept off the wrong axis, which swaps the two "
+                     "coefficients",
                      (std_text(B, A, step, "x", "y"), sig("std", B, A, step))),
-                 Mis("scaled only one side of the equation",
+                 Mis("used the sum of the two intercepts as the right-hand side",
                      (std_text(A, B, XI + YI, "x", "y"), sig("std", A, B, XI + YI)))]
         P = {"kind": "le2_combo", "ask": d["ask"], "xi": XI, "yi": YI}
         why = d["why"].format(xi=numtext(XI), yi=numtext(YI), a=numtext(A),

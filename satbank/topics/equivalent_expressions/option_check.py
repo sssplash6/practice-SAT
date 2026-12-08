@@ -648,6 +648,108 @@ CHECKS["eqx.divide_remainder"] = lambda it: (check_equivalent(it)
 # nothing to read: every draw of these two is a grid-in
 CHECKS["eqx.coef_combination"] = lambda it: "grid-in: no options to read"
 CHECKS["eqx.exponent_value"] = lambda it: "grid-in: no options to read"
+# the m1 easy tier
+CHECKS["eqx.monomial_power_easy1"] = check_equivalent
+CHECKS["eqx.match_constant_easy1"] = check_letter
+CHECKS["eqx.radical_form_easy1"] = check_equivalent
+
+
+# --- the Bluebook kinds (math wave m1, item C2)
+
+def check_where(item) -> str:
+    """check_equivalent, for a stem whose where-clause lists variables with commas
+    ("where m, q, and z are positive"): the clause is cut off the printed stem."""
+    import types
+    cut = re.sub(r",\s*where [^?]*\?$", "?", item.stem)
+    return check_equivalent(types.SimpleNamespace(stem=cut, choices=item.choices,
+                                                  answer=item.answer))
+
+
+INTEGER_ASK = re.compile(r"^The expression (?P<L>\d+)x² \+ bx (?P<sg>[−+]) (?P<C>\d+), "
+                         r"where b is a constant, can be rewritten as \(hx \+ k\)"
+                         r"\(x \+ j\), where h, k, and j are integer constants\. "
+                         r"Which of the following must be an integer\?$")
+PARAM_ASK = re.compile(r"^Which of the following expressions has a factor of "
+                       r"x \+ (?P<s>\d*)b, where b is a positive integer constant\?$")
+
+
+def check_factor_unknown(item) -> str:
+    m = INTEGER_ASK.match(item.stem)
+    if m:
+        L, C = int(m.group("L")), int(m.group("C"))
+        const = -C if m.group("sg") == MINUS else C
+        # every (hx + k)(x + j) whose expansion has the printed x² and constant
+        # terms; b is whatever the middle coefficient then comes out as
+        cases = [{"h": L, "k": k, "j": j, "b": L * j + k}
+                 for k in range(-C, C + 1) for j in range(-C, C + 1)
+                 if k * j == const]
+        hits = []
+        for opt in item.choices:
+            ok = True
+            for env in cases:
+                v = value(read(opt), {n: float(x) for n, x in env.items()})
+                if abs(v - round(v)) > 1e-9:
+                    ok = False
+                    break
+            hits.append(ok)
+        what = "the only quotient that is an integer for every factorisation"
+    else:
+        m = PARAM_ASK.match(item.stem)
+        if not m:
+            raise Unreadable(f"cannot see what is being asked in {item.stem!r}")
+        s = int(m.group("s") or 1)
+        hits = []
+        for opt in item.choices:
+            rpn = read(opt)
+            hits.append(any(abs(value(rpn, {"x": -s * b, "b": b})) < 1e-9
+                            for b in range(1, 2001)))
+        what = "the only trinomial with that factor for a positive integer b"
+    if sum(hits) != 1:
+        raise AssertionError(f"{sum(hits)} options satisfy the stem: "
+                             f"{[o for o, h in zip(item.choices, hits) if h]}")
+    if not hits[_keyed(item)]:
+        raise AssertionError(f"the keyed option {item.choices[_keyed(item)]!r} fails")
+    return what
+
+
+GROWTH_ASK = re.compile(r"^\w\(x\) = \((?P<B>[\d.]+)\)\^\(x/(?P<n>\d+)\)\n.*"
+                        r"\(1 \+ p/100\)\^x.*closest to the value of p \?$", re.S)
+
+
+def check_growth(item) -> str:
+    m = GROWTH_ASK.match(item.stem)
+    if not m:
+        raise Unreadable(f"cannot see what is being asked in {item.stem!r}")
+    B, n = float(m.group("B")), int(m.group("n"))
+    p = 100 * (math.exp(math.log(B) / n) - 1)
+    gaps = [abs(float(o) - p) for o in item.choices]
+    best = min(gaps)
+    near = [i for i, g in enumerate(gaps) if g - best < 0.5]
+    if len(near) != 1:
+        raise AssertionError(f"p is about {p:.3f}, and {len(near)} options are as "
+                             f"close as each other: {item.choices}")
+    if near[0] != _keyed(item):
+        raise AssertionError(f"p is about {p:.3f}, closest to "
+                             f"{item.choices[near[0]]!r}, not the key")
+    return "the only option closest to the true p"
+
+
+for _name in ("eqx.gcf_common", "eqx.combine_like_easy1", "eqx.rational_rewrite",
+              "eqx.square_plus", "eqx.radical_rescale"):
+    CHECKS[_name] = check_equivalent
+CHECKS["eqx.monomial_exponents"] = check_where
+CHECKS["eqx.factor_unknown"] = check_factor_unknown
+CHECKS["eqx.growth_root"] = check_growth
+CHECKS["eqx.gcf_constant"] = lambda it: "grid-in: no options to read"
+CHECKS["eqx.exponent_solve"] = lambda it: "grid-in: no options to read"
+# the two coefficient grid-ins added for twin supply
+CHECKS["eqx.collect_coefficient"] = lambda it: "grid-in: no options to read"
+CHECKS["eqx.distribute_coefficient"] = lambda it: "grid-in: no options to read"
+# corrected siblings (meeting 2026-12-07, task 5)
+CHECKS["eqx.radical_form_easy1_alt1"] = check_equivalent
+CHECKS["eqx.growth_root_alt1"] = check_growth
+CHECKS["eqx.match_constant_alt1"] = check_letter
+CHECKS["eqx.factor_constant_alt1"] = check_letter
 
 
 def _numeric(item) -> bool:

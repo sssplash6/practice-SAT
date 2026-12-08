@@ -23,10 +23,10 @@ from __future__ import annotations
 from fractions import Fraction as Q
 
 from ...exact import E, Exact
-from ...item import ItemError, Mis
+from ...item import ItemError, Mis, hands_the_key_over
 
 __all__ = ["Q", "q", "pick", "attempt", "deg", "plain", "dec", "snap",
-           "unambiguous", "whole"]
+           "unambiguous", "whole", "singles_out", "both_sides"]
 
 
 # ------------------------------------------------------------- the pool
@@ -149,3 +149,86 @@ def unambiguous(v, step) -> Q:
         raise ItemError("this value sits exactly halfway between two printable "
                         "answers, so 'closest' has no answer")
     return snap(v, step)
+
+
+# ------------------------------------------------- both sides of the key
+#
+# Meeting 2026-12-07, task 5. A pool whose usable mistakes all land on one side
+# of the key puts the key in one place among four ascending options, and a pool
+# that offers both "angle + k" and "angle - k" makes the key their midpoint.
+# The corrected siblings choose their three from both sides instead, and refuse
+# a four that singles the key out by its arithmetic alone.
+
+_TIES = (Q(2), Q(3), Q(4), Q(10), Q(100), Q(1, 2), Q(1, 3), Q(1, 4), Q(1, 10),
+         Q(1, 100), Q(-1))
+
+
+def _tied(a: Q, b: Q) -> bool:
+    if a == 0 or b == 0:
+        return False
+    return b / a in _TIES or a * b == 1 or b == a * a or a == b * b
+
+
+def singles_out(key, values) -> str | None:
+    """Why four numeric options point at the key without any geometry, or None.
+
+    The key as the hub the others are x2, /2, x3, a sign or a reciprocal of;
+    the midpoint of two other options; the middle of an evenly spaced four; or
+    three spreads away from the other three.
+    """
+    k = q(key)
+    nums = [k] + [q(v) for v in values]
+    edges = [sum(_tied(nums[a], nums[b]) for b in range(4) if b != a) for a in range(4)]
+    if edges[0] >= 2 and edges[0] == max(edges):
+        return "the key is the hub of the other options"
+    if any(2 * k == nums[b] + nums[c] for b in range(1, 4) for c in range(b + 1, 4)):
+        return "the key is the midpoint of two other options"
+    s = sorted(nums)
+    d = [s[i + 1] - s[i] for i in range(3)]
+    if d[0] > 0 and d[0] == d[1] == d[2] and k in (s[1], s[2]):
+        return "the key is in the middle of an evenly spaced four"
+    rest = nums[1:]
+    spread = max(rest) - min(rest)
+    if spread > 0 and min(abs(k - v) for v in rest) >= 3 * spread:
+        return "the key sits far from the other three"
+    return None
+
+
+def both_sides(key, mistakes, rng, weights=(1, 1, 1, 1), shown=None) -> list[Mis]:
+    """Three named mistakes, some below the key and some above it.
+
+    `weights[n]` is how often the draw asks for n of the three below the key,
+    which is the key's place among the ascending options (0 is A, 3 is D);
+    a place the pool cannot reach is skipped. Within a place the three are
+    chosen at random among the trios that do not single the key out, by
+    their arithmetic or, when `shown` prints them, by their printed shape.
+    """
+    import itertools
+    k = q(key)
+    below, above, seen = [], [], {k}
+    for m in mistakes:
+        if m is None or m.value is None:
+            continue
+        v = q(m.value)
+        if v in seen:
+            continue
+        seen.add(v)
+        (below if v < k else above).append(m)
+    places = [n for n in range(4) if n <= len(below) and 3 - n <= len(above)
+              and weights[n] > 0]
+    if not places:
+        raise ItemError("fewer than three different named wrong answers")
+    first = rng.choices(places, [weights[n] for n in places])[0]
+    rng.shuffle(below)
+    rng.shuffle(above)
+    for n in [first] + [p for p in places if p != first]:
+        for lo in itertools.combinations(below, n):
+            for hi in itertools.combinations(above, 3 - n):
+                trio = list(lo) + list(hi)
+                if singles_out(k, [m.value for m in trio]) is not None:
+                    continue
+                if shown and hands_the_key_over([shown(key)] + [shown(m.value)
+                                                                for m in trio], "A"):
+                    continue
+                return trio
+    raise ItemError("every trio of named mistakes singles the key out")

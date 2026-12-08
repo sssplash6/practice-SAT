@@ -38,13 +38,15 @@ def parameter_intercept(rng: random.Random, seed: int, *, c=None, a=None, b=None
             f"constant?")
     key = (f"(({MINUS}{numtext(cb)}{letter} {MINUS} {numtext(top)})"
            f"/({numtext(ca)}{letter}), 0)")
-    wrongs = [Mis("left the added constant outside the fraction",
+    wrongs = [Mis(f"solved f({var}) = 0 and then added {numtext(k)} to the x-value",
                   (f"({numtext(k)} {MINUS} ({numtext(cb)}{letter} + {numtext(e)})/"
                    f"({numtext(ca)}{letter}), 0)", ["outside", cb, e, ca, k])),
-              Mis("added the constant to the denominator instead of the numerator",
+              Mis(f"left {numtext(b)} unmultiplied by {numtext(c)}{letter} and added the "
+                  f"{numtext(k)} to the x-coefficient {numtext(ca)}{letter} instead of to the "
+                  f"constant",
                   (f"({MINUS}{numtext(b + e)}/({numtext(ca)}{letter} + {numtext(k)}), 0)",
                    ["denominator", b + e, ca, k])),
-              Mis("did not divide by the coefficient of x",
+              Mis(f"did not divide by {numtext(ca)}{letter} and dropped the minus sign",
                   (f"({numtext(cb)}{letter} + {numtext(top)}, 0)",
                    ["undivided", cb, top])),
               Mis("changed the sign of the whole numerator",
@@ -87,17 +89,23 @@ def affine_conversion(rng: random.Random, seed: int, *, ctx=0, delta=None, ask=N
         key = scale * delta
         stem = d["text"].format(p=numtext(p), qd=numtext(qd), s=numtext(s, "dec"),
                                 t=numtext(t), delta=dec(delta, 2))
+        # scale*(s - delta) is the change put in for x with the subtraction
+        # written the wrong way round (s - delta, not delta - s), which is what
+        # the two names say, with this draw's own numbers
+        dt, st, tt = dec(delta, 2), numtext(s, "dec"), numtext(t)
+        backwards = f"computed {st} {MINUS} {dt} instead of {dt} {MINUS} {st}"
         mistakes = [Mis("added the constant term to a difference that does not need it",
                         key + t),
-                    Mis("substituted the change into the whole formula",
+                    Mis(f"substituted {dt} for x, {backwards}, and left off the + {tt}",
                         scale * (s - delta)),
-                    Mis("substituted the change into the whole formula and kept the "
-                        "constant term", scale * (s - delta) + t),
+                    Mis(f"substituted {dt} for x but {backwards}",
+                        scale * (s - delta) + t),
                     Mis("inverted the scale factor", delta * qd / p)]
         # substituting the change for x gives F(delta) = (p/q)(delta - s) + t; the
         # same with t dropped as well is no single route, so a grid-in names only
         # the whole substitution
-        spr = [mistakes[0], Mis(mistakes[1].reason, scale * (delta - s) + t), mistakes[3]]
+        spr = [mistakes[0], Mis("substituted the change into the whole formula",
+                                scale * (delta - s) + t), mistakes[3]]
         rationale = (f"A change of {dec(delta, 2)} scales by {numtext(p)}/{numtext(qd)}, "
                      f"giving {dec(key, 2)}.")
         P = {"kind": "lf_affine", "ask": ask, "p": [p.numerator, p.denominator],

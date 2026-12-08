@@ -1,0 +1,185 @@
+"""The Nonlinear Equations and Systems items of Bluebook practice tests 4 to 11,
+encoded as parameters.
+
+Same pattern as sources.py: no answer is written here. `math_wave.py status`
+drives each template with the printed numbers and compares the result with
+material/bluebook/transcript.json. These items never go into sources.py or the
+official material. A note after an entry says where the template's page differs
+from the test's in something other than the answer (a letter, a phrase).
+"""
+
+from __future__ import annotations
+
+from fractions import Fraction as F
+
+from ...topic import S, Source
+from .families.bluebook_kinds import (abs_radical, absolute_inside, absolute_offset,
+                                      count_product_roots, difference_product,
+                                      extreme_integer_constant, factored_three,
+                                      formula_constant, graph_off_grid,
+                                      horizontal_tangent, isolate_group,
+                                      isolate_letter_bracket, isolate_offset,
+                                      isolate_radical, isolate_reciprocals,
+                                      line_x_system, radical_symbolic, radical_value,
+                                      ratio_substitution,
+                                      rectangle_quadratic, solutions_roman,
+                                      square_fraction, which_count_standard,
+                                      which_count_vertex)
+from .families.condition import (count_real_solutions, discriminant_constant,
+                                 tangent_point)
+from .families.graph import graph_solution
+from .families.literal import isolate_bracket
+from .families.solve import (absolute_equation, quadratic_formula, quadratic_solve,
+                             square_equation)
+from .families.system import curve_line_system, spec_terms as T
+
+ALL: list[Source] = [
+    # ---------------------------------------------------- existing templates
+    S("t4.m1.24", lambda r: tangent_point(r, 0, a=2, b=-21, c=64, m=3,
+                                          wrongs=["neg_root_const", "negate",
+                                                  "root_const"])),
+    S("t4.m2.6", lambda r: absolute_equation(r, 0, a=1, h=5, k=10, ask="one_possible",
+                                             fmt="spr")),
+    S("t4.m2.12", lambda r: quadratic_solve(r, 0, a=-4, b=-7, c=0, rc=-36,
+                                            ask="positive", fmt="mcq",
+                                            wrongs=["b_over_a", "other_abs",
+                                                    "b_itself"])),
+    S("t5.m1.1", lambda r: graph_solution(r, 0, kind="exponential", a=2, h=4, k=4,
+                                          m=-4, x0=4, window=(-2, 9, -2, 9), step=1,
+                                          frame="nonlinear",
+                                          wrongs=["origin", "swap", "y_then_zero"]),
+      "the test's third distractor, (0, 4), reads the curve's level on the left; "
+      "the template offers (5, 4) instead"),
+    S("t5.m1.13", lambda r: curve_line_system(
+        r, 0, curve=T([(1, "y")], [(1, "x2"), (-12, "")]),
+        line=T([(1, "y")], [(4, "x")]), ask="one_possible_x",
+        frame="one_possible_x", fmt="spr", branch="hi"),
+      "the test asks for the solution with x > 0; the template asks for one "
+      "possible value of x and keys the positive one"),
+    S("t6.m1.3", lambda r: square_equation(r, 0, shape="plain", a=1, spare=-53, k=91,
+                                           ask="positive", fmt="mcq",
+                                           wrongs=["constant", "half_constant",
+                                                   "double_constant"]),
+      "the test's unknown is k; the template prints x"),
+    S("t6.m1.18", lambda r: quadratic_formula(r, 0, a=1, b=12, c=-40, style="single",
+                                              frame="which"),
+      "the test's unknown is w; the template prints x"),
+    S("t6.m2.17", lambda r: count_real_solutions(r, 0, shape="square", h=0, k=-841)),
+    S("t9.m2.14", lambda r: quadratic_solve(r, 0, a=1, b=10, c=-24,
+                                            ask="one_possible", fmt="spr"),
+      "the test's unknown is z; the template prints x"),
+    S("t10.m1.27", lambda r: quadratic_solve(r, 0, a=1, b=1, c=-56, ra=4, rb=-28,
+                                             ask="sum", fmt="spr"),
+      "the test prints x(x + 1) − 56 = 4x(x − 7); the template prints the same "
+      "equation multiplied out, x² + x − 56 = 4x² − 28x"),
+    S("t10.m2.5", lambda r: isolate_bracket(r, 0, target="m", left=[(7, "m")], c=2,
+                                            inner=[(1, "n"), (1, "p")], frame="gives",
+                                            wrongs=["no_divide", "subtract_divisor",
+                                                    "strip_brackets"])),
+    S("t10.m2.10", lambda r: curve_line_system(
+        r, 0, curve=T([(1, "y")], [(1, "x2"), (-5, "")]),
+        line=T([(1, "y")], [(76, "")]), ask="possible_x", frame="intersect_x",
+        fmt="mcq", branch="lo", wrongs=["const", "product", "sum"])),
+    S("t10.m2.24", lambda r: discriminant_constant(r, 0, a=-9, b=30, condition="one",
+                                                   gap=28, fmt="mcq",
+                                                   wrongs=["two_solutions", "zero",
+                                                           "no_solutions"])),
+    S("t11.m1.4", lambda r: square_equation(r, 0, shape="plain", a=8, spare=-40, k=32,
+                                            ask="positive", fmt="mcq",
+                                            wrongs=["no_root", "constant",
+                                                    "half_root"])),
+
+    # ------------------------------------------------------------ new kinds
+    S("t4.m1.3", lambda r: square_fraction(r, 0, d=25, k=36, ask="a_solution",
+                                           fmt="mcq", var="x",
+                                           wrongs=["root_k", "half_square",
+                                                   "no_root"])),
+    S("t4.m1.19", lambda r: isolate_radical(r, 0, p=14, qd=7, c=2, d=19,
+                                            letters=("w", "x", "y"),
+                                            wrongs=["root_not_square",
+                                                    "times_c_root", "times_c"]),
+      "the test prints the fractions stacked; the template brackets each "
+      "denominator, 14x/(7y)"),
+    S("t4.m2.21", lambda r: extreme_integer_constant(r, 0, shape="middle", a=-1,
+                                                     c=-676)),
+    S("t5.m2.7", lambda r: difference_product(r, 0, r=30, c=-7, ask="a_solution",
+                                              fmt="spr", var="d")),
+    S("t5.m2.18", lambda r: radical_value(r, 0, c=4, a=2, k=16, m=6, fmt="mcq",
+                                          wrongs=["double_not_square", "no_divide",
+                                                  "x_only"])),
+    S("t5.m2.24", lambda r: which_count_standard(r, 0, b=14, A=5, count=0,
+                                                 wrongs=["r0", "r1", "r2"]),
+      "the template opens with a sentence describing the four choices, which the "
+      "test does not print"),
+    S("t6.m1.17", lambda r: isolate_letter_bracket(r, 0, letters=("P", "N", "C"),
+                                                   c=19, shape="c_minus",
+                                                   frame="relates_positive",
+                                                   wrongs=["over_all_plus",
+                                                           "over_all", "sign"])),
+    S("t6.m2.12", lambda r: factored_three(r, 0, roots=[-2, 5, -9],
+                                           ask="a_positive", fmt="mcq")),
+    S("t6.m2.14", lambda r: rectangle_quadratic(r, 0, width=5, m=7, c=4, more=False,
+                                                obj=0, ask="width", fmt="spr")),
+    S("t7.m1.3", lambda r: absolute_offset(r, 0, c=61, k=65, ask="which_value",
+                                           fmt="mcq", var="p",
+                                           wrongs=["quotient", "sum", "double_k"])),
+    S("t7.m1.11", lambda r: graph_off_grid(r, 0, a=1, h=-3, k=4, m=1, b=8,
+                                           window=(-8, 3, 0, 9), step=1,
+                                           wrongs=["y_intercept", "x_sign",
+                                                   "vertex"],
+                                           frame="official")),
+    S("t7.m1.19", lambda r: isolate_reciprocals(r, 0, A=12, B=2,
+                                                letters=("n", "t", "w"),
+                                                wrongs=["product", "difference",
+                                                        "reciprocal"])),
+    S("t7.m2.20", lambda r: formula_constant(r, 0, a=2, b=-8, c=-7, branch="−",
+                                             lead_x=False)),
+    S("t7.m2.27", lambda r: extreme_integer_constant(r, 0, shape="system", b=8,
+                                                     height=F(-5, 2))),
+    S("t8.m1.17", lambda r: isolate_group(r, 0, letters=("j", "p", "k"), a=4, b=9,
+                                          frame="relates_distinct",
+                                          wrongs=["product", "difference",
+                                                  "upside_down"])),
+    S("t8.m1.24", lambda r: solutions_roman(r, 0, r=29,
+                                            candidates=["a", "a_plus", "r"])),
+    S("t8.m1.25", lambda r: horizontal_tangent(r, 0, a=-1, b=9, d=-100, fmt="mcq",
+                                               wrongs=["sign", "constant",
+                                                       "vertex_x"])),
+    S("t8.m2.14", lambda r: ratio_substitution(r, 0, r=4, k=24, s=4,
+                                               letters=("x", "y"), fmt="spr")),
+    S("t8.m2.26", lambda r: radical_symbolic(r, 0, k=39, sign=-1,
+                                             wrongs=["c_only", "no_root",
+                                                     "difference"])),
+    S("t9.m1.10", lambda r: isolate_offset(r, 0, letters=("y", "p", "x"), c=57,
+                                           sign=-1, frame="relates_positive",
+                                           wrongs=["constant_on_x", "product",
+                                                   "quotient"])),
+    S("t9.m1.21", lambda r: abs_radical(r, 0, h=2, a=3, b=34, ask="smallest")),
+    S("t9.m2.9", lambda r: line_x_system(r, 0, shape="square", p=7, qv=10,
+                                         ask="which_pair",
+                                         wrongs=["x_twice", "no_square",
+                                                 "times_p"])),
+    S("t9.m2.27", lambda r: extreme_integer_constant(r, 0, shape="lead", b=56,
+                                                     c=16)),
+    S("t10.m2.22", lambda r: absolute_inside(r, 0, a=-5, b=13, k=73, ask="sum",
+                                             fmt="mcq",
+                                             wrongs=["flip_b", "one_lo",
+                                                     "zero_sum"])),
+    S("t11.m1.12", lambda r: line_x_system(r, 0, shape="quad", p=5, qv=14, a=4, c=4,
+                                           ask="intersect",
+                                           wrongs=["no_constant", "numbers_only",
+                                                   "q_as_x"])),
+    S("t11.m1.16", lambda r: which_count_vertex(r, 0, h=15, values=[0, -45, 45, 135],
+                                                count=1, wrongs=["k1", "k2", "k3"]),
+      "the template opens with a sentence describing the four choices, which the "
+      "test does not print"),
+    S("t11.m1.21", lambda r: formula_constant(r, 0, a=1, b=7, c=5, branch="+",
+                                              lead_x=True)),
+    S("t11.m2.24", lambda r: count_product_roots(r, 0, lead=52,
+                                                 first=("cube_plus", 4),
+                                                 second=("quartic_minus", 3),
+                                                 wrongs=["second_only", "all_second",
+                                                         "degree"])),
+]
+
+EXCLUDED: dict[str, str] = {}

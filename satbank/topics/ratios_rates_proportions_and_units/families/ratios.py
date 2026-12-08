@@ -27,7 +27,7 @@ import random
 
 from ....expr import Poly, fmt_frac
 from ....item import Item, ItemError, unit_word
-from ..values import Q, dec, mcq, places_needed, q, spr, text_mcq
+from ..values import Q, dec, mcq, places_needed, q, spr, spread, text_mcq
 
 __all__ = ["partner", "equivalent", "table_constant", "simplify", "similar_rect",
            "dimension_shift", "mix_statement", "expression", "multiple",
@@ -233,8 +233,13 @@ def equivalent(rng: random.Random, seed: int, *, first=None, c=None, d=None,
 # ------------------------------------------------------- TABLE OF PAIRS
 
 def table_constant(rng: random.Random, seed: int, *, ratio=None, xs=None,
-                   last=None, letters=None, fmt=None) -> Item:
-    """A table of ordered pairs at one constant ratio, with one entry missing."""
+                   last=None, letters=None, fmt=None, spread_keys=True) -> Item:
+    """A table of ordered pairs at one constant ratio, with one entry missing.
+
+    `spread_keys=False` keeps the first three of the pool in order, which is
+    how the official item 1.6 prints; a drawn item takes three from a pool
+    with mistakes on both sides of the key, so its letter varies.
+    """
     ratio = q(ratio) if ratio is not None else q(rng.choice([2, 3, 4, 5, 6, 7, 8,
                                                              10, Q(1, 2), Q(3, 2),
                                                              Q(5, 2), Q(1, 4)]))
@@ -278,8 +283,39 @@ def table_constant(rng: random.Random, seed: int, *, ratio=None, xs=None,
     if fmt == "spr":
         return spr("rr.table_constant", "a constant ratio in a table", "easy", seed,
                    stem, key, rationale, mistakes=mistakes, params=P, table=rows)
+    if spread_keys:
+        # the pool runs short above the key when the table starts at x = 1 and
+        # its rows step by 1, so a key at A is weighted up
+        mistakes = spread(key, mistakes + _table_overshoots(x, y, xs, last, ratio,
+                                                            rng),
+                          rng, weights=(3, 1, 1, 1))
     return mcq("rr.table_constant", "a constant ratio in a table", "easy", seed,
                stem, key, mistakes, rng, rationale, params=P, table=rows)
+
+
+def _two_steps(xs, rng) -> list:
+    """Two of the three pairs of rows whose x values differ by more than 1 (a
+    step of 1 makes the change in y the constant ratio itself)."""
+    pairs = [(i, j) for i, j in ((0, 1), (1, 2), (0, 2))
+             if q(xs[j]) - q(xs[i]) != 1]
+    return rng.sample(pairs, min(2, len(pairs)))
+
+
+def _table_overshoots(x, y, xs, last, ratio, rng) -> list:
+    """Mistakes that land above the key: the first row's entry, or the change
+    between two rows (two pairs at most, so one slip is not offered three
+    times), taken for the constant ratio. The first row's entry equals the key
+    when its x is 1, and is then dropped."""
+    ys = [q(v) * ratio for v in xs]
+    out = [(f"took the {y} beside {x} = {dec(xs[0], 0)}, which is "
+            f"{dec(ys[0], 0)}, as the constant ratio instead of {y} ÷ {x}",
+            last * ys[0])]
+    for i, j in _two_steps(xs, rng):
+        out.append((f"took the change in {y} from {x} = {dec(xs[i], 0)} to "
+                    f"{x} = {dec(xs[j], 0)}, which is {dec(ys[j] - ys[i], 0)}, as "
+                    f"the constant ratio without dividing by the change in {x}",
+                    last * (ys[j] - ys[i])))
+    return out
 
 
 # ---------------------------------------------------------------- SIMPLIFY
@@ -689,7 +725,9 @@ def chain_unknown(rng: random.Random, seed: int, *, c=None, first=None,
     mistakes = [
         (f"divided the two stated values without first taking the {dec(c, 0)} off "
          f"the left-hand side", first / second),
-        ("divided the second value by the first, the ratio upside down",
+        (f"took the {dec(c, 0)} off to get {a}/{b} = "
+         f"{dec(first / c, places_needed(first / c, 4))}, then divided "
+         f"{dec(second, places_needed(second))} by it, the wrong way round",
          second * c / first),
         (f"multiplied by {dec(c, 0)} where the {dec(c, 0)} had to be divided out",
          first * c / second),

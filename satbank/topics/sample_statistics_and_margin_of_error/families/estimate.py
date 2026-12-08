@@ -101,6 +101,11 @@ SCALE = {
 }
 
 
+_FILLER = "near-miss arithmetic slip"
+_WHOLE = ("gave the whole population instead of estimating the part of it "
+          "that has the trait")
+
+
 def scale_count(rng: random.Random, seed: int, *, ctx=None, N=None, n=None,
                 k=None, base=None, wrongs=None, tier="easy") -> Item:
     """`k` of `n` in the sample; estimate the count in a population of `N`.
@@ -156,6 +161,11 @@ def scale_count(rng: random.Random, seed: int, *, ctx=None, N=None, n=None,
              "tenth_rate", "n_as_percent", "complement"]
     mistakes = _pick(pool, order, wrongs)
     choices, latex, reasons, letter = assemble(Num(key), mistakes, rng)
+    # task 5 (meeting 2026-12-07): when the pool runs short, `assemble`'s
+    # near-miss can land on the population printed in the stem; that option
+    # is the whole population, and its name says so
+    reasons = [_WHOLE if r == _FILLER and q(c.replace(",", "")) == N else r
+               for c, r in zip(choices, reasons)]
 
     # "about how many" and "best estimate" promise that one printed option is
     # nearer the truth than the others; a tie has no answer

@@ -165,3 +165,23 @@ between them they exercise both halves of the assertion.
 **Nothing in the official sets.** `--sources` runs the same assertions over the
 official option sets; the nine that are asked this way all read back with exactly
 one right answer.
+
+## The task-5 corrected siblings (meeting 2026-12-07)
+
+Thirteen siblings replace their parents in serving (`satbank/serving.py`,
+REPLACED). They print the parents' stems, so nine of them read back with the
+parent's reader: `pct.find_percent_alt1`, `pct.find_percent_easy1_alt1`,
+`pct.of_easy1_alt1`, `pct.result_of_increase_alt1`, `pct.compound_share_alt1`,
+`pct.percent_table_alt3`, `pct.repeated_rate_alt2` and `pct.repeated_rate_alt3`
+(the wave m1 reader fits the original's stem too) and `pct.conclusion_alt2`.
+The other four (`pct.two_step_alt1`, `pct.remainder_total_alt2`,
+`pct.percent_table_alt2`, `pct.series_alt1`) print numbers their parents had no
+reader for either; `assemble` keeps two of their options from being equal.
+
+`pct.conclusion_alt2` says the key one of two ways and adds two wrong
+conclusions, so `supported` learned three sentence shapes: "X did better among
+A than among B" (the comparison again, decided by which channel is named
+first), "X received more than half of the votes cast" (the candidate's share of
+the votes cast, worked from both rates) and "More of the votes were cast A
+than B" (the split). The existing shapes are decided exactly as before. An
+eighth injected fault, the second wording said twice, is caught.

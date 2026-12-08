@@ -40,6 +40,38 @@ PART_WORD = {"least": "least value", "q1": "first quartile", "median": "median",
              "q3": "third quartile", "greatest": "greatest value"}
 
 
+# where each part sits on the drawing, for naming what a student read instead
+# (meeting 2026-12-07, task 5: the names once assumed the median was asked)
+PART_PLACE = {"least": "the end of the left whisker", "q1": "the left edge of the box",
+              "median": "the line inside the box", "q3": "the right edge of the box",
+              "greatest": "the end of the right whisker"}
+
+
+def box_read_pool(s, ask: str) -> dict:
+    """The named wrong readings of a box plot, worded against the part asked for."""
+    lo, q1, med, q3, hi = s
+    want = PART_PLACE[ask]
+    cands = {
+        "q1": Mis(f"read the left edge of the box, the first quartile, instead of "
+                  f"{want}", E(q1)),
+        "q3": Mis(f"read the right edge of the box, the third quartile, instead of "
+                  f"{want}", E(q3)),
+        "least": Mis("read the end of the left whisker, the least value", E(lo)),
+        "greatest": Mis("read the end of the right whisker, the greatest value", E(hi)),
+        "midrange": Mis(f"took the middle of the range, halfway between the whisker "
+                        f"ends, instead of reading {want}", E((lo + hi) / 2)),
+        "q1_hi_mid": Mis(f"took the value halfway between the first quartile and the "
+                         f"greatest value instead of reading {want}", E((q1 + hi) / 2)),
+        "box_mid": Mis(f"took the value halfway across the box instead of reading "
+                       f"{want}", E((q1 + q3) / 2)),
+        "iqr": Mis("found the width of the box, the interquartile range, instead of "
+                   "reading a value from it", E(q3 - q1)),
+        "range": Mis("found the range instead of reading a value", E(hi - lo)),
+    }
+    cands.pop(ask, None)
+    return cands
+
+
 def box_read(rng: random.Random, seed: int, *, summary=None, ask=None, n=None,
              context=None, closest=None, intro=None, ask_phrase=None, only=None,
              fmt=None) -> Item:
@@ -58,25 +90,7 @@ def box_read(rng: random.Random, seed: int, *, summary=None, ask=None, n=None,
     lo, q1, med, q3, hi = s
     key = E(s[PART[ask]])
 
-    cands = {
-        "q1": Mis("read the left edge of the box, the first quartile, rather than the "
-                  "line inside it", E(q1)),
-        "q3": Mis("read the right edge of the box, the third quartile, rather than the "
-                  "line inside it", E(q3)),
-        "least": Mis("read the end of the left whisker, the least value", E(lo)),
-        "greatest": Mis("read the end of the right whisker, the greatest value", E(hi)),
-        "midrange": Mis("used the middle of the range rather than the middle value",
-                        E((lo + hi) / 2)),
-        "q1_hi_mid": Mis("took the value halfway between the first quartile and the "
-                         "greatest value, as if the middle of the data were the middle "
-                         "of that span", E((q1 + hi) / 2)),
-        "box_mid": Mis("took the value halfway across the box rather than the line "
-                       "drawn inside it", E((q1 + q3) / 2)),
-        "iqr": Mis("found the width of the box, the interquartile range, instead of "
-                   "reading a value from it", E(q3 - q1)),
-        "range": Mis("found the range instead of reading a value", E(hi - lo)),
-    }
-    cands.pop(ask, None)
+    cands = box_read_pool(s, ask)
     order = list(only) if only else [k for k in cands]
     # two options a pixel apart on the axis is not a choice, it is a coin toss
     gap, kept, taken = (hi - lo) / 25, [], [q(key)]
@@ -155,6 +169,28 @@ def _means_overlap(A, B) -> bool:
     return la < hb and lb < ha
 
 
+def _mean_read_why(A, B, g1: str, rel: str) -> str:
+    """What in the drawing points to `mean of g1 is rel than g2` (meeting
+    2026-12-07, task 5): the first feature of the two boxes that leans that way.
+    The mean itself is never drawn, which every name says."""
+    sign = 1 if rel == "greater" else -1
+    feats = [
+        ((A[3] - A[1]) - (B[3] - B[1]), "wider box", "narrower box"),
+        (A[4] - B[4], "greater maximum", "smaller maximum"),
+        ((A[4] - A[0]) - (B[4] - B[0]), "longer range", "shorter range"),
+        (A[3] - B[3], "greater third quartile", "smaller third quartile"),
+        (A[0] - B[0], "greater minimum", "smaller minimum"),
+        (A[1] - B[1], "greater first quartile", "smaller first quartile"),
+    ]
+    for d, up, down in feats:
+        if d * sign > 0:
+            return (f"took the {up if sign > 0 else down} of {g1} as a sign of a "
+                    f"{'greater' if sign > 0 else 'smaller'} mean, but a box plot does "
+                    f"not show the mean")
+    return ("read a mean off box plots, which show only the least value, the "
+            "quartiles, the median and the greatest value")
+
+
 def box_compare(rng: random.Random, seed: int, *, first=None, second=None, context=None,
                 intro=None, ask_phrase=None) -> Item:
     """Two box plots on one scale. Only the medians can be compared."""
@@ -193,11 +229,9 @@ def box_compare(rng: random.Random, seed: int, *, first=None, second=None, conte
     distractors = [
         Mis(why_rev,
             f"The median {mw} of {g1} is {other} than the median {mw} of {g2}."),
-        Mis("read the wider box as the larger average; a box plot shows five summary "
-            "values, not the individual measurements a mean needs",
+        Mis(_mean_read_why(A, B, g1, "greater"),
             f"The mean {mw} of {g1} is greater than the mean {mw} of {g2}."),
-        Mis("read a mean off a display that does not show one: the box plot gives "
-            "only the least value, the quartiles, the median and the greatest value",
+        Mis(_mean_read_why(A, B, g1, "less"),
             f"The mean {mw} of {g1} is less than the mean {mw} of {g2}."),
     ]
     figure = paired_boxplot([[float(v) for v in A], [float(v) for v in B]],

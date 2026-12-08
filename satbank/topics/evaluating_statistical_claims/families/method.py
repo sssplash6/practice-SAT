@@ -88,8 +88,8 @@ SAYS: dict[str, dict] = {
         text="The survey sample should have consisted entirely of {othersub}.",
         why={False: "swapped one unrepresentative group for another instead of "
                     "sampling the whole population",
-             True: "would replace a random sample of the population with one "
-                   "subgroup of it"}),
+             True: "proposed replacing a random sample of the population with "
+                   "one subgroup of it"}),
     "pct_sum": dict(
         method=False, explains_only=True,
         text="The percentages do not add up to 100%, so any possible conclusions "

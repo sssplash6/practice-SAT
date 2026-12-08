@@ -57,7 +57,7 @@ MODEL_CTX = [
          stem="There were no jackrabbits in Australia before {y0} when {a} "
               "jackrabbits were introduced. By {y1} the population of jackrabbits had "
               "reached about {total}. If the population had grown exponentially, "
-              "this would correspond to a {pct} increase, on average, in the "
+              "this would correspond to {art} {pct} increase, on average, in the "
               "population "
               "each year. Which of the following functions best models the "
               "population {y}({x}) of jackrabbits {x} years after {y0}?",
@@ -78,6 +78,15 @@ def _magnitude(v) -> str:
 def _pct(r) -> str:
     r = q(r) * 100
     return (num(r) if r.denominator == 1 else dec(r)) + "%"
+
+
+def _article(text: str) -> str:
+    """'an' before a number said with a vowel sound (8, 11, 18, 80, 11,000), else 'a'."""
+    digits = text.replace(",", "").lstrip("$")
+    whole = digits.split(".")[0].rstrip("%")
+    if digits.startswith("8") or (whole[:2] in ("11", "18") and len(whole) % 3 == 2):
+        return "an"
+    return "a"
 
 
 def exp_model(rng: random.Random, seed: int, *, ctx=None, a=None, r=None, y0=None,
@@ -154,7 +163,7 @@ def exp_model(rng: random.Random, seed: int, *, ctx=None, a=None, r=None, y0=Non
                                    1 - r, a, x))
 
     stem = d["stem"].format(a=num(a), pct=_pct(r), y=d["y"], x=x, y0=year(y0),
-                            y1=year(y1), total=_magnitude(total))
+                            y1=year(y1), total=_magnitude(total), art=_article(_pct(r)))
     why = (f"The amount starts at {num(a)} and is multiplied by "
            f"{dec(factor, places) if places else num(factor)} for each {x}, so "
            f"{key}.")
@@ -380,11 +389,12 @@ def exp_offset(rng: random.Random, seed: int, *, amb=None, t0=None, f=None, k=No
         raise ItemError("the printed temperatures must fall toward the room")
     key = f"T(m) = {num(amb)} + {num(diff)}({dec(f, 2)})^(m/{k})"
     pool = {
-        "grow_per_minute": ("read the factor as a rise and applied it every minute",
+        "grow_per_minute": (f"turned the {k}-minute drop into a rise of the same size "
+                            f"and applied it every minute, ignoring the room",
                             pair(f"T(m) = {num(t0)}({dec(2 - f, 2)})^m", t0, 2 - f,
                                  f"/1", "none")),
-        "decay_per_minute": ("applied the five-minute factor every minute and ignored "
-                             "the room", pair(f"T(m) = {num(t0)}({dec(f, 2)})^m", t0, f,
+        "decay_per_minute": (f"applied the {k}-minute factor every minute and ignored "
+                             f"the room", pair(f"T(m) = {num(t0)}({dec(f, 2)})^m", t0, f,
                                               "/1", "none")),
         "diff_only": ("cooled the difference correctly but never added the room back "
                       "on", pair(f"T(m) = ({num(t0)} {MINUS} {num(amb)})({dec(f, 2)})"

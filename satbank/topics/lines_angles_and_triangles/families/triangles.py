@@ -21,7 +21,7 @@ from fractions import Fraction
 from ....exact import E
 from ....item import Item, ItemError, Mis, assemble, gridin_mistakes
 from ..figures import Fig, P, direction, meet, polar, ray, triangle_pts
-from ..kit import deg, pick, plain, whole
+from ..kit import both_sides, deg, pick, plain, whole
 
 __all__ = ["triangle_sum", "isosceles", "isosceles_possible", "angle_algebra",
            "exterior_angle", "isosceles_cross", "vertical_isosceles",
@@ -265,7 +265,7 @@ def isosceles_possible(rng: random.Random, seed: int, *, a=None, names=None,
     """
     a = a or rng.randrange(20, 89)
     names = tuple(names or rng.choice(TRIOS))
-    A, B, _ = names
+    A, B, C = names
     if (180 - a) % 2:
         raise ItemError("this angle does not split the rest of the triangle evenly")
     apex_here = Fraction(180 - a, 2)
@@ -278,12 +278,14 @@ def isosceles_possible(rng: random.Random, seed: int, *, a=None, names=None,
         raise ItemError("the value picked for the key is in fact a possible measure")
     key = E(key_v)
     pool = {
-        "same_pair": Mis(f"possible: angles {A} and {B} are the pair of equal angles",
-                         whole(a)),
-        "given_apex": Mis(f"possible: angle {A} is the vertex angle, so angle {B} is "
-                          "one of the two base angles", whole(apex_here)),
-        "asked_apex": Mis(f"possible: angle {B} is the vertex angle and the other two "
-                          "angles are equal", whole(other)),
+        "same_pair": Mis(f"missed the case where angles {A} and {B} are the two equal "
+                         f"angles: {a}°, {a}° and {other}°", whole(a)),
+        "given_apex": Mis(f"missed the case where angle {A} is the vertex angle, so "
+                          f"angle {B} is a base angle: {a}°, {plain(apex_here)}° and "
+                          f"{plain(apex_here)}°", whole(apex_here)),
+        "asked_apex": Mis(f"missed the case where angle {B} is the vertex angle and "
+                          f"angles {A} and {C} are equal: {a}°, {other}° and {a}°",
+                          whole(other)),
     }
     order = ["same_pair", "given_apex", "asked_apex"]
     stem = (f"In triangle {''.join(names)}, the measure of angle {A} is {a}°. If "
@@ -437,15 +439,31 @@ def exterior_angle(rng: random.Random, seed: int, *, mode=None, p=None, q=None,
 
 # ============================== an isosceles triangle reached through a chain
 
+# College Board's wording is kept for the official reproductions, which pass
+# `frame="cb"`. A free draw is worded by the bank instead: the drill (P13)
+# skips any practice item whose stem is an official one, and with the givens
+# in the figure the CB stem would be printed word for word at every seed.
+ISO_CROSS_CB = "In the figure above, {R}{T} = {T}{U}. What is the value of x ?"
+ISO_CROSS_BANK = [
+    "In the figure shown, segments {R}{T} and {T}{U} have the same length. "
+    "Based on the angle measures marked, what is the value of x?",
+    "The figure shows {R}{T} = {T}{U}, with the measures of two angles given. "
+    "What is the value of x?",
+]
+
 def isosceles_cross(rng: random.Random, seed: int, *, s=None, t=None, v=None,
                     ask=None, labels=None, in_stem=False, fmt="mcq", unit=False,
-                    flip=False, wrongs=None) -> Item:
+                    flip=False, wrongs=None, frame=None, sibling=None) -> Item:
     """Two segments cross a triangle whose equal sides meet at the far vertex.
 
     R, V and U lie on a line, S is above it, T is on SU, and TR = TU. The
     isosceles triangle RTU turns its apex angle into the base angle at U, the
     angle sum of triangle SVU turns that into the angle at V, and the item is
     those two steps run in one direction or the other.
+
+    `sibling` names the corrected sibling (meeting 2026-12-07, task 5): the same
+    item with its wrong answers drawn from both sides of the key. The parent's
+    were mostly below it, so the key was choice C in three draws of four.
     """
     ask = ask or rng.choice(["v", "t"])
     S, T, U, R, V = tuple(labels or ("S", "T", "U", "R", "V"))
@@ -477,7 +495,9 @@ def isosceles_cross(rng: random.Random, seed: int, *, s=None, t=None, v=None,
         "apex_half": Mis("halved the apex angle itself instead of what was left of "
                          "180 degrees", whole(s + Fraction(t, 2))),
         "given_only": Mis("gave back the angle at the top of the figure", whole(s)),
-        "supp_v": Mis("took the supplement of the angle asked for", whole(180 - v)),
+        "supp_v": Mis("took the supplement of the angle asked for" if ask == "v" else
+                      f"took the supplement of the {v}° angle at {V} instead of "
+                      f"finding the angle at {T}", whole(180 - v)),
         "no_double": Mis("subtracted the base angle from 180 degrees once instead of "
                          "twice", whole(180 - u)),
         "double_base": Mis("doubled the base angle instead of subtracting twice the "
@@ -517,6 +537,9 @@ def isosceles_cross(rng: random.Random, seed: int, *, s=None, t=None, v=None,
             fig.angle(t_pt, r_pt, u_pt, f"{t}°", italic=False)
     else:
         fig.angle(t_pt, u_pt, r_pt, "x°")
+        if not in_stem:                       # the two givens the stem leaves to the figure
+            fig.angle(s_pt, v_pt, u_pt, f"{s}°", italic=False)
+            fig.angle(v_pt, r_pt, s_pt, f"{v}°", italic=False)
     if in_stem and ask == "v":
         stem = (f"In the figure, {R}{T} = {T}{U}. The measure of angle {V}{S}{T} is "
                 f"{s}°, and the measure of angle {R}{T}{U} is {t}°. What is "
@@ -526,20 +549,61 @@ def isosceles_cross(rng: random.Random, seed: int, *, s=None, t=None, v=None,
                 f"{s}°, and the measure of angle {R}{V}{S} is {v}°. What is "
                 f"the value of x?")
     else:
-        stem = f"In the figure above, {R}{T} = {T}{U}. What is the value of x ?"
-    rationale = (f"{R}{T} = {T}{U} makes ∠{T}{U}{R} = (180 − {t})/2 = {u}"
-                 f"°, and ∠{R}{V}{S} is exterior to triangle {S}{V}{U}, so "
-                 f"it measures {s} + {u} = {v}°.")
-    params = {"kind": "lat_isosceles_cross", "s": s, "t": t, "v": v, "ask": ask}
-    return finish("lat.isosceles_cross", "an isosceles triangle in a chain", "hard",
-                  seed, stem, key, pick(pool, order, wrongs), rng, rationale,
+        stem = ISO_CROSS_CB.format(R=R, T=T, U=U)
+    if ask == "v":
+        rationale = (f"{R}{T} = {T}{U} makes ∠{T}{U}{R} = (180 − {t})/2 = {u}"
+                     f"°, and ∠{R}{V}{S} is exterior to triangle {S}{V}{U}, so "
+                     f"it measures {s} + {u} = {v}°.")
+    else:
+        rationale = (f"∠{R}{V}{S} is exterior to triangle {S}{V}{U}, so ∠{T}{U}{R} = {v} − {s} = {u}"
+                     f"°. {R}{T} = {T}{U} makes ∠{T}{R}{U} = {u}° too, so "
+                     f"∠{R}{T}{U} = 180 − 2({u}) = {t}°.")
+    name = sibling or "lat.isosceles_cross"
+    params = {"kind": "lat_" + name.split(".")[1], "s": s, "t": t, "v": v, "ask": ask}
+    if sibling and wrongs is None:
+        extra = ([Mis(f"gave the apex angle at {T} instead of the angle at {V}",
+                      whole(t) if t < 180 else None)] if ask == "v" else
+                 [Mis(f"used the {s}° angle at {S} as the base angle of the isosceles "
+                      "triangle", whole(180 - 2 * s)),
+                  Mis(f"used the {v}° angle at {V} as the base angle of the isosceles "
+                      "triangle", whole(180 - 2 * v) if v < 90 else None)])
+        mistakes = both_sides(key, [pool[n] for n in order] + extra, rng,
+                              ISO_CROSS_PLACES)
+    else:
+        mistakes = pick(pool, order, wrongs)
+    item = finish(name, "an isosceles triangle in a chain", "hard",
+                  seed, stem, key, mistakes, rng, rationale,
                   unit=unit, figure=fig.render(), params=params, fmt=fmt)
+    if not in_stem and frame is None:
+        # drawn last, so the figure, options and reasons stay as they were
+        item.stem = rng.choice(ISO_CROSS_BANK).format(R=R, T=T, U=U)
+    return item
+
+
+# key at A, B, C, D for the corrected sibling: few mistakes land above a
+# large apex angle, so A is helped
+ISO_CROSS_PLACES = (4, 4, 1, 1)
 
 
 # ================================= two isosceles triangles about one crossing
 
+# CB's wording for the official reproduction (`frame="cb"`); free draws take
+# the bank's own, for the same P13 reason as ISO_CROSS_BANK above.
+VERT_ISO_CB = ("In the figure above, {M}{Q} and {N}{R} intersect at point {P}, "
+               "{N}{P} = {Q}{P}, and {M}{P} = {P}{R}. What is the measure, in "
+               "degrees, of ∠{Q}{M}{R} ?")
+VERT_ISO_BANK = [
+    "Segments {M}{Q} and {N}{R} cross at point {P} in the figure shown. If "
+    "{N}{P} = {Q}{P} and {M}{P} = {P}{R}, what is the measure of ∠{Q}{M}{R}, "
+    "in degrees?",
+    "In the figure, point {P} lies on both {M}{Q} and {N}{R}. Lengths {N}{P} "
+    "and {Q}{P} are equal, and lengths {M}{P} and {P}{R} are equal. How many "
+    "degrees are in ∠{Q}{M}{R}?",
+]
+
 def vertical_isosceles(rng: random.Random, seed: int, *, apex=None, extra=None,
-                       labels=None, fmt="spr", unit=False, wrongs=None) -> Item:
+                       labels=None, fmt="spr", unit=False, wrongs=None,
+                       frame=None) -> Item:
     """Two segments cross, each cutting the other into a pair of equal parts.
 
     The crossing makes two isosceles triangles whose apex angles are vertical
@@ -573,9 +637,8 @@ def vertical_isosceles(rng: random.Random, seed: int, *, apex=None, extra=None,
            .name(r_pt, Rl, 340).name(o, Pl, 118, gap=11)
            .angle(q_pt, o, r_pt, f"{extra}°", r=17, italic=False)
            .angle(o, q_pt, r_pt, f"{apex}°", r=16, italic=False).render())
-    stem = (f"In the figure above, {Ml}{Ql} and {Nl}{Rl} intersect at point {Pl}, "
-            f"{Nl}{Pl} = {Ql}{Pl}, and {Ml}{Pl} = {Pl}{Rl}. What is the measure, in "
-            f"degrees, of ∠{Ql}{Ml}{Rl} ?")
+    names = dict(M=Ml, N=Nl, Q=Ql, R=Rl, P=Pl)
+    stem = VERT_ISO_CB.format(**names)
     rationale = (f"∠{Ml}{Pl}{Rl} is the supplement of the {apex}° angle, so "
                  f"triangle {Ml}{Pl}{Rl} has apex {180 - apex}° and equal base "
                  f"angles of {apex // 2}°; {Ql} lies on {Ml}{Pl} extended, so "
@@ -587,10 +650,14 @@ def vertical_isosceles(rng: random.Random, seed: int, *, apex=None, extra=None,
         "supp": Mis("gave the supplement of the marked angle", whole(180 - apex)),
         "extra": Mis("gave the other angle marked in the figure", whole(extra)),
     }
-    return finish("lat.vertical_isosceles", "isosceles triangles at a crossing",
+    item = finish("lat.vertical_isosceles", "isosceles triangles at a crossing",
                   "hard", seed, stem, key,
                   pick(pool, ["apex_itself", "supp", "extra"], wrongs), rng,
                   rationale, unit=unit, figure=fig, params=params, fmt=fmt)
+    if frame is None:
+        # drawn last, so the figure, key and rationale stay as they were
+        item.stem = rng.choice(VERT_ISO_BANK).format(**names)
+    return item
 
 
 # ============================ two triangles hinged on a pair of vertical angles

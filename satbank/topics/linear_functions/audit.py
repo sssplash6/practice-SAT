@@ -301,6 +301,135 @@ def unit_relation(p):
                     frac.denominator, "sum"])
 
 
+# ------------------------------------------- m1 Bluebook new kinds
+
+def solve_input(p):
+    slope, const, value = r(p["slope"]), r(p["const"]), r(p["value"])
+    if slope == 0:
+        raise AuditError("a flat rule cannot be solved for its input")
+    return float((value - const) / slope)
+
+
+def coefficient_easy1(p):
+    m, x1, y1 = r(p["m"]), r(p["x1"]), r(p["y1"])
+    return float(y1 - m * x1)
+
+
+def y_intercept_easy1(p):
+    m, b = r(p["m"]), r(p["b"])
+    if p["given"] == "graph":
+        (ax, ay), (bx, by) = p["seg"]
+        if ax == bx:
+            raise AuditError("the drawn segment is vertical")
+        dm = F(by - ay, bx - ax)
+        db = F(ay) - dm * ax
+        if (dm, db) != (m, b):
+            raise AuditError("the drawn line is not the line the item describes")
+        b = db
+    return pick(p, [0, 1, b.numerator, b.denominator])
+
+
+GROWTH = {(1, "linear"): "Increasing linear", (-1, "linear"): "Decreasing linear",
+          (1, "exponential"): "Increasing exponential",
+          (-1, "exponential"): "Decreasing exponential"}
+
+
+def describe(p):
+    mode = p["mode"]
+    if mode == "graph":
+        (ax, ay), (bx, by) = p["seg"]
+        rise = F(by - ay, bx - ax)
+        if rise == 0:
+            raise AuditError("a flat line is neither increasing nor decreasing")
+        return GROWTH[(1 if rise > 0 else -1, "linear")]
+    if mode == "percent":
+        if p["p"] <= 0:
+            raise AuditError("a non-positive percent of x is not increasing")
+        return GROWTH[(1, "linear")]
+    if mode == "step":
+        vals = [F(p["y0"])]
+        for _ in range(3):
+            vals.append(vals[-1] * F(p["p"], 100) if p.get("k") is None
+                        else vals[-1] + p["sign"] * p["k"])
+    else:
+        vals = [r(v) for v in p["ys"]]
+    diffs = {b - a for a, b in zip(vals, vals[1:])}
+    ratios = {b / a for a, b in zip(vals, vals[1:]) if a != 0}
+    if len(diffs) == 1 and 0 not in diffs:
+        kind = "linear"
+    elif len(ratios) == 1 and len(diffs) > 1:
+        kind = "exponential"
+    else:
+        raise AuditError(f"the values {vals} are neither linear nor exponential")
+    return GROWTH[(1 if vals[1] > vals[0] else -1, kind)]
+
+
+def slope_of_rule(p):
+    m = r(p["m"])
+    return float(m if p["mode"] == "parallel" else -m)
+
+
+def fee_and_rate(p):
+    return pick(p, line_sig(r(p["m"]), r(p["b"])))
+
+
+def intercept_sum(p):
+    m, c = r(p["m"]), r(p["c"])
+    if m == 0:
+        raise AuditError("a flat line has no single x-intercept")
+    return float(-c / m + c)
+
+
+def quotient_table(p):
+    c = r(p["c"])
+    xs = [r(v) for v in p["xs"]]
+    fs = [r(g) * (x + c) for g, x in zip(p["gs"], xs)]
+    m, b = fit([[v.numerator, v.denominator] for v in xs],
+               [[v.numerator, v.denominator] for v in fs])
+    return pick(p, [0, 1, b.numerator, b.denominator])
+
+
+def table_shifted(p):
+    m, b = fit(p["xs"], p["ys"])
+    return pick(p, line_sig(m, b - r(p["k"])))
+
+
+def parameter_value(p):
+    k, pp, qd = r(p["k"]), r(p["p"]), r(p["qd"])
+    # b - k(c + p) = c/q, so b = (1/q + k)c + kp
+    coef, const = 1 / qd + k, k * pp
+    return pick(p, [coef.numerator, coef.denominator, const.numerator, const.denominator])
+
+
+def tiered_from_total(p):
+    F0, T = r(p["F"]), r(p["T"])
+    k, n = int(p["k"]), int(p["n"])
+    if n == k:
+        raise AuditError("the stated total must cover extra hours")
+    rate = (T - F0) / (n - k)
+    return pick(p, line_sig(rate, F0 - rate * k))
+
+
+def shift_constant(p):
+    s, x1, y1, x2, y2 = (r(p[v]) for v in ("s", "x1", "y1", "x2", "y2"))
+    if s == 0:
+        raise AuditError("a flat rule cannot locate a")
+    a = x1 - (y1 - y1) / s                      # s(x1 - a) + y1 = y1
+    if s * (x2 - a) + y1 != y2:
+        raise AuditError("the second reading does not lie on the stated rule")
+    return float(a)
+
+
+# ------------------------------------------- m2 new kind
+
+def model_change(p):
+    """f(x2) - f(x1) for f(x) = mx + b, worked out as two evaluations."""
+    m, b, x1, x2 = (r(p[v]) for v in ("m", "b", "x1", "x2"))
+    if x2 <= x1:
+        raise AuditError("the question compares a larger input with a smaller one")
+    return float((m * x2 + b) - (m * x1 + b))
+
+
 AUDITS = {
     "lf_evaluate": evaluate,
     "lf_coefficient": coefficient,
@@ -325,4 +454,64 @@ AUDITS = {
     "lf_param_intercept": param_intercept,
     "lf_affine": affine,
     "lf_unit_relation": unit_relation,
+    # m1 siblings: the same mathematics, so the same independent solvers
+    "lf_affine_alt1": affine,
+    "lf_interpret_x_intercept_alt1": interpret_x_intercept,
+    "lf_tiered_alt1": tiered,
+    "lf_unit_relation_alt1": unit_relation,
+    "lf_interpret_slope_easy1": interpret_slope,
+    "lf_interpret_constant_easy1": interpret_constant,
+    "lf_interpret_constant_easy2": interpret_constant,
+    "lf_model_value_easy1": model_value,
+    "lf_model_value_easy2": model_value,
+    "lf_solve_input": solve_input,
+    "lf_coefficient_easy1": coefficient_easy1,
+    "lf_y_intercept_easy1": y_intercept_easy1,
+    "lf_describe": describe,
+    "lf_slope_of_rule": slope_of_rule,
+    "lf_fee_and_rate": fee_and_rate,
+    "lf_intercept_sum": intercept_sum,
+    "lf_quotient_table": quotient_table,
+    "lf_table_shifted": table_shifted,
+    "lf_parameter_value": parameter_value,
+    "lf_tiered_from_total": tiered_from_total,
+    "lf_shift_constant": shift_constant,
+    # m2 siblings and medium variants: the same mathematics, the same solvers
+    "lf_fee_and_rate_alt1": fee_and_rate,
+    "lf_tiered_from_total_alt1": tiered_from_total,
+    "lf_shift_constant_alt1": shift_constant,
+    "lf_x_intercept_med1": x_intercept,
+    "lf_from_table_med1": from_table,
+    "lf_two_points_ctx_med1": two_points_ctx,
+    "lf_model_change": model_change,
+    # task-5 corrected siblings (families/traps.py): the parents' mathematics, the same solvers
+    "lf_affine_alt2": affine,
+    "lf_combine_alt1": combine,
+    "lf_inner_alt1": inner,
+    "lf_x_intercept_alt1": x_intercept,
+    "lf_model_value_easy1_alt1": model_value,
+    "lf_model_value_easy2_alt1": model_value,
+    "lf_slope_of_rule_alt1": slope_of_rule,
+    "lf_graph_read_alt1": graph_read,
+    # task 3 group T4 scenario siblings (families/scenario.py): the parents' params, so the parents' solvers
+    "lf_model_value_alt1": model_value,
+    "lf_interpret_slope_alt1": interpret_slope,
+    "lf_graph_read_alt2": graph_read,
+    "lf_interpret_constant_alt1": interpret_constant,
+    "lf_interpret_x_intercept_alt2": interpret_x_intercept,
+    "lf_fee_and_rate_alt2": fee_and_rate,
+    "lf_two_points_ctx_alt1": two_points_ctx,
+    "lf_model_eq_alt1": model_eq,
 }
+
+
+# task 3 wave 3 scenario siblings (families/scenario_w3.py): the parents' params, so the parents' solvers
+AUDITS.update({
+    "lf_tiered_from_total_alt2": tiered_from_total,
+    "lf_shift_constant_alt2": shift_constant,
+    "lf_from_table_med1_alt1": from_table,
+})
+
+
+# meeting 2026-12-07 task 5 (families/fixes_t5.py): the parent's params, so the parent's solver
+AUDITS["lf_tiered_from_total_alt3"] = tiered_from_total

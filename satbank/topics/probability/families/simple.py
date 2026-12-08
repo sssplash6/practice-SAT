@@ -182,7 +182,7 @@ SUBSETS = {
                  "If {a} {thing} is randomly selected from this shipment, what is the "
                  "probability that it is defective?", "{thing}", True,
                  "{k} of the {n} {things} are defective."),
-    "polygon": ("Each vertex of a {n}-sided polygon is labeled with one of the {n} "
+    "polygon": ("Each vertex of {a_n} {n}-sided polygon is labeled with one of the {n} "
                 "letters A through {last}, with a different letter at each vertex.",
                 "If one vertex is selected at random, what is the probability that "
                 "the letter {pick} will be at the selected vertex?", "vertex", False,
@@ -228,6 +228,7 @@ def subset(rng: random.Random, seed: int, *, scenario=None, n=None, k=None,
     last = chr(ord("A") + n - 1)
     fill = {"n": f"{n:,}", "k": f"{k:,}", "thing": thing, "things": things,
             "last": last, "a": "an" if thing[0] in "aeiou" else "a",
+            "a_n": "an" if n in (8, 11, 18) else "a",      # "an 8-sided", "an 11-sided"
             "pick": letter or chr(ord("A") + rng.randrange(min(n, 26)))}
     fmt = roll_fmt(rng, fmt)
     surface = "reduced" if fmt == "spr" else (surface or rng.choice(SURFACES))
@@ -235,18 +236,27 @@ def subset(rng: random.Random, seed: int, *, scenario=None, n=None, k=None,
         places = exact_decimal(k, n, places)
 
     pool = {
-        "one_over_total": (f"used 1 as the numerator \u2014 the one item selected "
-                           f"\u2014 instead of the {k:,} that have the property",
+        "one_over_total": (f"used 1 as the numerator (the one item selected) "
+                           f"instead of the {k:,} that have the property",
                            (1, n)),
-        "one_over_part": (f"used the {k:,} as the denominator instead of the {n:,}",
+        # task 5 (2026-12-07): the printed value is 1/k, so the name says 1 over k
+        "one_over_part": ((f"divided 1 by the {k:,} instead of dividing {k:,} by the "
+                           f"{n:,}") if k > 1 else
+                          (f"divided the 1 by itself instead of by all {n:,}, "
+                           f"giving a probability of 1"),
                           (1, k)),
         "inverted": (f"inverted the fraction, dividing {n:,} by {k:,}", (n, k)),
         "complement": (f"found the probability of the other {n - k:,}", (n - k, n)),
         "over_rest": (f"divided by the {n - k:,} that do not instead of by all {n:,}",
                       (k, n - k)),
         "count": (f"gave the count {k:,} itself rather than a probability", (k, 1)),
-        "shift1": (f"moved the decimal point one place", (k * 10, n)),
-        "shift2": (f"moved the decimal point two places", (k * 100, n)),
+        # a fraction has no decimal point to move: there the name says what was done
+        "shift1": ((f"moved the decimal point one place" if surface == "decimal" else
+                    f"multiplied the {k:,} by 10, giving {k * 10:,} over {n:,}"),
+                   (k * 10, n)),
+        "shift2": ((f"moved the decimal point two places" if surface == "decimal" else
+                    f"multiplied the {k:,} by 100, giving {k * 100:,} over {n:,}"),
+                   (k * 100, n)),
     }
     stem = f"{intro.format(**fill)} {ask.format(**fill)}"
     key = render(k, n, surface, places)
