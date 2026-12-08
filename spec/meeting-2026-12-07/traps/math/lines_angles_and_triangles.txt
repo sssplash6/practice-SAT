@@ -1,0 +1,43 @@
+# Task 5 math trap work list for lines_angles_and_triangles (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 23
+WRONG | lat.isosceles_cross seed 0 | B 134 | took the supplement of the angle asked for | the angle asked for is x = 164 (apex at T; given 38 at S and 46 at V, base angle u = 46 - 38 = 8, x = 180 - 16 = 164); its supplement is 16 (which is option A). 134 = 180 - 46, the supplement of the given 46 degree angle at V. Template trap supp_v = 180 - v is labelled for the ask="v" variant and reused unchanged when ask="t".
+VAGUE | lat.angle_possible seed 0 | C 180 | an angle of a triangle cannot be a straight angle | rebuttal of the option, not a mistake a student makes (accurate reasoning).
+VAGUE | lat.congruent_sufficient seed 0 | A The length of side LM | one side of one triangle says nothing about the size of the other triangle | rebuttal of the option, not a named student mistake (accurate reasoning).
+VAGUE | lat.congruent_sufficient seed 0 | C The measure of angle L | the third angle follows from the other two, and equal angles alone make the triangles similar, not congruent | rebuttal style (accurate; implies the similar-vs-congruent confusion).
+VAGUE | lat.congruent_sufficient seed 0 | D No additional information is necessary. | two pairs of equal angles make the triangles similar, which is not the same as congruent | rebuttal style (accurate; implies the similar-vs-congruent confusion).
+VAGUE | lat.isosceles_possible seed 0 | A 50 | possible: angles J and K are the pair of equal angles | explanation of why the option is possible, not a mistake (accurate: 50, 50, 80).
+VAGUE | lat.isosceles_possible seed 0 | B 65 | possible: angle J is the vertex angle, so angle K is one of the two base angles | explanation, not a mistake (accurate: 50, 65, 65).
+VAGUE | lat.isosceles_possible seed 0 | C 80 | possible: angle K is the vertex angle and the other two angles are equal | explanation, not a mistake (accurate: 50, 80, 50).
+VAGUE | lat.scale_factor seed 0 | A 0 | a scale factor of 0 shrinks the triangle to a point, so no triangle is made | rebuttal of the option, not a student mistake (accurate).
+VAGUE | lat.scale_factor seed 0 | C 1 | a scale factor of 1 leaves every side the same length | rebuttal of the option, not a student mistake (accurate).
+VAGUE | lat.similar_needed seed 0 | A The measure of angle T | angle T is fixed in the same way, and knowing it adds nothing | rebuttal, not a student mistake (accurate).
+VAGUE | lat.similar_needed seed 0 | B The measure of angle F and the measure of angle T | both third angles are already determined, so neither measurement adds anything | rebuttal, not a student mistake (accurate).
+VAGUE | lat.similar_needed seed 0 | C The measure of angle F | the third angle of a triangle is fixed by the other two, so angle F is already known | rebuttal, not a student mistake (accurate).
+VAGUE | lat.similar_sufficient seed 0 | B MN = 5 and ST = 25 | the ratio matches, but MN and ST are again opposite the given angles rather than beside them | rebuttal, not a student mistake (wording accurate; see also-noted: this triangle cannot exist).
+VAGUE | lat.similar_sufficient seed 0 | C MN = 5 and ST = 5 | MN and ST lie opposite the angles that are given, so this is a side-side-angle pairing, which does not fix a triangle's shape | rebuttal, not a student mistake (see also-noted: this triangle cannot exist).
+VAGUE | lat.similar_sufficient seed 0 | D angles M and S are 32 and 84 | this would make triangle RST have angles 84, 84 and 12, which does not match triangle LMN | rebuttal, not a student mistake (arithmetic accurate: 180 - 84 - 84 = 12 vs LMN 84, 32, 64).
+VAGUE | lat.transversal_inequality seed 0 | C x + y > 180 | x + y is exactly 180, so it is never more than 180 | rebuttal, not a student mistake (accurate).
+VAGUE | lat.transversal_inequality seed 0 | D x + y < 180 | x + y is exactly 180, so it is never less than 180 | rebuttal, not a student mistake (accurate).
+UNCHECKABLE | lat.ratio_match seed 0 | C YZ/XY | matched the marked angles instead of pairing each with the other's complement | which side is opposite which marked angle (44, 46) is only in the picture.
+UNCHECKABLE | lat.ratio_match seed 0 | D XZ/YZ | used the side opposite X instead of the hypotenuse, which gives a tangent rather than a sine | depends on which side is the hypotenuse in the picture (internally consistent with key XZ/XY if XY is the hypotenuse).
+UNCHECKABLE | lat.transversal_proof seed 0 | A z = 62 | z and the 118 degree angle are a linear pair at the same crossing, so this is already true whatever line a does | angle positions only in the picture (also rebuttal style).
+UNCHECKABLE | lat.transversal_proof seed 0 | B y = 118 | y is vertical to the 118 degree angle at the same crossing, so this is already true and says nothing about line a | angle positions only in the picture (also rebuttal style).
+UNCHECKABLE | lat.transversal_proof seed 0 | C x = 62 | x is vertical to w, so this says the two lines make the supplementary angle, not the equal one | angle positions only in the picture (also rebuttal style).
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 3
+lat.similar_angle: G_mid on the key in 32 of 40 draws
+lat.similar_needed: G_odd on the key in 40 of 40 draws
+lat.three_lines_point: G_hub on the key in 24 of 40 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 3
+lat.angle_possible: P_angle in 18 of 40 draws
+lat.similar_angle: P_angle in 6 of 40 draws
+lat.triangle_sum: P_angle in 1 of 26 draws
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 5
+lat.angle_possible: key A in 40 of 40 draws
+lat.isosceles_cross: key C in 30 of 40 draws
+lat.shadow_alt1: key A in 35 of 40 draws
+lat.shadow_alt2: key A in 30 of 40 draws
+lat.transversal_algebra: key D in 34 of 40 draws

@@ -1,0 +1,30 @@
+# Task 5 math trap work list for circles (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 9
+WRONG | circles.exact_tan seed 0 | A -sqrt3 | used the reference angle's tangent without the sign its quadrant gives | 298pi/3 = 98pi + 4pi/3, third quadrant, where tangent is positive; reference tangent tan(pi/3) = sqrt3. Leaving off the quadrant's sign gives +sqrt3, the key. -sqrt3 comes from applying the wrong sign (treating the angle as quadrant II or IV). Code (bluebook_kinds.py) always prints -key, so the name only fits when the key is negative.
+WRONG | circles.exact_tan seed 0 | B -sqrt3/3 | took the reciprocal and dropped the quadrant's sign | Reciprocal of sqrt3 is sqrt3/3; the quadrant sign here is +, so dropping it still gives +sqrt3/3 (option C). -sqrt3/3 is the reciprocal with a wrong negative sign added.
+WRONG | circles.exact_trig seed 0 | C sqrt3/2 | used the 30-degree reference value | 43pi/4 = 10pi + 3pi/4, reference angle 45 degrees, sin = sqrt2/2. Using a 30-degree reference angle for sine gives sin 30 = 1/2, not sqrt3/2. sqrt3/2 is the 60-degree sine (or 30-degree cosine). Minor wording fix: "used the 60-degree reference value" or "used a 30-60-90 value instead of the 45-degree one".
+VAGUE | circles.axis_tangent seed 0 | C (x-5)^2+(y-9)^2=64 | crosses the y-axis twice: its center is closer than the radius | Description of the option (fact correct: 5 < 8), no student action.
+VAGUE | circles.axis_tangent seed 0 | D (x-13)^2+(y-13)^2=64 | misses the y-axis: its center is farther than the radius from it | Description (fact correct: 13 > 8), no student action.
+VAGUE | circles.coterminal seed 0 | B 23pi/2 | a half-integer multiple of pi stops a quarter turn away, at (-7, 0) | Description; fact correct counterclockwise from X at 3pi/2: 3pi/2 + 23pi/2 = 13pi, lands at (-7, 0).
+VAGUE | circles.coterminal seed 0 | C 29pi/2 | a half-integer multiple of pi stops a quarter turn away, at (7, 0) | Description; fact correct: 3pi/2 + 29pi/2 = 16pi, lands at (7, 0).
+VAGUE | circles.coterminal seed 0 | D 16pi | an even multiple of pi is a whole number of full turns, which ends back at X | Description; fact correct.
+VAGUE | circles.interior seed 0 | A (4, 5) | the center of the circle, which lies inside it | Description of the option, no mistake named (a NOT-question distractor).
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 4
+circles.arc_fraction: G_hub on the key in 4 of 15 draws
+circles.arc_hard1: G_hub on the key in 8 of 32 draws
+circles.diameter_endpoints: G_hub on the key in 14 of 17 draws
+circles.diameters_arcs: G_ap on the key in 10 of 40 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 3
+circles.arc_angle: P_mag in 1 of 15 draws (judge: a 100x-off option may be a named place-value mistake)
+circles.arc_easy1: P_mag in 9 of 32 draws (judge: a 100x-off option may be a named place-value mistake)
+circles.sector: P_mag in 1 of 35 draws (judge: a 100x-off option may be a named place-value mistake)
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 5
+circles.arc_fraction: key B in 14 of 15 draws
+circles.diameter_endpoints: key A in 14 of 17 draws
+circles.diameters_arcs: key B in 28 of 40 draws
+circles.radian_sum: key C in 30 of 40 draws
+circles.right_chord: key A in 29 of 40 draws

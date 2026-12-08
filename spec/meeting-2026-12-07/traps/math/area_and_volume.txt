@@ -1,0 +1,45 @@
+# Task 5 math trap work list for area_and_volume (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 15
+WRONG | GEO.coord.leg_from_area seed 0 | D 12√2 | halved the area instead of doubling it | Drawn leg is 8√2 (2 × 24√2 / 6). Halving the area and then dividing by the leg gives (24√2/2)/(8√2) = 1.5. The printed 12√2 is just half the area, 24√2/2, with no division by the leg at all (code: area/2).
+WRONG | GEO.expression.symbolic_volume seed 0 (cylinder, h = 2r + 15) | A V = πr² + 15 | added the constant without the base area | Doing only that (15 not multiplied by πr², rest right) gives πr²(2r) + 15 = 2πr³ + 15. The printed πr² + 15 also drops the 2r part of the height: it is the base area plus 15 (added the height's constant to the base area instead of multiplying by the height).
+WRONG | GEO.expression.symbolic_volume seed 0 (cylinder, h = 2r + 15) | C V = 15πr³ | multiplied instead of expanding the sum | Multiplying the parts of 2r + 15 gives h = 30r, so V = 30πr³. The printed 15πr³ comes from h = 15r (read "15 more than twice the radius" as "15 times the radius", dropping the 2). The names are written for the "c longer than the radius" relation.
+WRONG | GEO.expression.symbolic_volume seed 0 (cylinder, h = 2r + 15) | D V = πr² + 15πr | did not square the radius in the second term | Key is 2πr³ + 15πr²; not squaring r in the second term gives 2πr³ + 15πr. Printed first term πr² is also changed; printed = πr(r + 15), i.e. every power of r one too low and the 2 dropped.
+WRONG | GEO.expression.symbolic_volume seed 0 (square prism, h = 2s + 8) | B V = s² + 8s | did not square the edge in the second term | Key is 2s³ + 8s²; the named slip gives 2s³ + 8s. Printed s² + 8s = s(s + 8) also lowers the first term and drops the 2.
+WRONG | GEO.expression.symbolic_volume seed 0 (square prism, h = 2s + 8) | C V = 3s² + 8s | used the surface area rather than the volume | Surface area is 2s² + 4s(2s + 8) = 10s² + 32s. Printed 3s² + 8s = s² + s(2s + 8), the base plus one side face only.
+WRONG | GEO.expression.symbolic_volume seed 0 (square prism, h = 2s + 8) | D V = s³ − 8s² | subtracted where the height was added | s²(2s − 8) = 2s³ − 8s². Printed s³ − 8s² = s²(s − 8) also drops the "twice". (Template string is fixed to the "longer than" relation.)
+WRONG | GEO.scaling.which_pair seed 0 (63 times) | A R = 7r and H = 9h | squared the height factor instead of the radius factor | A student who squares the height factor needs R × H² = 63 = 7 × 3², giving R = 7r, H = 3h, which is option B (named "swapped"). Option A checks only as R × H = 7 × 9 = 63: no squaring at all, with 9 = 3² put on the height. Real volume factor is 7² × 9 = 441.
+WRONG | GEO.scaling.which_pair seed 0 (392 times) | A R = 8r and H = 49h | squared the height factor instead of the radius factor | Squaring the height factor means R × H² = 392 = 8 × 7², giving R = 8r, H = 7h, which is option B (named "swapped"). Option A checks only as R × H = 8 × 49 = 392: no squaring, with 49 = 7² put on the height.
+VAGUE | GEO.context.glued_prisms seed 0 | A 7 | found half the side length of the base | Describes the option (14/2) rather than a mistake; e.g. counting 4s² for the bases, (4s + 600)/(4s + 300) = 157/82, gives s = 7.
+VAGUE | GEO.context.glued_prisms seed 0 | C 28 | doubled the side length of the base | Describes the option (2 × 14); e.g. using one base s² instead of 2s², (s + 600)/(s + 300) = 157/82, gives s = 28.
+VAGUE | GEO.coord.circle_3pt seed 3 | D 8 | doubled the correct value | Option description (2 × 4), no student mistake named (likely: used the diameter as the radius, C = 2π(4)).
+VAGUE | GEO.similar.area seed 0 (squares, ratio 4) | A 2 | halved the length ratio | Option description (4/2); no reason a student halves. The real slip is taking √4 instead of squaring (same number here).
+UNCHECKABLE | GEO.coord.circle_3pt seed 3 | C 6 | miscounted the radius by one grid square | Key k = 4 means radius 2; 6 means radius 3. Whether that is one grid square off depends on the grid spacing (axis labels go by 2).
+UNCHECKABLE | GEO.coord.triangle_area seed 0 | D 112 | found the area of the bounding rectangle | 112 = 8 × 14 or 7 × 16; vertices not visible. (A 19 = 76/4 and C 76 = 2 × 38 check against the key.)
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 4
+circle.convert: G_hub on the key in 7 of 24 draws
+context.combined_area: G_outlier on the key in 11 of 40 draws
+context.glued_prisms: G_hub on the key in 25 of 40 draws
+context.open_box: G_mid on the key in 22 of 23 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 5
+context.flux_squares_alt1: P_count in 5 of 25 draws
+measure.forward_easy2: P_mag in 5 of 31 draws (judge: a 100x-off option may be a named place-value mistake)
+measure.inverse_med2: P_count in 2 of 31 draws
+similar.area_alt1: P_count in 2 of 40 draws
+similar.area_alt1: P_mag in 5 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 12
+circle.equal_area_square: key C in 29 of 40 draws
+context.combined_area: key D in 40 of 40 draws
+context.combined_area_alt1: key D in 40 of 40 draws
+context.cube_minus_sphere: key A in 40 of 40 draws
+context.flux_squares: key D in 18 of 18 draws
+context.glued_prisms: key B in 40 of 40 draws
+context.open_box: key B in 22 of 23 draws
+context.removed_area: key B in 34 of 34 draws
+coord.leg_from_area: key C in 28 of 40 draws
+measure.forward_easy1: key C in 34 of 34 draws
+measure.inverse_easy1: key A in 28 of 31 draws
+similar.linear: key B in 29 of 40 draws

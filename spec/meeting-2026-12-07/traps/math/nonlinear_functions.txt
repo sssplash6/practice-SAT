@@ -1,0 +1,59 @@
+# Task 5 math trap work list for nonlinear_functions (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 35
+WRONG | nlfunc.abs_solve seed 0 | A −64 | used −kx alone at the first input | f(x) = |−7x| = 7|x|, f(8) = 56, so f(a) = 63 and a = 9. Using −kx at the first input gives f(8) = −8(8) = −64, which is an intermediate value of f, not a value of a; carrying it on (−64 − 7|a| = −7) gives no solution. The option is just the misused f(8) printed as a.
+WRONG | nlfunc.abs_solve seed 0 | D 392 | multiplied by the coefficient instead of dividing | The solving step is |a| = f(a)/7 = 63/7; multiplying instead gives 63 x 7 = 441, not 392. The printed 392 = 7 x f(8) = 7 x 56 (code: (k − 1) * f(m)), i.e. multiplied the first value f(8) by 7, a different mistake.
+WRONG | nlfunc.build_expression seed 0 | A 6a | used the 6 from the surface-area formula as the multiplier | Edge = a/8. Using 6 in place of 4 as the multiplier of the edge gives 6(a/8) = 3a/4, not 6a. 6a also needs a taken as the edge (the mistake B names), so the printed value combines two mistakes and the name gives only one.
+WRONG | nlfunc.exp_evaluate seed 0 | A 24 | multiplied by the base once for each unit of the input instead of raising it to that power | Multiplying by the base once per unit of the input IS raising to the power: 2 x 4 x 4 x 4 = 128 (the key). The printed 24 = 2 x 4 x 3, i.e. multiplied the base by the input (exponent).
+WRONG | nlfunc.exp_evaluate_easy1 seed 0 | D 8,800 | multiplied by the base once for each unit of the input instead of raising it to that power | Same wording issue: 4,000 x 1.1 x 1.1 = 4,840 (the key). The printed 8,800 = 4,000 x 1.1 x 2, i.e. multiplied the base by the number of years.
+WRONG | nlfunc.exp_model_alt1 seed 0 | D 12 | dropped the decimal point from the percent | The percent is 120 (120%), which has no decimal point; writing it as a whole number gives 120, not 12. The printed 12 comes from converting 120% to 1.2 and then dropping that decimal point (code: r * 10 with r = 1.2). The name fits percents under 100 (12% -> 0.12 -> 12) but not 120%.
+WRONG | nlfunc.exp_model_alt1_alt1 seed 0 | D 12 | dropped the decimal point from the percent | Same as above: 120% as a whole number is 120; 12 is 1.2 with its decimal point dropped.
+WRONG | nlfunc.exp_offset seed 0 | D T(m) = 154(0.70)^m | applied the five-minute factor every minute and ignored the room | The readings are 10 minutes apart and the key's exponent is m/10, so 0.70 is the ten-minute factor ((126 − 61)/(154 − 61) = 65/93 ≈ 0.70). Nothing in the item is a five-minute factor; the name should say ten-minute.
+WRONG | nlfunc.graph_context seed 0 | A 250 | read the first gridline instead of the peak | The figure's horizontal labels and gridlines are every 500 (500, 1,000, ...; code xstep = 500), so the first gridline is 500. The printed 250 is half the first gridline (code: xstep / 2).
+WRONG | nlfunc.interpret_initial seed 0 | C 279 | gave the least value over the period rather than the value at the start | With 0 ≤ x ≤ 8, the least value is f(8) = 5,700(0.65)^8 ≈ 5,700 x 0.03186 ≈ 182, not 279. The printed 279 = f(7) = 5,700(0.65)^7 ≈ 279.4, the value at x = 7.
+WRONG | nlfunc.interpret_initial seed 0 | D 279 | attached the value at the end of the period to the first year | The end of the period is x = 8, where f(8) ≈ 182. The printed 279 is f(7) (x = 7, the year 2005), one year short of the stated end.
+WRONG | nlfunc.param_value seed 0 | C 5.62 | used the input itself rather than its distance from c | c = 16 (160/(2c) = 5). Using the input itself in place of x − c, still squared, gives (20² + 160)/32 = 560/32 = 17.50, which is option D. The printed 5.62 is (20 + 160)/32 = 5.625: used the input and also did not square it (two mistakes).
+VAGUE | nlfunc.exp_display seed 0 | A I only | only the first equation shows it, which is not what the printed forms do | Restates the option rather than naming a student mistake.
+VAGUE | nlfunc.exp_display seed 0 | C I and II | both equations show it, which is not what the printed forms do | Restates the option.
+VAGUE | nlfunc.exp_display seed 0 | D II only | only the second equation shows it, which is not what the printed forms do | Restates the option.
+VAGUE | nlfunc.exp_rewrite seed 0 | B f(x) = 45(216)^((1/12)x) | shows 1/12 as the coefficient of x rather than 1/c | Describes the option (accurately: it is an equivalent form with 1/12, and c = 8), but names no mistake that leads a student to pick it.
+VAGUE | nlfunc.exp_rewrite seed 0 | C f(x) = 45(6)^((1/4)x) | shows 1/4 as the coefficient of x rather than 1/c | Same: description of the option, not a mistake.
+VAGUE | nlfunc.exp_rewrite seed 0 | D f(x) = 45(1,296)^((1/16)x) | shows 1/16 as the coefficient of x rather than 1/c | Same.
+VAGUE | nlfunc.exp_roman seed 0 | A I only | claims only the first equation qualifies, which the equations do not support | Restates the option.
+VAGUE | nlfunc.exp_roman seed 0 | C I and II | claims both equations qualify, which the equations do not support | Restates the option.
+VAGUE | nlfunc.exp_roman seed 0 | D II only | claims only the second equation qualifies, which the equations do not support | Restates the option.
+VAGUE | nlfunc.quad_must_be_true seed 0 | B I and II | claims I and II, which the printed facts do not force | Restates the option. (Math: f(−3) = f(2) gives axis −1/2 so a = 3; k = c − 3/4 < 0 gives only c < 3/4, so I is not forced.)
+VAGUE | nlfunc.quad_must_be_true seed 0 | C I only | claims I only, which the printed facts do not force | Restates the option.
+VAGUE | nlfunc.quad_must_be_true seed 0 | D Neither I nor II | claims Neither I nor II, which the printed facts do not force | Restates the option.
+VAGUE | nlfunc.quad_constants seed 1 | A f(x) = (x − 2)(x − 32) + 32 | read the last column's numbers as zeros and added | Does not say what is added; the option adds the column's x-value 32 (code: + x3). Zeros 2 and 32 do match the last column (32, 2).
+VAGUE | nlfunc.quad_constants seed 1 | C f(x) = (x − 2)(x − 32) − 32 | read the last column's numbers as zeros and subtracted | Same: subtracts the x-value 32; the name does not say what.
+VAGUE | nlfunc.graph_values seed 0 | A Two | counted crossings the curve does not have | Generic; the same name is used for Two and Three, and the figure is not visible to check.
+VAGUE | nlfunc.graph_values seed 0 | B Three | counted crossings the curve does not have | Generic, same as A.
+VAGUE | nlfunc.graph_zeros seed 0 | D Three | counted the turning points of a polynomial, not of an exponential | An exponential curve has no turning points to count; the name does not say what a student counts on this graph to get three.
+UNCHECKABLE | nlfunc.graph_context_alt1 seed 0 | D 3,000 | read the value a few years along instead of at the start | Depends on the curve's height at x = 4 (code rounds a(base)^4 to a gridline); not readable from labels.
+UNCHECKABLE | nlfunc.graph_context_alt2 seed 0 | D 450 | gave the greatest value rather than the input at which it happens | Peak height of the curve not visible (labels only go to 600).
+UNCHECKABLE | nlfunc.graph_intercept seed 0 | C (0, 0) | read the horizontal line the curve approaches instead of the y-intercept | Whether the curve's asymptote is y = 0 depends on the figure.
+UNCHECKABLE | nlfunc.graph_read_alt1 seed 0 | B From x = 1 to x = 2 | chose an interval after the top, where the height falls | Logic from the key and traps puts the top between x = 1 and x = 2; the name is right only if the top is at x = 1. Needs the figure.
+UNCHECKABLE | nlfunc.graph_values_alt1 seed 0 | D 10 | read the value at a later time instead of at the start | Depends on the curve's value at x = 1 or 2.
+UNCHECKABLE | nlfunc.quad_feature_easy2 seed 0 | B The skateboarder's minimum height was 0 feet | described a minimum of zero, which the graph does not show | Depends on whether the drawn curve reaches 0.
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 2
+nlfunc.exp_constants: G_mid on the key in 3 of 6 draws
+nlfunc.x_intercept_easy1: G_hub on the key in 5 of 18 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 7
+nlfunc.evaluate: P_mag in 2 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+nlfunc.exp_doubling: P_mag in 2 of 25 draws (judge: a 100x-off option may be a named place-value mistake)
+nlfunc.exp_steps_easy1: P_mag in 1 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+nlfunc.graph_context_alt1: P_mag in 7 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+nlfunc.graph_context_alt2: P_mag in 8 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+nlfunc.vertex_value: P_neg in 15 of 40 draws
+nlfunc.vertex_value: P_mag in 11 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 6
+nlfunc.abs_solve: key C in 38 of 40 draws
+nlfunc.exp_evaluate: key C in 32 of 40 draws
+nlfunc.exp_steps: key B in 22 of 24 draws
+nlfunc.graph_context: key C in 30 of 40 draws
+nlfunc.graph_context_alt2: key B in 30 of 40 draws
+nlfunc.solve_value: key A in 30 of 40 draws

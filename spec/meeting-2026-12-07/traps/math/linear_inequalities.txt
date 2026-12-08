@@ -1,0 +1,39 @@
+# Task 5 math trap work list for linear_inequalities (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 20
+WRONG | ineq.model_one_var_med1 seed 0 | D 2,000 > (940/180)y | divided the two yearly costs instead of subtracting them | Replacing (940 - 180) with 940/180 in the key gives 2,000 < (940/180)y. Printed option also reverses the comparison (>), a second mistake the name omits.
+WRONG | ineq.solve_linear seed 0 | A k < -5 | changed the sign of the boundary value when moving the constant across | Correct: 3k < 15, k < 5. A sign slip moving -1 gives 3k < 13 (k < 13/3); a slip moving 14 gives 3k < -13 (k < -13/3). Neither gives -5; printed is the key boundary negated (code: -x0).
+WRONG | ineq.whole_number_bound seed 2 | A 18 | multiplied the target by the savings fraction instead of dividing by it | 0.6 x 600 = 360; 84 + 15h >= 360 gives h >= 18.4, so the least whole number of hours under that mistake is 19 (item rounds up, as the key 61.07 -> 62 does). Printed 18 rounds down (code: floor).
+WRONG | ineq.whole_number_bound seed 2 | C 111 | applied the savings fraction twice, once to the target and once to the hourly pay | 600/0.6 = 1000 and 0.6 x 15 = 9: 84 + 9h >= 1000 gives h >= 101.8, least 102. Printed 111 = floor(1000/9): also leaves out the $84 already earned and rounds down.
+WRONG | ineq.y_range_from_system seed 0 | C y > -16 | used the number the second inequality prints instead of the bound it gives for x | Using the printed -13 as the x bound gives y > 8(-13) + 3 = -101. Printed -16 = -13 - 3: subtracted the constant 3 from -13 (code: t - c); no x substitution at all.
+WRONG | ineq.y_range_from_system_hard1 seed 0 | D x < -7/3 | added the two coefficients of x instead of subtracting them | 2x + 8 < -5x + 15. Adding the coefficients gives (2 + (-5))x < 7, -3x < 7, x > -7/3 after dividing by a negative. Printed x < -7/3 also skips the reversal, a second mistake the name omits.
+VAGUE | ineq.band_scale_alt1 seed 0 | B 5.6 < 70d < 7.1 | left the range on the total rather than on the hourly amount it describes | In this stem the range (5.6 to 7.1) is a time, not an hourly amount; the speed 70 is fixed. Name is carried over from the per-day-range variant and does not describe putting the hour bounds around 70d.
+VAGUE | ineq.model_one_var_med1 seed 0 | C 2,000 - 940 > 180y | subtracted one year's old cost from the cost instead of finding the yearly saving | Explains the left side 2,000 - 940 but not why it is compared with 180y or why the relation is > (the key has the cost on the smaller side); not recomputable from the name.
+VAGUE | ineq.pair_max seed 0 | D 7 | near-miss arithmetic slip | Generic. (Key: 210h + 60(6 - h) <= 1200, 150h <= 840, h <= 5.6, so 5.)
+VAGUE | ineq.solve_linear seed 0 | D k > -5 | changed the sign of the boundary value and reversed the inequality | Describes the option (key boundary negated and flipped) rather than a step a student takes.
+VAGUE | ineq.table_solution seed 0 | A x: -7, -6, -5; y: -5, -4, -3 | every pair breaks at least one of the two inequalities; (-7, -5) is not a solution | Description of the option, not a mistake (the statement is true: each pair fails both x > -4 and y < x + 1).
+VAGUE | ineq.value_in_range seed 0 | A 97.5°F | below the lower end of the range, 98.4°F, by more than a degree | Description of the option, not a mistake.
+VAGUE | ineq.value_in_range seed 0 | B 98.3°F | just below the lower end of the range, 98.4°F, which a normal reading has to reach | Description of the option, not a mistake.
+VAGUE | ineq.value_in_range seed 0 | D 101°F | above the upper end of the range, 100.5°F, which a normal reading cannot pass | Description of the option, not a mistake.
+VAGUE | ineq.which_interval seed 0 | A 73 < t < 125 | the whole interval, from 73 to 125, lies below the threshold | Description of the option, not a mistake.
+VAGUE | ineq.which_interval seed 0 | C 121 < t < 145 | the interval stops at the threshold, so no value in it is more than the threshold | Description of why the option fails, not a mistake (closest to: treated "up to 145" as meeting "more than 145").
+VAGUE | ineq.which_interval seed 0 | D 60 < t < 126 | the whole interval, from 60 to 126, lies below the threshold | Description of the option, not a mistake.
+VAGUE | ineq.which_interval_alt1 seed 0 | A 270 < n < 350 | the whole interval, from 270 to 350, lies above 180 | Description of the option, not a mistake.
+VAGUE | ineq.which_interval_alt1 seed 0 | B 155 < n < 205 | only part of the interval is less than 180; it also allows the values from 180 to 205 | Description of the option, not a mistake.
+VAGUE | ineq.which_interval_alt1 seed 0 | D 180 < n < 215 | 180 is only an endpoint of the interval and is not included, so none of its values is less than 180 | Description of the option, not a mistake.
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 6
+ineq.band_scale: G_odd on the key in 38 of 40 draws
+ineq.band_scale_alt1: G_odd on the key in 34 of 40 draws
+ineq.pair_max: G_ap on the key in 20 of 40 draws
+ineq.pair_max: G_mid on the key in 14 of 40 draws
+ineq.pair_max_alt1: G_ap on the key in 12 of 35 draws
+ineq.value_in_range: G_ap on the key in 19 of 40 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 1
+ineq.value_in_range: P_neg in 2 of 40 draws
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 3
+ineq.pair_max: key B in 31 of 40 draws
+ineq.whole_number_bound: key B in 13 of 15 draws
+ineq.whole_number_bound_easy3: key A in 36 of 40 draws

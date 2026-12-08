@@ -1,0 +1,58 @@
+# Task 5 math trap work list for one_variable_data (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 10
+WRONG | ovd.grouped_median seed 0 | C 157 | picked a value from the middle row of the table, but the middle value of the data is not in the middle row | The table has 4 rows, so there is no single middle row; rows 2 and 3 are equally middle, and the median (13th value, cumulative 5, 13) is in row 2 (133 to 152), a middle row. 157 (row 3) comes from going one value too far (14th value is the first of row 3) or from taking the lower of the two middle rows' upper neighbour; the name's claim is false for this table.
+UNCHECKABLE | ovd.line_read seed 0 | D 2016 | picked the second highest point | Needs point heights.
+UNCHECKABLE | ovd.line_read_alt1 seed 0 | C 11 | picked the third highest point | Needs point heights.
+UNCHECKABLE | ovd.line_read_alt2 seed 0 | C 11 | picked the third highest point | Needs point heights.
+UNCHECKABLE | ovd.new_data_set_easy1 seed 0 | B 7 | included 6 itself, reading more than as at least | Needs the dot counts (consistent with key 2: five dots at 6).
+UNCHECKABLE | ovd.new_data_set_easy1 seed 0 | C 18 | counted the values below 6 instead of above it | Needs the dot counts (consistent with B and D: 25 - 7 = 18).
+UNCHECKABLE | ovd.new_data_set_easy1 seed 0 | D 25 | counted everything on the plot | Needs the dot counts.
+VAGUE | ovd.odd_measure seed 0 | A Mode | the mode of these 7 values is 72°F, so it does match -- the question asks which does not | Explains why the option is wrong (fact correct: mode 72); names no student mistake beyond implied missing of NOT. Same template text for A, B, D.
+VAGUE | ovd.odd_measure seed 0 | B Median | the median of these 7 values is 72°F, so it does match -- the question asks which does not | Same; fact correct (sorted 71,72,72,72,72,72,73, median 72).
+VAGUE | ovd.odd_measure seed 0 | D Mean | the mean of these 7 values is 72°F, so it does match -- the question asks which does not | Same; fact correct (504/7 = 72).
+# below: names given as the item's kind (ovd.box.q3 and so on), not a template name: find the template that makes that kind
+WRONG | ovd.append.freq seed 0 | A mean less, median less | read the direction backwards: a value above every other one raises the mean | Original median is the 25th of 49 values = 9 (cumulative 10, 19, 27); new median = mean of 25th and 26th of 50 = (9+9)/2 = 9, unchanged. The named mistake (mean direction reversed) with the median read correctly gives C (mean less, medians equal), which carries the identical name. A also needs a second mistake: thinking the median moves, and downward.
+WRONG | ovd.box.q3 seed 0 | B 57 | read the left edge of the box, the first quartile, rather than the line inside it | The question asks for the third quartile (right edge of the box), not the median ("the line inside it"). The contrast in the name belongs to a median question (boxes.py q1 text is shared across asks). Should read: read the left edge of the box, the first quartile, instead of the right edge. (Value 57 itself needs the figure.)
+WRONG | ovd.compare.one_two seed 0 (museums) | A I only | compared the means and assumed the medians cannot agree | Art mean = 301/7 = 43, science mean = 468/7 = 66.9, so I is false; comparing the means rules I out. Picking "I only" needs the means compared the wrong way round (or the statements read reversed).
+WRONG | ovd.compare.one_two seed 0 (museums) | C I and II | assumed the medians must follow wherever the means lead | Means lead to "art is less" (43 < 66.9), so following the means gives neither; picking "I and II" needs both comparisons reversed (art median 42 < science median 68).
+WRONG | ovd.compare.one_two seed 0 (museums) | D II only | compared the medians and did not test the means | Comparing the medians gives 42 < 68, so II is false; the named mistake gives "Neither" (the key) or nothing, not "II only". The names in compare.py:151-153 are fixed per option text and only fit when the key is "I and II".
+WRONG | ovd.freq.choose.greatest_mean seed 0 | C 20(11),40(8),60(8),80(11) | holds the most values of any list, chosen by comparing totals rather than means | C has 38 values and total 1,900; D also has 38 values and total 1,900 (A: 32, 1,600; B: 26, 1,400). C does not hold the most values of any list, and comparing totals ties C with D, so the named mistake does not single out C.
+WRONG | ovd.freq.compare_means seed 0 (points, 22 and 17 students) | A means equal | saw the same values and the same set of frequencies in both columns and concluded the means must match | Frequencies are {6,4,7,5} for A and {3,8,2,4} for B: not the same set (they do not even share a total, 22 vs 17). Nothing in the table invites "equal" the way the name says.
+WRONG | ovd.freq.compare_means seed 0 (tomatoes) | D means equal | saw the same values and the same set of frequencies in both columns and concluded the means must match | Frequencies are {8,7,6,4} and {5,9,3,8}: not the same set. What they do share is the total (25 each, so also the same mean frequency 6.25); a name like "saw the same values and the same number of plants and concluded the means must match" would fit.
+WRONG | ovd.change.raise_max seed 0 | B Range | assumed the range depends only on the greatest value | The greatest value rises by 2, so a student who thinks the range depends only on the greatest value concludes the range changes and would not pick it as unchanged. compare.py CHANGED_WHY["range"] fits other changes (e.g. the least value moving), not raise_max. A student picks Range here by thinking the range is fixed by the count or the least value, or by missing that the raised value is the maximum.
+WRONG | ovd.reason.append_extreme seed 0 (55 integers, 165) | C II only | took the extra value to move the middle of the list for certain, but with one value added the middle can land on the same number | The named mistake (median must move) combined with the correct mean reasoning (mean must rise) gives "I and II" (option D), not "II only". C also needs the student to drop the mean, which the name does not explain.
+WRONG | ovd.reason.append_extreme seed 0 (coffee, 25 days, 380) | C II only | took the extra value to move the middle of the list for certain, but with one value added the middle can land on the same number | Same as above: median-must-move plus mean-must-rise gives "I and II" (D); "II only" needs the mean dropped as well.
+WRONG | ovd.unknown.mean_equals_median seed 0 | B 37 | a value that does make the mean and the median equal, with x as the least of the five, leaving the middle value where it is | 37 is possible ((153+37)/5 = 38 = median 38), but x = 37 is not the least of the five: the ordered list is 34, 37, 38, 40, 41. The correct case is x below the middle value 38. (Also reads as a description of the option rather than a mistake.)
+UNCHECKABLE | ovd.bar.mean seed 0 | C 7.5 | found the median instead of the mean | Needs the four bar heights. (A 5.8 = 29/5 and D 29/3 follow from the key's total 29 = 4 x 7.25.)
+UNCHECKABLE | ovd.box.compare seed 0 | C mean A greater | read the wider box as the larger average | Whether group A's box is the wider one needs the figure.
+UNCHECKABLE | ovd.box.q3 seed 0 | A 30 | read the end of the left whisker, the least value | Needs the figure.
+UNCHECKABLE | ovd.box.q3 seed 0 | D 126 | read the end of the right whisker, the greatest value | Needs the figure (note: axis labels stop at 120).
+VAGUE | ovd.freq.choose.greatest_mean seed 0 | A 20(8),40(8),60(8),80(8) | every value occurs equally often, so its mean is the middle of the values, not the greatest mean here | Describes the option (mean 50, true) rather than a student mistake.
+VAGUE | ovd.freq.choose.mean_over_median seed 0 | A 6.5 ... 52.5 | the long tail runs to the left here, which pulls the mean below the middle value, not above it | Description of the option; facts correct (mean 268.5/9 = 29.8 < median 33.5). No student action named.
+VAGUE | ovd.freq.choose.mean_over_median seed 0 | B 9, 15, 15, 15, 21 x5 | the long tail runs to the left here, which pulls the mean below the middle value, not above it | Description; facts correct (mean 159/9 = 17.7 < median 21). Same name as A.
+VAGUE | ovd.freq.choose.mean_over_median seed 0 | D 9 x9 | every value is the same, so the mean and the median are the same number | Description of the option, not a mistake.
+VAGUE | ovd.freq.compare_means seed 0 (points, 22 and 17 students) | D A less than B | weighted the values the wrong way round: the frequencies say how many of each value there are, not how large they are | Cannot recompute "wrong way round". Means are 1716/22 = 78.0 and 1311/17 = 77.1. Natural readings (value-weighted frequencies 1716/312 vs 1311/312; totals 1716 vs 1311; mean frequency 5.5 vs 4.25) all still give A greater, the key.
+VAGUE | ovd.freq.compare_means seed 0 (tomatoes) | A A greater than B | weighted the values the wrong way round: the frequencies say how many of each value there are, not how large they are | Means 181/25 = 7.24 and 189/25 = 7.56. Natural readings of the name (181/30 vs 189/30; totals 181 vs 189) still give A less, the key; mean frequencies are equal. Not recomputable.
+VAGUE | ovd.reason.calculable seed 0 | B greatest | a total cannot say how much the busiest student accounted for | States why the option fails, not the student's mistake (e.g. "assumed a total fixes the greatest count").
+VAGUE | ovd.reason.calculable seed 0 | C median | the median needs each student's own count, which a total does not give | Same: explanation, not a mistake.
+VAGUE | ovd.reason.calculable seed 0 | D least | a total cannot say how little the quietest student accounted for | Same.
+VAGUE | ovd.unknown.mean_equals_median seed 0 | C 38.25 | a value that does make the mean and the median equal, with x as the middle value of the five itself | Description of the option (fact correct: 153 + x = 5x gives 38.25, between 38 and 40); NOT-question distractor, no mistake named.
+VAGUE | ovd.unknown.mean_equals_median seed 0 | D 47 | a value that does make the mean and the median equal, with x as the greatest of the five, leaving the middle value where it is | Description; fact correct ((153+47)/5 = 40 = median).
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 3
+ovd.line_read: G_mid on the key in 20 of 40 draws
+ovd.sd_compare: G_long on the key in 18 of 40 draws
+ovd.sd_compare_alt1: G_long on the key in 23 of 40 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 6
+ovd.bar_read: P_mag in 2 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+ovd.freq_stat: P_mag in 1 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+ovd.freq_stat_alt1: P_mag in 2 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+ovd.mean_totals: P_count in 3 of 32 draws
+ovd.mean_totals: P_mag in 4 of 32 draws (judge: a 100x-off option may be a named place-value mistake)
+ovd.table_stat: P_mag in 1 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 2
+ovd.box_read: key C in 29 of 40 draws
+ovd.mean_totals: key D in 23 of 32 draws

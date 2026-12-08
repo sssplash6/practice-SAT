@@ -1,0 +1,32 @@
+# Task 5 math trap work list for right_triangles_and_trigonometry (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 10
+WRONG | rtt.cofunction_expression seed 0 | B (cos 36°)² + (sin 54°)² | rewrote (cos 54°)(sin 36°) as (sin 54°)², using the cofunction on the wrong factor | Applying the cofunction to cos 54° gives sin 36°, so (sin 36°)²; applying it to sin 36° gives cos 54°, so (cos 54°)² (the key's term). No cofunction step on either factor produces sin 54°. The literal rewrite matches the printed option, but the stated mechanism cannot produce it.
+WRONG | rtt.parallel_similar seed 0 | B 30 | gave JE, the corresponding side of the small triangle, without scaling it up | Per the figure labels and code: JD = 18, DE = 24, KL = 48, scale 2, JK = 36. The side of the small triangle corresponding to JK is JD = 18 (unscaled). JE = 30 is the small triangle's hypotenuse (found by Pythagoras from 18 and 24) and corresponds to JL, not JK.
+WRONG | rtt.special_ratio seed 0 | C √3/2 | gave cos of the marked angle instead of angle V | The marked angle is 60°, and the key cos V = 1/2 = cos 60° means V is the marked angle. cos of the marked angle is 1/2, the key. Printed √3/2 = cos 30°, the unmarked acute angle (code: when ask_at is the marked vertex, "there" is the other angle).
+WRONG | rtt.trig_ratio seed 1 | A 29/71 | took the difference of the two given lengths for the third side | Key sin a = 42/71 uses only the two given sides (opposite 42, hypotenuse 71); the third side is never needed. The named mistake gives a third side of 71 - 42 = 29 but does not change sin a. Printed 29/71 also needs that third side put over the hypotenuse in place of the opposite leg (i.e. cos a with a wrong adjacent leg); the name leaves out that second step.
+WRONG | rtt.trig_ratio seed 1 | C 113/71 | took the sum of the two given lengths for the third side | Same as A: third side 42 + 71 = 113 is irrelevant to sin a = 42/71; printed 113/71 needs that side placed over the hypotenuse as well. Also a sine above 1.
+WRONG | rtt.trig_ratio_easy1 seed 0 | B 7/13 | took the difference of the two given lengths for the third side | Key sin b = 6/13 uses the two given sides only; 13 - 6 = 7 as a third side does not enter sin b. Printed 7/13 also requires using the third side as the opposite leg (cos b with a wrong adjacent leg).
+WRONG | rtt.trig_ratio_easy1 seed 0 | C 19/13 | took the sum of the two given lengths for the third side | 6 + 13 = 19 does not enter sin b = 6/13; printed 19/13 needs the third side over the hypotenuse too. Also a sine above 1.
+VAGUE | rtt.cofunction_angles seed 0 | C 2 | near-miss arithmetic slip | Generic; no named mistake to recompute (correct x = 1).
+VAGUE | rtt.cofunction_match seed 0 | C tan L | the tangent compares the two legs, not a leg with the hypotenuse | Reads as an explanation of why the option is wrong, not a mistake a student makes; same name as D.
+VAGUE | rtt.cofunction_match seed 0 | D tan M | the tangent compares the two legs, not a leg with the hypotenuse | Same explanation-style name as C; does not say what the student did (e.g. used tangent where the question asks for cosine).
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 7
+rtt.equilateral_logo: G_mid on the key in 11 of 40 draws
+rtt.equilateral_logo_alt1: G_mid on the key in 14 of 40 draws
+rtt.equilateral_logo_alt2: G_mid on the key in 20 of 40 draws
+rtt.rectangle_diagonal: G_hub on the key in 21 of 23 draws
+rtt.rectangle_diagonal_alt1: G_hub on the key in 14 of 26 draws
+rtt.rectangle_diagonal_alt2: G_hub on the key in 10 of 25 draws
+rtt.special_triangle: G_hub on the key in 10 of 26 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 0
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 6
+rtt.complement_value: key B in 30 of 40 draws
+rtt.equilateral_logo_alt2: key C in 28 of 40 draws
+rtt.ratio_perimeter: key C in 40 of 40 draws
+rtt.rectangle_diagonal: key B in 23 of 23 draws
+rtt.scaled_hypotenuse: key C in 40 of 40 draws
+rtt.special_triangle_easy1: key A in 26 of 32 draws

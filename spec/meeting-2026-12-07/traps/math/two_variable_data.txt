@@ -1,0 +1,45 @@
+# Task 5 math trap work list for two_variable_data (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 32
+WRONG | tvdata.predict_from_line seed 0 | A 4.9 | read the line one gridline below where it crosses | Key 5.8. The y labels are 0, 2, 4, ... so a gridline is 0.5, 1 or 2 apart (code: ystep 1/2), giving 5.3, 4.8 or 3.8. Printed 4.9 = 5.8 − 0.9, the option spacing ("gap" 9/10 in fit.py), not a gridline.
+VAGUE | tvdata.graph_statement seed 0 | A Theresa ran at a constant speed for five minutes. | the graph does show this, so it is not the statement that is untrue | Explains why the option is wrong rather than naming the student's mistake (e.g. lost the NOT); truth also depends on the unseen graph.
+VAGUE | tvdata.graph_statement seed 0 | B Theresa's speed reached its maximum during the last ten minutes. | the graph does show this, so it is not the statement that is untrue | Same as above.
+VAGUE | tvdata.graph_statement seed 0 | D Theresa's speed decreased at a constant rate during the last five minutes. | the graph does show this, so it is not the statement that is untrue | Same as above.
+VAGUE | tvdata.graph_statement_alt1 seed 0 | A Priya's speed decreased at a constant rate during the last five minutes. | the graph does show this, so it is not the statement that is untrue | Same as above.
+VAGUE | tvdata.graph_statement_alt1 seed 0 | B Priya paddled at a constant speed for five minutes. | the graph does show this, so it is not the statement that is untrue | Same as above.
+VAGUE | tvdata.graph_statement_alt1 seed 0 | C Priya's speed was increasing for a longer period of time than it was decreasing. | the graph does show this, so it is not the statement that is untrue | Same as above.
+VAGUE | tvdata.growth_compare seed 0 | D (c with 2ˣ > 3x + 4 first, then <) | has the line overtaking the exponential, which a line never does | Describes what the option claims and why it is false, not a student mistake (e.g. checked the order of the crossing the wrong way round).
+VAGUE | tvdata.interval_change seed 0 | A Between 80 and 90 minutes | read an interval whose reading moves less than the answer's | Generic "picked another interval"; same name on all three distractors, says nothing about why.
+VAGUE | tvdata.interval_change seed 0 | C Between 50 and 60 minutes | read an interval whose reading moves less than the answer's | Same.
+VAGUE | tvdata.interval_change seed 0 | D Between 60 and 70 minutes | read an interval whose reading moves less than the answer's | Same.
+VAGUE | tvdata.interval_change_alt1 seed 0 | A From month 2 to month 3 | read an interval whose reading moves less than the answer's | Same.
+VAGUE | tvdata.interval_change_alt1 seed 0 | B From month 1 to month 2 | read an interval whose reading moves less than the answer's | Same.
+VAGUE | tvdata.interval_change_alt1 seed 0 | D From month 3 to month 4 | read an interval whose reading moves less than the answer's | Same.
+VAGUE | tvdata.invest_compare seed 0 | B A more at first, eventually less | has the compounded account falling behind a fixed amount, which compounding never does | Describes the option and why it is false, not a mistake.
+VAGUE | tvdata.invest_compare_alt1 seed 0 | D Nadia more at first, eventually less | has the compounded account falling behind a fixed amount, which compounding never does | Same.
+VAGUE | tvdata.nonlinear_table seed 0 | A y = 8, 10, 12, 14 | the y-values here go up by the same amount each step, so this relationship is linear | An explanation that the option is linear (true: +2 each step), not a mistake a student makes.
+VAGUE | tvdata.nonlinear_table seed 0 | C y = 9, 14, 19, 24 | the y-values here go up by the same amount each step, so this relationship is linear | Same (+5 each step).
+VAGUE | tvdata.nonlinear_table seed 0 | D y = 6, 10, 14, 18 | the y-values here go up by the same amount each step, so this relationship is linear | Same (+4 each step).
+VAGUE | tvdata.point_read seed 0 | B 60 | gave the reading of a point further down the chart | Generic "read the wrong point"; not recomputable.
+VAGUE | tvdata.point_read seed 0 | C 80 | gave the reading of a point lower on the chart | Same; B and C carry near-identical names.
+VAGUE | tvdata.series_extreme seed 0 | B 2008 | gave a reading that is higher on the chart than the one the question asks for | Generic "not the least year"; same name on all three.
+VAGUE | tvdata.series_extreme seed 0 | C 2009 | gave a reading that is higher on the chart than the one the question asks for | Same.
+VAGUE | tvdata.series_extreme seed 0 | D 2012 | gave a reading that is higher on the chart than the one the question asks for | Same.
+VAGUE | tvdata.series_extreme_alt1 seed 0 | A 1994 | gave a reading that is lower on the chart than the one the question asks for | Same.
+VAGUE | tvdata.series_extreme_alt1 seed 0 | B 1995 | gave a reading that is lower on the chart than the one the question asks for | Same.
+VAGUE | tvdata.series_extreme_alt1 seed 0 | D 1997 | gave a reading that is lower on the chart than the one the question asks for | Same.
+UNCHECKABLE | tvdata.point_read seed 0 | A 1 | gave the least value on the chart | Needs the plotted points; 1 is not the least axis label (0).
+UNCHECKABLE | tvdata.fit_slope seed 0 | A −0.8 | counted two gridlines too few in the rise and read the line as rising when it falls | Needs the drawn run. Note: −(2.4 − 2g/run) = −0.8 needs g/run = 0.8; with gridlines 1 apart (code ystep 1) that is a run of 1.25, not a whole count. Code subtracts the option spacing (gap 4/5), not a gridline's effect, so likely WRONG.
+UNCHECKABLE | tvdata.fit_slope seed 0 | B 1.6 | counted one gridline too few in the rise | Same issue: 2.4 − 0.8 uses the option spacing; one 1-unit gridline over a whole-number run gives 1.4, 1.9, 2.07, ... not 1.6.
+UNCHECKABLE | tvdata.fit_slope_alt1 seed 0 | B −4.4 | counted two gridlines too few in the rise and read the line as rising when it falls | −(6.4 − 2) needs 2 gridlines (5 each, code ystep 5) over a run of 5; plausible but the run is in the picture.
+UNCHECKABLE | tvdata.fit_slope_hard1 seed 0 | B 1.5 | measured the rise along the drawn line two gridlines too small | Depends on the drawn run.
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 0
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 4
+tvdata.curve_read: P_count in 1 of 40 draws
+tvdata.curve_read_alt1: P_count in 1 of 40 draws
+tvdata.fit_slope: P_neg in 5 of 40 draws
+tvdata.fit_slope_alt1: P_neg in 6 of 40 draws
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 0

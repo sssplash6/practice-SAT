@@ -1,0 +1,21 @@
+# Task 5 math trap work list for equivalent_expressions (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 10
+WRONG | eqx.divide_remainder seed 0 | D z − 13 + 2/(z + 6) | subtracted the divisor's constant from the remainder instead of multiplying by it | Divisor z + 6 has constant 6: −4 − 6 = −10. Printed 2 = −4 + 6, i.e. subtracted the root −6 (or added the divisor's constant). The name for option B uses "divisor's root" for −6, so "divisor's constant" here should mean +6. Correct remainder is −4 − 6(−13) = 74.
+WRONG | eqx.expand_square seed 0 | D z² − 10 | doubled each term instead of squaring and then added the two constants rather than subtracting | With the "doubled" square 6z² + 6 (as in option C), adding the constants gives 6 + 4 = 10, so z² + 10. Printed −10 = −6 − 4 (negated the doubled constant too); code computes −2b − d.
+WRONG | eqx.match_constant seed 0 | C 3 | matched only the leading coefficients and divided the wrong way | Leading coefficients 3 and 6: right way 3/6 = 1/2 (the key), wrong way 6/3 = 2 (option B). Printed 3 is just the given expression's leading coefficient (code: scale × a).
+WRONG | eqx.match_constant seed 0 | D 11/2 | used the middle coefficients rather than matching every term | Middle coefficients 5.5 and 11 give 5.5/11 = 1/2 (the key) or 2. Printed 11/2 = 5.5 is the given middle coefficient itself (code: scale × b).
+WRONG | eqx.product seed 0 | D 12z⁵ + 12z⁴ + 12z² + 27z | added the coefficients of the outer pair instead of multiplying them | Outer pair is 4z² × 3 = 12z²; adding gives 7z², so 12z⁵ + 27z⁴ + 7z² + 27z. Printed changed the inner pair: 9z × 3z³ became (9 + 3)z⁴ = 12z⁴. Name should say inner.
+WRONG | eqx.rational_combine seed 0 | A −459 | gave k the sign of the constant in the first denominator | First denominator is z + 3, constant +3, so k stays positive and pk = 459 (the key). Printed −459 needs k = −51, e.g. 6(z − 7) + 3(z − 3) = 9z − 51 (both denominator constants read with the wrong sign), or just negating the answer.
+WRONG | eqx.rational_combine seed 0 | B 21 | multiplied the second numerator by the constant in its own denominator instead of the other one | Doing that: k = 6·7 + 3·7 = 63, p = 9, pk = 567. Printed 21 is only the product 3 × 7 (code: b × q), not a value of pk.
+WRONG | eqx.rational_rewrite seed 0 | D 96xy²/y | added the coefficients and multiplied the letters | Adding coefficients (96) and multiplying letter parts (x/y)(xy) = x² gives 96x². Printed 96xy²/y comes from rewriting 48xy as 48xy²/y and then adding 48x/y and 48xy²/y as if like terms, keeping xy².
+WRONG | eqx.substitute seed 0 | A 4a² − 2abc + b²c² | added the two expressions instead of subtracting and forgot to double the middle term | Adding gives 2a + b + c; squaring gives 4a² + 4ab + 4ac + b² + 2bc + c² (with undoubled middle: 4a² + 2ab + 2ac + b² + 2bc + c²). Printed is (2a − bc)² with the middle term not doubled: it needs b and c multiplied and a minus sign, neither of which the name gives.
+WRONG | eqx.substitute seed 0 | B 4a² − 4abc + c² | added the two expressions instead of subtracting, so the a-terms doubled, and multiplied b by c in the middle term | Adding gives (2a + b + c)², see above; even taking "2a and bc" literally, (2a − bc)² = 4a² − 4abc + b²c². Printed last term c² and the minus sign do not follow from any stated step.
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 1
+eqx.radical_form_easy1: G_odd on the key in 22 of 40 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 0
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 1
+eqx.growth_root: key A in 40 of 40 draws

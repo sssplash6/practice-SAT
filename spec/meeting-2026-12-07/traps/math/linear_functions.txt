@@ -1,0 +1,37 @@
+# Task 5 math trap work list for linear_functions (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 14
+WRONG | lin.affine_conversion seed 0 | C 487.89 | substituted the change into the whole formula | Substituting 2.10 for x gives (9/5)(2.10 - 273.15) + 32 = -487.89 + 32 = -455.89 (or -487.89 if the +32 is dropped). Printed 487.89 = (9/5)(273.15 - 2.10), the subtraction reversed so the sign flips. Code computes scale*(s - delta).
+WRONG | lin.affine_conversion seed 0 | D 519.89 | substituted the change into the whole formula and kept the constant term | F(2.10) = (9/5)(2.10 - 273.15) + 32 = -455.89. Printed 519.89 = (9/5)(273.15 - 2.10) + 32, again with the subtraction reversed.
+WRONG | lin.affine_conversion_alt1 seed 3 | A 0.28 | substituted the change into the whole formula | (5/9)(31.5 - 32) = -0.28 (whole formula K(31.5) = 272.87). Printed 0.28 = (5/9)(32 - 31.5), subtraction reversed.
+WRONG | lin.affine_conversion_alt1 seed 3 | C 273.43 | substituted the change into the whole formula and kept the constant term | K(31.5) = (5/9)(31.5 - 32) + 273.15 = 272.87. Printed 273.43 = (5/9)(32 - 31.5) + 273.15, subtraction reversed.
+WRONG | lin.graph_shifted seed 0 | C g(x) = -16x + 25 | subtracted the shift from the slope instead of the constant term | Key g(x) = x + 25 means the drawn line is y = x + 8. Applying the shift to the slope instead of the constant gives slope 1 - 17 = -16 and constant left at 8: -16x + 8. Printed -16x + 25 applies the shift to the slope AND correctly adds 17 to the constant (code: lin_text(m - k, b) with b = c + k).
+WRONG | lin.parameter_intercept seed 0 | B (-29/(40p + 9), 0) | added the constant to the denominator instead of the numerator | f(x) + 9 = 40px + 88p + 18 + 9. Putting the 9 in the denominator gives x = -(88p + 18)/(40p + 9). Printed numerator 29 = 11 + 18, which also drops the 8p factor from the 11 (no distribution). Code uses b + e.
+WRONG | lin.parameter_intercept seed 0 | D (88p + 27, 0) | did not divide by the coefficient of x | 40px = -88p - 27; not dividing gives x = -88p - 27. Printed 88p + 27 also drops the minus sign.
+WRONG | lin.parameter_value seed 0 | D 13c/4 + 11 | multiplied the slope by the stated value instead of by the input | Doing that: b - 9(c/4) = c/4, so b = 10c/4 = 5c/2. Printed 13c/4 + 11 comes from swapping the input and the stated value entirely: b - 9(c/4) = c + 11, so b = c + 11 + 9c/4.
+VAGUE | lin.from_table seed 0 | A j(x) = 3x + 30 | fitted the first row only, without checking the other rows | 3(1) + 30 = 33 fits row 1, but so does any slope; the name does not say where slope 3 comes from (code uses step + 1 = 3, an arbitrary choice). Cannot recompute 3 from the name.
+UNCHECKABLE | lin.interpret_slope seed 0 | B The video game system costs $60. | interpreted the constant term rather than the rate | Needs the graph's y-intercept (60); axis labels are only 0 to 500 by 100.
+UNCHECKABLE | lin.interpret_slope seed 0 | C Each game costs $60. | attached the constant term to the per-unit quantity | Same: 60 as the intercept depends on the unseen graph.
+UNCHECKABLE | lin.y_intercept seed 1 | C (0, −8) | read the x-intercept's value into the y-coordinate | Depends on the graph's x-intercept (-8 plausible, not visible).
+UNCHECKABLE | lin.y_intercept seed 1 | D (−8, 0) | gave the x-intercept instead of the y-intercept | Same: x-intercept not readable from labels.
+UNCHECKABLE | lin.y_intercept_easy1 seed 0 | A (10/3, 0) | gave the x-intercept instead of the y-intercept | Needs the graph's slope; x-intercept 10/3 not readable from labels.
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 2
+lin.inner_scale: G_mid on the key in 5 of 18 draws
+lin.x_intercept: G_odd on the key in 1 of 2 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 8
+lin.affine_conversion: P_mag in 3 of 23 draws (judge: a 100x-off option may be a named place-value mistake)
+lin.evaluate: P_mag in 1 of 30 draws (judge: a 100x-off option may be a named place-value mistake)
+lin.graph_read: P_mag in 8 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+lin.model_change: P_count in 1 of 28 draws
+lin.model_change: P_mag in 2 of 28 draws (judge: a 100x-off option may be a named place-value mistake)
+lin.model_value: P_neg in 4 of 30 draws
+lin.model_value_easy2: P_count in 1 of 29 draws
+lin.slope_of_rule: P_mag in 1 of 34 draws (judge: a 100x-off option may be a named place-value mistake)
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 4
+lin.affine_conversion: key A in 23 of 23 draws
+lin.combine: key C in 36 of 40 draws
+lin.model_value_easy1: key D in 34 of 34 draws
+lin.model_value_easy2: key B in 27 of 29 draws

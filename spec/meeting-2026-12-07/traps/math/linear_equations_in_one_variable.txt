@@ -1,0 +1,42 @@
+# Task 5 math trap work list for linear_equations_in_one_variable (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 15
+WRONG | lin1.chunk seed 0 | B -5 | reported the number inside the parentheses | The number inside (m + 5) is 5, so the name gives 5. Printed -5 is its negative (the value of m that makes m + 5 zero); code emits -c.
+WRONG | lin1.count_solutions seed 0 | A Zero | saw the variable terms cancel and stopped before comparing the constants | Stem is 8w + 28 = 6w + 10: the variable terms do not cancel (8w vs 6w, gives 2w = -18, w = -9), so the named mistake cannot happen on this stem. Generic name reused from the identity/no-solution variants.
+WRONG | lin1.count_solutions seed 0 | B Infinitely many | saw the same coefficient on both sides and called the equation an identity without comparing the constants | Coefficients are 8 and 6, not the same, so the named mistake cannot happen on this stem.
+WRONG | lin1.distribute.paren_sum seed 0 | A -20/29 | changed the sign when moving a term across the equals sign | Correct: 36m - 12 = 8 + 7m, 29m = 20. One sign slip moving -12 gives 29m = -4 (m = -4/29); moving 7m without sign change gives 43m = 20 (m = 20/43). -20/29 is just the key negated (code: -key); no single move-across slip gives it.
+WRONG | lin1.distribute_decimal seed 2 | B -11/48 | changed the sign when moving a term across the equals sign | Correct: 1.2m - 0.32 = 6m - 1.42, -4.8m = -1.1, m = 11/48. Moving -0.32 without sign change gives -4.8m = -1.74 (m = 29/80); moving 1.2m wrongly gives 7.2m = 1.1 (m = 11/72). -11/48 is the key negated (code: -key).
+WRONG | lin1.model_context seed 0 | B 782(2t) + 52t = 886 | multiplied the hours by the opening period instead of subtracting it | Putting 2t in place of (t - 2) in the key gives 782 + 52(2t) = 886, which is option D. B also multiplies the flat fee by the hours and charges 52 from the first hour (same structure as C), which the name does not say.
+WRONG | lin1.model_context_hard1 seed 0 | D (20 - 18)(1 - 0.95)j = 268 | took the fee off the profit rather than off the sales price | Taking the 5% fee off the profit gives (20 - 18)(1 - 0.05)j = (20 - 18)(0.95)j = 268. Printed (1 - 0.95) = 0.05 keeps only the fee's share of the profit, i.e. also confuses the kept fraction with the fee.
+WRONG | lin1.percent_original seed 0 | D $795,000 | treated the first discount as the fraction that was paid, not the fraction taken off | Doing only that and keeping the 15% step: 318,000/(0.40 x 0.85) = 935,294, about $935,300. Printed 795,000 = 318,000/0.40 also drops the additional 15% discount, which the name does not say.
+WRONG | lin1.then_value seed 0 | C -125/3 | used j in place of the whole expression | j = -83/3, so using j for 5j - 14 gives -83/3 (that is option D). Printed -125/3 = j - 14 = -83/3 - 42/3: dropped the coefficient 5 but kept the -14.
+VAGUE | lin1.count_solutions seed 0 | D Exactly two | counted the terms rather than the solutions; a linear equation never has more than one | Counting terms gives 4, not 2; not recomputable. Reads as an explanation of why the option is wrong.
+VAGUE | lin1.count_solutions_easy1 seed 0 | B Exactly two | counted the terms rather than the solutions; a linear equation never has more than one | Term count is 3 or 4, not 2; not recomputable.
+VAGUE | lin1.count_solutions_hard1 seed 0 | B Exactly two | counted the terms rather than the solutions; a linear equation never has more than one | Term count is not 2; not recomputable.
+VAGUE | lin1.identity_constant seed 2 | D 22 | divided the constant term by the number inside the parentheses and then added | Does not say what is added. -11 / -1 = 11, plus the coefficient 11 = 22 (code comment calls it two readings of the coefficient summed, "no route").
+VAGUE | lin1.no_solution_conditions seed 0 | B II and III only | worked on the constants only and left the coefficient open | III (a = 10) is a statement about the coefficient a, matched to the constant 10; the name says the coefficient was left open, so it does not explain how III got chosen.
+VAGUE | lin1.no_solution_conditions seed 0 | C III only | compared the constants but not the coefficient of the unknown | III (a = 10) equates the coefficient with the constant 10; comparing constants gives II (b != 5/2), not III. The name does not explain where a = 10 comes from.
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 5
+lin1.chunk: G_mid on the key in 14 of 30 draws
+lin1.context_two_items: G_outlier on the key in 5 of 19 draws
+lin1.identity_constant: G_hub on the key in 5 of 19 draws
+lin1.reciprocal: G_hub on the key in 10 of 37 draws
+lin1.then_value_easy1: G_mid on the key in 8 of 29 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 5
+lin1.context_solve: P_count in 4 of 22 draws
+lin1.context_solve_easy2: P_mag in 4 of 28 draws (judge: a 100x-off option may be a named place-value mistake)
+lin1.distribute: P_mag in 1 of 35 draws (judge: a 100x-off option may be a named place-value mistake)
+lin1.distribute_decimal: P_mag in 3 of 19 draws (judge: a 100x-off option may be a named place-value mistake)
+lin1.solve: P_mag in 9 of 34 draws (judge: a 100x-off option may be a named place-value mistake)
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 8
+lin1.combined_total: key A in 18 of 18 draws
+lin1.context_solve_easy2: key A in 28 of 28 draws
+lin1.context_two_items: key A in 19 of 19 draws
+lin1.identity_constant_easy1: key B in 23 of 26 draws
+lin1.no_solution_constant: key B in 20 of 27 draws
+lin1.percent_original: key C in 37 of 40 draws
+lin1.reciprocal: key A in 35 of 37 draws
+lin1.times_more: key A in 25 of 30 draws

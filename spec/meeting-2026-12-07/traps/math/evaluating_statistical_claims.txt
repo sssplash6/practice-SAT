@@ -1,0 +1,28 @@
+# Task 5 math trap work list for evaluating_statistical_claims (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 11
+WRONG | esc.mean_claims seed 0 | C II and III only | did not check the total against the sample: the total is the mean times the number of units | Accepting II (50 × 23.4 = 1,170, not 11,700) gives "I and II". C also accepts III (a different lake) and drops the true statement I, neither of which the name explains.
+WRONG | esc.mean_claims seed 0 | D I, II, and III | did not check the total against the sample: the total is the mean times the number of units | Named mistake alone gives "I and II". D also accepts III, which is B's mistake (carried to an unsampled lake), not named here.
+WRONG | esc.must_be_true seed 0 | A I only | read the sample's percentage as the whole population's, although one sample only estimates it | Named mistake adds I to the correct II, giving "I and II" (option D, which carries the same name). A also drops II (65% of 800 is more than half), which the name does not explain; that is C's mistake.
+VAGUE | esc.sampling_method_supply seed 0 | A Survey 265 people from one group | one subgroup cannot represent the whole population | Explains why the method is biased; does not name the student's mistake.
+VAGUE | esc.sampling_method_supply seed 0 | B first 265 people to enter a nearby cafe | a cafe sample does not cover the target population | Same.
+VAGUE | esc.sampling_method_supply seed 0 | C optional online poll | self-selected respondents can differ from the population | Same.
+VAGUE | esc.sampling_method_supply_alt1 seed 0 | B email, first 180 replies | self-selected respondents can differ from the population | Same.
+VAGUE | esc.sampling_method_supply_alt1 seed 0 | C 180 from the largest school only | one subgroup cannot represent the whole population | Same.
+VAGUE | esc.sampling_method_supply_alt1 seed 0 | D first 180 at a concert | a convenience sample does not cover the target population | Same.
+VAGUE | esc.study_conclusion_supply seed 0 | A Neither causation nor school-wide generalization | confused random selection with random assignment | Same name on A, B and C. B (swapped the two) fits it; A is really "overlooked the random assignment, which supports a cause" (the wording the alt1 item uses).
+VAGUE | esc.study_conclusion_supply seed 0 | C caused, and applies to the school's students | confused random selection with random assignment | C keeps the cause and adds generalization: really "generalized from volunteers, not a random sample" (alt1 item's B name).
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 8
+esc.generalize_table: G_odd on the key in 40 of 40 draws
+esc.generalize_table_alt1: G_odd on the key in 40 of 40 draws
+esc.sample_quality_easy1: G_odd on the key in 38 of 40 draws
+esc.sample_quality_easy2: G_odd on the key in 30 of 40 draws
+esc.sampling_method_supply_alt1: G_odd on the key in 30 of 40 draws
+esc.sampling_method_supply_alt1: G_long on the key in 20 of 40 draws
+esc.study_conclusion_supply: G_odd on the key in 20 of 40 draws
+esc.study_conclusion_supply_alt1: G_odd on the key in 20 of 40 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 0
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 0

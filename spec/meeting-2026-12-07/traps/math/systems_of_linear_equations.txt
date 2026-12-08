@@ -1,0 +1,35 @@
+# Task 5 math trap work list for systems_of_linear_equations (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 20
+WRONG | sys.all_solutions seed 0 | A (r/2 + 29, -r/2 + 58) | divided by the factor relating the two equations instead of by the coefficient of y | Solving 4x + 11y = 29 for y but dividing by 2 instead of 11 gives (r, (29 - 4r)/2) = (r, -2r + 29/2). The printed point does not have x = r, divides r (not the x-term) by 2, and uses both right-hand sides 29 and 58 as shifts; the name does not produce it.
+WRONG | sys.chunk seed 0 | C 36 | subtracted the first total once instead of the number of times the bracket calls for | The correct step is -2(16) + 2y = 52, so 2y = 84, y = 42. Using the total once: -16 + 2y = 52 gives 2y = 68, y = 34. The printed 36 is 52 - 16 with no division by the coefficient 2 (and the sign of the bracket's -2 ignored).
+WRONG | sys.solve_pair seed 0 | A (-4, -25) | lost the sign when dividing to find x | With x = -4 the student would then get y = -7(-4) + 3 = 31 (or -6(-4) - 1 = 23), so the named mistake gives (-4, 31). The printed point keeps the correct y = -25 and just flips the sign of x.
+WRONG | sys.solve_pair seed 0 | C (4, 25) | lost the sign when dividing to find y | y is found by substitution, y = -7(4) + 3 = -25, with no division step. The printed point is the correct y with its sign flipped; the named step does not exist in this solution.
+WRONG | sys.solve_standard seed 1 | D 6 | left the coefficient the elimination step produced in place instead of dividing it out | Adding the equations gives 14y = -112; leaving the 14 in place gives -112 for y (then x - y would be -5 + 112 = 107). The printed 6 is simply 2 times the key 3 (code: key * 2), unrelated to the elimination coefficient 14.
+VAGUE | sys.all_solutions seed 0 | D (-4r/11 + 29, 4r/11 + 58) | divided only the x-term by the coefficient of y and took the two right-hand values as printed | Names pieces of the option (the -4r/11, the 29 and 58) but not how they end up as an x-coordinate and a sign-flipped y-coordinate; cannot be recomputed as one solving process.
+VAGUE | sys.other_equation seed 0 | B 4x - 16y = 0 | swapping the coefficients and changing a sign changes the rate of change, so these lines still cross once | Describes the option and why it fails rather than a student's mistake; also does not account for the right side 0. (Statement itself is true: slopes 1/4 and -4.)
+VAGUE | sys.other_equation seed 0 | C 4x + y = 5 | this is the given equation divided through by 4, so the two are the same line and every point on it solves both | Description of the option (true), not a mistake a student makes.
+VAGUE | sys.other_equation seed 0 | D 4x + 16y = 20 | swapping the two coefficients changes the rate of change, so these lines still cross once | Description of the option (true: slope -1/4 vs -4), not a student mistake.
+VAGUE | sys.partner_equation seed 0 | C 8x + y = -4 | this is y = -8x - 4 with the x-term moved across, the same line, so every point on it is a solution | Description of the option (true), not a mistake.
+VAGUE | sys.pick_no_solution seed 0 | A 8f + 7g = 5, -8f - 7g = -5 | the second equation is the first one multiplied by -1, so the two are the same line and every point on it solves both | Description of the option (true), not a mistake.
+VAGUE | sys.pick_no_solution seed 0 | C 8f + 7g = 5, -16f + 7g = -10 | only the f-term and the right-hand side were scaled, which changes the slope, so those lines cross exactly once | Description of the option (true), not a mistake.
+VAGUE | sys.pick_no_solution seed 0 | D 8f + 7g = 5, 7f + 8g = 5 | the second equation has the f- and g-coefficients swapped, which changes the slope, so those lines cross exactly once | Description of the option (true), not a mistake.
+VAGUE | sys.purchase_solve_easy1 seed 0 | B 3 | assumed every one was the same kind of animal, then slipped by one when dividing the shortfall | All chickens: 22 legs, shortfall 4, 4/2 = 2 goats (the key). "Slipped by one" is a generic off-by-one, not a recomputable mistake.
+VAGUE | sys.solve_substitution seed 0 | A -45 | moved the answer across the equals sign without changing its sign | x = 27, x + y = 45. Nothing is moved across an equals sign here, and moving without changing sign would keep +45; -45 is just the key negated (code: -key).
+UNCHECKABLE | sys.graph_solution seed 0 | B (0, -7) | read where the first line meets the y-axis instead of where the two lines meet | Needs the figure. Note: y ticks run from -2 to 18, so a y-intercept at -7 may be outside the drawn window.
+UNCHECKABLE | sys.graph_solution seed 0 | D (0, 0) | read where the second line meets the y-axis instead of where the two lines meet | Needs the figure.
+UNCHECKABLE | sys.graph_solution_med1 seed 0 | C (2, -2) | picked a gridpoint on one line near the crossing, which is not on the other line | Needs the figure.
+UNCHECKABLE | sys.graph_value seed 0 | C 5 | read the other coordinate of the crossing point instead of x | Needs the figure (y of the crossing).
+UNCHECKABLE | sys.graph_value seed 0 | D 7 | read where the other line meets the y-axis instead of where the lines meet | Needs the figure.
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 3
+sys.count_intersections: G_mid on the key in 29 of 40 draws
+sys.graph_value: G_mid on the key in 9 of 23 draws
+sys.purchase_solve_easy1: G_mid on the key in 11 of 31 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 1
+sys.unknown_coefficient: P_mag in 4 of 30 draws (judge: a 100x-off option may be a named place-value mistake)
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 2
+sys.count_intersections: key B in 40 of 40 draws
+sys.relation_pair: key A in 30 of 30 draws

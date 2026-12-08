@@ -1,0 +1,21 @@
+# Task 5 math trap work list for probability (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 2
+WRONG | prob.subset seed 0 | B 1/28 | used the 28 as the denominator instead of the 56 | Using 28 as the denominator with the 28 paperbacks on top gives 28/28 = 1. Printed 1/28 also puts 1 in the numerator (code: (1, k)), which the name does not say.
+WRONG | prob.two_way.nearest_row seed 0 | D Track | read the First year column instead of the Returning column | Reading the First year column throughout: one third of 168 = 56; First year counts 19, 60, 27, 62, nearest is Rowing 60, which is the key. Track (27) comes only from comparing First year counts with one third of the Returning total (28), a mixed reading the name does not say.
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 1
+prob.data_set: G_hub on the key in 9 of 34 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 5
+prob.data_set: P_prob in 8 of 34 draws
+prob.freq_grouped_alt1: P_prob in 15 of 27 draws
+prob.freq_grouped_alt2: P_prob in 12 of 25 draws
+prob.subset: P_prob in 26 of 31 draws
+prob.subset: P_mag in 2 of 31 draws (judge: a 100x-off option may be a named place-value mistake)
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 4
+prob.freq_grouped: key C in 24 of 30 draws
+prob.freq_grouped_alt1: key C in 20 of 27 draws
+prob.two_way.cell_from_total: key A in 39 of 40 draws
+prob.two_way.joint: key A in 36 of 36 draws

@@ -1,0 +1,48 @@
+# Task 5 math trap work list for nonlinear_equations_and_systems (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 26
+WRONG | nleq.count_real_solutions seed 0 | B Exactly one | counted the two square roots of a positive number as a single solution | Discriminant is 36 − 4(−2)(−35) = 36 − 280 = −244 < 0, so there is no positive number whose two roots could be merged. The name only fits a positive discriminant; "one" here needs the student to also treat −244 as positive (the D mistake) and then merge the roots.
+WRONG | nleq.graph_count seed 0 | B 1 | counted only the crossing on one side of the curve's turning point | Key is 0 (graphs share no point), so there are no crossings on either side to count. Name presupposes two crossings (true count 2). Code: graph.py keeps the same static names for every count.
+WRONG | nleq.graph_count seed 0 | C 2 | counted two crossings where the line only touches the curve | Key is 0, so the line does not touch the curve at all; the name presupposes a tangent (true count 1).
+WRONG | nleq.graph_count seed 0 | D 3 | counted the curve's turning point as a crossing as well | Key is 0; "as well" presupposes two real crossings plus the vertex. With no crossings this mistake gives 1, not 3.
+WRONG | nleq.isolate_factor seed 0 | C y = v/(8p) | turned the fraction upside down | Key p/(8v) turned upside down is 8v/p, which is option D. v/(8p) comes from swapping p and v (dividing v by 8p), not from inverting the fraction.
+WRONG | nleq.isolate_factor_easy1 seed 0 | D w = V + l + h | added the letters instead of multiplying them | Reading V = l + w + h and solving gives w = V − l − h, not V + l + h. The printed option also needs the signs of l and h kept when moving them across.
+WRONG | nleq.isolate_radical seed 0 | C r = √(150s/(30t)) − 34 | multiplied by the coefficient of the radical instead of dividing, and took a square root instead of squaring | LHS 30s/(6t) = 5s/t. Multiplying by 5 gives 25s/t = 150s/(6t), so the name gives √(25s/t) − 34. Printed 150s/(30t) = 5s/t, i.e. the student never divided by 5 at all (√(5s/t) − 34).
+WRONG | nleq.isolate_radical seed 0 | D r = (150s/(30t))² − 34 | multiplied by the coefficient of the radical instead of dividing by it | Name gives (25s/t)² − 34 = (150s/(6t))² − 34. Printed 150s/(30t) = 5s/t, so the printed value is "never divided by 5": (5s/t)² − 34.
+WRONG | nleq.quadratic_formula seed 0 | C (−7 ± √(49 − 308))/14 | used the wrong coefficient in front and got the sign of the discriminant wrong as well | a=7, b=2, c=−11. Name gives (−7 ± √(4 − 308))/14 (b² = 4 kept). Printed has 49 = a² under the radical, a third, unnamed mistake (code solve.py "both" uses a*a for b²).
+WRONG | nleq.quadratic_formula seed 0 | D (−2 ± √(49 − 308))/14 | subtracted four times the product of the outer coefficients when the formula adds it | Name gives (−2 ± √(4 − 308))/14. Printed has 49 = a² in place of b² = 4 (code solve.py "disc_sign" passes a*a), so it also squared the x² coefficient instead of b.
+WRONG | nleq.radical_value seed 1 | D 432 | squared both sides but left the coefficient outside the radical unsquared | Name: 6(4x) = 24² = 576, so 4x = 96, x = 24, 12x = 288. Printed 432 means x = 36, 4x = 144 = 6 × 24: the student multiplied 24 by 6 instead of dividing and never squared (code: m*c*k/a).
+WRONG | nleq.rational_linear seed 0 | C −17/4 | multiplied only the first term by the denominator | Correct clearing: 5x + 20 = (x − 8) − 5. Multiplying only the first term (LHS) by x − 8 gives 5x + 20 = 1 − 5, x = −24/5. Printed −17/4 solves 5x + 4 = x − 13, i.e. distributed the 5 to x only (5(x + 4) read as 5x + 4). The spr variant in solve.py has the right name: "multiplied only the x in the bracket by the number in front of it".
+WRONG | nleq.solutions_roman seed 0 | B I and III only | divided both sides by x − 56 and lost the solution x = 56 | Dividing by x − 56 gives 1 = x − a, x = a + 1, so the named mistake gives "I only". III (57) is added by a second, unnamed mistake: 57 is not a solution since 57 − a ≠ 1 when a > 57.
+WRONG | nleq.solutions_roman seed 0 | C II and III only | counted a value that does not satisfy the equation | Counting the non-solution 57 gives "I, II and III" (option D). C also drops the true solution a + 1, which the name does not explain.
+WRONG | nleq.square_fraction seed 0 | A 4 | divided by the denominator instead of multiplying by it | Name: t² = 24/6 = 4, so t = 2. Printed 4 is t², so the student also never took the square root.
+WRONG | nleq.symbolic_intersections seed 0 | C One | counted the two square roots of a positive number as a single solution | vx² + k = −v − k gives x² = (−v − 2k)/v < 0, so there is no positive number to take roots of. Name fits only a positive right side; "one" needs the sign misread as well.
+VAGUE | nleq.isolate_denominator seed 0 | A m = f/32 − 19 | divided each term on the left by the numerator and subtracted the constant as well | Reads as a recipe for the option (f/32, then −19), not a recognizable error from f = 19 + 32/m; no consistent misstep leads there.
+VAGUE | nleq.isolate_denominator seed 0 | B m = f/32 + 19 | divided each term on the left by the numerator separately, keeping the constant's sign | Same: describes the option's form; the left side is just f, so "each term on the left" does not apply.
+VAGUE | nleq.isolate_offset seed 0 | C h = 99b + a | attached the constant to the second letter and added the first | Describes the option rather than a mistake a student makes.
+VAGUE | nleq.isolate_reciprocals seed 0 | B 16yz | multiplied the numbers and letters together instead of combining the fractions | Too loose to recompute (which numbers? 16 only, not 16·8·8); a description of the option.
+VAGUE | nleq.isolate_sum seed 0 | A p = (−y − 6v)/4 | negated every term on the far side instead of the one being moved | In 4p = y + 6v no term is moved; only a division by 4 is needed, so the named step does not exist in this stem.
+VAGUE | nleq.scale_relation seed 0 | A 4y − x > −8 | wrote the two terms the other way round and divided the constant by the first coefficient | Describes the option's form. The real error is negating the left side (x − 4y to 4y − x) without negating the right side or flipping the sign.
+VAGUE | nleq.symbolic_intersections seed 0 | A More than two | counted the two branches of the curve as separate solutions and then counted them again | Not a recomputable mistake; no consistent count leads to "more than two".
+UNCHECKABLE | nleq.graph_off_grid seed 0 | C (0, 2) | named where the line crosses the y-axis | Needs the line's y-intercept from the picture.
+UNCHECKABLE | nleq.graph_off_grid seed 0 | D (1, 4) | named the corner of the V rather than where the line crosses it | Needs the vertex from the picture.
+UNCHECKABLE | nleq.graph_solution seed 0 | D (4, −2) | named the lowest point of the curve rather than where the line crosses it | Needs the vertex from the picture.
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 3
+nleq.cancel_squares: G_ap on the key in 17 of 40 draws
+nleq.isolate_factor: G_odd on the key in 16 of 40 draws
+nleq.solutions_roman: G_odd on the key in 30 of 40 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 2
+nleq.absolute_equation_easy1: P_mag in 3 of 28 draws (judge: a 100x-off option may be a named place-value mistake)
+nleq.factored_equation: P_mag in 1 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 8
+nleq.absolute_offset: key A in 25 of 28 draws
+nleq.radical_equation_easy1: key C in 22 of 22 draws
+nleq.radical_value: key C in 20 of 28 draws
+nleq.ratio_substitution: key B in 14 of 16 draws
+nleq.rational_combine: key C in 28 of 40 draws
+nleq.solutions_roman: key C in 30 of 40 draws
+nleq.square_equation_easy1: key A in 26 of 26 draws
+nleq.square_fraction: key B in 24 of 31 draws

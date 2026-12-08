@@ -1,0 +1,32 @@
+# Task 5 math trap work list for linear_equations_in_two_variables (from tools/trap_audit_math.py and the hand recheck of one draw per template)
+
+## Trap names to correct in place (WRONG, VAGUE or UNCHECKABLE, one draw each; check every frame of the template): 14
+WRONG | le2.graph_budget_equation seed 0 | B y = 12x + 6 | read the two prices as a slope and a y-intercept, the wrong way round | The stem gives no prices and the figure is only the budget line from (30, 0) to (0, 15) (confirmed in bb.py). The 12 and 6 are the key's coefficients (6x + 12y = 180), which a student only has after solving. Reading what the student can see (the intercepts) as slope and intercept gives y = 15x + 30 or y = 30x + 15, not y = 12x + 6.
+WRONG | le2.graph_budget_equation seed 0 | D y = 6x + 12 | read the two prices as a slope and a y-intercept | Same issue: no prices in the stem or figure; 6 and 12 come from the key 6x + 12y = 180. The graph shows intercepts 30 and 15, so the named mistake on visible numbers gives y = 30x + 15 (or 15x + 30).
+WRONG | le2.graph_budget_equation_alt1 seed 0 | C y = 23x + 10 | read the two prices as a slope and a y-intercept | No prices are given; 23 and 10 are the key's coefficients (23x + 10y = 690, intercepts (30, 0) and (0, 69)). A student reading the visible intercepts as slope and intercept gets y = 30x + 69 or y = 69x + 30.
+WRONG | le2.graph_budget_equation_alt1 seed 0 | D y = 10x + 23 | read the two prices as a slope and a y-intercept, the wrong way round | As above: 10 and 23 exist only in the key equation, not in the stem or the graph.
+WRONG | le2.graph_combinations seed 0 | B y = 5x + 4 | read the two coefficients as a slope and a y-intercept, the wrong way round | The stem shows no equation, so there are no coefficients to read; 4 and 5 come from the key 4x + 5y = 200 (intercepts (50, 0), (0, 40)). Reading the visible intercepts gives y = 50x + 40 or y = 40x + 50.
+WRONG | le2.graph_combinations seed 0 | C y = 4x + 5 | read the two coefficients as a slope and a y-intercept | Same: the coefficients 4 and 5 are only in the answer key, not in anything the student is shown.
+WRONG | le2.model_percent_alt1 seed 0 | D 1.23f + 0.06n = 10,484(1.06) | used the overall factor on the fiction books and the bare percentage increase, not the growth factor, on the nonfiction books | Doing what the name says changes only the left side: 1.23f + 0.06n = 10,484(1.23). The printed right side 10,484(1.06) also moves the nonfiction factor onto the total, which the name does not mention (option C's name does say "their own factor on the right-hand side").
+WRONG | le2.model_standard seed 0 | C 8xy = 96 | multiplied the two point values together and the two counts with them | The point values are 1 and 7; their product is 7, giving 7xy = 96. The printed 8 is their sum (1 + 7), so the option is "added the point values and multiplied the counts" (code uses k = A + B in model.py).
+WRONG | le2.table_from_graph seed 0 | A y: 0, -9, -10 | started at the origin and read the slope with the wrong sign | Key is y = x - 8 (y: -8, -7, -6). Starting at the origin with slope -1 gives 0, -1, -2. The printed values are option C's wrong-sign row (-8, -9, -10) with only the first entry replaced by 0 (code: [0] + neg[1:]), which no single walk from the origin produces.
+WRONG | le2.table_symbolic seed 4 | D (2n - 50)/3 | subtracted the two outputs the wrong way round, leaving an n behind | Subtracting the wrong way round gives (n + 100) - (n + 50) = 50, so 50/3 (or -50/3); no n is left. 2n - 50 comes from (n + 50) - (n + 100) with the minus not distributed over n: n + 50 + n - 100. That is a distribution sign slip, not a reversed order.
+WRONG | le2.which_table seed 0 | A (1, -27), (2, 5), (3, 37) | used the coefficient of x as the value at x = 0 and then added the constant term once for each row of the table | Starting at -27 at x = 0 and adding 32 per unit gives (1, 5), (2, 37), (3, 69). The printed list puts -27 at x = 1 (the line y = 32x - 59), i.e. the coefficient was used as the first row's value, not the value at x = 0.
+VAGUE | le2.equivalent_system seed 0 | D (r/3 + 18, -r/3 + 54) | divided r by the multiplier between the two equations and used the two right-hand sides as the shifts | The name explains r/3, 18 and 54 but not the minus on the second r/3; doing what it says gives (r/3 + 18, r/3 + 54). Not a mistake a student plausibly makes (x is not r and neither coordinate satisfies the line).
+VAGUE | le2.interpret_coefficient seed 0 | B The total number of trees in the industrial park | read the coefficient as a count of the first quantity rather than as an amount per one of them | The mistake (taking x as a total rather than a per-hectare rate; the total is 4x) does give B, but the name calls x "the coefficient"; the coefficient is 4, which really is a count (hectares). Confusing wording.
+VAGUE | le2.interpret_coefficient seed 0 | D The total number of trees in the neighborhood | read the coefficient as a count of the second quantity rather than as an amount per one of them | Same wording problem as B; the question is about x, not a coefficient.
+
+## Giveaways: the key is findable by elimination (corrected sibling + REPLACED): 3
+le2.intercepts: G_odd on the key in 8 of 23 draws
+le2.interpret_excess_alt1: G_long on the key in 34 of 40 draws
+le2.line_from_graph: G_odd on the key in 11 of 40 draws
+
+## Implausible traps (corrected sibling + REPLACED where real; P_mag needs judgement): 5
+le2.coef_gap_mcq: P_mag in 12 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+le2.coef_gap_mcq_alt1: P_mag in 2 of 40 draws (judge: a 100x-off option may be a named place-value mistake)
+le2.context_substitute: P_count in 17 of 36 draws
+le2.context_substitute: P_mag in 1 of 36 draws (judge: a 100x-off option may be a named place-value mistake)
+le2.graph_combinations: P_count in 4 of 34 draws
+
+## Key on one letter in 70% or more of draws (corrected sibling + REPLACED): 1
+le2.coef_gap_mcq: key B in 28 of 40 draws
