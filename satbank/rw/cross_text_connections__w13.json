@@ -1,0 +1,2285 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w13",
+  "domain": "Craft and Structure",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S1_framework_critique",
+        "name": "Respond: critique of the target's framework or standard"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      },
+      {
+        "code": "S2_hidden_assumption",
+        "name": "Agree: shared methodological assumption under a dispute"
+      },
+      {
+        "code": "S3_difference",
+        "name": "Difference: how the two authors view an object, compared on one axis"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S1_alt_explanation",
+        "name": "Respond: the behavior might be explained without the target's interpretation"
+      },
+      {
+        "code": "S2_joint_inference",
+        "name": "Agree: joint inference from two compatible studies"
+      },
+      {
+        "code": "S4_relate",
+        "name": "Relationship: function of each text"
+      },
+      {
+        "code": "S1_rival_hypothesis",
+        "name": "Respond: rival hypothesis with evidence the target does not account for"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w13b1_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nOxybenzone, an ultraviolet filter found in many sunscreens, washes off swimmers and accumulates in coastal waters. In laboratory experiments, Craig Downs and colleagues exposed larvae of a reef-building coral to oxybenzone and observed deformities and mortality, with the damage intensifying under illumination. <u>Because the team also detected the chemical in seawater near reefs in Hawaii and the US Virgin Islands, they concluded that oxybenzone is a threat to efforts to conserve coral reefs.</u>\n\nText 2\n\nFew researchers dispute that oxybenzone can injure coral larvae at the concentrations used in laboratory experiments. What determines the risk to reefs, however, is how much of the chemical corals actually encounter. When Carys Mitchelmore and colleagues sampled surface seawater at 19 sites around Oahu, Hawaii, they measured less than 10 nanograms of oxybenzone per liter at most locations, hundreds of times below the concentrations that deformed larvae in Downs’s experiments.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined conclusion in Text 1?",
+      "options": [
+        "By agreeing that oxybenzone is present in seawater near Hawaiian reefs but contending that it damages coral larvae only when they are kept in darkness",
+        "By granting that oxybenzone can damage coral but doubting that corals on actual reefs are exposed to enough of the chemical to be harmed",
+        "By questioning whether the laboratory tests showed real harm to the larvae but conceding that oxybenzone reaches high levels near some Hawaiian beaches",
+        "By accepting that oxybenzone levels around Oahu are currently low but warning that they will probably rise as more swimmers visit Hawaii’s reefs"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s conclusion is that oxybenzone “is a threat to efforts to conserve coral reefs.” The author of Text 2 grants part of the basis for it: “Few researchers dispute that oxybenzone can injure coral larvae at the concentrations used in laboratory experiments.” But the author then argues that the risk depends on “how much of the chemical corals actually encounter” and reports that most sites around Oahu had levels “hundreds of times below the concentrations that deformed larvae in Downs’s experiments.” So the author would accept that the chemical can harm coral while doubting that reef corals are exposed to harmful amounts.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (light versus darkness reversed)",
+          "why_wrong": "Text 1 says the damage was intensified “under illumination,” and Text 2 never discusses light at all, so nothing suggests the author thinks the harm occurs only in darkness."
+        },
+        "C": {
+          "recipe": "D7 half right (denial where the author concedes, plus an unsupported concession)",
+          "why_wrong": "The author of Text 2 does not question the laboratory results (“Few researchers dispute” them), and Text 2 reports low levels, not high ones, at most Oahu sites."
+        },
+        "D": {
+          "recipe": "D1 add-on (a prediction neither text makes)",
+          "why_wrong": "Text 2 reports that levels are low but makes no prediction that they will rise or connect future levels to the number of swimmers."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Downs et al. 2016, Arch Environ Contam Toxicol (abstract): oxybenzone photo-toxicant, adverse effects exacerbated in light; planulae deformed, killed (LC50s), deformity EC20 6.5 ug/L in light; contamination in US Virgin Islands and Hawaii; poses a hazard to coral reef conservation",
+          "url": "https://europepmc.org/article/MED/26487337"
+        },
+        {
+          "what": "Mitchelmore et al. 2019, Sci Total Environ (abstract): 19 sites in Oahu, Hawaii; BP-3 (oxybenzone) in surface seawater below 10 ng/L at 12 of 19 sites, highest at Waikiki (10.9-136 ng/L)",
+          "url": "https://europepmc.org/article/MED/30904653"
+        }
+      ],
+      "notes": "Area: natural science (marine ecology, environmental chemistry). Concession is laboratory harm; rebuttal is field exposure. Arithmetic: Downs’s planula deformity EC20 is 6.5 ug/L = 6,500 ng/L, so 10 ng/L is about 650 times lower (“hundreds of times below” holds at the 12 of 19 sites under 10 ng/L; the passage says “at most of them” and does not claim it for Waikiki). Downs’s cultured coral cells were affected at lower levels (LC20 from 0.062 ug/L), so Text 2 compares only with the levels that “deformed larvae”. Text 2 does not attribute the concession to Mitchelmore; it is the author’s voice. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w15, claims.txt, round1/round2; all hits read): oxybenzone, benzophenone, sunscreen near coral, Downs, Mitchelmore: no item on sunscreen and corals (sunscreen hits are hippo sweat and lichen pigments).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). two-part concede/rebut options; A and D each grant a true point (presence near reefs, low Oahu levels) and fail on the second half; key paraphrases field concentrations as exposure on actual reefs"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w13b1_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nThe prelude to Richard Wagner’s opera Tristan und Isolde, composed in the late 1850s, has preoccupied musicians and theorists for more than a century and a half. A cluster of four notes sounded in its opening bars, now known as the Tristan chord, is frequently characterized as a sonority that Wagner invented. <u>On this interpretation, the chord represented a decisive break with the harmonic practice of earlier composers and inaugurated a new musical language.</u>\n\nText 2\n\nThe Tristan chord undeniably sounds startling in Wagner’s setting, and subsequent composers took notice. Yet the four notes themselves were hardly unprecedented: they appear in Beethoven’s Piano Sonata No. 18 and in compositions Chopin wrote as early as 1828, and when respelled, they form a conventional chord. What distinguishes Wagner’s chord is the unusual way it relates to the key implied by the surrounding music.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that the chord was a sound Wagner invented but arguing that Beethoven and Chopin had used similar harmonies in their own operas",
+        "By acknowledging that the chord appears in earlier piano music but insisting that Wagner borrowed it directly from works Chopin wrote in 1828",
+        "By conceding that Wagner’s harmony had little effect on later composers but maintaining that the chord relates to its key in an unusual way",
+        "By agreeing that Wagner’s passage sounds new but arguing that its novelty lies in the chord’s context rather than in the chord itself"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that the Tristan chord “represented a decisive break with the harmonic practice of earlier composers.” The author of Text 2 grants that the chord “undeniably sounds startling in Wagner’s setting” but says that “the four notes themselves were hardly unprecedented,” since they appear in works by Beethoven and Chopin. What is new, according to Text 2, is “the unusual way it relates to the key implied by the surrounding music.” So the author would agree that the passage sounds new while locating its novelty in the chord’s context, not in the chord.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (wrong concession, twisted detail)",
+          "why_wrong": "Text 2 says the notes were “hardly unprecedented,” so the author would not agree that Wagner invented the sound, and the earlier works Text 2 names are a piano sonata and compositions by Chopin, not operas."
+        },
+        "B": {
+          "recipe": "D3 twisted detail (borrowing)",
+          "why_wrong": "Text 2 says the notes appear in compositions Chopin wrote “as early as 1828” but never claims that Wagner borrowed the chord from Chopin."
+        },
+        "C": {
+          "recipe": "D2 wrong side (concession the author contradicts)",
+          "why_wrong": "Text 2 says that “subsequent composers took notice” of the chord, so the author would not concede that Wagner’s harmony had little effect on them."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "word_count": 139,
+      "sources": [
+        {
+          "what": "Tristan chord (Wikipedia): F, B, D-sharp, G-sharp; the notes could be respelled to form a common half-diminished seventh chord; what distinguishes it is its unusual relationship to the implied key of its surroundings; found in earlier works incl. Beethoven Piano Sonata No. 18 and Chopin from as early as 1828; responses and influences",
+          "url": "https://en.wikipedia.org/wiki/Tristan_chord"
+        }
+      ],
+      "notes": "Area: arts (music history). Text 1 states an unattributed common view; Text 2 is the author’s argument, every fact from the Wikipedia page (earlier occurrences in Beethoven’s Sonata No. 18 and Chopin from 1828; respelled as a common half-diminished seventh; distinguished by its relation to the implied key; later responses, e.g. the Responses and influences section). Tristan was composed 1857 to 1859. Duplicate scan (all corpora as in item 01): Tristan (hits are Tristan da Cunha and a particle collider), Wagner, half-diminished: no item on the chord or the opera.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). every option concedes then rebuts; B grants a true point (earlier piano music) and overstates borrowing; C contradicts “subsequent composers took notice”; key needs Text 2’s last two sentences together"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w13b1_03",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nSince 2012, the organization ORCID has issued researchers persistent identifiers, each a unique sixteen-character code that stays with its owner. A researcher supplies the code when submitting a manuscript, and the identifier then remains attached to the published article. In a 2016 open letter, a group of publishers committed to requiring the identifiers from authors, and by 2020 ORCID had registered its ten-millionth researcher.\n\nText 2\n\nInvestigations of scientific productivity, such as comparisons of publication rates among men and women, typically begin by compiling each researcher’s articles from bibliographic databases, a procedure that is surprisingly error-prone. Many authors share identical names, while others publish under several variants of their own: surnames may change after marriage, name order differs across cultures, and first names may be spelled out or abbreviated. As a result, articles are attributed to the wrong person or split among several.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely respond to the difficulty described in Text 2?",
+      "options": [
+        "By pointing out that an established system gives each researcher a code that links articles to that person however the name appears",
+        "By conceding that the identifiers cannot help in cases where researchers change their surnames partway through their working careers",
+        "By suggesting that the errors could be avoided if studies counted only articles from the publishers that signed the 2016 letter",
+        "By recommending that researchers who share a name agree on distinct spellings to use in all of their published articles"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 2 describes a difficulty: because authors share names or publish under “several variants of their own,” articles “are attributed to the wrong person or split among several.” Text 1 describes ORCID identifiers, each “a unique sixteen-character code that stays with its owner” and “remains attached to the published article.” Since the code belongs to the person rather than to the name, the author of Text 1 would most likely point out that this system can link articles to the right researcher however the name is written.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 wrong side (reverses what Text 1 says the code does)",
+          "why_wrong": "Text 1 says each code “stays with its owner,” so a change of surname would not break the link; the author would not concede that the identifiers fail in that case."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (the 2016 letter)",
+          "why_wrong": "Text 1 mentions the publishers’ 2016 letter only to show how widely the identifiers were adopted; it never suggests limiting studies to those publishers’ articles, and doing so would not separate authors who share a name."
+        },
+        "D": {
+          "recipe": "D1 add-on (a remedy neither text offers)",
+          "why_wrong": "Text 1 offers identifiers, not an agreement among researchers about how to spell their names; nothing in Text 1 recommends such coordination."
+        }
+      },
+      "models": [
+        "3.7",
+        "3.6",
+        "2.11"
+      ],
+      "word_count": 141,
+      "sources": [
+        {
+          "what": "ORCID (Wikipedia): introduced 16 October 2012; nonproprietary persistent identifier, 16 characters, to uniquely identify authors; addresses the problem that personal names are not unique, can change (such as with marriage), have cultural differences in name order, inconsistent first-name abbreviations; 2016 open letter, publishers committed to requiring ORCID iDs; ten-millionth registration 20 November 2020",
+          "url": "https://en.wikipedia.org/wiki/ORCID"
+        }
+      ],
+      "notes": "Area: social science (information science, research evaluation). Built like 3.7: Text 1 (the speaker) describes a practice, Text 2 a problem in studies of scientific output, and neither text names the other. The name problem in Text 2 is taken from the ORCID page’s own list (names not unique, change with marriage, name order, abbreviations); the gender-comparison example is a generic illustration of such studies, attached to no named study. Option B is a plausible-sounding concession the text rules out. Duplicate scan (all corpora as in item 01): ORCID (hits are only source notes such as “author names from ORCID”), name ambiguity, disambiguation, share a name, name changes: no item on author identification or name ambiguity.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). solution item: distractors offer other plausible remedies (2016 publishers, agreed spellings) or a false concession (surname changes, which Text 2 lists as a problem ORCID solves); key needs the link from a persistent code to name variants, which Text 1 never states; near the easy edge of 6"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w13b1_04",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn many low-income countries, primary school classrooms have few textbooks, and pupils frequently share a single copy among several classmates. Earlier research had found that schools with more textbooks tended to record higher test scores. Many education officials therefore concluded that distributing textbooks is among the most effective strategies for raising pupils’ achievement, reasoning that a book in every pupil’s hands allows an entire class to work through the curriculum.\n\nText 2\n\nEconomists Paul Glewwe, Michael Kremer, and Sylvie Moulin evaluated this reasoning in rural Kenya by providing textbooks to randomly selected schools. Average test scores did not increase. Pupils with the highest scores before the program did improve, but most others did not, probably because the textbooks were written in English, for most pupils a third language, and many pupils were unable to use them effectively.",
+      "stem": "Based on the texts, how would Glewwe, Kremer, and Moulin (Text 2) most likely respond to the officials’ conclusion in Text 1?",
+      "options": [
+        "By rejecting the idea that textbooks can help any pupils, since even those who had scored highest before the program gained little from them",
+        "By accepting that pupils had too few books but arguing that the program’s books were probably not written for pupils as young as the ones who received them",
+        "By pointing out that the books did not raise most pupils’ scores, likely because many pupils lacked the command of English needed to use them",
+        "By questioning whether test scores are a fair measure of what pupils learn from textbooks written in a language other than their first"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The officials in Text 1 concluded that “distributing textbooks is among the most effective strategies for raising pupils’ achievement.” When Glewwe, Kremer, and Moulin tested this in Kenya, “Average test scores did not increase”; only the pupils “with the highest scores before the program” improved, probably because the books were in English and “many pupils were unable to use them effectively.” The researchers would therefore respond that the books did not raise most pupils’ scores probably because many pupils lacked the English needed to use them.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement (reverses the top pupils’ result)",
+          "why_wrong": "Text 2 says the pupils with the highest scores “did improve,” so the researchers would not claim that textbooks help no pupils."
+        },
+        "B": {
+          "recipe": "D6 right verdict, wrong reason (age instead of language)",
+          "why_wrong": "Text 2 explains the weak results by the books’ language, English, not by the books being written for older pupils; age is never mentioned."
+        },
+        "D": {
+          "recipe": "D8 wrong target (the measure rather than the conclusion)",
+          "why_wrong": "The researchers themselves judged the program by test scores and never question that measure; their point concerns whether the books raised scores, not whether scores are fair."
+        }
+      },
+      "models": [
+        "3.5",
+        "3.3"
+      ],
+      "word_count": 135,
+      "sources": [
+        {
+          "what": "Glewwe, Kremer, Moulin 2009, AEJ: Applied Economics 1(1), Many Children Left Behind? Textbooks and Test Scores in Kenya (abstract): randomized evaluation in rural Kenya, contrary to previous literature providing textbooks did not raise average test scores; increased scores of the best students (high pretest scores), little effect on others; textbooks in English, most students’ third language, many could not use them effectively",
+          "url": "https://www.aeaweb.org/articles?id=10.1257/app.1.1.112"
+        }
+      ],
+      "notes": "Area: social science (development economics, education). Text 1 states the prior view the abstract calls “the previous literature” (schools with more textbooks scoring higher, the basis for officials’ faith in textbooks), unattributed. Text 2 keeps the abstract’s hedge on the cause (“likely because”). The key paraphrases “could not use them effectively” as lacking the English to use them. Duplicate scan (all corpora as in item 01): Glewwe, Kremer (other Kremer items are school uniforms, deworming, fertilizer timing, all different studies), textbook near Kenya, providing textbooks: no item on this study or on textbook provision.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "key C kept Text 2’s hedge: “because using them required a command of English” (stated as fact, where Text 2 and the abstract say “probably”/“likely”) became “likely because many pupils lacked the command of English needed to use them”; explanation updated"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). A overstates the top-pupil result, B gives the right verdict with a wrong cause, D shifts to the measure; key links the null average result to the language barrier in two steps"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.hard.w13b1_05",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn his influential 1945 report Science, the Endless Frontier, engineer Vannevar Bush urged the US government to fund basic research, work aimed at understanding nature rather than at solving practical problems. Bush treated basic and applied science as distinct pursuits, in which discoveries made by researchers seeking understanding would later be turned into useful technologies by others, and that picture shaped the postwar relationship between the federal government and American scientists.\n\nText 2\n\nIn his 1997 book Pasteur’s Quadrant, political scientist Donald Stokes held up the work of Louis Pasteur, whose studies of microbes were at once fundamental and inspired by practical needs, and argued that such use-inspired basic research forms a category of its own. Physicists who examined the quantum effects that appeared as transistors and other semiconductor devices were made ever smaller, for instance, were pursuing deep questions that the progress of technology itself had raised.",
+      "stem": "Based on the texts, how would Stokes (Text 2) most likely respond to the view of research presented in Text 1?",
+      "options": [
+        "By conceding that basic research leads to useful technologies but arguing that the government should fund applied research in its place",
+        "By disputing the assumption that research driven by curiosity about nature and research meant to be useful are separate undertakings",
+        "By claiming that Pasteur’s studies of microbes show that the most valuable discoveries come from research pursued with no practical aim",
+        "By questioning whether the government’s funding of science after World War II resulted in any technologies of practical value"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that Bush “treated basic and applied science as distinct pursuits,” with research aimed at understanding set apart from work on practical problems. Stokes, in Text 2, points to Pasteur’s studies, which were “at once fundamental and inspired by practical needs,” and argues that “such use-inspired basic research forms a category of its own.” Stokes would therefore dispute the assumption behind Bush’s picture: that seeking understanding and seeking usefulness belong to separate kinds of research.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (plausible concession, unsupported recommendation)",
+          "why_wrong": "Text 2 never recommends funding applied research instead of basic research; Stokes’s point is that the two aims can be combined, not that one should replace the other."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (Pasteur used for the opposite point)",
+          "why_wrong": "Text 2 presents Pasteur’s studies as “inspired by practical needs,” so Stokes uses them to show research with a practical aim, not research with none."
+        },
+        "D": {
+          "recipe": "D1 add-on (a question neither text raises)",
+          "why_wrong": "Neither text questions whether postwar funding produced useful technologies; Stokes’s argument concerns how research is classified, not the results of that funding."
+        }
+      },
+      "models": [
+        "3.14",
+        "1.7"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Brookings Institution Press, Pasteur’s Quadrant: Basic Science and Technological Innovation (Donald E. Stokes, 1997), description: Bush’s report Science, the Endless Frontier asserted a dichotomy between basic and applied science, at the core of the postwar compact between government and science; Stokes challenges Bush’s view; Pasteur’s fundamental yet use-inspired studies; quantum-effects physicists probing phenomena revealed by the miniaturization of semiconductors from the transistor’s discovery; use-inspired basic research; Stokes a professor of politics and public affairs at Princeton",
+          "url": "https://www.brookings.edu/books/pasteurs-quadrant/"
+        }
+      ],
+      "notes": "Area: social science (science policy, history of science). Text 1’s description of Bush’s view follows the publisher’s summary (“asserted a dichotomy between basic and applied science”; the view at the core of the postwar compact). A by-the-way detail, “engineer” for Bush, is his well-known profession. A rejected decoy (“useful technologies come only after discoveries”) was dropped before writing because Stokes’s semiconductor example could support it. Duplicate scan (all corpora as in item 01): Pasteur (hits are Pasteurella, the Pasteur Institute and germ theory, not the quadrant), Stokes (other Stokes people), Vannevar, Endless Frontier, basic versus applied research: none on this subject.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "Text 2 said Stokes “argued that such use-inspired basic research is common”; the Brookings page never says common, so it now says he argued it “forms a category of its own” (the page: Stokes challenges Bush’s dichotomy with use-inspired basic research); explanation requoted"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). framework critique: key names Bush’s unstated assumption; A and C misuse true details (Pasteur, funding), D questions results neither text doubts"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.hard.w13b1_06",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nBetween California and Hawaii, converging ocean currents concentrate floating plastic into an expansive region known as the Great Pacific Garbage Patch. The patch is frequently depicted as a soup of tiny fragments, the degraded remains of bottles, bags, and packaging that people discarded on land and that rivers and storms transported to sea. <u>On this view, reducing the consumer waste that escapes from land is the way to prevent the patch from expanding.</u>\n\nText 2\n\nCombining measurements from multiple vessels and aircraft, Laurent Lebreton and colleagues estimated that the patch contains at least 79,000 tonnes of plastic. Microplastics, fragments smaller than five millimeters, constituted 94 percent of the estimated pieces but only 8 percent of the total mass. More than three-quarters of the mass consisted of debris larger than five centimeters, and at least 46 percent consisted of fishing nets.",
+      "stem": "Based on the texts, how would Lebreton and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that the claim is sound, since fragments smaller than five millimeters make up nearly all of the pieces floating in the patch",
+        "By arguing that reducing consumer waste would do nothing to slow the patch’s growth, since nearly all of its plastic comes from fishing",
+        "By questioning whether the patch is still growing, given that earlier surveys had reported much more plastic in it than the team found",
+        "By suggesting that the claim overlooks a source that accounts for a large share of the patch’s mass but does not come from land"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim treats consumer waste “that escapes from land” as the thing to cut. Lebreton and colleagues found that small fragments, though “94 percent of the estimated pieces,” were “only 8 percent of the total mass,” and that “at least 46 percent” of the mass “consisted of fishing nets,” gear used at sea rather than waste carried from land. The team would therefore say that the claim overlooks a major source of the patch’s plastic.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (count of pieces read as the whole story)",
+          "why_wrong": "Small fragments are 94 percent of the pieces but “only 8 percent of the total mass”; the team’s figures show that the claim leaves out the fishing nets that make up much of the mass, so the team would not call the claim sound."
+        },
+        "B": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 says fishing nets make up “at least 46 percent” of the mass, not nearly all of the plastic, so the team would not say that reducing consumer waste would do nothing."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (the comparison with earlier estimates reversed)",
+          "why_wrong": "Text 2 gives no earlier figures and no reason to doubt that the patch is growing; it simply estimates that the patch contains “at least 79,000 tonnes of plastic.” (The study in fact found more plastic than earlier reports.)"
+        }
+      },
+      "models": [
+        "3.8",
+        "1.15"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Lebreton et al. 2018, Sci Rep 8:4666, Evidence that the Great Pacific Garbage Patch is rapidly accumulating plastic (abstract): GPGP between California and Hawaii; multi-vessel and aircraft surveys; at least 79 thousand tonnes in 1.6 million km2; four to sixteen times higher than previously reported; over three-quarters of mass carried by debris larger than 5 cm; at least 46% fishing nets; microplastics 8% of total mass but 94% of the estimated 1.8 trillion pieces; increasing exponentially",
+          "url": "https://europepmc.org/article/MED/29568057"
+        }
+      ],
+      "notes": "Area: natural science (oceanography, pollution). Text 1 is an unattributed popular picture (the abstract explains its higher estimate by better counting of larger debris, i.e. earlier work centred on small pieces). The key needs two steps: nets are a large share of the mass, and nets are lost at sea, not carried from land. The key is hedged and does not say consumer waste is unimportant (option B overstates). Microplastics are under 5 mm (the standard definition). Duplicate scan (all corpora as in item 01): garbage patch, Great Pacific, Lebreton, ghost nets (one Transitions item, w3b2_07, is about ghost nets entangling animals and shedding microplastics, a different premise: the source and mass make-up of the Pacific accumulation zone is not used), fishing nets: no item on the patch.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). B is the strong trap (fishing nets overstated to “nearly all”), A uses the true 94 percent of pieces against the mass figure; key requires reading mass, not count, and inferring fishing nets are not land waste"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_hidden_assumption.hard.w13b1_07",
+      "template": "S2_hidden_assumption",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn Homer’s Odyssey, Odysseus describes his home island, Ithaca, as lying farthest out toward the sunset, with its neighboring islands toward the dawn, a description that the modern island of Ithaki, situated east of its large neighbor Kefalonia, seems to contradict. In a 2005 book, Robert Bittlestone, collaborating with classicist James Diggle and geologist John Underhill, argued that the poem’s Ithaca was instead Paliki, the westernmost peninsula of Kefalonia, which they proposed had once been a separate island.\n\nText 2\n\nScholars who place Homer’s Ithaca on Ithaki emphasize other passages of the poem. Odysseus also calls Ithaca rugged and mentions its high, forested mountain, and his son Telemachus remarks that the island is better suited to goats than to horses, descriptions that correspond well to mountainous Ithaki. Moreover, geologists have found little evidence for the hypothesis that a channel once separated Paliki from the rest of Kefalonia.",
+      "stem": "Based on the texts, both Bittlestone’s team (Text 1) and the scholars in Text 2 would most likely agree with which statement?",
+      "options": [
+        "Descriptions of Ithaca in the Odyssey can serve as evidence about which real place Homer had in mind.",
+        "Paliki was separated from the rest of Kefalonia by a channel during the period that the Odyssey describes.",
+        "Homer’s description of Ithaca as rugged rules out the possibility that the island was part of Kefalonia.",
+        "The modern island of Ithaki was known by a different name when the Odyssey was first composed."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The two sides disagree about where Homer’s Ithaca was, but each argues by matching the poem to real geography. Bittlestone’s team notes that the Odyssey places Ithaca “farthest out toward the sunset” and concludes that this fits Paliki rather than Ithaki, “situated east of” Kefalonia. The scholars in Text 2 point to the poem’s “high, forested mountain” and goat country and say these “correspond well to mountainous Ithaki.” Both, then, assume that the poem’s descriptions of Ithaca can help identify a real place.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one text only (Text 1’s proposal stated as fact)",
+          "why_wrong": "Only Bittlestone’s team proposes that Paliki was once a separate island; the scholars in Text 2 say geologists have found “little evidence” for such a channel."
+        },
+        "C": {
+          "recipe": "D4 one text only (Text 2’s side, overstated)",
+          "why_wrong": "Bittlestone’s team places Ithaca on Kefalonia’s Paliki peninsula, so they would not agree that Homer’s description rules this out; Text 2 itself says only that the description fits Ithaki well."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text discusses what Ithaki was called when the Odyssey was composed."
+        }
+      },
+      "models": [
+        "3.1"
+      ],
+      "word_count": 145,
+      "sources": [
+        {
+          "what": "Homer’s Ithaca (Wikipedia): location of Odysseus’s island a matter for debate; modern Ithaca traditionally accepted; Robert Bittlestone, James Diggle and John Underhill believe Paliki is the location, previously held that Strabo’s channel separated it from the rest of Cephalonia (Odysseus Unbound, Cambridge 2005), since recanted that part; theory not generally accepted on grounds of geology, archaeology and philology",
+          "url": "https://en.wikipedia.org/wiki/Homer%27s_Ithaca"
+        },
+        {
+          "what": "Homer, The Odyssey, Samuel Butler translation (Project Gutenberg): Book IX, Ithaca has a high mountain Neritum covered with forests; lies highest up in the sea towards the sunset, the others away from it towards dawn; a rugged island. Book IV, Telemachus: the country is more fit for goats than horses",
+          "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt"
+        }
+      ],
+      "notes": "Area: literature and history (Homeric geography). Hidden assumption, as in 3.1: both sides rest their identification on the poem’s geography (direction and landscape), the premise neither states. Text 1 keeps Bittlestone’s channel as a proposal (the team has since recanted it); Text 2’s geology sentence follows the page (“not generally accepted on grounds of geology”). Facts outside the pages: Ithaki lies northeast of Kefalonia and is mountainous (map facts). Not an authorship-by-style dispute (the w7 Arden of Faversham swap). Duplicate scan (all corpora as in item 01): Ithaca (hits are Ithaca NY currency and the Ithaca inscription network), Ithaki, Paliki, Kefalonia/Cephalonia, Bittlestone, Odysseus (one Inferences item uses an Odyssey eclipse line, a different premise): no item on Ithaca’s location.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "key A said both sides use details of Ithaca’s “landscape and position”, but Bittlestone’s team argues from position only and the Text 2 scholars from landscape only; now “Descriptions of Ithaca in the Odyssey can serve as evidence about which real place Homer had in mind” (no longer the longest option)"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). hidden assumption: B and C each take one side as given; key is the method both use, never stated in either text"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S3_difference.hard.w13b1_08",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 1919, British astronomers photographed stars close to the Sun during a total eclipse to test Albert Einstein’s prediction that the Sun’s gravity bends starlight. At Sobral, Brazil, plates from the expedition’s main telescope gave a deflection closer to the Newtonian prediction, but the leaders set them aside, citing blurred images, and announced that Einstein had been proved right. Given how much rode on the outcome, that decision invites the suspicion that the leaders discarded data they did not want.\n\nText 2\n\nHistorian Daniel Kennefick has defended the 1919 expedition’s handling of its Sobral photographs. The main telescope’s images were genuinely blurred, he notes, whereas a smaller telescope at Sobral produced the expedition’s sharpest images, which indicated a deflection slightly above Einstein’s prediction. Moreover, when plates from both Sobral instruments were remeasured in 1979 with a modern machine, the results supported the conclusions the expedition had announced.",
+      "stem": "Which choice best describes a difference in how the author of Text 1 and Kennefick (Text 2) view the 1919 expedition’s exclusion of the main-telescope plates from Sobral?",
+      "options": [
+        "The author of Text 1 believes that the plates were too blurred to be measured, whereas Kennefick believes that the 1979 remeasurement showed them to be sharp.",
+        "The author of Text 1 doubts that the Sun’s gravity bends starlight at all, whereas Kennefick accepts Einstein’s prediction of how much starlight is bent.",
+        "The author of Text 1 suspects that the plates were excluded because of the value they gave, whereas Kennefick holds that the quality of their images justified excluding them.",
+        "The author of Text 1 thinks the leaders should have announced the Newtonian value instead, whereas Kennefick considers the smaller telescope’s images unreliable as well."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The author of Text 1 notes that the excluded plates “gave a deflection closer to the Newtonian prediction” and says the decision “invites the suspicion that the leaders discarded data they did not want.” Kennefick, by contrast, argues that the main telescope’s images “were genuinely blurred,” while the smaller telescope gave the “sharpest images,” and that a 1979 remeasurement “supported the conclusions the expedition had announced.” So the author of Text 1 suspects the plates were excluded for the result they gave, whereas Kennefick thinks their poor quality justified excluding them.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (blurring and the 1979 remeasurement reassigned)",
+          "why_wrong": "Text 1 says the leaders cited blurred images but suspects that excuse; it never says the plates could not be measured. Kennefick says the images “were genuinely blurred,” and the 1979 remeasurement supported the announced conclusions rather than showing the plates were sharp."
+        },
+        "B": {
+          "recipe": "D8 wrong dimension (the physics rather than the handling of data)",
+          "why_wrong": "Text 1 questions the leaders’ handling of the plates, not whether starlight is deflected; it reports that the main telescope itself measured a deflection."
+        },
+        "D": {
+          "recipe": "D7 half right (first half plausible, second half reversed)",
+          "why_wrong": "Text 1 never says what the leaders should have announced, and Kennefick calls the smaller telescope’s images “the expedition’s sharpest,” so he does not consider them unreliable."
+        }
+      },
+      "models": [
+        "3.10"
+      ],
+      "word_count": 145,
+      "sources": [
+        {
+          "what": "Eddington experiment (Wikipedia): Dyson and Eddington 1919 expeditions to Principe and Sobral; Sobral main telescope had blurred images, discarded, its estimated deflections closer to the Newtonian-based prediction; the smaller one had the clearest images and an estimated deflection slightly above the Einsteinian prediction; later allegations of bias (Earman and Glymour 1980; Collins and Pinch); a 1979 reanalysis of the plates from the two Sobral instruments with a modern plate-measuring machine supports Eddington’s results; Kennefick",
+          "url": "https://en.wikipedia.org/wiki/Eddington_experiment"
+        },
+        {
+          "what": "Kennefick 2007, arXiv:0709.0685, Not Only Because of Theory: Dyson, Eddington and the Competing Myths of the 1919 Eclipse Expedition (abstract): increasingly alleged that the data analysis was biased in favor of Einstein, data favoring the Newtonian prediction thrown out on dubious grounds; argues the organizers had good grounds for acting as they did; draws attention to a modern re-analysis of the most important plates that strongly supports this thesis",
+          "url": "https://arxiv.org/abs/0709.0685"
+        }
+      ],
+      "notes": "Area: history of science (astronomy). Like 3.10, the authors differ on the same object (the exclusion) for different reasons. Text 1 is the author’s own suspicion, in the spirit of the bias allegations the sources report, and attributes it to no named scholar; it says the decision “invites the suspicion” rather than asserting fraud. Text 2 follows the Wikipedia account and Kennefick’s abstract (“good grounds”); the 1979 remeasurement is on the Wikipedia page. Wrong options: A misassigns the blurring and the remeasurement, B moves to a different axis, D is wrong in both halves on close reading. Duplicate scan (all corpora as in item 01): Eddington, Sobral, Kennefick, 1919 eclipse, light bending, Principe: no item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). difference item: A and D misassign true details (blur, 1979 remeasurement, smaller telescope), B overreaches; key contrasts motive vs image quality in paraphrase"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w13b1_09",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nEusociality, the most complex form of animal social organization, combines three features: overlapping generations, cooperative care of offspring, and a reproductive division of labor in which only a few members of a colony breed. <u>Many biologists have held that eusociality is limited to land animals: social insects such as ants, bees, and termites, and a few species of African mole-rats.</u>\n\nText 2\n\nIn 1996, marine biologist J. Emmett Duffy described the social organization of Synalpheus regalis, a snapping shrimp that inhabits sponges on coral reefs. A single sponge can house a colony of more than 300 shrimp, yet each colony contains only one breeding female; juveniles remain in the sponge where they were born, and larger colony members, most of which apparently never reproduce, defend the colony against intruders.",
+      "stem": "Based on the texts, how would Duffy (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By noting that snapping shrimp live inside sponges much as termites and mole-rats live in protected nests built on land",
+        "By arguing that eusociality is more widespread among animals in the ocean than among insects and mole-rats",
+        "By agreeing that shrimp colonies likely lack the division of labor in breeding that is found among ants and bees",
+        "By pointing out that an animal living in the ocean also appears to form colonies with the features of eusociality"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that eusociality “is limited to land animals.” Duffy describes a marine shrimp whose colonies show the features Text 1 lists: “only one breeding female” among hundreds of shrimp, young that “remain in the sponge where they were born,” and nonbreeding members that defend the colony. Duffy would therefore respond that an ocean animal also seems to be eusocial.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 add-on (a comparison neither text makes)",
+          "why_wrong": "Text 2 never compares the shrimps’ sponges with termite or mole-rat nests, and such a comparison would not answer the claim that eusociality is limited to land animals."
+        },
+        "B": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 describes a single shrimp species; nothing suggests eusociality is more widespread in the ocean than among insects."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 says each colony has “only one breeding female” while most members “apparently never reproduce,” which is exactly the division of labor in breeding that Text 1 describes."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10"
+      ],
+      "word_count": 127,
+      "sources": [
+        {
+          "what": "Duffy 1996, Nature 381:512-514, Eusociality in a coral-reef shrimp (abstract): eusociality = overlapping generations, reproductive division of labour, cooperative care of young; so far recognized only among social insects and African mole-rats; sponge-dwelling shrimp Synalpheus regalis colonies may have >300 individuals but only one reproductive female; juveniles remain in the natal sponge; larger colony members, most of whom apparently never breed, defended the colony against intruders",
+          "url": "https://www.nature.com/articles/381512a0"
+        }
+      ],
+      "notes": "Area: natural science (marine biology, animal behavior). Counterexample to an “only” claim (2.4, 2.10 pattern). Text 1 hedges the claim as a view many biologists held, which the abstract supports (“recognized only among social insects and the African mole-rats”). The key hedges (“appears to”) as Duffy’s “apparently” does. Duplicate scan (all corpora as in item 01): Synalpheus, sponge-dwelling, eusocial shrimp, eusocial (other hits: soldier castes, wasp tasks, ant pathogens, mole-rats; one FSS item on a different snapping shrimp’s eyes): no item on eusocial shrimp.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w13b1_10",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nMany migratory birds undertake their first long journey in the company of experienced adults; young cranes, for example, migrate alongside their parents and apparently learn the route along the way. <u>It seems clear that a young bird requires guidance from older members of its own species to reach its species’ wintering grounds during its first migration.</u>\n\nText 2\n\nThe common cuckoo deposits its eggs in nests built by other species, so its chicks are raised by foster parents and never encounter their own. Mercedes Vega and colleagues attached satellite transmitters to juvenile cuckoos in Finland. The young birds departed later than adult cuckoos and followed a different route, yet one tracked juvenile traveled all the way to northwestern Angola, where adult cuckoos from northern Europe regularly spend the winter.",
+      "stem": "Based on the texts, how would Vega and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By pointing out that young cuckoos can apparently find their wintering grounds without being guided by adult cuckoos",
+        "By arguing that young cuckoos learn their route by following adults of the species that raised them",
+        "By agreeing that young cuckoos depend on adults, since the juveniles left Finland later than the adults did",
+        "By claiming that young cuckoos follow the same route as adult cuckoos but complete the journey more quickly"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that a young bird “requires guidance from older members of its own species” on its first migration. Young cuckoos are raised by other species and “never encounter their own” parents, and the tagged juveniles “followed a different route” from adults; yet one reached northwestern Angola, “where adult cuckoos from northern Europe regularly spend the winter.” Vega and colleagues would therefore say that young cuckoos can apparently reach their wintering grounds without guidance from adult cuckoos.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 add-on (an unsupported mechanism)",
+          "why_wrong": "Text 2 never says the young cuckoos follow their foster species; it says only that they followed a route different from adult cuckoos’."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Leaving later than adults shows that the juveniles did not travel with adults, so this detail undercuts, rather than supports, the idea that they depend on adults."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the juveniles “followed a different route” from adult cuckoos, and it says nothing about how quickly they completed the journey."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10"
+      ],
+      "word_count": 127,
+      "sources": [
+        {
+          "what": "Vega, Willemoes, Thomson et al. 2016, PLoS ONE 11(12): e0168940, First-Time Migration in Juvenile Common Cuckoos Documented by Satellite Tracking (abstract): obligate parasite, juveniles thought to reach African wintering grounds without guidance from experienced conspecifics; satellite tracking of juveniles from Finland; initiated later than adults, directed southwest vs adults southeast; a single tag transmitted until arrival in Northwest Angola where northern adult cuckoos regularly winter; juveniles able to reach proper wintering grounds independently, guided by innate migration programme",
+          "url": "https://europepmc.org/article/MED/28005960"
+        }
+      ],
+      "notes": "Area: natural science (ornithology, animal migration). Counterexample to a “requires” claim (2.10 pattern: “It seems clear that ... requires”). Text 1’s crane clause is general background, hedged (“apparently learn”); it is not the item’s premise. Text 2 keeps that only one tag reached Angola, and the key hedges (“apparently”). Duplicate scan (all corpora as in item 01): cuckoo near migrate (no hits; cuckoo items are about egg mimicry, nest choice and chick secretions), Vega, Willemoes, satellite-tracked juveniles, first migration: no item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w13b1_11",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nShoppers who want to reduce the climate impact of their diets are frequently advised to buy food grown close to home. The reasoning seems straightforward: food shipped across oceans or trucked across continents consumes fuel along the way. <u>Buying local, on this view, is among the most effective changes a person can make to cut the greenhouse gas emissions associated with a diet.</u>\n\nText 2\n\nIn 2018, Joseph Poore and Thomas Nemecek published an analysis of data from roughly 38,000 farms in 119 countries, estimating the greenhouse gas emissions generated at each stage of producing a food. For most foods, land use and farm processes accounted for more than 80 percent of total emissions, while transport accounted for less than 10 percent. For beef from beef herds, transport accounted for only about 0.5 percent.",
+      "stem": "Based on the texts, how would Poore and Nemecek (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that buying local is highly effective, since transport likely produces most of the emissions associated with beef",
+        "By arguing that shipping food across oceans generates fewer emissions than trucking the same food across continents",
+        "By suggesting that buying local probably cuts emissions only slightly, since transport is a small part of most foods’ totals",
+        "By questioning whether data gathered from farms in 119 countries can reveal where any individual shopper’s food was actually grown"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim calls buying local “among the most effective changes a person can make” to cut food’s emissions. Poore and Nemecek’s data show that for most foods “transport accounted for less than 10 percent” of emissions, and for beef “only about 0.5 percent.” Buying local can only reduce the transport share, so the researchers would most likely say that it cuts emissions only slightly.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side (beef figure reversed)",
+          "why_wrong": "Text 2 says transport is “only about 0.5 percent” of beef’s emissions, so the data contradict the idea that transport produces most of them."
+        },
+        "B": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Text 2 does not compare shipping with trucking; it gives only the share of emissions from transport as a whole."
+        },
+        "D": {
+          "recipe": "D8 wrong target",
+          "why_wrong": "The researchers’ point concerns how small the transport share is, not whether their data can trace a shopper’s food; nothing in Text 2 raises that question."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9",
+        "1.10"
+      ],
+      "word_count": 132,
+      "sources": [
+        {
+          "what": "Our World in Data, Hannah Ritchie 2020, You want to reduce the carbon footprint of your food? Focus on what you eat, not whether your food is local: data from Poore and Nemecek (2018, Science), more than 38,000 commercial farms in 119 countries; land use and farm-stage emissions more than 80% of the footprint for most foods; transport less than 10% for most foods, 0.5% for beef from beef herds; eating local only slightly reduces emissions",
+          "url": "https://ourworldindata.org/food-choice-vs-eating-local"
+        }
+      ],
+      "notes": "Area: social and natural science (food systems, climate). Limit degree (2.8 pattern): buying local may help, but only a little. Figures are as Our World in Data reports them from the Poore and Nemecek data (“more than 38,000” written as “roughly 38,000”). Text 1 is the unattributed popular advice the page addresses. Duplicate scan (all corpora as in item 01): Nemecek, Poore with food, food miles, local food, transport share of emissions, eat local: no item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w13b1_12",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nOn August 15, 1977, the Big Ear radio telescope in Ohio recorded a powerful, narrowband signal that appeared to come from the constellation Sagittarius, and astronomer Jerry Ehman later wrote “Wow!” beside it on a printout. The signal’s frequency was close to 1,420 megahertz, the frequency naturally emitted by hydrogen. Some scientists have speculated that the signal may have been an extraterrestrial transmission, since physicists had proposed in 1959 that other civilizations might broadcast at that frequency.\n\nText 2\n\nNo subsequent search has ever detected the Wow! signal again. In 2024, Abel Méndez and colleagues proposed a natural explanation: clouds of cold hydrogen gas in space emit faintly at the hydrogen frequency, and a burst of radiation from a star could have made one such cloud brighten suddenly for a short time. Because events of that kind are rare, the explanation is also consistent with the signal’s failure to recur.",
+      "stem": "Based on the texts, the scientists mentioned in Text 1 and Méndez and colleagues (Text 2) would most likely agree with which statement about the Wow! signal?",
+      "options": [
+        "It was most likely produced by a natural event in space rather than by a transmitter.",
+        "Its closeness to hydrogen’s frequency is relevant to explaining where it came from.",
+        "It was probably a reflection from a piece of debris orbiting Earth.",
+        "It has since been detected again by telescopes that are more sensitive than Big Ear."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The two sides disagree about the source of the signal, but both build their explanations on its frequency. The scientists in Text 1 point out that the signal was close to “the frequency naturally emitted by hydrogen,” the frequency at which physicists thought other civilizations “might broadcast.” Méndez and colleagues explain it by clouds of hydrogen that “emit faintly at the hydrogen frequency.” Both would therefore agree that the signal’s closeness to hydrogen’s frequency matters in explaining its origin.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Only Méndez and colleagues propose a natural explanation; the scientists in Text 1 suggest the signal “may have been an extraterrestrial transmission.”"
+        },
+        "C": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text mentions debris orbiting Earth; both treat the signal as coming from space."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (contradicted by Text 2)",
+          "why_wrong": "Text 2 says no search “has ever detected the Wow! signal again.”"
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3"
+      ],
+      "word_count": 148,
+      "sources": [
+        {
+          "what": "Wow! signal (Wikipedia): strong narrowband radio signal detected August 15, 1977, by Ohio State University’s Big Ear telescope, direction of Sagittarius; Jerry R. Ehman wrote Wow! on the printout; frequency near 1420 MHz, the hydrogen line; Morrison and Cocconi 1959 proposed civilizations might use 1420 MHz; some researchers suggested an extraterrestrial transmission; never recurred; August 2024 preprint by the Planetary Habitability Laboratory (Mendez, Ortiz Ceballos, Zuluaga, arXiv:2408.08513): likely a rare astrophysical event in which stellar emissions energizing a cold hydrogen cloud caused it to surge in brightness",
+          "url": "https://en.wikipedia.org/wiki/Wow!_signal"
+        }
+      ],
+      "notes": "Area: natural science (radio astronomy). Shared premise beneath a disagreement over the source (2.1 pattern, named parties in the stem). Text 2 states the 2024 explanation as a proposal, as the page does (a preprint, “likely caused”); the last sentence is the author’s inference that rarity fits the failure to recur, not a claim attributed to the team. The year 2024 is later than most official items; kept because it is the explanation’s date. Duplicate scan (all corpora as in item 01): Wow signal, Big Ear, Ehman, 1420 megahertz, hydrogen line, SETI: no item on this signal.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "notes": "Méndez et al. is an arXiv preprint (2408.08513, submitted to ApJ, no journal reference yet); the passage only says they “proposed” the explanation, which the preprint supports (cold HI cloud brightened by a transient source such as a magnetar flare; a rare event). Kept."
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w13b1_13",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn 1571 the Mughal emperor Akbar founded a new capital, Fatehpur Sikri, near Agra in northern India, and constructed palaces, courtyards, and an immense congregational mosque there. Within fifteen years the court had departed, and by 1610 the city was entirely abandoned. The explanation most often given is that its water supply failed, leaving the city unable to sustain the population of an imperial capital.\n\nText 2\n\nAkbar departed Fatehpur Sikri in 1585 to lead a military campaign in Punjab, in the northwestern part of his empire, and the city never resumed its function as his capital. Some historians suspect that water shortages mattered less than the emperor’s own priorities: the city had been constructed entirely at his initiative, and once his attention turned elsewhere, it had little reason to remain the seat of government.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement about Fatehpur Sikri?",
+      "options": [
+        "Its water supply was inadequate for the population it had been built to hold.",
+        "Its buildings were designed to resemble those of the older city of Agra nearby.",
+        "Akbar founded it in order to prepare for his military campaign in Punjab.",
+        "It served as the capital of Akbar’s empire for only a relatively short time."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The texts disagree about why Fatehpur Sikri lost its role: Text 1 gives the usual explanation that “its water supply failed,” while Text 2 suggests that “the emperor’s own priorities” mattered more. Both, however, show that the city was a capital only briefly. Text 1 says that “Within fifteen years the court had departed,” and Text 2 says that after Akbar left in 1585, “the city never resumed its function as his capital.”",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Text 1 reports the water-failure explanation, but Text 2 suggests that “water shortages mattered less” than Akbar’s priorities, so its author would not simply agree."
+        },
+        "B": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text compares the city’s buildings with those of Agra; Agra is mentioned only to locate the city."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (the Punjab campaign moved to the founding)",
+          "why_wrong": "Text 2 says Akbar departed the city in 1585 to campaign in Punjab, not that he founded it in 1571 to prepare for that campaign."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3",
+        "1.5"
+      ],
+      "word_count": 133,
+      "sources": [
+        {
+          "what": "Fatehpur Sikri (Wikipedia): founded as the Mughal capital in 1571 by Akbar, serving this role from 1571 to 1585, when Akbar abandoned it due to a campaign in Punjab; completely abandoned in 1610; reason usually given as failure of the water supply, though Akbar’s loss of interest may also have been the reason since it was built solely on his whim; near Agra; Jama Masjid congregational mosque",
+          "url": "https://en.wikipedia.org/wiki/Fatehpur_Sikri"
+        }
+      ],
+      "notes": "Area: history (Mughal India). Shared premise beneath rival explanations (1.5 cassava pattern, medium wording). Text 2’s “Some historians suspect” keeps the page’s hedge (“may also have been the reason”). Replaces the planned Roman dodecahedra subject (withdrawn in claims.txt: an object-of-unknown-purpose twin of the live carved stone balls item). Duplicate scan (all corpora as in item 01): Fatehpur, Sikri, Akbar: one pending FSS item (w9b3_18) is about the Ibadat Khana debates held in the city; it does not concern the city’s abandonment or its time as capital. No other hit.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "notes": "Fatehpur Sikri is also the setting of pending FSS w9b3_18 (Ibadat Khana debates); different premise (why the capital was abandoned), kept."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.medium.w13b1_14",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn England in the 1640s, printers who issued pamphlets attacking the government or the church risked punishment, so many such works appeared without any printer’s name. Among them was John Milton’s Areopagitica (1644), a celebrated argument for the freedom to publish without official approval. <u>Because so many printers left no record of their involvement, historians often cannot determine who produced the era’s most daring publications.</u>\n\nText 2\n\nIn early printing, individual pieces of metal type became nicked, cracked, or bent with use, and each damaged piece left a distinctive mark wherever it was printed. Christopher Warren and colleagues examined distinctive and damaged type in 100 pamphlets from the 1640s. On that basis, they attributed the printing of Areopagitica to two London printers, Matthew Simmons and Thomas Paine, and linked the pair to several other unsigned works.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By pointing out that physical traces in the printed pages themselves can reveal who printed an unsigned work",
+        "By arguing that Milton probably printed Areopagitica himself to avoid involving other printers",
+        "By suggesting that historians search government records for printers who were punished in the 1640s",
+        "By agreeing that the printers of Areopagitica cannot be identified, since they used damaged type"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 presents a problem: because printers of daring works often left no name, historians “often cannot determine who produced” them. Text 2 explains that damaged type “left a distinctive mark wherever it was printed” and that, by examining such type, Warren and colleagues “attributed the printing of Areopagitica” to two London printers. The author of Text 2 would therefore point out that marks in the pages themselves can identify the printer of an unsigned work.",
+      "distractors": {
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 attributes the printing to Matthew Simmons and Thomas Paine, not to Milton."
+        },
+        "C": {
+          "recipe": "D1 add-on (a method neither text describes)",
+          "why_wrong": "Text 2’s method uses the type in the pamphlets, not government records of punished printers, which neither text mentions consulting."
+        },
+        "D": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 says the damaged type made identification possible; the team did identify the printers of Areopagitica."
+        }
+      },
+      "models": [
+        "2.11",
+        "3.6"
+      ],
+      "word_count": 134,
+      "sources": [
+        {
+          "what": "Warren, Williams, Rijhwani, G’Sell 2020, Milton Studies 62(1), Damaged Type and Areopagitica’s Clandestine Printers (Crossref abstract): Areopagitica (1644) one of the most significant texts in the history of the freedom of the press; its clandestine printers eluded identification for over 375 years; by examining distinctive and damaged type pieces from 100 pamphlets from the 1640s, attributes the printing to London printers Matthew Simmons and Thomas Paine, possibly Gregory Dexter; a program of clandestine printing incl. other works",
+          "url": "https://doi.org/10.5325/miltonstudies.62.1.0001"
+        }
+      ],
+      "notes": "Area: history and literature (book history). Solution to a problem (2.11 pattern). Text 1’s general sentence on unsigned 1640s pamphlets is background to the abstract’s “clandestine printers”; Areopagitica’s argument against prior licensing is its well-known subject. Text 2 does not say the team used computers or machine learning (the abstract does not), only that they examined damaged type. Duplicate scan (all corpora as in item 01): Areopagitica, damaged type, clandestine printing, printed anonymously, Milton (other Milton items: commonplace books, Milton in China, Milton Keynes): no item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w13b1_15",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn 1922, biologist J.B.S. Haldane described a pattern in the offspring of crosses between two species: when only one sex of the hybrids is absent, rare, or sterile, it is the heterogametic sex, the sex that carries two different sex chromosomes. In mammals and in fruit flies, that sex is the male, which carries an X and a Y chromosome. In birds, by contrast, it is the female that carries two different sex chromosomes, Z and W.\n\nText 2\n\nButterflies, like birds, have Z and W sex chromosomes. Richard Naisbit and colleagues crossed two butterfly species of Central and South America, Heliconius melpomene and H. cydno, which occasionally hybridize in the wild. Male hybrids had normal or only mildly reduced fertility, but female hybrids were completely sterile, either producing infertile eggs or failing to develop the structures that produce eggs.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the results reported in Text 2?",
+      "options": [
+        "As consistent with Haldane’s pattern, because the two butterfly species occasionally interbreed where they live together",
+        "As an exception to Haldane’s pattern, because the sterile hybrids were female rather than male",
+        "As consistent with Haldane’s pattern, because the sterile hybrids belonged to the sex with two different sex chromosomes",
+        "As an exception to Haldane’s pattern, because the male hybrids did not all have normal fertility"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "According to Text 1, Haldane found that when only one sex of hybrids is sterile, “it is the heterogametic sex, the sex that carries two different sex chromosomes,” and in birds that sex is the female. Text 2 says butterflies, “like birds, have Z and W sex chromosomes,” so female butterflies are the heterogametic sex, and the female hybrids “were completely sterile.” The author of Text 1 would therefore regard the results as consistent with Haldane’s pattern.",
+      "distractors": {
+        "A": {
+          "recipe": "D6 right verdict, wrong reason",
+          "why_wrong": "The results do fit the pattern, but not because the species interbreed in the wild; what matters under Haldane’s pattern is which sex of the hybrids is sterile."
+        },
+        "B": {
+          "recipe": "D2 wrong side (the mammal case applied to butterflies)",
+          "why_wrong": "Sterile males would be expected only where males are heterogametic, as in mammals; in butterflies, as in birds, the female carries two different sex chromosomes, so female sterility fits the pattern."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the males had normal or only mildly reduced fertility while the females were completely sterile; the pattern concerns which sex is sterile, and only the females were."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6",
+        "1.11"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Haldane’s rule (Wikipedia): formulated in 1922 by J. B. S. Haldane; when in hybrid offspring one sex is absent, rare, or sterile, that sex is the heterogametic sex, the one with two different sex chromosomes; XY males in mammals and Drosophila; ZW females in birds and butterflies",
+          "url": "https://en.wikipedia.org/wiki/Haldane%27s_rule"
+        },
+        {
+          "what": "Naisbit, Jiggins, Linares, Salazar, Mallet 2002, Genetics 161:1517-1526, Hybrid sterility, Haldane’s rule and speciation in Heliconius cydno and H. melpomene (abstract): female F1 hybrids completely sterile, males normal to mildly reduced fertility; sterility from infertile eggs or failure to develop ovarioles; the species are broadly sympatric and hybridize in the wild",
+          "url": "https://europepmc.org/article/MED/12196397"
+        }
+      ],
+      "notes": "Area: natural science (genetics, evolution). Text 1 speaks about Text 2’s case (2.2, 2.6 pattern); “regard” takes the As-adjective shell (1.11), with two verdicts each paired with a reason. Two steps: butterflies share birds’ ZW system, so females are heterogametic, so female sterility fits. Heliconius appears in two other items (pollen feeding, mimicry), different premises; hybrid sterility is not used. Duplicate scan (all corpora as in item 01): Haldane’s rule, hybrid sterility, hybrid females/males (one CID item mentions sterile hybrid males in passing, a different case), Naisbit, heterogametic: no item on Haldane’s rule.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "notes": "Heliconius also in WiC w3b5_04 (pollen feeding) and w11b6_11, RS mimicry claim; hybrid sterility and Haldane’s rule appear nowhere else. Kept."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w13b1_16",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nBirths to teenagers in the United States declined sharply after 2007. Laura Lindberg, John Santelli, and Sheila Desai analyzed national survey data on adolescents’ sexual activity and contraceptive use between 2007 and 2012. Sexual activity did not change significantly over that period, but contraceptive use, especially of highly effective methods, increased. <u>The researchers concluded that improved contraceptive use was the primary direct cause of the decline.</u>\n\nText 2\n\nEconomists Melissa Kearney and Phillip Levine studied the effects of 16 and Pregnant, a widely watched MTV reality show introduced in 2009 that followed pregnant teenagers. Comparing areas where the show attracted more or fewer viewers, they estimated that the show reduced teen births by 4.3 percent. Data from Google searches and Twitter suggested that the show had increased viewers’ interest in contraception.",
+      "stem": "Based on the texts, how would Kearney and Levine (Text 2) most likely respond to the underlined conclusion in Text 1?",
+      "options": [
+        "By disputing the idea that contraceptive use played a role in the decline in teen births",
+        "By suggesting that a television show may have helped bring about the rise in teens’ contraceptive use",
+        "By arguing that the show probably reduced teen births mainly by persuading many teenagers to delay sexual activity",
+        "By claiming that teen births declined more in areas where fewer people watched the show"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 concludes that “improved contraceptive use was the primary direct cause of the decline.” Kearney and Levine do not reject that cause, but they add an influence behind it: the show “reduced teen births by 4.3 percent,” and online data suggested it “had increased viewers’ interest in contraception.” They would therefore suggest that the rise in contraceptive use may itself have been encouraged partly by the television show.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 links the show to greater “interest in contraception,” so Kearney and Levine would not deny that contraceptive use played a role."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 connects the show with interest in contraception, not with delayed sexual activity, and Text 1 reports that sexual activity “did not change significantly.”"
+        },
+        "D": {
+          "recipe": "D3 twisted detail (comparison reversed)",
+          "why_wrong": "Kearney and Levine’s estimate that the show reduced teen births implies a larger decline where more people watched it, not where fewer did."
+        }
+      },
+      "models": [
+        "2.7",
+        "1.15",
+        "3.8"
+      ],
+      "word_count": 129,
+      "sources": [
+        {
+          "what": "Lindberg, Santelli, Desai 2016, J Adolesc Health, Understanding the Decline in Adolescent Fertility in the United States, 2007-2012 (abstract): National Survey of Family Growth data on sexual activity and contraceptive use, ages 15-19; sexual activity did not change significantly; increases in use of any method and highly effective methods; improvements in contraceptive use appear to be the primary proximal determinants of declines in adolescent pregnancy and birth rates 2007-2012",
+          "url": "https://europepmc.org/article/MED/27595471"
+        },
+        {
+          "what": "Kearney, Levine 2015, AER 105(12), Media Influences on Social Outcomes: The Impact of MTV’s 16 and Pregnant on Teen Childbearing (abstract): geographic variation in changes in teen childbearing related to viewership; the show led to a 4.3 percent reduction in teen births; Google Trends and Twitter data suggest increased interest in contraceptive use",
+          "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20140012"
+        }
+      ],
+      "notes": "Area: social science (economics, public health). Second factor in the 3.8 sense: Text 2 adds a cause behind the one Text 1 names (“not only ... but also”), phrased in the key one step more abstractly. Text 1 keeps the abstract’s hedge (“primary proximal determinants” as “primary direct cause”). The show’s 2009 start is its well-known premiere year. The abstract also mentions abortion searches; the passage leaves this out. Duplicate scan (all corpora as in item 01): 16 and Pregnant, teen births/pregnancy, Kearney (the other Kearney item is Sesame Street and school progress, a different study), Lindberg: no item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w13b1_17",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nChicken tikka masala, pieces of roasted, marinated chicken in a creamy, spiced sauce, is one of Britain’s most popular dishes. According to a frequently repeated story, it was invented in Glasgow, Scotland, by Ali Ahmed Aslam, who owned the Shish Mahal restaurant. When a customer requested a sauce to accompany his dry chicken tikka, Aslam supposedly improvised one from canned tomato soup and spices. In 2001, Britain’s foreign secretary, Robin Cook, even called the dish “a true British national dish.”\n\nText 2\n\nChicken tikka masala has become a fixture of restaurant menus throughout Britain, but its origins probably lie farther east. The dish closely resembles butter chicken, a popular specialty of the northern Indian subcontinent in which grilled chicken is simmered in a mildly spiced sauce of tomatoes and butter. Food critic Rahul Verma has argued that the dish originated in the Punjab region rather than in a Scottish restaurant.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Chicken tikka masala has become a popular dish in Britain.",
+        "Chicken tikka masala was first made by a chef in Glasgow.",
+        "Chicken tikka masala is rarely served in restaurants in India.",
+        "Chicken tikka masala was created by adding tomato soup to butter chicken."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The authors disagree about where chicken tikka masala began, Glasgow or the Punjab region. But Text 1 calls it “one of Britain’s most popular dishes,” and Text 2 says it “has become a fixture of restaurant menus throughout Britain.” Both authors would therefore agree that the dish has become popular in Britain.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Text 1 reports the Glasgow story, but Text 2 says the dish’s origins “probably lie farther east” and cites the view that it originated in the Punjab region."
+        },
+        "C": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text says how often the dish is served in India."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (details from both texts combined)",
+          "why_wrong": "Text 1 says Aslam made a sauce from tomato soup for chicken tikka, and Text 2 says the dish resembles butter chicken; neither says that tomato soup was added to butter chicken."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.2",
+        "1.6"
+      ],
+      "word_count": 148,
+      "sources": [
+        {
+          "what": "Chicken tikka masala (Wikipedia): roasted marinated chicken in a creamy spiced sauce; thought to have been created in Britain, possibly by Ali Ahmed Aslam in Glasgow; proprietor of the Shish Mahal restaurant; improvised a sauce from a tin of condensed tomato soup and spices to please a customer who wanted a sauce for the dry chicken tikka; one of the most popular dishes in Britain; derived from butter chicken, popular in the northern Indian subcontinent; Rahul Verma, food critic for The Hindu, claimed origins in the Punjab region",
+          "url": "https://en.wikipedia.org/wiki/Chicken_tikka_masala"
+        }
+      ],
+      "notes": "Area: history and culture (food history), easy. Shared premise beneath a dispute over origin (1.5, 1.6 pattern). Text 1 keeps the story as a story (“According to a widely told story”, “supposedly”). Duplicate scan (all corpora as in item 01): tikka, butter chicken, Shish Mahal, Aslam, Glasgow restaurant: no item. Other food-origin shared-premise items (Caesar salad, fortune cookies, pizza Margherita, coffee and Kaldi) are different dishes.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.easy.w13b1_18",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nScience fiction tells stories that take scientific knowledge seriously, imagining what discoveries and inventions might make possible. <u>Many readers consider Mary Shelley’s 1818 novel Frankenstein, in which a young scientist creates a living being, to be the first work of science fiction.</u> Shelley’s scientist, Victor Frankenstein, applies his knowledge of chemistry and anatomy to animate his creature.\n\nText 2\n\nMore than two centuries before Frankenstein, German astronomer Johannes Kepler wrote Somnium (“The Dream”), a story he completed around 1608 that was published in 1634, after his death. In it, a boy and his mother learn about the Moon from a spirit, and the narrative describes in detail how Earth and the sky would appear to an observer on the Moon. Carl Sagan and Isaac Asimov both counted it among the earliest examples of science fiction.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "Kepler and Shelley both based their stories on experiments that they had carried out themselves.",
+        "Frankenstein was first published in 1634, several years after Kepler’s death.",
+        "Somnium, a story about the Moon written long before Frankenstein, has also been called science fiction.",
+        "Somnium was more popular among readers in Kepler’s time than Frankenstein was in Shelley’s."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says many readers consider Frankenstein (1818) “the first work of science fiction.” Text 2 describes Somnium, written “More than two centuries before Frankenstein,” and Sagan and Asimov “both counted it among the earliest examples of science fiction.” The author of Text 2 would therefore respond that an earlier work about the Moon has also been called science fiction.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text says that Kepler or Shelley carried out experiments to write their stories."
+        },
+        "B": {
+          "recipe": "D3 twisted detail (Somnium’s date given to Frankenstein)",
+          "why_wrong": "Text 1 dates Frankenstein to 1818; 1634 is when Somnium was published."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text compares how popular the two works were with readers."
+        }
+      },
+      "models": [
+        "1.4"
+      ],
+      "word_count": 133,
+      "sources": [
+        {
+          "what": "Somnium (novel) (Wikipedia): written in Latin by Johannes Kepler in 1608/1609, first published in 1634 by his son after his death; an Icelandic boy and his witch mother learn of Levania (the Moon) from a daemon; detailed imaginative description of how the Earth might look when viewed from the Moon; Carl Sagan and Isaac Asimov referred to it as one of the earliest works of science fiction",
+          "url": "https://en.wikipedia.org/wiki/Somnium_(novel)"
+        }
+      ],
+      "notes": "Area: literature (history of science fiction), easy. Counterexample to a “first” claim (1.4 pattern, plain-statement options). Text 1’s view is unattributed (“Many readers consider”); Frankenstein’s 1818 date and plot are well known. Text 2 keeps Sagan’s and Asimov’s sense (“among the earliest”, not “the first”), and the key says only that Somnium “has also been called science fiction.” Kepler appears in other items only for astronomy (tables, planets, the packing conjecture). Duplicate scan (all corpora as in item 01): Somnium, Frankenstein (one official Boundaries item quotes Spivak on Frankenstein; different premise), first science fiction, Levania: no item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S3_difference.easy.w13b1_19",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nDuring the last ice age, the Black Sea was a freshwater lake whose surface lay far below the level of the Mediterranean. In 1997, geologists William Ryan and Walter Pitman proposed that the rising Mediterranean eventually spilled over a rocky barrier at the Bosporus strait. Seawater then poured into the lake with tremendous force, raising its level dramatically within months and flooding vast areas of the surrounding land.\n\nText 2\n\nOther researchers argue that the Black Sea filled gradually. In their view, as the neighboring Sea of Marmara rose, water began flowing in both directions through the Bosporus about 8,000 years ago, and the Black Sea’s level increased slowly. In support, they cite an underwater delta near the Bosporus composed of Black Sea sediments, evidence that water had long been flowing outward.",
+      "stem": "Which choice best describes a difference in how Ryan and Pitman (Text 1) and the researchers in Text 2 view the filling of the Black Sea?",
+      "options": [
+        "Ryan and Pitman think the Black Sea was saltier during the ice age than the researchers in Text 2 think it was.",
+        "Ryan and Pitman think the Black Sea rose much faster than the researchers in Text 2 think it did.",
+        "Ryan and Pitman think the water level rose more recently than the researchers in Text 2 think it did.",
+        "Ryan and Pitman think less land was flooded around the Black Sea than the researchers in Text 2 think."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that, according to Ryan and Pitman, seawater “poured into the lake with tremendous force,” raising its level “dramatically within months.” The researchers in Text 2, by contrast, “argue that the Black Sea filled gradually” and that its level “increased slowly.” So the two views differ in how fast the Black Sea rose.",
+      "distractors": {
+        "A": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "Text 1 calls the ice-age Black Sea a freshwater lake, and Text 2 says nothing about its saltiness, so the texts do not differ on this point."
+        },
+        "C": {
+          "recipe": "D8 wrong dimension (timing)",
+          "why_wrong": "Text 1 gives no date for the flood, so the texts cannot be compared on when the water rose."
+        },
+        "D": {
+          "recipe": "D2 reversed",
+          "why_wrong": "Text 1 says the flood covered “vast areas of the surrounding land”; Text 2 does not discuss how much land was flooded, and nothing suggests Ryan and Pitman think less was."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.9",
+        "1.14"
+      ],
+      "word_count": 130,
+      "sources": [
+        {
+          "what": "Black Sea deluge hypothesis (Wikipedia): 1997, William Ryan, Walter Pitman and colleagues proposed a catastrophic inflow of Mediterranean seawater into the Black Sea freshwater lake; the rising Mediterranean spilled over a rocky sill at the Bosporus; flooded 100,000 km2; at full spate for at least 300 days; other authors argue for a more gradual inundation; gradual inflow model: about 8,000 years ago the Marmara Sea rose high enough for two-way flow; underwater delta in the Marmara Sea near the Bosporus composed of Black Sea sediments",
+          "url": "https://en.wikipedia.org/wiki/Black_Sea_deluge_hypothesis"
+        }
+      ],
+      "notes": "Area: natural science (geology, paleoclimate), easy. Difference on one axis, a comparative shell as in 1.8 (speed of filling). “Within months” condenses the page’s “at least 300 days” of full spate. Duplicate scan (all corpora as in item 01): Black Sea (hits are the Turkish Straits, Black Sea trade and other topics, none on the flood), Ryan and Pitman, Bosporus flood, deluge, Noah’s flood: no item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w13b2_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 1281 the Mongol ruler Kublai Khan dispatched an enormous fleet to invade Japan. According to the traditional account, popularized in Japan during the late nineteenth century, some 4,000 ships had assembled near Takashima, an island in Imari Bay, when a typhoon struck. <u>In that account, the storm, remembered as the kamikaze, or “divine wind,” destroyed almost the entire armada and by itself saved Japan from conquest.</u>\n\nText 2\n\nUnderwater excavations off Takashima have prompted a reassessment. Kenzo Hayashida, who directed them, accepts that a seasonal typhoon sank a number of the invaders’ ships, but partly because the seabed is not carpeted with wreckage, he estimates that perhaps 400 vessels went down, not 4,000. Historian Thomas Conlan, examining surviving Japanese archives, likewise finds no contemporary record of losses as catastrophic as the legend describes. The storm, it seems, was only one contributor to the invasion’s failure.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that the typhoon was what ultimately defeated the invasion but arguing that the fleet it struck was smaller than the account in Text 1 reports",
+        "By accepting that the invaders lost about 4,000 ships off Takashima but disputing that a storm, rather than the Japanese defenders, caused those losses",
+        "By accepting that a storm sank some of the invading ships while doubting that the losses were as great, or the storm as decisive, as the claim holds",
+        "By conceding that the storm sank many ships but contending that the traditional account probably exaggerates the storm’s strength rather than the number of ships it destroyed"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says the storm “destroyed almost the entire armada and by itself saved Japan.” The author of Text 2 grants part of this: Hayashida “accepts that a seasonal typhoon sank a number of the invaders’ ships.” But Text 2 disputes the scale (“perhaps 400 vessels went down, not 4,000,” and no record of “losses as catastrophic as the legend describes”) and the storm’s role (“only one contributor to the invasion’s failure”). So the author would accept that a storm sank ships while doubting both the size of the losses and the storm’s decisiveness.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (wrong concession)",
+          "why_wrong": "Text 2 does not agree that the typhoon ultimately defeated the invasion; it calls the storm “only one contributor to the invasion’s failure.” It also disputes how many ships sank, not how many ships made up the fleet."
+        },
+        "B": {
+          "recipe": "D3 twisted detail (concedes the figure Text 2 rejects)",
+          "why_wrong": "Text 2 rejects the figure of 4,000 lost ships (“perhaps 400 vessels went down, not 4,000”) and accepts that the typhoon sank ships; it says nothing about losses to the Japanese defenders."
+        },
+        "D": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "Text 2 questions the number of ships lost, not the strength of the storm; it is the number of ships that it says the legend exaggerates."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Delgado 2003, Naval History 17(3), “Shooting Down the Kamikaze Myth”: 1281 legend of nearly 4,000 ships sunk at Imari Bay off Takashima; Meiji-era histories shaped the story; Japanese archaeologists believe a seasonal typhoon sank a number of ships; Kenzo Hayashida, head of the Takashima excavation, believes not 4,000 but perhaps 400 went down, seabed not carpeted with artifacts; Conlan finds no contemporary account of losses as severe as the myth; defeat came from a combination of stalemate, a hastily assembled force and recurring storms",
+          "url": "https://www.usni.org/magazines/naval-history-magazine/2003/june/shooting-down-kamikaze-myth"
+        }
+      ],
+      "notes": "Area: history (Japan, Mongol invasions; underwater archaeology). Concession: a typhoon sank ships. Rebuttal on two counts: scale (400 not 4,000; no contemporary record of severe losses) and decisiveness (one cause among several). The last sentence of Text 2 is the author's own view, as Delgado concludes. The 4,000 figure is the legend's figure for ships sunk; the passage keeps it as the traditional account's figure. Duplicate scan: Takashima, kamikaze, typhoon, Kublai, Mongol fleet, Hayashida, Conlan: only an unrelated 'Phags-pa script item and Otrar canals.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Core claim confirmed in Delgado, Adventures of a Sea Hunter (2004), ch. 8: Hayashida, from years of surveys at Takashima, calls the 4,000 figure a gross exaggeration and says maybe 400 ships. The cited USNI page returned 403 (Cloudflare) on fetch; Conlan detail left as the writer recorded it from that page."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "planned band 6 (CTC hard cells are band 6 by plan). Two-part key paraphrased (doubting losses and decisiveness); A is a strong half-right near miss (concedes the storm but grants it the decisive role), D a wrong-dimension near miss; no option dies on a single obvious fact."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w13b2_02",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nPilots, air traffic controllers, mechanics, and others in US aviation can voluntarily report incidents in which safety may have been compromised to the Aviation Safety Reporting System, run by NASA. The reports are held in strict confidence and stripped of names before they enter the system’s database, and the Federal Aviation Administration has committed not to use them against reporters in enforcement actions. The system has received well over a million reports.\n\nText 2\n\nReporting incidents helps hospitals keep errors from recurring, but nurses do not always file reports. A 2022 review of qualitative studies of nurses’ experiences found that the barrier nurses mentioned most often was fear of negative consequences. Other barriers included a pervasive culture of blame, inadequate reporting systems, and a lack of useful feedback once reports had been made.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely respond to the discussion in Text 2?",
+      "options": [
+        "By noting that a reporting system used in another field is designed to address the kind of concern most often cited by the nurses discussed in Text 2",
+        "By recommending that hospitals require nurses to report every incident, as aviation authorities require pilots and air traffic controllers to do",
+        "By observing that confidentiality alone has not persuaded aviation workers to report incidents, so hospitals will also need to provide useful feedback",
+        "By arguing that the culture of blame described in Text 2 persists because hospitals, unlike aviation agencies, make public the names of those who report errors"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 2 says “the barrier nurses mentioned most often was fear of negative consequences.” Text 1 describes an aviation system whose reports are “held in strict confidence,” “stripped of names,” and protected by a commitment “not to use them against reporters in enforcement actions,” protections aimed at exactly that fear. So the author of Text 1 would likely point out that aviation’s reporting system is designed to address the concern that discourages nurses from reporting.",
+      "distractors": {
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says aviation workers report “voluntarily”; nothing says aviation authorities require reports."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (reverses Text 1)",
+          "why_wrong": "Text 1 reports that the system “has received well over a million reports”; it gives no sign that confidentiality has failed to encourage reporting. Feedback comes from Text 2’s list, not Text 1."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says hospitals make reporters’ names public; Text 2 lists a blame culture as a barrier without explaining its cause."
+        }
+      },
+      "models": [
+        "3.7",
+        "3.6",
+        "2.11"
+      ],
+      "word_count": 131,
+      "sources": [
+        {
+          "what": "NASA ASRS, Confidentiality and Incentives to Report: submissions voluntary, held in strict confidence, more than one million reports, de-identified (names removed), FAA committed not to use ASRS information against reporters in enforcement actions",
+          "url": "https://asrs.arc.nasa.gov/overview/confidentiality.html"
+        },
+        {
+          "what": "Hamed, Konstantinidis 2022, West J Nurs Res (abstract): qualitative systematic review; incident reporting prevents error recurrence; fear of negative consequences the most cited barrier; inadequate systems, lack of feedback, pervasive blame culture",
+          "url": "https://europepmc.org/article/MED/33729051"
+        }
+      ],
+      "notes": "Area: social science (safety science, health care). Text 1 speaks about Text 2, as in official 3.7: a practice in one field meets a problem in another. The key stays at 'designed to address', not 'solves' or 'prevents' (no source says the system removes fear). Duplicate scan: Aviation Safety Reporting System, ASRS, incident report, near miss, blame-free, medical error: no item on confidential incident reporting.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "notes": "ASRS page (fetched): voluntary, strict confidence, over a million reports, names removed, FAA enforcement commitment. Hamed and Konstantinidis 2022 abstract (Europe PMC): fear of negative consequences most cited."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "planned band 6 (CTC hard cells are band 6 by plan). Key is abstract (a system in another field designed for the concern most cited) and needs the link fear of consequences to confidentiality and non-enforcement; C borrows Text 2’s feedback barrier and is a real trap."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w13b2_03",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nWhen a bee transports pollen between flowers, the pollen may fertilize a plant some distance from the one that produced it. Botanists investigating mating in flowering plants would like to observe such movements directly. But <u>researchers have lacked a practical method of marking microscopic pollen grains so that grains from a particular flower remain identifiable after a pollinator has carried them away.</u>\n\nText 2\n\nCorneile Minnaar and Bruce Anderson labeled pollen with quantum dots, semiconductor nanocrystals so small that they behave like atoms and that fluoresce brightly under ultraviolet light. Dispensed in minute volumes of solvent onto a flower’s anthers, the dots remained attached to the pollen grains even after agitation, apparently by bonding with the grains’ oily coating. In transfer trials with honeybees, labeled grains reached recipient flowers as readily as unlabeled grains did.",
+      "stem": "Based on the texts, how would Minnaar and Anderson (Text 2) most likely respond to the underlined portion of Text 1?",
+      "options": [
+        "They would claim that their labels identify grains from a chosen flower but work only with honeybees, since the dots must also bond with a bee’s body.",
+        "They would contend that their labels work only on pollen with an oily coating, so the grains of most plants cannot yet be traced.",
+        "They would emphasize that ultraviolet light, rather than any label, is what allows grains to be traced, since pollen fluoresces under it.",
+        "They would claim that their labels make grains from a chosen flower identifiable without altering how those grains are carried."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined portion says researchers have lacked a practical way to mark pollen so that “grains from a particular flower remain identifiable” after being carried away. Minnaar and Anderson attached fluorescent quantum dots that “remained attached to the pollen grains,” and in honeybee trials “labeled grains reached recipient flowers as readily as unlabeled grains did.” So they would claim their method marks a flower’s pollen recognizably without changing how it travels.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (true first part, invented limit)",
+          "why_wrong": "Text 2 says the dots bond with “the grains’ oily coating,” not with the bees; honeybees were simply the pollinator used in the transfer trials, and nothing suggests the labels depend on them."
+        },
+        "B": {
+          "recipe": "D3 twisted detail plus overstatement",
+          "why_wrong": "Text 2 mentions the grains’ oily coating only to explain how the dots attach; it does not say the method fails for most plants."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "In Text 2 it is the quantum dots that fluoresce under ultraviolet light; the text does not say pollen does so on its own."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7"
+      ],
+      "word_count": 133,
+      "sources": [
+        {
+          "what": "Minnaar, Anderson 2019, Methods Ecol Evol 10: 604-614 (abstract via Crossref): plant mating studied without directly tracking pollen due to lack of suitable pollen-tracking methods; quantum dots so small they behave like atoms, bright emission under UV; dispensed in hexane onto anthers; stayed attached after agitation, lipophilic interaction with pollenkitt; honeybee transfer trials, no difference between labelled and unlabelled pollen",
+          "url": "https://doi.org/10.1111/2041-210X.13155"
+        }
+      ],
+      "notes": "Area: natural science (pollination biology, methods). Solution built like 3.6: the underlined problem names what is missing (a mark that identifies a flower's grains after transport) and Text 2 supplies a method that provides it and passes the transport test. 'Oily coating' is the pollenkitt; 'apparently' keeps the abstract's 'suggests'. Duplicate scan: quantum dot, pollen tracking/labelling, Minnaar: no hits.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "replaced A (bee grooming, off-text and easy) with a half-right option that keeps the identification claim but adds a false honeybee-only limit, as hard items need"
+        ],
+        "status": "fixed",
+        "notes": "Methods Ecol Evol abstract (Crossref): no pollen-tracking method, quantum dots behave like atoms, UV emission, hexane on anthers, attached after agitation, pollenkitt."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "planned band 6 (CTC hard cells are band 6 by plan). After review A now keeps the identification claim and fails only on an invented honeybee limit; B misuses the oily coating; key needs two links (identifiable plus transfer unchanged)."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w13b2_04",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nBetween the sunlit surface waters and the deep sea lies the mesopelagic zone, inhabited by lanternfishes and other small fishes. These fishes occur in every ocean, but their abundance has been difficult to measure. The standard estimate of these fishes’ combined biomass, derived from catches in nets towed through the zone before 1980, is approximately 1,000 million tons. Even that figure is substantial enough that mesopelagic fishes are considered likely to constitute most of the world’s fish biomass.\n\nText 2\n\nDuring the Malaspina expedition, a circumnavigation of the globe in 2010, researchers recorded acoustic echoes from the mesopelagic zone using ship-mounted instruments. Combining those observations with mathematical models, Xabier Irigoien and colleagues concluded in 2014 that the standard estimate should be revised upward by at least an order of magnitude—that is, to at least ten times the previous figure.",
+      "stem": "Based on the texts, how would Irigoien and colleagues (Text 2) most likely respond to the estimate discussed in Text 1?",
+      "options": [
+        "By arguing that it is roughly accurate for lanternfishes but leaves out the other fishes that live in the mesopelagic zone",
+        "By suggesting that it is far too low, a correction that would strengthen the conclusion drawn from it in Text 1",
+        "By contending that it is probably too high, since acoustic echoes from the zone come largely from animals other than fishes",
+        "By agreeing that it is too low but disputing that mesopelagic fishes make up most of the world’s fish biomass"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 gives a standard estimate of approximately 1,000 million tons and notes that even this figure makes mesopelagic fishes likely to constitute most of the world’s fish biomass. Irigoien and colleagues concluded that the estimate “should be revised upward by at least an order of magnitude.” They would therefore call the estimate far too low; a larger mass would only reinforce, not undercut, the view that these fishes dominate the world’s fish biomass.",
+      "distractors": {
+        "A": {
+          "recipe": "D8 wrong target",
+          "why_wrong": "Text 2 revises the estimate for mesopelagic fishes as a whole; it says nothing about which fishes the nets missed."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 revises the estimate upward, not downward, and does not attribute the echoes to animals other than fishes."
+        },
+        "D": {
+          "recipe": "D7 half right",
+          "why_wrong": "The first half is right, but a mass at least ten times larger would make it even more likely that these fishes dominate world fish biomass, so Text 2 gives no reason to dispute that conclusion."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Irigoien et al. 2014, Nat Commun 5: 3271 (abstract): current estimate ~1,000 million tons, mesopelagic fishes likely dominate world fish biomass; acoustic observations from the Malaspina 2010 Circumnavigation Expedition plus modelling show the estimate needs to be revised to at least one order of magnitude higher",
+          "url": "https://europepmc.org/article/MED/24509953"
+        },
+        {
+          "what": "Kaartvedt, Staby, Aksnes 2012, MEPS 456: 1-6 (abstract): mesopelagic fishes occur in all the world’s oceans but their abundance remains uncertain; current global estimate based on net sampling prior to 1980 suggests one gigatonne",
+          "url": "https://www.int-res.com/abstracts/meps/v456/p1-6/"
+        }
+      ],
+      "notes": "Area: natural science (oceanography, fisheries). Two steps: Text 2 says the estimate is too low; Text 1's own conclusion (dominance) is strengthened, which disposes of D. Net avoidance, the likely reason, is left out of both texts so the key is not a restatement. Duplicate scan: mesopelagic, twilight zone, lanternfish, Irigoien, Malaspina, Kaartvedt: only FSS and WiC items describing deep-sea fish habitats.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Irigoien et al. 2014 abstract (Europe PMC): ~1,000 million tons, likely dominate, Malaspina 2010 acoustics, at least an order of magnitude higher; Kaartvedt 2012: nets before 1980."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "planned band 6 (CTC hard cells are band 6 by plan). Two steps: estimate too low, and a higher figure strengthens Text 1’s own conclusion; D is the half-right near miss that agrees on the first step."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.hard.w13b2_05",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nThe Venice Charter, drawn up by conservation professionals in 1964, set out principles that long guided the treatment of historic buildings. It permitted the reassembly of a monument’s fallen original pieces but prohibited reconstruction. Under such a standard, a building’s authenticity resides in its original material, so a structure rebuilt with new timber or stone can scarcely qualify as authentic.\n\nText 2\n\nIn 1994, 45 experts from 28 countries convened in Nara, Japan, and drafted the Nara Document on Authenticity, which builds on the Venice Charter. The document maintains that ideas of authenticity vary from culture to culture, so each heritage property must be evaluated within its own cultural context, considering its design and function as well as its materials. Japan, which periodically dismantles and rebuilds historic wooden structures, had hoped for such a broadening.",
+      "stem": "Based on the texts, how would the authors of the Nara Document (Text 2) most likely respond to the standard described in Text 1?",
+      "options": [
+        "By conceding that rebuilt structures cannot be authentic but arguing that such structures may still deserve protection for their design and function",
+        "By agreeing that original materials matter most but recommending that each country decide for itself which of its historic buildings to rebuild",
+        "By arguing that the Venice Charter should be discarded, since its principles have little bearing on the conservation of historic buildings",
+        "By challenging the assumption that a single test based on original material can determine the authenticity of heritage from every culture"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes a standard under which authenticity “resides in its original material,” so a rebuilt structure “can scarcely qualify as authentic.” The Nara Document maintains that “ideas of authenticity vary from culture to culture” and that each property must be evaluated “within its own cultural context,” considering design and function “as well as its materials.” Its authors would therefore challenge the idea that one material-based test fits heritage from every culture.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (wrong concession)",
+          "why_wrong": "The Nara Document does not concede that rebuilt structures cannot be authentic; Japan hoped the broader approach would cover its rebuilt wooden structures."
+        },
+        "B": {
+          "recipe": "D7 half right (wrong concession) plus D1",
+          "why_wrong": "Text 2 treats materials as one source among several rather than the most important, and it says nothing about countries choosing which buildings to rebuild."
+        },
+        "C": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 says the Nara Document “builds on the Venice Charter”; it widens the charter’s approach rather than discarding it."
+        }
+      },
+      "models": [
+        "3.14",
+        "1.7"
+      ],
+      "word_count": 133,
+      "sources": [
+        {
+          "what": "Wikipedia, Nara Document on Authenticity: drafted by 45 representatives from 28 countries at the Nara Conference, November 1994; stemmed from and builds on the Venice Charter; concept of authenticity varies from culture to culture, underlying cultural context to be considered; sources such as design, materials and functions; Japan hoped to legitimize periodic dismantling, rebuilding, repair and reassembly of wooden heritage structures; Venice Charter: reconstruction not allowed, only reassembly of originals",
+          "url": "https://en.wikipedia.org/wiki/Nara_Document_on_Authenticity"
+        },
+        {
+          "what": "Wikipedia, Venice Charter: guidelines drawn up in 1964 by conservation professionals; international framework for conservation and restoration of historic buildings; opposed to reconstruction",
+          "url": "https://en.wikipedia.org/wiki/Venice_Charter"
+        }
+      ],
+      "notes": "Area: arts and humanities (architectural conservation, heritage). Framework critique like 3.14: the key disputes the premise under the standard (one material test for all cultures), not a detail. Ise is not named (two RS items use the Ise rebuilding); the passage keeps to 'periodically dismantles and rebuilds historic wooden structures'. The last sentence of Text 1 is the author's inference from the reconstruction rule. Duplicate scan: Venice Charter, Nara Document, authenticity, anastylosis, Ise: only the RS Ise rebuilding facts (different premise).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Nara Document and Venice Charter pages (Wikipedia raw): 45 from 28 countries, 1994, builds on Venice Charter, authenticity varies by culture, Japan rebuilding; reassembly only."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "planned band 6 (CTC hard cells are band 6 by plan). Key states the premise under the standard, not a detail; A and B are wrong concessions built from Text 2’s own terms (design and function, materials)."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_alt_explanation.hard.w13b2_06",
+      "template": "S1_alt_explanation",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn studies published in 2002, psychologists Brett Pelham, Matthew Mirenberg, and John Jones reported that people disproportionately settle in places with names that echo their own (people named Louis in St. Louis, for example) and work in occupations with similar labels, as when people named Dennis or Denise become dentists. The researchers attributed these patterns to implicit egotism: because most people regard themselves positively, they gravitate toward things associated with the self.\n\nText 2\n\nReexamining such name-similarity effects in 2011, Uri Simonsohn successfully replicated the original findings. But he argued that they most likely arise from ordinary confounds: names fluctuate in popularity across generations and are more common in certain regions and ethnic groups, factors that also influence where people live and what occupations they pursue. In some cases, he contended, the causation may even run in reverse.",
+      "stem": "Based on the texts, how would Simonsohn (Text 2) most likely respond to the researchers’ interpretation in Text 1 of the patterns they found?",
+      "options": [
+        "The patterns appear to be genuine, but they can probably be explained without supposing that people favor what resembles their own names.",
+        "The patterns likely reflect implicit egotism in decisions about where to live but not in decisions about which occupation to pursue.",
+        "The patterns are consistent with implicit egotism, but they appear mainly among older people, whose names were popular in earlier generations.",
+        "The patterns show that people prefer places and jobs linked to themselves, though that preference may be conscious rather than unconscious."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Pelham, Mirenberg, and Jones attributed the patterns to implicit egotism, a tendency to “gravitate toward things associated with the self.” Simonsohn “successfully replicated the original findings,” so he accepts that the patterns exist, but he argues that they “most likely arise from ordinary confounds” such as generation, region, and ethnic group, and perhaps from reverse causation. He would therefore say the patterns can be explained without assuming people are drawn to what resembles their names.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (splits a claim Text 2 makes about both)",
+          "why_wrong": "Simonsohn’s confounds apply to both where people live and what work they do; Text 2 does not accept implicit egotism for either."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions names’ popularity across generations as a confound that explains the patterns, not as a sign that the patterns are limited to older people or reflect implicit egotism."
+        },
+        "D": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "Simonsohn does not debate whether the preference is conscious; he argues that confounds, not a preference for the self, likely produce the patterns."
+        }
+      },
+      "models": [
+        "3.12"
+      ],
+      "word_count": 136,
+      "sources": [
+        {
+          "what": "Pelham, Mirenberg, Jones 2002, JPSP 82(4): 469-487 (abstract): implicit egotism, people prefer things connected to the self; disproportionately live in places resembling their names (Louis in St. Louis); careers resembling names (Dennis or Denise among dentists)",
+          "url": "https://europepmc.org/article/MED/11999918"
+        },
+        {
+          "what": "Simonsohn 2011, JPSP 101(1): 1-24 (abstract): successfully replicates the original findings but shows they are most likely caused by cohort, geographic, and ethnic confounds as well as reverse causality",
+          "url": "https://europepmc.org/article/MED/21299311"
+        }
+      ],
+      "notes": "Area: social science (psychology). Alternative-explanation item like 3.12: Text 2 grants the observation and offers another account of it, so the key keeps both ('appear to be genuine' and 'can probably be explained without'). The gloss on the confounds (generations, regions, ethnic groups linked to residence and occupation) restates cohort, geographic and ethnic confounds. Duplicate scan: implicit egotism, name-letter, Pelham, Simonsohn, Dennis dentist: only an unrelated Simonsohn cloudy-days item and a novel titled Pelham.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Pelham et al. 2002 and Simonsohn 2011 abstracts (Europe PMC)."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "planned band 6 (CTC hard cells are band 6 by plan). Key must keep both halves (patterns real, explanation unnecessary); B and D are partial readings that keep implicit egotism, C twists the generational confound."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_joint_inference.hard.w13b2_07",
+      "template": "S2_joint_inference",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nSome sea slugs eat algae but keep the algae’s chloroplasts alive inside their own cells, where the chloroplasts go on photosynthesizing for months. In a 2014 study, Gregor Christa and colleagues found that two such species, Elysia timida and Plakobranchus ocellatus, took up carbon dioxide far faster in light than in darkness. Yet starved slugs kept in complete darkness survived for months without losing weight any faster than starved slugs kept in the light.\n\nText 2\n\nPaulo Cartaxana and colleagues starved a third chloroplast-keeping species, Elysia viridis, under either low light or darkness. The slugs kept in darkness lost more weight and body length than those kept in low light, and the stolen chloroplasts in their cells declined more steeply. The researchers concluded that photosynthesis by the chloroplasts makes an important contribution to the nutrition of E. viridis when food is scarce.",
+      "stem": "Based on the texts, if Christa and colleagues (Text 1) and Cartaxana and colleagues (Text 2) were aware of the findings of both studies, they would most likely agree with which statement?",
+      "options": [
+        "Sea slugs that keep chloroplasts can survive long periods without food only if they are exposed to light.",
+        "Chloroplast-keeping sea slugs take up carbon dioxide faster in light than in darkness, and that uptake is what keeps starved slugs from losing weight.",
+        "How much a chloroplast-keeping sea slug relies on photosynthesis to endure a lack of food may differ from one species to another.",
+        "Elysia viridis probably takes up carbon dioxide in light more slowly than Elysia timida and Plakobranchus ocellatus do."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "In Text 1, starved E. timida and P. ocellatus kept in darkness survived “without losing weight any faster” than those in light, so photosynthesis made little difference to them. In Text 2, starved E. viridis kept in darkness “lost more weight and body length,” so photosynthesis mattered to that species. Taken together, the findings suggest that dependence on photosynthesis during starvation varies by species, a conclusion both teams could accept though neither study states it.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only (contradicted by Text 1)",
+          "why_wrong": "Christa’s starved slugs survived for months in complete darkness, so light is not required for survival in every species."
+        },
+        "B": {
+          "recipe": "D7 half right (true first part, false link)",
+          "why_wrong": "Text 1 reports the faster uptake in light, but its starved slugs kept in darkness lost weight no faster than those in light, so Christa and colleagues would not credit the uptake with preventing weight loss."
+        },
+        "D": {
+          "recipe": "D1 unaddressed comparison",
+          "why_wrong": "Neither study measured carbon dioxide uptake across the three species, so no comparison of their rates is supported."
+        }
+      },
+      "models": [
+        "3.4"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Christa et al. 2014, Proc R Soc B 281: 20132493 (abstract): long-term retention sacoglossans keep photosynthetically active kleptoplasts for months; E. timida and P. ocellatus fix 14CO2 60- and 64-fold faster in light than dark; survived months of starvation in complete darkness without losing weight faster than controls; kleptoplasts seem to be slowly digested food reserves",
+          "url": "https://europepmc.org/article/MED/24258718"
+        },
+        {
+          "what": "Cartaxana et al. 2017, Sci Rep 7: 7757 (abstract): E. viridis starved in dark vs low light; increased loss of weight and body length in dark-starved slugs; more pronounced decrease in kleptoplast abundance; strong evidence of the importance of kleptoplast photosynthesis for nutrition of E. viridis in food scarcity",
+          "url": "https://europepmc.org/article/MED/28798379"
+        }
+      ],
+      "notes": "Area: natural science (marine biology, physiology). Joint inference like official 3.4: two compatible findings on different species imply a statement neither text makes (species differ). 'Took up carbon dioxide' simplifies 14CO2 fixation. Duplicate scan: sea slug, Elysia, kleptoplast, Plakobranchus, chloroplast, Christa, Cartaxana: the bank has an Elysia head-regrowth item and a flatworm kleptoplasty definition, not this question.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "replaced B: its first half (chloroplasts stop photosynthesizing in darkness) is true by definition and its second half is Text 2’s finding, so a careful solver could defend it; new B has a true Text 1 first part and a link Text 1 contradicts"
+        ],
+        "status": "fixed",
+        "notes": "Christa et al. 2014 and Cartaxana et al. 2017 abstracts (Europe PMC)."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "planned band 6 (CTC hard cells are band 6 by plan). Joint inference neither text states; B now has a true Text 1 first part and a link Text 1 contradicts, A and D fail on one later link each."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S4_relate.hard.w13b2_08",
+      "template": "S4_relate",
+      "subtype": "Relationship",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nRed-billed oxpeckers, African birds that ride on large mammals and feed from their skin, have traditionally been regarded as mutualistic partners of their hosts, since the birds were believed to reduce the hosts’ tick infestations. In field studies in Zimbabwe, however, Paul Weeks found that oxpeckers had no measurable effect on the number of ticks on domestic cattle and that they prolonged the healing of the cattle’s wounds.\n\nText 2\n\nCattle did not coevolve with oxpeckers, so Weeks’s results may not represent the birds’ relationships with their natural hosts. Alan McElligott and colleagues therefore observed oxpeckers living with black rhinoceroses, one such natural host, in captivity. The birds devoted much of their foraging time to the rhinos’ wounds and opened thirteen new wounds on the two animals, whose attempts to dislodge them succeeded less than half the time.",
+      "stem": "Which choice best describes how Text 1 and Text 2 relate to each other?",
+      "options": [
+        "Text 1 describes a traditional view of the relationship between two species, whereas Text 2 presents new evidence suggesting that this traditional view was correct after all.",
+        "Text 1 reports findings that challenge a long-standing view of two species’ relationship, whereas Text 2 notes a limitation of those findings and then offers observations consistent with them.",
+        "Text 1 argues that oxpeckers harm every animal they feed on, whereas Text 2 shows that this argument holds for domestic cattle but not for the birds’ natural hosts in the wild.",
+        "Text 1 reports a study conducted in the field, whereas Text 2 explains why studies of captive animals are more reliable than field studies of the same species."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports Weeks’s findings, which undercut the traditional view that oxpeckers help their hosts by reducing ticks. Text 2 first points out a limitation (“Cattle did not coevolve with oxpeckers, so Weeks’s results may not represent the birds’ relationships with their natural hosts”), then reports that oxpeckers on black rhinos fed largely at wounds and “opened thirteen new wounds,” observations in line with Weeks’s finding that the birds harm rather than help.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "The rhino observations (birds feeding at and opening wounds) do not show that the birds help their hosts, so Text 2 does not restore the traditional view."
+        },
+        "C": {
+          "recipe": "D5 overstatement plus D2",
+          "why_wrong": "Text 1 reports findings about cattle, not a claim about every host, and Text 2’s rhino observations point the same way as Weeks’s results rather than against them."
+        },
+        "D": {
+          "recipe": "D3 misassigned function",
+          "why_wrong": "Text 2 studies captive rhinos because they are natural hosts, not because captive studies are more reliable; it makes no such comparison."
+        }
+      },
+      "models": [
+        "3.11"
+      ],
+      "word_count": 136,
+      "sources": [
+        {
+          "what": "McElligott, Maggini, Hunziker, König 2004, Zoo Biology 23: 347-354 (abstract): relationship traditionally considered mutualistic because birds thought to reduce tick loads; Weeks 1999 (Anim Behav) and 2000 (Behav Ecol) found no impact on tick numbers on domestic cattle and prolonged wound healing; limitation: cattle and oxpeckers did not coevolve; captive black rhinos: oxpeckers present about 45% of the time, about 40% of time foraging, mostly at wounds; created 4 new wounds on the female and 9 on the male; only about 43% of removal attempts successful",
+          "url": "https://doi.org/10.1002/zoo.20013"
+        },
+        {
+          "what": "Weeks 1999, Anim Behav 58: 1253-1259, Interactions between red-billed oxpeckers and domestic cattle in Zimbabwe (record)",
+          "url": "https://doi.org/10.1006/anbe.1999.1265"
+        }
+      ],
+      "notes": "Area: natural science (behavioural ecology). Relationship item like 3.11: Text 1 findings plus the view they overturn; Text 2 raises a limitation and then adds natural-host observations that point the same way. 'Thirteen' is 4 + 9 from the abstract; 'less than half the time' is the 43% removal success. Duplicate scan: oxpecker (two bank items on alarm calls and giraffe host use), tickbird, Buphagus, Weeks: no tick-mutualism item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "notes": "McElligott et al. 2004 abstract (Crossref): traditional mutualism, Weeks cattle results, coevolution limitation, 4 plus 9 wounds, 43% removal success."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "planned band 6 (CTC hard cells are band 6 by plan). Relationship key needs both moves of Text 2 (limitation, then consistent evidence); A is the tempting reversal for a reader who expects the limitation to rescue the old view."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w13b2_09",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nAstronomers have traditionally classified the small bodies of the solar system into two categories. Asteroids, most of which orbit the Sun within the main belt between Mars and Jupiter, are considered rocky and inactive. Comets are icy bodies that release gas and dust as they draw near the Sun, and <u>comets are thought to originate in two frigid reservoirs lying past Neptune’s orbit, the Kuiper Belt and the more distant Oort Cloud.</u>\n\nText 2\n\nIn 2006, astronomers Henry Hsieh and David Jewitt presented optical observations of objects in the main asteroid belt that behave like comets, exhibiting activity that the researchers attribute to the sublimation of ice. These main-belt comets, they argued, probably formed where they currently orbit. Their existence, Hsieh and Jewitt added, supports the hypothesis that objects in the main belt could have been a significant source of Earth’s water.",
+      "stem": "Based on the texts, how would Hsieh and Jewitt (Text 2) most likely respond to the underlined portion of Text 1?",
+      "options": [
+        "By noting that some comets appear to have originated much closer to the Sun than either reservoir",
+        "By arguing that comets from the Kuiper Belt and the Oort Cloud contain less ice than astronomers assume",
+        "By suggesting that most asteroids in the main belt are icy bodies that will eventually behave like comets",
+        "By pointing out that comets from the Oort Cloud probably delivered most of the water found on Earth"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined portion says comets “originate in two frigid reservoirs lying past Neptune’s orbit.” Hsieh and Jewitt describe comets in the main belt, which lies between Mars and Jupiter, that “probably formed where they currently orbit.” They would therefore point out that some comets seem to have originated much closer to the Sun than the Kuiper Belt or the Oort Cloud.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about how much ice Kuiper Belt or Oort Cloud comets contain."
+        },
+        "C": {
+          "recipe": "D5 overgeneralization",
+          "why_wrong": "Text 2 describes some objects in the main belt that behave like comets; it does not claim that most asteroids are icy or will become active."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 links Earth’s water to objects in the main belt, not to comets from the Oort Cloud."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Hsieh, Jewitt 2006, Science 312: 561-563 (abstract via Crossref): comets are icy bodies that sublimate and become active near the Sun, believed to originate in two cold reservoirs beyond Neptune (Kuiper Belt, Oort Cloud); optical data show a population of comets in a third reservoir, the main asteroid belt; likely formed where they now reside; lends support to main-belt objects as a major source of terrestrial water",
+          "url": "https://doi.org/10.1126/science.1125150"
+        }
+      ],
+      "notes": "Area: natural science (planetary astronomy). Counterexample to an 'all comets come from beyond Neptune' frame. 'Ice turning to vapor' glosses sublimation; 'rocky and inactive' is the textbook asteroid description the frame relies on. Duplicate scan: main-belt comet, active asteroid, Hsieh, Jewitt, Elst-Pizarro: no hits.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Hsieh and Jewitt 2006 abstract (Crossref)."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w13b2_10",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nAs smartphones have become nearly universal among teenagers, many schools have banned the devices in hopes of improving learning. Supporters of these bans often argue that phones are a distraction for every student who carries one. On that view, <u>removing phones from schools should raise achievement across the whole student body, from the strongest students to the weakest.</u>\n\nText 2\n\nEconomists Louis-Philippe Beland and Richard Murphy surveyed schools in four English cities about their mobile phone policies and compared students’ results on high-stakes national exams before and after bans took effect. Performance rose significantly once a ban took effect, an average gain of roughly 0.07 standard deviations. The increases, however, were driven chiefly by gains among the lowest-achieving students, suggesting that unstructured access to phones harms certain students in particular.",
+      "stem": "Based on the texts, how would Beland and Murphy (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that bans lower the scores of high-achieving students, who mainly use their phones for schoolwork",
+        "By disputing that school phone bans have any measurable effect on how students perform on national exams",
+        "By pointing out that phone bans probably improve exam results only in schools located in large English cities",
+        "By suggesting that a ban’s benefits are likely concentrated among some students rather than shared by all"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says a ban should raise achievement “from the strongest students to the weakest.” Beland and Murphy found that scores rose on average but that “The increases, however, were driven chiefly by gains among the lowest-achieving students,” suggesting that phones harm “certain students in particular.” They would therefore suggest that a ban’s benefits fall mainly on some students rather than evenly on all.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 does not say bans lower high achievers’ scores or describe how those students use their phones."
+        },
+        "B": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Beland and Murphy found that performance “rose significantly” after bans."
+        },
+        "C": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "The study was carried out in four English cities, but its limit concerns which students gained, not which places."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9"
+      ],
+      "word_count": 128,
+      "sources": [
+        {
+          "what": "Beland, Murphy 2016, Labour Economics 41: 61-76, Ill Communication: Technology, distraction & student performance (RePEc abstract): survey of schools in four English cities on phone policies, difference in differences on high-stakes exams; performance significantly increases post ban by about 0.07 SD on average; increases driven by the lowest-achieving students; unstructured presence of phones has detrimental effects on certain students",
+          "url": "https://ideas.repec.org/a/eee/labeco/v41y2016icp61-76.html"
+        }
+      ],
+      "notes": "Area: social science (economics of education). Limit-scope item like 2.9: the target claims a uniform gain; Text 2 shows the average gain comes from one group. Duplicate scan: phone ban, mobile phones in school, Beland, Murphy: no hits.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "explanation quotation made exact (it had dropped “however” and lowercased “The” inside the quotation)"
+        ],
+        "status": "fixed",
+        "notes": "Beland and Murphy 2016 abstract (RePEc)."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w13b2_11",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn an influential 1995 study, researchers Betty Hart and Todd Risley analyzed recordings of conversation in the homes of families from different economic backgrounds. <u>They concluded that in their first years of life, children from impoverished families hear some 30 million fewer words than children from middle-class families</u>, a figure repeated so frequently that it became known as the “30-million-word gap.”\n\nText 2\n\nDouglas Sperry, Linda Sperry, and Peggy Miller tested that claim using home observations of 42 children, aged 18 to 48 months, in five American communities ranging from impoverished to middle-class. Their results did not support the 30-million-word figure and revealed substantial variation within each socioeconomic group. Measures that ignore speech from additional caregivers and from bystanders, they argued, are especially likely to understate how many words low-income children hear.",
+      "stem": "Based on the texts, how would the researchers in Text 2 most likely respond to the claim underlined in Text 1?",
+      "options": [
+        "By arguing that children in poor families generally hear more words than children in middle-class families do",
+        "By agreeing that the gap exists but noting that the number of words children hear has little effect on their vocabularies",
+        "By suggesting that the gap may be overstated, since its size depends on which of the speech around children is counted",
+        "By pointing out that Hart and Risley likely recorded too few families for their study to support any conclusion"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim gives a fixed gap of “30 million fewer words.” The researchers in Text 2 found that their results “did not support the 30-million-word figure” and that measures ignoring speech from other caregivers and bystanders “are especially likely to understate how many words low-income children hear.” They would therefore suggest the gap is likely overstated because its size depends on whose speech is counted.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement (reversal)",
+          "why_wrong": "Text 2 says the 30-million-word figure is not supported and reports “substantial variation within each socioeconomic group”; it does not claim poor children generally hear more words."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on plus wrong concession",
+          "why_wrong": "Text 2 does not accept the gap, and neither text discusses how words heard affect vocabulary."
+        },
+        "D": {
+          "recipe": "D9 generic methodological complaint",
+          "why_wrong": "Text 2 faults which speech is counted, not the number of families Hart and Risley recorded; Text 1 gives no sample size."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9"
+      ],
+      "word_count": 130,
+      "sources": [
+        {
+          "what": "Sperry, Sperry, Miller 2019, Child Dev 90(4): 1303-1318 (abstract): tests Hart and Risley (1995) claim that poor children hear 30 million fewer words than middle-class children in early years; five American communities, 42 children aged 18-48 months, home observations; results do not support the claim; substantial variation within each socioeconomic stratum; definitions excluding multiple caregivers and bystander talk disproportionately underestimate words to which low-income children are exposed",
+          "url": "https://europepmc.org/article/MED/29707767"
+        }
+      ],
+      "notes": "Area: social science (developmental psychology, education). Limit-degree item: the key says 'may be overstated', not 'false', keeping to Text 2's 'did not support' and 'underestimates'. Hart and Risley's fame is moderate (an education statistic); the item turns on the 2019 reexamination, which is little known. Duplicate scan: word gap, 30 million words, Hart, Risley, Sperry: no hits (Sperry Glacier only).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Sperry, Sperry, Miller 2019 abstract (Europe PMC)."
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w13b2_12",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nThe Etruscans, who dominated much of central Italy before the rise of Rome, spoke a language unlike the Indo-European languages of their neighbors, such as the Latin of the Romans. Ancient Greek historians proposed explanations for the origins of this distinctive civilization. Herodotus, writing in the fifth century BCE, reported that the Etruscans descended from Lydians who had emigrated to Italy from western Anatolia after a famine.\n\nText 2\n\nTo investigate Etruscan origins, Cosimo Posth and colleagues examined ancient DNA from 82 individuals buried in Etruria and southern Italy between 800 BCE and 1000 CE. Although the Etruscans did not speak an Indo-European language, Iron Age Etruscans carried ancestry associated with Indo-European-speaking populations of the Eurasian steppe and displayed no evidence of recent Anatolian ancestry. Their gene pool remained predominantly local throughout the first millennium BCE.",
+      "stem": "Based on the texts, the author of Text 1 and the author of Text 2 would most likely agree with which statement?",
+      "options": [
+        "The Etruscans’ ancestors arrived in Italy from Anatolia during the Iron Age.",
+        "The Etruscans’ language was not Indo-European, unlike the languages of many of their neighbors.",
+        "The Etruscans adopted the language of the Lydians through trade contacts rather than through migration.",
+        "Genetic evidence shows that the Etruscans were unrelated to other peoples of ancient Italy."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says the Etruscans “spoke a language unlike the Indo-European languages of their neighbors.” Text 2 says that “the Etruscans did not speak an Indo-European language,” even though they carried steppe ancestry associated with Indo-European speakers. Although the texts point to different origins, both treat the Etruscan language as non-Indo-European, unlike the languages around it.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "An Anatolian origin is Herodotus’s account in Text 1; Text 2 finds “no evidence of recent Anatolian ancestry.”"
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says the Etruscans adopted a Lydian language, through trade or otherwise."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the Etruscans carried ancestry associated with steppe populations and kept a “predominantly local” gene pool; it does not say they were unrelated to other Italians."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3"
+      ],
+      "word_count": 134,
+      "sources": [
+        {
+          "what": "Posth et al. 2021, Sci Adv 7: eabi7673 (abstract): genomic time transect of 82 individuals, 800 BCE to 1000 CE, Etruria and southern Italy; Indo-European-associated steppe ancestry and lack of recent Anatolian-related admixture among the putative non-Indo-European-speaking Etruscans; local gene pool largely maintained across the first millennium BCE",
+          "url": "https://europepmc.org/article/MED/34559560"
+        },
+        {
+          "what": "Wikipedia, Etruscan origins: Herodotus described the Etruscans as descendants of immigrants from Lydia in western Anatolia, a group that migrated to Italy under Tyrrhenus after a famine; Etruscan a pre-Indo-European language",
+          "url": "https://en.wikipedia.org/wiki/Etruscan_origins"
+        }
+      ],
+      "notes": "Area: history (ancient Italy, archaeogenetics). Shared premise beneath an origin dispute: both texts treat the language as non-Indo-European. Text 1 reports Herodotus's account without the modern consensus, so the texts differ on origins. 'Sailed' follows Herodotus's migration story; 'did not speak an Indo-European language' keeps the abstract's 'putative non-Indo-European-speaking'. Duplicate scan: Etruscan (cippi, gold granulation, liver of Piacenza, shrew, forged warriors), Lydia, Herodotus, Posth: no origins item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Posth et al. 2021 abstract (Europe PMC); Herodotus Lydian account (Wikipedia, Etruscan origins)."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.medium.w13b2_13",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nThe North Atlantic right whale is endangered, partly because many individuals are killed in collisions with ships. In Canada’s Bay of Fundy, the problem was especially pressing. The shipping lanes that directed large vessels through the bay intersected a conservation area designated for right whales, so heavy traffic was channeled straight through waters where the whales were frequently found.\n\nText 2\n\nCombining vessel-traffic records with right whale survey data, a team of researchers estimated where in the Bay of Fundy lethal encounters between ships and whales were most probable. Their analysis indicated that amending the shipping lanes could reduce the relative risk of a lethal collision there by 62 percent, and their estimates helped inform the International Maritime Organization’s subsequent decision to adopt such an amendment.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the problem presented in Text 1?",
+      "options": [
+        "By recommending that ships slow down in the Bay of Fundy whenever right whales are sighted nearby",
+        "By suggesting that collisions with ships pose little danger to right whales in the Bay of Fundy",
+        "By arguing that records of ship traffic are too incomplete to show where collisions are likely",
+        "By noting that a change to the shipping lanes has been adopted to reduce that risk"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 explains that the Bay of Fundy’s shipping lanes “intersected a conservation area designated for right whales,” exposing the endangered whales to collisions. Text 2 reports that amending the lanes could cut the relative risk of a lethal collision “by 62 percent” and that the International Maritime Organization decided “to adopt such an amendment.” So the author of Text 2 would point out that a change to the lanes has been adopted to address the problem.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses ship speed; Text 2’s remedy is moving the shipping lanes."
+        },
+        "B": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 treats lethal collisions as a real risk worth reducing by 62 percent."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The researchers in Text 2 used vessel-traffic records to estimate where lethal encounters were likely, so Text 2 does not call those records too incomplete."
+        }
+      },
+      "models": [
+        "2.11"
+      ],
+      "word_count": 118,
+      "sources": [
+        {
+          "what": "Vanderlaan, Taggart, Serdynska, Kenney, Brown 2008, Endang Species Res 4: 283-297 (abstract): right whale endangered in part due to vessel-strike mortality; vessel traffic and right whale survey data; relative risk of lethal collision in the Bay of Fundy could be reduced by 62% by amending the traffic separation scheme that intersects a Right Whale Conservation Area; estimates contributed to IMO adoption of the TSS amendment",
+          "url": "https://www.int-res.com/abstracts/esr/v4/n3/p283-297/"
+        }
+      ],
+      "notes": "Area: natural science (marine conservation, shipping). Solution item like 2.11. The team is left unnamed (author initials only were confirmed). 'Where the whales were often found' paraphrases the conservation area's purpose. Duplicate scan: right whale (a ship-noise stress item, an acoustic crypsis item, a kelp gull item), shipping lane, vessel strike, Vanderlaan: no lane-change item.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "lengthened toward the model (2.11, 135 words): Text 1 split into three sentences with a plainer close, Text 2 reordered slightly"
+        ],
+        "status": "fixed",
+        "notes": "Vanderlaan et al. 2008 abstract (Inter-Research): 62% relative risk reduction, TSS intersecting the conservation area, estimates contributed to IMO adoption. Team left unnamed as the writer chose."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w13b2_14",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn the ocean, phytoplankton in the sunlit surface layer consume nitrogen and other nutrients, which then tend to sink into deeper water in dead organisms and waste. Some ecologists propose that whales help reverse this downward flow: whales often feed at depth but release loose, buoyant fecal plumes near the surface, returning nutrients to the waters where phytoplankton grow. If so, whales could substantially enhance the productivity of the ecosystems they inhabit.\n\nText 2\n\nJoe Roman and James McCarthy combined field measurements of whale and seal feces with population data for the Gulf of Maine. They estimated that these marine mammals replenish roughly 23,000 metric tons of nitrogen annually in the gulf’s sunlit upper layer, exceeding the combined input of all the rivers that flow into it, and that the mammals’ contribution was probably much greater before commercial hunting depleted their populations.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the estimate described in Text 2?",
+      "options": [
+        "As consistent with the proposal, because it indicates that marine mammals return much nitrogen to surface waters",
+        "As surprising, because it suggests that seals return more nitrogen to the surface layer of the ocean than whales do",
+        "As doubtful, because whales release most of their feces at depth rather than near the surface where they could aid phytoplankton",
+        "As irrelevant, because the proposal concerns whales in the open ocean while the estimate concerns nutrients carried by rivers"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 proposes that whales return nutrients “to the waters where phytoplankton grow” by releasing feces near the surface. Text 2 estimates that whales and seals replenish “roughly 23,000 metric tons of nitrogen annually in the gulf’s sunlit upper layer,” more than the gulf’s rivers supply. The author of Text 1 would therefore see the estimate as consistent with the proposal.",
+      "distractors": {
+        "B": {
+          "recipe": "D6 wrong reason (twisted detail)",
+          "why_wrong": "Text 2 gives one combined figure for whales and seals; it does not compare their separate contributions."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 1 itself says whales release their feces near the surface, so its author would not doubt the estimate for this reason."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions rivers only for comparison; its estimate concerns nitrogen supplied by marine mammals, which is exactly what the proposal concerns."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6",
+        "1.11"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Roman, McCarthy 2010, PLoS ONE 5(10): e13255 (abstract): marine mammals enhance productivity by concentrating nitrogen near the surface through flocculent fecal plumes; whales and seals may replenish 2.3x10^4 metric tons of N per year in the Gulf of Maine euphotic zone, more than all rivers combined; the whale pump played a much larger role before commercial harvest",
+          "url": "https://europepmc.org/article/MED/20949007"
+        }
+      ],
+      "notes": "Area: natural science (marine ecology). Text 1 speaks: a general mechanism (the whale pump) meets a case that fits it, as in 2.2 and 1.11. 'Feed at depth' is part of the pump idea as Roman and McCarthy name it (an upward pump); the abstract's 'in their feeding areas' and 'upward whale pump' support it. Duplicate scan: whale pump, whale feces, nitrogen and whales, Roman, McCarthy, Gulf of Maine: only a Gulf of Maine humpback learning item and a dogfish diet item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Roman and McCarthy 2010 abstract (Europe PMC): 2.3x10^4 t N per year, more than all rivers, larger before commercial harvest."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_rival_hypothesis.medium.w13b2_15",
+      "template": "S1_rival_hypothesis",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn 1974, philosopher Robert Nozick invited readers to contemplate an “experience machine” capable of supplying any pleasurable experiences they desired, experiences indistinguishable from real life. Most people, Nozick predicted, would refuse to connect themselves to it. He interpreted that reluctance as evidence that pleasure cannot be the only thing we value: we want to actually do things and to remain in contact with reality.\n\nText 2\n\nPhilosopher Felipe De Brigard asked 72 undergraduates to imagine that they were already connected to such a machine and could choose to disconnect and return to reality. Only about half of the participants told nothing about their real lives chose to disconnect, and just 13 percent of those told that in reality they were inmates of a maximum-security prison did. De Brigard attributes reluctance to leave the machine, like reluctance to enter it, to status quo bias.",
+      "stem": "Based on the texts, how would De Brigard (Text 2) most likely respond to Nozick’s interpretation, as presented in Text 1?",
+      "options": [
+        "By praising it for showing that most people would rather face reality than live in a pleasant simulation",
+        "By conceding that people value contact with reality, as shown by how many participants chose to disconnect",
+        "By contending that it cannot explain many people’s reluctance to leave the machine once told they are in it",
+        "By suggesting that it applies only to people whose real lives are unpleasant, such as those who are imprisoned"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Nozick interpreted people’s refusal to connect themselves to the machine as evidence that they want “to remain in contact with reality.” But when De Brigard told participants they were already in the machine, many chose not to leave it: only about half of one group, and just 13 percent of another, chose to disconnect. If people valued reality, they should want to leave; De Brigard instead traces both reluctances to status quo bias. So he would say Nozick’s interpretation does not account for this reluctance to leave.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "De Brigard’s results challenge, rather than support, the idea that people prefer reality to a pleasant simulation."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Only about half of one group and 13 percent of another chose to disconnect, and De Brigard explains even that choice by status quo bias rather than by a value placed on reality."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions prisoners as one scenario in the study; in that group, few chose to leave the machine, which does not show that Nozick’s view holds only for such people."
+        }
+      },
+      "models": [
+        "2.5"
+      ],
+      "word_count": 141,
+      "sources": [
+        {
+          "what": "Wikipedia, Experience machine: Nozick, Anarchy, State, and Utopia (1974); machine gives desirable or pleasurable experiences indistinguishable from real life; reasons not to plug in include wanting to do certain things and contact with deeper reality; De Brigard 2010 (Philosophical Psychology 23(1): 43-57) asked 72 undergraduates whether they would disconnect given they were already in it; told nothing: 54% disconnect; prisoners in maximum security prison: 13%; Monaco artists: about half; De Brigard attributes the findings to status quo bias",
+          "url": "https://en.wikipedia.org/wiki/Experience_machine"
+        }
+      ],
+      "notes": "Area: philosophy (experimental philosophy, ethics). Rival hypothesis like 2.5: Nozick's reading (we value reality) against De Brigard's (status quo bias), with evidence the first does not explain. 'Only about half' renders 54%. The Monaco group is left out. Duplicate scan: experience machine, Nozick, De Brigard, status quo bias: no hits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Experience machine page (Wikipedia raw): 72 undergraduates, 54% and 13%, status quo bias."
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w13b2_16",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nArchaeologists excavating sites in Mexico have discovered numerous small clay objects mounted on wheels, which they identify as children’s toys. Yet before the 1500s, the peoples of Mesoamerica never used the wheel for practical purposes such as transporting goods. Some scholars attribute this to the absence of domesticated animals large enough to pull wheeled carts.\n\nText 2\n\nThe lack of draft animals cannot fully explain the absence of the practical wheel in Mesoamerica. People there also never developed the wheelbarrow or the potter’s wheel, devices that require no animal at all. According to some scholars, the closest the Maya came to a practical wheel was the spindle whorl, a small disk used in spinning thread, and the wheeled toys may originally have been constructed with spindle whorls as their wheels.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Mesoamericans did not use the wheel for practical work mainly because they lacked animals to pull carts.",
+        "Although wheeled objects were made in Mesoamerica, the wheel was not put to practical use there before the 1500s.",
+        "Mesoamerican potters shaped their clay vessels on wheels that were made from spindle whorls.",
+        "The wheeled toys found in Mexico were copies of objects brought by traders from other regions."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that wheeled toys have been found but that “before the 1500s, the peoples of Mesoamerica never used the wheel for practical purposes.” Text 2 disagrees about why but agrees on the facts: it discusses “the absence of the practical wheel in Mesoamerica” and the wheeled toys. Both authors would therefore agree that wheeled objects were made but that the wheel was not put to practical use before the 1500s.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This is the explanation some scholars offer in Text 1; the author of Text 2 says it “cannot fully explain the absence of the practical wheel.”"
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says Mesoamericans never developed the potter’s wheel; spindle whorls are linked only to the toys."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says the toys were copied from objects brought by traders."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.12",
+        "1.13"
+      ],
+      "word_count": 128,
+      "sources": [
+        {
+          "what": "Wikipedia, Wheel (pre-Columbian Americas): numerous small wheeled artifacts identified as children’s toys found at Mexican archaeological sites; some argue the primary obstacle was the absence of domesticated large animals to pull wheeled carriages; Mesoamericans never developed the wheelbarrow, the potter’s wheel, nor any other practical object with wheels; wheel never put into practical use in Mesoamerica before the 16th century; closest the Maya came was the spindle whorl, and some scholars believe the toys were originally made with spindle whorls as wheels",
+          "url": "https://en.wikipedia.org/wiki/Wheel"
+        }
+      ],
+      "notes": "Area: history (Mesoamerican technology, archaeology). Shared premise beneath a dispute over why, like 1.5. No dates are given for the toys (the one date on the page rests on a 1946 report). Duplicate scan: wheeled toys, Mesoamerica and wheel, spindle whorl (only a spindle-whorl note in a CID item about textiles), Olmec heads item mentions lacking wheels only in passing.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Wheel page (Wikipedia raw): toys, draft-animal argument, no wheelbarrow or potter’s wheel, no practical use before the 16th century, spindle whorls."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.easy.w13b2_17",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nMany retailers advertise generous return policies, and shoppers frequently prefer stores that offer them. The appeal seems obvious. <u>Being free to change one’s mind should make a person happier with a purchase</u>, since a disappointing item can always be exchanged for something else.\n\nText 2\n\nPsychologists Daniel Gilbert and Jane Ebert asked photography students to choose which of their prints to keep. Some students were told that their choice was final; others were informed that they could change their minds later. The students did not anticipate that this flexibility would influence how much they liked their prints. Yet the students who were free to revise their choice ultimately liked their prints less than did those whose decision was final. Nevertheless, most participants in a related study said they would want the chance to change their minds.",
+      "stem": "Based on the texts, how would Gilbert and Ebert (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "Having the option to reverse a choice may actually reduce people’s satisfaction with what they have chosen.",
+        "Stores with generous return policies tend to sell items of lower quality than other stores do.",
+        "People who are allowed to exchange a purchase rarely take advantage of that opportunity.",
+        "Most people would prefer to make choices that cannot be changed once they have been made."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says being free to change one’s mind “should make a person happier with a purchase.” Gilbert and Ebert found the opposite: students who could change their minds “ultimately liked their prints less” than students whose decision was final. They would respond that keeping the option to reverse a choice may lower satisfaction with it.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text compares the quality of items sold by different stores."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 does not report how often people actually exchange what they buy."
+        },
+        "D": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 says most participants in a related study “would want the chance to change their minds.”"
+        }
+      },
+      "models": [
+        "1.1",
+        "1.3",
+        "1.16"
+      ],
+      "word_count": 117,
+      "sources": [
+        {
+          "what": "Gilbert, Ebert 2002, JPSP 82(4): 503-514 (abstract): people prefer changeable decisions though they may be more satisfied with unchangeable ones; photography students who had the opportunity to change their minds about which prints to keep liked their prints less than those who did not (Study 1); most participants wanted that opportunity (Study 2b)",
+          "url": "https://europepmc.org/article/MED/11999920"
+        }
+      ],
+      "notes": "Area: social science (psychology, decision making). Easy refute-by-data item like 1.1: two add-ons and one wrong-side option. Duplicate scan: Gilbert and Ebert, changeable or reversible decisions, return policies, photography class: no hits.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "lengthened toward the models (median 131): added the abstract’s point that the students did not expect the option to affect their liking"
+        ],
+        "status": "fixed",
+        "notes": "Gilbert and Ebert 2002 abstract (Europe PMC), including the added point that students believed the option would not influence their liking."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.easy.w13b2_18",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nMany of the plants causing the most ecological damage outside their native ranges did not spread by accident. Instead, they were deliberately transported around the world and cultivated in gardens, prized for their attractive flowers or foliage. Only later did they escape into the wild, where they crowded out native vegetation.\n\nText 2\n\nLantana camara is a shrub from the American tropics with clusters of small, brightly colored flowers. Dutch explorers carried it to Europe, where it was widely grown as an ornamental plant, and breeders eventually developed many varieties of it. The shrub soon spread to Asia and Oceania, where it became a notorious weed. <u>Today it forms dense thickets in India, where a 2020 survey found that it threatens some 44 percent of the country’s forests.</u>",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the situation described in the underlined sentence in Text 2?",
+      "options": [
+        "As surprising, because plants grown in gardens rarely survive for long once they escape into the wild",
+        "As temporary, because Lantana camara will likely be crowded out by native plants in India’s forests",
+        "As unusual, because most invasive plants in India arrived by accident in shipments of crops",
+        "As typical, because Lantana camara, like many harmful invasive plants, was spread on purpose as a garden plant"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that many of the most damaging invasive plants were “deliberately transported around the world and cultivated in gardens” before escaping into the wild. Text 2 describes Lantana camara as an ornamental that was “widely grown” and bred into “many varieties” before becoming a weed that now threatens much of India’s forests. The author of Text 1 would see this as a typical case.",
+      "distractors": {
+        "A": {
+          "recipe": "D6 wrong reason",
+          "why_wrong": "Text 1 says garden plants often escape and crowd out native vegetation, so the author would not think they rarely survive in the wild."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text suggests that native plants will crowd out Lantana camara; Text 1 says such plants crowd out native ones."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 1 stresses that many damaging plants did not spread by accident; neither text mentions crop shipments."
+        }
+      },
+      "models": [
+        "1.11"
+      ],
+      "word_count": 126,
+      "sources": [
+        {
+          "what": "Wikipedia, Lantana camara: native to the American tropics; brought to Europe by Dutch explorers and cultivated widely, soon spreading into Asia and Oceania, where it established itself as a notorious weed; grown as an ornamental plant, many cultivars from selective breeding; forms dense thickets; on the IUCN list of the 100 worst invasive species",
+          "url": "https://en.wikipedia.org/wiki/Lantana_camara"
+        },
+        {
+          "what": "Mungi, Qureshi, Jhala 2020, Global Ecology and Conservation 23: e01080 (abstract): Lantana invaded 154,837 km2 of surveyed Indian forest and threatened 303,607 km2 of total Indian forests (44%)",
+          "url": "https://doi.org/10.1016/j.gecco.2020.e01080"
+        }
+      ],
+      "notes": "Area: natural science (invasion ecology). Text 1 speaks about Text 2's case, built like 1.11 (As-adjective options, each with a reason the author never gives). The date of the plant's arrival in India is left out (not on a fetched page). Duplicate scan: Lantana, ornamental plants turned invasive: no hits; knotweed (a TRN item on its damage, not its ornamental origin).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Lantana camara page (Wikipedia raw) and Mungi, Qureshi, Jhala 2020 abstract (Semantic Scholar and OpenAlex): 44% of Indian forests threatened."
+      }
+    }
+  ]
+}

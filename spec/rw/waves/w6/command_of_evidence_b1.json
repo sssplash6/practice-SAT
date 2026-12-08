@@ -1,0 +1,2004 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w6b1",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q1_P67_criterion",
+        "name": "Data completion: passage criterion or presence/absence combined with the display"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: change over time"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w6b1_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim (coalitions raise rank; the key holds starting rank constant so rank cannot explain the coalitions)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In many animal hierarchies, an individual’s rank reflects its ability to win fights, but spotted hyena clans follow a convention instead: offspring inherit their mothers’ rank, regardless of their own size or strength. Because rank determines priority of access to food and therefore reproductive success, it is puzzling that low-ranking hyenas rarely challenge this seemingly arbitrary convention. Analyzing 27 years of observations of wild hyenas in Kenya, Eli Strauss and Kay Holekamp found that ranks do occasionally shift, and they argue that these shifts are driven by social alliances: hyenas that repeatedly join coalitions with their closest allies against other clan members tend to move up in the hierarchy.",
+      "stem": "Which finding from Strauss and Holekamp’s observations, if true, would most directly support their argument?",
+      "options": [
+        "Hyenas that held high ranks took part in coalitions against other clan members more often than hyenas that held low ranks did, in every year of the study.",
+        "Hyenas that rose in rank were usually larger than the clan members they moved ahead of, whether or not they had often joined coalitions with allies.",
+        "Among hyenas of equal starting rank, those that most often sided with their strongest social partners against clanmates were the likeliest to outrank the others later.",
+        "Hyenas that rose in rank joined coalitions with their closest allies more often in the years after their rise than in the years before it."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Strauss and Holekamp argue that rank shifts are “driven by social alliances”: hyenas that “repeatedly join coalitions with their closest allies against other clan members tend to move up in the hierarchy.” To show that coalitions cause the rise, rather than simply accompanying high rank or following from it, the comparison must start from hyenas of equal rank and look at what happens later. Choice C does this: among hyenas of equal starting rank, those that most often sided with their strongest social partners against clanmates were the likeliest to outrank the others later.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: a correlation that cannot decide the claim (rank could cause coalition activity)",
+          "why_wrong": "It links coalitions to rank at the same time, not to a later change in rank, so it fits equally well with high-ranking hyenas simply having more allies to call on because of their rank."
+        },
+        "B": {
+          "recipe": "OPP: the ability-based account the passage contrasts with the convention",
+          "why_wrong": "If risers succeed by being larger regardless of coalitions, size rather than alliances drives rank shifts, which runs against the argument."
+        },
+        "D": {
+          "recipe": "TRAP: wrong time window (the coalitions come after the rise)",
+          "why_wrong": "If hyenas joined coalitions mostly after they had risen, the alliances could be a result of higher rank rather than its cause, so this finding cuts against the argument instead of supporting it."
+        }
+      },
+      "models": [
+        "3.25",
+        "3.41",
+        "3.39"
+      ],
+      "word_count": 109,
+      "sources": [
+        {
+          "what": "Strauss, Holekamp 2019 PNAS: 27 years, five generations of wild spotted hyenas; convention-based (nepotistic inheritance) hierarchy; individuals who repeatedly form coalitions with their top allies are likely to improve their position",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30858321/"
+        }
+      ],
+      "notes": "Band 7. Life science. The key supplies the missing control (equal starting rank, later change) that separates cause from reverse causation; A is the TRAP of a same-time correlation, D the TRAP of the wrong time window (coalitions after the rise), B the rival (ability). Reviewer replaced the OFF option D (offspring of high-ranking females) and paraphrased the key away from the passage's wording. Kenya: the Holekamp long-term study in the Masai Mara.",
+      "band7_moves": [
+        "key supplies an unstated premise (hold starting rank constant, look at later change)",
+        "TRAP: same-time correlation open to reverse causation",
+        "TRAP: wrong time window (coalitions after the rise)",
+        "OPP: ability-based account",
+        "stem names the study, 13 words"
+      ],
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "replaced D (OFF: offspring of high-ranking females, killed by one obvious fact) with a wrong-time-window TRAP (coalitions after the rise)",
+          "paraphrased key C away from the passage wording ('join coalitions with their closest allies', 'move up')"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Passage 109 words, stem 14 words naming the study. Three steps: the key adds the control the passage never states (equal starting rank, rank compared years later), which rules out reverse causation. After the fix two TRAPs look like tests but cannot decide (A same-time correlation, D coalitions after the rise), B is the rival ability account; the key no longer echoes the passage."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w6b1_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a proposed mechanism (personal involvement, not the motions, makes a ritual enhance eating)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Many people perform small rituals before eating or drinking, such as tapping a can before opening it. To test whether such rituals alter the experience of consumption itself, Kathleen Vohs and colleagues instructed some participants to break a chocolate bar in half while it was still wrapped, unwrap and eat one half, and then unwrap and eat the other; other participants simply relaxed for a moment before eating. Participants who performed the ritual rated the chocolate as more flavorful and more valuable. The researchers argue that this enhancement stems not from the particular movements a ritual involves but from the way performing it absorbs a person in the experience of eating.",
+      "stem": "Which finding, if true, would most directly support the argument made by Vohs and colleagues?",
+      "options": [
+        "Participants who watched an experimenter perform the ritual on their chocolate before eating it rated the chocolate no higher than participants who saw no ritual.",
+        "Participants who made a series of random hand movements before eating rated the chocolate less favorably than participants who performed the actual ritual did.",
+        "Participants who performed the ritual rated the chocolate more highly only when they carried out its steps in exactly the order the researchers had specified.",
+        "Participants who waited longer between finishing the ritual and eating the chocolate rated it more highly than participants who ate it right away did."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers argue that the enhancement “stems not from the particular movements a ritual involves but from the way performing it absorbs a person in the experience of eating.” To separate the two, the movements must stay the same while the eater’s involvement changes. In choice A, the ritual’s movements still happen, but someone else performs them, and the benefit disappears, so the eater’s own participation, not the movements, is what matters.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: comparison that changes motions and involvement together",
+          "why_wrong": "Random movements differ from the ritual both in their motions and in how absorbing they are, so the lower ratings cannot show which of the two produced the benefit."
+        },
+        "C": {
+          "recipe": "OPP: the motions themselves matter",
+          "why_wrong": "A benefit that depends on the exact order of the steps points to the particular motions as the source, the view the researchers reject."
+        },
+        "D": {
+          "recipe": "TRAP: consistent with any account (anticipation after a delay)",
+          "why_wrong": "A delay heightening enjoyment fits an account based on the motions as well as one based on involvement, so it does not decide between them."
+        }
+      },
+      "models": [
+        "3.41",
+        "3.25",
+        "3.45"
+      ],
+      "word_count": 111,
+      "sources": [
+        {
+          "what": "Vohs, Wang, Gino, Norton 2013 Psychological Science, Rituals enhance consumption: ritualized behavior made chocolate more flavorful and valuable; random gestures boost less; delay heightens enjoyment; performing a ritual oneself enhances consumption more than watching someone else; effect runs through greater involvement",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23863754/"
+        }
+      ],
+      "notes": "Band 7. Psychology. The key is the study's own watching condition worded as a hypothetical; it holds the motions constant and removes the eater's participation. B and D are the paper's other real results, each consistent with both accounts. Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "band7_moves": [
+        "key isolates the mediator (same motions, no personal involvement)",
+        "two TRAPs drawn from the same study (random gestures; delay)",
+        "OPP: order of steps matters",
+        "stem names the claimants"
+      ],
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Passage 111 words, stem 15 words naming the claimants. The key isolates the mediator (same motions, no personal performance), a premise the passage leaves to the student; B and D are the study's own results recast as TRAPs that fit either account, C the opposite. Key wording does not echo the passage."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w6b1_03",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding weakens a conclusion drawn from a proxy (steady crop pollen read as low mortality; resettlement keeps fields farmed)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Historians have long relied on medieval chronicles suggesting that the Black Death, the plague pandemic of 1347–1352, killed about half of Europe’s population. Seeking independent evidence, Adam Izdebski and colleagues analyzed pollen preserved in sediments at 261 lake and wetland sites across Europe. Where many farmers died, they reasoned, agricultural fields would have been abandoned, so pollen from cereals and other cultivated plants should decline as pollen from trees and wild vegetation increases. Such shifts appeared in some regions, but in others, pollen from cultivated plants held steady or even increased. The team concluded that the pandemic’s mortality varied considerably and that some regions suffered comparatively little loss of life.",
+      "stem": "Which finding, if true, would most directly weaken Izdebski and colleagues’ conclusion that some regions suffered comparatively little loss of life?",
+      "options": [
+        "In regions where pollen from cultivated plants declined after 1350, pollen from trees began to increase within a few years of the pandemic’s arrival.",
+        "In several regions where pollen from cultivated plants held steady, tax records from the 1350s list nearly as many households as records from the 1340s.",
+        "In several regions where pollen from cultivated plants held steady during the pandemic, it had fallen sharply during famines in the early 1300s, before the pandemic began.",
+        "In many regions where pollen from cultivated plants held steady, records show that migrants quickly took over farms whose owners had died of plague."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The conclusion rests on the idea that steady pollen from cultivated plants means farmers survived, since “where many farmers died, ... agricultural fields would have been abandoned.” Choice D breaks that link: if newcomers quickly took over the farms of plague victims, the fields stayed in use and their pollen stayed steady even though many people died. Steady pollen would then no longer show that those regions “suffered comparatively little loss of life.”",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: consistent with the researchers’ reasoning (about the other regions)",
+          "why_wrong": "A quick rise in tree pollen where pollen from cultivated plants fell fits the researchers’ account of abandoned fields; it concerns the hard-hit regions, not the ones said to have suffered little."
+        },
+        "B": {
+          "recipe": "OPP: supports the conclusion",
+          "why_wrong": "Household counts that barely changed where pollen held steady would confirm that those regions lost few people, strengthening rather than weakening the conclusion."
+        },
+        "C": {
+          "recipe": "TRAP: wrong time window (an earlier loss in the same regions)",
+          "why_wrong": "A drop during earlier famines concerns losses before the pandemic. If anything, it shows that pollen in these regions did fall when people died, which makes their steady pollen during the pandemic look more like a sign of low mortality, not less."
+        }
+      },
+      "models": [
+        "3.48",
+        "3.10",
+        "3.41"
+      ],
+      "word_count": 110,
+      "sources": [
+        {
+          "what": "Izdebski et al. 2022 Nature Ecology & Evolution: pollen data from 261 radiocarbon-dated coring sites (lakes and wetlands) in 19 countries test whether landscape change matches the view that upwards of half the population died; devastating impact in some regions, negligible or no impact in others",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35145268/"
+        }
+      ],
+      "notes": "Band 7. History and environmental science. Weaken polarity. The key supplies a hidden variable (resettlement) that breaks the proxy from pollen to mortality; A is a TRAP about the hard-hit regions, C a wrong-time-window TRAP about the right regions, B confirms. Reviewer replaced C (slow recovery in the hard-hit regions, a second option killed by being about the other regions). The tax records, famines and migration are hypothetical, as the stem allows.",
+      "band7_moves": [
+        "weaken polarity",
+        "key supplies an unstated premise (fields can stay farmed despite deaths)",
+        "TRAP about the hard-hit regions",
+        "TRAP: wrong time window in the right regions",
+        "stem names the claimants and the conclusion"
+      ],
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced C (recovery in the hard-hit regions, ruled out by the same single fact as A) with a wrong-time-window TRAP about the steady regions (pollen fell in earlier famines)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Passage 110 words, stem 24 words naming the claimants and the conclusion. Three steps: the key adds resettlement, which the passage never mentions, and breaks the link from steady pollen to low mortality. After the fix two options concern the steady regions without weakening (B confirms, C is an earlier loss that validates the proxy), so the student cannot pick the key by region alone; A is a TRAP about the hard-hit regions."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w6b1_04",
+      "template": "T1_compete",
+      "subtype": "Competing explanations (melanin moves toxic metals into feathers vs dark color linked to other useful traits)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Feral pigeons living in cities tend to have darker, more heavily pigmented plumage than pigeons in rural areas. Marion Chatelain and colleagues have proposed an explanation involving pollution: because melanin, the pigment that darkens feathers, binds to metals such as zinc and lead, darker birds may be able to transfer more of these toxic metals out of their bodies and into their feathers, which are eventually shed. Others have suggested that dark coloration is simply inherited together with other characteristics that benefit urban pigeons, such as resistance to parasites, and that the pigment itself provides no protection against metal pollution.",
+      "stem": "Which finding, if true, would most directly support Chatelain and colleagues’ explanation over the alternative?",
+      "options": [
+        "Pigeons living in cities had higher concentrations of zinc and lead in their bodies than pigeons living in rural areas did.",
+        "When dark and pale captive pigeons were fed equal doses of lead, more of the metal ended up in the dark birds’ feathers and less remained in their blood.",
+        "Dark pigeons carried fewer blood parasites than pale pigeons from the same neighborhoods did, and the two groups had similar concentrations of lead in their blood.",
+        "Dark pigeons caught in the city had more lead in their feathers than pale pigeons did, but most of the dark birds had been caught in the neighborhoods with the most polluted soil."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Chatelain and colleagues propose that darker birds “transfer more of these toxic metals out of their bodies and into their feathers”; the alternative holds that the pigment “provides no protection against metal pollution.” Choice B tests exactly this: with exposure held equal, more lead ended up in the dark pigeons’ feathers and less remained in their blood, a protective effect of the pigment that only the pollution explanation predicts.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: fits both accounts",
+          "why_wrong": "Both explanations accept that city pigeons face more metal pollution; higher metal levels in city birds do not show that dark feathers help remove the metals."
+        },
+        "C": {
+          "recipe": "OPP: the rival’s prediction",
+          "why_wrong": "Fewer parasites with no difference in blood lead is what the alternative predicts: dark birds benefit through another trait, not by clearing metals."
+        },
+        "D": {
+          "recipe": "TRAP: mismatched comparison (exposure not held equal)",
+          "why_wrong": "Dark birds from the most polluted neighborhoods would take in more lead to begin with, so their higher feather levels could reflect greater exposure rather than any effect of the pigment, and the finding says nothing about how much lead stayed in their bodies."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.14",
+        "3.15"
+      ],
+      "word_count": 100,
+      "sources": [
+        {
+          "what": "Chatelain, Gasparini, Jacquin, Frantz 2014 Biology Letters: melanin binds metal ions and may sequester them in feathers; more melanic urban feral pigeons had higher zinc in feathers after a year of standardized conditions, which could explain their success in urban areas; a 2016 follow-up (Glob Chang Biol, PMID 27282322) exposed pigeons to lead and zinc and links melanin with immunity through pleiotropy",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24671830/"
+        }
+      ],
+      "notes": "Band 7. Life science. The rival (dark color inherited with other useful traits such as parasite resistance) is attributed to unnamed others; the 2016 paper names melanin's pleiotropic links to immunity. The key is hypothetical (in the 2016 study darker adults did not keep lower blood levels), worded only as an if-true finding. A fits both, C fits the rival, D looks like a test but leaves exposure uncontrolled and says nothing about blood levels. Reviewer replaced D (similar diets, an irrelevant property) and reworded the key.",
+      "band7_moves": [
+        "two named views; the key is evidence only the pollution account predicts",
+        "TRAP fits both (city birds carry more metal)",
+        "OPP fits the rival",
+        "TRAP: mismatched comparison (feather lead without equal exposure)"
+      ],
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "replaced D (OFF: similar diets, killed by one obvious fact) with a mismatched-comparison TRAP (more feather lead in dark birds from more polluted neighborhoods)",
+          "reworded key B so it does not repeat 'deposited ... in their feathers' from the passage"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Passage 100 words, stem 15 words naming the claimants. Discrimination: the pollution account predicts more lead in feathers and less in blood under equal doses, the rival predicts no difference in blood lead; the key splits them, A fits both, C fits the rival. After the fix D looks like support (more feather lead in dark birds) but fails on uncontrolled exposure and silence on blood levels, so no wrong option falls to one obvious fact."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w6b1_05",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description, cross-cell multi-part claim (most beds yet fewest physicians in 2020)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Health systems are often compared by the number of hospital beds and the number of physicians available for every 1,000 residents. Examining World Bank statistics for South Korea and three other countries, a student notes that hospital capacity in South Korea expanded at a remarkable pace between 2000 and 2020. The student argues, however, that this expansion was not matched by South Korea’s supply of doctors: by the end of the period, South Korea had the greatest capacity of the four countries to admit patients to hospitals relative to its population, but the smallest medical workforce.",
+      "stem": "Which choice best describes data from the table that support the student’s argument?",
+      "options": [
+        "In 2000, South Korea had fewer hospital beds and fewer physicians per 1,000 people than any of the other three countries did.",
+        "Between 2000 and 2020, the number of physicians per 1,000 people rose in all four countries, increasing the most in Belarus.",
+        "Japan had more hospital beds per 1,000 people than South Korea did in 2000, but by 2020 Japan had fewer physicians per 1,000 people than South Korea did.",
+        "In 2020, South Korea had more hospital beds per 1,000 people than Belarus, Germany, or Japan did but fewer physicians per 1,000 people than any of them."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Hospital Beds and Physicians per 1,000 People in Four Countries, 2000 and 2020",
+        "columns": [
+          "Country",
+          "Hospital beds, 2000",
+          "Hospital beds, 2020",
+          "Physicians, 2000",
+          "Physicians, 2020"
+        ],
+        "rows": [
+          [
+            "Belarus",
+            "12.0",
+            "10.1",
+            "3.3",
+            "4.6"
+          ],
+          [
+            "Germany",
+            "9.2",
+            "7.8",
+            "3.3",
+            "4.4"
+          ],
+          [
+            "Japan",
+            "14.7",
+            "12.6",
+            "1.9",
+            "2.6"
+          ],
+          [
+            "South Korea",
+            "4.7",
+            "12.7",
+            "1.3",
+            "2.5"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student argues that by the end of the period South Korea had “the greatest capacity of the four countries to admit patients” but “the smallest medical workforce.” In 2020 the table shows South Korea with 12.7 hospital beds per 1,000 people, more than Japan (12.6), Belarus (10.1), and Germany (7.8), but only 2.5 physicians per 1,000 people, fewer than Japan (2.6), Germany (4.4), and Belarus (4.6). Choice D states both parts.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, wrong year",
+          "why_wrong": "South Korea did have the fewest beds and physicians in 2000, but the argument concerns 2020, when it had the most beds; the 2000 figures show no mismatch."
+        },
+        "B": {
+          "recipe": "IRREL: accurate, wrong measure and comparison",
+          "why_wrong": "Physicians did rise everywhere, most in Belarus (3.3 to 4.6), but this says nothing about South Korea’s beds or its rank in 2020."
+        },
+        "C": {
+          "recipe": "INACC: compound with one false clause",
+          "why_wrong": "Japan did have more beds than South Korea in 2000 (14.7 to 4.7), but in 2020 Japan had more physicians per 1,000 people (2.6) than South Korea (2.5), not fewer."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.26",
+        "2.42"
+      ],
+      "word_count": 96,
+      "sources": [
+        {
+          "what": "World Bank indicators SH.MED.BEDS.ZS (hospital beds per 1,000) and SH.MED.PHYS.ZS (physicians per 1,000), API checked 2026-11-07: 2000/2020 beds Belarus 12.01/10.09, Germany 9.16/7.77, Japan 14.67/12.62, Korea 4.68/12.65; physicians Belarus 3.27/4.61, Germany 3.26/4.44, Japan 1.93/2.59, Korea 1.30/2.51",
+          "url": "https://data.worldbank.org/indicator/SH.MED.BEDS.ZS"
+        }
+      ],
+      "notes": "Hard, band 6. Health economics. Values rounded to one decimal; Korea's 2020 beds (12.65) and Japan's (12.62) round to 12.7 and 12.6, so the table keeps the order of the raw data. Every distractor uses the key's frame and is accurate for some cells (A, B) or false in one clause (C). Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 16,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Planned band 6. Cross-cell two-part claim checked against eight 2020 cells (beds and physicians for four countries, with a 12.65 vs 12.62 bed margin); A and B are accurate in the key's frame for the wrong year or measure, C is false in one close clause (2.6 vs 2.5)."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w6b1_06",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a claim with an indirect verb (says his feelings are numb, intimates his conscience is not)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Uncle Vanya is an 1897 play by Anton Chekhov, translated by Marian Fell in 1912. Early in the play, the country doctor Astroff confides to Marina, the household’s elderly nurse, that years of exhausting work have left him indifferent to the people around him. Yet in the same conversation, Astroff intimates that his sense of responsibility toward his patients remains intact: ______",
+      "stem": "Which quotation from Uncle Vanya most effectively illustrates the claim?",
+      "options": [
+        "“I am on my feet from dawn till dusk. I know no rest; at night I tremble under my blankets for fear of being dragged out to visit some one who is sick.”",
+        "“I ask nothing, I need nothing, I love no one, unless it is yourself alone.”",
+        "“I laid him on the operating table and he went and died in my arms under chloroform, and then my feelings that should have been deadened awoke again, my conscience tortured me as if I had killed the man.”",
+        "“[W]ill our descendants two hundred years from now, for whom we are breaking the road, remember to give us a kind word? No, nurse, they will forget.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Astroff, despite calling himself indifferent, “intimates that his sense of responsibility toward his patients remains intact.” In choice C, he describes a patient who “died in my arms,” after which “my conscience tortured me as if I had killed the man.” Feeling guilty over a patient’s death shows that his sense of responsibility for his patients has not been dulled, even though he says his feelings “should have been deadened.”",
+      "distractors": {
+        "A": {
+          "recipe": "nearby emotion of the same speaker (weariness and dread), keyword lure on patients",
+          "why_wrong": "It mentions the sick, but it shows exhaustion and dread of being called out, not a sense of responsibility for the patients he treats."
+        },
+        "B": {
+          "recipe": "OPP: the numbness he claims",
+          "why_wrong": "It restates his indifference to everyone but the nurse, the very self-description the claim says he undercuts."
+        },
+        "D": {
+          "recipe": "nearby emotion of the same speaker (bitterness about being forgotten)",
+          "why_wrong": "It expresses doubt that future generations will be grateful, which concerns his reputation rather than his responsibility toward patients."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.37",
+        "3.11"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Uncle Vanya, Act I, Marian Fell translation (Gutenberg #1756; Wikisource Plays by Anton Tchekoff (Fell), first series first published 1912); quotations copied from the Gutenberg text",
+          "url": "https://www.gutenberg.org/ebooks/1756"
+        },
+        {
+          "what": "Uncle Vanya first published 1897",
+          "url": "https://en.wikipedia.org/wiki/Uncle_Vanya"
+        }
+      ],
+      "notes": "Literature (drama in translation). All four quotations are Astroff's lines from one Act I conversation with Marina, checked by the reviewer against Gutenberg #1756. Trims follow bank practice: A ends at a semicolon in the source, given a period (accepted as in earlier waves); D starts after 'and thought:' and its capital is now bracketed, [W]ill; C begins after a semicolon with no change of letters. Marina is the household's old nurse, not Astroff's, so the passage now says so. The claim avoids the key's word 'feelings'. Chekhov appears in official items only through the stories Ionitch and The Bet.",
+      "band7_moves": [
+        "indirect claim verb (intimates)",
+        "distractors are the same speaker in nearby emotions (weariness, numbness, bitterness)",
+        "B is the opposite stance (the indifference he professes)",
+        "verse or drama pre-1929"
+      ],
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "D: capital changed by the trim now bracketed as “[W]ill” (source reads 'and thought: will our descendants'), as bank practice marks mid-sentence starts",
+          "A's semicolon-to-period ending kept (accepted trim in earlier waves)",
+          "passage: Marina is the household's elderly nurse, not 'his' nurse (Gutenberg cast list: 'MARINA, an old nurse'; Astroff: 'I had a nurse just like you when I was a child')"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Recipe elements are present (pre-1929 drama, indirect verb 'intimates', the same speaker in nearby states, B the opposite stance), but CB's band-7 literary items get their difficulty from hard language, and Fell's translation is plain: 'my conscience tortured me as if I had killed the man' maps to responsibility in one step and only A (dread of being called to the sick) is a close competitor. No clean hardening found without risking a second answer (the 'slaved among those people all day' line would be defensible)."
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w6b1_07",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a critic challenges an underlined claim (paintings target the clichés, not Native people)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In 1967, painter Fritz Scholder began a series of paintings of Native Americans that departed sharply from the sentimental, romanticized images of Native people long painted for tourists. His figures hold beer cans or ice cream cones, sit beside cats, or are draped in American flags, all rendered in bold, expressionistic brushwork. The series provoked immediate controversy, and some viewers felt that it demeaned the very people it depicted. <u>Scholder’s defenders, however, have argued that the paintings target not Native people but the stereotypes through which non-Native audiences had learned to see them.</u>",
+      "stem": "Which quotation from an art critic would most directly challenge the underlined claim?",
+      "options": [
+        "“The beer cans, flags, and ice cream cones in these portraits are painted with the same bold, earnest strokes as the faces, and nothing in the handling marks them as absurd. Without some sign of the painter’s distance, a viewer who already holds the cliché will find it confirmed, not exposed.”",
+        "“Scholder took the sentimental Indian of tourist paintings and handed him a beer can or an ice cream cone. Set beside such ordinary objects of modern American life, the old romantic image suddenly looks as manufactured as the products themselves, and the joke falls on the buyers who wanted that image, not on the people portrayed.”",
+        "“Arguments over whether Scholder honored or demeaned his subjects tend to overlook how he painted them. He came to these portraits from abstract landscape painting, and his bold, expressionistic brushwork, far more than his choice of beer cans or flags, is what sets the canvases apart from earlier paintings of Native people.”",
+        "“That the series stirred immediate controversy is often cited against Scholder. Yet outrage is just what one would expect from work that unsettles comfortable assumptions about how Native people ought to be pictured, and the anger the paintings provoked is best understood as a measure of their success.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that the paintings “target not Native people but the stereotypes through which non-Native audiences had learned to see them.” Choice A disputes this: the critic argues that “nothing in the handling marks them as absurd,” so that a viewer who holds the cliché “will find it confirmed, not exposed.” If the paintings leave the stereotype confirmed rather than exposed, it is hard to say that the stereotype is what they target, which challenges the defenders’ reading.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: sides with the underlined claim",
+          "why_wrong": "It argues that the old romantic image “looks as manufactured as the products themselves” and that “the joke falls on the buyers who wanted that image, not on the people portrayed,” which supports the claim that the paintings target stereotypes."
+        },
+        "C": {
+          "recipe": "TRAP: sets the debate aside (technique, not meaning)",
+          "why_wrong": "It turns from the debate to Scholder’s brushwork and says nothing about whether the paintings target Native people or stereotypes, so it neither supports nor challenges the claim."
+        },
+        "D": {
+          "recipe": "OPP disguised as a concession (mentions the controversy, then defends the series)",
+          "why_wrong": "It mentions the controversy but treats the anger as a sign that the series unsettled assumptions about how Native people are pictured, which agrees with the defenders."
+        }
+      },
+      "models": [
+        "3.21",
+        "3.3",
+        "3.33"
+      ],
+      "word_count": 93,
+      "sources": [
+        {
+          "what": "Fritz Scholder, Wikipedia: from 1967 a series on the Native American, an immediate controversy; Indians painted with American flags, beer cans and cats; his target was the loaded national cliché and guilt of the dominant culture; movement Abstract Expressionism",
+          "url": "https://en.wikipedia.org/wiki/Fritz_Scholder"
+        },
+        {
+          "what": "Myrna Oliver, Los Angeles Times obituary, 15 Feb 2005: bold expressionist style; disdain for 'noble savage' stereotypes and sentimental images painted for tourists; earlier abstract landscapes; Super Indian No. 2 (a man in a buffalo headdress eating an ice cream cone); an Indian draped in an American flag; Indian With Beer Can (1969); seen by others as 'messing up' Indian art and even demeaning Indians",
+          "url": "https://www.latimes.com/archives/la-xpm-2005-feb-15-me-scholder15-story.html"
+        }
+      ],
+      "notes": "Band 7. Arts. Reviewer rebuilt the passage and all four critic quotations so that every fact in them is on one of the two cited pages (sunglasses, Pop art, 'noble warrior', 'ceremonial dress' and 'European expressionism' were on neither). Critic quotations are invented and unattributed; none repeats the real Berlo and Phillips or Goodyear quotations on those pages. The key no longer restates the defenders' claim ('usually defended as attacks on stereotypes, but'), so the student must infer that a cliché left confirmed cannot be the paintings' target. Quotations 47 to 55 words that argue.",
+      "band7_moves": [
+        "stem asks which quotation challenges an underlined claim",
+        "quotations of 47 to 55 words that argue",
+        "OPP and a disguised OPP that concedes the offense",
+        "TRAP that sets the debate aside"
+      ],
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 12,
+        "fixes": [
+          "passage: removed 'sunglasses' and 'solemn ... images many collectors then expected' (not on the cited page); now uses page facts (sentimental images painted for tourists, ice cream cones, flags, cats, bold expressionist style, seen as demeaning); added the LA Times obituary as a second source",
+          "rewrote all four invented critic quotations so every fact in them is on the cited pages (old A, B, C used ceremonial dress, Pop art bright colors, the noble warrior and European expressionism, which were not)",
+          "key A no longer echoes the underlined claim; the challenge is now inferred (cliché confirmed, not exposed)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Stem asks which quotation challenges an underlined claim; quotations of 47 to 55 words that argue, as in CB's band-7 T3 items. After the fix the key never names the defenders' view: the student must infer that a cliché left 'confirmed, not exposed' cannot be what the paintings target. B sides with the claim, D opens like an attack ('often cited against Scholder') and then defends the series, C sets the debate aside."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w6b1_08",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion, condition vs control across two treatments and three stages (flooding gap larger than leveling gap at every stage)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Rice paddies near Malanville, in northern Benin, provide breeding habitat for Anopheles mosquitoes, which transmit malaria, and local farmers keep their fields continuously flooded throughout the growing season. Researchers led by Innocent Djègbè investigated whether alternative management practices could reduce mosquito breeding. In experimental plots, they compared continuous flooding with intermittent flooding, in which fields are periodically drained, and compared evenly leveled fields with unevenly leveled ones, sampling the water for larvae at three stages of rice development. The irrigation schedule proved far more consequential than leveling: at every stage, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "unevenly leveled plots had more larvae per sample than evenly leveled plots did, and the difference between the two was largest at the tillering stage.",
+        "the gap in larvae per sample between continuously and intermittently flooded plots exceeded the gap between evenly and unevenly leveled plots.",
+        "intermittently flooded plots had fewer larvae per sample than any other type of plot, with the fewest larvae of all found at the tillering stage.",
+        "continuously flooded plots had more larvae per sample than unevenly leveled plots did, which in turn had more larvae than evenly leveled plots did."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Mean Number of Mosquito Larvae per 350-Milliliter Water Sample in Rice Plots",
+        "columns": [
+          "Growth stage",
+          "Continuous flooding",
+          "Intermittent flooding",
+          "Evenly leveled",
+          "Unevenly leveled"
+        ],
+        "rows": [
+          [
+            "Transplanting",
+            "1.92",
+            "0.79",
+            "1.37",
+            "1.54"
+          ],
+          [
+            "Tillering",
+            "2.69",
+            "1.23",
+            "1.93",
+            "2.23"
+          ],
+          [
+            "Maturation",
+            "0.69",
+            "0.32",
+            "0.49",
+            "0.57"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement says the irrigation schedule “proved far more consequential than leveling” at every stage, so the flooding gap must exceed the leveling gap at all three stages. It does: 1.92 vs 0.79 (a gap of 1.13) against 1.37 vs 1.54 (0.17) at transplanting; 2.69 vs 1.23 (1.46) against 1.93 vs 2.23 (0.30) at tillering; and 0.69 vs 0.32 (0.37) against 0.49 vs 0.57 (0.08) at maturation. Choice B states this comparison.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, but about leveling only",
+          "why_wrong": "Uneven plots did have more larvae, with the largest gap at tillering (0.30), but this says nothing about how flooding compares with leveling."
+        },
+        "C": {
+          "recipe": "INACC: wrong extreme",
+          "why_wrong": "Intermittently flooded plots had the fewest larvae at each stage, but their lowest count came at maturation (0.32), not tillering (1.23)."
+        },
+        "D": {
+          "recipe": "TRAP: accurate ordering of mismatched conditions",
+          "why_wrong": "The ordering holds at every stage, but it never compares the two flooding methods with each other, so it cannot show that the irrigation schedule mattered more than leveling."
+        }
+      },
+      "models": [
+        "3.38",
+        "3.46",
+        "3.4"
+      ],
+      "word_count": 90,
+      "sources": [
+        {
+          "what": "Djegbe et al. 2020 Malaria Journal 19:333 (PMC7491134), Malanville, Benin: continuous flooding the only system farmers used; Table: mosquito larvae density per 350 ml by tillage, flooding and levelling at transplanting, tillering and maturation (CF 1.922/2.694/0.689; IF 0.792/1.225/0.317; NL 1.367/1.925/0.492; AL 1.539/2.228/0.572)",
+          "url": "https://doi.org/10.1186/s12936-020-03406-2"
+        }
+      ],
+      "notes": "Hard, band 6. Public health and agriculture. Values rounded to two decimals from the paper's table (decimal commas). 'Normal/abnormal levelling' rendered as evenly/unevenly leveled. The tillage columns are left out of the table. A and D are accurate but do not compare the gaps; C is a wrong-extreme misreading. Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 15,
+        "fixes": [
+          "table title: the paper's Table 2 counts mosquito larvae per 350 ml, not Anopheles larvae only (title changed from 'Anopheles Larvae' to 'Mosquito Larvae'); all twelve values match it"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Planned band 6. Two gap computations at each of three stages (six subtractions, three comparisons); A and D are accurate but never compare the two gaps, C is a wrong-extreme misreading."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.hard.w6b1_09",
+      "template": "Q2_P5_control",
+      "subtype": "Data description, condition vs control with several outcome measures, only two of which bear on the claim (fewer visits and shorter visits)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "House mice introduced to New Zealand prey on the seeds, insects, and eggs of native species, and sanctuaries fenced to exclude them can be reinvaded wherever a fence is damaged. Because mice tend to avoid brightly illuminated places where predators could detect them, Bridgette Farnworth and colleagues investigated whether artificial lighting could deter mice from vulnerable locations. They offered seeds in dark trays and in lamp-lit trays to wild-caught mice held in outdoor enclosures and to wild mice inside a sanctuary. The researchers concluded that light discouraged mice not only from approaching a food source but also from lingering at it once they arrived.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Captive mice removed about 15.3 seeds from dark trays but only about 2.0 seeds from lit trays, and wild mice also removed fewer seeds from lit trays than from dark trays.",
+        "Wild mice removed about 6.7 seeds from dark trays in 12 hours, whereas captive mice removed about 15.3 seeds from dark trays in only 3.5 hours.",
+        "Captive mice visited lit trays less than half as often as dark trays, and each visit to a lit tray lasted about 8 seconds, compared with about 45 seconds at a dark tray.",
+        "Captive mice visited lit trays more often than dark trays, but each of their visits to a lit tray was much shorter than their visits to a dark tray."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Foraging by Mice at Dark and Lit Seed Trays",
+        "columns": [
+          "Measure",
+          "Dark trays",
+          "Lit trays"
+        ],
+        "rows": [
+          [
+            "Seeds removed by captive mice (per 3.5 hours)",
+            "15.3",
+            "2.0"
+          ],
+          [
+            "Seeds removed by wild mice (per 12 hours)",
+            "6.7",
+            "0.4"
+          ],
+          [
+            "Visits by captive mice",
+            "29.0",
+            "12.0"
+          ],
+          [
+            "Seconds per visit by captive mice",
+            "44.8",
+            "8.2"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion has two parts: light discouraged mice from “approaching a food source” and from “lingering at it once they arrived.” Visits measure approaching, and seconds per visit measure lingering. Captive mice made 12.0 visits to lit trays against 29.0 to dark ones, less than half as many, and stayed about 8.2 seconds per visit at lit trays against 44.8 at dark ones. Choice C reports both.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, outcome measure that cannot separate the two parts",
+          "why_wrong": "Fewer seeds removed from lit trays is accurate, but it could come from fewer visits, shorter visits, or both, so it does not show that light cut lingering as well as approaching."
+        },
+        "B": {
+          "recipe": "IRREL: accurate, wrong comparison (wild vs captive, dark trays only)",
+          "why_wrong": "Both numbers are accurate, but they compare two groups of mice at dark trays and over different times, saying nothing about the effect of light."
+        },
+        "D": {
+          "recipe": "INACC: half false",
+          "why_wrong": "Visits to lit trays were shorter, but captive mice made fewer visits to lit trays (12.0) than to dark trays (29.0), not more."
+        }
+      },
+      "models": [
+        "3.43",
+        "3.5",
+        "3.1"
+      ],
+      "word_count": 104,
+      "sources": [
+        {
+          "what": "Farnworth, Innes, Waas 2016 PLoS ONE (PMC4711984), Converting predation cues into conservation tools: the effect of light on mouse foraging behaviour, Maungatautari sanctuary: captive mice removed 15.33 seeds from dark controls vs 2.00 from illuminated areas per 3.5 h; wild mice 6.67 vs 0.42 per 12 h; visits 29.00 vs 12.00; 44.83 vs 8.17 seconds per visit",
+          "url": "https://doi.org/10.1371/journal.pone.0145432"
+        }
+      ],
+      "notes": "Hard, band 6. Ecology and conservation. Values rounded to one decimal from the abstract. Design wrinkle: four measures, only visits and visit length separate approaching from lingering; A and B are accurate but cannot decide the two-part claim, D is half false. Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Planned band 6. Design wrinkle (four measures, only visits and seconds per visit separate approaching from lingering); A and B accurate but cannot decide the two-part claim, D half false."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P67_criterion.hard.w6b1_10",
+      "template": "Q1_P67_criterion",
+      "subtype": "Data completion with a passage criterion (inverse relation between the Hubble constant and the universe's age)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The Hubble constant describes how rapidly the universe is expanding, and it allows astronomers to estimate the universe’s age: the higher the value of the constant, the faster the expansion and therefore the younger the universe must be. Recent estimates disagree, with the value derived from the cosmic microwave background, radiation left over from the early universe, falling below values derived from observations of comparatively nearby stars and galaxies. Astronomer Wendy Freedman has argued that her team’s measurement, which relies on red giant stars, is less affected by several sources of error than measurements based on Cepheid variable stars are. If Freedman’s estimate is correct, then the universe is likely ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "older than the cosmic microwave background estimate implies but younger than the estimates based on lensed quasars and Cepheid variable stars imply.",
+        "younger than all three of the other estimates imply, since the red giant method avoids errors that affect those estimates.",
+        "younger than the estimates based on the cosmic microwave background and lensed quasars imply but older than the estimate based on Cepheid variable stars implies.",
+        "younger than the cosmic microwave background estimate implies but older than the estimates based on lensed quasars and Cepheid variable stars imply."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Four Estimates of the Hubble Constant",
+        "columns": [
+          "Researchers (year)",
+          "Method",
+          "Estimate (kilometers per second per megaparsec)"
+        ],
+        "rows": [
+          [
+            "Planck Collaboration (2018)",
+            "cosmic microwave background",
+            "67.4"
+          ],
+          [
+            "Freedman and colleagues (2019)",
+            "red giant stars",
+            "69.8"
+          ],
+          [
+            "H0LiCOW collaboration (2019)",
+            "gravitationally lensed quasars",
+            "73.3"
+          ],
+          [
+            "Riess and colleagues (2019)",
+            "Cepheid variable stars",
+            "74.0"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "According to the passage, “the higher the value of the constant, ... the younger the universe must be.” Freedman’s estimate, 69.8, is higher than the cosmic microwave background estimate (67.4), so it implies a younger universe than that estimate does, and it is lower than the lensed quasar (73.3) and Cepheid (74.0) estimates, so it implies an older universe than those do. Choice D states this.",
+      "distractors": {
+        "A": {
+          "recipe": "WDIR: proxy applied the wrong way",
+          "why_wrong": "It treats a higher constant as meaning an older universe, reversing the relation the passage states."
+        },
+        "B": {
+          "recipe": "INACC: false reading of the order",
+          "why_wrong": "Freedman’s 69.8 is lower than two of the other estimates, so it implies a younger universe than only the cosmic microwave background estimate, not all three."
+        },
+        "C": {
+          "recipe": "INACC: compound with one false clause",
+          "why_wrong": "Freedman’s estimate is lower than the lensed quasar estimate (73.3), so it implies an older universe than that estimate does, not a younger one."
+        }
+      },
+      "models": [
+        "3.27",
+        "3.22",
+        "2.8"
+      ],
+      "word_count": 110,
+      "sources": [
+        {
+          "what": "Hubble's law, Wikipedia: Planck 2018 67.4; Hubble Space Telescope red giant (TRGB) 2019 69.8 (Freedman et al.); H0LiCOW 2019 73.3; Riess et al. 2019 74.03; early vs late universe measurements disagree (Hubble tension)",
+          "url": "https://en.wikipedia.org/wiki/Hubble%27s_law"
+        },
+        {
+          "what": "Freedman et al. 2019, The Carnegie-Chicago Hubble Program VIII (arXiv abstract): Ho = 69.8 from the tip of the red giant branch; several advantages of halo TRGB distances relative to Cepheid variables (low reddening, minimal crowding or blending, shallow sensitivity to metallicity)",
+          "url": "https://arxiv.org/abs/1907.05922"
+        }
+      ],
+      "notes": "Hard, band 6. Astronomy. The passage states the inverse proxy (higher constant, younger universe) that must be applied to the table; it is a simplification of the age-constant relation for a given cosmological model. Reviewer narrowed Freedman's claim to what her 2019 abstract says (advantages over Cepheid-based distances), since 'avoids several sources of error affecting other methods' went beyond it. A is the reversed proxy, B and C false readings.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "passage: Freedman's claim narrowed to what her 2019 abstract states (TRGB less affected than Cepheid measurements by reddening, crowding, metallicity), was 'avoids several sources of error affecting other methods'; added the arXiv abstract as a source"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Planned band 6. Passage proxy (higher constant, younger universe) applied to three comparisons; A is the proxy turned the wrong way (WDIR), B and C are false readings of the order; options are compound clauses of 15 to 25 words."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.hard.w6b1_11",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion, pairwise comparison that breaks a monotonic trend (a middle period beats a later one), with a lure from outside the table",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Trepanation, the removal of a piece of the skull, was practiced in many ancient societies, but more trepanned skulls have been found in Peru than anywhere else. By examining more than 800 such skulls for healing around the opening, a sign that the patient lived long after the operation, physician David Kushner and colleagues estimated survival rates across nearly two thousand years of Peruvian history. Their estimates suggest that surgeons’ success generally grew over time, though the improvement was not a simple, steady climb: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "patients treated in 1000–1400 CE survived at rates as high as 91%, a higher figure than the 75% to 83% recorded for patients in the later Inca period.",
+        "patients treated during the Inca period survived at rates of 75% to 83%, a higher figure than for patients who underwent the operation anywhere else in the ancient world.",
+        "patients treated in 400–200 BCE survived at a rate of about 40%, lower than the rates recorded for patients in either of the two later periods.",
+        "patients treated during the Inca period survived at rates of 75% to 83%, lower than the rate of about 40% recorded for patients in the earliest period."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Estimated Long-Term Survival after Trepanation in Ancient Peru",
+        "columns": [
+          "Period",
+          "Estimated survival rate"
+        ],
+        "rows": [
+          [
+            "400–200 BCE",
+            "about 40%"
+          ],
+          [
+            "1000–1400 CE",
+            "up to 91%"
+          ],
+          [
+            "Inca period (1400s–1500s CE)",
+            "75%–83%"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement says the improvement “was not a simple, steady climb,” so the completion must show a later period doing worse than an earlier one. The table shows survival as high as 91% in 1000–1400 CE but only 75% to 83% in the later Inca period. Choice A gives this drop, which breaks the steady rise.",
+      "distractors": {
+        "B": {
+          "recipe": "OUTS: comparison with a figure not in the table or passage",
+          "why_wrong": "The table gives rates only for Peru, so it cannot show how Peru compared with other ancient societies, and such a comparison would not show that Peru’s own improvement was uneven."
+        },
+        "C": {
+          "recipe": "CONTRA: true data that fit a steady rise",
+          "why_wrong": "The earliest period does have the lowest rate, but that shows improvement over time, not the break in the climb the statement describes."
+        },
+        "D": {
+          "recipe": "INACC: reversed comparison",
+          "why_wrong": "The Inca-period rate of 75% to 83% is higher, not lower, than the earliest period’s 40%."
+        }
+      },
+      "models": [
+        "3.29",
+        "3.30",
+        "2.32"
+      ],
+      "word_count": 84,
+      "sources": [
+        {
+          "what": "Kushner, Verano, Titelbaum 2018 World Neurosurgery 114:245-251: more prehistoric trepanned crania in Peru than anywhere else; more than 800 trepanned crania; long-term survival about 40% (400-200 BC), a high of 91% (AD 1000-1400), 75%-83% average in the Inca period (AD 1400s-1500); Civil War cranial surgery mortality 46%-56%, survival unknown",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29604358/"
+        }
+      ],
+      "notes": "Hard, band 6. Archaeology and history of medicine. Kushner is a physician (physical medicine and rehabilitation). Healing around the opening is how long-term survival is judged in trepanation studies (simplified). B reaches outside the table (other ancient societies, which the source compares only through a literature review); C is true but fits a steady rise; D reversed. Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Q1_P3_pairwise has no band-7 official items, so a strong band 6 at most: the key must show the break in the climb (a middle period above a later one); C is true but fits a steady rise, B reaches outside the table, D reverses a comparison."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w6b1_12",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a claim with a set addressee (the Cat speaks to Tyltyl against the Dog)",
+      "tier": "medium",
+      "passage": "The Blue Bird is a 1908 play by Maurice Maeterlinck. In the play, the children Tyltyl and Mytyl search for the Blue Bird of Happiness, accompanied by animals and household objects that have magically come to life, including their devoted Dog and their Cat. The Cat, who secretly hopes the expedition will fail, repeatedly tries to turn Tyltyl against the Dog, as when the Cat tells Tyltyl, ______",
+      "stem": "Which quotation from a translation of The Blue Bird most effectively illustrates the claim?",
+      "options": [
+        "“Ah, there you are, my little master!... How well you look and how pretty, this evening!....”",
+        "“But why have you brought the Dog?... I have told you he is on the worst terms with everybody, even the trees.... I fear that his odious presence will spoil everything....”",
+        "“It is nothing; it is our friends, Bread and Sugar; Water is not very well and Fire could not come, because he is related to Light.... The Dog is the only one who is not on our side; but it is never possible to keep him away....”",
+        "“That is just what I was saying to them, madam.... I was encouraging them to do their duty bravely and conscientiously; unfortunately, the Dog, who kept on interrupting me....”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that the Cat “tries to turn Tyltyl against the Dog” in what the Cat says to Tyltyl. In choice B, the Cat asks Tyltyl, “why have you brought the Dog?”, says the Dog “is on the worst terms with everybody,” and warns that “his odious presence will spoil everything,” urging the boy to see his loyal Dog as a problem.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: right addressee, wrong aim (flattery only)",
+          "why_wrong": "The Cat flatters Tyltyl here but says nothing about the Dog."
+        },
+        "C": {
+          "recipe": "keyword lure: mentions the Dog, wrong addressee",
+          "why_wrong": "The Cat is telling an ally which of “our friends” have come, so the line reveals the Cat’s scheming without speaking to Tyltyl or trying to turn him against the Dog."
+        },
+        "D": {
+          "recipe": "keyword lure: blames the Dog to someone else",
+          "why_wrong": "The Cat blames the Dog while speaking to “madam” about the others (“them”), not to Tyltyl."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.36",
+        "2.13"
+      ],
+      "word_count": 67,
+      "sources": [
+        {
+          "what": "The Blue Bird, translated by Alexander Teixeira de Mattos (Gutenberg #8606); quotations copied from the Gutenberg text (Acts III and IV: the Cat to Tyltyl, the Cat to Night, the Cat to Light)",
+          "url": "https://www.gutenberg.org/ebooks/8606"
+        },
+        {
+          "what": "The Blue Bird (L'Oiseau bleu), 1908 play by Maurice Maeterlinck, premiered 1908 at the Moscow Art Theatre; English translation by Alexander Teixeira de Mattos",
+          "url": "https://en.wikipedia.org/wiki/The_Blue_Bird_(play)"
+        }
+      ],
+      "notes": "Medium. Literature (drama in translation). Quotations verbatim including the text's four-dot ellipses (reviewer checked all four against Gutenberg #8606: B is the Cat aside to Tyltyl, C to Night, D to the Fairy). Reviewer extended C to the whole speech: alone, 'The Dog is the only one who is not on our side' could be read as said to Tyltyl, a second defensible answer; the full speech ('our friends, Bread and Sugar ... Fire could not come, because he is related to Light') shows it is said to an ally. The translation year is left out because the Gutenberg text carries a 1910 note and the first edition date was not confirmed from a fetched page.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "C extended to the Cat's whole speech to Night (from 'It is nothing;'), since the bare line 'The Dog is the only one who is not on our side' gave no sign of its addressee and could be defended as said to Tyltyl",
+          "D why_wrong: 'them' are the Cat's companions, not the children (the Fairy is addressing the animals and objects)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w6b1_13",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a conclusion drawn from a chemical trace (a compound that forms only with an alkaline binding medium)",
+      "tier": "medium",
+      "passage": "Rembrandt van Rijn is known for his impasto technique, in which lead white paint is laid on so thickly that it stands up from the surface of the canvas. The exact recipe for this paint has never been recorded. Using X-ray diffraction, Victor Gonzalez and colleagues examined microscopic paint samples from four of Rembrandt’s paintings and detected plumbonacrite, a rare lead compound, in areas of impasto. They concluded that the compound is evidence that Rembrandt mixed his lead white pigment with an alkaline binding medium.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Paint samples from Rembrandt’s later paintings contained more plumbonacrite than samples from his earlier paintings did.",
+        "Lead white paints used by other Dutch painters of Rembrandt’s time also contained cerussite and hydrocerussite, the two lead compounds that make up most of that pigment.",
+        "Plumbonacrite occurs naturally at only a few sites in the world, most of them in regions where lead ore was once mined.",
+        "In laboratory tests, lead white pigment produced plumbonacrite when mixed with an alkaline binding medium but not when mixed with a nonalkaline one."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that plumbonacrite “is evidence that Rembrandt mixed his lead white pigment with an alkaline binding medium.” Choice D shows why the compound would be such evidence: in laboratory tests, lead white produced plumbonacrite only when mixed with an alkaline binding medium, so finding it in Rembrandt’s impasto points to that kind of medium.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: when the compound appears, not why",
+          "why_wrong": "A difference between earlier and later paintings says nothing about what kind of binding medium produces plumbonacrite."
+        },
+        "B": {
+          "recipe": "OFF: ingredients shared with other painters",
+          "why_wrong": "Common lead compounds in other painters’ lead white do not show what kind of binding medium Rembrandt used or what produces plumbonacrite."
+        },
+        "C": {
+          "recipe": "OFF: where the compound forms in nature",
+          "why_wrong": "Where plumbonacrite occurs in nature does not show that it forms in paint only when the binding medium is alkaline."
+        }
+      },
+      "models": [
+        "2.21",
+        "2.33",
+        "2.38"
+      ],
+      "word_count": 85,
+      "sources": [
+        {
+          "what": "Gonzalez, Cotte, Wallez, van Loon, de Nolf, Eveno, Keune, Noble, Dik 2019, Angewandte Chemie International Edition 58:5619-5622: Rembrandt renowned for his impasto technique with lead white paint; exact formulation a mystery; X-ray diffraction of microscopic paint samples from four Rembrandt masterpieces; the rare lead compound plumbonacrite detected in areas of impasto, evidence of the use of an alkaline binding medium",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30614602/"
+        }
+      ],
+      "notes": "Medium. Arts and chemistry. Reviewer replacement for the Corsican blue tit item (aromatic nest plants that do not cut parasites but help chicks another way), a concept twin of live inferences.S1.medium.w4b2_18 (starlings' aromatic nest herbs, same premise). The passage states only what the abstract states; the laboratory key is hypothetical, worded as an if-true finding. Distractors are off-target facts about the same compound or pigment. Subject grepped (Rembrandt, impasto, plumbonacrite, lead white) and claimed.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced the whole item: the Corsican blue tit subject (aromatic plants in nests do not reduce parasites, yet chicks do better) repeats the premise of live inferences.S1.medium.w4b2_18 (starlings' aromatic herbs); new subject Rembrandt's impasto and plumbonacrite (Gonzalez et al. 2019), grepped and claimed, key kept at D"
+        ],
+        "status": "fixed",
+        "blind_answer_note": "blind answer D was given on the replaced blue tit item, which agreed with its key; the new item was solved again by the reviewer: D, one defensible answer"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w6b1_14",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a conclusion that an object was made on purpose (cord structure vs a chance tangle)",
+      "tier": "medium",
+      "passage": "Archaeologists have long suspected that Neanderthals twisted plant fibers into string, but because such perishable materials rarely survive for millennia, the evidence has remained scarce. In 2020, Bruce Hardy and colleagues described a minuscule bundle of fibers adhering to a stone tool excavated at Abri du Maras, a rock shelter in southeastern France. They concluded that the bundle was not an accidental tangle but a deliberately manufactured three-ply cord, in which fibers had been twisted into strands that were then twisted together.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Under magnification, the bundle’s three strands were each twisted one way and then wound around one another the opposite way, as in cord made by people.",
+        "The fibers in the bundle came from the inner bark of a conifer, a kind of tree that would have grown near the rock shelter when Neanderthals lived there.",
+        "Other stone tools from Abri du Maras carry traces of both plant and animal material, indicating that the tools were used for a variety of tasks.",
+        "Plant fibers that drift into rock shelters are often preserved only when they happen to be pressed against hard surfaces such as stone tools."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that the bundle was “a deliberately manufactured three-ply cord,” with fibers “twisted into strands that were then twisted together.” Choice A reports exactly that structure: three strands, each twisted one way and then wound around one another the opposite way, the pattern that holds cord together and that loose fibers do not form by chance.",
+      "distractors": {
+        "B": {
+          "recipe": "OFF: true detail about the material, not the making",
+          "why_wrong": "Knowing which tree the fibers came from does not show that they were twisted on purpose."
+        },
+        "C": {
+          "recipe": "OFF: other objects at the site",
+          "why_wrong": "Residues on other tools concern how tools were used, not whether this bundle is cord."
+        },
+        "D": {
+          "recipe": "OPP: points toward chance preservation",
+          "why_wrong": "If drifting fibers are commonly trapped against stone, the bundle could be an accidental deposit, which weakens rather than supports the conclusion."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.1",
+        "2.33"
+      ],
+      "word_count": 82,
+      "sources": [
+        {
+          "what": "Hardy, Moncel, Kerfant et al. 2020 Scientific Reports: twisted fibres on stone tools from Abri du Maras led to the hypothesis of Neanderthal string; direct evidence: a 3-ply cord fragment made from inner bark fibres on a stone tool recovered in situ",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32273518/"
+        }
+      ],
+      "notes": "Medium. Archaeology. The key's twist directions (strands one way, plied the other way) match the published description; B is a true detail (inner bark, conifer) that does not decide deliberate making. Abri du Maras is in the Ardèche, southeastern France. Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w6b1_15",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion, pairwise comparison on a second measure after a shared first one",
+      "tier": "medium",
+      "passage": "Freshwater withdrawals are the water a country extracts from rivers, lakes, and underground aquifers for agriculture, for industry, and for household and municipal consumption. Analyzing World Bank statistics, a student finds that the distribution of this water among the three sectors can differ dramatically even between countries whose largest use is identical. In 2017, for example, Germany and Estonia both directed most of their withdrawals to industry, but ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "Egypt used about 79% of its withdrawals for agriculture, while Morocco used about 88% for agriculture.",
+        "Estonia used about 96% of its withdrawals for industry, while Germany used about 3% for agriculture.",
+        "Germany used about 38% of its withdrawals for domestic purposes, while Estonia used only about 3%.",
+        "Germany used about 59% of its withdrawals for industry, more than Estonia’s share of about 96%."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Share of Freshwater Withdrawals by Sector in Four Countries, 2017",
+        "columns": [
+          "Country",
+          "Agriculture (%)",
+          "Industry (%)",
+          "Domestic use (%)"
+        ],
+        "rows": [
+          [
+            "Egypt",
+            "79.2",
+            "7.0",
+            "13.9"
+          ],
+          [
+            "Estonia",
+            "0.3",
+            "96.4",
+            "3.3"
+          ],
+          [
+            "Germany",
+            "3.3",
+            "58.8",
+            "37.9"
+          ],
+          [
+            "Morocco",
+            "87.8",
+            "2.0",
+            "10.2"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example needs a sharp difference between Germany and Estonia beyond their shared reliance on industry. The table shows Germany using 37.9% of its withdrawals for domestic purposes and Estonia only 3.3%. Choice C reports this contrast.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong group: the other pair of countries",
+          "why_wrong": "The figures for Egypt and Morocco are accurate, but the example is about Germany and Estonia."
+        },
+        "B": {
+          "recipe": "IRREL: accurate values on two different measures",
+          "why_wrong": "Both numbers are accurate, but they compare Estonia’s industry share with Germany’s agriculture share, which is not a difference in the same use."
+        },
+        "D": {
+          "recipe": "reversed direction",
+          "why_wrong": "Germany’s industrial share of 58.8% is smaller, not larger, than Estonia’s 96.4%."
+        }
+      },
+      "models": [
+        "2.27",
+        "2.32",
+        "2.18"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "World Bank (FAO AQUASTAT) indicators ER.H2O.FWAG.ZS, ER.H2O.FWIN.ZS, ER.H2O.FWDM.ZS, 2017, API checked 2026-11-07: Egypt 79.16/6.97/13.87; Estonia 0.25/96.42/3.33; Germany 3.32/58.77/37.91; Morocco 87.78/2.03/10.19",
+          "url": "https://data.worldbank.org/indicator/ER.H2O.FWIN.ZS"
+        }
+      ],
+      "notes": "Medium. Geography and resources. Values rounded to one decimal (rows sum to 99.9 to 100.1). Two comparisons in the frame: the shared industrial majority is given, the blank needs the second measure. Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 12,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.medium.w6b1_16",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description, trend in one series against the direction of the others",
+      "tier": "medium",
+      "passage": "Some of the electricity that power plants generate never reaches consumers. It is lost along transmission and distribution lines, through deteriorating equipment, and through theft. Measured as a share of all the electricity a nation produces, these losses are often used to judge how well its power grid is run. Reviewing World Bank figures on four South Asian countries, a student concludes that while losses diminished across much of the region in the 2000s and early 2010s, Nepal’s grid moved in the opposite direction.",
+      "stem": "Which choice best describes data from the graph that support the student’s conclusion?",
+      "options": [
+        "Nepal’s losses were lower than India’s and Pakistan’s in 2000, at about 21% of the electricity produced.",
+        "Losses in India, Pakistan, and Sri Lanka were lower in 2014 than in 2000, whereas Nepal’s rose from about 21% to about 32% of the electricity produced.",
+        "Pakistan’s losses rose between 2000 and 2002 before falling to about 16% of the electricity produced in 2010.",
+        "Nepal’s losses increased between every pair of consecutive years shown, so that they reached their highest level of the entire period in 2014."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Electric Power Transmission and Distribution Losses in Four South Asian Countries, 2000–2014",
+        "x_axis": "Year",
+        "y_axis": "Losses (% of electricity produced)",
+        "description": "Four lines at 2000, 2002, 2004, 2006, 2008, 2010, 2012 and 2014; y-axis 0 to 40 in steps of 5. Nepal: about 21.2, 19.7, 27.1, 29.7, 31.9, 34.3, 30.3, 32.3 (a dip in 2002, a climb to a peak in 2010, then about 30 to 32). India: about 27.6, 27.0, 26.0, 23.9, 21.4, 20.0, 19.1, 17.7 (steady fall). Pakistan: about 24.3, 26.5, 24.6, 22.3, 21.2, 16.2, 17.0, 16.5 (a rise to 2002, then a fall). Sri Lanka: about 21.0, 18.5, 16.6, 16.4, 14.8, 13.8, 10.0, 11.4 (a fall). In 2014 Nepal is the highest of the four lines.",
+        "data": [
+          {
+            "series": "Nepal",
+            "points": [
+              [
+                "2000",
+                21.2
+              ],
+              [
+                "2002",
+                19.7
+              ],
+              [
+                "2004",
+                27.1
+              ],
+              [
+                "2006",
+                29.7
+              ],
+              [
+                "2008",
+                31.9
+              ],
+              [
+                "2010",
+                34.3
+              ],
+              [
+                "2012",
+                30.3
+              ],
+              [
+                "2014",
+                32.3
+              ]
+            ]
+          },
+          {
+            "series": "India",
+            "points": [
+              [
+                "2000",
+                27.6
+              ],
+              [
+                "2002",
+                27.0
+              ],
+              [
+                "2004",
+                26.0
+              ],
+              [
+                "2006",
+                23.9
+              ],
+              [
+                "2008",
+                21.4
+              ],
+              [
+                "2010",
+                20.0
+              ],
+              [
+                "2012",
+                19.1
+              ],
+              [
+                "2014",
+                17.7
+              ]
+            ]
+          },
+          {
+            "series": "Pakistan",
+            "points": [
+              [
+                "2000",
+                24.3
+              ],
+              [
+                "2002",
+                26.5
+              ],
+              [
+                "2004",
+                24.6
+              ],
+              [
+                "2006",
+                22.3
+              ],
+              [
+                "2008",
+                21.2
+              ],
+              [
+                "2010",
+                16.2
+              ],
+              [
+                "2012",
+                17.0
+              ],
+              [
+                "2014",
+                16.5
+              ]
+            ]
+          },
+          {
+            "series": "Sri Lanka",
+            "points": [
+              [
+                "2000",
+                21.0
+              ],
+              [
+                "2002",
+                18.5
+              ],
+              [
+                "2004",
+                16.6
+              ],
+              [
+                "2006",
+                16.4
+              ],
+              [
+                "2008",
+                14.8
+              ],
+              [
+                "2010",
+                13.8
+              ],
+              [
+                "2012",
+                10.0
+              ],
+              [
+                "2014",
+                11.4
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The student concludes that losses “diminished across much of the region” while Nepal “moved in the opposite direction.” The graph shows India falling from about 27.6% to 17.7%, Pakistan from about 24.3% to 16.5%, and Sri Lanka from about 21.0% to 11.4% between 2000 and 2014, while Nepal rose from about 21.2% to 32.3%. Choice B reports both parts.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate single year",
+          "why_wrong": "Nepal’s 2000 losses were lower than India’s and Pakistan’s, but one year says nothing about how losses changed."
+        },
+        "C": {
+          "recipe": "IRREL: accurate, one other country only",
+          "why_wrong": "Pakistan’s rise and fall are read correctly, but they say nothing about Nepal or about the region as a whole."
+        },
+        "D": {
+          "recipe": "INACC: false steady rise and wrong peak",
+          "why_wrong": "Nepal’s losses dipped from 2000 to 2002 and from 2010 to 2012, and they peaked in 2010 (about 34.3%), not 2014."
+        }
+      },
+      "models": [
+        "2.12",
+        "2.22",
+        "2.2"
+      ],
+      "word_count": 84,
+      "sources": [
+        {
+          "what": "World Bank indicator EG.ELC.LOSS.ZS, Electric power transmission and distribution losses (% of output), 2000-2014, API checked 2026-11-07: Nepal 21.22, 19.68, 27.13, 29.66, 31.86, 34.45 (2009)/34.32 (2010), 30.26, 32.30; India 27.64 ... 17.73; Pakistan 24.27 ... 16.48; Sri Lanka 20.96 ... 11.44",
+          "url": "https://data.worldbank.org/indicator/EG.ELC.LOSS.ZS"
+        }
+      ],
+      "notes": "Medium. Economics and infrastructure. Even years only, values rounded to one decimal. Theft as a cause of losses is the indicator's standard definition (technical and nontechnical losses). Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 32,
+        "fixes": [
+          "added the serial comma in 'along transmission and distribution lines, through deteriorating equipment, and through theft' (CB style)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w6b1_17",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion, condition vs control (the tone nearest the female signal against no added signal)",
+      "tier": "medium",
+      "passage": "Brown planthoppers, insects that damage rice crops, court by vibrating their abdomens and transmitting signals through the rice plant. A female signals, and a male that detects the signal replies and then searches for her. Hoping to develop a pesticide-free method of reducing mating, Zelin Feng, Qing Yao, and colleagues played artificial vibrations through plants while males were exposed to female signals. Females’ signals have a dominant frequency of about 234 hertz, and a tone close to that frequency proved especially disruptive: compared with males that received no additional signal, males exposed to ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "the 225-hertz tone replied to only 33.3% of female signals, rather than 95.6%.",
+        "white noise replied to only 83.7% of female signals, rather than 95.6%.",
+        "the 150-hertz tone took 8.0 seconds on average to reply, rather than 5.3 seconds.",
+        "the 225-hertz tone replied to only 56.4% of female signals, rather than 95.6%."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Male Brown Planthoppers’ Replies to Female Signals during Playback of Artificial Vibrations",
+        "columns": [
+          "Added signal",
+          "Reply rate (%)",
+          "Mean reply delay (seconds)"
+        ],
+        "rows": [
+          [
+            "None (control)",
+            "95.6",
+            "5.3"
+          ],
+          [
+            "150-hertz tone",
+            "56.4",
+            "8.0"
+          ],
+          [
+            "225-hertz tone",
+            "33.3",
+            "9.1"
+          ],
+          [
+            "300-hertz tone",
+            "42.9",
+            "9.3"
+          ],
+          [
+            "White noise",
+            "83.7",
+            "5.0"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement concerns “a tone close to” the females’ 234-hertz frequency, which in the table is the 225-hertz tone, and compares it with males that “received no additional signal.” With the 225-hertz tone, males replied to 33.3% of female signals, against 95.6% with no additional signal. Choice A gives this comparison.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong row: accurate, but not a tone near 234 hertz",
+          "why_wrong": "White noise did lower the reply rate to 83.7%, but it is not a tone close to the females’ frequency, and it was the least disruptive signal."
+        },
+        "C": {
+          "recipe": "wrong row and measure",
+          "why_wrong": "The delay figures are accurate, but the 150-hertz tone is far from the females’ 234 hertz; the tone close to that frequency is the 225-hertz tone."
+        },
+        "D": {
+          "recipe": "misplaced value",
+          "why_wrong": "A reply rate of 56.4% belongs to the 150-hertz tone; with the 225-hertz tone the rate was 33.3%."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.19",
+        "2.14"
+      ],
+      "word_count": 93,
+      "sources": [
+        {
+          "what": "Feng, Wei, Ye ... Yao 2022 Frontiers in Plant Science 13:897475: mean main vibration frequency of female courtship signals 234 Hz; a 225 Hz pure tone cut male reply rate from 95.6% to 33.3% and raised mean reply delay from 5.3 s to 9.1 s; Table: PT 150 Hz 56.4%, 8.0 s; PT 300 Hz 42.9%, 9.3 s; white Gaussian noise 83.7%, 5.0 s",
+          "url": "https://doi.org/10.3389/fpls.2022.897475"
+        }
+      ],
+      "notes": "Medium. Life science and agriculture. Table keeps five of the paper's eight rows (the three compound pulse signals are left out). The researchers are at Zhejiang Sci-Tech University and the China National Rice Research Institute (Hangzhou); Qing Yao is the corresponding author. Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 12,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.medium.w6b1_18",
+      "template": "T1_compete",
+      "subtype": "Competing explanations (volcanic eruption vs impact from space), the key fits only one",
+      "tier": "medium",
+      "passage": "Tree rings and historical records indicate that summers across much of the Northern Hemisphere turned unusually cold in 536 CE. Writers in the eastern Mediterranean described a sun that shone dimly, like the moon, for many months. Some scientists attribute the cooling to a massive volcanic eruption that injected fine particles into the upper atmosphere. Others have proposed instead that debris thrown up by the impact of a comet or another extraterrestrial object blocked the sunlight and chilled the planet. Because both events would have darkened the sky in similar ways, researchers have looked for physical traces of the cause in ice that formed at the time.",
+      "stem": "Which finding, if true, would most directly support the volcanic explanation over the impact explanation?",
+      "options": [
+        "Tree rings from both Europe and Asia record cold summers in several of the years following 536 CE.",
+        "Ice that formed in 536 CE contains tiny metallic spheres of a kind that form when objects from space melt as they pass through the atmosphere.",
+        "Ice in Greenland that formed in 536 CE contains tiny shards of glass whose chemical makeup matches that of rock produced by volcanoes.",
+        "Written records describe crop failures and food shortages in several regions of Europe during the late 530s."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The two explanations differ in where the particles came from: a volcanic eruption or an impact from space. Choice C reports shards of glass in ice from 536 CE with a chemical makeup that matches volcanic rock, material an eruption would leave behind but an impact would not, so it supports the volcanic explanation over the impact explanation.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: fits both explanations",
+          "why_wrong": "Either an eruption or an impact could have caused cold summers across Europe and Asia, so this does not favor one over the other."
+        },
+        "B": {
+          "recipe": "OPP: fits the rival",
+          "why_wrong": "Spheres formed from melting objects from space would point to an impact, not an eruption."
+        },
+        "D": {
+          "recipe": "TRAP: a consequence of the cooling, whatever its cause",
+          "why_wrong": "Crop failures follow from the cold under either explanation, so they cannot show what caused it."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.30",
+        "1.25"
+      ],
+      "word_count": 107,
+      "sources": [
+        {
+          "what": "Volcanic winter of 536: tree rings and accounts of a dim sun; explanations proposed include volcanic eruption (volcanic winter) or a comet or meteorite impact (impact winter); revised polar ice-core chronologies date sulfate deposits and a cryptotephra layer to 536",
+          "url": "https://en.wikipedia.org/wiki/Volcanic_winter_of_536"
+        }
+      ],
+      "notes": "Medium. Earth science and history. The key's matching glass is worded as a hypothetical (the source volcano of the 536 tephra is still debated, so no volcano is named). Written accounts of the dim sun come from Procopius and others in the eastern Mediterranean. Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w6b1_19",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion, one-cell lookup with value-only options",
+      "tier": "easy",
+      "passage": "Railways are especially important for moving goods in Central Asia, where no country borders an ocean. A student researching transportation in the region compares the length of the rail networks in five Central Asian countries. The student notes that Kazakhstan, the largest country in the region by area, had about 16,061 kilometers of rail lines in 2018, while Uzbekistan had ______",
+      "stem": "Which choice most effectively uses data from the table to complete the comparison?",
+      "options": [
+        "424 kilometers.",
+        "620 kilometers.",
+        "7,680 kilometers.",
+        "4,642 kilometers."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Rail Lines in Five Central Asian Countries, 2018",
+        "columns": [
+          "Country",
+          "Length of rail lines (kilometers)"
+        ],
+        "rows": [
+          [
+            "Kazakhstan",
+            "16,061"
+          ],
+          [
+            "Kyrgyzstan",
+            "424"
+          ],
+          [
+            "Tajikistan",
+            "620"
+          ],
+          [
+            "Turkmenistan",
+            "7,680"
+          ],
+          [
+            "Uzbekistan",
+            "4,642"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student is comparing Kazakhstan with Uzbekistan. According to the table, Uzbekistan had 4,642 kilometers of rail lines in 2018, so choice D completes the comparison.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row",
+          "why_wrong": "424 kilometers is the length for Kyrgyzstan."
+        },
+        "B": {
+          "recipe": "wrong row",
+          "why_wrong": "620 kilometers is the length for Tajikistan."
+        },
+        "C": {
+          "recipe": "wrong row",
+          "why_wrong": "7,680 kilometers is the length for Turkmenistan."
+        }
+      },
+      "models": [
+        "1.38",
+        "1.44",
+        "1.43"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "World Bank indicator IS.RRS.TOTL.KM, Rail lines (total route-km), 2018, API checked 2026-11-07: Kazakhstan 16,060.8; Kyrgyz Republic 424; Tajikistan 620; Turkmenistan 7,680; Uzbekistan 4,642",
+          "url": "https://data.worldbank.org/indicator/IS.RRS.TOTL.KM"
+        }
+      ],
+      "notes": "Easy. Geography. Kazakhstan's 16,060.8 km rounded to 16,061. All five countries are landlocked (Uzbekistan doubly so). Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w6b1_20",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal hypothesis (plants in offices raise productivity)",
+      "tier": "easy",
+      "passage": "Many companies favor “lean” offices, with bare desks and no decorations, on the theory that anything extra will distract workers from their tasks. Psychologist Marlon Nieuwenhuis and colleagues questioned this view. In field experiments at large commercial offices in the Netherlands and the United Kingdom, they placed potted plants in some work areas and left others bare. They hypothesized that adding plants would make employees more productive.",
+      "stem": "Which finding, if true, would most directly support the researchers’ hypothesis?",
+      "options": [
+        "Employees in offices with plants said that they liked the appearance of their work areas much more than they had before the plants were added.",
+        "Employees in offices with plants completed their assigned tasks more quickly than employees in bare offices did, while making no more errors.",
+        "Employees in bare offices kept their desks tidier than employees in offices with plants did.",
+        "The offices with plants cost the companies more to maintain each month than the bare offices did."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers hypothesized that plants “would make employees more productive.” Choice B shows that employees with plants finished their tasks faster than employees in bare offices without making more errors, which is the gain in productivity the hypothesis predicts.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: satisfaction, not productivity",
+          "why_wrong": "Liking the look of the office concerns how employees feel about it, not how much work they get done."
+        },
+        "C": {
+          "recipe": "OFF: tidiness",
+          "why_wrong": "Tidy desks say nothing about how productive the employees were."
+        },
+        "D": {
+          "recipe": "OFF: cost to the company",
+          "why_wrong": "Maintenance costs concern the companies’ spending, not the employees’ productivity."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.17",
+        "1.41"
+      ],
+      "word_count": 67,
+      "sources": [
+        {
+          "what": "Nieuwenhuis, Knight, Postmes, Haslam 2014 Journal of Experimental Psychology: Applied, The relative benefits of green versus lean office space: three field experiments in large commercial offices in the Netherlands and the UK; plants enhanced outcomes including objective productivity",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25068481/"
+        }
+      ],
+      "notes": "Easy. Psychology. One-step operationalization; distractors are off-target on clearly different variables, as in easy official items. Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w6b1_21",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion, maximum in one column",
+      "tier": "easy",
+      "passage": "Fertilizers supply crops with nutrients such as nitrogen and phosphorus, and the amount farmers apply to each hectare of land varies widely from country to country. Consulting World Bank figures on fertilizer use in South Asia, a student finds that, among five countries in the region in 2020, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Bangladesh used the most fertilizer per hectare of farmland.",
+        "Sri Lanka used the most fertilizer per hectare of farmland.",
+        "India used the most fertilizer per hectare of farmland.",
+        "Nepal used the most fertilizer per hectare of farmland."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Fertilizer Use in Five South Asian Countries, 2020",
+        "columns": [
+          "Country",
+          "Fertilizer used (kilograms per hectare of farmland)"
+        ],
+        "rows": [
+          [
+            "Bangladesh",
+            "322.5"
+          ],
+          [
+            "India",
+            "210.3"
+          ],
+          [
+            "Nepal",
+            "115.3"
+          ],
+          [
+            "Pakistan",
+            "155.2"
+          ],
+          [
+            "Sri Lanka",
+            "299.0"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table shows that Bangladesh used 322.5 kilograms of fertilizer per hectare of farmland in 2020, more than any of the other four countries. Choice A completes the statement.",
+      "distractors": {
+        "B": {
+          "recipe": "second-highest value",
+          "why_wrong": "Sri Lanka used 299.0 kilograms per hectare, less than Bangladesh’s 322.5."
+        },
+        "C": {
+          "recipe": "wrong row (largest country)",
+          "why_wrong": "India used 210.3 kilograms per hectare, well below Bangladesh."
+        },
+        "D": {
+          "recipe": "wrong extreme",
+          "why_wrong": "Nepal used the least fertilizer per hectare of the five countries, 115.3 kilograms."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.23",
+        "1.18"
+      ],
+      "word_count": 48,
+      "sources": [
+        {
+          "what": "World Bank indicator AG.CON.FERT.ZS, Fertilizer consumption (kilograms per hectare of arable land), 2020, API checked 2026-11-07: Bangladesh 322.49; India 210.30; Nepal 115.33; Pakistan 155.15; Sri Lanka 298.95",
+          "url": "https://data.worldbank.org/indicator/AG.CON.FERT.ZS"
+        }
+      ],
+      "notes": "Easy. Agriculture. 'Arable land' rendered as farmland. Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w6b1_22",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a historian supports a claim (a song written for the singer refers to her home region)",
+      "tier": "easy",
+      "passage": "Antonia del Carmen Peregrino Álvarez, known professionally as Toña la Negra, was born in La Huaca, a neighborhood of the city of Veracruz, Mexico, where her father, a guitarist, belonged to a guild of port workers. In 1932 she traveled to Mexico City, where she met the songwriter Agustín Lara, and her interpretations of his songs made her famous. A music historian contends that Lara composed some of his songs with Toña la Negra’s background in mind.",
+      "stem": "Which quotation from a work by the music historian would be the most effective evidence for the historian to include in support of this claim?",
+      "options": [
+        "“In February 1953, Toña la Negra’s recording of ‘Como golondrinas’ reached number 2 on a chart of the ten most popular songs in Mexico.”",
+        "“In the 1920s, before she became known for boleros, Toña la Negra sang tangos as the lead singer of a trio.”",
+        "“Toña la Negra first became famous for her interpretation of Lara’s ‘Enamorada,’ which she recorded for Peerless Records in the 1940s.”",
+        "“Lara composed ‘Lamento jarocho’ especially for Toña la Negra; ‘jarocho’ refers to people and things from Veracruz, her home state.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Lara composed some songs “with Toña la Negra’s background in mind.” Choice D says Lara wrote “Lamento jarocho” “especially for Toña la Negra” and that “jarocho” refers to people and things from Veracruz, where she was born, so the song was shaped by her background.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: the success of a recording",
+          "why_wrong": "It reports how popular one of her recordings became, not why Lara wrote any of his songs."
+        },
+        "B": {
+          "recipe": "OFF: her early career",
+          "why_wrong": "It concerns her singing before she became known for boleros and says nothing about Lara’s songs."
+        },
+        "C": {
+          "recipe": "OFF: a Lara song that made her famous (restates the context)",
+          "why_wrong": "It says that a Lara song made her famous, but nothing in it suggests that Lara wrote that song with her background in mind."
+        }
+      },
+      "models": [
+        "1.15",
+        "1.20",
+        "1.26"
+      ],
+      "word_count": 77,
+      "sources": [
+        {
+          "what": "Toña la Negra, Wikipedia: Antonia del Carmen Peregrino Álvarez, born 1912 in La Huaca, a neighborhood of Veracruz (father in a guild of port workers); 1920s tangos as lead singer of the Trío Peregrino-Uzcanga; 1932 traveled to Mexico City and met Agustín Lara; first famous for Lara's 'Enamorada' and 'Lamento jarocho', written specially for her; Lara songs associated with her home state; Peerless recordings in the 1940s; 'Como golondrinas' number 2 on Cashbox's Mexico's Top Ten Tunes, February 1953",
+          "url": "https://en.wikipedia.org/wiki/To%C3%B1a_la_Negra"
+        },
+        {
+          "what": "jarocho, Wiktionary: Spanish demonym (adjective and noun) for the state of Veracruz, Mexico",
+          "url": "https://en.wiktionary.org/wiki/jarocho"
+        }
+      ],
+      "notes": "Easy. Music history. The historian's quotations are invented and unattributed (the page names a real biographer, Rafael Figueroa Hernández; nothing here is presented as his words). Reviewer rewrote A and C so every fact in them is on the cited page (her voice holding long notes, Lara's 'hundreds of songs' and Pedro Vargas as his interpreter were not) and narrowed the passage to the page ('was born in', 'traveled to', 'made her famous'). The meaning of 'jarocho' is confirmed on Wiktionary.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "rewrote quotations A (rich low voice, long-held notes) and C (Lara's hundreds of songs, Pedro Vargas) with facts that are on the cited page ('Como golondrinas' at number 2 in 1953; 'Enamorada' recorded for Peerless)",
+          "passage: 'grew up in' to 'was born in', 'relocated' to 'traveled', 'one of the most celebrated singers in the country' to 'made her famous' (what the page states); added her father's guild of port workers (on the page) to bring the passage to the models' median length",
+          "key D: 'jarocho' meaning now stated as on Wiktionary (added as a second source); B tightened"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.easy.w6b1_23",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion, one pairwise comparison with value options",
+      "tier": "easy",
+      "passage": "When a honeybee locates a rich source of food, it performs a waggle dance that informs its nestmates of the food’s distance and direction. By decoding more than 5,000 dances recorded over two years in Sussex, England, Margaret Couvillon and colleagues tracked how far bees traveled to forage. Because bees avoid long journeys when food is nearby, longer journeys suggest that food was scarce. The bees traveled considerably farther in summer than in spring: the mean foraging distance in summer was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "493 meters, compared with 1,275 meters in spring.",
+        "1,275 meters, compared with 2,156 meters in spring.",
+        "2,156 meters, compared with 493 meters in spring.",
+        "15.2 meters, compared with 0.8 meters in spring."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Mean Honeybee Foraging Distance and Area by Season",
+        "columns": [
+          "Season",
+          "Mean foraging distance (meters)",
+          "Mean foraging area (square kilometers)"
+        ],
+        "rows": [
+          [
+            "Spring",
+            "493",
+            "0.8"
+          ],
+          [
+            "Summer",
+            "2,156",
+            "15.2"
+          ],
+          [
+            "Autumn",
+            "1,275",
+            "5.1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement says bees traveled farther in summer than in spring. The table gives a mean foraging distance of 2,156 meters in summer and 493 meters in spring, so choice C completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong rows (spring and autumn), reversed",
+          "why_wrong": "493 meters is the spring distance and 1,275 meters is the autumn distance."
+        },
+        "B": {
+          "recipe": "wrong rows (autumn and summer)",
+          "why_wrong": "1,275 meters is the autumn distance, and 2,156 meters is the summer distance, not the spring one."
+        },
+        "D": {
+          "recipe": "wrong column with wrong unit",
+          "why_wrong": "15.2 and 0.8 are foraging areas in square kilometers, not distances in meters."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.27",
+        "1.7"
+      ],
+      "word_count": 81,
+      "sources": [
+        {
+          "what": "Couvillon, Schurch, Ratnieks 2014 PLoS ONE, Waggle dance distances as integrative indicators of seasonal foraging challenges: 5097 dances over 2 years in a rural-urban landscape (University of Sussex); mean foraging distance/area springs 493 m, 0.8 km2; summers 2156 m, 15.2 km2; autumns 1275 m, 5.1 km2; bees will not forage at long distances unnecessarily",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24695678/"
+        }
+      ],
+      "notes": "Easy. Life science. The study was run from hives at the University of Sussex (Brighton), East Sussex. Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.easy.w6b1_24",
+      "template": "Q1_P4_trend",
+      "subtype": "Data completion, change over time in one series, value-only options",
+      "tier": "easy",
+      "passage": "High-technology exports include products such as computers, smartphones, and scientific instruments. A student reviewing World Bank figures notes that during the 2010s such goods came to make up a much larger portion of what Vietnam’s factories sold abroad. According to the graph, between 2010 and 2018, the share of Vietnam’s manufactured exports made up of high-technology goods increased from about ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the statement?",
+      "options": [
+        "13% to about 23%.",
+        "13% to about 41%.",
+        "26% to about 24%.",
+        "12% to about 8%."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "High-Technology Exports as a Share of Manufactured Exports, 2010–2018",
+        "x_axis": "Year",
+        "y_axis": "High-technology share of manufactured exports (%)",
+        "description": "Three lines at 2010, 2012, 2014, 2016 and 2018; y-axis 0 to 50 in steps of 10. Vietnam: about 13, 27, 32, 38, 41 (a steep rise). Thailand: about 26, 23, 23, 24, 24 (nearly flat). Indonesia: about 12, 11, 9, 8, 8 (a slow fall). Vietnam starts near Indonesia in 2010 and is far above both by 2018.",
+        "data": [
+          {
+            "series": "Vietnam",
+            "points": [
+              [
+                "2010",
+                13.1
+              ],
+              [
+                "2012",
+                27.2
+              ],
+              [
+                "2014",
+                32.1
+              ],
+              [
+                "2016",
+                38.1
+              ],
+              [
+                "2018",
+                40.8
+              ]
+            ]
+          },
+          {
+            "series": "Thailand",
+            "points": [
+              [
+                "2010",
+                26.3
+              ],
+              [
+                "2012",
+                23.0
+              ],
+              [
+                "2014",
+                22.6
+              ],
+              [
+                "2016",
+                24.2
+              ],
+              [
+                "2018",
+                23.7
+              ]
+            ]
+          },
+          {
+            "series": "Indonesia",
+            "points": [
+              [
+                "2010",
+                12.3
+              ],
+              [
+                "2012",
+                10.9
+              ],
+              [
+                "2014",
+                9.3
+              ],
+              [
+                "2016",
+                8.0
+              ],
+              [
+                "2018",
+                8.2
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The graph shows Vietnam’s line at about 13% in 2010 and about 41% in 2018. Choice B completes the statement with these values.",
+      "distractors": {
+        "A": {
+          "recipe": "misread end point (Thailand’s level)",
+          "why_wrong": "Vietnam’s share in 2018 was about 41%, not 23%; about 23% to 24% is where Thailand’s line sits."
+        },
+        "C": {
+          "recipe": "wrong series (Thailand)",
+          "why_wrong": "About 26% to about 24% describes Thailand, whose share barely changed."
+        },
+        "D": {
+          "recipe": "wrong series (Indonesia)",
+          "why_wrong": "About 12% to about 8% describes Indonesia, whose share fell."
+        }
+      },
+      "models": [
+        "1.6",
+        "1.10",
+        "1.14"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "World Bank indicator TX.VAL.TECH.MF.ZS, High-technology exports (% of manufactured exports), API checked 2026-11-07: Viet Nam 2010 13.13, 2012 27.16, 2014 32.05, 2016 38.06, 2018 40.75; Thailand 26.30, 22.98, 22.64, 24.15, 23.70; Indonesia 12.31, 10.87, 9.33, 8.00, 8.21",
+          "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS"
+        }
+      ],
+      "notes": "Easy. Economics. The passage gives no cause for the rise (factory investment by electronics firms is widely reported but was not checked). Writer blind solve on the final text, key hidden: same key, no second defensible option found.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 15,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ]
+}

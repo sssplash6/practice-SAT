@@ -1,0 +1,1865 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w8b6",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, existence, generalization, prediction, two-part)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q1_P67_criterion",
+        "name": "Data completion: passage criterion or presence/absence combined with the display"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: change over time"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w8b6_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a mechanism claim through a comparison group that lacks the mechanism (a field without alphabetical author order)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In economics, the authors of a coauthored paper are customarily listed in alphabetical order by surname, so an economist whose surname begins with A is usually named first. Examining faculty at the top 35 economics departments in the United States, Liran Einav and Leeat Yariv found that economists with surnames early in the alphabet were significantly more likely to have received tenure at top ten departments than economists with later initials, a difference that remained after the researchers accounted for factors such as country of origin and ethnicity. Einav and Yariv suspect that this advantage, which they call “alphabetical discrimination,” is linked to the alphabetical ordering of authors’ names.",
+      "stem": "Which finding, if true, would most directly support Einav and Yariv’s suspicion?",
+      "options": [
+        "Economists with surnames early in the alphabet were more likely to have received tenure than economists with later initials even when nearly all of their published papers had only one author.",
+        "In top psychology departments, where coauthors are not customarily listed alphabetically, faculty with surnames early in the alphabet were no more likely to have received tenure than faculty with later initials.",
+        "Economists with surnames early in the alphabet were also more likely than economists with later initials to have been elected fellows of the Econometric Society, a prestigious professional organization.",
+        "Faculty at the top 35 psychology departments had, on average, written their papers with more coauthors than had faculty at the top 35 economics departments in the United States."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Einav and Yariv suspect that the tenure advantage is “linked to the alphabetical ordering of authors’ names.” If that is the cause, the advantage should disappear in a field where surnames vary just as much but coauthors are not listed alphabetically. Choice B reports exactly that: in psychology, where coauthors are not customarily listed in alphabetical order, an early surname brought no advantage in tenure. The comparison keeps surnames but removes the ordering custom, so it points to the custom as the source of the economists’ advantage.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: advantage without the mechanism",
+          "why_wrong": "If the advantage held even for economists who rarely had coauthors, alphabetical ordering on coauthored papers could not explain it, so this finding would weaken the suspicion."
+        },
+        "C": {
+          "recipe": "TRAP: consistent with any explanation",
+          "why_wrong": "A second honor that also favors early surnames shows that the advantage is broad, but it says nothing about whether author order, rather than something else tied to surnames, produces it."
+        },
+        "D": {
+          "recipe": "OFF: irrelevant group difference",
+          "why_wrong": "How many coauthors psychologists have says nothing about whether early surnames help economists because of alphabetical ordering."
+        }
+      },
+      "models": [
+        "3.45",
+        "3.25",
+        "3.31"
+      ],
+      "sources": [
+        {
+          "what": "Einav and Yariv 2006, Journal of Economic Perspectives 20(1): 175-187, What's in a Surname? The Effects of Surname Initials on Academic Success (AEA abstract page): faculty in all top 35 US economics departments; those with earlier surname initials significantly more likely to receive tenure at top ten departments and to become fellows of the Econometric Society; differences remain after controlling for country of origin, ethnicity, religion or departmental fixed effects; replication for top 35 US psychology departments, where coauthorships are not normatively ordered alphabetically, finds no relationship between alphabetical placement and tenure; the authors suspect the effect is linked to the economics norm of alphabetical ordering of credits on coauthored publications",
+          "url": "https://www.aeaweb.org/articles?id=10.1257/089533006776526085"
+        }
+      ],
+      "notes": "Band 6 by plan. Social science (economics of academia). Replaced in review: the writer's eggshell protoporphyrin antimicrobial item repeated the premise of live CoE w3b7_03 (what protoporphyrin on bird eggs is for). The key is the paper's own test (psychology as a field without the alphabetical norm), so it needs the step that the comparison removes the mechanism while keeping surnames. C is a real finding of the paper that fits any explanation of the advantage; A is the rival's prediction; D is an irrelevant group difference. Key not the longest option. 'Alphabetical discrimination' is the paper's own term (abstract).",
+      "word_count": 109,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced the subject: the eggshell protoporphyrin antimicrobial item repeated the premise of live CoE w3b7_03 (the function of protoporphyrin on bird eggs); new item on Einav and Yariv 2006 (surname initials and tenure, psychology as the field without alphabetical ordering), core claim confirmed on the AEA abstract page; claimed in claims.txt, old claim withdrawn"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w8b6_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim once the rival factor (fire intensity and duration) is held constant",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Approximately 200 Iron Age stone enclosures in Europe, the best studied of them in Scotland, have walls that were exposed to fires intense enough to partially melt the stone, which then solidified into glass. Archaeologists still debate why the walls were burned, but earlier research indicates that vitrification required prolonged heating, lasting more than five hours, at peak temperatures of roughly 1,000 to 1,300°C. After heating samples of granodiorite and sandstone, rock types resembling those used in many forts, and modeling the walls of 45 vitrified forts, Fabian B. Wadsworth and colleagues concluded that because the forts were commonly constructed from local stone, local geology directly influenced how thoroughly their walls were vitrified.",
+      "stem": "Which finding, if true, would most directly support Wadsworth and colleagues’ conclusion?",
+      "options": [
+        "The forts with the most thoroughly vitrified walls are mainly in areas where large amounts of timber would have been available to keep the fires burning intensely hot for many hours at a time.",
+        "Forts whose walls are thoroughly vitrified show signs of having been attacked more often than do forts whose walls are only slightly vitrified.",
+        "Among forts built from the same type of local rock, some walls are thoroughly vitrified and others only slightly, depending on how long the walls were burned.",
+        "Among forts whose walls burned at similar temperatures for similar lengths of time, those built where the local rock begins to melt at lower temperatures are more thoroughly vitrified."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says vitrification required prolonged heating, “lasting more than five hours,” at very high temperatures, so differences between forts could come from the fires rather than the stone. Wadsworth and colleagues concluded that “local geology directly influenced how thoroughly their walls were vitrified.” Choice D holds the fires constant and still finds a difference that tracks the melting behavior of the local rock, which is the evidence the conclusion needs.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the rival factor",
+          "why_wrong": "Plentiful fuel points to the fires, not the rock, as what made some walls more vitrified."
+        },
+        "B": {
+          "recipe": "OFF: why the walls burned",
+          "why_wrong": "Signs of attack bear on the debated motive for burning, not on whether the type of local stone affected how thoroughly the walls melted."
+        },
+        "C": {
+          "recipe": "OPP: variation with the same rock",
+          "why_wrong": "If walls of the same rock differ with burning time, the length of the fire, not geology, explains the differences."
+        }
+      },
+      "models": [
+        "3.12",
+        "3.47",
+        "3.28"
+      ],
+      "sources": [
+        {
+          "what": "Wadsworth, Heap, Damby, Hess, Najorka, Vasseur, Fahrner, Dingwell 2017, Scientific Reports 7:40028, Local geology controlled the feasibility of vitrifying Iron Age buildings: approximately 200 examples bear evidence for at least partial vitrification, the best-studied in Scotland; walls exposed to temperatures sufficient to partially melt the stonework, leaving glassy walls; motives remain a matter of debate; previous work shows prolonged heating to peak temperatures of 1270-1570 K (about 1000-1300 C) for more than 5 hours; experiments on a granodiorite and a sandstone similar to lithologies used in a wide range of forts; models of 45 vitrified walls; as forts were commonly built from local stone, local geology directly influenced the degree of vitrification; if firing times and temperatures were similar from site to site, forts near granite are more likely to show greater vitrification than the sandstone fort at Wincobank",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5227690/"
+        }
+      ],
+      "notes": "Band 6. Archaeology. The key holds the rival factor (fire temperature and duration, stated as a requirement in sentence 2) constant, and links local geology to the rock's melting behavior (the paper's own reasoning about similar firing conditions). A and C are the rival's predictions, B is the motive debate. 1270-1570 K converted to roughly 1,000 to 1,300 C.",
+      "word_count": 113,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wadsworth et al. 2017 confirmed on PMC (about 200 partly vitrified examples, best studied in Scotland, 1270-1570 K for more than 5 hours, granodiorite and sandstone, 45 walls, local geology conclusion)."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w8b6_03",
+      "template": "T1_compete",
+      "subtype": "Finding that weakens one of two explanations (recent immigrants vs post-fire loss of larval habitat) for lower lungworm loads in large toads in burned areas",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Larvae of the parasitic lungworm Rhabdias pseudosphaerocephala live freely in moist soil and infect cane toads by crawling through thin areas of their skin. Approximately a year after intense wildfires in eastern Australia, Shannon W. Kaiser, Matthew J. Greenlees, and Richard Shine found that in unburned areas, larger toads carried more lungworms, whereas in burned areas, larger toads carried fewer; small toads, which remain near the margins of ponds, were unaffected by fire. The researchers suggest that the sun-exposed landscape created by the fires may have offered few locations away from water where larvae could survive. Alternatively, the adult toads currently found away from water in burned areas could be recent arrivals from neighboring sites, since lungworm infection may make toads less likely to disperse.",
+      "stem": "Which finding, if true, would most directly weaken the explanation involving recent arrivals?",
+      "options": [
+        "In burned areas, adult toads that had lived away from water since before the fires carried about as few lungworms as adults that had arrived there after the fires.",
+        "In burned areas, adult toads that had arrived from unburned sites after the fires carried fewer lungworms than did adults that had lived there since before the fires.",
+        "In burned areas, adult toads were usually found farther from ponds than juvenile toads were, as was also the case in unburned areas.",
+        "Over the months of sampling, the number of lungworms in toads declined by similar amounts in burned areas and in unburned areas."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The second explanation says the lightly infected adults “could be recent arrivals from neighboring sites, since lungworm infection may make toads less likely to disperse.” If adults that had lived in the burned areas since before the fires were just as lightly infected, newcomers are not needed to explain the low loads, which points instead to conditions in the burned landscape itself. Choice A therefore weakens the explanation involving recent arrivals.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: the rival's prediction",
+          "why_wrong": "Newcomers carrying fewer worms than long-term residents is what the recent-arrivals explanation predicts, so it supports that explanation."
+        },
+        "C": {
+          "recipe": "TRAP: consistent with both",
+          "why_wrong": "Adults ranging farther from ponds than juveniles fits both explanations and, holding in unburned areas too, says nothing about the effect of fire."
+        },
+        "D": {
+          "recipe": "TRAP: affects both groups equally",
+          "why_wrong": "A decline shared equally by burned and unburned areas is a seasonal pattern that cannot explain why the burned areas differ."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.10",
+        "3.48"
+      ],
+      "sources": [
+        {
+          "what": "Kaiser, Greenlees, Shine 2021, Biology Letters 17:20210470, Wildfires modify the parasite loads of invasive cane toads: infective lungworm larvae are free-living in moist soil and enter hosts by crawling through areas of thin epidermis; toads collected in NE New South Wales 11-16 months after the 2019-2020 fires; in unburned sites larger toads were more likely infected and carried more worms, in burned sites larger toads were less likely infected and carried fewer; small toads are restricted to pond margins and their loads were unaffected by fire; possible mechanisms: open sun-exposed post-fire landscape left few places for larvae to survive except around pond margins, or toads away from water in burned areas are recent immigrants from nearby sites, less infected if infection reduces dispersal; loads decreased over time equally in burned and unburned sites (seasonal)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8692031/"
+        }
+      ],
+      "notes": "Band 6. Life science. Both explanations are the paper's own (Discussion). Weaken polarity. The key needs the step that long-term residents with equally low loads make immigration unnecessary. B is the rival's prediction, C fits both, D is the paper's real seasonal finding, which hits both areas equally.",
+      "word_count": 125,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "note": "Kaiser, Greenlees, Shine 2021 confirmed on PMC (larvae enter through thin skin, burned vs unburned size pattern, small toads at pond margins, both mechanisms as stated). Discrimination: A fits the landscape explanation only; B fits arrivals; C and D fit both."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w8b6_04",
+      "template": "Q2_P8_multipart",
+      "subtype": "Interaction: a treatment effect that appears under one condition and nearly vanishes under the other supports a mechanism tied to that condition",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "When rice is sown by scattering seeds directly into a field rather than by transplanting seedlings, heavy rainfall soon after sowing can leave the seeds submerged beneath standing water, where they receive insufficient oxygen. Because calcium peroxide releases oxygen in water, Junhao Mei and colleagues coated rice seeds with a pelleting mixture containing the compound. They germinated pelleted and unpelleted seeds either beneath a 1.5-centimeter layer of water or without standing water and measured the seedlings eight days after sowing. The researchers concluded that the pelleting improved seedling growth primarily by relieving the oxygen deficiency caused by standing water.",
+      "stem": "Which choice best describes data from the table that support Mei and colleagues’ conclusion?",
+      "options": [
+        "Under standing water, pelleted seedlings had shoots more than 7 centimeters long and roots nearly 10 centimeters long, which were the longest roots of any group of seedlings grown in the study.",
+        "Without standing water, pelleted seedlings had longer shoots and longer roots than unpelleted seedlings did, though neither difference was as large as 1 centimeter.",
+        "Under standing water, pelleted seedlings’ shoots were more than three times as long as unpelleted seedlings’ shoots, whereas without standing water the shoots differed by under half a centimeter.",
+        "Unpelleted seedlings had shorter shoots and shorter roots under standing water than without it, with shoots only about a quarter as long as the shoots of the seedlings that were grown without standing water."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Average Length of Rice Seedlings Eight Days after Sowing",
+        "columns": [
+          "Water condition",
+          "Seed treatment",
+          "Shoot length (cm)",
+          "Root length (cm)"
+        ],
+        "rows": [
+          [
+            "Standing water",
+            "Unpelleted",
+            "1.99",
+            "1.86"
+          ],
+          [
+            "Standing water",
+            "Pelleted with calcium peroxide",
+            "7.24",
+            "9.73"
+          ],
+          [
+            "No standing water",
+            "Unpelleted",
+            "7.99",
+            "12.29"
+          ],
+          [
+            "No standing water",
+            "Pelleted with calcium peroxide",
+            "8.31",
+            "13.11"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "If the pelleting works primarily by “relieving the oxygen deficiency caused by standing water,” it should help a great deal when seeds are under water and very little when they are not. Choice C shows exactly that: under standing water, pelleted seedlings’ shoots (7.24 cm) were more than three times as long as unpelleted seedlings’ (1.99 cm), while without standing water the shoots differed by only 0.32 cm (8.31 vs. 7.99 cm).",
+      "distractors": {
+        "A": {
+          "recipe": "INACC + PART",
+          "why_wrong": "Pelleted seedlings under standing water had roots of 9.73 cm, shorter than both groups grown without standing water (12.29 and 13.11 cm), and the choice reports one group without any comparison."
+        },
+        "B": {
+          "recipe": "IRREL: accurate, wrong cells",
+          "why_wrong": "This is true but concerns only seedlings without standing water; a small benefit there says nothing about whether the pelleting works by relieving a shortage of oxygen under water."
+        },
+        "D": {
+          "recipe": "IRREL: accurate, no treatment comparison",
+          "why_wrong": "This is true, but it shows only that standing water harms unpelleted seedlings, not that the pelleting relieves that harm."
+        }
+      },
+      "models": [
+        "3.26",
+        "3.18",
+        "3.16"
+      ],
+      "sources": [
+        {
+          "what": "Mei, Wang, Peng, Nie 2017, Scientific Reports 7:4878, Seed pelleting with calcium peroxide improves crop establishment of direct-seeded rice under waterlogging conditions: Table 4 (Experiment 3, 8 DAS): waterlogging (1.5 cm water layer) P0 naked seed shoot 1.99 cm, root 1.86 cm; P1 (pelleted, formula 1, 20% CaO2) shoot 7.24, root 9.73; control without standing water P0 shoot 7.99, root 12.29; P1 shoot 8.31, root 13.11; CaO2 releases oxygen in water; discussion: CaO2 increased available oxygen for seed respiration and relieved the anoxia or hypoxia caused by waterlogging; pelleting enhanced germination and growth under waterlogging while there were no significant differences from naked seed under normal conditions",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5501844/"
+        }
+      ],
+      "notes": "Band 7. Agriculture. Interaction (difference of differences), the 3.26 move. B and D are accurate readings of the wrong cells in the key's frame; A is a compound with a false clause. Only P1 of the two pelleting formulas is shown. Checks: 7.24/1.99 = 3.64; 8.31-7.99 = 0.32; 1.99/7.99 = 0.25; root differences 0.82 and shoot difference 0.32 both under 1 cm. Operations for the key: read four cells, two ratios or differences, compare the two effects.",
+      "band7_moves": [
+        "interaction across two conditions",
+        "two accurate wrong-cell distractors in the key's frame",
+        "compound with one false clause"
+      ],
+      "word_count": 99,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "lengthened option D slightly so the key is not the longest option"
+        ],
+        "status": "pass",
+        "note": "All 8 values match Table 4 of Mei et al. 2017 (PMC). 'Primarily' in the conclusion is an interpretive frame the data and the paper's discussion support."
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Interaction across four cells: the key needs the pelleted/unpelleted shoot ratio under standing water (more than 3 times) against the small gap without standing water, read through the passage's mechanism (oxygen deficiency from standing water). B and D are accurate comparisons of the wrong cells in the key's frame; A is a compound with one false clause (longest roots). Passage 99 words, three or more operations."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w8b6_05",
+      "template": "Q2_P8_multipart",
+      "subtype": "Passage relation (which plots received no extra fertilizer) combined with the display to support a substitution claim",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In the agricultural technique known as in situ earthworm breeding, earthworms are raised in beds excavated beside crop plants and are fed organic waste. In an experimental papaya orchard in Guangdong, China, Huimin Xiang and colleagues compared four treatments: a control, chemical fertilizer, compost prepared with cow manure, and earthworm beds supplied with waste from beer production. Every plot received identical small applications of urea and of micronutrient fertilizer, but only the plots assigned chemical fertilizer or compost received any additional fertilizer. The researchers concluded that in situ earthworm breeding may be a promising substitute for chemical fertilizer in papaya orchards.",
+      "stem": "Which choice best describes data from the table that support Xiang and colleagues’ conclusion?",
+      "options": [
+        "Plants with earthworm beds, which received no more fertilizer than control plants did, produced more than twice the control plants’ total yield and slightly more than plants given chemical fertilizer.",
+        "Plants given compost, which received additional fertilizer, produced heavier fruits than control plants did but a total yield less than two-thirds as large as the total yield of plants with earthworm beds.",
+        "Plants with earthworm beds, which received no more fertilizer than control plants did, produced heavier fruits, on average, than plants in any other treatment did as well as the highest total yield of all.",
+        "Plants given chemical fertilizer, which received additional fertilizer, produced more than twice the control plants’ total yield, along with heavier fruits and more fruits per plant."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Papaya Fruit Production under Four Treatments",
+        "columns": [
+          "Treatment",
+          "Average weight per fruit (grams)",
+          "Fruits per plant",
+          "Total fruit yield (kilograms per hectare)"
+        ],
+        "rows": [
+          [
+            "Control",
+            "241.92",
+            "18.67",
+            "4,835.51"
+          ],
+          [
+            "Compost",
+            "299.47",
+            "21.44",
+            "6,927.87"
+          ],
+          [
+            "Chemical fertilizer",
+            "373.48",
+            "26.11",
+            "10,477.19"
+          ],
+          [
+            "Earthworm beds",
+            "359.17",
+            "27.56",
+            "10,671.04"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "For earthworm breeding to be a “promising substitute for chemical fertilizer,” plants with earthworm beds, which the text says received no fertilizer beyond the small doses given to every plot, should do about as well as plants given chemical fertilizer. Choice A shows this: their total yield of 10,671.04 kilograms per hectare is more than twice the control’s 4,835.51 and slightly above the 10,477.19 for chemical fertilizer.",
+      "distractors": {
+        "B": {
+          "recipe": "IRREL: accurate, wrong rows",
+          "why_wrong": "This is true (6,927.87 is less than two-thirds of 10,671.04), but it compares compost with the control and with earthworm beds; it never compares earthworm beds with chemical fertilizer, the treatment they would replace."
+        },
+        "C": {
+          "recipe": "INACC: compound with a false clause",
+          "why_wrong": "The highest total yield is right, but the heaviest fruits came from plants given chemical fertilizer (373.48 g), not earthworm beds (359.17 g)."
+        },
+        "D": {
+          "recipe": "IRREL: accurate, wrong rows, key's frame",
+          "why_wrong": "This is true, but it shows only that chemical fertilizer works; it says nothing about how earthworm beds performed."
+        }
+      },
+      "models": [
+        "3.16",
+        "3.19",
+        "3.2"
+      ],
+      "sources": [
+        {
+          "what": "Xiang, Zhang, Guo, Zhao 2016, PeerJ 4:e2752, In situ earthworm breeding in orchards significantly improves the growth, quality and yield of papaya: study at Yinghuwan reclamation land, Jiangmen, Guangdong; treatments control (C), chemical fertilizer (F), compost (O, cow manure), in situ earthworm breeding (E: bed about 50 cm from each plant, organic wastes from beer production, Eisenia fetida); 5 g urea per plant and 100 g microelement fertilizer applied to every treatment; Table 2: C and E received the same N (2.32 g) and no P, K or organic matter by human application; Table 3: individual fruit weight C 241.92, O 299.47, F 373.48, E 359.17 g; fruits per plant 18.67, 21.44, 26.11, 27.56; total yield 4835.51, 6927.87, 10477.19, 10671.04 kg hm-2; E may be a potential organic fertilizer application, a substitute for chemical fertilization",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5162396/"
+        }
+      ],
+      "notes": "Band 7. Agriculture. The proxy is in the passage: earthworm plots got only what the control got, so their yield must be read against both the control and chemical fertilizer. B and D are accurate readings of the wrong rows; C is a compound with one false clause. Checks: 10671.04/4835.51 = 2.21; 10477.19/4835.51 = 2.17; E yield 1.9% above F; F fruit heavier than E. 'kg hm-2' is kilograms per hectare. Conclusion softened to 'may be a promising substitute' as the paper says 'may be a potential'. Reviewer: B and D rewritten into the key's frame (each names the fertilizer a treatment received), so no wrong option is ruled out just by not mentioning earthworm beds; the key now needs two cell comparisons (against the control and against chemical fertilizer) plus the passage fact. Checks: 10671.04/4835.51 = 2.21; 10671.04 > 10477.19; 6927.87/10671.04 = 0.65; 10477.19/4835.51 = 2.17.",
+      "band7_moves": [
+        "passage relation needed to read the display (which plots got no extra fertilizer)",
+        "two accurate wrong-row distractors in the key's frame",
+        "compound with one false clause"
+      ],
+      "word_count": 101,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 13,
+        "fixes": [
+          "hardened: B and D rewritten as accurate wrong-row comparisons in the key's frame (each names the fertilizer the treatment received), so no wrong option falls just for not mentioning earthworm beds; key now needs the comparison with both the control and chemical fertilizer; all 12 table values confirmed in Table 3 of the paper"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "After hardening: the passage fact (earthworm plots got no more fertilizer than the control) must be applied, and the key needs two comparisons (more than twice the control, above chemical fertilizer). B and D are accurate wrong-row comparisons in the key's frame, C is a compound with one false clause; no option is ruled out by topic alone. Borderline: the arithmetic is light."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w8b6_06",
+      "template": "T2_lit_quote",
+      "subtype": "Two-part claim in verse drama: love unchanged, refusal because accepting her would demean him",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The Broken Heart is a 1633 play by John Ford. Penthea, who was promised in marriage to Orgilus, was compelled by her brother to marry Bassanes, an intensely jealous nobleman. When Orgilus later insists that she still belongs to him, Penthea acknowledges that she continues to love him yet suggests that accepting him as a husband now would be unworthy of him: ______",
+      "stem": "Which quotation from The Broken Heart most effectively illustrates the claim?",
+      "options": [
+        "“Uncivil sir, forbear! / Or I can turn affection into vengeance; / Your reputation, if you value any, / Lies bleeding at my feet.”",
+        "“By all the laws of ceremonious wedlock, / I have not given admittance to one thought / Of female change since cruelty enforc’d / Divorce betwixt my body and my heart.”",
+        "“In vain we labour in this course of life / To piece our journey out at length, or crave / Respite of breath: our home is in the grave.”",
+        "“The virgin-dowry which my birth bestow’d / Is ravish’d by another; my true love / Abhors to think that Orgilus deserv’d / No better favours than a second bed.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Penthea “continues to love him,” and she suggests that accepting Orgilus as a husband now “would be unworthy of him.” In choice D she speaks of “my true love,” which shows her love remains, and says that this love “Abhors to think that Orgilus deserv’d / No better favours than a second bed,” meaning he deserves more than a woman already married to another man. Only this quotation contains both parts.",
+      "distractors": {
+        "A": {
+          "recipe": "nearby emotion: anger",
+          "why_wrong": "Penthea threatens to turn “affection into vengeance” against him, which shows anger at his persistence, not continuing love or concern for his worth."
+        },
+        "B": {
+          "recipe": "HALF: love persists, no reason about his worth",
+          "why_wrong": "The lines suggest her heart was never given to her husband, but they say nothing about accepting Orgilus being beneath him."
+        },
+        "C": {
+          "recipe": "nearby emotion: grief",
+          "why_wrong": "These lines voice a general despair about life and death, not her feelings for Orgilus or her reason for refusing him."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.37",
+        "3.11"
+      ],
+      "sources": [
+        {
+          "what": "John Ford, The Broken Heart, in William Allan Neilson, ed., The Chief Elizabethan Dramatists (1911), Project Gutenberg #77587: editor's note that the only early edition was published in 1633; dramatis personae: Bassanes a jealous nobleman, Penthea sister to Ithocles and wife to Bassanes; I.i Orgilus says Ithocles by cunning and threats forced his sister to marry Bassanes though she was contracted to Orgilus; II.iii all four quotations, copied exactly (lines 100-103, 110-113, 55-58 after 'yet I profess,', and 147-149)",
+          "url": "https://www.gutenberg.org/ebooks/77587"
+        }
+      ],
+      "notes": "Band 6. Literature, early modern verse drama. Hard by older language and a two-part claim with an indirect verb (suggests). B is the close half-match: it shows the body/heart split but not the second-bed reasoning. Option B starts after 'yet I profess,' so it reads as a statement. Ford's play and Ford appear in no item of any skill (grep of satbank/rw, waves w1-w9, cb_api, transcripts).",
+      "word_count": 62,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "note": "Ford quotations copied exactly from Gutenberg #77587 (II.iii); all four are Penthea's; 1633 the only early edition. Ford appears in no other item, any template."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w8b6_07",
+      "template": "Q1_P5_control",
+      "subtype": "Condition vs control with a baseline: completion states a result that contradicts the stated expectation",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Signs positioned where people choose between stairs and an elevator can encourage stair use, so Ivan P. Lee and colleagues investigated whether such signs are more effective when attributed to a credible source. In three residence halls at a university in Hong Kong, they installed signs attributed to a doctor citing a medical journal, signs attributed to a student citing Facebook, or signs without any source; a fourth hall received no signs, and surveillance cameras recorded residents’ movements before and after the signs were installed. The researchers expected the signs attributed to the doctor to be the most effective, but they were surprised to discover that ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "stair use rose after the signs were installed in every hall that received signs, while it fell in the hall that received no signs.",
+        "stair use rose by more than 1.5 percentage points in the hall with student-attributed signs but fell slightly in the hall with doctor-attributed signs.",
+        "after the signs were installed, stair use in the hall with signs attributed to the doctor was higher than stair use in the hall that had received no signs at all.",
+        "the hall with signs attributed to the student had the highest rate of stair use of the four halls even before any signs were put up."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Percentage of Trips Made by Stairs Rather Than Elevator in Four Residence Halls",
+        "columns": [
+          "Hall",
+          "Signs",
+          "Before signs were installed (%)",
+          "After signs were installed (%)"
+        ],
+        "rows": [
+          [
+            "A",
+            "none",
+            "4.04",
+            "2.19"
+          ],
+          [
+            "B",
+            "attributed to a doctor",
+            "4.26",
+            "4.01"
+          ],
+          [
+            "C",
+            "attributed to a student",
+            "4.60",
+            "6.15"
+          ],
+          [
+            "D",
+            "no source given",
+            "3.10",
+            "3.65"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The researchers “expected the signs attributed to the doctor to be the most effective.” Choice B reports the opposite pattern: in Hall C, with signs attributed to the student, stair use rose from 4.60% to 6.15%, an increase of more than 1.5 percentage points, while in Hall B, with signs attributed to the doctor, it fell slightly, from 4.26% to 4.01%. That result would surprise researchers who held this expectation.",
+      "distractors": {
+        "A": {
+          "recipe": "INACC",
+          "why_wrong": "Stair use did not rise in every hall with signs: in Hall B it fell from 4.26% to 4.01%."
+        },
+        "C": {
+          "recipe": "IRREL: accurate, fits the expectation",
+          "why_wrong": "It is true (4.01% vs. 2.19%), but doctor-attributed signs outperforming no signs is consistent with what the researchers expected, so it is no surprise."
+        },
+        "D": {
+          "recipe": "IRREL: baseline only",
+          "why_wrong": "It is true (4.60% before any signs), but a difference that existed before the signs went up says nothing about how well any of the signs worked."
+        }
+      },
+      "models": [
+        "3.38",
+        "3.4",
+        "3.46"
+      ],
+      "sources": [
+        {
+          "what": "Lee et al. 2019, PLoS ONE 14(11):e0225520, Does source credibility matter for point-of-decision prompts? A quasi-experimental field study to increase stair use: four student halls of residence at a public university in Hong Kong (City University), prompts attributed to a more credible source (doctor's image, citing the New England Journal of Medicine), a less credible source (student's image, citing Facebook), or no source, plus a control hall; stair and elevator use recorded by cameras and counted with motion-detection software; baseline 8 weekdays, treatment 10 weekdays, April-May 2016; Table 1 stair use % baseline / treatment: Hall A control 4.04 / 2.19, Hall B NEJM & doctor 4.26 / 4.01, Hall C Facebook & student 4.6 / 6.15, Hall D no source 3.1 / 3.65; contrary to the second hypothesis, the prompt attributed to the more credible source was not the most effective",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872137/"
+        }
+      ],
+      "notes": "Band 7. Psychology. The 3.38 move: a surprise relative to the stated expectation, in a design with a baseline and a control hall. C is accurate and fits the expectation; D is an accurate baseline reading; A is false for one hall. Checks: 6.15-4.60 = 1.55; 4.01 < 4.26; 4.01 > 2.19; 4.60 is the highest baseline. 'Percentage of trips made by stairs' = stair use / (stair use + elevator use) x 100, as the paper defines it.",
+      "band7_moves": [
+        "surprise relative to a stated expectation",
+        "baseline and control hall as design wrinkles",
+        "accurate distractors that fit the expectation or describe the baseline"
+      ],
+      "word_count": 106,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "options A and C said 'first period' and 'second period' while the table says before and after signs were installed; reworded to match the column labels"
+        ],
+        "status": "fixed",
+        "note": "All 8 percentages match Table 1 of Lee et al. 2019 (PMC); 'contrary to our second hypothesis' in the abstract."
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "The Q1_P5 band-7 trap: a surprise relative to the stated expectation, in a design with a baseline and a no-sign hall. Two distractors are accurate (C fits the expectation, D reads the baseline only) and A is false for one hall; the key needs two before-after differences. Q1 options average about 26 words, passage 107."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.hard.w8b6_08",
+      "template": "Q2_P5_control",
+      "subtype": "Three treatments vs an unmarked control, two outcome measures: only one measure bears on the conclusion, and the key covers both road types and both comparison devices",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "To determine how effectively three traffic control devices communicate that cyclists may ride in the center of a travel lane, George Hess and M. Nils Peterson surveyed more than 1,800 respondents in the United States online. Each respondent viewed images of a two-lane and a four-lane road marked with one device—Share the Road signs, Shared Lane Markings painted on the pavement, or Bicycles May Use Full Lane signs—or with no device at all, and then responded to statements about the cyclist pictured. In the table, a value above 1 indicates that respondents shown that device were more likely than respondents shown no device to agree with a statement. Hess and Peterson concluded that Share the Road signs, unlike the other two devices, did not help communicate that cyclists may occupy the center of the lane.",
+      "stem": "Which choice best describes data from the table that support Hess and Peterson’s conclusion?",
+      "options": [
+        "For the statement that it is safe for the cyclist to ride in the center of the lane, the value for Share the Road signs on two-lane roads was below 1 and lower than the values for both of the other devices.",
+        "On two-lane roads, the values for Shared Lane Markings were higher than the values for Bicycles May Use Full Lane signs for both statements, while the values for Share the Road signs were the lowest.",
+        "For the statement that the cyclist is permitted to ride in the center of the lane, the values for Share the Road signs were close to 1 on both kinds of road, whereas the values for both other devices were above 1.6.",
+        "On four-lane roads, the value for Bicycles May Use Full Lane signs for the statement that the cyclist is permitted to ride in the center of the lane was nearly 2, which is about twice the corresponding value for Share the Road signs."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Odds Ratios for Agreeing with Two Statements, Compared with Respondents Shown No Device",
+        "columns": [
+          "Device",
+          "Cyclist is permitted in center of lane: two-lane road",
+          "Cyclist is permitted in center of lane: four-lane road",
+          "Safe for cyclist in center of lane: two-lane road",
+          "Safe for cyclist in center of lane: four-lane road"
+        ],
+        "rows": [
+          [
+            "Share the Road signs",
+            "1.11",
+            "1.01",
+            "0.90",
+            "1.00"
+          ],
+          [
+            "Shared Lane Markings",
+            "1.69",
+            "1.99",
+            "1.12",
+            "1.60"
+          ],
+          [
+            "Bicycles May Use Full Lane signs",
+            "1.96",
+            "1.98",
+            "1.28",
+            "1.68"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion concerns whether each device conveys that cyclists “may occupy the center of the lane,” which is the permitted-in-center statement. Choice C shows that for this statement the values for Share the Road signs (1.11 and 1.01) were close to 1, meaning respondents who saw them agreed about as often as those who saw no device, while the values for Shared Lane Markings (1.69, 1.99) and Bicycles May Use Full Lane signs (1.96, 1.98) were all above 1.6, on both kinds of road.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, wrong measure",
+          "why_wrong": "This is true, but it concerns whether riding in the center seems safe, not whether the signs convey that cyclists may ride there."
+        },
+        "B": {
+          "recipe": "INACC",
+          "why_wrong": "On two-lane roads, the values for Shared Lane Markings (1.69 and 1.12) were lower than those for Bicycles May Use Full Lane signs (1.96 and 1.28), not higher."
+        },
+        "D": {
+          "recipe": "PART: one road, one device",
+          "why_wrong": "This is true, but it covers only one kind of road and leaves out Shared Lane Markings, so it cannot show that Share the Road signs differ from both other devices."
+        }
+      },
+      "models": [
+        "3.43",
+        "3.5",
+        "3.1"
+      ],
+      "sources": [
+        {
+          "what": "Hess, Peterson 2015, PLoS ONE 10(8):e0136973, 'Bicycles May Use Full Lane' signage communicates U.S. roadway rules and increases perception of safety: web survey, 1,824 US responses analyzed; four questionnaire versions served at random (Share the Road, Shared Lane Markings, Bicycles May Use Full Lane, or no signage), each with images of a two-lane and a four-lane road; Table 2 odds ratios compared with the no-signage control: 'The bicyclist is permitted to ride in the center of the lane' 2-lane STR 1.11, SLM 1.69, BMUFL 1.96; 4-lane 1.01, 1.99, 1.98; 'It is safe for the bicyclist to ride in the center of the lane' 2-lane 0.90, 1.12, 1.28; 4-lane 1.00, 1.60, 1.68; Share the Road signage did not increase comprehension or perceptions of safety and never differed significantly from no signage",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4552809/"
+        }
+      ],
+      "notes": "Band 7. Transportation and behavior. Design wrinkles: three devices against a control, two outcome measures of which only one bears on the conclusion, two road types. The odds ratio is explained in the passage (the proxy). A is accurate on the wrong measure; D is accurate but partial (one road, one device); B is false. Values copied from Table 2 (the table there also shows user-category columns, left out).",
+      "band7_moves": [
+        "third and fourth conditions against a control",
+        "two outcome measures, only one bears on the claim",
+        "proxy explained in the passage (odds ratio relative to control)",
+        "accurate wrong-measure and partial distractors"
+      ],
+      "word_count": 135,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 13,
+        "fixes": [],
+        "status": "pass",
+        "note": "All 12 odds ratios match Table 2 of Hess and Peterson 2015 (PMC); 1,824 US responses."
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Design wrinkle of two outcome measures where only one (permitted) bears on the conclusion, across two road types: the key needs six values read against 1 and against the other devices. A is accurate on the wrong measure, D accurate for one device and one road, B false. Passage 135 words."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P67_criterion.hard.w8b6_09",
+      "template": "Q1_P67_criterion",
+      "subtype": "A total stated in the passage combined with the table's values (shares of a whole)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Ice shelves, thick plates of floating ice that extend from the land over the surrounding ocean, are attached to a large portion of Antarctica’s coastline. Their names are recorded in a gazetteer compiled by the Scientific Committee on Antarctic Research, and together they cover approximately 1,541,700 square kilometers. That total area, however, is far from evenly distributed among the continent’s many ice shelves: a handful are enormous, while most are comparatively small. Examining the areas of the six largest of these ice shelves, a student observes, for example, that ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "the Ross and Filchner-Ronne Ice Shelves together cover more than half of the total area, while the Amery Ice Shelf, the third largest, covers less than a twentieth of it.",
+        "the Ross Ice Shelf alone covers more than half of the total area, while the Filchner-Ronne Ice Shelf, the second largest, covers about a quarter of it.",
+        "the Larsen and Riiser-Larsen Ice Shelves are nearly equal in size, each covering about 48,000 square kilometers, slightly more than the Fimbul Ice Shelf does.",
+        "the six ice shelves in the table, taken together, cover more than nine-tenths of the total area, leaving less than a tenth of it for all of the continent’s other ice shelves."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Areas of Six Antarctic Ice Shelves",
+        "columns": [
+          "Ice shelf",
+          "Area (square kilometers)"
+        ],
+        "rows": [
+          [
+            "Ross",
+            "472,960"
+          ],
+          [
+            "Filchner-Ronne",
+            "422,420"
+          ],
+          [
+            "Amery",
+            "62,620"
+          ],
+          [
+            "Larsen",
+            "48,600"
+          ],
+          [
+            "Riiser-Larsen",
+            "48,180"
+          ],
+          [
+            "Fimbul",
+            "41,060"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The passage gives the total ice-shelf area as “approximately 1,541,700 square kilometers.” Together, the Ross (472,960) and Filchner-Ronne (422,420) Ice Shelves cover 895,380 square kilometers, more than half of that total, while the Amery Ice Shelf’s 62,620 square kilometers is less than a twentieth of it (about 77,000). Choice A therefore illustrates how unevenly the area is divided.",
+      "distractors": {
+        "B": {
+          "recipe": "INACC: compound with a false clause",
+          "why_wrong": "The Ross Ice Shelf covers 472,960 square kilometers, less than a third of the total, not more than half."
+        },
+        "C": {
+          "recipe": "CONTRA: accurate, points the other way",
+          "why_wrong": "The numbers are right, but nearly equal ice shelves illustrate evenness, not how unevenly the total is divided."
+        },
+        "D": {
+          "recipe": "INACC via the passage total",
+          "why_wrong": "The six ice shelves cover 1,095,840 square kilometers, about 71 percent of the total, not more than nine-tenths."
+        }
+      },
+      "models": [
+        "3.27",
+        "3.22"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, List of Antarctic ice shelves: ice shelves are attached to a large portion of the Antarctic coastline; total area 1,541,700 km2; areas: Ross 472,960, Filchner-Ronne 422,420, Amery 62,620, Larsen 48,600, Riiser-Larsen 48,180, Fimbul 41,060 km2",
+          "url": "https://en.wikipedia.org/wiki/List_of_Antarctic_ice_shelves"
+        }
+      ],
+      "notes": "Band 7. Earth science. Passage number combined with the display (the 3.19 and 3.16 move): every option must be checked against the total in the text. Checks: 472,960+422,420 = 895,380 > 770,850 (half); 62,620 < 77,085 (a twentieth); Ross is 30.7% of the total; six shelves sum to 1,095,840 = 71.1%.",
+      "band7_moves": [
+        "passage number combined with the display",
+        "compound distractor with one false clause",
+        "accurate distractor that points the other way"
+      ],
+      "word_count": 89,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass",
+        "note": "All 6 areas and the 1,541,700 km2 total match Wikipedia's list; SCAR gazetteer mention is on the page."
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Passage number combined with the display: the key needs a sum, half of the passage total and a twentieth of it (four operations). C is accurate but does not bear on unevenness; B and D are compounds that fail only on the arithmetic against the total. Options 25 to 32 words. Weak point: passage 90 words, under the 100-word signal."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.hard.w8b6_10",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Two comparisons over one period (one series flat while the other rises); distractors use the wrong period or a false value",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Most daily newspapers in the US publish an edition on weekdays, and many also publish a Sunday edition. Using figures from the trade publication Editor & Publisher, the Pew Research Center has compiled estimates, going back to 1940, of the total circulation of US daily newspapers, reported separately for weekday editions and for Sunday editions. Circulation of both kinds of editions has fallen sharply since about 1990, but the two did not always move together. In the two decades after 1970, Sunday circulation grew substantially even though weekday circulation stopped growing. For example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "from 1950 to 1970, weekday circulation rose from about 54 million to about 62 million, while Sunday circulation rose only from about 47 million to about 49 million.",
+        "from 1990 to 2014, weekday circulation fell from about 62 million to about 40 million, while Sunday circulation fell from about 63 million to about 43 million.",
+        "from 1970 to 1990, Sunday circulation rose from about 49 million to about 63 million, while weekday circulation rose from about 62 million to about 70 million.",
+        "from 1970 to 1990, weekday circulation remained at about 62 million, while Sunday circulation rose from about 49 million to about 63 million."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Estimated Total Circulation of US Daily Newspapers, Selected Years",
+        "columns": [
+          "Year",
+          "Weekday circulation (millions)",
+          "Sunday circulation (millions)"
+        ],
+        "rows": [
+          [
+            "1950",
+            "53.8",
+            "46.6"
+          ],
+          [
+            "1970",
+            "62.1",
+            "49.2"
+          ],
+          [
+            "1990",
+            "62.3",
+            "62.6"
+          ],
+          [
+            "2014",
+            "40.4",
+            "42.8"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example must show that “in the two decades after 1970, Sunday circulation grew substantially even though weekday circulation stopped growing.” The table shows weekday circulation at 62.1 million in 1970 and 62.3 million in 1990, essentially unchanged, while Sunday circulation rose from 49.2 million to 62.6 million. Choice D reports both changes for the right period.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, wrong period and pattern",
+          "why_wrong": "These figures are accurate, but they cover 1950 to 1970, before the period the claim describes, and they show weekday circulation growing faster than Sunday circulation."
+        },
+        "B": {
+          "recipe": "IRREL: accurate, wrong period",
+          "why_wrong": "These figures are accurate, but they show both kinds of circulation falling after 1990, not Sunday circulation growing while weekday circulation stood still."
+        },
+        "C": {
+          "recipe": "INACC: one false value",
+          "why_wrong": "Sunday circulation did rise from about 49 to about 63 million, but weekday circulation stayed at about 62 million in 1990 (62.3); it did not reach 70 million."
+        }
+      },
+      "models": [
+        "3.29",
+        "3.30"
+      ],
+      "sources": [
+        {
+          "what": "Pew Research Center, Newspapers Fact Sheet (2023), chart 'Total estimated circulation of U.S. daily newspapers' with table data, weekday and Sunday (source: Editor & Publisher through 2014): 1950 53,829,000 / 46,582,000; 1970 62,108,000 / 49,217,000; 1990 62,328,000 / 62,635,000; 2014 40,420,000 / 42,751,000",
+          "url": "https://www.pewresearch.org/journalism/fact-sheet/newspapers/"
+        }
+      ],
+      "notes": "Band 6: Q1_P3 has no band-7 official items (plan cell was 7). Social science (media history). Replaced in review: the writer's Swiss main-language census table repeated the Swiss language-share census table of live CoE w4b4_18 (Romansh in Grisons). Values in millions to one decimal from Pew's table; 2014 is the last Editor & Publisher year (later years are Pew estimates on a different basis, so left out). Two accurate distractors (A, B) and one compound with a false value (C). Checks: 62.1 to 62.3 flat; 49.2 to 62.6 up 13.4; 2014 both lower. Key not the longest option.",
+      "word_count": 93,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "replaced the subject: the Swiss main-language census table repeated the Swiss language-share census table of live CoE w4b4_18 (Romansh in Grisons); a Tour de France replacement was dropped because w9b1_17 claimed it first; new item on Pew's weekday vs Sunday circulation of US daily newspapers, all 8 values copied from Pew's chart table; claimed, old claims withdrawn"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The plan cell asked for band 7, but Q1_P3 has no band-7 official items, so this is a strong band 6: two comparisons over one period with a stated pattern, two accurate wrong-period distractors and one compound with a false value."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w8b6_11",
+      "template": "T2_lit_quote",
+      "subtype": "Two-part claim about a relationship: she does the caring, he only receives",
+      "tier": "medium",
+      "passage": "The Fisher Girl is an 1868 novel by Bjørnstjerne Bjørnson, translated in 1871 by Sivert and Elizabeth Hjerleid. As children, Gunlaug and Pedro, a delicate boy, frequently go out together in her boat. The narrator suggests that throughout their friendship the responsibility for looking after both of them fell entirely to Gunlaug, while Pedro passively accepted everything she did: ______",
+      "stem": "Which quotation from The Fisher Girl most effectively illustrates the claim?",
+      "options": [
+        "“Every one who saw her turned to look again, she was so self-reliant. Her name was Gunlaug, but she was called ‘The Fisher Girl,’ a title she accepted as if by rank.”",
+        "“In games she took the weaker side; it was a necessity of her nature to have something to care for, and now she cared for this delicate boy.”",
+        "“They rowed till the sun went down behind the snowcapped mountains, then they drew to shore on some rocky island, and kindled a fire, i.e. she gathered branches and sticks, while he looked on. She had bundled along a sailor’s jacket of her father’s and a rug for him, and in these he was wrapped.”",
+        "“Her father was a pilot and fisherman, she flew about and sold his fish; she rigged his boat, and when he was out as a pilot she went fishing alone.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim says the responsibility “fell entirely to Gunlaug, while Pedro passively accepted everything she did.” In choice C, Gunlaug “gathered branches and sticks, while he looked on,” and she brought “a sailor’s jacket of her father’s and a rug for him, and in these he was wrapped.” She does the work and he only receives it, so the quotation shows both parts of the claim.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: a trait, not the relationship",
+          "why_wrong": "It shows how self-reliant Gunlaug seemed to others, not how she and Pedro shared the work of their outings."
+        },
+        "B": {
+          "recipe": "HALF: her care only",
+          "why_wrong": "It shows that Gunlaug cared for Pedro, but not that Pedro merely accepted her care while doing nothing himself."
+        },
+        "D": {
+          "recipe": "SUBJ: work done for someone else",
+          "why_wrong": "Gunlaug's work here is for her father, not for Pedro, so it says nothing about their friendship."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.13",
+        "2.10"
+      ],
+      "sources": [
+        {
+          "what": "Bjørnstjerne Bjørnson, The Fisher Girl, translated from the Norwegian by Sivert and Elizabeth Hjerleid (London: Trübner, 1871), Project Gutenberg #37725, chapter I: all four quotations copied exactly (Gutenberg's straight quotes made curly; the inner title quote set as single quotes)",
+          "url": "https://www.gutenberg.org/ebooks/37725"
+        },
+        {
+          "what": "Fiskerjenten (The Fisher Girl) published in 1868",
+          "url": "https://en.wikipedia.org/wiki/Bj%C3%B8rnstjerne_Bj%C3%B8rnson"
+        }
+      ],
+      "notes": "Medium. Literature, translated novel. Two-part claim; B is the half-match, D a keyword lure on Gunlaug's work, A off-target. The passage's other one-sided line ('he received all without giving anything in return') is left out of the options so that only one quotation fits. Bjørnson appears elsewhere only in CID/WiC with other novels (A Happy Boy, Arne); The Fisher Girl is unused.",
+      "word_count": 59,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "Bjornson quotations copied exactly from Gutenberg #37725 (1871 translation, title page dated 1871). Bjornson's other novels appear only in CID (A Happy Boy) and pending WIC (Arne), not on this template."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w8b6_12",
+      "template": "T2_lit_quote",
+      "subtype": "Two-part claim in a poem: love set aside long ago, still felt",
+      "tier": "medium",
+      "passage": "“A Memory” is a 1911 poem by Olive Custance. In the poem, the speaker remembers loving someone who never discovered that love. The speaker suggests that although this youthful love was given up long ago, its hold has not entirely disappeared: ______",
+      "stem": "Which quotation from “A Memory” most effectively illustrates the claim?",
+      "options": [
+        "“And I forgot, for youth is sweet . . . / Yet when at night I lie awake, / My heart is sad for a dream’s sake, / And I remember and regret . . .”",
+        "“O how I loved you when we met / For that one moment of the day! / Yes, loved you desperately, and yet / Could scarcely find a word to say—”",
+        "“You never guessed, how could you guess / That I adored your loveliness!”",
+        "“You never knew . . . and the dream died / A broken rose beneath your feet . . .”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: the love “was given up long ago,” yet “its hold has not entirely disappeared.” In choice A the speaker says “And I forgot, for youth is sweet,” which shows the love was given up, and then “Yet when at night I lie awake, / My heart is sad for a dream’s sake,” which shows it still affects the speaker. Only this quotation shows both.",
+      "distractors": {
+        "B": {
+          "recipe": "OFF: the original feeling",
+          "why_wrong": "It describes how intense the love was at the first meeting, not that it was later put aside and still lingers."
+        },
+        "C": {
+          "recipe": "OFF: the love was hidden",
+          "why_wrong": "It shows that the beloved never learned of the speaker's feelings, which the claim takes for granted, not what became of the love afterward."
+        },
+        "D": {
+          "recipe": "HALF: only the ending of the love",
+          "why_wrong": "It shows the dream ending, but nothing in it suggests the love still has any hold on the speaker."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.36",
+        "2.17"
+      ],
+      "sources": [
+        {
+          "what": "Olive Custance, The Inn of Dreams (London: John Lane, 1911), Project Gutenberg #22736, poem 'A Memory': all four quotations copied exactly, spaced ellipses as printed",
+          "url": "https://www.gutenberg.org/ebooks/22736"
+        }
+      ],
+      "notes": "Medium. Literature, poem. Two-part claim with a change over time (the 2.31 cycle shape); D is the half-match, B and C describe the past love only. The stanza that shows hidden and frantic love ('You never saw the prisoned soul...') is kept out of the options. The poem never gives the speaker's or beloved's gender, so the item uses no pronoun for either. Custance appears in no item of any skill.",
+      "word_count": 41,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "Custance quotations copied exactly from Gutenberg #22736 (The Inn of Dreams, John Lane 1911). Custance appears in no other item."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w8b6_13",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a mechanism hypothesis by locating the effect in the hours the mechanism predicts",
+      "tier": "medium",
+      "passage": "Laboratory experiments in psychology have found that watching violent media makes people more aggressive in the short run. Yet when economists Gordon Dahl and Stefano DellaVigna examined US crime data from 1995 to 2004, they found that assaults declined on days when larger audiences went to see violent blockbuster movies. The researchers hypothesized that this decline occurred partly because people inclined toward violence chose to spend those evenings watching the movies in theaters, where they had few opportunities to commit assaults.",
+      "stem": "Which finding, if true, would most directly support Dahl and DellaVigna’s hypothesis?",
+      "options": [
+        "In laboratory experiments, participants who watched violent film clips behaved more aggressively afterward than did participants who had watched nonviolent film clips of the same length.",
+        "On days when violent movies drew large audiences, assaults declined only in the hours after midnight, long after most of the evening’s movie showings had already ended.",
+        "From 1995 to 2004, violent blockbuster movies earned more at the box office, on average, than did the nonviolent blockbuster movies released during the same years.",
+        "Assaults between 6 p.m. and midnight, when many moviegoers were in theaters, were less frequent on evenings when violent movies drew large audiences than on evenings when they drew small ones."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Dahl and DellaVigna propose that assaults fell because people “inclined toward violence chose to spend those evenings watching the movies in theaters, where they had few opportunities to commit assaults.” If so, the drop should appear during the hours when those people were in theaters. Choice D reports a drop in assaults between 6 p.m. and midnight on evenings with large audiences for violent movies, compared with evenings with small audiences, which is the pattern the hypothesis predicts.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF/GEN: restates the laboratory finding",
+          "why_wrong": "This repeats what the laboratory experiments found; it says nothing about why assaults fell on days with large audiences for violent movies."
+        },
+        "B": {
+          "recipe": "OPP: effect outside the predicted hours",
+          "why_wrong": "If assaults fell only after the movies had ended, the drop could not come from violence-prone people being kept busy in theaters, so this would not support the hypothesis."
+        },
+        "C": {
+          "recipe": "OFF: irrelevant property of the same objects",
+          "why_wrong": "How much violent movies earned says nothing about when or why assaults declined."
+        }
+      },
+      "models": [
+        "2.21",
+        "2.6",
+        "2.7"
+      ],
+      "sources": [
+        {
+          "what": "Dahl and DellaVigna, Does Movie Violence Increase Violent Crime? NBER Working Paper 13718 (2008; Quarterly Journal of Economics 2009): laboratory experiments find media violence increases aggression in the short run; variation in the violence of blockbuster movies 1995-2004 and same-day assaults; violent crime decreases on days with larger theater audiences for violent movies; partly due to voluntary incapacitation: between 6PM and 12AM a one million increase in the audience for violent movies reduces violent crime by 1.1 to 1.3 percent; after exposure, 12AM-6AM, an even larger reduction; explained by self-selection of violent individuals into violent movie attendance",
+          "url": "https://www.nber.org/papers/w13718"
+        }
+      ],
+      "notes": "Medium. Social science (economics of crime). Replaced in review: the writer's processionary-caterpillar polarized-light item repeated the procession premise of pending boundaries w7b5 (Fabre's caterpillars) and the polarized-light-seeking insects of live CoE w4b4_02. The key is consistent with the paper (the 6 p.m. to midnight decline); B is a hypothetical reversal of the time window, not the paper's result (the paper also found a later decline, which B's 'only' excludes). One step, as in 2.6 and 2.7.",
+      "word_count": 81,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced the subject: the processionary caterpillar polarized-light item repeated the procession premise of pending boundaries w7b5 (Fabre's caterpillars) and the polarized-light-seeking insects of live CoE w4b4_02; new item on Dahl and DellaVigna (violent movies and same-day assaults), core claim confirmed on the NBER abstract page; claimed, old claim withdrawn"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w8b6_14",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Pairwise comparison on two measures (equal height, different step counts)",
+      "tier": "medium",
+      "passage": "The Lighthouse Directory, a database maintained at the University of North Carolina at Chapel Hill, lists the world’s tallest traditional lighthouses: towers built by navigation safety authorities mainly as aids to navigation. Comparing five of these lighthouses, a student notes that a lighthouse’s height does not necessarily determine how many steps are required to climb it. For example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "the Lighthouse of Genoa and the Vittoria Light are both in Italy, but the Lighthouse of Genoa is 8 meters taller than the Vittoria Light.",
+        "the Bari Light and the Chipiona Light are the same height, 62 meters, but the Bari Light has 36 more steps.",
+        "the Lighthouse of Genoa is taller than the Bari Light and also has more steps than the Bari Light has.",
+        "the Vittoria Light is the same height as the Cordouan lighthouse, 68 meters, but has 26 more steps."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Five Tall Traditional Lighthouses",
+        "columns": [
+          "Lighthouse",
+          "Country",
+          "Height (meters)",
+          "Steps"
+        ],
+        "rows": [
+          [
+            "Lighthouse of Genoa",
+            "Italy",
+            "76",
+            "365"
+          ],
+          [
+            "Cordouan lighthouse",
+            "France",
+            "68",
+            "311"
+          ],
+          [
+            "Vittoria Light",
+            "Italy",
+            "68",
+            "285"
+          ],
+          [
+            "Chipiona Light",
+            "Spain",
+            "62",
+            "344"
+          ],
+          [
+            "Bari Light",
+            "Italy",
+            "62",
+            "380"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example must show that height does not determine the number of steps. The table shows that the Bari Light and the Chipiona Light are both 62 meters tall, yet the Bari Light has 380 steps and the Chipiona Light 344, a difference of 36. Two towers of the same height with different numbers of steps illustrate the student’s point, so choice B is correct.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, wrong measure",
+          "why_wrong": "This is true (76 vs. 68 meters, both in Italy), but it compares heights and countries, not heights with numbers of steps."
+        },
+        "C": {
+          "recipe": "INACC",
+          "why_wrong": "The Lighthouse of Genoa has 365 steps, fewer than the Bari Light's 380; and a taller tower with more steps would not show that height fails to settle the count anyway."
+        },
+        "D": {
+          "recipe": "WDIR: reversed difference",
+          "why_wrong": "The two lighthouses are both 68 meters tall, but the Vittoria Light has 26 fewer steps (285) than the Cordouan lighthouse (311), not 26 more."
+        }
+      },
+      "models": [
+        "2.32",
+        "2.24",
+        "2.18"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, List of tallest lighthouses (traditional lighthouses as defined by The Lighthouse Directory, University of North Carolina at Chapel Hill; buildings built by navigation safety authorities primarily as aids to navigation): Lighthouse of Genoa, Italy, 76 m, 365 steps, 1543; Cordouan lighthouse, France, 68 m, 311 steps, 1611; Vittoria Light, Trieste, Italy, 68 m, 285 steps, 1927; Chipiona Light, Spain, 62 m, 344 steps, 1867; Bari Light, Italy, 62 m, 380 steps, 1869",
+          "url": "https://en.wikipedia.org/wiki/List_of_tallest_lighthouses"
+        }
+      ],
+      "notes": "Medium. Technology and history. Reviewer: the 'Year' column was dropped (the list does not say whether it is the year of construction or completion) and A rewritten to an accurate height comparison that ignores steps. D's frame matches the claim but reverses the difference, so it fails only on the data; C fails on the data and on the logic. Checks: 380-344 = 36; 311-285 = 26; 76-68 = 8.",
+      "word_count": 58,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 15,
+        "fixes": [
+          "dropped the 'Year' column (the list does not say whether it gives the year of construction or completion, and option A said 'completed'); A rewritten as an accurate height comparison that ignores steps"
+        ],
+        "status": "fixed",
+        "note": "Heights (249, 223, 205 ft = 76, 68, 62 m) and steps match the Wikipedia list."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w8b6_15",
+      "template": "Q1_P5_control",
+      "subtype": "Treated groups vs control on two measures (weight gain and culling)",
+      "tier": "medium",
+      "passage": "Eimeriosis, an intestinal disease caused by single-celled parasites, is a serious problem in poultry farming, and worries about drug resistance have raised interest in natural alternatives to standard drugs. On an organic chicken farm, Cicero Lee-Tian Chang and colleagues raised three groups of broiler chickens for 56 days: one group on a standard diet and two groups on the same diet mixed with different amounts of a product made from the plant Bidens pilosa. Compared with chickens on the standard diet, the chickens given B. pilosa did better. For example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "chickens given the high dose of B. pilosa gained less weight, on average, than chickens given the low dose did.",
+        "chickens on the standard diet gained about 2,033 grams, on average, while chickens given the high dose gained about 1,773 grams.",
+        "chickens given the low dose gained about 320 grams more, on average, than chickens on the standard diet, and a far smaller share of them were culled.",
+        "about a third of the chickens given the high dose were culled because of illness or death, compared with about 7 percent of the chickens on the standard diet."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Results of a Field Trial of Bidens pilosa in Broiler Feed",
+        "columns": [
+          "Group",
+          "B. pilosa product (% of feed)",
+          "Average weight gain over 56 days (grams)",
+          "Chickens culled because of illness or death (%)"
+        ],
+        "rows": [
+          [
+            "Standard diet",
+            "0",
+            "1,773.0",
+            "33.4"
+          ],
+          [
+            "Low dose",
+            "0.025",
+            "2,093.1",
+            "6.3"
+          ],
+          [
+            "High dose",
+            "0.05",
+            "2,033.3",
+            "7.2"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example must compare chickens given B. pilosa with chickens on the standard diet. The table shows that chickens given the low dose gained 2,093.1 grams on average, about 320 grams more than the 1,773.0 grams gained by chickens on the standard diet, and that only 6.3 percent of them were culled, compared with 33.4 percent. Choice C reports both comparisons correctly.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, compares two treated groups",
+          "why_wrong": "This is true (2,033.3 vs. 2,093.1 grams), but it compares the two B. pilosa groups with each other, not with chickens on the standard diet."
+        },
+        "B": {
+          "recipe": "INACC: values swapped",
+          "why_wrong": "The values are reversed: chickens on the standard diet gained 1,773.0 grams and those given the high dose gained 2,033.3 grams."
+        },
+        "D": {
+          "recipe": "INACC: values swapped",
+          "why_wrong": "About a third (33.4 percent) of chickens on the standard diet were culled, compared with 7.2 percent of those given the high dose, not the other way around."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.19",
+        "2.14"
+      ],
+      "sources": [
+        {
+          "what": "Chang, Yang, Muthamilselvan, Yang 2016, Scientific Reports 6:24692, Field trial of medicinal plant, Bidens pilosa, against eimeriosis in broilers: eimeriosis a severe protozoan disease in poultry; field trial on an organic chicken farm; three groups fed a standard diet (Control) or the diet with 0.025% (LBPP) or 0.05% (HBPP) B. pilosa product, days 1-56; 33.4%, 6.3% and 7.2% of chickens in the Control, LBPP and HBPP groups were culled because of morbidity and mortality; Table 3 body weight gain Control 1773.0, HBPP 2033.3, LBPP 2093.1 g",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4838822/"
+        }
+      ],
+      "notes": "Medium. Agriculture and veterinary science. Culling figures are from the Results text, weight gain from Table 3; the paper's Table 6 gives survival rates that do not match the culling figures exactly, so Table 6 is not used. Checks: 2093.1-1773.0 = 320.1; 6.3 < 33.4/5.",
+      "word_count": 90,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "note": "Culling 33.4/6.3/7.2 % from the Results text and weight gains from Table 3 (2033.3, the table value; the text says 2033.1); the writer rightly left out Table 6. 'Culled because of morbidity and mortality' rendered as illness or death."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.medium.w8b6_16",
+      "template": "Q1_P4_trend",
+      "subtype": "Change over time in two series around a policy year",
+      "tier": "medium",
+      "passage": "Each year, on average more than two million Muslims travel to Mecca, Saudi Arabia, to perform the pilgrimage known as the Hajj. In 2013, because of development and expansion work at the Masjid al-Haram, the Great Mosque of Mecca, Saudi authorities restricted the number of pilgrims. Official figures suggest that the restrictions reduced attendance among pilgrims living in Saudi Arabia as well as among pilgrims arriving from other countries: for example, ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the example?",
+      "options": [
+        "the number of pilgrims from other countries rose each year from 2013 to 2016, climbing from about 1.4 million in 2013 to about 1.75 million in 2016.",
+        "from 2012 to 2013, pilgrims living in Saudi Arabia fell from about 1.4 million to about 0.6 million, and pilgrims from other countries fell from about 1.75 million to about 1.4 million.",
+        "the number of pilgrims living in Saudi Arabia was higher in 2016 than in any earlier year shown in the graph.",
+        "the number of pilgrims from other countries in 2019, about 1.86 million, was higher than the number from other countries in any other year shown."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Hajj Pilgrims per Year, 2010–2019",
+        "x_axis": "Year",
+        "y_axis": "Number of pilgrims (millions)",
+        "description": "Two lines over the years 2010 to 2019; y-axis 0 to 2.0 million in steps of 0.5. Pilgrims living in Saudi Arabia: about 0.99 million in 2010, 1.10 in 2011, 1.41 in 2012, 0.60 in 2013, 0.70 in 2014, 0.57 in 2015, 0.54 in 2016, 0.60 in 2017, 0.61 in 2018, 0.63 in 2019. Pilgrims from other countries: about 1.80 million in 2010, 1.83 in 2011, 1.75 in 2012, 1.38 in 2013, 1.39 in 2014, 1.38 in 2015, 1.33 in 2016, 1.75 in 2017, 1.76 in 2018, 1.86 in 2019.",
+        "data": [
+          {
+            "series": "Pilgrims living in Saudi Arabia",
+            "points": [
+              [
+                "2010",
+                0.99
+              ],
+              [
+                "2011",
+                1.1
+              ],
+              [
+                "2012",
+                1.41
+              ],
+              [
+                "2013",
+                0.6
+              ],
+              [
+                "2014",
+                0.7
+              ],
+              [
+                "2015",
+                0.57
+              ],
+              [
+                "2016",
+                0.54
+              ],
+              [
+                "2017",
+                0.6
+              ],
+              [
+                "2018",
+                0.61
+              ],
+              [
+                "2019",
+                0.63
+              ]
+            ]
+          },
+          {
+            "series": "Pilgrims from other countries",
+            "points": [
+              [
+                "2010",
+                1.8
+              ],
+              [
+                "2011",
+                1.83
+              ],
+              [
+                "2012",
+                1.75
+              ],
+              [
+                "2013",
+                1.38
+              ],
+              [
+                "2014",
+                1.39
+              ],
+              [
+                "2015",
+                1.38
+              ],
+              [
+                "2016",
+                1.33
+              ],
+              [
+                "2017",
+                1.75
+              ],
+              [
+                "2018",
+                1.76
+              ],
+              [
+                "2019",
+                1.86
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The example must show that both groups of pilgrims declined when the restrictions began in 2013. The graph shows pilgrims living in Saudi Arabia falling from about 1.4 million in 2012 to about 0.6 million in 2013, and pilgrims from other countries falling from about 1.75 million to about 1.4 million over the same year. Choice B describes both declines.",
+      "distractors": {
+        "A": {
+          "recipe": "INACC",
+          "why_wrong": "Pilgrims from other countries stayed near 1.4 million from 2013 to 2015 and fell to about 1.33 million in 2016; they did not rise each year or reach 1.75 million in 2016."
+        },
+        "C": {
+          "recipe": "INACC: wrong extreme",
+          "why_wrong": "In 2016 the number of pilgrims living in Saudi Arabia, about 0.54 million, was the lowest shown, not the highest."
+        },
+        "D": {
+          "recipe": "IRREL: accurate, wrong year",
+          "why_wrong": "This is true, but a high in 2019 says nothing about whether the 2013 restrictions reduced the number of pilgrims."
+        }
+      },
+      "models": [
+        "2.15",
+        "2.40",
+        "2.34"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Hajj, section Number of pilgrims per year: table of local and foreign pilgrims by year from official statistics: 2010 989,798 / 1,799,601; 2011 1,099,522 / 1,828,195; 2012 1,408,641 / 1,752,932; 2013 600,718 / 1,379,531; 2014 696,185 / 1,389,053; 2015 567,876 / 1,384,941; 2016 537,537 / 1,325,372; 2017 600,108 / 1,752,014; 2018 612,953 / 1,758,722; 2019 634,379 / 1,855,027; because of development and expansion work at Masjid al-Haram, the authority restricted the number of pilgrims in 2013; average 2000-2019 about 2.27 million attendees per year",
+          "url": "https://en.wikipedia.org/wiki/Hajj"
+        }
+      ],
+      "notes": "Medium. Social science and geography. 'Local pilgrims' in the source = pilgrims living in Saudi Arabia (the page also says 'domestic pilgrims', 'from outside Saudi Arabia'). The passage says the figures 'suggest' the restrictions reduced both groups, not that they prove it. Line values rounded to two decimals in millions for the graph. Checks: 600,718 < 1,408,641/2; foreign 1,379,531 < 1,752,932; 2016 local is the minimum; 2019 foreign is the maximum.",
+      "word_count": 71,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 21,
+        "fixes": [],
+        "status": "pass",
+        "note": "All 20 values match Wikipedia's Hajj table; 2013 restriction for expansion work at Masjid al-Haram stated on the page; 2000-2019 average 2,269,145."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.medium.w8b6_17",
+      "template": "T1_compete",
+      "subtype": "Finding that favors one of two explanations (stringfoot vs infection) for toe injuries in city pigeons",
+      "tier": "medium",
+      "passage": "Deformed and missing toes are common among pigeons living in cities, and what causes these injuries remains disputed. Some researchers have attributed them to infections that pigeons pick up in places where diseases spread among animals. Others blame “stringfoot,” a condition in which strings and hairs lying on pavements become wrapped around a pigeon’s toes until the constricted tissue dies. To evaluate these competing explanations, Frédéric Jiguet and colleagues recorded toe injuries among pigeons at 46 sites throughout Paris, France, and compared the injuries with features of the surrounding city blocks.",
+      "stem": "Which finding, if true, would most directly support the stringfoot explanation rather than the infection explanation?",
+      "options": [
+        "Toe injuries were more common in city blocks with many hairdressers’ shops, and pigeons that were more vulnerable to infections were no more likely than others to have injured toes.",
+        "Pigeons with injured toes were more likely than pigeons with healthy feet to carry bacteria of the kinds that commonly spread among animals living close together in crowded places.",
+        "No toe injuries were found among recently fledged pigeons, but injuries were common among older pigeons at nearly all of the sites.",
+        "Pigeons with injured toes weighed about the same, on average, as pigeons whose toes were uninjured, and they were seen feeding just as often."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Under the stringfoot explanation, toes are injured by “strings and hairs lying on pavements,” so pigeons should be hurt more where pavements collect more hair, such as near hairdressers’ shops. If pigeons more vulnerable to infections were no more likely to be injured, the infection explanation loses support. Choice A shows both, so it favors the stringfoot explanation.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: the rival's prediction",
+          "why_wrong": "A link between injured toes and disease-causing bacteria is what the infection explanation predicts."
+        },
+        "C": {
+          "recipe": "TRAP: consistent with both",
+          "why_wrong": "Older birds have had more time both to pick up infections and to get strings wrapped around their toes, so this cannot favor either explanation."
+        },
+        "D": {
+          "recipe": "OFF: irrelevant property of the same birds",
+          "why_wrong": "Body weight and feeding say nothing about what caused the injuries."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.30"
+      ],
+      "sources": [
+        {
+          "what": "Jiguet, Sunnen, Prévot, Princé 2019, Biological Conservation 240:108241, Urban pigeons losing toes due to human activities: foot deformities are ubiquitous in urban pigeons; causes debated: frequenting a highly zoonotic environment, chemical or mechanical deterrents, or necrosis following stringfeet; stringfeet means pigeons using pavements with more strings and hairs would be more exposed; toe mutilations recorded on pigeons at 46 sites in Paris; mutilations absent in recently fledged pigeons and unrelated to plumage darkness, a proxy for sensitivity to infectious disease; tended to increase with density of hairdressers; also linked to air and noise pollution (abstract)",
+          "url": "https://doi.org/10.1016/j.biocon.2019.108241"
+        }
+      ],
+      "notes": "Medium. Urban ecology. The third explanation in the paper (deterrents) is left out, and the paper's pollution finding is not mentioned; the item asks only which hypothetical finding would favor one of the two stated explanations. C is the paper's real fledgling result, consistent with both. Key's 'more vulnerable to infections' generalizes the paper's plumage-darkness proxy.",
+      "word_count": 91,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "Jiguet et al. 2019 abstract (Europe PMC): stringfeet and zoonotic hypotheses, 46 Paris sites, no mutilations in recently fledged pigeons, no link with plumage darkness, tended to increase with hairdressers."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w8b6_18",
+      "template": "Q1_P1_lookup",
+      "subtype": "Reverse lookup: find the row with a given value",
+      "tier": "easy",
+      "passage": "Svalbard, a Norwegian archipelago in the Arctic Ocean, is approximately 60 percent covered by glaciers, and its islands feature numerous mountains and fjords. The table lists the five highest peaks in the archipelago, all of which exceed 1,600 meters in elevation. According to the table, the peak that rises to an elevation of 1,675 meters is ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Newtontoppen.",
+        "Perriertoppen.",
+        "Galileotoppen.",
+        "Ceresfjellet."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Five Highest Peaks in Svalbard",
+        "columns": [
+          "Peak",
+          "Elevation (meters)"
+        ],
+        "rows": [
+          [
+            "Newtontoppen",
+            "1,717"
+          ],
+          [
+            "Perriertoppen",
+            "1,712"
+          ],
+          [
+            "Ceresfjellet",
+            "1,675"
+          ],
+          [
+            "Chadwickryggen",
+            "1,640"
+          ],
+          [
+            "Galileotoppen",
+            "1,637"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table shows that Ceresfjellet has an elevation of 1,675 meters. None of the other peaks has that elevation, so choice D is correct.",
+      "distractors": {
+        "A": {
+          "recipe": "WGRP: neighboring row",
+          "why_wrong": "Newtontoppen rises to 1,717 meters, the highest elevation in the table."
+        },
+        "B": {
+          "recipe": "WGRP: neighboring row",
+          "why_wrong": "Perriertoppen rises to 1,712 meters."
+        },
+        "C": {
+          "recipe": "WGRP: neighboring row",
+          "why_wrong": "Galileotoppen rises to 1,637 meters."
+        }
+      },
+      "models": [
+        "1.37",
+        "1.30",
+        "1.43"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Svalbard (fetched as Demographics of Svalbard, which redirects there): approximately 60% of the archipelago is covered with glaciers, and the islands feature many mountains and fjords; the tallest peak is Newtontoppen (1,717 m), followed by Perriertoppen (1,712 m), Ceresfjellet (1,675 m), Chadwickryggen (1,640 m) and Galileotoppen (1,637 m)",
+          "url": "https://en.wikipedia.org/wiki/Svalbard"
+        }
+      ],
+      "notes": "Easy. Geography. Reverse lookup (1.37 shape); options are names, as in 1.43 and 1.44. The Longyearbyen burial item (transitions w6b4_13) and the Arctic fox item are different subjects.",
+      "word_count": 56,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [],
+        "status": "pass",
+        "note": "All 5 elevations and the 60 percent glacier cover match Wikipedia (Svalbard)."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w8b6_19",
+      "template": "Q1_P1_lookup",
+      "subtype": "Lookup through a second column (find the row by year, report the size)",
+      "tier": "easy",
+      "passage": "A great comet is one that becomes exceptionally bright and easily observable without a telescope. There is no official definition, but the term is often applied to comets bright enough to be noticed by casual observers who were not looking for them. A student researching five great comets of the past century records each comet’s estimated nucleus size. The nucleus of the comet that came closest to the Sun in 1970 measured approximately ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "4.2 kilometers.",
+        "5 kilometers.",
+        "7.52 kilometers.",
+        "8.6 kilometers."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Five Great Comets",
+        "columns": [
+          "Comet",
+          "Year of closest approach to the Sun",
+          "Estimated nucleus size (kilometers)"
+        ],
+        "rows": [
+          [
+            "Ikeya–Seki",
+            "1965",
+            "8.6"
+          ],
+          [
+            "Bennett",
+            "1970",
+            "7.52"
+          ],
+          [
+            "Hyakutake",
+            "1996",
+            "4.2"
+          ],
+          [
+            "Hale–Bopp",
+            "1997",
+            "60"
+          ],
+          [
+            "NEOWISE",
+            "2020",
+            "5"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table shows that Comet Bennett came closest to the Sun in 1970 and that its nucleus is estimated at 7.52 kilometers. Choice C gives that value.",
+      "distractors": {
+        "A": {
+          "recipe": "WGRP: other row",
+          "why_wrong": "4.2 kilometers is the estimated nucleus size of Hyakutake, which came closest to the Sun in 1996."
+        },
+        "B": {
+          "recipe": "WGRP: other row",
+          "why_wrong": "5 kilometers is the estimated nucleus size of NEOWISE, which came closest to the Sun in 2020."
+        },
+        "D": {
+          "recipe": "WGRP: other row",
+          "why_wrong": "8.6 kilometers is the estimated nucleus size of Ikeya–Seki, which came closest to the Sun in 1965."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.44",
+        "1.12"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Great comet: a comet that becomes exceptionally bright and easily observable to the naked eye; no official definition, term attached to comets bright enough to be noticed by casual observers not looking for them; table: Ikeya-Seki perihelion 21 October 1965, 8.6 km; Bennett 20 March 1970, 7.52 km; Hyakutake 1 May 1996, 4.2 km; Hale-Bopp 1 April 1997, 60 km; NEOWISE 3 July 2020, 5 km (dimensions column)",
+          "url": "https://en.wikipedia.org/wiki/Great_comet"
+        }
+      ],
+      "notes": "Easy. Astronomy. Two-column lookup (find the row by year, then read the size), value-only options. The 'Dimensions (km)' column is described as estimated nucleus size; the page notes that irregular nuclei are sometimes given as axes rather than one diameter, so 'size' rather than 'diameter' is used. Year = year of perihelion as the table gives it. The w6 star-magnitude item uses a different measure and idea.",
+      "word_count": 73,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [],
+        "status": "pass",
+        "note": "All 5 nucleus sizes and perihelion years match Wikipedia (Great comet); definition sentence on the page."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w8b6_20",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding directly tests a tool-use hypothesis (twigs as ant attractors, with a control)",
+      "tier": "easy",
+      "passage": "In 2012, biologists Carlos Camacho and Jaime Potti observed a European honey-buzzard in a forest in central Spain collecting fresh twigs, mostly from Montpellier maple trees, spreading them along a sandy road, and then stretching its wings out on the ground beside them. Several bird species are known to practice anting, rubbing ants into their feathers, possibly to remove parasites. Camacho and Potti therefore hypothesized that the buzzard was deliberately using the twigs to attract ants.",
+      "stem": "Which finding, if true, would most directly support Camacho and Potti’s hypothesis?",
+      "options": [
+        "Twigs from Montpellier maple trees were easier to snap off than twigs from the other common woody plants in the forest.",
+        "Fresh maple twigs laid along the road attracted many ants, while crumpled sheets of paper of the same length laid beside them attracted none.",
+        "The honey-buzzard repeated the same series of behaviors on the same stretch of road on at least thirteen days in a row.",
+        "Fresh maple twigs laid along the road attracted mainly wasps, whose larvae are the main food of honey-buzzards, rather than ants or other insects."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Camacho and Potti “hypothesized that the buzzard was deliberately using the twigs to attract ants.” Choice B shows that fresh maple twigs on the road do attract ants, and the paper sheets laid beside them, which attract none, show that the ants come for the twigs themselves. This directly supports the hypothesis.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: why maple, not whether twigs attract ants",
+          "why_wrong": "Ease of snapping might explain why the bird chose maple, but it says nothing about whether the twigs draw ants."
+        },
+        "C": {
+          "recipe": "GEN: restates the behavior",
+          "why_wrong": "Repeating the behavior shows it was deliberate, not that its purpose was to attract ants."
+        },
+        "D": {
+          "recipe": "OPP: the rival purpose",
+          "why_wrong": "Twigs that draw wasps rather than ants would suggest the bird was baiting food, not attracting ants for anting."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.5",
+        "1.8"
+      ],
+      "sources": [
+        {
+          "what": "Camacho, Potti 2018, PLoS ONE 13(11):e0206843, Non-foraging tool use in European honey-buzzards: an experimental test: in 2012 the authors observed a honey-buzzard in central Spain collect and spread fresh twigs, mostly maple and to a lesser extent oak, along a sandy road, then stretch its wings full-length on the ground, for at least 13 days; by analogy with anting (grabbing ants and rubbing them into feathers) they hypothesized it attracted ants, perhaps to remove parasites; maple and oak twigs attracted more ants than the control (crumpled paper of 25 cm), on which no ants were ever found; maple twigs easiest to break; honey-buzzards feed mainly on larvae of social wasps",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6248935/"
+        }
+      ],
+      "notes": "Easy. Life science. One-step operationalization with a control; A and C are real details that do not test the hypothesis, D is the bait alternative the authors discuss. The blue jay anting item (inferences w3b2_17) has a different premise (formic acid as food preparation).",
+      "word_count": 76,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "note": "Camacho and Potti 2018 confirmed on PMC (2012, central Spain, mostly maple twigs on a sandy road, wings stretched, crumpled paper control). A live Inferences item (w3) concerns anting by jays; this item's premise is the twig tool use, so it was kept."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w8b6_21",
+      "template": "Q1_P2_extreme",
+      "subtype": "Extreme (most recent year) in one column, with the largest value in another column as a lure",
+      "tier": "easy",
+      "passage": "Some of the world’s largest art museums were established centuries ago, while others opened only recently. Comparing five large art museums in five different countries, a student discovers that the museum with the most gallery space is not the most recently established. Of the five museums, the one established most recently is the ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Mystetskyi Arsenal.",
+        "Germanisches Nationalmuseum.",
+        "Museu Oscar Niemeyer.",
+        "Royal Museum of Fine Arts Antwerp."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Gallery Space and Founding Year of Five Art Museums",
+        "columns": [
+          "Museum",
+          "Location",
+          "Gallery space (square meters)",
+          "Year established"
+        ],
+        "rows": [
+          [
+            "Germanisches Nationalmuseum",
+            "Nuremberg, Germany",
+            "27,000",
+            "1852"
+          ],
+          [
+            "Mystetskyi Arsenal",
+            "Kyiv, Ukraine",
+            "24,000",
+            "2006"
+          ],
+          [
+            "Royal Museum of Fine Arts Antwerp",
+            "Antwerp, Belgium",
+            "21,000",
+            "1810"
+          ],
+          [
+            "Shandong Art Museum",
+            "Jinan, China",
+            "19,700",
+            "1977"
+          ],
+          [
+            "Museu Oscar Niemeyer",
+            "Curitiba, Brazil",
+            "17,000",
+            "2002"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table shows that the Mystetskyi Arsenal was established in 2006, more recently than any of the other four museums (1810, 1852, 1977, and 2002). Choice A is therefore correct.",
+      "distractors": {
+        "B": {
+          "recipe": "IRREL: extreme of the other column",
+          "why_wrong": "The Germanisches Nationalmuseum has the most gallery space, but it was established in 1852."
+        },
+        "C": {
+          "recipe": "WGRP: the near miss",
+          "why_wrong": "The Museu Oscar Niemeyer is also recent, but it was established in 2002, four years before the Mystetskyi Arsenal."
+        },
+        "D": {
+          "recipe": "wrong extreme",
+          "why_wrong": "The Royal Museum of Fine Arts Antwerp, established in 1810, is the oldest of the five, not the most recent."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.23",
+        "1.18"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, List of largest art museums: gallery space in m2 and year established: Germanisches Nationalmuseum, Nuremberg, 27,000, 1852; Mystetskyi Arsenal, Kyiv, 24,000, 2006; Royal Museum of Fine Arts Antwerp, 21,000, 1810; Shandong Art Museum, Jinan, 19,700, 1977; Museu Oscar Niemeyer, Curitiba, 17,000, 2002",
+          "url": "https://en.wikipedia.org/wiki/List_of_largest_art_museums"
+        }
+      ],
+      "notes": "Easy. Arts. Extreme in one column with the other column's extreme as the lure (1.23, 1.34 style). The best-known museums at the top of the list are left out.",
+      "word_count": 53,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [],
+        "status": "pass",
+        "note": "All 10 values match Wikipedia's list of largest art museums."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.easy.w8b6_22",
+      "template": "T2_lit_quote",
+      "subtype": "Single-trait claim: the character invents dramatic stories about himself",
+      "tier": "easy",
+      "passage": "The Varmint is a 1910 novel by Owen Johnson. Traveling to a boarding school, a mischievous boy named Stover rides a stagecoach alongside the driver and another passenger. Stover takes enormous pleasure in inventing dramatic stories about his own life: ______",
+      "stem": "Which quotation from The Varmint most effectively illustrates the claim?",
+      "options": [
+        "“His collar was crumpled and smutty with the descent of many signs, a salmon-pink necktie had quarreled with a lavender shirt and retreated toward one ear, one cuff had broken loose and one sulked up the sleeve.”",
+        "“‘Thanks, I’ll cuddle here,’ said Stover, slipping into the seat next to him, ‘just to look over the way you handle the ribbons and see if I approve.’”",
+        "“In his pockets were objects—small objects but precious and dangerous to unscrew and acquire.”",
+        "“‘It was long ago,’ said Stover, thrilling with the delight of authorship. ‘She died in a ship-wreck to save me.’”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Stover “takes enormous pleasure in inventing dramatic stories about his own life.” In choice D he describes a mother who “died in a ship-wreck to save me,” and the narrator says he is “thrilling with the delight of authorship,” which shows both that the story is invented and that he enjoys inventing it.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: appearance",
+          "why_wrong": "It describes Stover's untidy clothes, not any story he tells."
+        },
+        "B": {
+          "recipe": "LURE: cheek, not invention",
+          "why_wrong": "Stover is bold and cheeky with the driver, but he is not making up a story about himself."
+        },
+        "C": {
+          "recipe": "OFF: what he carries",
+          "why_wrong": "It hints at the signs Stover has taken from the train, not at stories he tells about his life."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.36",
+        "1.42"
+      ],
+      "sources": [
+        {
+          "what": "Owen Johnson, The Varmint (New York: Baker & Taylor, 1910; A. L. Burt edition), Project Gutenberg #25272, chapter I: Stover at the Trenton station bound for Lawrenceville, rides the stage with the driver Jimmy and Mr. Hopkins; all four quotations copied exactly (double dash set as a closed em dash, inner quotes set as single quotes)",
+          "url": "https://www.gutenberg.org/ebooks/25272"
+        }
+      ],
+      "notes": "Easy. Literature, novel. Single-trait claim with plain language. The other invented boasts in the chapter ('I've driven real coaches', 'I drew a knife on him') are kept out of the options. Owen Johnson and The Varmint appear in no item of any skill.",
+      "word_count": 40,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "Johnson quotations copied exactly from Gutenberg #25272 (chapter I); inner quotes set as single quotes. Johnson appears in no other item."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.easy.w8b6_23",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Two entities on two measures, full 2x2 option set",
+      "tier": "easy",
+      "passage": "Pipe organs can be compared by the number of pipes they contain or by the number of ranks, sets of pipes that share the same tonal quality. According to one of these measurements, the Boardwalk Hall Auditorium Organ in Atlantic City, New Jersey, is the largest pipe organ ever constructed, but according to the other it is not. Compared with the Wanamaker Grand Court Organ, it has ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "more pipes and more ranks.",
+        "fewer pipes but more ranks.",
+        "more pipes but fewer ranks.",
+        "fewer pipes and fewer ranks."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Four Large Pipe Organs",
+        "columns": [
+          "Organ",
+          "Location",
+          "Keyboards (manuals)",
+          "Ranks",
+          "Pipes"
+        ],
+        "rows": [
+          [
+            "Boardwalk Hall Auditorium Organ",
+            "Atlantic City, New Jersey",
+            "7",
+            "449",
+            "33,112"
+          ],
+          [
+            "Wanamaker Grand Court Organ",
+            "Philadelphia, Pennsylvania",
+            "6",
+            "464",
+            "28,750"
+          ],
+          [
+            "Auditorio Nacional organ",
+            "Mexico City, Mexico",
+            "5",
+            "250",
+            "15,633"
+          ],
+          [
+            "Newberry Memorial Organ",
+            "New Haven, Connecticut",
+            "4",
+            "197",
+            "12,617"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table shows that the Boardwalk Hall Auditorium Organ has 33,112 pipes and 449 ranks, while the Wanamaker Grand Court Organ has 28,750 pipes and 464 ranks. The Boardwalk Hall organ therefore has more pipes but fewer ranks, as choice C says.",
+      "distractors": {
+        "A": {
+          "recipe": "WDIR: one comparison reversed",
+          "why_wrong": "The Boardwalk Hall organ has fewer ranks (449) than the Wanamaker organ (464)."
+        },
+        "B": {
+          "recipe": "WDIR: both comparisons reversed",
+          "why_wrong": "The Boardwalk Hall organ has more pipes (33,112 vs. 28,750) and fewer ranks (449 vs. 464)."
+        },
+        "D": {
+          "recipe": "WDIR: one comparison reversed",
+          "why_wrong": "The Boardwalk Hall organ has more pipes (33,112) than the Wanamaker organ (28,750)."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.4",
+        "1.27"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, List of pipe organs, section The largest pipe organs in the world: Boardwalk Hall Auditorium Organ, Atlantic City, 7 manuals, 449 ranks, 33,112 pipes, the largest pipe organ ever built based on number of pipes; Wanamaker Grand Court Organ, Philadelphia, 6 manuals, 464 ranks, 28,750 pipes, the largest based on number of ranks; Auditorio Nacional, Mexico City, 5 manuals, 250 ranks, 15,633 pipes; Newberry Memorial Organ, Woolsey Hall, Yale, New Haven, 4 manuals, 197 ranks, 12,617 pipes",
+          "url": "https://en.wikipedia.org/wiki/List_of_pipe_organs"
+        },
+        {
+          "what": "Wikipedia, Pipe organ: a rank is a set of pipes all having the same tonal quality, but a range of different pitches",
+          "url": "https://en.wikipedia.org/wiki/Pipe_organ"
+        }
+      ],
+      "notes": "Easy. Arts and technology. Full 2x2 factorial option set (1.3 shape). The gloss of a rank is from the Pipe organ article (second source).",
+      "word_count": 67,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 13,
+        "fixes": [],
+        "status": "pass",
+        "note": "All 12 values match Wikipedia's list of pipe organs."
+      }
+    }
+  ],
+  "done": true
+}

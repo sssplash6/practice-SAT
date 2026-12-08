@@ -1,0 +1,1166 @@
+{
+  "skill": "Boundaries",
+  "slug": "boundaries",
+  "part": "w11b5",
+  "domain": "Standard English Conventions",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_period",
+        "name": "Period between independent clauses (second often opens with an introductory phrase)"
+      },
+      {
+        "code": "S1_adverb",
+        "name": "Conjunctive adverb: semicolon or period on the correct side, comma on the other"
+      },
+      {
+        "code": "S2_colon",
+        "name": "Colon after a complete clause before an explanation or specified item"
+      },
+      {
+        "code": "S4_restrictive",
+        "name": "No punctuation with a restrictive clause or restrictive appositive"
+      },
+      {
+        "code": "S3_dash_pair",
+        "name": "Dash pair around a supplementary element"
+      },
+      {
+        "code": "S2_trailing",
+        "name": "Comma before a trailing nonrestrictive modifier"
+      },
+      {
+        "code": "S4_compound",
+        "name": "No punctuation inside a compound joined by and"
+      },
+      {
+        "code": "S1_comma_conj",
+        "name": "Comma plus coordinating conjunction between independent clauses"
+      },
+      {
+        "code": "S3_comma_pair",
+        "name": "Comma pair around a supplementary element"
+      },
+      {
+        "code": "S2_intro_comma",
+        "name": "Comma after an introductory element"
+      },
+      {
+        "code": "S4_subj_verb",
+        "name": "No punctuation between subject and verb"
+      },
+      {
+        "code": "S4_object",
+        "name": "No punctuation between a verb or preposition and its object"
+      },
+      {
+        "code": "S6_question",
+        "name": "Question versus statement (word order and end mark)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "boundaries.S1_period.hard.w11b5_01",
+      "template": "S1_period",
+      "subtype": "Joining two independent clauses: period before a long past-participle opener with internal commas",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "The Norwegian langeleik, distinguished by a single melody string and as many as eight drone strings, has been proposed as a descendant of the German scheitholt or the Swedish hummel, two comparable box ______ on a farm in Gjøvik, Norway, in 1980 and dated to as early as 1524, one langeleik predates every documented example of either instrument.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "zithers, found",
+        "zithers found",
+        "zithers, which were found",
+        "zithers. Found"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "“The Norwegian langeleik ... has been proposed as a descendant of the German scheitholt or the Swedish hummel, two comparable box zithers” is a complete sentence. The next sentence opens with the long participial phrase “Found on a farm in Gjøvik, Norway, in 1980 and dated to as early as 1524,” which describes its subject, “one langeleik,” and then gives the main verb “predates.” A period correctly separates the two sentences.",
+      "distractors": {
+        "A": {
+          "recipe": "comma splice",
+          "why_wrong": "With a comma, “found on a farm ...” seems to describe the scheitholt and the hummel, and the main clause “one langeleik predates every documented example” is then joined to the first sentence with only a comma, a comma splice."
+        },
+        "B": {
+          "recipe": "misplaced boundary (opener glued to clause 1)",
+          "why_wrong": "With no mark, “zithers found on a farm ...” keeps the phrase inside the first sentence, and the main clause “one langeleik predates every documented example” follows with only a comma, a comma splice."
+        },
+        "C": {
+          "recipe": "added word creates the error",
+          "why_wrong": "“Which were found on a farm ...” is a relative clause about the zithers, so the main clause “one langeleik predates every documented example” is still attached to the first sentence by only a comma, a comma splice."
+        }
+      },
+      "models": [
+        "a872c60a",
+        "ba8ebf49",
+        "0fa289a7"
+      ],
+      "word_count": 57,
+      "sources": [],
+      "notes": "Subject: music history (langeleik, Norwegian droned zither with one melody string and up to 8 drone strings; the German scheitholt and Swedish hummel have been suggested as its predecessor; a langeleik dated as early as 1524 uncovered in 1980 on a farm at Vibergsroa, Gjøvik, predates any documented scheitholt or hummel). Facts from a fetched page: https://en.wikipedia.org/wiki/Langeleik (tuning details left out; the passage says “has been thought,” as the page says “have been suggested”). Opener of 15 words with internal commas, a past participle that could hang on clause 1's last noun “zithers”; splice cue “one langeleik predates” 16 words after the blank. Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; langeleik, langleik, scheitholt, hummel, box zither, Gjøvik: no hits; the two drone-string hits are the akonting (CTC w2b1_13), a different instrument and premise. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "sentence 1 no longer opens with a participial phrase (“Characterized by ...,”), which previewed the key sentence’s opener pattern; now a which clause",
+          "hard-tier register kept at CB level (“distinguished by”)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "15-word past-participle opener with internal commas that reads naturally on clause 1’s last noun (“zithers found on a farm ...”); run of 41 words to the blank; menu of a872c60a/ba8ebf49 (period, splice, glued, which clause); splice cue 16 words after the blank. After review sentence 1 no longer opens with a participle, so the passage does not preview the key’s pattern."
+      }
+    },
+    {
+      "id": "boundaries.S1_period.hard.w11b5_02",
+      "template": "S1_period",
+      "subtype": "Joining two independent clauses: period before an appositive noun-phrase opener",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Sambor Prei Kuk, an archaeological site in Cambodia’s Kampong Thom Province, preserves brick and sandstone temples, among them several octagonal towers, from the era before ______ central royal sanctuary and capital of the Chenla kingdom under King Isanavarman I, the complex was known in that era as Isanapura.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "Angkor. The",
+        "Angkor, the",
+        "Angkor the",
+        "Angkor, which was the"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "“Sambor Prei Kuk ... preserves brick and sandstone temples, among them several octagonal towers, from the era before Angkor” is a complete sentence. The next sentence opens with the noun phrase “The central royal sanctuary and capital of the Chenla kingdom under King Isanavarman I,” which renames its subject, “the complex,” and then gives the main verb “was known.” A period correctly separates the two sentences.",
+      "distractors": {
+        "B": {
+          "recipe": "comma splice",
+          "why_wrong": "With a comma, “the central royal sanctuary and capital ...” reads as an appositive renaming Angkor, and the main clause “the complex was known in that era as Isanapura” is then joined to the first sentence with only a comma, a comma splice."
+        },
+        "C": {
+          "recipe": "fused sentence",
+          "why_wrong": "With no mark, the first sentence runs straight into “the central royal sanctuary ...,” and the main clause “the complex was known in that era as Isanapura” is still attached by only a comma, a comma splice."
+        },
+        "D": {
+          "recipe": "added word creates the error",
+          "why_wrong": "“Which was the central royal sanctuary ...” is a relative clause about Angkor, so the main clause “the complex was known in that era as Isanapura” is still attached to the first sentence by only a comma, a comma splice."
+        }
+      },
+      "models": [
+        "0fa289a7",
+        "a872c60a",
+        "aab74a3b"
+      ],
+      "word_count": 47,
+      "sources": [],
+      "notes": "Subject: history and archaeology (Sambor Prei Kuk, Kampong Thom Province, Cambodia; pre-Angkorian Chenla kingdom; established by King Isanavarman I as central royal sanctuary and capital, then known as Isanapura; brick the principal material; UNESCO World Heritage Site 2017). Facts from a fetched page: https://en.wikipedia.org/wiki/Sambor_Prei_Kuk (the page's “possible founder” wording kept out by not calling him the founder). Opener of 15 words, an appositive noun phrase that could rename clause 1's last noun “Angkor” (band-7 recipe, as in 0fa289a7). Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; Sambor, Prei Kuk, Isanavarman, Isanapura, Chenla, Kampong Thom: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "0fa289a7 recipe: a 15-word appositive noun-phrase opener (“The central royal sanctuary and capital of the Chenla kingdom ...”) that a student who knows Angkor as a capital can attach to “Angkor”; the main clause “the complex was known” arrives only after it; menu period/comma/none/which was."
+      }
+    },
+    {
+      "id": "boundaries.S1_adverb.hard.w11b5_03",
+      "template": "S1_adverb",
+      "subtype": "Conjunctive adverb closing clause 1 (though;), clause 1 corrects the previous sentence",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Because the elephant foot yam, a tropical plant cultivated for its edible tubers, is eaten most widely in India, botanists traditionally identified India as the location of its domestication. India may not be the yam’s original ______ a 2017 genetic study suggests instead that the species originated in Island Southeast Asia, where its populations are more diverse, and later spread westward.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "home; though",
+        "home, though;",
+        "home, though,",
+        "home though,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence states a view: that the yam was domesticated in India. “India may not be the yam’s original home” corrects that view, so “though” belongs at the end of this clause, set off by a comma, and a semicolon joins it to the next independent clause, “a 2017 genetic study suggests instead that the species originated in Island Southeast Asia,” which says what replaces the old view (note “instead”).",
+      "distractors": {
+        "A": {
+          "recipe": "semicolon with a non-clause (logic-wrong adverb placement)",
+          "why_wrong": "Placed after the semicolon, “though” turns “though a 2017 genetic study suggests instead ...” into a dependent clause, which a semicolon cannot join to the sentence; it would also wrongly present the study’s finding as a concession."
+        },
+        "C": {
+          "recipe": "comma splice",
+          "why_wrong": "With commas on both sides of “though,” the independent clauses “India may not be the yam’s original home” and “a 2017 genetic study suggests instead ...” are joined by only a comma, a comma splice."
+        },
+        "D": {
+          "recipe": "comma splice",
+          "why_wrong": "With no mark before “though” and only a comma after it, the two independent clauses are still joined by just a comma, a comma splice."
+        }
+      },
+      "models": [
+        "790fc366",
+        "f78997cf",
+        "c06af4d8"
+      ],
+      "word_count": 60,
+      "sources": [],
+      "notes": "Subject: botany (elephant foot yam, Amorphophallus paeoniifolius, grown for edible tubers; origin and centre of domestication formerly considered to be India, where it is most widely used as food; a 2017 genetic study found Indian populations less genetically diverse than those of Island Southeast Asia, so it is now believed to have originated there and spread west). Facts from a fetched page: https://en.wikipedia.org/wiki/Amorphophallus_paeoniifolius (study left unnamed; “may not be” and “appears” keep to the page's “now believed”). Adverb check (WAVE.md wave 11): sentence 1 states the view clause 1 corrects; clause 2 is an “instead” clause that contradicts sentence 1, so the key uses “though” (coordinator note), and “; though” leaves a dependent clause after a semicolon. Sentence 1 + “However,” + clause 2 would read as a contrast, which is why “however” is not offered. Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; elephant foot yam, Amorphophallus, suran, jimmikand: no hits; domestication items in the bank concern other crops. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "790fc366/f78997cf build: sentence 1 states the old view (India as the origin), clause 1 corrects it with “though,” clause 2 explains with an “instead” finding. “; though” makes a dependent clause after a semicolon (the logic/subordinator trap that catches students who treat though like however); both comma-only menus are splices. No “; though,” option, so the side question cannot arise; no other semicolon in the passage."
+      }
+    },
+    {
+      "id": "boundaries.S1_adverb.hard.w11b5_04",
+      "template": "S1_adverb",
+      "subtype": "Conjunctive adverb closing clause 1 (though;), clause 1 corrects the previous sentence",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Historians long maintained that the ancestors of the Kalinago, an Indigenous people of the Caribbean’s Lesser Antilles, were mainland invaders who seized the islands and displaced their earlier inhabitants, the Igneri. Linguistic and archaeological findings undermine the idea of a large-scale ______ a smaller mainland group may have settled among the islanders without driving them out, in time taking up their language.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "conquest though,",
+        "conquest; though",
+        "conquest, though;",
+        "conquest, though,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence states a view: that the Kalinago’s ancestors conquered the islands. “Linguistic and archaeological findings undermine the idea of a large-scale conquest” corrects that view, so “though” belongs at the end of this clause, set off by a comma, and a semicolon joins it to the next independent clause, “a smaller mainland group may have settled among the islanders,” which says what may have happened instead.",
+      "distractors": {
+        "A": {
+          "recipe": "comma splice",
+          "why_wrong": "With no mark before “though” and only a comma after it, the independent clauses “Linguistic and archaeological findings undermine the idea of a large-scale conquest” and “a smaller mainland group may have settled among the islanders” are joined by just a comma, a comma splice."
+        },
+        "B": {
+          "recipe": "semicolon with a non-clause (logic-wrong adverb placement)",
+          "why_wrong": "Placed after the semicolon, “though” turns “though a smaller mainland group may have settled among the islanders” into a dependent clause, which a semicolon cannot join to the sentence; it would also wrongly present the smaller migration as a concession."
+        },
+        "D": {
+          "recipe": "comma splice",
+          "why_wrong": "With commas on both sides of “though,” the two independent clauses are joined by only a comma, a comma splice."
+        }
+      },
+      "models": [
+        "790fc366",
+        "c06af4d8",
+        "f78997cf"
+      ],
+      "word_count": 61,
+      "sources": [],
+      "notes": "Subject: history (Kalinago or Island Caribs, Indigenous people of the Lesser Antilles, still living notably on Dominica; historically thought to descend from mainland peoples who conquered the islands from the Igneri; linguistic and archaeological evidence contradicts a mass emigration and conquest; Irving Rouse and others suggest a smaller group migrated without displacing the inhabitants and eventually adopted the local language). Facts from a fetched page: https://en.wikipedia.org/wiki/Kalinago (Rouse left unnamed; “may instead have” keeps to the page's “suggest”). Adverb check (WAVE.md wave 11): sentence 1 states the view clause 1 corrects; clause 2 is an “instead” clause, so the key uses “though,” and no “however” option is offered. Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; Kalinago, Island Carib, Igneri, Kalina: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "clause 2 reworded (“a smaller mainland group may have settled among the islanders without driving them out, in time taking up their language”): it mirrored item 03’s “may instead” clause and kept a 5-word run of the source; explanation and why_wrong updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Same official build as 03 on a different relation (a correction then a proposed alternative); clause 2 reworded in review so the two adverb items no longer share “may instead.” “; though” leaves a dependent clause after a semicolon; the comma-only options are splices; no other semicolon in the passage. Twin of 03 in shape, as the plan asks for two “, though;” cells."
+      }
+    },
+    {
+      "id": "boundaries.S2_colon.hard.w11b5_05",
+      "template": "S2_colon",
+      "subtype": "Colon after a complete clause ending in an announcing noun, before a noun phrase with a relative clause",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "The pakhavaj, a two-headed, barrel-shaped drum from the Indian subcontinent, is the percussion instrument most often used in dhrupad, a genre of Indian classical music. Its larger head is customarily coated with an unusual ______ wheat dough, which, when smeared across the skin, helps produce the instrument’s vivid bass sound.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "substance: fresh",
+        "substance; fresh",
+        "substance. Fresh",
+        "substance, it is fresh"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "“Its larger head is customarily coated with an unusual substance” is a complete clause, and “fresh wheat dough, which, when smeared across the skin, helps produce the instrument’s vivid bass sound” is a noun phrase that names that substance. A colon is used after a complete clause to introduce such an explanation.",
+      "distractors": {
+        "B": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "A semicolon must join two independent clauses, but “fresh wheat dough, which ... helps produce the instrument’s vivid bass sound” is a noun phrase with a relative clause, not an independent clause."
+        },
+        "C": {
+          "recipe": "period leaves a fragment",
+          "why_wrong": "The period makes “Fresh wheat dough, which ... helps produce the instrument’s vivid bass sound” a sentence of its own, but it has no main verb (“helps” belongs to the relative clause), so it is a fragment."
+        },
+        "D": {
+          "recipe": "added word creates the error",
+          "why_wrong": "“It is fresh wheat dough ...” is an independent clause, so joining it to the first clause with only a comma creates a comma splice."
+        }
+      },
+      "models": [
+        "e9aee0d8",
+        "f30a478e",
+        "3a2d77d7"
+      ],
+      "word_count": 49,
+      "sources": [],
+      "notes": "Subject: music (pakhavaj, barrel-shaped two-headed drum of the Indian subcontinent; the percussion instrument most commonly used in dhrupad; the bass face tends to be smeared with fresh wheat dough, which gives a vivid bass sound). Facts from a fetched page: https://en.wikipedia.org/wiki/Pakhavaj (seating posture and tuning left out). Announcing noun “an unusual substance” plus a noun phrase whose relative clause has a finite verb (band-7 recipe). No lone dash option; no other colon in the passage. Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; pakhavaj, pakhawaj, dhrupad, wheat dough: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "“most closely associated with dhrupad” to “most often used in dhrupad” (page: “most commonly used”); notes now quote the passage’s announcing noun"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "e9aee0d8 recipe: announcing noun (“an unusual substance”) then a noun phrase whose relative clause carries the finite verb “helps,” which makes the semicolon and period options look like clause joins; comma plus “it is” is the splice. The announcing word right before the blank is as plain a cue as “something far more” in the model."
+      }
+    },
+    {
+      "id": "boundaries.S4_restrictive.hard.w11b5_06",
+      "template": "S4_restrictive",
+      "subtype": "No punctuation in a restrictive appositive (title plus name, no article)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Compositions for voice and orchestra, including The Sea-Bathing Maidens (1910), constitute the core of the output of a composer who studied privately with Jean Sibelius from 1906 to 1908. Finnish conductor and ______ also produced two orchestral Ostrobothnian Suites and numerous choral works, leaving a symphony unfinished at his death in 1918.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "composer, Toivo Kuula,",
+        "composer: Toivo Kuula",
+        "composer Toivo Kuula,",
+        "composer Toivo Kuula"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "“Finnish conductor and composer” is a title that comes directly before the name “Toivo Kuula” with no article, so title and name form one restrictive unit that serves as the subject of “produced.” No punctuation belongs inside that unit or between the subject and its verb.",
+      "distractors": {
+        "A": {
+          "recipe": "commas around a restrictive element",
+          "why_wrong": "The commas set off “Toivo Kuula” as if it were extra information, but without an article “Finnish conductor and composer” cannot stand alone as the subject; the title and name form one unit."
+        },
+        "B": {
+          "recipe": "colon in the wrong place",
+          "why_wrong": "A colon must follow a complete clause, but “Finnish conductor and composer” is only the start of the subject."
+        },
+        "C": {
+          "recipe": "comma intrudes into a unit",
+          "why_wrong": "The comma after “Kuula” separates the subject “Finnish conductor and composer Toivo Kuula” from its verb “produced.”"
+        }
+      },
+      "models": [
+        "6d4b2e1e",
+        "960dec02",
+        "80aa7690"
+      ],
+      "word_count": 51,
+      "sources": [],
+      "notes": "Subject: music (Toivo Kuula, 1883-1918, Finnish composer and conductor; studied privately with Sibelius 1906-1908; core of his output works for voice and orchestra such as The Sea-Bathing Maidens, 1910; two Ostrobothnian Suites; unfinished symphony at his death in 1918). Facts from a fetched page: https://en.wikipedia.org/wiki/Toivo_Kuula (the page's “first composition student” claim and the manner of his death left out). Restrictive check: no article before the title, so a comma-set name is not available; sentence 1 mentions “a composer” but sentence 2 has no “the” that would let “the composer, Toivo Kuula,” read as nonrestrictive. Option set compared with 6d4b2e1e, 960dec02 and 80aa7690: no full string shared. Band 6 (planned). Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; Kuula, Madetoja, Ostrobothnian, Sea-Bathing Maidens: no hits; the Sibelius hit is a different subject (his late silence, FSS w9b4_08). Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S4_restrictive.hard.w11b5_07",
+      "template": "S4_restrictive",
+      "subtype": "No punctuation in a restrictive appositive (descriptor plus name, no article)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Developed in 1925 for writing Santali, an Austroasiatic language spoken in India, the Ol Chiki script is unicameral, lacking separate uppercase and lowercase letters. Since 2017, Santali graphic designer and ______ has been designing lowercase characters for the script, an innovation that he maintains would make typing in Ol Chiki more efficient.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "typographer, Sudip Iglesias Murmu,",
+        "typographer Sudip Iglesias Murmu",
+        "typographer, Sudip Iglesias Murmu",
+        "typographer Sudip Iglesias Murmu,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "“Santali graphic designer and typographer” is a descriptor that comes directly before the name “Sudip Iglesias Murmu” with no article, so descriptor and name form one restrictive unit that serves as the subject of “has been designing.” No punctuation belongs inside that unit or between the subject and its verb.",
+      "distractors": {
+        "A": {
+          "recipe": "commas around a restrictive element",
+          "why_wrong": "The commas set off the name as if it were extra information, but without an article “Santali graphic designer and typographer” cannot stand alone as the subject; the descriptor and name form one unit."
+        },
+        "C": {
+          "recipe": "comma intrudes into a unit",
+          "why_wrong": "The comma separates the descriptor from the name it introduces, splitting the subject “Santali graphic designer and typographer Sudip Iglesias Murmu.”"
+        },
+        "D": {
+          "recipe": "comma intrudes into a unit",
+          "why_wrong": "The comma after “Murmu” separates the subject from its verb “has been designing.”"
+        }
+      },
+      "models": [
+        "6d4b2e1e",
+        "80aa7690",
+        "960dec02"
+      ],
+      "word_count": 51,
+      "sources": [],
+      "notes": "Subject: language and writing systems (Ol Chiki, script for Santali created in 1925 by Raghunath Murmu; unicameral, no separate uppercase and lowercase; since 2017 Santali graphic designer, typographer and film producer Sudip Iglesias Murmu has worked on a lowercase form and created a series of lowercase letters; according to him lowercase letters make keyboarding more efficient). Facts from a fetched page: https://en.wikipedia.org/wiki/Ol_Chiki_script. The claim line for this id was first written for the script's 1925 creation; the item centres on the lowercase project (correction appended to claims.txt). Restrictive check: no article before the descriptor; the 1925 creator is a different person, named in full. Option set compared with 6d4b2e1e, 80aa7690 and 960dec02: no full string shared. Band 6 (planned). Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; Ol Chiki, Santali, Raghunath Murmu, Sudip, Iglesias (hits are other people), unicameral, bicameral: no item on this script or on letter case. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S3_dash_pair.hard.w11b5_08",
+      "template": "S3_dash_pair",
+      "subtype": "Closing dash of a pair whose element holds a comma phrase and parentheses",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Marae Taputapuātea, a ceremonial complex on a peninsula extending into the lagoon of Raiatea, French Polynesia, was once regarded as the religious center of Eastern Polynesia. The marae proper—a basalt-paved rectangular courtyard, with an ahu (a ceremonial platform of basalt and coral) at its eastern ______ may date to as early as 1000 CE.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "end,",
+        "end)",
+        "end—",
+        "end"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The dash after “proper” opens a supplementary element that describes the marae. That element ends after “at its eastern end,” so a second dash is needed to close it before the main verb, “may date.” Nonessential elements are set off with matching punctuation.",
+      "distractors": {
+        "A": {
+          "recipe": "mismatched pair",
+          "why_wrong": "A comma would pair with the comma after “courtyard” but leave the element opened by the dash after “proper” unclosed; the closing mark must match the opening dash."
+        },
+        "B": {
+          "recipe": "mismatched pair",
+          "why_wrong": "The parentheses around “a ceremonial platform of basalt and coral” are already closed, so a second closing parenthesis has no partner, and the dash after “proper” is left unclosed."
+        },
+        "D": {
+          "recipe": "missing required mark",
+          "why_wrong": "With no mark, the element opened by the dash after “proper” is never closed, so the description runs into the main verb."
+        }
+      },
+      "models": [
+        "109d5bbb",
+        "626a1642"
+      ],
+      "word_count": 53,
+      "sources": [],
+      "notes": "Subject: history and archaeology (Marae Taputapuātea at Opoa, Raiatea, French Polynesia; at the end of a peninsula jutting into the lagoon; marae a rectangular courtyard paved with basalt; at its east end the ahu, a basalt and coral platform used for ceremonies; may have been established as early as AD 1000; UNESCO 2017). Facts from a fetched page: https://en.wikipedia.org/wiki/Taputapuatea_marae (voyaging-network history left out; a live RS item, w3b3_10, profiles the navigator Tupaia of Raiatea, a different subject). Two levels inside the dash element (a comma phrase and parentheses), partner dash 22 words before the blank (band-7 recipe). Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; Taputapuātea, Taputapuatea, marae (hits are a Maori marae and a word inside “Guimaraes”), ahu: no item on this site. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Two levels inside the dash element (a comma-set phrase and parentheses), partner dash 22 words before the blank, options mixing the levels (comma, closing parenthesis, dash, none), as in 109d5bbb. The comma option tempts because “courtyard, with ... end,” looks like a comma pair."
+      }
+    },
+    {
+      "id": "boundaries.S2_trailing.hard.w11b5_09",
+      "template": "S2_trailing",
+      "subtype": "Comma before a trailing sentence appositive whose relative clause has finite verbs",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Longquan celadon, a type of green-glazed ceramic made from about 950 to 1550 in southwestern Zhejiang and northern Fujian, was extensively imitated abroad, particularly in Korea and Japan. For more than five centuries, these wares were a major part of China’s export ______ position they relinquished only after Jingdezhen’s blue-and-white porcelain overtook them in their markets.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "trade; a",
+        "trade, a",
+        "trade. A",
+        "trade, it was a"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "“For more than five centuries, these wares were a major part of China’s export trade” is a complete clause, and “a position they relinquished only after Jingdezhen’s blue-and-white porcelain overtook them” is a noun phrase that sums up and comments on it. A comma correctly separates a main clause from such a trailing supplementary noun phrase.",
+      "distractors": {
+        "A": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "A semicolon must join two independent clauses, but “a position they relinquished only after Jingdezhen’s blue-and-white porcelain overtook them” is a noun phrase; its verbs belong to the relative clause."
+        },
+        "C": {
+          "recipe": "period leaves a fragment",
+          "why_wrong": "The period makes “A position they relinquished only after Jingdezhen’s blue-and-white porcelain overtook them in their markets” a sentence of its own, but it has no main verb, so it is a fragment."
+        },
+        "D": {
+          "recipe": "added word creates the error",
+          "why_wrong": "“It was a position ...” is an independent clause, so joining it to the first clause with only a comma creates a comma splice."
+        }
+      },
+      "models": [
+        "62120607"
+      ],
+      "word_count": 55,
+      "sources": [],
+      "notes": "Subject: arts (Longquan celadon, green-glazed Chinese ceramic produced about 950 to 1550; kilns mostly in Lishui, southwestern Zhejiang, and northern Fujian; important part of China's export economy for over five hundred years; widely imitated, especially in Korea and Japan; demise after being overtaken in their markets by Jingdezhen blue-and-white porcelain). Facts from a fetched page: https://en.wikipedia.org/wiki/Longquan_celadon. Trailing sentence appositive whose relative clause carries finite verbs (“relinquished,” “overtook”), band-7 recipe. Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; Longquan, greenware, Lishui: no hits; the celadon hits are Korean Goryeo celadon (RS w2b5_06) and the Jingdezhen hit is a cobalt-pigment item (TRN w5b1_03), different premises. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "notes named the trailing phrase’s verbs as “lost, overtook”; the passage has “relinquished, overtook”"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "0b005ae2 shape (“, a finding that ...”): a sentence appositive whose relative clause has finite verbs (“relinquished,” “overtook”), so the semicolon and period options look like clause joins; comma plus “it was” is the splice. Cue (no main verb in the trailing phrase) sits 20+ words past the blank."
+      }
+    },
+    {
+      "id": "boundaries.S4_compound.hard.w11b5_10",
+      "template": "S4_compound",
+      "subtype": "No punctuation before the second half of a compound object joined by and",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Because the spoon-billed sandpiper, a critically endangered wader that breeds along the Bering Sea, is threatened by the disappearance of tidal flats along its migratory route, conservationists are working to determine which flats function as stopover sites on the birds’ journey to southern ______ and how much of that habitat has already been reclaimed.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "Asia,",
+        "Asia;",
+        "Asia:",
+        "Asia"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "“Which flats function as stopover sites on the birds’ journey to southern Asia” and “how much of that habitat has already been reclaimed” are the two objects of “determine,” joined by “and.” No punctuation belongs between the two halves of a compound joined by “and.”",
+      "distractors": {
+        "A": {
+          "recipe": "comma intrudes into a unit",
+          "why_wrong": "The comma separates the two objects of “determine,” which are joined by “and” and form one compound; neither half is an independent clause."
+        },
+        "B": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "A semicolon must join two independent clauses, but “and how much of that habitat has already been reclaimed” is the second half of a compound object."
+        },
+        "C": {
+          "recipe": "colon in the wrong place",
+          "why_wrong": "A colon introduces an explanation or list after a complete clause; here it would split the compound object of “determine.”"
+        }
+      },
+      "models": [
+        "6ea8c23f",
+        "145d5ca7"
+      ],
+      "word_count": 53,
+      "sources": [],
+      "notes": "Subject: natural science (spoon-billed sandpiper, small wader breeding on the Bering Sea coasts, migrating down the Pacific coast to wintering grounds in south and southeast Asia; main threats habitat loss and loss of tidal flats through its migratory and wintering range; staging sites partly reclaimed; conservationists identify important stopover sites). Facts from a fetched page: https://en.wikipedia.org/wiki/Spoon-billed_sandpiper (population figures left out). Band 6 (planned; no band-7 official item on this template). Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; spoon-billed, Calidris pygmaea, Saemangeum: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S1_comma_conj.medium.w11b5_11",
+      "template": "S1_comma_conj",
+      "subtype": "Comma plus coordinating conjunction between independent clauses",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Flourishing in the Peruvian highlands from approximately 200 BCE to 600 CE, the Recuay culture shared borders with the Moche of the north coast and competed with them for the same water sources. Recuay potters decorated their vessels in black, red, and ______ they made their ceramics from kaolin, a clay that turns white after firing.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "white, and",
+        "white and",
+        "white,",
+        "white"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "“Recuay potters decorated their vessels in black, red, and white” and “they made their ceramics from kaolin, a clay that turns white after firing” are both independent clauses. A comma followed by the coordinating conjunction “and” correctly joins them.",
+      "distractors": {
+        "B": {
+          "recipe": "conjunction without comma",
+          "why_wrong": "When a coordinating conjunction joins two longer independent clauses such as these, a comma is conventionally placed before it."
+        },
+        "C": {
+          "recipe": "comma splice",
+          "why_wrong": "A comma alone cannot join the two independent clauses; without a conjunction, the result is a comma splice."
+        },
+        "D": {
+          "recipe": "fused sentence",
+          "why_wrong": "With no punctuation or conjunction, the two independent clauses run together, a fused sentence."
+        }
+      },
+      "models": [
+        "083a35dc",
+        "870ae7ec"
+      ],
+      "word_count": 55,
+      "sources": [],
+      "notes": "Subject: history and archaeology (Recuay culture, highland Peru, 200 BCE to 600 CE; shared borders with the Moche; pottery decorated in black, red and white; ceramics made of kaolin clay, white after firing (review: the attached human and animal figures were dropped, close to official CTC 835d1ae6 on Moche figurative vessels)). Facts from a fetched page: https://en.wikipedia.org/wiki/Recuay_culture (the page's “earliest fortified centres” claim left out). Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; Recuay, Huaylas, Pashash: no hits; Moche hits concern Moche subjects. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "clause 2 changed from attached figures of humans, jaguars and llamas to kaolin clay (page: “Recuay ceramics used kaolin clay ... acquired a white color after firing”): figurative pre-Inca Peruvian pots repeat the premise of official CTC item 835d1ae6 (Moche vessels)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S1_period.medium.w11b5_12",
+      "template": "S1_period",
+      "subtype": "Joining two independent clauses: period before a short introductory phrase",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "A friend of Dominican writer Pedro Mir once showed several of the young poet’s verses to Juan Bosch without Mir’s permission. Bosch recognized Mir’s talent but advised him to “turn his eyes to his country.” Mir responded by sending Bosch his first social ______ a short time, they appeared in Bosch’s column in the influential newspaper Listín Diario.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "poems, within",
+        "poems and within",
+        "poems. Within",
+        "poems within"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "“Mir responded by sending Bosch his first social poems” completes the sentence. The next sentence opens with the introductory phrase “Within a short time,” followed by its subject and verb, “they appeared.” A period correctly separates the two sentences.",
+      "distractors": {
+        "A": {
+          "recipe": "comma splice",
+          "why_wrong": "With a comma, the introductory phrase seems to attach to the first sentence, and the independent clause “they appeared in Bosch’s column” is joined to it with only a comma, a comma splice."
+        },
+        "B": {
+          "recipe": "conjunction without comma",
+          "why_wrong": "“And” joins the two independent clauses “Mir responded by sending Bosch his first social poems” and “within a short time, they appeared in Bosch’s column” with no comma before it; when a coordinating conjunction joins two longer independent clauses such as these, a comma is conventionally placed before it."
+        },
+        "D": {
+          "recipe": "misplaced boundary (opener glued to clause 1)",
+          "why_wrong": "With no mark, “within a short time” is read as part of the first sentence, and the independent clause “they appeared in Bosch’s column” follows with only a comma, a comma splice."
+        }
+      },
+      "models": [
+        "eef91a50",
+        "01a32c84"
+      ],
+      "word_count": 57,
+      "sources": [],
+      "notes": "Subject: literature (Pedro Mir, 1913-2000, Dominican poet; a friend took his verses to Juan Bosch without his consent; Bosch noticed his talent but said the poet should “turn his eyes to his country”; Mir then wrote his first social poems and sent them to Bosch, who soon had them published in his column in Listín Diario). Facts from a fetched page: https://en.wikipedia.org/wiki/Pedro_Mir (quotation copied from the page; poet-laureate title left out). Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; Pedro Mir, Juan Bosch, Listín Diario: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and the quoted phrase.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "sentence 1 split in two so it no longer opens with an introductory phrase and comma (“Without the young poet’s consent,”), the key sentence’s pattern; why_wrong B corrected (it called “and” with no comma a comma splice)",
+          "“consent” to “permission”, “the influential newspaper”: medium register held at CB level after the item 15 replacement"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S3_comma_pair.medium.w11b5_13",
+      "template": "S3_comma_pair",
+      "subtype": "Closing comma of a pair around a nonrestrictive which clause",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The tenango style of embroidery, which features stylized chickens, dogs, rabbits, and flowers and takes its name from Tenango de Doria, a municipality of the Mexican state of ______ emerged in the 1960s, when Otomi artisans adapted their traditional needlework for commercial sale during an economic crisis.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "Hidalgo",
+        "Hidalgo,",
+        "Hidalgo—",
+        "Hidalgo;"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The comma after “The tenango style of embroidery” opens a nonrestrictive clause, “which features stylized chickens, dogs, rabbits, and flowers and takes its name from Tenango de Doria, a municipality of the Mexican state of Hidalgo.” A second comma is needed after “Hidalgo” to close that clause before the main verb, “emerged.”",
+      "distractors": {
+        "A": {
+          "recipe": "missing required mark",
+          "why_wrong": "Without a comma, the clause opened by the comma after “embroidery” is never closed, so it runs into the main verb “emerged.”"
+        },
+        "C": {
+          "recipe": "mismatched pair",
+          "why_wrong": "The clause was opened with a comma, so it must be closed with a comma, not a dash."
+        },
+        "D": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "A semicolon must join two independent clauses, but it would cut the subject “The tenango style of embroidery” off from its verb “emerged.”"
+        }
+      },
+      "models": [
+        "7f48b098",
+        "b0a525be"
+      ],
+      "word_count": 46,
+      "sources": [],
+      "notes": "Subject: arts (tenango embroidery from Tenango de Doria, Hidalgo, Mexico; commercialized version of traditional Otomi embroidery developed in the 1960s in response to an economic crisis; stylized flora and fauna such as chickens, dogs, rabbits and flowers arranged in mostly symmetrical geometric patterns). Facts from a fetched page: https://en.wikipedia.org/wiki/Tenango_embroidery. Partner comma 15 words before the blank. Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; tenango, Tenango de Doria, Tutotepec: no hits; the Otomi hits are amate bark paper (TRN w1b2_14), a different craft and premise. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S2_intro_comma.medium.w11b5_14",
+      "template": "S2_intro_comma",
+      "subtype": "Comma after an introductory participial phrase that holds a quoted series and a which clause",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Named after the syllables “tong,” “ting,” and “tang,” which represent its low, high, and middle ______ the kolintang, a percussion instrument of the Minahasa people of North Sulawesi, Indonesia, consists of wooden blades set in a row on a wooden tub and is typically played in ensembles that accompany ceremonies, dances, and singing.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "notes",
+        "notes, and",
+        "notes.",
+        "notes,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "“Named after the syllables ‘tong,’ ‘ting,’ and ‘tang,’ which represent its low, high, and middle notes” is an introductory participial phrase that describes the subject of the main clause, “the kolintang.” A comma correctly separates an introductory element from the main clause.",
+      "distractors": {
+        "A": {
+          "recipe": "missing required mark",
+          "why_wrong": "Without a comma, the introductory phrase runs into the main clause, “the kolintang ... consists of wooden blades,” with nothing to mark where the phrase ends."
+        },
+        "B": {
+          "recipe": "added word creates the error",
+          "why_wrong": "“And” can join only elements of the same kind, but “Named after the syllables ... middle notes” is an introductory phrase and “the kolintang ... consists of wooden blades” is a main clause, so the conjunction leaves the phrase with nothing to attach to."
+        },
+        "C": {
+          "recipe": "period leaves a fragment",
+          "why_wrong": "The period makes “Named after the syllables ... middle notes” a sentence of its own, but it has no main verb, so it is a fragment."
+        }
+      },
+      "models": [
+        "a427a52c",
+        "5cc85f01"
+      ],
+      "word_count": 52,
+      "sources": [],
+      "notes": "Subject: music (kolintang, Minahasan percussion instrument of North Sulawesi, Indonesia; wooden blades in a row mounted on a wooden tub; played in ensembles accompanying ceremonies, dance, singing and music; name from the sounds “tong” for low notes, “ting” for high and “tang” for middle). Facts from a fetched page: https://en.wikipedia.org/wiki/Kolintang. Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; kolintang, Minahasa, Minahasan: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S4_subj_verb.medium.w11b5_15",
+      "template": "S4_subj_verb",
+      "subtype": "No punctuation between a long subject (noun plus relative clause with a compound verb) and its verb",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Developed by Soviet orthopedic surgeon Gavriil Ilizarov, the Ilizarov apparatus is an external framework used to lengthen or reshape damaged limb bones and to stabilize complex fractures. The steel or titanium rings that encircle the injured limb and are attached with wires and pins to healthy bone above and below the ______ transfer the mechanical load around the damaged section, allowing the patient to bear weight on the limb early in treatment.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "fracture",
+        "fracture,",
+        "fracture;",
+        "fracture:"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The subject of the second sentence is the long noun phrase “The steel or titanium rings that encircle the injured limb and are attached with wires and pins to healthy bone above and below the fracture,” and its verb is “transfer.” No punctuation belongs between a subject and its verb.",
+      "distractors": {
+        "B": {
+          "recipe": "comma intrudes into a unit",
+          "why_wrong": "The comma separates the subject “The steel or titanium rings that encircle ... above and below the fracture” from its verb “transfer.”"
+        },
+        "C": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "A semicolon must join two independent clauses, but “The steel or titanium rings that encircle ... above and below the fracture” is only a subject; its verbs “encircle” and “are attached” belong to the relative clause."
+        },
+        "D": {
+          "recipe": "colon in the wrong place",
+          "why_wrong": "A colon must follow a complete clause, but “The steel or titanium rings that encircle ... above and below the fracture” is only the subject of the sentence."
+        }
+      },
+      "models": [
+        "be34a3df",
+        "403d7bb5"
+      ],
+      "word_count": 71,
+      "sources": [],
+      "notes": "Subject (review replacement; the Cucuteni-Trypillia culture repeats the Tripolye settlements of pending WIC w8b3_22): technology and medicine (Ilizarov apparatus, external fixator developed by Gavriil Ilizarov, used to lengthen or reshape damaged arm and leg bones and to treat complex fractures; rings of stainless steel or titanium fixed to healthy bone with wires and pins; the top rings pass force to the bottom ring through rods, bypassing the fracture; lets the limb bear weight early in treatment). Facts from a fetched page: https://en.wikipedia.org/wiki/Ilizarov_apparatus (patients Brumel and Mauri and the 1987 US introduction left out). Subject of 26 words before the blank; the relative clause holds its own compound verb, so a comma before “pass” can feel like a pause. Dup check (Python scan, unicode-folded, of satbank/rw, material/rw/cb_api, spec/rw/waves/w4 and w6 to w11, round1/round2 and claims.txt, every hit read): Ilizarov, Brumel, external fixator, osteogenesis, bone or limb lengthening, fracture, orthopedic: no item on this device or premise. Own words: passage compared by script with the fetched page; no shared 5-word run except names.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "subject replaced: the Cucuteni-Trypillia culture repeats the Tripolye settlements of pending WIC w8b3_22 (the writer’s scan missed the “Tripolye” spelling); new passage on the Ilizarov apparatus, facts from https://en.wikipedia.org/wiki/Ilizarov_apparatus, claimed in claims.txt (old claim withdrawn)",
+          "register: “orthopedic”, “framework”, “mechanical load” keep the medium tier at CB’s 4.95 chars per word"
+        ],
+        "status": "fixed",
+        "notes": "blind answer A agreed on the original Cucuteni-Trypillia item; the replacement item was then solved again (A) and checked by rw_options and check_rw"
+      }
+    },
+    {
+      "id": "boundaries.S4_object.easy.w11b5_16",
+      "template": "S4_object",
+      "subtype": "No punctuation between a verb and its object",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The Vietnamese mossy frog inhabits evergreen forests and steep rocky cliffs in northern Vietnam, Laos, and southern China. Its mottled green and brown skin closely ______ moss growing on rock, giving the frog effective camouflage, and when it is frightened, it curls into a ball and plays dead.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "resembles:",
+        "resembles,",
+        "resembles",
+        "resembles—"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "“Moss growing on rock” is the direct object of the verb “resembles.” No punctuation belongs between a verb and its object.",
+      "distractors": {
+        "A": {
+          "recipe": "colon in the wrong place",
+          "why_wrong": "A colon must follow a complete clause, but “Its mottled green and brown skin closely resembles” is not complete without its object."
+        },
+        "B": {
+          "recipe": "comma intrudes into a unit",
+          "why_wrong": "The comma separates the verb “resembles” from its object “moss growing on rock.”"
+        },
+        "D": {
+          "recipe": "stray dash",
+          "why_wrong": "The dash separates the verb “resembles” from its object, and it has no partner and no role in the sentence."
+        }
+      },
+      "models": [
+        "a466679a",
+        "96499989",
+        "b1e8b87f"
+      ],
+      "word_count": 47,
+      "sources": [],
+      "notes": "Subject: natural science (Theloderma corticale, Vietnamese mossy frog, northern Vietnam, south-central Laos and southern China; mottled green and brown skin resembling moss growing on rock gives effective camouflage; curls into a ball and plays dead when frightened). Facts from a fetched page: https://en.wikipedia.org/wiki/Theloderma_corticale. Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; mossy frog, Theloderma: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "“which provides effective camouflage” (vague which: the moss or the resemblance) to “giving the frog good camouflage”",
+          "“evergreen forests” (page: evergreen rainforests), “effective camouflage”: easy long-word share held at CB level"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S4_object.easy.w11b5_17",
+      "template": "S4_object",
+      "subtype": "No punctuation between a verb and its object",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Kakamega Forest, a tropical rainforest in western Kenya near the Ugandan border, is considered a remnant of the vast Guineo-Congolian rainforest, which in ancient times ______ the continent. Two rivers originating on the Nandi Escarpment flow west through the forest toward Lake Victoria.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "spanned,",
+        "spanned",
+        "spanned—",
+        "spanned:"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "“The continent” is the direct object of the verb “spanned.” No punctuation belongs between a verb and its object.",
+      "distractors": {
+        "A": {
+          "recipe": "comma intrudes into a unit",
+          "why_wrong": "The comma separates the verb “spanned” from its object, “the continent.”"
+        },
+        "C": {
+          "recipe": "stray dash",
+          "why_wrong": "The dash separates the verb “spanned” from its object, and it has no partner and no role in the sentence."
+        },
+        "D": {
+          "recipe": "colon in the wrong place",
+          "why_wrong": "A colon must follow a complete clause, but “which in ancient times spanned” is not complete without its object."
+        }
+      },
+      "models": [
+        "89ab0d46",
+        "b5ff8f8e",
+        "a1e0c981"
+      ],
+      "word_count": 42,
+      "sources": [],
+      "notes": "Subject: natural science (Kakamega Forest, tropical rainforest in Kakamega, Vihiga and Nandi counties of Kenya, near the Ugandan border; said to be Kenya's last remnant of the Guineo-Congolian rainforest that once spanned the continent; the Isiukhu and Yala rivers rise on the Nandi Escarpment and flow west through the forest to Lake Victoria). Facts from a fetched page: https://en.wikipedia.org/wiki/Kakamega_Forest (“is thought to be a remnant” keeps to the page's “is said to be”; the superlative “last” and “only” left out). Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; Kakamega, Guineo-Congolian, Nandi Escarpment: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S6_question.easy.w11b5_18",
+      "template": "S6_question",
+      "subtype": "Direct question: inverted order and question mark",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The blotched upside-down catfish, found in the Congo Basin, spends most of its life swimming belly up, although its young swim upright until they are approximately two months old. Why ______ One advantage involves feeding: when it swims upside down, the fish can easily grab prey at the water’s surface from below.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "the adults swim this way.",
+        "do the adults swim this way.",
+        "the adults swim this way?",
+        "do the adults swim this way?"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "“Why” opens a direct question, which needs inverted word order with a helping verb (“do the adults swim”) and a question mark. The next sentence then answers the question.",
+      "distractors": {
+        "A": {
+          "recipe": "question errors (statement order and period after a question word)",
+          "why_wrong": "“Why the adults swim this way.” uses statement order and a period, so it is neither a complete statement nor a properly formed direct question."
+        },
+        "B": {
+          "recipe": "question errors (direct question ending in a period)",
+          "why_wrong": "The inverted order is correct for a direct question, but a direct question must end with a question mark, not a period."
+        },
+        "C": {
+          "recipe": "question errors (direct question left uninverted)",
+          "why_wrong": "The question mark is correct, but a direct question beginning with “Why” needs inverted order with “do,” not statement order."
+        }
+      },
+      "models": [
+        "5aa1fffd",
+        "1f39ab8b"
+      ],
+      "word_count": 51,
+      "sources": [],
+      "notes": "Subject: natural science (Synodontis nigriventris, blotched upside-down catfish of the Congo Basin; adapted to spend most of their time upside down; the young do not swim upside down until about two months old; by swimming upside down when it feeds, it can readily catch prey at the surface from beneath). Facts from a fetched page: https://en.wikipedia.org/wiki/Synodontis_nigriventris (countershading left out; a live item uses countershading in a dinosaur). Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; upside-down catfish, Synodontis nigriventris: no hits (the one Synodontis hit is the cuckoo catfish, a different species and premise). Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "easy register eased (“approximately” to “about”, “readily capture ... from beneath” to “easily grab ... from below”), which also moves the feeding clause off the page’s wording",
+          "“approximately” kept so the easy long-word share stays at CB level"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S1_comma_conj.easy.w11b5_19",
+      "template": "S1_comma_conj",
+      "subtype": "Comma plus coordinating conjunction between independent clauses",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The Mulanje cedar, a conifer found only on two mountains in Malawi, grows mostly in valleys protected from fire. Its fragrant, pale red wood is very durable and resists termites and ______ overharvesting and more frequent wildfires have left the tree endangered.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "fungi, but",
+        "fungi but",
+        "fungi,",
+        "fungi"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "“Its fragrant, pale red wood is very durable and resists termites and fungi” and “overharvesting and more frequent wildfires have left the tree endangered” are both independent clauses. A comma followed by the coordinating conjunction “but” correctly joins them.",
+      "distractors": {
+        "B": {
+          "recipe": "conjunction without comma",
+          "why_wrong": "When a coordinating conjunction joins two longer independent clauses such as these, a comma is conventionally placed before it."
+        },
+        "C": {
+          "recipe": "comma splice",
+          "why_wrong": "A comma alone cannot join the two independent clauses; without a conjunction, the result is a comma splice."
+        },
+        "D": {
+          "recipe": "fused sentence",
+          "why_wrong": "With no punctuation or conjunction, the two independent clauses run together, a fused sentence."
+        }
+      },
+      "models": [
+        "148be4da",
+        "155239cf"
+      ],
+      "word_count": 41,
+      "sources": [],
+      "notes": "Subject: natural science (Widdringtonia whytei, Mulanje cedar or cypress, endemic to Malawi, found only on Mulanje and Mchese Mountain; confined to hollows and valleys that give some protection from fire; pale red, fragrant, durable timber resistant to termites, wood-boring insects and fungi; endangered by overharvesting and more frequent wildfires). Facts from a fetched page: https://en.wikipedia.org/wiki/Widdringtonia_whytei. Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; Mulanje, Widdringtonia, Mchese: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "easy register eased toward CB (5.47 chars per word): “timber” to “wood”, “extremely durable and resistant to” to “very durable and resists”, “species” to “tree”"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S2_intro_comma.easy.w11b5_20",
+      "template": "S2_intro_comma",
+      "subtype": "Comma after an introductory dependent clause",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Korean novelist and short story writer Hwang Sun-won made his literary debut in 1931, publishing poems while he was still attending middle school. Although his output eventually included eight novels and many volumes of ______ Hwang became most celebrated for his short stories.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "poetry",
+        "poetry, and",
+        "poetry,",
+        "poetry."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "“Although his output eventually included eight novels and many volumes of poetry” is an introductory dependent clause, and “Hwang became most celebrated for his short stories” is the main clause. A comma correctly separates an introductory dependent clause from the main clause.",
+      "distractors": {
+        "A": {
+          "recipe": "missing required mark",
+          "why_wrong": "Without a comma, the introductory clause runs into the main clause, with nothing to mark where “Although ... poetry” ends and “Hwang became ...” begins."
+        },
+        "B": {
+          "recipe": "added word creates the error",
+          "why_wrong": "“And” can join only elements of the same kind, but “Although his output eventually included ... poetry” is a dependent clause and “Hwang became most celebrated for his short stories” is a main clause, so the conjunction leaves the dependent clause with nothing to attach to."
+        },
+        "D": {
+          "recipe": "period leaves a fragment",
+          "why_wrong": "The period makes “Although his output eventually included eight novels and many volumes of poetry” a sentence of its own, but a clause beginning with “Although” cannot stand alone, so it is a fragment."
+        }
+      },
+      "models": [
+        "26c8c88c",
+        "b35cefb7"
+      ],
+      "word_count": 42,
+      "sources": [],
+      "notes": "Subject: literature (Hwang Sun-won, 1915-2000, Korean short story writer, novelist and poet; debut as a middle school student with poems published in 1931; wrote many volumes of poetry and eight novels but achieved his greatest acclaim for short fiction). Facts from a fetched page: https://en.wikipedia.org/wiki/Hwang_Sun-won. Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; Hwang Sun-won, Hwang Sunwon, Sun-won (the Hwang hits are other people), Wayward Songs: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "“a middle school student” to “attending middle school”: easy long-word share held at CB level while the tier was eased"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S2_trailing.easy.w11b5_21",
+      "template": "S2_trailing",
+      "subtype": "Comma before a trailing nonrestrictive which clause",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "To decorate boxes, mirror frames, and doors, Persian artisans traditionally glue thin rods of wood, bone, and metal into bundles, slice them, and arrange the slices in intricate geometric patterns. This decorative inlay technique is known as ______ can include over 400 pieces in a single square inch.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "khatam. Which",
+        "khatam, which",
+        "khatam; which",
+        "khatam which"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "“This inlay technique is known as khatam” is a complete clause, and “which can include over 400 pieces in a single square inch” is a relative clause that adds information about khatam. A comma correctly sets off a nonrestrictive relative clause that follows the name it describes.",
+      "distractors": {
+        "A": {
+          "recipe": "period leaves a fragment",
+          "why_wrong": "The period makes “Which can include over 400 pieces in a single square inch” a sentence of its own, but a relative clause cannot stand alone, so it is a fragment."
+        },
+        "C": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "A semicolon must join two independent clauses, but “which can include over 400 pieces in a single square inch” is a relative clause."
+        },
+        "D": {
+          "recipe": "missing required mark",
+          "why_wrong": "The relative clause adds information about a technique already named, “khatam,” so it is nonrestrictive and must be set off with a comma."
+        }
+      },
+      "models": [
+        "667a0587",
+        "c21df211"
+      ],
+      "word_count": 47,
+      "sources": [],
+      "notes": "Subject: arts (khatam, Persian inlay technique, a version of marquetry; thin rods of wood, bone, brass, silver and other materials glued into bunches, cut into slices and combined into intricate geometric patterns; sometimes more than 400 pieces per square inch in a work of average quality; used on doors, windows, mirror frames, boxes). Facts from a fetched page: https://en.wikipedia.org/wiki/Khatam. Restrictive check: the which clause follows a proper term, so it can only be nonrestrictive. Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; khatam: no hits; the marquetry hits are intarsia and marquetry in general (RS w4b4_22) and Boulle marquetry (BND w7b6_08), different techniques and premises. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "“traditionally”, “decorative inlay technique”: easy long-word share held at CB level while the tier was eased"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S3_comma_pair.easy.w11b5_22",
+      "template": "S3_comma_pair",
+      "subtype": "Closing comma of a pair around an appositive",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Arslantepe, an archaeological mound near the city of Malatya in ______ preserves the remains of Melid, an ancient settlement on a branch of the upper Euphrates River. The site’s early structures include an enormous mudbrick building with decorated walls, and UNESCO added the mound to its World Heritage List in 2021.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "Türkiye,",
+        "Türkiye",
+        "Türkiye;",
+        "Türkiye:"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The comma after “Arslantepe” opens the appositive “an archaeological mound near the city of Malatya in Türkiye.” A second comma is needed after “Türkiye” to close the appositive before the main verb, “preserves.”",
+      "distractors": {
+        "B": {
+          "recipe": "missing required mark",
+          "why_wrong": "Without a comma, the appositive opened by the comma after “Arslantepe” is never closed, so it runs into the main verb “preserves.”"
+        },
+        "C": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "A semicolon must join two independent clauses, but it would cut the subject “Arslantepe” off from its verb “preserves.”"
+        },
+        "D": {
+          "recipe": "colon in the wrong place",
+          "why_wrong": "A colon must follow a complete clause, but the words before it are only the subject and its appositive."
+        }
+      },
+      "models": [
+        "ea8f4658"
+      ],
+      "word_count": 50,
+      "sources": [],
+      "notes": "Subject: history and archaeology (Arslantepe, also known as Melid, ancient city on the Tohma River, a tributary of the upper Euphrates; identified with the site near Malatya, Türkiye; UNESCO World Heritage Site as Arslantepe Mound in 2021). Facts from a fetched page: https://en.wikipedia.org/wiki/Arslantepe. Dup check: Python scan (unicode-folded, hyphen- and space-insensitive regex) of satbank/rw, material/rw/cb_api, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read; Arslantepe, Malatya, Tohma: no hits; the Melid hits are a substring inside other words; the Euphrates hits are Zeugma, Dura-Europos and river-length items, different sites. Own words: passage compared by script with the fetched page text; no shared 6-word run except names and titles.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "“earliest structures” to “early structures” (the page dates the decorated mudbrick building to the Late Chalcolithic, not the first habitation); the second appositive and which clause after the blank trimmed, easing the easy register"
+        ],
+        "status": "fixed"
+      }
+    }
+  ],
+  "done": true
+}

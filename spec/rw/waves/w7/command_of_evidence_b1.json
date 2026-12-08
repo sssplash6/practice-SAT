@@ -1,0 +1,1950 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w7b1",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one)"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: change over time"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w7b1_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim about a group (infected fish raise the risk of uninfected shoal mates; the key needs the uninfected far subgroup compared across the two setups)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "When a fish at the edge of a shoal detects a predator and flees, neighboring fish typically follow, so that an escape response propagates through the group. The tapeworm Schistocephalus solidus makes its host, the three-spined stickleback, bolder and less responsive to other fish. Nicolle Demandt and colleagues at Germany’s University of Münster positioned three subgroups of sticklebacks side by side in separate compartments, each with a shelter, and simulated a bird strike at one of the outer subgroups. The outer subgroups always held uninfected fish, while the middle subgroup held infected fish in some trials and uninfected fish in others. The researchers concluded that infected individuals can increase the predation risk faced by the uninfected fish they shoal with.",
+      "stem": "Which finding from Demandt and colleagues’ experiment, if true, would most directly support the team’s conclusion?",
+      "options": [
+        "Infected fish placed in the middle subgroup were slower to reach their shelter after the strike than uninfected fish placed in the middle subgroup were.",
+        "Fish in the subgroup farthest from the strike reached their shelter less often when the middle subgroup was infected than when it was uninfected.",
+        "Fish in the subgroup that was struck reached their shelter just as quickly when the middle subgroup was infected as when it was uninfected.",
+        "When the middle subgroup was infected, fish in the far subgroup spent more time inside their shelter after the strike than they did otherwise."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The team concluded that “infected individuals can increase the predation risk faced by the uninfected fish they shoal with.” The uninfected fish whose response depends on the middle subgroup are the ones in the far subgroup, since the escape wave must pass through the middle to reach them. Choice B shows that those uninfected fish found shelter less often when the fish between them and the strike were infected, which is the effect the conclusion describes.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: the parasite’s effect on its own host, not on uninfected shoal mates",
+          "why_wrong": "It shows only that infected fish respond poorly themselves, which the passage already says the tapeworm causes; it says nothing about the risk to uninfected fish."
+        },
+        "C": {
+          "recipe": "TRAP: right comparison, wrong group (the struck fish flee before the wave reaches the middle)",
+          "why_wrong": "The struck subgroup sees the strike directly, so its response cannot show whether infected fish in the middle disrupt the wave for others; a no-difference result there neither supports nor tests the conclusion."
+        },
+        "D": {
+          "recipe": "OPP: reversed direction (uninfected fish safer beside infected fish)",
+          "why_wrong": "If uninfected fish sheltered longer when infected fish were in the middle, they would be at less risk, not more, which cuts against the conclusion."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.39",
+        "3.36"
+      ],
+      "word_count": 120,
+      "sources": [
+        {
+          "what": "Demandt, Praetz, Kurvers, Krause, Kurtz, Scharsack 2020, Proc. R. Soc. B 287:20201158 (University of Münster): Schistocephalus solidus increases risk-taking and decreases social responsiveness of three-spined sticklebacks; three subgroups in compartments with shelter, middle subgroup infected or uninfected, artificial bird strike at an outer subgroup; with infected fish in the middle the escape wave was disrupted and uninfected fish rarely used the shelter; infected individuals increase the predation risk of uninfected shoal members",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7735259/"
+        }
+      ],
+      "notes": "Band 7. Life science (animal behavior, parasites). The key supplies the design detail the claim needs (the uninfected far subgroup, compared across the infected and uninfected middle conditions); A is the host-only TRAP, C the right comparison in the wrong subgroup, D the reversed direction. The passage keeps the study’s result out of the text and reports the conclusion only.",
+      "band7_moves": [
+        "key supplies an unstated premise (which subgroup shows an effect on uninfected fish)",
+        "TRAP: effect on the infected host only",
+        "TRAP: right comparison, wrong subgroup",
+        "OPP: reversed direction",
+        "stem names the study"
+      ],
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "passage now states that the outer subgroups were always uninfected (the key depended on it; source: \"the uninfected conspecifics the farthest away from the bird attack\")"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "After the fix the key adds the unstated premise (the far subgroup is uninfected and depends on the wave passing through the middle); C is a right-comparison wrong-group TRAP, A a host-only TRAP, D the reversed direction; stem names the study, 114 words."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w7b1_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim that separate systems are connected (the key shows one volcano altering a neighbor with no shared outside trigger)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Volcanoes are traditionally considered independent of one another, and fewer than 2% of eruptions have been associated with a triggering earthquake. Using two decades of infrared satellite observations, volcanologist Diego Coppola and his team at Italy’s University of Turin monitored the activity of Klyuchevskoy, Bezymianny, and Tolbachik, three neighboring volcanoes on Russia’s remote Kamchatka Peninsula, in the far east of the country. Klyuchevskoy and Bezymianny each tended to follow a fairly regular eruptive rhythm. The researchers suggest, however, that beneath the cluster lie three distinct magma plumbing systems that are nonetheless hydraulically connected, so that activity at one volcano can alter the output of its neighbors.",
+      "stem": "Which finding, if true, would most directly support the suggestion made by Coppola and colleagues?",
+      "options": [
+        "All three volcanoes became noticeably more active within a few weeks after a large earthquake struck the region beneath the cluster.",
+        "The lava erupted at Tolbachik differs considerably in its chemical makeup from the lava erupted at both Klyuchevskoy and Bezymianny.",
+        "Bezymianny kept erupting at its usual intervals both during and after Tolbachik’s large eruption in 2012 and 2013, as did Klyuchevskoy.",
+        "Bezymianny went several years without erupting after Tolbachik’s large eruption in 2012 and 2013, though no major earthquake occurred."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Coppola and colleagues suggest that the three volcanoes have “distinct” plumbing systems that are “hydraulically connected, so that activity at one volcano can alter the output of its neighbors.” Choice D describes exactly that: Bezymianny’s regular rhythm broke for years after Tolbachik erupted, and because no major earthquake struck, the change cannot be put down to an outside trigger acting on both volcanoes.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: a common outside trigger, consistent with independent volcanoes",
+          "why_wrong": "If an earthquake set off all three, each could simply be responding to the same shaking; the finding does not show that one volcano affects another."
+        },
+        "B": {
+          "recipe": "half-match: supports ‘distinct’ but not ‘connected’",
+          "why_wrong": "Different lava chemistry fits separate plumbing systems but says nothing about whether those systems are linked."
+        },
+        "C": {
+          "recipe": "OPP: the neighbor is unaffected",
+          "why_wrong": "If Bezymianny and Klyuchevskoy kept their usual rhythms through Tolbachik’s eruption, Tolbachik’s activity did not alter its neighbors, which cuts against the suggestion."
+        }
+      },
+      "models": [
+        "3.47",
+        "3.45",
+        "3.28"
+      ],
+      "word_count": 106,
+      "sources": [
+        {
+          "what": "Coppola, Laiolo, Massimetti, Hainzl, Shevchenko, Mania, Shapiro, Walter 2021, Scientific Reports 11:13090 (University of Turin): volcanoes traditionally considered isolated, fewer than 2% of eruptions associated with a tectonic earthquake trigger; 20 years (2000-2020) of infrared satellite data on Klyuchevskoy, Bezymianny and Tolbachik, Kamchatka; Klyuchevskoy and Bezymianny show time-predictable and quasiperiodic behavior; Tolbachik can interrupt the steady-state regime and modify the magma output rate of its neighbors; three distinct but hydraulically connected plumbing systems",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8219805/"
+        }
+      ],
+      "notes": "Band 7. Earth science. The key gives the observation only a connected system predicts and rules out the shared-trigger alternative the passage sets up in its first sentence (A). B is the half-match (distinct, not connected), C the opposite. The paper reports a pause of about four years at Bezymianny after the 2012-2013 Tolbachik eruption; the key states it as a hypothetical finding.",
+      "band7_moves": [
+        "fact the key depends on (earthquake triggers) placed in the first sentence",
+        "TRAP: shared outside trigger",
+        "half-match on a two-part claim",
+        "OPP: neighbor unaffected"
+      ],
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Key needs two links: the change at Bezymianny follows Tolbachik, and no earthquake rules out the shared trigger set up in the first sentence; A (shared trigger) and B (distinct but not connected) are TRAPs that look like tests, C the OPP."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w7b1_03",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding weakens an attribution conclusion (the key undercuts the reference ‘fingerprint’ the conclusion rests on)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Saint Jerome, a painting in the Maagdenhuis Museum in Antwerp, Belgium, has been attributed, with reservations, to the young Anthony van Dyck because of its striking resemblance to two of his works from 1618–1620. To evaluate the attribution, a research team first used published technical studies of Van Dyck’s canvases to define the young artist’s characteristic “fingerprint”: the supports, ground layers, and pigments he typically employed. Imaging and chemical analysis then revealed that Saint Jerome departs from that fingerprint in several respects, including its reddish ground layers and its use of the blue pigment smalt where Van Dyck generally used indigo. The team concluded that Van Dyck very likely did not paint it.",
+      "stem": "Which finding, if true, would most directly weaken the team’s conclusion?",
+      "options": [
+        "Several paintings that letters and payment records show Van Dyck made early in his career have reddish ground layers and smalt in their blue areas.",
+        "The canvas and paints used for Saint Jerome were widely available to painters working in Antwerp in the early seventeenth century.",
+        "Paintings documented as the work of other Antwerp artists of the 1620s share both the reddish ground layers and the smalt that were found in Saint Jerome.",
+        "Art historians who studied the style of Saint Jerome before the technical analysis disagreed about whether Van Dyck had painted it."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The team’s conclusion rests on the claim that Saint Jerome “departs from that fingerprint,” for example in its “reddish ground layers” and its use of smalt. Choice A would show that Van Dyck himself used those very materials in documented early works, so the departures would no longer count against his authorship, which weakens the conclusion.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: consistent with both attributions",
+          "why_wrong": "Materials common in early seventeenth-century Antwerp could have been used by Van Dyck or by anyone else working there, so the finding does not bear on who painted the work."
+        },
+        "C": {
+          "recipe": "OPP: supports the conclusion",
+          "why_wrong": "If other Antwerp painters used exactly these materials, the painting looks more like their work than Van Dyck’s, which strengthens the conclusion rather than weakening it."
+        },
+        "D": {
+          "recipe": "GEN: restates the background (the attribution was uncertain)",
+          "why_wrong": "The passage already says the attribution was made “with reservations”; disagreement among earlier historians gives no reason to doubt the technical result."
+        }
+      },
+      "models": [
+        "3.47",
+        "3.28",
+        "3.36"
+      ],
+      "word_count": 113,
+      "sources": [
+        {
+          "what": "Heritage Science 2017, The young Van Dyck’s fingerprint: a technical approach to assess the authenticity of a disputed painting: Saint Jerome, Maagdenhuis Museum, Antwerp, attributed to the young Van Dyck with reservations; similar to two early works (1618-1620) in Rotterdam and Stockholm; fingerprint defined from published technical studies; reddish ground layers atypical for Van Dyck’s early period, smalt in the drapery instead of indigo; authorship very unlikely",
+          "url": "https://heritagesciencejournal.springeropen.com/articles/10.1186/s40494-017-0136-3"
+        }
+      ],
+      "notes": "Band 7, weaken polarity. Arts and humanities (attribution, technical art history). The key attacks the unstated premise (that the fingerprint drawn from published studies is complete), the limitation the paper itself names. B fits both attributions, C supports the conclusion, D restates the context. Two of the paper’s four arguments (average-quality support, missing iron earth in the sketching medium) are left out.",
+      "band7_moves": [
+        "weaken polarity",
+        "key undercuts an unstated premise (the reference fingerprint)",
+        "TRAP: consistent with both",
+        "OPP: supports instead of weakens",
+        "GEN: restates context"
+      ],
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Weaken polarity; the key attacks the unstated premise that the published fingerprint is complete; B is consistent with both attributions, C supports, D restates context. C mirrors A in form but turns on who made the works, which must be read."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w7b1_04",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding discriminates between two explanations (deadlier arrows vs economizing on stone)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Triangular stone arrow tips are the most common archery artifacts from late pre-contact Eastern North America (600–1600 CE), a period of population growth and increasingly frequent intergroup conflict. Measuring 742 such tips, archaeologists Anna Mika, Metin Eren, and their collaborators at Kent State University found them to be extraordinarily small, and experiments with stone tips mounted on wooden shafts confirmed that smaller tips penetrate deeper into a target. The researchers argue that people miniaturized the tips to increase their arrows’ lethality in warfare and hunting, although they acknowledge that alternative explanations, such as a need to economize on stone, cannot be ruled out.",
+      "stem": "Which finding, if true, would most directly support Mika and colleagues’ argument?",
+      "options": [
+        "The tips were smallest at sites far from any stone suitable for chipping and were largest at sites located right beside such stone.",
+        "Small tips became steadily more common over the same centuries in which the region’s population was growing most quickly.",
+        "Tips from sites beside plentiful, easily worked stone were just as small as tips from sites where such stone had to be carried in.",
+        "The tips were chipped from several different kinds of stone, and the colors of the tips varied widely from one site to another."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers argue that the tips were miniaturized “to increase their arrows’ lethality” and name economizing on stone as an alternative. If people were saving stone, tips should be larger where stone was plentiful; choice C says they were just as small there, which the lethality explanation predicts and the stone-saving one does not.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the rival’s prediction (size tracks stone scarcity)",
+          "why_wrong": "Tips shrinking where stone was scarce is what the economizing explanation predicts, so this finding would favor the rival rather than the team’s argument."
+        },
+        "B": {
+          "recipe": "TRAP: consistent with both explanations",
+          "why_wrong": "A growing population could mean more conflict, but it could also mean more demand for scarce stone, so the timing fits either explanation and cannot favor one."
+        },
+        "D": {
+          "recipe": "OFF: an irrelevant property of the same objects",
+          "why_wrong": "The variety of stone and color says nothing about why the tips were made small."
+        }
+      },
+      "models": [
+        "3.14",
+        "3.9",
+        "3.48"
+      ],
+      "word_count": 103,
+      "sources": [
+        {
+          "what": "Mika, Flood, Norris, Wilson, Key, Buchanan, Redmond, Pargeter, Bebber, Eren 2020, PLoS ONE 15(3):e0230348 (Kent State University): late pre-contact Eastern North America AD 600-1600, social stress including intergroup conflict; triangular stone arrow tips (TSAT) the most commonly found archery component; experiments confirm smaller stone tips hafted on wooden shafts penetrate deeper; 742 TSAT extraordinarily small; miniaturization optimized penetration and killing power; production economizing among explanations that cannot be ruled out",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7077820/"
+        }
+      ],
+      "notes": "Band 7. Archaeology. Two views in the passage (killing power vs economizing on stone); the key is the observation only the team’s view predicts. A fits the rival, B fits both, D is an irrelevant property. The passage keeps the paper’s hedge (other explanations cannot be ruled out).",
+      "band7_moves": [
+        "two named views, key predicted by only one",
+        "OPP: the rival’s prediction",
+        "TRAP: consistent with both",
+        "OFF: irrelevant property"
+      ],
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "\"rapid population growth\" narrowed to \"population growth\" and \"deliberately\" dropped (the paper says population increase and that miniaturizing optimized killing power, not that it was deliberate); \"in warfare and hunting\" added from the paper to keep the length"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "T1_compete with two named views; the key is what only the lethality view predicts and needs the step that economizing predicts larger tips near stone; A fits the rival, B fits both (TRAP), D is irrelevant."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w7b1_05",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description supports a two-part claim (red labels beat green labels on the main outcome and lead on a second measure)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Climate labels on restaurant menus can highlight either environmentally preferable items or particularly harmful ones. In a 2022 online experiment, public health researcher Julia Wolfson and colleagues presented more than 5,000 US adults with a fast food menu and asked each participant to select one item for dinner. Participants were randomly assigned to see a neutral QR code label on every item, green labels on chicken, fish, and vegetarian items, or red labels on red meat items. Each selected item also received a healthfulness score, with higher scores indicating healthier items. The researchers concluded that the red labels were the more effective of the two climate labels and that they also encouraged healthier selections.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Participants shown green labels chose items without red meat more often than participants shown QR codes did, and their items had a higher average healthfulness score than the QR code group’s items did.",
+        "Participants shown red labels chose items without red meat more often than participants shown green labels did, and their items had a higher average healthfulness score than either other group’s items did.",
+        "Participants shown red labels chose items without red meat more often than participants shown green labels did, but their items had a lower average healthfulness score than the green label group’s items did.",
+        "In every label condition, more than half of participants chose items without red meat, and the red label group’s items had the highest average healthfulness score of the three groups."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Menu Choices by Label Condition",
+        "columns": [
+          "Label condition",
+          "Participants choosing an item without red meat (%)",
+          "Average healthfulness score of chosen items"
+        ],
+        "rows": [
+          [
+            "QR code on every item",
+            "49.5",
+            "52.9"
+          ],
+          [
+            "green label on chicken, fish, and vegetarian items",
+            "54.4",
+            "53.2"
+          ],
+          [
+            "red label on red meat items",
+            "61.1",
+            "54.3"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion has two parts: red labels worked better than green labels, and red labels also led to healthier choices. The table shows that 61.1% of the red label group chose an item without red meat, against 54.4% of the green label group, and that the red label group’s average healthfulness score (54.3) was higher than the green label group’s (53.2) and the QR code group’s (52.9). Choice B states both parts.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate comparison of the wrong cells (green vs control)",
+          "why_wrong": "Both parts are true, but they compare the green label group with the QR code group, so they say nothing about whether the red labels did better."
+        },
+        "C": {
+          "recipe": "INACC: one false clause in the key’s frame",
+          "why_wrong": "The red label group’s average score (54.3) was higher, not lower, than the green label group’s (53.2)."
+        },
+        "D": {
+          "recipe": "INACC: near-miss threshold (49.5% is not more than half)",
+          "why_wrong": "Only 49.5% of the QR code group chose an item without red meat, so it is not true that more than half did so in every condition; the option also never compares red labels with green ones."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.26",
+        "3.19"
+      ],
+      "word_count": 114,
+      "sources": [
+        {
+          "what": "Wolfson, Musicus, Leung, Gearhardt, Falbe 2022, JAMA Network Open 5(12):e2248320 (Johns Hopkins): online randomized trial, 5,049 US adults, fast food menu, choose one item for dinner; QR code label on all items (control), green low-climate-impact labels on chicken, fish or vegetarian items, red high-climate-impact labels on red meat items; sustainable (no red meat) item chosen by 61.1% (high-impact), 54.4% (low-impact), 49.5% (control); mean Nutrition Profile Index 54.3, 53.2, 52.9; red labels especially effective",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9857560/"
+        }
+      ],
+      "notes": "Hard, band 6. Public health and consumer behavior. Values exactly as reported. The healthfulness score is the Nutrition Profile Index (higher is healthier), rendered in plain words. A and C use the key’s frame with the wrong cells or one false clause; D is the near-miss threshold (49.5%).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Target 6. Two-part claim read across two columns and three rows; A is true but answers the wrong comparison, C and D carry one false clause (D the 49.5% near-threshold). Strong band 6."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w7b1_06",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part claim (fear of younger rivals seen as earned punishment)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "The Master Builder is an 1892 play by Henrik Ibsen, translated by Edmund Gosse and William Archer. Halvard Solness, a prosperous architect, is haunted by the conviction that younger architects will eventually displace him, and he regards that prospect not merely as a professional threat but as a reckoning he has brought on himself: ______",
+      "stem": "Which quotation from The Master Builder most effectively illustrates the claim?",
+      "options": [
+        "“It terrifies me—terrifies me every hour of the day. For sooner or later the luck must turn, you see.”",
+        "“Some one or other will take it into his head to say: Give me a chance! And then all the rest will come clamouring after him, and shake their fists at me and shout: Make room—make room—!”",
+        "“No, no, no! The younger generation—it means retribution, you see. It comes, as if under a new banner, heralding the turn of fortune.”",
+        "“That I might build homes for others, I had to forego—to forego for all time—the home that might have been my own.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Solness fears being displaced by younger architects, and he sees that as a reckoning he has earned. In choice C he says “The younger generation—it means retribution,” and retribution is a punishment that answers something a person has done, so the quotation shows both parts.",
+      "distractors": {
+        "A": {
+          "recipe": "nearby emotion: dread of bad luck, with no rivals and no sense of deserving it",
+          "why_wrong": "Solness says he fears that “the luck must turn,” but he mentions neither younger architects nor any punishment he has earned."
+        },
+        "B": {
+          "recipe": "half-match: the threat from younger rivals without the reckoning",
+          "why_wrong": "This shows younger rivals demanding “room,” the threat to his career, but nothing in it presents their rise as a punishment he deserves."
+        },
+        "D": {
+          "recipe": "nearby emotion: regret for what success cost him",
+          "why_wrong": "Solness regrets giving up a home of his own, which concerns the past price of his career, not younger rivals or a coming reckoning."
+        }
+      },
+      "models": [
+        "3.37",
+        "3.17",
+        "3.11"
+      ],
+      "word_count": 55,
+      "sources": [
+        {
+          "what": "Henrik Ibsen, The Master Builder, translated by Edmund Gosse and William Archer, Project Gutenberg eBook #4070; introduction: the play was published in December 1892; quotations from Acts I and II",
+          "url": "https://www.gutenberg.org/ebooks/4070"
+        }
+      ],
+      "notes": "Band 7. Literature (drama in translation). All four quotations are Solness’s own lines, copied exactly from the Gutenberg text, with its double hyphens set as closed em dashes. The claim paraphrases ‘retribution’ as ‘a reckoning he has brought on himself’ so the key does not echo the claim; B is the close half-match (rivals, no reckoning).",
+      "band7_moves": [
+        "claim built on an indirect stance (a threat seen as earned punishment)",
+        "same speaker in nearby emotions (dread of luck, regret)",
+        "half-match: rivals without the reckoning"
+      ],
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Indirect claim (\"a reckoning he has brought on himself\") must be mapped to \"retribution\"; B is the close half-match (rivals, no reckoning), A and D the same speaker in nearby emotions."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w7b1_07",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a change of stance (resolve gives way; death ranked below the worst life)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Measure for Measure is a circa 1604 play by William Shakespeare. Claudio, a young man condemned to death, learns that his sister Isabella could save him only by a deed that would dishonor her. He initially seems prepared to meet his fate courageously, but his resolve soon collapses, and he comes to regard life on even the harshest terms as preferable to death, as is evident when he ______",
+      "stem": "Which choice most effectively uses a quotation from Measure for Measure to illustrate the claim?",
+      "options": [
+        "says of his arrest, “Thus can the demi-god Authority / Make us pay down for our offence by weight. / The words of heaven; on whom it will, it will; / On whom it will not, so; yet still ’tis just.”",
+        "says to Isabella, “If I must die, / I will encounter darkness as a bride / And hug it in mine arms.”",
+        "says of his offense, “Our natures do pursue, / Like rats that ravin down their proper bane, / A thirsty evil; and when we drink, we die.”",
+        "says to Isabella, “The weariest and most loathed worldly life / That age, ache, penury, and imprisonment / Can lay on nature is a paradise / To what we fear of death.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Claudio’s resolve collapses and he comes to regard life on even the harshest terms as preferable to death. In choice D he says that the “weariest and most loathed worldly life,” burdened by age, pain, poverty, and prison, would be “a paradise” compared with “what we fear of death,” which is exactly that ranking.",
+      "distractors": {
+        "A": {
+          "recipe": "nearby emotion: resentment of authority",
+          "why_wrong": "Claudio complains that those in power make people pay heavily for their offenses; he says nothing about fearing death or preferring any kind of life to it."
+        },
+        "B": {
+          "recipe": "half-match: the earlier bravery the claim says gives way",
+          "why_wrong": "This is the brave resolve Claudio shows at first, so it illustrates the stance he abandons rather than the dread he comes to feel."
+        },
+        "C": {
+          "recipe": "keyword lure: death in a line about his own offense",
+          "why_wrong": "Claudio blames human desire for leading people to ruin, and “we die” is part of that image; he is not comparing death with a wretched life."
+        }
+      },
+      "models": [
+        "3.37",
+        "3.17",
+        "3.11"
+      ],
+      "word_count": 69,
+      "sources": [
+        {
+          "what": "William Shakespeare, Measure for Measure, Project Gutenberg eBook #1530: Act I scene 2 (demi-god Authority; rats that ravin down their proper bane) and Act III scene 1 (encounter darkness as a bride; the weariest and most loathed worldly life)",
+          "url": "https://www.gutenberg.org/ebooks/1530"
+        }
+      ],
+      "notes": "Band 7. Literature (verse drama). Quotations copied exactly from the Gutenberg text, trimmed at line boundaries. Modelled on CB’s King Lear item (options open with a verb of saying). B is the bravery the claim says gives way, A and C are the same speaker in nearby emotions, C with the death keyword.",
+      "band7_moves": [
+        "claim about a stance that changes over the scene",
+        "same speaker in nearby emotions (resentment, self-reproach)",
+        "half-match: the earlier stance",
+        "keyword lure"
+      ],
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "claim reworded (\"life on even the harshest terms as preferable to death\") so it no longer paraphrases the key line by line (band-7 hardening)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "After rewording the claim no longer echoes the key; the student must parse Shakespeare's comparison in D, and B (the brave stance he abandons) is a strong half-match, A and C nearby emotions with a death keyword."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.hard.w7b1_08",
+      "template": "Q2_P5_control",
+      "subtype": "Data description supports a condition comparison with a design wrinkle (three treatment arms; only two of three outcomes measure production)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In contract farming, a buyer agrees before planting to purchase a farmer’s crop on specified terms. In a field experiment in Benin, economist Aminou Arouna and his coauthors randomly assigned groups of rice farmers to receive one of three contracts with a rice processing company or no contract at all. The simplest contract guaranteed a fixed price; a second added visits from agricultural extension agents, who advised on cultivation practices; a third added both those visits and loans of seed and fertilizer. The researchers concluded that once a guaranteed price eliminated farmers’ uncertainty about what their rice would sell for, additional forms of support did little to further expand production.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Farmers offered extension visits and input loans along with a fixed price raised the share of their harvest that they sold by about 17 percentage points more than farmers offered only a fixed price did.",
+        "Farmers offered only a fixed price raised their yields by about 520 kilograms per hectare more than farmers who were offered no contract at all did.",
+        "Farmers offered only a fixed price expanded their rice area and raised their yields by about as much as farmers whose contracts also included extension visits and input loans did.",
+        "Farmers offered extension visits along with a fixed price expanded the area they planted in rice by more than farmers offered only a fixed price did."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Estimated Effects of Three Rice Contracts Compared with No Contract",
+        "columns": [
+          "Outcome",
+          "Fixed price only",
+          "Fixed price and extension visits",
+          "Fixed price, extension visits, and input loans"
+        ],
+        "rows": [
+          [
+            "Increase in area planted in rice (hectares)",
+            "0.25",
+            "0.13",
+            "0.27"
+          ],
+          [
+            "Increase in yield (kilograms per hectare)",
+            "520",
+            "425",
+            "503"
+          ],
+          [
+            "Increase in share of harvest sold (percentage points)",
+            "22.1",
+            "31.4",
+            "39.1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion is that support beyond a guaranteed price did little to further expand production, which the table measures as area planted and yield. Choice C shows that the fixed-price-only contract raised rice area (0.25 hectares) and yield (520 kilograms per hectare) about as much as the contract with extension visits and input loans did (0.27 hectares and 503 kilograms per hectare).",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, but the wrong measure (sales, not production)",
+          "why_wrong": "It is true (39.1 versus 22.1 percentage points), but the share of the harvest sold is not a measure of how much rice was produced, so it does not bear on the conclusion."
+        },
+        "B": {
+          "recipe": "IRREL: accurate, one contract against no contract only",
+          "why_wrong": "The figure of 520 is accurate, but it compares the simplest contract only with no contract; it does not show how the simplest contract compares with the ones that added support."
+        },
+        "D": {
+          "recipe": "INACC: comparison reversed",
+          "why_wrong": "The contract with extension visits raised rice area by only 0.13 hectares, less than the 0.25 hectares for the fixed-price-only contract."
+        }
+      },
+      "models": [
+        "3.43",
+        "3.18",
+        "3.20"
+      ],
+      "word_count": 110,
+      "sources": [
+        {
+          "what": "Arouna, Michler, Lokossou 2021, Journal of Development Economics 151:102626 (PMC8214072), Contract farming and rural transformation: Evidence from a field experiment in Benin: farmer groups randomized to control or one of three contracts with the processor ESOP (T1 fixed price; T2 adds production-management extension visits; T3 adds input loans of seed and fertilizer); Table 6 OLS column 1 treatment effects: rice area 0.247/0.134/0.268 ha, yield 520.4/424.9/502.8 kg/ha, market participation (percentage of harvested rice sold) 22.11/31.43/39.05; the simplest contract has impacts nearly as large as contracts with additional attributes once price risk is resolved",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8214072/"
+        }
+      ],
+      "notes": "Band 7. Economics (development, agriculture). Design wrinkle as in CB’s whitefly item: three treatment arms and three outcomes, only two of which (area and yield) measure production; market participation is the paper’s own exception. Effects rounded from Table 6, OLS without covariates. Randomization was at the farmer-group level, so the passage says ‘groups of farmers’.",
+      "band7_moves": [
+        "third condition and a measure that does not bear on the claim",
+        "IRREL x2: wrong measure, one arm against control",
+        "INACC: reversed comparison",
+        "conclusion paraphrased, never a number"
+      ],
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "\"regional rice processor\" changed to \"rice processing company\" (ESOP is a private rice processing firm; \"regional\" not in the source)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Design wrinkle as in CB's whitefly item: three arms and three outcomes, only two of which measure production; A and B are accurate but wrong-measure or wrong-comparison (IRREL x2), D a false reading; the key compares two arms across two rows."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w7b1_09",
+      "template": "Q2_P8_quantifier",
+      "subtype": "Data description supports a quantified two-part claim (a decline everywhere except one country, and at least halving in most of the rest)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "The prevalence of undernourishment is the proportion of a population whose habitual food consumption does not provide enough dietary energy for a normal, active, and healthy life. United Nations agencies estimate this figure for nearly every country, and the estimates reveal that progress against hunger has been uneven even among neighboring countries. A student examining the estimates for five South American countries claims that between 2005 and 2019 the prevalence of undernourishment declined in every one of the countries except Venezuela and that in most of the countries where it declined, it was at least cut in half.",
+      "stem": "Which choice best describes data from the table that support the student’s claim?",
+      "options": [
+        "The prevalence rose only in Venezuela, and in Bolivia, Colombia, and Peru the 2019 value was no more than half of the 2005 value.",
+        "The prevalence fell in Bolivia, Colombia, Ecuador, and Peru, and in 2019 it was lower in Colombia than in any of the other four countries.",
+        "Bolivia had the highest prevalence of the five countries in 2005, and Venezuela had the highest prevalence of the five countries in 2019.",
+        "The prevalence rose only in Venezuela, and in Bolivia, Ecuador, and Peru the 2019 value was no more than half of the 2005 value."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Prevalence of Undernourishment in Five South American Countries (% of population)",
+        "columns": [
+          "Country",
+          "2005",
+          "2019"
+        ],
+        "rows": [
+          [
+            "Bolivia",
+            "27.6",
+            "13.4"
+          ],
+          [
+            "Colombia",
+            "11.0",
+            "4.1"
+          ],
+          [
+            "Ecuador",
+            "17.4",
+            "12.7"
+          ],
+          [
+            "Peru",
+            "17.9",
+            "6.1"
+          ],
+          [
+            "Venezuela",
+            "7.8",
+            "24.0"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The claim has two quantified parts: undernourishment fell everywhere except Venezuela, and it was at least halved in most of the four countries where it fell. The table shows a rise only in Venezuela (7.8 to 24.0), and in three of the other four countries the 2019 value was no more than half the 2005 value: Bolivia (27.6 to 13.4), Colombia (11.0 to 4.1), and Peru (17.9 to 6.1). Choice A states both parts.",
+      "distractors": {
+        "B": {
+          "recipe": "half-match: the first part only",
+          "why_wrong": "Both statements are accurate, but they show only that the prevalence fell in four countries; nothing in B shows that it was cut in half in most of them."
+        },
+        "C": {
+          "recipe": "IRREL: accurate extremes that do not bear on the claim",
+          "why_wrong": "Naming the highest value in each year says nothing about whether the prevalence fell or by how much in each country."
+        },
+        "D": {
+          "recipe": "INACC: the key’s frame with one wrong country",
+          "why_wrong": "Ecuador’s value fell only from 17.4 to 12.7, which is more than half of 17.4, so the second part of D is false."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.23",
+        "3.20"
+      ],
+      "word_count": 98,
+      "sources": [
+        {
+          "what": "World Bank indicator SN.ITK.DEFC.ZS, Prevalence of undernourishment (% of population), FAO data, API checked 2026-11-07: 2005 / 2019 Bolivia 27.6 / 13.4, Colombia 11.0 / 4.1, Ecuador 17.4 / 12.7, Peru 17.9 / 6.1, Venezuela 7.8 / 24.0; FAO definition: habitual food consumption insufficient to provide the dietary energy required for a normal, active and healthy life",
+          "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS"
+        }
+      ],
+      "notes": "Band 7. Social science (food security, geography). Quantified two-part claim in the manner of CB’s ‘every region plus the overall majority’ item. Bolivia’s 13.4 is just under half of 27.6 (13.8), so the key holds but a careless halving check fails on it. B covers only the first part, C names true extremes, D is the key’s frame with Ecuador swapped in.",
+      "band7_moves": [
+        "two quantified parts (all except one; at least half in most)",
+        "near-threshold cell inside the key (Bolivia)",
+        "INACC in the key’s sentence frame",
+        "half-match"
+      ],
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Quantified two-part claim (all except one; at least half in most); verifying the key needs four halving checks with a near-threshold cell (Bolivia), D is the key's frame with Ecuador swapped in, B covers only the first part."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w7b1_10",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: condition vs control (aggression data plus foraging compared with the no-honey-bee cages)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Many ecologists suspect that managed honey bees compete with wild bees for nectar and pollen, but such competition is difficult to demonstrate in open landscapes. Ecologists Anika Hudewenz and Alexandra-Maria Klein of Leuphana University of Lüneburg in Germany placed 38 red mason bees (Osmia bicornis), a wild species, in each of twelve flight cages containing flowering plants, along with either 0, 100, or 300 honey bees, and observed the bees as they foraged. Male red mason bees often chase other bees away from flowers, but the researchers concluded that this behavior did not protect the species from competition, noting that ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "red mason bees chased honey bees from flowers far more often than honey bees chased them, yet red mason bees visited only half as many flowers per minute when honey bees were present as when they were absent.",
+        "red mason bees visited the same number of flowers per minute in the cages with 300 honey bees as they did in the cages with 100 honey bees.",
+        "honey bees chased red mason bees from flowers slightly more often in the cages with 100 honey bees than in the cages with 300 honey bees.",
+        "red mason bees chased honey bees from flowers more often in the cages with 300 honey bees than in the cages with 100, and so they visited more flowers per minute there."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Red Mason Bee Foraging in Cages with Different Numbers of Honey Bees",
+        "columns": [
+          "Honey bees per cage",
+          "Flowers visited per minute by red mason bees",
+          "Times per 10 minutes a red mason bee chased a honey bee from a flower",
+          "Times per 10 minutes a honey bee chased a red mason bee from a flower"
+        ],
+        "rows": [
+          [
+            "0",
+            "10",
+            "not applicable",
+            "not applicable"
+          ],
+          [
+            "100",
+            "5",
+            "1.7",
+            "0.09"
+          ],
+          [
+            "300",
+            "5",
+            "2.0",
+            "0.07"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The researchers concluded that the red mason bees’ chasing “did not protect the species from competition.” Choice A shows both sides of that conclusion: red mason bees chased honey bees away 1.7 to 2.0 times per 10 minutes while being chased only 0.07 to 0.09 times, yet they visited 5 flowers per minute with honey bees present, half the 10 per minute they visited without honey bees.",
+      "distractors": {
+        "B": {
+          "recipe": "IRREL: accurate, but compares two treatments instead of treatment with control",
+          "why_wrong": "It is true that visits were the same at both honey bee densities, but without the comparison to the cages with no honey bees it does not show that the red mason bees lost anything."
+        },
+        "C": {
+          "recipe": "IRREL: a small accurate difference that does not bear on the conclusion",
+          "why_wrong": "The difference (0.09 versus 0.07) is accurate but tiny, and it says nothing about whether red mason bees suffered from competition."
+        },
+        "D": {
+          "recipe": "INACC: one false clause (visits did not rise)",
+          "why_wrong": "Red mason bees visited 5 flowers per minute at both densities, not more where there were 300 honey bees; the option also contradicts the conclusion."
+        }
+      },
+      "models": [
+        "3.38",
+        "3.4"
+      ],
+      "word_count": 101,
+      "sources": [
+        {
+          "what": "Hudewenz, Klein 2015, Ecology and Evolution 5(21):5049 (PMC4662317), Red mason bees cannot compete with honey bees for floral resources in a cage experiment (Leuphana University of Lüneburg): 38 red mason bees per cage with 0, 100 or 300 honey bees, four cages each; red mason bees visited 10 flowers per minute without honey bees and 5 with 100 or 300; males displaced honey bees 1.7 (100) and 2 (300) times per 10-minute interval, honey bees displaced them 0.09 and 0.07 times; reproduction of red mason bees decreased with honey bees; red mason bees cannot compete",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4662317/"
+        }
+      ],
+      "notes": "Hard, band 6. Life science (pollinators, competition). Means as reported in the results text (standard errors left out). The key combines the aggression columns with the condition-vs-control comparison of flower visits; B and C are accurate comparisons inside the treatment cages, D a false clause. ‘Chased from a flower’ renders ‘displaced from flowers’.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "\"aggressiveness\" changed to \"behavior\": the paper suggests the males chase honey bees while seeking mates, not as competition"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Target 6 (no band-7 Q1_P5 with a matching trap). Key combines the chase columns with the condition-vs-control visit column; B and C are accurate but cannot decide, D a false clause."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.hard.w7b1_11",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description supports a timing claim that depends on a sign convention given in the passage (positive means net importer)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "A country’s net energy imports equal the energy it imports minus the energy it exports, stated as a share of the energy it consumes. A positive value therefore indicates that the country purchases more energy from abroad than it sells, whereas a negative value indicates that it sells more than it purchases. During the early twenty-first century, several countries that had been net energy exporters moved toward, and sometimes across, the dividing line between these two situations. A student examining World Bank data claims that the United Kingdom became a net importer of energy roughly a decade before Denmark did.",
+      "stem": "Which choice best describes data from the table that support the student’s claim?",
+      "options": [
+        "Denmark’s value rose by more between 2008 and 2015 than the United Kingdom’s value did over that same period.",
+        "In 2000, Denmark’s value was further below zero than the United Kingdom’s was, and Mexico’s was further below zero than Denmark’s.",
+        "The United Kingdom’s value had risen above zero by 2004, while Denmark’s value had risen above zero by 2012.",
+        "The United Kingdom’s value was above zero in every year shown from 2004 on, while Denmark’s did not rise above zero until 2015."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Net Energy Imports as a Percentage of Energy Use",
+        "columns": [
+          "Country",
+          "2000",
+          "2004",
+          "2008",
+          "2012",
+          "2015"
+        ],
+        "rows": [
+          [
+            "United Kingdom",
+            "−18.1",
+            "4.8",
+            "28.2",
+            "46.0",
+            "40.3"
+          ],
+          [
+            "Denmark",
+            "−40.1",
+            "−51.1",
+            "−23.3",
+            "−3.5",
+            "14.4"
+          ],
+          [
+            "Mexico",
+            "−47.6",
+            "−51.3",
+            "−25.8",
+            "−11.3",
+            "−0.8"
+          ],
+          [
+            "Malaysia",
+            "−56.4",
+            "−47.8",
+            "−25.2",
+            "−10.4",
+            "−9.5"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "By the passage’s definition, a country becomes a net importer when its value turns positive. The United Kingdom’s value was positive from 2004 on (4.8 in 2004), while Denmark’s was still negative in 2012 (−3.5) and first positive in 2015 (14.4). Choice D therefore shows the United Kingdom crossing into net imports about a decade before Denmark did.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: size of a change instead of the sign that marks net imports",
+          "why_wrong": "Denmark’s value did rise more (from −23.3 to 14.4), but the size of a rise does not show when either country began importing more energy than it exported."
+        },
+        "B": {
+          "recipe": "IRREL: accurate levels in one year",
+          "why_wrong": "Both comparisons are true, but values from 2000, when all three countries were net exporters, say nothing about when the United Kingdom and Denmark became net importers."
+        },
+        "C": {
+          "recipe": "INACC: near-miss threshold (−3.5 is still below zero)",
+          "why_wrong": "Denmark’s value in 2012 was −3.5, so it had not yet risen above zero; Denmark was still a net exporter that year."
+        }
+      },
+      "models": [
+        "3.40",
+        "3.13"
+      ],
+      "word_count": 100,
+      "sources": [
+        {
+          "what": "World Bank indicator EG.IMP.CONS.ZS, Energy imports, net (% of energy use), IEA data; estimated as energy use less production, negative values indicate a net exporter; API checked 2026-11-07: United Kingdom −18.10, 4.77, 28.17, 46.01, 40.28; Denmark −40.05, −51.12, −23.27, −3.47, 14.42; Mexico −47.59, −51.31, −25.82, −11.34, −0.80; Malaysia −56.35, −47.75, −25.18, −10.40, −9.51 (2000, 2004, 2008, 2012, 2015)",
+          "url": "https://data.worldbank.org/indicator/EG.IMP.CONS.ZS"
+        }
+      ],
+      "notes": "Hard, band 6. Economics and energy. The passage gives the sign convention the student must apply (CB’s delta 15-N and correlation-strength items). Values rounded to one decimal. Both annual series cross zero between table years (United Kingdom 2004, Denmark 2013), so ‘roughly a decade’ holds on the table and on the full series. The passage does not name a cause for the changes.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 20,
+        "fixes": [
+          "\"had long been net energy exporters\" softened to \"had been\" (Denmark was a net exporter only from the late 1990s)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Target 6. The sign convention must be applied from the passage; key needs the zero crossing in two series; A (size of rise) and B (levels in 2000) are accurate but irrelevant, C a single misread cell."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w7b1_12",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a contrast claim (modest with women of rank, bold with women of lower rank)",
+      "tier": "medium",
+      "passage": "She Stoops to Conquer is a 1773 play by Oliver Goldsmith. In the play, the young gentleman Charles Marlow behaves very differently depending on the social standing of the women in his company, a contradiction that one character summarizes: ______",
+      "stem": "Which quotation from She Stoops to Conquer most effectively illustrates the claim?",
+      "options": [
+        "“But in the company of women of reputation I never saw such an idiot, such a trembler; you look for all the world as if you wanted an opportunity of stealing out of the room.”",
+        "“What could my old friend Sir Charles mean by recommending his son as the modestest young man in town? To me he appears the most impudent piece of brass that ever spoke with a tongue.”",
+        "“Among women of reputation and virtue he is the modestest man alive; but his acquaintance give him a very different character among creatures of another stamp: you understand me.”",
+        "“I’m surprised that one who is so warm a friend can be so cool a lover.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Marlow behaves differently depending on the social standing of the women around him. In choice C the speaker says that among “women of reputation and virtue” Marlow is “the modestest man alive,” but that among “creatures of another stamp,” women of lower standing, he has “a very different character.” Only this quotation contrasts his behavior with the two kinds of women.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: his behavior with women of rank only",
+          "why_wrong": "It shows Marlow trembling among “women of reputation” but says nothing about how he behaves with women of lower standing."
+        },
+        "B": {
+          "recipe": "contrast lure: modest reputation vs impudent manner, with no women involved",
+          "why_wrong": "The contrast here is between Marlow’s reputation and his behavior toward his host, not between his behavior with women of different social standing."
+        },
+        "D": {
+          "recipe": "contrast lure: friend vs lover",
+          "why_wrong": "This contrasts Marlow as a friend and as a lover; it does not distinguish between women of different social standing."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.11",
+        "2.37"
+      ],
+      "word_count": 40,
+      "sources": [
+        {
+          "what": "Oliver Goldsmith, She Stoops to Conquer; Or, The Mistakes of a Night: A Comedy, Project Gutenberg eBook #383: Miss Neville (Act I), Hastings (Act II), Hardcastle (Act III)",
+          "url": "https://www.gutenberg.org/ebooks/383"
+        }
+      ],
+      "notes": "Medium. Literature (comedy). Quotations copied exactly from the Gutenberg text; speakers are Hastings (A, D), Hardcastle (B) and Miss Neville (C). The play premiered in 1773. Two-part contrast claim with one half-match and two contrast lures, as in CB’s An Ideal Husband item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "source note: Hardcastle line is in Act III, not Act II"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w7b1_13",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a single attitude (regret that the children came so late in the speaker’s life)",
+      "tier": "medium",
+      "passage": "“Children” is a circa 820 poem by Po Chü-i, translated by Arthur Waley in 1918. The speaker portrays his young niece and daughter affectionately, but he also expresses regret that they have entered his life only as it approaches its end: ______",
+      "stem": "Which quotation from “Children” most effectively illustrates the claim?",
+      "options": [
+        "“One is beginning to learn to joke and talk; / The other can already recite poems and songs.”",
+        "“Why, children, did you reach the world so late, / Coming to me just when my years are spent?”",
+        "“At morning they play clinging about my feet; / At night they sleep pillowed against my dress.”",
+        "“The sweetest vintage at last turns sour; / The full moon in the end begins to wane.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that the speaker regrets that the children have come into his life only as it nears its end. In choice B he asks why they “reach the world so late,” coming to him “just when my years are spent,” which expresses exactly that regret.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: the children’s abilities",
+          "why_wrong": "These lines describe what the girls can do; they express neither regret nor any thought about the speaker’s age."
+        },
+        "C": {
+          "recipe": "half-match: fondness without the regret",
+          "why_wrong": "These lines show the speaker’s closeness to the children, but they say nothing about their arriving late in his life."
+        },
+        "D": {
+          "recipe": "keyword lure: images of decline",
+          "why_wrong": "The souring wine and waning moon are images of things that decline, but they are not about the children coming late in the speaker’s life."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.37",
+        "2.17"
+      ],
+      "word_count": 42,
+      "sources": [
+        {
+          "what": "A Hundred and Seventy Chinese Poems, translated by Arthur Waley (1918), Project Gutenberg eBook #42290: Po Chü-i, “Children,” written circa 820",
+          "url": "https://www.gutenberg.org/ebooks/42290"
+        }
+      ],
+      "notes": "Medium. Literature (poetry in translation). Lines copied exactly from Waley’s translation, keeping his spelling Po Chü-i. Different subject from the live Bai Juyi legend item in Boundaries (a story about the poet, not this poem).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w7b1_14",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim of more than one migration (two distinct lineages on the same island)",
+      "tier": "medium",
+      "passage": "Brown bears (Ursus arctos) currently inhabit only Hokkaido, the northernmost of Japan’s main islands, but Pleistocene fossils indicate that they were once distributed throughout Honshu, the country’s largest island. Because ancient DNA rarely survives in East Asia’s temperate climate, the evolutionary history of Honshu’s bears has remained largely obscure. After analyzing mitochondrial DNA extracted from a 32,500-year-old brown bear fossil discovered on Honshu, geneticist Takahiro Segawa and colleagues concluded that brown bears migrated from the Asian mainland to Honshu on at least two separate occasions, perhaps aided by drops in sea level during ice ages.",
+      "stem": "Which finding, if true, would most directly support Segawa and colleagues’ conclusion?",
+      "options": [
+        "Brown bear fossils dating to about 30,000 years ago have been found at more sites on Honshu than fossils from any earlier period.",
+        "The DNA of the 32,500-year-old Honshu fossil closely matches the DNA of some brown bears that live on Hokkaido today.",
+        "Brown bears now living on Hokkaido belong to several genetically distinct groups that reached the island at different times.",
+        "Older Honshu brown bear fossils carry DNA from a lineage that split off far earlier than the lineage of the 32,500-year-old fossil did."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Segawa and colleagues concluded that brown bears reached Honshu “on at least two separate occasions.” If older Honshu fossils belong to a lineage that split off far earlier than that of the 32,500-year-old fossil, as choice D says, then Honshu was home to bears from two separate lineages, which points to at least two arrivals.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: how common fossils are, not where the bears came from",
+          "why_wrong": "More fossils from one period says nothing about whether the bears arrived in one migration or several."
+        },
+        "B": {
+          "recipe": "half-match: one lineage linked to Hokkaido, consistent with a single arrival",
+          "why_wrong": "A match with Hokkaido bears links one Honshu population to Hokkaido but gives no evidence of a second, separate migration."
+        },
+        "C": {
+          "recipe": "wrong subject: Hokkaido rather than Honshu",
+          "why_wrong": "Several arrivals on Hokkaido would not show that bears reached Honshu more than once."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.6",
+        "2.33"
+      ],
+      "word_count": 95,
+      "sources": [
+        {
+          "what": "Segawa, Yonezawa, Mori, Akiyoshi, Allentoft, Kohno, Tokanai, Willerslev, Kohno, Nishihara 2021, Royal Society Open Science 8:210518 (University of Yamanashi): brown bears now only on Hokkaido, Pleistocene fossils across Honshu; ancient DNA hard to recover in temperate East Asia; mitochondrial DNA of a 32,500-year-old Honshu fossil, a previously unknown lineage that split about 160 ka from the southern Hokkaido clade; brown bears migrated from the Eurasian continent to Honshu at least twice, an early-diverging lineage (more than 340 ka) and a second via Hokkaido after about 160 ka",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8334828/"
+        }
+      ],
+      "notes": "Medium. Life and earth science (ancient DNA, biogeography). The key turns the paper’s inference (an early-diverging lineage plus the 160 ka lineage) into a single observable finding. Segawa is first author (Center for Life Science Research, University of Yamanashi).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w7b1_15",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: one comparison in each of two years (the order between two countries reverses)",
+      "tier": "medium",
+      "passage": "Out-of-pocket spending refers to payments that patients make directly for medical care, as opposed to expenses covered by governments or insurers. Health economists typically report it as a share of total health expenditures, since a high share can expose households to financially devastating medical bills. A student comparing three Southeast Asian countries discovers that Indonesia’s out-of-pocket share in 2010 was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "higher than the Philippines’ share, but in 2019 it was lower than the Philippines’ share.",
+        "lower than Vietnam’s share, and in 2019 it was also lower than Vietnam’s share.",
+        "about the same as the Philippines’ share, and in 2019 it was also higher than Vietnam’s share.",
+        "higher than Vietnam’s share, and in 2019 it was also higher than the Philippines’ share."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Out-of-Pocket Spending as a Percentage of Total Health Spending",
+        "columns": [
+          "Country",
+          "2010",
+          "2019"
+        ],
+        "rows": [
+          [
+            "Indonesia",
+            "60.6",
+            "34.6"
+          ],
+          [
+            "Philippines",
+            "54.9",
+            "48.8"
+          ],
+          [
+            "Vietnam",
+            "34.7",
+            "45.1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "According to the table, Indonesia’s out-of-pocket share was 60.6% in 2010, higher than the Philippines’ 54.9%, and 34.6% in 2019, lower than the Philippines’ 48.8%. Choice A states both comparisons correctly.",
+      "distractors": {
+        "B": {
+          "recipe": "reversed direction in both years",
+          "why_wrong": "Indonesia’s share was higher than Vietnam’s in 2010 (60.6% versus 34.7%), not lower."
+        },
+        "C": {
+          "recipe": "inaccurate in both clauses",
+          "why_wrong": "Indonesia’s 2010 share (60.6%) was well above the Philippines’ (54.9%), and its 2019 share (34.6%) was below Vietnam’s (45.1%)."
+        },
+        "D": {
+          "recipe": "first comparison right, second reversed",
+          "why_wrong": "The first comparison is true, but in 2019 Indonesia’s share (34.6%) was lower than the Philippines’ (48.8%), not higher."
+        }
+      },
+      "models": [
+        "2.32",
+        "2.24",
+        "2.41"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "World Bank indicator SH.XPD.OOPC.CH.ZS, Out-of-pocket expenditure (% of current health expenditure), WHO Global Health Expenditure Database, API checked 2026-11-07: 2010 / 2019 Indonesia 60.58 / 34.55, Philippines 54.85 / 48.79, Viet Nam 34.67 / 45.12",
+          "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+        }
+      ],
+      "notes": "Medium. Economics (health spending). One comparison per year, as in CB’s Hawaii jobs item, with the order between Indonesia and the Philippines reversing. ‘Current health expenditure’ rendered as total health spending. The passage gives no cause for Indonesia’s fall.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.medium.w7b1_16",
+      "template": "Q1_P4_trend",
+      "subtype": "Data completion: change over time for one series (start and end values read from a line graph)",
+      "tier": "medium",
+      "passage": "A country’s food production index compares the quantity of food it produces in a particular year with its average annual production from 2014 to 2016, which is defined as 100. Between 2000 and 2020, agricultural output increased in many East African countries, though at considerably different rates. Some countries, such as Madagascar, saw only modest growth. The most dramatic expansion occurred in countries like Ethiopia, whose index rose from ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the assertion?",
+      "options": [
+        "about 60 in 2000 to about 125 in 2020.",
+        "about 40 in 2000 to about 125 in 2020.",
+        "about 95 in 2000 to about 145 in 2020.",
+        "about 75 in 2000 to about 100 in 2020."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Food Production Index in Four East African Countries, 2000–2020 (2014–2016 = 100)",
+        "x_axis": "Year",
+        "y_axis": "Food production index",
+        "description": "Four lines at 2000, 2005, 2010, 2015 and 2020; y-axis 0 to 160 in steps of 20. Ethiopia: about 38, 54, 81, 102, 126. Kenya: about 59, 81, 98, 102, 126. Madagascar: about 73, 89, 105, 99, 102. Uganda: about 95, 109, 94, 104, 145. Ethiopia starts lowest and ends level with Kenya.",
+        "data": [
+          {
+            "series": "Ethiopia",
+            "points": [
+              [
+                "2000",
+                37.9
+              ],
+              [
+                "2005",
+                53.7
+              ],
+              [
+                "2010",
+                81.0
+              ],
+              [
+                "2015",
+                101.6
+              ],
+              [
+                "2020",
+                126.2
+              ]
+            ]
+          },
+          {
+            "series": "Kenya",
+            "points": [
+              [
+                "2000",
+                58.6
+              ],
+              [
+                "2005",
+                81.1
+              ],
+              [
+                "2010",
+                98.1
+              ],
+              [
+                "2015",
+                102.1
+              ],
+              [
+                "2020",
+                126.1
+              ]
+            ]
+          },
+          {
+            "series": "Madagascar",
+            "points": [
+              [
+                "2000",
+                73.3
+              ],
+              [
+                "2005",
+                88.6
+              ],
+              [
+                "2010",
+                104.8
+              ],
+              [
+                "2015",
+                98.7
+              ],
+              [
+                "2020",
+                102.1
+              ]
+            ]
+          },
+          {
+            "series": "Uganda",
+            "points": [
+              [
+                "2000",
+                95.4
+              ],
+              [
+                "2005",
+                109.1
+              ],
+              [
+                "2010",
+                94.0
+              ],
+              [
+                "2015",
+                103.9
+              ],
+              [
+                "2020",
+                144.5
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The graph shows Ethiopia’s food production index at about 40 in 2000 (37.9) and about 125 in 2020 (126.2), more than a threefold rise. Choice B gives these values.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong series (Kenya), sharing the key’s end value",
+          "why_wrong": "These are Kenya’s values; Kenya also ended near 125, but it started at about 60, not about 40."
+        },
+        "C": {
+          "recipe": "wrong series (Uganda)",
+          "why_wrong": "These are Uganda’s values, not Ethiopia’s."
+        },
+        "D": {
+          "recipe": "wrong series (Madagascar, the passage’s example of modest growth)",
+          "why_wrong": "These are Madagascar’s values, which the passage itself cites as an example of only modest growth."
+        }
+      },
+      "models": [
+        "2.15",
+        "2.24",
+        "2.41"
+      ],
+      "word_count": 70,
+      "sources": [
+        {
+          "what": "World Bank indicator AG.PRD.FOOD.XD, Food production index (2014-2016 = 100), FAO data, API checked 2026-11-07: Ethiopia 37.89, 53.65, 81.00, 101.61, 126.21; Kenya 58.56, 81.10, 98.13, 102.07, 126.09; Madagascar 73.27, 88.57, 104.79, 98.72, 102.07; Uganda 95.43, 109.05, 94.00, 103.85, 144.54 (2000, 2005, 2010, 2015, 2020)",
+          "url": "https://data.worldbank.org/indicator/AG.PRD.FOOD.XD"
+        }
+      ],
+      "notes": "Medium. Economics and agriculture. Built like CB’s urbanization item: options are other lines’ start and end values, and Kenya shares Ethiopia’s 2020 value so the 2000 reading decides. Ethiopia’s rise (about 3.3 times) is the largest of the four.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 20,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.medium.w7b1_17",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description supports a two-country trend claim (steady rise in one series, steady fall in another)",
+      "tier": "medium",
+      "passage": "Economists often track how much of a country’s economic output, measured as gross domestic product (GDP), comes from manufacturing. A rising share means that manufacturing is growing faster than the rest of the economy, and a falling share means the reverse. A student looking at data from 2000 to 2020 claims that over this period manufacturing became steadily more important to Bangladesh’s economy but steadily less important to South Africa’s.",
+      "stem": "Which choice best describes data from the graph that support the student’s claim?",
+      "options": [
+        "In 2010, manufacturing made up a larger share of GDP in Bangladesh than it did in Mexico.",
+        "Manufacturing’s share of GDP in Kenya rose from 2000 to 2010 and then fell from 2010 to 2020.",
+        "Manufacturing made up about 19 percent of South Africa’s GDP in 2000 and about 12 percent of it in 2020.",
+        "Manufacturing’s share of GDP rose in Bangladesh in each five-year period from 2000 to 2020, while it fell in South Africa in each of those periods."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Manufacturing as a Share of GDP in Four Countries, 2000–2020",
+        "x_axis": "Year",
+        "y_axis": "Manufacturing (% of GDP)",
+        "description": "Four lines at 2000, 2005, 2010, 2015 and 2020; y-axis 0 to 25 percent in steps of 5. Bangladesh: about 14.0, 14.7, 16.1, 16.8, 20.6, rising at every point. Kenya: about 10.3, 10.5, 11.2, 10.0, 7.6. Mexico: about 21.0, 18.1, 17.8, 19.8, 20.2. South Africa: about 19.0, 17.4, 13.9, 12.5, 11.7, falling at every point.",
+        "data": [
+          {
+            "series": "Bangladesh",
+            "points": [
+              [
+                "2000",
+                14.0
+              ],
+              [
+                "2005",
+                14.7
+              ],
+              [
+                "2010",
+                16.1
+              ],
+              [
+                "2015",
+                16.8
+              ],
+              [
+                "2020",
+                20.6
+              ]
+            ]
+          },
+          {
+            "series": "Kenya",
+            "points": [
+              [
+                "2000",
+                10.3
+              ],
+              [
+                "2005",
+                10.5
+              ],
+              [
+                "2010",
+                11.2
+              ],
+              [
+                "2015",
+                10.0
+              ],
+              [
+                "2020",
+                7.6
+              ]
+            ]
+          },
+          {
+            "series": "Mexico",
+            "points": [
+              [
+                "2000",
+                21.0
+              ],
+              [
+                "2005",
+                18.1
+              ],
+              [
+                "2010",
+                17.8
+              ],
+              [
+                "2015",
+                19.8
+              ],
+              [
+                "2020",
+                20.2
+              ]
+            ]
+          },
+          {
+            "series": "South Africa",
+            "points": [
+              [
+                "2000",
+                19.0
+              ],
+              [
+                "2005",
+                17.4
+              ],
+              [
+                "2010",
+                13.9
+              ],
+              [
+                "2015",
+                12.5
+              ],
+              [
+                "2020",
+                11.7
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The claim is about steady change in two countries: up in Bangladesh, down in South Africa. The graph shows Bangladesh’s share rising at every point (about 14, 15, 16, 17, and 21 percent) and South Africa’s falling at every point (about 19, 17, 14, 13, and 12 percent). Choice D describes both trends.",
+      "distractors": {
+        "A": {
+          "recipe": "inaccurate comparison in a single year",
+          "why_wrong": "In 2010 Bangladesh’s share (about 16 percent) was lower than Mexico’s (about 18 percent), and a single year could not show a trend in any case."
+        },
+        "B": {
+          "recipe": "accurate, but the wrong country",
+          "why_wrong": "Kenya’s values do rise and then fall, but the claim is about Bangladesh and South Africa."
+        },
+        "C": {
+          "recipe": "accurate endpoints for one country only",
+          "why_wrong": "These values are right, but they cover only South Africa, and two endpoints do not show that the decline was steady; Bangladesh is not mentioned."
+        }
+      },
+      "models": [
+        "2.22",
+        "2.42"
+      ],
+      "word_count": 70,
+      "sources": [
+        {
+          "what": "World Bank indicator NV.IND.MANF.ZS, Manufacturing, value added (% of GDP), API checked 2026-11-07: Bangladesh 14.04, 14.74, 16.12, 16.79, 20.60; Kenya 10.32, 10.54, 11.16, 9.98, 7.60; Mexico 21.04, 18.08, 17.84, 19.82, 20.18; South Africa 18.97, 17.37, 13.86, 12.52, 11.73 (2000, 2005, 2010, 2015, 2020)",
+          "url": "https://data.worldbank.org/indicator/NV.IND.MANF.ZS"
+        }
+      ],
+      "notes": "Medium. Economics. Two series, each monotonic over the five points shown, against a Kenya line that rises then falls and a Mexico line that dips. The passage gives no cause for either trend. In 2020 Bangladesh (20.6) and Mexico (20.2) are too close to read apart, so no option compares them that year.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 20,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.medium.w7b1_18",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding discriminates between two origins of a painting (Iranian original reworked in Europe vs Dutch imitation)",
+      "tier": "medium",
+      "passage": "A scrapbook put together between 1660 and 1687 by the Dutch artist Gesina ter Borch contains a painting on paper of a young man dressed in the fashion of the Safavid court of Isfahan, Iran. Some details of the painting seem out of place, and parts of it appear to have been changed after it was first painted. One possibility is that it was made in the Netherlands by an artist imitating Iranian work; another is that it was painted in Iran and later altered in Europe. After studying the painting’s pigments, a research team at the Rijksmuseum in Amsterdam concluded that the second possibility is more likely.",
+      "stem": "Which finding about the painting, if true, would most directly support the research team’s conclusion?",
+      "options": [
+        "Lead white in the original layers differs from that used in Dutch paintings of the time, but the paint in the altered areas does not.",
+        "The paint in both the original and the altered areas contains the same pigments that Gesina ter Borch used in her own paintings.",
+        "The young man’s clothing closely matches the clothing shown in other images of the Safavid court that were made during the same period.",
+        "The painting’s background was painted black, an unusual choice for a full-length portrait of this kind."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The team concluded that the painting was most likely made in Iran and later altered in Europe. Choice A fits that account and not the other: the original layers contain lead white unlike that used in Dutch paintings, while the altered areas do not, which is what one would expect if a foreign painting was later reworked in the Netherlands.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: fits the Dutch-imitation account",
+          "why_wrong": "If the original layers used the same pigments as Gesina ter Borch’s own work, the painting would more likely have been made in the Netherlands from the start."
+        },
+        "C": {
+          "recipe": "TRAP: consistent with both accounts",
+          "why_wrong": "Accurate Safavid clothing is expected whether an Iranian artist painted the young man or a Dutch artist copied Iranian images."
+        },
+        "D": {
+          "recipe": "OFF: an irrelevant feature of the painting",
+          "why_wrong": "An unusual black background says nothing about where the painting was first made."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.30"
+      ],
+      "word_count": 108,
+      "sources": [
+        {
+          "what": "Heritage Science 2021, Dutch or Iranian? Technical study of a seventeenth-century painting on paper from Gesina ter Borch’s scrapbook (Rijksmuseum Conservation and Science): scrapbook compiled 1660-1687 by Gesina ter Borch of Zwolle; full-length portrait of a young Iranian in attributes of the Safavid court of Isfahan; incongruous elements, black background, alterations; lead isotope ratios of the lead white do not match seventeenth-century Dutch paintings; painting originally made in Iran in the style of Riza Abbasi and later altered, perhaps by Gesina",
+          "url": "https://heritagesciencejournal.springeropen.com/articles/10.1186/s40494-021-00577-2"
+        }
+      ],
+      "notes": "Medium. Arts and humanities (technical art history). The key is a hypothetical version of the study’s lead-isotope result (not Dutch) paired with the altered areas, so that only the reworked-original account predicts it. The paper could not confirm an Iranian source of the lead itself, so the passage says ‘more likely’, not ‘showed’.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w7b1_19",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: lookup of one cell (value-only options from other rows)",
+      "tier": "easy",
+      "passage": "Economists sometimes measure a country’s dependence on imported food by calculating food’s share of the total value of the goods it imports. A student comparing several Pacific island nations finds that in 2018, food accounted for 24.7% of the value of Tonga’s imports. In Samoa, food accounted for ______",
+      "stem": "Which choice most effectively uses data from the table to complete the comparison?",
+      "options": [
+        "37.5%.",
+        "16.3%.",
+        "28.4%.",
+        "22.2%."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Food as a Share of All Goods Imported by Five Pacific Island Countries, 2018",
+        "columns": [
+          "Country",
+          "Food imports (% of merchandise imports)"
+        ],
+        "rows": [
+          [
+            "Fiji",
+            "16.3"
+          ],
+          [
+            "Kiribati",
+            "37.5"
+          ],
+          [
+            "Samoa",
+            "28.4"
+          ],
+          [
+            "Solomon Islands",
+            "22.2"
+          ],
+          [
+            "Tonga",
+            "24.7"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "According to the table, food made up 28.4% of the value of Samoa’s imports in 2018, so choice C completes the comparison.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row (Kiribati)",
+          "why_wrong": "37.5% is the value for Kiribati, not Samoa."
+        },
+        "B": {
+          "recipe": "wrong row (Fiji)",
+          "why_wrong": "16.3% is the value for Fiji, not Samoa."
+        },
+        "D": {
+          "recipe": "wrong row (Solomon Islands)",
+          "why_wrong": "22.2% is the value for the Solomon Islands, not Samoa."
+        }
+      },
+      "models": [
+        "1.43",
+        "1.37"
+      ],
+      "word_count": 49,
+      "sources": [
+        {
+          "what": "World Bank indicator TM.VAL.FOOD.ZS.UN, Food imports (% of merchandise imports), UN Comtrade data, API checked 2026-11-07, 2018: Fiji 16.33, Kiribati 37.48, Samoa 28.43, Solomon Islands 22.19, Tonga 24.69",
+          "url": "https://data.worldbank.org/indicator/TM.VAL.FOOD.ZS.UN"
+        }
+      ],
+      "notes": "Easy. Economics and geography. Single-cell lookup with value-only options, each wrong value from another row (CB’s Pueblo areas item). The comparison value in the passage is Tonga’s cell, so it is not offered as an option.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w7b1_20",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a single claim (children avoid foods called unhealthy)",
+      "tier": "easy",
+      "passage": "Adults often tell children that some foods are good for them and others are not. Psychologists Jasmine DeJesus, Kristin Shutts, Katherine Kinzler, and colleagues offered five- and six-year-olds pairs of identical fruit sauces, describing each sauce in the pair differently. At first the children seemed simply to prefer sauces described as healthy. After further studies, however, the researchers concluded that the children were mainly avoiding sauces that had been described as unhealthy.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Children who were told that a sauce was healthy said afterward that it tasted much sweeter than the other sauce did.",
+        "Children ate more of a sauce described in neutral terms than of an identical sauce that was described as unhealthy.",
+        "Children ate more fruit sauce overall when the sauces were served to them in brightly colored bowls.",
+        "Six-year-olds ate more of both sauces than five-year-olds did, no matter how the sauces were described."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that the children were “mainly avoiding sauces that had been described as unhealthy.” Choice B supports this: when one sauce was called unhealthy and an identical sauce was described neutrally, the children ate more of the neutral one, so the word “unhealthy” alone pushed them away.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: taste ratings for the sauce called healthy",
+          "why_wrong": "It concerns how a sauce called healthy tasted to the children, not whether they avoided sauces called unhealthy."
+        },
+        "C": {
+          "recipe": "off-target: a different variable (the bowls)",
+          "why_wrong": "The color of the bowls has nothing to do with how the sauces were described."
+        },
+        "D": {
+          "recipe": "off-target: an age difference unrelated to the descriptions",
+          "why_wrong": "A difference between age groups that held no matter how the sauces were described says nothing about the effect of calling a sauce unhealthy."
+        }
+      },
+      "models": [
+        "1.17",
+        "1.41",
+        "1.29"
+      ],
+      "word_count": 72,
+      "sources": [
+        {
+          "what": "DeJesus, Du, Shutts, Kinzler 2019, Journal of Experimental Psychology: General 148(12):2091-2103, How information about what is ‘healthy’ versus ‘unhealthy’ impacts children’s consumption of otherwise identical foods: identical fruit sauces paired with brief health messages; an apparent preference for foods described as healthy among 5- to 6-year-olds actually reflected a preference for alternatives to foods described as unhealthy, including neutrally described ones",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30973249/"
+        }
+      ],
+      "notes": "Easy. Psychology (child development, eating). One-step operationalization of the claim; the three wrong options change the variable (taste, bowls, age). The key is one of the comparisons the paper reports (an unhealthy-described sauce against a neutrally described one), stated as a hypothetical finding.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "source note page range corrected to 2091-2103 (PubMed record)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w7b1_21",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: the maximum of one column (percentage, not absolute, decrease)",
+      "tier": "easy",
+      "passage": "The mangrove crab Ucides cordatus digs burrows up to 2 meters deep in the mangrove forests of northern Brazil, where it is also harvested commercially. To simulate heavier harvesting, ecologist Nathalie Pülmanns and colleagues removed crabs from four forest plots for a year. They measured the density of burrows in each plot when the experiment began and again when it ended. The percentage decrease in burrow density was greatest in ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "plot 1.",
+        "plot 2.",
+        "plot 4.",
+        "plot 3."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Ucides cordatus Burrows in Four Crab Removal Plots",
+        "columns": [
+          "Plot",
+          "Burrows per square meter at first sampling",
+          "Burrows per square meter at last sampling",
+          "Decrease (%)"
+        ],
+        "rows": [
+          [
+            "1",
+            "4.7",
+            "2.1",
+            "55.3"
+          ],
+          [
+            "2",
+            "6.7",
+            "3.9",
+            "41.8"
+          ],
+          [
+            "3",
+            "3.1",
+            "0.5",
+            "83.9"
+          ],
+          [
+            "4",
+            "4.4",
+            "3.2",
+            "27.3"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The last column of the table gives the percentage decrease in burrow density for each plot. The greatest decrease, 83.9%, was in plot 3, so choice D completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row (second-largest decrease)",
+          "why_wrong": "Plot 1’s decrease was 55.3%, smaller than plot 3’s 83.9%."
+        },
+        "B": {
+          "recipe": "wrong measure (highest starting density)",
+          "why_wrong": "Plot 2 had the most burrows at the start, but its decrease (41.8%) was smaller than plot 3’s."
+        },
+        "C": {
+          "recipe": "wrong extreme (the smallest decrease)",
+          "why_wrong": "Plot 4 had the smallest decrease of the four plots, 27.3%."
+        }
+      },
+      "models": [
+        "1.23",
+        "1.34"
+      ],
+      "word_count": 71,
+      "sources": [
+        {
+          "what": "Pülmanns, Mehlig, Nordhaus, Saint-Paul, Diele 2016, PLoS ONE 11(12):e0167375 (PMC5131973), Mangrove crab Ucides cordatus removal does not affect sediment parameters and stipule production in a one year experiment in northern Brazil: burrows up to 2 m deep, commercially important crab; one-year removal experiment simulating increased harvesting; Table 1 burrow density in the four removal plots, first / last sampling and decrease: 4.7 / 2.1 / 55.3%, 6.7 / 3.9 / 41.8%, 3.1 / 0.5 / 83.9%, 4.4 / 3.2 / 27.3%",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131973/"
+        }
+      ],
+      "notes": "Easy. Life science (mangrove ecology). Values exactly as in the paper’s Table 1 (its footnote on plot 4’s first sampling, taken a month late, is left out). Plot 2 has the largest absolute drop (2.8 burrows per square meter), so the passage asks for the percentage decrease.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w7b1_22",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a scholarly article supports a claim about an artwork’s materials (Chinese and imported European pigments together)",
+      "tier": "easy",
+      "passage": "Tongcao paintings are watercolors painted directly on pith cut from the stem of the plant Tetrapanax papyriferus. Produced mainly in Guangzhou, China, during the late Qing dynasty (1840–1912), they depicted local customs and were sold chiefly to Europeans, who often carried them home as souvenirs. A student writing about these paintings claims that their materials, and not only their buyers, reflect the exchange between China and the West.",
+      "stem": "Which quotation from a scholarly article would be the most effective evidence for the student to include in support of this claim?",
+      "options": [
+        "“One Tongcao painting from the period combines pigments made in China, such as red lead and gamboge, with synthetic pigments imported from Europe, such as Prussian blue and emerald green.”",
+        "“Under the microscope, the honeycomb-like cells of the pith hold pigment in an uneven layer, which makes Tongcao paintings look three-dimensional.”",
+        "“Because Tongcao paintings recorded nearly every aspect of local customs in Guangzhou before the invention of the camera, they were sometimes called Guangzhou postcards.”",
+        "“Tongcao painters used alum to fix their pigments, both when preparing the colors and while painting.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The student claims that the paintings’ “materials, and not only their buyers, reflect the exchange between China and the West.” Choice A supports this: a single painting combines pigments made in China with synthetic pigments imported from Europe, so Chinese and Western materials meet in the work itself.",
+      "distractors": {
+        "B": {
+          "recipe": "off-target: how the pith holds pigment",
+          "why_wrong": "It explains why the paintings look three-dimensional but says nothing about where their materials came from."
+        },
+        "C": {
+          "recipe": "close off-target: the Western buyers, not the materials",
+          "why_wrong": "It shows why foreigners valued the paintings, which concerns their buyers; the claim is about their materials."
+        },
+        "D": {
+          "recipe": "off-target: a technique with no link to the West",
+          "why_wrong": "Using alum to fix pigments is a painting technique, and nothing in the quotation connects it to an exchange with the West."
+        }
+      },
+      "models": [
+        "1.15",
+        "1.19",
+        "1.20"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "Heritage Science 2021, Guangzhou Tongcao painting in late China Qing Dynasty (1840-1912 AD): technology revealed by analytical approaches: export watercolors painted on Tongcao pith, the stem of Tetrapanax papyriferus; produced mainly in Guangzhou and sold to Europeans, who brought them home; recorded nearly all aspects of local customs before the camera, also called Guangzhou Postcard; hexagonal honeycomb cells hold more pigment and give a stereoscopic look; alum the fixing agent in preparing pigments and painting; Chinese pigments (red lead, calcite, lead white, carbon black, gamboge) with synthetic pigments imported from Europe (synthetic ultramarine, Prussian blue, emerald green) in one painting",
+          "url": "https://heritagesciencejournal.springeropen.com/articles/10.1186/s40494-020-00472-2"
+        }
+      ],
+      "notes": "Easy. Arts and history (export painting, trade). Every fact in the four invented quotations is on the cited page (checked clause by clause). C is the close distractor: it ties the paintings to Western buyers, which the claim sets aside. Replaces a Liu Kang item withdrawn because another writer claimed Liu Kang first.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [
+          "\"thin sheets of pith\" changed to \"directly on pith\" and option C \"daily life\" to \"local customs\", both as the source states them (clause-by-clause check of the invented quotations)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.easy.w7b1_23",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two comparisons between two countries (full two-by-two option set)",
+      "tier": "easy",
+      "passage": "Land lying less than 5 meters above sea level is especially vulnerable to flooding as sea levels rise. In some countries, little of the land is that low, yet a large proportion of the population lives on it. In other countries, the reverse is true. For example, compared with The Gambia, Guyana has ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "a larger share of its land and a larger share of its population below 5 meters.",
+        "a smaller share of its land and a smaller share of its population below 5 meters.",
+        "a smaller share of its land but a larger share of its population below 5 meters.",
+        "a larger share of its land but a smaller share of its population below 5 meters."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Land and Population below 5 Meters of Elevation, 2015",
+        "columns": [
+          "Country",
+          "Share of land area below 5 meters (%)",
+          "Share of population living below 5 meters (%)"
+        ],
+        "rows": [
+          [
+            "Egypt",
+            "1.5",
+            "16.3"
+          ],
+          [
+            "The Gambia",
+            "18.9",
+            "4.3"
+          ],
+          [
+            "Guyana",
+            "5.2",
+            "78.5"
+          ],
+          [
+            "Netherlands",
+            "52.0",
+            "53.7"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "According to the table, 5.2% of Guyana’s land is below 5 meters, compared with 18.9% of The Gambia’s, but 78.5% of Guyana’s population lives below 5 meters, compared with only 4.3% of The Gambia’s. Choice C states both comparisons correctly.",
+      "distractors": {
+        "A": {
+          "recipe": "reversed land comparison",
+          "why_wrong": "Guyana has a smaller share of its land below 5 meters (5.2%) than The Gambia does (18.9%)."
+        },
+        "B": {
+          "recipe": "reversed population comparison",
+          "why_wrong": "Guyana has a much larger share of its population below 5 meters (78.5%) than The Gambia does (4.3%)."
+        },
+        "D": {
+          "recipe": "both comparisons reversed",
+          "why_wrong": "Both comparisons run the other way: Guyana has less low land but more people living on it."
+        }
+      },
+      "models": [
+        "1.27",
+        "1.4"
+      ],
+      "word_count": 54,
+      "sources": [
+        {
+          "what": "World Bank indicators AG.LND.EL5M.ZS, Land area where elevation is below 5 meters (% of total land area), and EN.POP.EL5M.ZS, Population living in areas where elevation is below 5 meters (% of total population), CIESIN data, API checked 2026-11-07, 2015: Egypt 1.51 / 16.34, The Gambia 18.92 / 4.31, Guyana 5.22 / 78.48, Netherlands 52.01 / 53.69",
+          "url": "https://data.worldbank.org/indicator/EN.POP.EL5M.ZS"
+        }
+      ],
+      "notes": "Easy. Geography. Full two-by-two option set, as in CB’s footprint and stride item; the passage’s general statement names the contrast the key must show. The flooding sentence is a general statement about low-lying land, not a figure from the source.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.easy.w7b1_24",
+      "template": "Q2_P5_control",
+      "subtype": "Data description supports a treatment vs control conclusion (the change in the leaflet group against the change in the other group)",
+      "tier": "easy",
+      "passage": "Many cities ask residents to separate food scraps from other trash so that the scraps can be recycled. In Hökarängen, a suburb of Stockholm, Sweden, sustainability researchers Noah Linder, Therese Lindahl, and Sara Borgström tested an information leaflet encouraging food waste sorting. They delivered it to households served by some waste sorting stations but not to households served by others. Comparing the waste collected at the two groups of stations before and after the leaflets arrived, the researchers concluded that the leaflet increased the amount of food waste that residents sorted for recycling.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Even before the leaflets were delivered, more food waste was collected at the leaflet group’s stations than at the other stations.",
+        "Food waste at the leaflet group’s stations rose slightly after the leaflets arrived, while food waste at the other stations fell.",
+        "The amount of other household waste collected rose at both groups of stations after the leaflets were delivered.",
+        "Food waste collected at the stations of the group without leaflets fell from about 38 to about 28 kilograms per station."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Average Waste Collected per Sorting Station before and after the Leaflets (kilograms)",
+        "columns": [
+          "Group of stations",
+          "Food waste before",
+          "Food waste after",
+          "Other household waste before",
+          "Other household waste after"
+        ],
+        "rows": [
+          [
+            "No leaflet",
+            "37.7",
+            "27.8",
+            "419.0",
+            "744.3"
+          ],
+          [
+            "Leaflet",
+            "57.3",
+            "59.8",
+            "472.5",
+            "559.3"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "To show that the leaflet increased food waste sorting, the change at the leaflet group’s stations must be compared with the change at the other stations. Choice B does this: food waste rose from 57.3 to 59.8 kilograms per station where leaflets were delivered but fell from 37.7 to 27.8 kilograms at the other stations.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate, but a difference that existed before the leaflet",
+          "why_wrong": "A difference already present before the leaflets arrived cannot have been caused by them."
+        },
+        "C": {
+          "recipe": "accurate, but the wrong measure",
+          "why_wrong": "The conclusion is about food waste; the rise in other household waste at both groups of stations does not bear on it."
+        },
+        "D": {
+          "recipe": "accurate, but one group only",
+          "why_wrong": "The values are right, but they describe only the stations without leaflets, so they do not show what the leaflet did."
+        }
+      },
+      "models": [
+        "1.22"
+      ],
+      "word_count": 93,
+      "sources": [
+        {
+          "what": "Linder, Lindahl, Borgström 2018, Frontiers in Psychology 9:352 (PMC5875413), Using behavioural insights to promote food waste recycling in urban households: natural field experiment in Hökarängen, Stockholm; information leaflet; Table 2 average food waste per station, control 37.67 before / 27.81 after, treatment 57.31 / 59.77; household waste control 419.03 / 744.32, treatment 472.45 / 559.31; significant increase in food waste recycled compared with the control group",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875413/"
+        }
+      ],
+      "notes": "Easy. Social science (environmental behavior). Values rounded from the paper’s Table 2 (five control and four treatment stations; standard deviations left out). One option compares the right change, the others are true but not entailing: a pre-existing gap, the wrong measure, one group only (CB’s paywall and museum-ranking items).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1972 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w8b2",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one)"
+      },
+      {
+        "code": "Q1_P67_criterion",
+        "name": "Data completion: passage criterion plus data, or presence/absence"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: change over time supports a conclusion"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: change over time"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w8b2_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim about which of two routes produced an effect (the key's timing rules out the population route)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Large predators that recolonize a landscape can affect human welfare as well as ecological communities. Studying Wisconsin, where gray wolf populations have been restored, economists Jennifer L. Raynor, Corbett A. Grainger, and Dominic P. Parker examined how the arrival of wolves in a county influenced the frequency of collisions between vehicles and deer there. They determined that, for the average county, wolf entry reduced such collisions by 24 percent. Because wolves prey on deer, this decline might appear to result simply from a diminished deer population. The researchers argue, however, that most of the reduction originated instead in changes in deer behavior prompted by the wolves’ presence.",
+      "stem": "Which finding, if true, would most directly support Raynor, Grainger, and Parker’s argument?",
+      "options": [
+        "The Wisconsin counties in which wolves killed the largest number of deer each year were also the counties in which collisions between vehicles and deer showed the steepest declines.",
+        "Collisions between vehicles and deer in a county fell almost as soon as wolves arrived, while the number of deer wolves killed there rose only gradually over the next decade.",
+        "Over the same years in which collisions declined in the counties that wolves entered, collisions changed little in comparable counties that wolves never reached.",
+        "Both before and after wolves arrived, most collisions between vehicles and deer in Wisconsin occurred in the months of October and November."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers argue that collisions fell mainly because deer changed their behavior once wolves were present, not because wolves reduced the number of deer. If a smaller deer population were the cause, collisions should have fallen only as wolves killed more and more deer over time. Choice B describes a different pattern: collisions dropped almost as soon as wolves arrived, while the number of deer that wolves killed rose only slowly. A decline that comes before wolves could have thinned the deer population points to a change in how deer behaved.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the decline tracks the number of deer removed (the population route)",
+          "why_wrong": "If collisions fell most where wolves killed the most deer, the decline would follow the number of deer removed, which fits the explanation the researchers reject (a smaller deer population) rather than their argument."
+        },
+        "C": {
+          "recipe": "TRAP: supports the wolf effect itself, consistent with both routes",
+          "why_wrong": "This comparison supports the finding that the arrival of wolves reduced collisions, but it cannot show how wolves did so: fewer deer and a change in deer behavior would both produce it."
+        },
+        "D": {
+          "recipe": "OFF: a seasonal pattern unchanged by wolves",
+          "why_wrong": "A seasonal pattern that stayed the same before and after wolves arrived says nothing about whether the decline in collisions came from fewer deer or from a change in how deer behaved."
+        }
+      },
+      "models": [
+        "3.12",
+        "3.25",
+        "3.47",
+        "3.41"
+      ],
+      "word_count": 107,
+      "sources": [
+        {
+          "what": "Raynor JL, Grainger CA, Parker DP 2021, PNAS 118(22): e2023251118, Wolves make roadways safer, generating large economic returns to predator conservation (abstract and significance statement, via PubMed Central PMC8179214): effects of restoring wolf populations on deer-vehicle collisions in Wisconsin; for the average county, wolf entry reduced DVCs by 24%; most of the reduction is due to a behavioral response of deer to wolves rather than a deer population decline from wolf predation; authors in the Department of Economics, Wesleyan University, and the Department of Agricultural and Applied Economics, University of Wisconsin-Madison",
+          "url": "https://doi.org/10.1073/pnas.2023251118"
+        }
+      ],
+      "notes": "Band 6 (plan). Social science and ecology (economics of predators). Reviewer replacement for a Uluburun tin-sourcing draft whose premise (isotopic sourcing of tin ingots from a Bronze Age shipwreck) repeats live TSP w2b1_11. The key needs the unstated premise that a population decline caused by predation builds up as kills accumulate, so a drop in collisions that comes before kills mount points to behavior; the passage never mentions timing. A is the OPP (the decline tracks deer removed); C is a TRAP that supports the wolf effect itself but fits both routes; D is off-target. The passage states only what the abstract states (24 percent, behavior over numbers); every option is a hypothetical finding. Reviewer blind-solved the rewrite: B only.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "REPLACED subject: the Uluburun tin-sourcing premise (isotopic sourcing of tin ingots from a Bronze Age shipwreck) repeats live TSP text_structure_and_purpose.F_example.medium.w2b1_11 (Berger 2019 shipwreck tin ingots) and the wreck is also a live FSS item; new item on Raynor, Grainger and Parker 2021 PNAS (wolves and deer-vehicle collisions, behavior rather than deer numbers), checked against the abstract and significance statement (PMC8179214); same cell, key B, claim appended and old claim withdrawn",
+          "reviewer blind-solved the rewrite: B only"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w8b2_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal mechanism (the key varies the mediator, loss of trade access, within the affected counties)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "China’s Grand Canal, the world’s largest and oldest artificial waterway, linked the country’s south with its north for centuries, and many communities along its route were tied to the trade it carried. In the nineteenth century, however, the canal was abandoned. Analyzing an original dataset covering 575 counties over the 262 years from 1650 to 1911, economists Yiming Cao and Shuo Chen found that after the canal’s closure, rebellions increased far more in counties along the canal than in comparable counties elsewhere in North China. The researchers argue that the closure fueled this unrest, part of the turmoil that engulfed North China in that century, by depriving canal counties of their access to trade.",
+      "stem": "Which finding, if true, would most directly support Cao and Chen’s argument?",
+      "options": [
+        "Severe floods struck many of the canal counties, but few of the other counties in North China, during the same years in which the canal was being abandoned.",
+        "In the decades before the canal was abandoned, rebellions had been somewhat less common in the canal counties than in the other counties of North China.",
+        "Among the canal counties, the rise in rebellion after the closure was greatest in those that had no other river or road for sending and receiving goods.",
+        "Over the centuries before its abandonment, the canal had been dredged and partly rebuilt many times after floods filled long sections of it with silt and debris."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Cao and Chen argue that the canal’s closure caused unrest by cutting canal counties off from trade. If that is right, counties that lost the most access should show the largest rise in rebellion: a county with another river or road could keep trading, but one without could not. Choice C reports exactly this pattern, so it links the unrest to lost trade access rather than to anything else about the canal counties.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: a rival cause confined to the same counties",
+          "why_wrong": "Floods that hit the canal counties at the same time offer another reason for unrest there, so this finding would make it harder to credit the loss of trade access and would weaken the argument."
+        },
+        "B": {
+          "recipe": "TRAP: a baseline difference consistent with either explanation",
+          "why_wrong": "A lower rate of rebellion before the closure only sharpens the contrast the passage already reports; it says nothing about why rebellion rose afterward, so it cannot show that lost trade access was the cause."
+        },
+        "D": {
+          "recipe": "OFF: the canal’s upkeep, not the cause of later unrest",
+          "why_wrong": "How often the canal was repaired concerns its earlier history; it has no bearing on why rebellions increased after the canal was closed."
+        }
+      },
+      "models": [
+        "3.25",
+        "3.39",
+        "3.42",
+        "3.31"
+      ],
+      "word_count": 114,
+      "sources": [
+        {
+          "what": "Cao Y, Chen S 2022, American Economic Review 112(5): 1555-1590, Rebel on the Canal: Disrupted Trade Access and Social Conflict in China, 1650-1911 (abstract): abandonment of China's Grand Canal, the world's largest and oldest artificial waterway, a disruption to regional trade access; original dataset of 575 counties over 262 years; the abandonment contributed to the social turmoil in North China in the nineteenth century; counties along the canal had an additional 117 percent increase in rebelliousness after the closure relative to non-canal counterparts; continued access to trade routes reduces conflict",
+          "url": "https://doi.org/10.1257/aer.20201283"
+        }
+      ],
+      "notes": "Band 6 (plan). Economic history (China). The key adds the mediator the argument needs (trade access) by comparing canal counties that lost more access with those that lost less; the passage never mentions other routes, so the key does not echo it. A is a rival cause in the same counties (OPP); B is a baseline fact that fits any explanation; D is off-target. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "core claim checked against the AER abstract (Crossref and aeaweb): 575 counties, 262 years, canal counties more rebellious after closure relative to non-canal counterparts, trade access; distinct idea from the live WiC Sui grain-shipping item, judged acceptable"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w8b2_03",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a regional-contrast claim (the key supplies the comparison region the claim needs)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The Medieval Warm Period, the centuries around 1,000 years ago when Norse settlers migrated westward into Greenland, is often characterized as an interval of mild climate throughout the North Atlantic region. Using beryllium-10 dating of moraines, the mounds of rock and sediment that a glacier pushes up along its margins, Nicolás E. Young and colleagues determined that during the Medieval Warm Period itself, alpine glaciers on Baffin Island and in western Greenland were already at or near the maximum extents they would reach in the subsequent Little Ice Age. Combining these results with other paleoclimate records, the researchers concluded that the western North Atlantic remained cool during the Medieval Warm Period while the eastern North Atlantic was comparatively warm.",
+      "stem": "Which finding, if true, would most directly support Young and colleagues’ conclusion?",
+      "options": [
+        "Ice cores drilled in western Greenland record summer temperatures during the Medieval Warm Period that were higher than any recorded at the same sites during the twentieth century or since.",
+        "Moraines in Norway dated by the same method show that glaciers there were well short of their Little Ice Age extents when the Baffin Island glaciers were near theirs.",
+        "Moraines on Baffin Island show that, after the Medieval Warm Period, the island’s alpine glaciers advanced only slightly farther before reaching their Little Ice Age maximums.",
+        "Norse farms in Greenland were abandoned in the 1400s, several centuries after the first settlers had arrived there from Iceland during the Medieval Warm Period."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The conclusion is a contrast: the west stayed cool while the east was comparatively warm. The passage supplies evidence only for the western half, glaciers near their maximum extents. Choice B adds the missing eastern half: Norwegian glaciers, dated the same way, were well short of their maximums during the same centuries, which is what a warmer east would produce.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: a warm western record",
+          "why_wrong": "Unusually warm summers in western Greenland would contradict the claim that the western North Atlantic stayed cool, so this finding would weaken the conclusion."
+        },
+        "C": {
+          "recipe": "TRAP: more evidence from the west only, already implied by the passage",
+          "why_wrong": "This adds detail about the western glaciers, which the passage already places near their maximums; it says nothing about the eastern North Atlantic, so it cannot show the contrast between the two regions."
+        },
+        "D": {
+          "recipe": "OFF: settlement history",
+          "why_wrong": "When the Norse left Greenland concerns human history; it gives no information about temperatures in the western and eastern North Atlantic during the Medieval Warm Period."
+        }
+      },
+      "models": [
+        "3.41",
+        "3.39",
+        "3.12",
+        "3.47"
+      ],
+      "word_count": 119,
+      "sources": [
+        {
+          "what": "Young NE, Schweinsberg AD, Briner JP, Schaefer JM 2015, Science Advances 1(11): e1500806, Glacier maxima in Baffin Bay during the Medieval Warm Period coeval with Norse settlement: cosmogenic beryllium-10 dating of moraines; alpine glaciers in Baffin Island and western Greenland were at or near their maximum Little Ice Age configurations during the proposed timing of the MWP; with other proxy data, the western North Atlantic remained cool whereas the eastern North Atlantic was comparatively warmer during the MWP (a dipole); implications for Norse migration and the Norse exodus from the western North Atlantic",
+          "url": "https://doi.org/10.1126/sciadv.1500806"
+        }
+      ],
+      "notes": "Band 6 (plan). Earth science (paleoclimate). The step the solver must add: a west-versus-east claim needs eastern evidence, and the passage offers only western evidence. C is the closest trap (more western evidence, already implied). A is the OPP; D is off-target. The Norwegian moraines in the key and the ice cores, farm dates and later advances in the wrong options are hypothetical findings, as the stem frames them; the passage itself states nothing beyond the abstract. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "core claim checked against the Science Advances abstract (beryllium-10 moraines, Baffin Island and western Greenland near LIA maxima during the MWP, west cool and east warm); note: related in theme, not premise, to staged TSP w7b1_04 (Neukom, Little Ice Age not globally synchronous); kept"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w8b2_04",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding weakens one side of a two-view debate (the key shows the measure cannot tell the two views apart)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The Indus civilization of South Asia, which flourished from about 2600 to 1900 BCE, left some 4,000 inscribed objects bearing more than 400 distinct signs, but the inscriptions are very short and remain undeciphered. In 2004, Steve Farmer, Richard Sproat, and Michael Witzel argued that the signs were not writing at all but nonlinguistic symbols, comparable to emblems on coats of arms. In 2009, Rajesh P. N. Rao and colleagues countered with a statistical measure, conditional entropy, which captures how predictable each sign is from the sign before it; the value for the Indus inscriptions, they reported, was closer to those of natural languages than to those of various nonlinguistic systems.",
+      "stem": "Which finding, if true, would most directly weaken the evidence that Rao and colleagues presented?",
+      "options": [
+        "When the same measure is applied to symbols known to be nonlinguistic, such as Mesopotamian symbols for gods, the values are as close to those of natural languages as the Indus value is.",
+        "When the same measure is applied to the emblems displayed on medieval European coats of arms, the values differ sharply both from those of natural languages and from the value reported for the Indus inscriptions.",
+        "Of the more than 400 Indus signs, over 100 appear only once in all the known inscriptions, a pattern also seen in the early stages of some writing systems, such as Chinese.",
+        "Objects bearing Indus inscriptions have been found as far away as Mesopotamia, where writing systems that recorded spoken language were already in use."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Rao and colleagues’ evidence depends on the measure being able to tell language from nonlanguage: the Indus value counts as evidence only because it is closer to natural languages than to nonlinguistic systems. Choice A would undercut that assumption. If symbol systems known to be nonlinguistic produce values just as close to those of languages, then a language-like value cannot show that the Indus signs are writing.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: a nonlinguistic system that scores unlike language (supports Rao)",
+          "why_wrong": "If a system of emblems scores very differently from both languages and the Indus signs, the measure does separate language from emblems, and the Indus signs fall on the language side; this would strengthen Rao and colleagues’ evidence."
+        },
+        "C": {
+          "recipe": "TRAP: a property that fits both views",
+          "why_wrong": "Many signs used only once is a feature of both rare emblems and early scripts, as the option itself notes, so it cannot decide between the two views and does not bear on the entropy measure."
+        },
+        "D": {
+          "recipe": "OFF: where the objects traveled",
+          "why_wrong": "That inscribed objects reached Mesopotamia shows trade contact, not whether the Indus signs encode language or whether the entropy measure is reliable."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.6",
+        "3.14",
+        "3.15"
+      ],
+      "word_count": 111,
+      "sources": [
+        {
+          "what": "Indus script: Mature Harappan c. 2600-1900 BCE; about 4,000 inscribed objects by 1992 with over 400 distinct signs; inscriptions extremely short (average about five signs), undeciphered; Farmer, Sproat and Witzel (2004) argued the script is nonlinguistic, symbols similar to components of coats of arms; Rao, Mahadevan et al. (2009, Science) found conditional entropy close to linguistic systems; Sproat argued that applying the model to known nonlinguistic systems such as Mesopotamian deity symbols gave similar results; of Mahadevan's signs 113 occur only once; rare signs also in Chinese (Parpola); inscribed objects found as far afield as Mesopotamia",
+          "url": "https://en.wikipedia.org/wiki/Indus_script"
+        },
+        {
+          "what": "Rao RP, Yadav N, Vahia MN, et al. 2009, Science 324: 1165, Entropic evidence for linguistic structure in the Indus script: the hypothesis that the script encodes language had been questioned; evidence for the linguistic hypothesis from conditional entropy closer to natural languages than to various nonlinguistic systems",
+          "url": "https://doi.org/10.1126/science.1170391"
+        }
+      ],
+      "notes": "Band 6 (plan). Linguistics and archaeology. Weaken polarity. The key is Sproat's later objection worded as a hypothetical: it removes the measure's discriminating power, which Rao's evidence assumes. B is a result the linguistic side would welcome (OPP); C is a feature both sides grant (TRAP); D is off-target. The passage presents the entropy result as evidence, not proof, as Rao and colleagues did. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "checked against the Wikipedia Indus script page (4,000 objects, over 400 signs, Farmer-Sproat-Witzel 2004 coats of arms, Rao 2009 conditional entropy, Sproat's deity-symbol objection) and the Science abstract"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w8b2_05",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: passage figures (prey weights) combined with a cross-group comparison in the table (main prey of each sex)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Srepok Wildlife Sanctuary in eastern Cambodia holds one of the few remaining populations of the Indochinese leopard that may still be viable. Analyzing leopard scats (droppings) collected there and using genetic analysis to determine which scats came from males and which from females, Susana Rostro-García and colleagues estimated what share of each sex’s diet, by biomass, came from each prey species. Three hoofed animals dominated: banteng, a wild ox whose adults weigh 600 to 800 kilograms; wild pig, at 75 to 200 kilograms; and muntjac, a small deer of only 20 to 28 kilograms. The researchers concluded that male and female leopards in the sanctuary relied most heavily on prey of very different sizes.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Wild pig made up a larger share of the biomass consumed by female leopards than of the biomass consumed by male leopards, at 31.3% compared with 16.6%.",
+        "Banteng and wild pig, the two largest of the three prey species, together made up 78.1% of the biomass consumed by male leopards, more than ten times the share from muntjac.",
+        "Muntjac made up a larger share of the biomass consumed by female leopards than wild pig did, while banteng, the largest of the three species, made up only 0.5%.",
+        "Banteng made up the largest share of the biomass consumed by male leopards (61.5%), whereas muntjac made up the largest share of that consumed by female leopards (55.7%)."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Share of Biomass Consumed from Three Prey Species by Male and Female Leopards in Srepok Wildlife Sanctuary",
+        "columns": [
+          "Prey species",
+          "Male leopards (%)",
+          "Female leopards (%)"
+        ],
+        "rows": [
+          [
+            "banteng",
+            "61.5",
+            "0.5"
+          ],
+          [
+            "wild pig",
+            "16.6",
+            "31.3"
+          ],
+          [
+            "muntjac",
+            "6.5",
+            "55.7"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion is about the prey each sex relied on most and how different in size those prey were. The table shows that banteng, which the text says weighs 600 to 800 kilograms as an adult, made up the largest share of the males’ diet (61.5%), while muntjac, at only 20 to 28 kilograms, made up the largest share of the females’ diet (55.7%). Choice D gives both main prey, and the weights in the text show that they differ greatly in size.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate cross-sex comparison of the wrong prey",
+          "why_wrong": "This is accurate, but wild pig was not the main prey of either sex, so a difference in how much of it each sex ate does not show that the two sexes relied most on prey of very different sizes."
+        },
+        "B": {
+          "recipe": "PART: accurate, one sex only",
+          "why_wrong": "This is accurate for males, but it says nothing about which prey female leopards relied on, so it cannot show a difference between the sexes."
+        },
+        "C": {
+          "recipe": "PART: accurate, one sex only",
+          "why_wrong": "This is accurate for females, but without the male figures it cannot show that males relied on prey of a very different size."
+        }
+      },
+      "models": [
+        "3.16",
+        "3.19",
+        "3.18",
+        "3.26"
+      ],
+      "word_count": 114,
+      "sources": [
+        {
+          "what": "Rostro-García S, Kamler JF, Crouthers R, et al. 2018, Royal Society Open Science 5: 171187, An adaptable but threatened big cat: density, diet and prey selection of the Indochinese leopard (Panthera pardus delacouri) in eastern Cambodia: Srepok Wildlife Sanctuary, one of the few potentially remaining viable populations in Southeast Asia; scats confirmed as leopard and assigned to sex by genetic analysis; diet as per cent biomass consumed. Table 1, % BC male / female: banteng 61.5 / 0.5; wild pig 16.6 / 31.3; muntjac 6.5 / 55.7. Adult banteng weigh 600-800 kg; wild pig 75-200 kg; muntjac the smallest ungulate (20-28 kg); males consumed mostly banteng, females selectively consumed muntjac and avoided banteng",
+          "url": "https://doi.org/10.1098/rsos.171187"
+        }
+      ],
+      "notes": "Band 7 (plan). Life science (predator diet). Passage numbers combined with the display (the 3.16 and 3.19 move): the table has no weights, so the key's support for 'very different sizes' depends on the weights in the text. All three wrong options are accurate and use the key's frame; A compares the sexes on the wrong prey, B and C each give one sex only. 61.5 + 16.6 = 78.1 checked. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "table checked against the paper's Table 1 (% BC male/female 61.5/0.5, 16.6/31.3, 6.5/55.7) and prey weights in the text (600-800, 75-200, 20-28 kg)"
+        ],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Passage weights combined with the table (the 3.16/3.19 move); all three wrong options accurate and in the key's frame (wrong prey, one sex only); 4 operations; 114-word passage."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w8b2_06",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part, indirectly worded claim (the speaker's belated tenderness toward his son, and the hope that God will judge people the same way)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "“The Toys” is a poem by Coventry Patmore, included in the 1878 edition of his collection The Unknown Eros. In the poem, the speaker, recollecting how he disciplined his young son, intimates that he hopes God will regard humanity’s failings with the same compassionate indulgence that the speaker eventually felt toward the boy: ______",
+      "stem": "Which quotation from “The Toys” most effectively illustrates the claim?",
+      "options": [
+        "“Having my law the seventh time disobey’d, / I struck him, and dismiss’d / With hard words and unkiss’d, / His Mother, who was patient, being dead.”",
+        "“And I, with moan, / Kissing away his tears, left others of my own;”",
+        "“Then, fatherly not less / Than I whom Thou hast moulded from the clay, / Thou’lt leave Thy wrath, and say, / ‘I will be sorry for their childishness.’”",
+        "“Ah, when at last we lie with tranced breath, / Not vexing Thee in death, / And Thou rememberest of what toys / We made our joys, / How weakly understood, / Thy great commanded good,”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: the speaker came to feel compassion toward the son he punished, and he hopes God will treat human failings with that same compassion. In Choice C, the speaker imagines God acting “fatherly not less / Than I,” that is, as a father in the way the speaker has been, and setting aside anger: “Thou’lt leave Thy wrath, and say, / ‘I will be sorry for their childishness.’” The comparison with the speaker’s own feeling and the hope for God’s indulgent judgment together match both parts of the claim.",
+      "distractors": {
+        "A": {
+          "recipe": "opposite stance: the speaker’s harshness, before any tenderness",
+          "why_wrong": "These lines describe the speaker striking his son and sending him away “with hard words and unkiss’d”; they show the harshness he later regrets, not compassion, and they do not mention God."
+        },
+        "B": {
+          "recipe": "nearby emotion: the speaker’s remorse, without the hope about God",
+          "why_wrong": "These lines show the speaker’s compassion and sorrow as he kisses away his son’s tears, but they say nothing about how he hopes God will regard human failings."
+        },
+        "D": {
+          "recipe": "half-match: addresses God and human “toys,” but stops before any hope of tender judgment",
+          "why_wrong": "These lines turn to God, to the trivial “toys” people make their joys, and to how weakly people understand God’s commands, but they stop before the speaker expresses any hope that God will respond with compassion rather than wrath."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.11",
+        "3.35",
+        "3.37"
+      ],
+      "word_count": 53,
+      "sources": [
+        {
+          "what": "Text of “The Toys” (ode X of Book I) in Coventry Patmore, The Unknown Eros, third edition 1890, Project Gutenberg #13672; quoted lines copied exactly, straight apostrophes and quotes rendered curly",
+          "url": "https://www.gutenberg.org/ebooks/13672"
+        },
+        {
+          "what": "The Unknown Eros I-XLVI (London: George Bell and Sons, 1878), contents list ode XI, “The Toys”; same wording (1878 spells some past tenses in full, e.g. “looked”, “dismissed”)",
+          "url": "https://archive.org/details/unknowneros00patmuoft"
+        }
+      ],
+      "notes": "Band 6 (plan). Literature (Victorian ode). Reviewer replacement for a Meynell “Renouncement” draft: the same poem is a live CID band-7 item (central_ideas_and_details__b7) and its first book publication is disputed. Indirect verb (“intimates”) and a two-part claim, as the band-7 recipe asks. A is the opposite stance (the harshness), B the nearby emotion (remorse without God), D a half-match that names God and toys but stops before the hope; only C joins the speaker’s own fatherly feeling (“fatherly not less / Than I”) to the hoped-for judgment. Text follows the Gutenberg 1890 edition; the date line names the 1878 edition, the earliest printing fetched that contains the poem (Wikipedia and EB1911 date The Unknown Eros to 1877). Patmore and the poem are in no official item, live item, wave file or claim (grep). Reviewer blind-solved the rewrite: C only.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "REPLACED subject: Meynell's “Renouncement” is already live as a CID band-7 item (central_ideas_and_details__b7, full poem), and its 1875 date is disputed there; new item on Coventry Patmore's “The Toys”, text copied from Gutenberg #13672 and confirmed in the 1878 George Bell edition (archive.org); same cell, key C, claim appended and old claim withdrawn",
+          "reviewer blind-solved the rewrite: C only"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w8b2_07",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a scholarly article supports a claim set against a rival reading (a tool adopted out of technical necessity, not as a novelty)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In 1954, after encountering an exhibition of paintings by Mark Rothko, the Spanish Filipino artist Fernando Zóbel became increasingly interested in abstraction. After returning to Manila, he also began studying Chinese and Japanese art, including calligraphy. In his first major series, the Saetas, named for the liturgical songs performed in Spain during Holy Week, Zóbel applied paint not with a brush but with a surgical syringe. A student argues that the syringe should not be dismissed as a mere novelty: Zóbel adopted it, the student contends, because it resolved a specific technical problem that his subject posed.",
+      "stem": "Which quotation from a scholarly article about Zóbel best supports the student’s claim?",
+      "options": [
+        "“Zóbel was, by temperament, an experimenter. He had begun painting without any formal training while still a student at Harvard, and the syringe is best understood as one more sign of a self-taught amateur’s delight in unusual tools rather than as the answer to any particular problem in his work.”",
+        "“After the Saetas came the Serie Negra, begun in Madrid in 1959 and pursued for four years. Those paintings drew on Chinese calligraphy, which Zóbel had studied in Manila, and they show how much that study shaped the direction his abstraction would take.”",
+        "“Rothko changed Zóbel’s direction. After the 1954 exhibition at the Rhode Island School of Design, Zóbel became much more interested in painting abstractly, and the Saetas, developed for the most part in the Philippines, are the first major result of that interest, whatever one makes of the syringe.”",
+        "“It would be a mistake to treat the syringe as a gimmick. The theme of the Saetas demanded lines that were, as Zóbel put it, ‘long, fine, and controlled,’ which left him with a technical problem. A surgical syringe, which let him eject fine lines of paint, was his answer.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The student claims that Zóbel used the syringe because it solved a problem his subject posed, not as a novelty. Choice D makes exactly that case: it rejects the idea of a “gimmick,” names the problem (the Saetas required lines that were “long, fine, and controlled”), and presents the syringe, which let him “eject fine lines of paint,” as Zóbel’s “answer.”",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: sides with the novelty reading the student rejects",
+          "why_wrong": "This quotation treats the syringe as a sign of Zóbel’s taste for unusual tools and explicitly denies that it answered a particular problem, which is the opposite of the student’s claim."
+        },
+        "B": {
+          "recipe": "half-match: technique and influence, but of a later series and with nothing on the syringe",
+          "why_wrong": "This quotation concerns the influence behind a later series, the Serie Negra; it says nothing about the syringe or about why Zóbel used it in the Saetas."
+        },
+        "C": {
+          "recipe": "TRAP: a reconciling account of the series that sets the tool aside",
+          "why_wrong": "This quotation explains where the Saetas came from but sets the question of the syringe aside, so it neither supports nor rejects the claim that the tool solved a problem."
+        }
+      },
+      "models": [
+        "3.33",
+        "3.3",
+        "3.32",
+        "3.21"
+      ],
+      "word_count": 97,
+      "sources": [
+        {
+          "what": "Fernando Zóbel (1924-1984), Spanish Filipino painter: began painting without formal training while at Harvard; in 1954 enrolled at the Rhode Island School of Design, where he saw an exhibition by Mark Rothko that increased his interest in painting abstractly; studied calligraphy in Manila until 1960; best known for his first series, the Saetas, named after the liturgical song sung in Holy Week in Spain and developed for the most part in the Philippines; faced the technical problem of how to achieve the lines his theme required, lines that were, in his own words, 'long, fine, and controlled'; his use of a surgical syringe to eject fine lines of paint was a hallmark of the series; Serie Negra, influenced by Chinese calligraphy, started in 1959 in Madrid and continued for four years",
+          "url": "https://en.wikipedia.org/wiki/Fernando_Z%C3%B3bel_de_Ayala_y_Montojo"
+        }
+      ],
+      "notes": "Band 6 (plan). Arts (painting). The claim sits against a rival reading, and the quotations argue (about 50 words each). Checked clause by clause against the page: Harvard without formal training; RISD and the 1954 Rothko exhibition; Saetas developed mostly in the Philippines; Zóbel's phrase 'long, fine, and controlled'; the syringe ejecting fine lines; Serie Negra begun in Madrid in 1959 for four years under the influence of Chinese calligraphy, which he studied in Manila. The evaluative sentences ('a gimmick', 'an amateur's delight') are the invented scholars' opinions, not facts. A is the OPP, B a half-match, C a reconciling TRAP. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "quotations checked clause by clause against the Wikipedia page: B claimed 'the syringe belongs to the Saetas alone', which no page states; rewritten without it (Serie Negra, Madrid 1959, four years, Chinese calligraphy studied in Manila); C 'far more interested' softened to 'much more interested' (page: 'increased his interest')"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w8b2_08",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: treated vs control with a surprise relative to the stated expectation (fruit set falls when birds are excluded from a species birds were never seen visiting)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Many Rhododendron species in the eastern Himalayas flower in spring at high elevations, where cool temperatures restrict the activity of insects, and botanists have long suspected that birds pollinate some of these plants. To test this idea, Zhi-Huan Huang, Yun-Peng Song, and Shuang-Quan Huang documented the animals visiting the flowers of fifteen Rhododendron species in Yunnan, China, and installed cages that excluded birds but not insects over some of each species’ inflorescences (flower clusters). If birds pollinated only the species they were seen visiting, caging should have reduced fruit set only in those species. The researchers found, however, that ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "R. wardii, a species that birds were not observed visiting, set fruit from only 38 percent of its caged flowers, compared with 71 percent of its flowers that were left open.",
+        "R. neriiflorum, a species that birds were observed visiting, set fruit from only 34 percent of its caged flowers, compared with 92 percent of its flowers that were left open.",
+        "R. racemosum, a species that birds were not observed visiting, set fruit from 82 percent of its caged flowers, nearly as high a share as the 86 percent of its flowers that were left open.",
+        "R. rex, a species that birds were observed visiting, set fruit from a larger share of its caged flowers than R. wardii did, 49 percent compared with 38 percent."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Fruit Set of Four Rhododendron Species in Open and Caged Inflorescences",
+        "columns": [
+          "Species",
+          "Birds observed visiting flowers",
+          "Fruit set, open inflorescences (%)",
+          "Fruit set, inflorescences caged to exclude birds (%)"
+        ],
+        "rows": [
+          [
+            "R. neriiflorum",
+            "yes",
+            "92",
+            "34"
+          ],
+          [
+            "R. wardii",
+            "no",
+            "71",
+            "38"
+          ],
+          [
+            "R. rex",
+            "yes",
+            "83",
+            "49"
+          ],
+          [
+            "R. racemosum",
+            "no",
+            "86",
+            "82"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The text sets up an expectation: if birds pollinated only the species they were seen visiting, excluding birds should reduce fruit set only in those species. The word “however” calls for a result that breaks this expectation. According to the table, birds were not observed visiting R. wardii, yet its fruit set fell from 71 percent in open inflorescences to 38 percent in caged ones. Choice A reports this drop, which suggests that birds pollinate R. wardii even though no bird visits were recorded.",
+      "distractors": {
+        "B": {
+          "recipe": "IRREL: accurate, but the expected result",
+          "why_wrong": "This is accurate, but a large drop in a species that birds were seen visiting is exactly what the researchers expected, so it cannot complete a statement introduced with “however.”"
+        },
+        "C": {
+          "recipe": "IRREL: accurate, but matches the expectation for an unvisited species",
+          "why_wrong": "This is accurate, but little change in a species birds were not seen visiting is what the expectation predicts, so it is not a surprising result."
+        },
+        "D": {
+          "recipe": "IRREL: accurate cross-row comparison of caged flowers only",
+          "why_wrong": "This comparison is accurate, but it sets the caged flowers of two species side by side without comparing either with its open flowers, so it says nothing about whether caging changed fruit set where it was not expected to."
+        }
+      },
+      "models": [
+        "3.38",
+        "3.4",
+        "3.46"
+      ],
+      "word_count": 100,
+      "sources": [
+        {
+          "what": "Huang ZH, Song YP, Huang SQ 2017, AoB PLANTS 9: plx062, Evidence for passerine bird pollination in Rhododendron species: insect activity limited at low temperature; long thought that many large-flowered Rhododendron species flowering in spring at high elevation are bird pollinated; 15 species in the eastern Himalayas, Cangshan and Laojunshan Mountains, Yunnan (Table 1); cages excluded birds but not insects; in six species without observed bird visits, fruit and seed set did not differ between caged and open inflorescences except in R. wardii. Table 3 fruit set open vs caged: R. neriiflorum 0.92 vs 0.34; R. rex 0.83 vs 0.49; R. wardii 0.71 vs 0.38; R. racemosum 0.86 vs 0.82; Table 1 lists no bird visitors for R. wardii and R. racemosum",
+          "url": "https://doi.org/10.1093/aobpla/plx062"
+        }
+      ],
+      "notes": "Band 7 (plan). Life science (pollination ecology). Proportions in the paper's Table 3 are given as percentages. The trap built in is the surprise relative to the stated expectation (the 3.38 move): three operations, filter on the bird-visit column, compare caged with open within each row, and match the result to the expectation. All three wrong options are accurate readings; B and C fit the expectation and D compares the wrong cells. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "table checked against Table 3 (open vs caged fruit set 0.92/0.34, 0.83/0.49, 0.71/0.38, 0.86/0.82) and Table 1 (no bird visitors for R. wardii and R. racemosum); abstract confirms R. wardii as the one unvisited species with reduced fruit set"
+        ],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Surprise relative to a stated expectation (the 3.38 move): filter on the visit column, compare caged with open within each row, match to the expectation; all wrong options accurate readings; options about 28 words."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w8b2_09",
+      "template": "Q2_P8_quantifier",
+      "subtype": "Data description: a two-part quantified claim (a decrease in every category, and elimination in only one)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Fluoride occurs naturally in the groundwater that supplies much of Estonia’s drinking water, and in some regions its concentration in public water supplies has reached 7 milligrams per liter. Beginning in 2004, Estonian water suppliers worked to bring fluoride below 1.5 milligrams per liter, the level above which public health researcher Ene Indermitte and her colleagues considered exposure excessive, mainly by installing reverse-osmosis equipment or drilling new wells. After examining the team’s figures, a student argues that the number of systems with excessive fluoride fell among systems of every size between 2004 and 2012 but that only among the largest systems was the problem eliminated entirely.",
+      "stem": "Which choice best describes data from the table that support the student’s claim?",
+      "options": [
+        "Each size category had fewer systems with excessive fluoride in 2012 than in 2004, and both of the categories of systems serving more than 1,000 consumers had none at all in 2012.",
+        "Each size category had fewer systems with excessive fluoride in 2012 than in 2004, and only the category of systems serving more than 2,000 consumers had none at all in 2012.",
+        "The number of systems with excessive fluoride fell in every size category, and the largest drop, 31 systems, came among the systems serving up to 200 consumers.",
+        "The number of systems serving more than 2,000 consumers that had excessive fluoride fell from 2 in 2004 to none in 2012, the largest proportional decrease of any category."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Estonian Public Water Systems with Fluoride above 1.5 Milligrams per Liter, by Number of Consumers Served",
+        "columns": [
+          "Consumers served by each system",
+          "Number of systems in 2004",
+          "Number of systems in 2012"
+        ],
+        "rows": [
+          [
+            "up to 200",
+            "46",
+            "15"
+          ],
+          [
+            "201–500",
+            "35",
+            "6"
+          ],
+          [
+            "501–1,000",
+            "11",
+            "3"
+          ],
+          [
+            "1,001–2,000",
+            "10",
+            "1"
+          ],
+          [
+            "more than 2,000",
+            "2",
+            "0"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student’s claim has two parts: the number of systems with excessive fluoride fell in every size category, and only among the largest systems did it reach zero. The table shows decreases in all five rows (46 to 15, 35 to 6, 11 to 3, 10 to 1, and 2 to 0), and the only 2012 value of zero is in the row for systems serving more than 2,000 consumers. Choice B states both parts.",
+      "distractors": {
+        "A": {
+          "recipe": "INACC: a compound with one false clause (near miss on the 1,001–2,000 row)",
+          "why_wrong": "The first part is accurate, but one system serving 1,001–2,000 consumers still had excessive fluoride in 2012, so it is not true that both categories above 1,000 consumers had none."
+        },
+        "C": {
+          "recipe": "PART: accurate, covers only the first half of the claim",
+          "why_wrong": "This is accurate, but it says nothing about which category no longer had any systems with excessive fluoride, the second part of the student’s claim."
+        },
+        "D": {
+          "recipe": "PART: accurate, covers only the second half and only one row",
+          "why_wrong": "This is accurate for the largest systems, but it shows neither that every other category also declined nor that the largest systems were the only ones to reach zero."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.20",
+        "3.23"
+      ],
+      "word_count": 106,
+      "sources": [
+        {
+          "what": "Indermitte E, Saava A, Karro E 2014, Int J Environ Res Public Health 11(3): 3132-3142, Reducing exposure to high fluoride drinking water in Estonia, a countrywide study: fluoride naturally occurring in Estonian groundwater, public water supplies as high as 7 mg/L; since 2004 suppliers worked to reduce fluoride; exposure to excessive (over 1.5 mg/L) fluoride followed 2004-2012; main methods reverse osmosis and new drilled wells; bigger PWS more effective than small PWS. Table 1, PWS size by number of consumers, number of PWS 2004 / 2012: up to 200 46/15; 201-500 35/6; 501-1,000 11/3; 1,001-2,000 10/1; more than 2,000 2/0",
+          "url": "https://doi.org/10.3390/ijerph110303132"
+        }
+      ],
+      "notes": "Band 7 (plan). Public health and environmental science. The 3.24 move (every category plus one further condition): the key needs a check of all five rows and of the 2012 column for zeros. A is the near-miss compound (1,001-2,000 still has 1 system); C and D are accurate but each covers one half. The conclusion is the student's reading of the table; the paper itself says larger suppliers were more effective, which the passage does not overstate. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [
+          "table checked against the paper's Table 1 (PWS by size, 2004 and 2012) and the abstract (7 mg/L, since 2004, 1.5 mg/L, reverse osmosis and new wells)"
+        ],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "'Every category plus only one zero' (the 3.24 move): all five rows and the 2012 column must be checked; A is a near-miss compound failing only on the 1,001-2,000 row; C and D accurate halves."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P67_criterion.hard.w8b2_10",
+      "template": "Q1_P67_criterion",
+      "subtype": "Data completion: an index defined in the passage must be applied to the table, then combined with a weight criterion",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Jacobs’ index is a measure of prey preference that compares how frequently a predator kills a species with how abundant that species is: positive values indicate that the predator kills the species more often than its abundance would predict, and negative values indicate that it kills the species less often. Using published observations from four research sites in Tanzania and Uganda, ecologists Cassandra K. Bugir, Thomas M. Butynski, and Matt W. Hayward calculated the index for animals hunted by chimpanzees and found that chimpanzees generally prefer prey weighing approximately 7.6 kilograms or less. A low body weight alone, however, did not make an animal preferred prey: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "the ashy red colobus monkey, which at 7.6 kilograms is lighter than every other animal in the table except the red-tailed monkey, had a positive index value, indicating that chimpanzees killed it more often than its abundance would predict.",
+        "the blue duiker, which weighs slightly less than the ashy red colobus monkey, had a negative index value, indicating that chimpanzees killed it less often than its abundance at the study sites would predict.",
+        "the red-tailed monkey, which at 3.6 kilograms is the lightest animal in the table, had a negative index value, indicating that chimpanzees killed it less often than its abundance would predict.",
+        "the guereza colobus monkey, which at 12.1 kilograms weighs more than 7.6 kilograms, had a positive index value, indicating that chimpanzees killed it more often than its abundance would predict."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Body Weight and Jacobs’ Index for Five Animals Hunted by Chimpanzees",
+        "columns": [
+          "Prey animal",
+          "Average body weight (kilograms)",
+          "Jacobs’ index"
+        ],
+        "rows": [
+          [
+            "ashy red colobus monkey",
+            "7.6",
+            "0.59"
+          ],
+          [
+            "guereza colobus monkey",
+            "12.1",
+            "0.23"
+          ],
+          [
+            "blue duiker",
+            "8.9",
+            "−0.49"
+          ],
+          [
+            "red-tailed monkey",
+            "3.6",
+            "−0.55"
+          ],
+          [
+            "olive baboon",
+            "24.4",
+            "−0.68"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "By the text’s definition, a negative index value means chimpanzees killed an animal less often than its abundance would predict. The statement needs a light animal with such a value. The red-tailed monkey weighs only 3.6 kilograms, less than any other animal in the table and well under 7.6 kilograms, yet its index is −0.55. Choice C reports this, showing that being light did not by itself make an animal preferred prey.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, but a light animal that was preferred (fits the general finding, not the exception)",
+          "why_wrong": "This reading is accurate, but it describes a light animal that chimpanzees did prefer, which fits the general finding; the statement calls for a light animal that was not preferred, showing that low weight alone was not enough."
+        },
+        "B": {
+          "recipe": "INACC: a compound with one false clause (the weight comparison)",
+          "why_wrong": "The blue duiker’s index is negative, but at 8.9 kilograms it weighs more than the ashy red colobus monkey (7.6 kilograms), not less, so it is not an example of a light animal that chimpanzees avoided."
+        },
+        "D": {
+          "recipe": "IRREL: accurate, but about a heavy animal that was preferred",
+          "why_wrong": "This reading is accurate, but it shows that a heavier animal could still be preferred; the statement calls for a light animal that was not preferred."
+        }
+      },
+      "models": [
+        "3.27",
+        "3.22",
+        "3.20",
+        "2.8"
+      ],
+      "word_count": 107,
+      "sources": [
+        {
+          "what": "Bugir CK, Butynski TM, Hayward MW 2021, Ecology and Evolution 11(12): 7138-7146, Prey preferences of the chimpanzee (Pan troglodytes): Jacobs' index calculated for each prey species killed at two sites in Uganda and two in Tanzania (negative values avoided, positive preferred, comparing kills with abundance); chimpanzees prefer prey with a body weight of 7.6 ± 0.4 kg or less. Table 2 body weight (kg) and D: ashy red colobus 7.6, 0.59; guereza 12.1, 0.23; blue duiker 8.9, −0.49; red-tailed monkey 3.6, −0.55; olive baboon 24.4, −0.68",
+          "url": "https://doi.org/10.1002/ece3.7633"
+        }
+      ],
+      "notes": "Band 7 (plan). Life science (primate ecology). The relation in the passage (sign of the index means preferred or avoided) must be applied to the display, then joined with the weight criterion: filter for light animals, read the sign, apply the definition. Reviewer change: A is now an accurate reading of a light, preferred animal (IRREL) instead of a self-contradictory WDIR reading that the passage's definition alone ruled out; B has an accurate index reading but a false weight clause; D is accurate but concerns a heavy preferred animal (it shows weight is not necessary, not that it is insufficient). The table gives the paper's mean D values without their standard errors. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [
+          "table checked against Table 2 (weights and mean D); hardened A: it read the index the wrong way and so was ruled out by the passage's definition alone; now an accurate reading of a light, preferred animal (ashy red colobus, lighter than all but the red-tailed monkey), a trap that fits the general finding rather than the exception"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "After the A fix: the passage's index definition must be applied and joined to a weight criterion; two accurate distractors (A light and preferred, D heavy and preferred, the latter a strong 'not necessary vs not sufficient' trap) and one INACC; compound options of 25 to 40 words."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.hard.w8b2_11",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: maximum after a filter on a categorical column (fastest record among paddle steamers only)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In April 1838, the steamships Sirius and Great Western completed transatlantic voyages to New York a day apart, inaugurating a decades-long rivalry among shipping companies: the competition for the fastest average speed on a westbound Atlantic crossing, a distinction later known as the Blue Riband. For more than thirty years, every record holder was propelled by paddle wheels, but in 1872 the record passed to a ship driven by a screw propeller, and paddle steamers never regained it. Of the record crossings shown in the table, the fastest made by a paddle steamer was made in ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "1872 by Adriatic of the White Star Line.",
+        "1856 by Persia of the Cunard Line.",
+        "1875 by City of Berlin of the Inman Line.",
+        "1863 by Scotia of the Cunard Line."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Selected Westbound Atlantic Crossing Records",
+        "columns": [
+          "Ship",
+          "Year of record",
+          "Shipping line",
+          "Means of propulsion",
+          "Average speed (knots)"
+        ],
+        "rows": [
+          [
+            "Persia",
+            "1856",
+            "Cunard",
+            "paddle wheels",
+            "13.11"
+          ],
+          [
+            "City of Berlin",
+            "1875",
+            "Inman",
+            "screw propeller",
+            "15.21"
+          ],
+          [
+            "Scotia",
+            "1863",
+            "Cunard",
+            "paddle wheels",
+            "14.46"
+          ],
+          [
+            "Pacific",
+            "1850",
+            "Collins",
+            "paddle wheels",
+            "12.46"
+          ],
+          [
+            "Adriatic",
+            "1872",
+            "White Star",
+            "screw propeller",
+            "14.53"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement asks for the fastest crossing made by a paddle steamer, so only the rows whose means of propulsion is “paddle wheels” count: Persia (13.11 knots), Scotia (14.46 knots), and Pacific (12.46 knots). Of these, Scotia’s crossing is the fastest, and the table gives its year as 1863 and its line as Cunard, so Choice D completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong filter: the screw-driven ship just faster than the fastest paddle steamer",
+          "why_wrong": "Adriatic’s 14.53 knots is faster than any paddle steamer in the table, but the table lists Adriatic as driven by a screw propeller, so its crossing is not the one the statement asks about."
+        },
+        "B": {
+          "recipe": "right filter, not the maximum",
+          "why_wrong": "Persia was a paddle steamer, but its 13.11 knots is slower than Scotia’s 14.46 knots, so it did not make the fastest paddle-steamer crossing in the table."
+        },
+        "C": {
+          "recipe": "maximum without the filter",
+          "why_wrong": "City of Berlin made the fastest crossing in the table, 15.21 knots, but the table lists it as driven by a screw propeller, not paddle wheels."
+        }
+      },
+      "models": [
+        "3.44",
+        "1.23",
+        "1.34"
+      ],
+      "word_count": 97,
+      "sources": [
+        {
+          "what": "Blue Riband, westbound record table: Pacific 1850 Collins 12.46 kn; Persia 1856 Cunard 13.11 kn; Scotia 1863 Cunard 14.46 kn; Adriatic 1872 White Star 14.53 kn; City of Berlin 1875 Inman 15.21 kn. History sections: Paddlers (1838-1872), Single screw steamers (1872-1889); Sirius (from Cork) and Great Western reached New York in April 1838, Sirius holding the record for only one day; Persia was Cunard's first iron-hulled paddler; Scotia the last paddle steamer to set a record; Adriatic surpassed Scotia in 1872 and was the first successful screw liner",
+          "url": "https://en.wikipedia.org/wiki/Blue_Riband"
+        }
+      ],
+      "notes": "Band 7 (plan). History of technology. Three operations: filter the rows on the propulsion column, compare the three paddle-steamer speeds, then read that row's year and line. Rows are out of date order so the filter must be applied. A is the screw ship only 0.07 knots faster than the key (the wrong filter, and the year the record passed); C is the overall maximum; B passes the filter but is not the maximum. The passage gives 1872 as the switch year but no speeds, so it cannot supply the key on its own. Adriatic's speed follows the record table (14.53), not the 14.65 in the page's caption. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "speeds, years, lines and propulsion checked against the Wikipedia Blue Riband record table and history text; Adriatic 14.53 kn follows the table (text says 14.65), no effect on the key"
+        ],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Maximum after a categorical filter with rows out of order, as in the band-7 model 3.44 (whose options are equally short); the unfiltered maximum and the screw ship just above the key are both offered. Passage 97 words, slightly under the recipe's 100."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w8b2_12",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part claim (admired for her looks and firmly controlling)",
+      "tier": "medium",
+      "passage": "The Squire of Sandal-Side is an 1886 novel by Amelia E. Barr. The novel is set at Seat-Sandal, an ancient manor house in the English Lake District. Barr portrays Charlotte Sandal, the late mother of the present squire, as a woman who was admired for her appearance and who also exercised firm authority over the household: ______",
+      "stem": "Which quotation from The Squire of Sandal-Side most effectively illustrates the claim?",
+      "options": [
+        "“It is a life-size painting of a beautiful woman, in the queer, scant costume of the regency. She wears a white satin frock and white satin slippers, and carries in her hand a bunch of white roses.”",
+        "“Even after she had been long dead, the old women in the village talked of her beauty and spirit, of the tight hand she kept over every one and every thing pertaining to Sandal.”",
+        "“They had been too young at her death to estimate the bondage in which she had kept her daughter-in-law, who, for her husband’s sake, had been ever patient and reticent.”",
+        "“And in her granddaughter’s lives still she interfered; for she had left in their father’s charge a sum of money, which was to be used solely to give them some pleasure which they could not have without it.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Charlotte Sandal was admired for her appearance, and she exercised firm authority over the household. In Choice B, the village women talk “of her beauty and spirit” and also “of the tight hand she kept over every one and every thing pertaining to Sandal,” so the quotation matches both parts.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: her appearance only",
+          "why_wrong": "This description of her portrait shows that she was beautiful, but it says nothing about her authority over the household."
+        },
+        "C": {
+          "recipe": "half-match: her authority only",
+          "why_wrong": "The “bondage” in which she kept her daughter-in-law shows her firm authority, but the quotation says nothing about her appearance being admired."
+        },
+        "D": {
+          "recipe": "keyword lure: “interfered,” but the act is a kindness",
+          "why_wrong": "Although the word “interfered” suggests control, the quotation describes a gift that pleased her granddaughters after her death; it shows neither admiration for her appearance nor firm authority over the household."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.36",
+        "2.10",
+        "2.13"
+      ],
+      "word_count": 57,
+      "sources": [
+        {
+          "what": "Text of The Squire of Sandal-Side: A Pastoral Romance by Amelia E. Barr (New York: A.D. Porter Co., 1886), chapter I, Seat-Sandal: the manor house between Coniston and Torver; the quoted sentences about Mistress Charlotte, her portrait, the bondage of her daughter-in-law and the money left for her granddaughters ('granddaughter's lives' as printed)",
+          "url": "https://www.gutenberg.org/ebooks/16258"
+        }
+      ],
+      "notes": "Medium. Literature (English novel, Lake District). Two-part claim; A and C each match one half, D is a keyword lure on 'interfered'. Quotations copied exactly from the Gutenberg text (straight quotes converted to curly). Barr and the novel are used by no official item or claim. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "all four quotations copied exactly from Gutenberg #16258 (A.D. Porter 1886); 'granddaughter’s lives' is as printed; Coniston and Torver setting confirmed"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w8b2_13",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a hypothesis about a body part’s function (the key removes the feature and measures the predicted performance)",
+      "tier": "medium",
+      "passage": "Exaggerated body structures such as elk antlers are costly for an animal to develop and to wield, and in water they impose an additional cost: they increase drag. That is probably why such structures are less common in aquatic animals than in terrestrial ones. Biologist Zackary A. Graham was therefore intrigued that the claws of the New River crayfish (Cambarus chasmodactylus) have an unusually wide gap between their two pinching fingers, a feature whose function was unknown. Graham hypothesized that the gap, rather than hindering the crayfish, actually improves its locomotion against flowing currents.",
+      "stem": "Which finding, if true, would most directly support Graham’s hypothesis?",
+      "options": [
+        "Adult male New River crayfish have wider claw gaps, relative to their claw size, than adult females do.",
+        "New River crayfish with wider claw gaps can grip prey more tightly than crayfish with narrower claw gaps can.",
+        "New River crayfish spend more of their time hidden under rocks when the current in a stream is strong than when it is weak.",
+        "Crayfish whose claw gaps had been experimentally covered moved more slowly against a current than did crayfish whose claw gaps were left uncovered."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Graham’s hypothesis is that the claw gap helps the crayfish move against flowing currents. The most direct test is to take the gap away and see whether movement suffers. Choice D reports exactly that: crayfish with their gaps covered moved more slowly against a current than crayfish with natural gaps, so the gap itself aids movement in flowing water.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: a difference between the sexes, not movement",
+          "why_wrong": "A difference in gap size between males and females says nothing about whether the gap helps a crayfish move against a current."
+        },
+        "B": {
+          "recipe": "OFF: a different use of the claw",
+          "why_wrong": "This finding links the gap to holding prey, not to moving through flowing water, so it does not bear on Graham’s hypothesis."
+        },
+        "C": {
+          "recipe": "OFF: behavior in currents with no link to the gap",
+          "why_wrong": "Hiding more in strong currents describes how the crayfish respond to flow, but it involves nothing about the claw gap, so it cannot show that the gap helps them move."
+        }
+      },
+      "models": [
+        "2.21",
+        "2.1",
+        "2.38",
+        "1.1"
+      ],
+      "word_count": 94,
+      "sources": [
+        {
+          "what": "Graham ZA 2021, Biology Letters 17: 20210045, Moving in fast waters: the exaggerated claw gape of the New River crayfish (Cambarus chasmodactylus) aids in locomotor performance: exaggerated traits costly to develop and wield; exaggerated morphologies (elk antlers, peacock trains) less common in aquatic environments, presumably because of selection to reduce drag; tests the hypothesis that the claw gape aids movement against flowing currents, function of the gape previously unknown; males have disproportionately larger gapes; crayfish with the gape blocked were 30% slower than crayfish with a natural gape",
+          "url": "https://doi.org/10.1098/rsbl.2021.0045"
+        }
+      ],
+      "notes": "Medium. Life science (animal form and function). The key is the paper's gape-blocking test worded as a hypothetical. A is the paper's true sexual-dimorphism result, offered as an off-target trap; B and C are on-topic findings about another use of the claw and about behavior in currents. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "checked against the Biology Letters abstract (elk antlers, drag, gape function unknown, gape-blocked crayfish 30% slower)"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w8b2_14",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim in an underlined sentence (a policy changed what bands played, shown by a before-and-after change in repertoire)",
+      "tier": "medium",
+      "passage": "After Guinea won its independence in 1958, President Ahmed Sékou Touré disbanded the country’s private dance orchestras and replaced them with state-supported groups as part of authenticité, a cultural policy that encouraged pride in Guinean traditions. The most popular of the new groups, Bembeya Jazz National, formed in 1961, became known for its modern arrangements of classic Manding songs. <u>The policy shaped not only which bands could perform but also what kind of music they played, steering musicians toward traditional material.</u>",
+      "stem": "Which finding, if true, would most strongly support the claim in the underlined sentence?",
+      "options": [
+        "Bands in a neighboring country that had no comparable cultural policy turned to traditional songs in the 1960s just as often as Guinea’s state-supported bands did over the same years.",
+        "The state-supported bands received their instruments, rehearsal space, and salaries from the government rather than from the owners of dance halls.",
+        "Most musicians who joined state-supported bands had played mainly Cuban and other foreign dance music before independence and took up traditional songs only once the policy began.",
+        "Bembeya Jazz National won first prize at national arts festivals in 1964 and 1965 and was named Guinea’s “National Orchestra” in 1966."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that the policy changed what bands played, pushing them toward traditional material. The clearest support would show musicians playing something else before the policy and traditional songs after it. Choice C reports exactly that change, from mainly foreign dance music before independence to traditional songs once the policy began.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the same shift without the policy",
+          "why_wrong": "If bands without the policy made the same shift, the policy would not explain it, so this finding would weaken the claim."
+        },
+        "B": {
+          "recipe": "OFF: how the bands were supported, not what they played",
+          "why_wrong": "This finding shows that the government paid for the bands, which the passage already implies; it says nothing about whether the policy changed the kind of music they performed."
+        },
+        "D": {
+          "recipe": "OFF: the band’s success",
+          "why_wrong": "Prizes and an official title show that the band was celebrated, but not that the policy steered its musicians toward traditional material."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.16",
+        "2.38",
+        "2.7"
+      ],
+      "word_count": 81,
+      "sources": [
+        {
+          "what": "Bembeya Jazz National, Guinean group formed in 1961: after independence in 1958 and through the cultural policy of authenticité, which encouraged cultural pride, President Ahmed Sékou Touré disbanded all private dance orchestras and replaced them with state-supported groups; Bembeya the most popular; recordings based on traditional folk music fused with Cuban, jazz and Afropop styles; specialized in modern arrangements of Manding classic tunes; won first prize at national arts festivals in 1964 and 1965 and was crowned National Orchestra in 1966",
+          "url": "https://en.wikipedia.org/wiki/Bembeya_Jazz_National"
+        }
+      ],
+      "notes": "Medium. Arts and history (West African popular music). The underlined claim is the passage's own, as in the model 2.4; the key supplies the before-and-after comparison a causal claim about repertoire needs. A is the OPP (the same shift without the policy); B and D are off-target, D a true fact from the source. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "checked against the Wikipedia Bembeya Jazz National page (authenticité, private orchestras disbanded and replaced, formed 1961, Manding arrangements, 1964-65 prizes, National Orchestra 1966)"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w8b2_15",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two comparisons on two columns (lighter than two helmets, larger area than all)",
+      "tier": "medium",
+      "passage": "During World War I, armies began issuing steel helmets to protect soldiers’ heads from artillery fragments: French troops wore the Adrian helmet, German troops the Stahlhelm, and British and American troops the Brodie helmet. A century later, biomedical engineers Joost Op ’t Eynde, Cameron R. Bass, and colleagues at Duke University evaluated these designs and a contemporary US helmet, the Advanced Combat Helmet, against simulated blast waves. Among the properties they recorded, those of the Brodie helmet were distinctive, since it ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "weighed less than either the Stahlhelm or the Advanced Combat Helmet but covered a larger area, seen from above, than any other helmet tested.",
+        "weighed less than any of the other helmets tested and also covered a larger area, seen from above, than any of the other three helmets.",
+        "was thicker than the Stahlhelm but covered a smaller area, seen from above, than the Advanced Combat Helmet.",
+        "weighed more than the Adrian helmet and was thicker than the Advanced Combat Helmet."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Properties of Four Military Helmets",
+        "columns": [
+          "Helmet",
+          "Weight (kilograms)",
+          "Average thickness (millimeters)",
+          "Area covered, seen from above (square centimeters)"
+        ],
+        "rows": [
+          [
+            "Adrian",
+            "0.67",
+            "0.75",
+            "439.9"
+          ],
+          [
+            "Stahlhelm",
+            "1.23",
+            "1.20",
+            "544.5"
+          ],
+          [
+            "Brodie",
+            "0.88",
+            "0.95",
+            "689.2"
+          ],
+          [
+            "Advanced Combat Helmet",
+            "1.51",
+            "8.40",
+            "516.4"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "According to the table, the Brodie helmet weighed 0.88 kilograms, less than the Stahlhelm (1.23) and the Advanced Combat Helmet (1.51), and covered 689.2 square centimeters seen from above, more than any other helmet in the table. Choice A states both comparisons accurately.",
+      "distractors": {
+        "B": {
+          "recipe": "inaccurate: the first comparison is false (the Adrian is lighter)",
+          "why_wrong": "The Brodie helmet did cover the largest area, but at 0.88 kilograms it weighed more than the Adrian helmet (0.67 kilograms), so it was not the lightest."
+        },
+        "C": {
+          "recipe": "reversed: both comparisons false",
+          "why_wrong": "The Brodie helmet (0.95 millimeters) was thinner than the Stahlhelm (1.20 millimeters), and its area (689.2 square centimeters) was larger, not smaller, than that of the Advanced Combat Helmet (516.4)."
+        },
+        "D": {
+          "recipe": "half-true: the second comparison is false",
+          "why_wrong": "The Brodie helmet did weigh more than the Adrian, but at 0.95 millimeters it was far thinner than the Advanced Combat Helmet (8.40 millimeters)."
+        }
+      },
+      "models": [
+        "2.32",
+        "2.27",
+        "2.28",
+        "1.3"
+      ],
+      "word_count": 82,
+      "sources": [
+        {
+          "what": "Op 't Eynde J, Yu AW, Eckersley CP, Bass CR 2020, PLoS ONE 15(2): e0228802, Primary blast wave protection in combat helmet design: a historical comparison between present day and World War I: World War I helmets from the United Kingdom/United States (Brodie), France (Adrian), Germany (Stahlhelm) and the current US Advanced Combat Helmet tested with shock tube blasts; Department of Biomedical Engineering, Duke University. Table 1, weight (kg) / average thickness (mm) / projected area from above (cm2): Adrian M15 0.67 / 0.75 / 439.9; Stahlhelm M1916 1.23 / 1.20 / 544.5; Brodie M1917 0.88 / 0.95 / 689.2; Advanced Combat Helmet 1.51 / 8.40 / 516.4",
+          "url": "https://doi.org/10.1371/journal.pone.0228802"
+        }
+      ],
+      "notes": "Medium. Technology and history. Two comparisons on two columns in each option; the key needs four cell reads. The bare-head row of the paper's table is left out. 'Designed to protect against shell fragments' follows the abstract ('designed primarily for protection against artillery shrapnel'). Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 12,
+        "fixes": [
+          "table checked against the paper's Table 1 (weights, thickness, projected area) and the abstract (Brodie, Adrian, Stahlhelm, ACH; Duke biomedical engineering)"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.medium.w8b2_16",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description: order of peaks across several lines supports a sequence claim",
+      "tier": "medium",
+      "passage": "Much of twentieth-century commercial whaling targeted the rorquals, a family of baleen whales that includes, from largest to smallest, the blue, fin, sei, and minke whales. Whalers generally pursued the larger, more profitable species first. Examining international catch statistics compiled by Robert C. Rocha Jr., Phillip J. Clapham, and Yulia Ivashchenko, a student concludes that as each of these species became depleted, whalers redirected their effort to the next-largest one.",
+      "stem": "Which choice best describes data from the graph that support the student’s conclusion?",
+      "options": [
+        "More fin whales were caught in 1960 than in any other year shown, and the more than 30,000 fin whales caught that year exceeded the catch of any of the other three species.",
+        "In 1980, more minke whales were caught than blue, fin, and sei whales combined.",
+        "Among the years shown, catches of blue whales were highest in 1930, catches of fin whales in 1960, catches of sei whales in 1970, and catches of minke whales in 1980.",
+        "Catches of blue whales fell in every interval shown, from about 30,700 in 1930 to none in 1980."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Number of Whales Caught Worldwide in Selected Years, by Species",
+        "x_axis": "Year",
+        "y_axis": "Whales caught",
+        "description": "Four lines, blue, fin, sei and minke whales, at the years 1930, 1940, 1950, 1960, 1970 and 1980; the vertical axis runs from 0 to 35,000 in steps of 5,000. Blue whales: about 30,700 in 1930, 5,000 in 1940, 7,200 in 1950, 1,800 in 1960, 900 in 1970 and 0 in 1980. Fin whales: about 12,900 in 1930, 9,000 in 1940, 22,200 in 1950, 30,200 in 1960, 5,300 in 1970 and 500 in 1980. Sei whales: about 900 in 1930, 600 in 1940, 1,600 in 1950, 7,700 in 1960, 13,400 in 1970 and 100 in 1980. Minke whales: about 100 in 1930, 700 in 1940, 2,300 in 1950, 4,000 in 1960, 4,700 in 1970 and 10,700 in 1980. Among the years shown, blue whale catches peak in 1930, fin in 1960, sei in 1970 and minke in 1980.",
+        "data": [
+          {
+            "series": "blue whales",
+            "points": [
+              [
+                "1930",
+                30727
+              ],
+              [
+                "1940",
+                5028
+              ],
+              [
+                "1950",
+                7180
+              ],
+              [
+                "1960",
+                1829
+              ],
+              [
+                "1970",
+                855
+              ],
+              [
+                "1980",
+                0
+              ]
+            ]
+          },
+          {
+            "series": "fin whales",
+            "points": [
+              [
+                "1930",
+                12900
+              ],
+              [
+                "1940",
+                9035
+              ],
+              [
+                "1950",
+                22152
+              ],
+              [
+                "1960",
+                30245
+              ],
+              [
+                "1970",
+                5261
+              ],
+              [
+                "1980",
+                459
+              ]
+            ]
+          },
+          {
+            "series": "sei whales",
+            "points": [
+              [
+                "1930",
+                929
+              ],
+              [
+                "1940",
+                571
+              ],
+              [
+                "1950",
+                1577
+              ],
+              [
+                "1960",
+                7703
+              ],
+              [
+                "1970",
+                13397
+              ],
+              [
+                "1980",
+                103
+              ]
+            ]
+          },
+          {
+            "series": "minke whales",
+            "points": [
+              [
+                "1930",
+                60
+              ],
+              [
+                "1940",
+                727
+              ],
+              [
+                "1950",
+                2275
+              ],
+              [
+                "1960",
+                3994
+              ],
+              [
+                "1970",
+                4727
+              ],
+              [
+                "1980",
+                10699
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The student’s conclusion is that whalers moved from the largest species to the next-largest as each became depleted. If so, catches of each species should peak later than those of the species just larger than it. The graph shows exactly that order: blue whale catches peak in 1930, fin whale catches in 1960, sei whale catches in 1970, and minke whale catches in 1980, which is the order of the species from largest to smallest given in the text. Choice C reports this sequence.",
+      "distractors": {
+        "A": {
+          "recipe": "PART: accurate, one species only",
+          "why_wrong": "This is accurate, but it describes the peak for a single species and cannot show that whalers moved from one species to the next as each became depleted."
+        },
+        "B": {
+          "recipe": "PART: accurate, a single year",
+          "why_wrong": "This is accurate for 1980, but one year cannot show the sequence of shifts from larger to smaller species over time."
+        },
+        "D": {
+          "recipe": "INACC: misses the 1940-1950 rise",
+          "why_wrong": "Blue whale catches rose from about 5,000 in 1940 to about 7,200 in 1950, so they did not fall in every interval; in any case, this statement concerns only one species."
+        }
+      },
+      "models": [
+        "2.12",
+        "2.22",
+        "2.2"
+      ],
+      "word_count": 70,
+      "sources": [
+        {
+          "what": "Number of whales caught annually by species, World, from Rocha, Clapham and Ivashchenko (2014) and the International Whaling Commission, as compiled by Our World in Data: blue 1930 30,727, 1940 5,028, 1950 7,180, 1960 1,829, 1970 855, 1980 0; fin 12,900, 9,035, 22,152, 30,245, 5,261, 459; sei 929, 571, 1,577, 7,703, 13,397, 103; minke 60, 727, 2,275, 3,994, 4,727, 10,699",
+          "url": "https://ourworldindata.org/grapher/whale-catch"
+        },
+        {
+          "what": "Sei whale: third-largest rorqual after the blue and fin whales; once stocks of more profitable right, blue, fin and humpback whales became depleted, sei whales were hunted in earnest, particularly 1950-1980. Rorqual: the blue whale is the largest, then the fin whale; the northern minke whale is the smallest of the group",
+          "url": "https://en.wikipedia.org/wiki/Sei_whale"
+        }
+      ],
+      "notes": "Medium. Life science and history (whaling). The size order (blue, fin, sei, minke) and the preference for large whales are background the conclusion rests on; the conclusion itself is the student's. A and B are accurate but partial (one species, one year); D misreads the blue whale line. Peaks are among the six years shown, which the key states. Authors' names as given by Crossref for Rocha, Clapham, Ivashchenko, Marine Fisheries Review 76(4), 'Emptying the Oceans' (doi 10.7755/mfr.76.4.3). Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 24,
+        "fixes": [
+          "all 24 plotted values checked against the OWID whale-catch CSV (World rows); passage softened from 'concentrated on the rorquals' to 'Much of ... targeted the rorquals' because the same data show sperm whales were the most caught species in 1970"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.medium.w8b2_17",
+      "template": "Q2_P5_control",
+      "subtype": "Data description: treatments vs control in a grouped bar graph (cold vs warm storage against fresh pollen, two years)",
+      "tier": "medium",
+      "passage": "Date palm growers pollinate female trees artificially, so the quality of the pollen they apply largely determines how much fruit a tree will set. At a research center in Degache, Tunisia, Karim Kadri and colleagues stored date palm pollen for twelve months at 28°C, 4°C, or −30°C and then used it, along with freshly collected pollen, to pollinate trees of the Deglet Nour variety in two consecutive years. The researchers concluded that cold storage preserves much of the pollen’s effectiveness, whereas storage at a warm temperature largely destroys it.",
+      "stem": "Which choice best describes data from the graph that support the researchers’ conclusion?",
+      "options": [
+        "In both years, fresh pollen produced a fruit set of nearly 90%, which was higher than the fruit set produced by any of the pollen that had been stored for twelve months.",
+        "Pollen stored at −30°C produced a slightly higher fruit set in 2019 than it did in 2018, rising from about 66% to about 69%.",
+        "In both years, pollen stored at 4°C produced a higher fruit set than pollen stored at −30°C did.",
+        "In both years, pollen stored at 4°C or −30°C produced a fruit set of more than 60%, whereas pollen stored at 28°C produced a fruit set of less than 25%."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": {
+        "kind": "bar graph",
+        "title": "Fruit Set of Deglet Nour Date Palms Pollinated with Fresh or Stored Pollen",
+        "x_axis": "Pollen used",
+        "y_axis": "Fruit set (%)",
+        "description": "Grouped bar graph with four categories of pollen on the horizontal axis (fresh pollen; pollen stored at −30°C; pollen stored at 4°C; pollen stored at 28°C), each with two bars, 2018 and 2019. The vertical axis shows fruit set from 0 to 100 percent in steps of 10. Fresh pollen: about 90 in 2018 and about 90 in 2019. Stored at −30°C: about 66 in 2018 and about 69 in 2019. Stored at 4°C: about 63 in 2018 and about 63 in 2019. Stored at 28°C: about 22 in 2018 and about 18 in 2019.",
+        "data": [
+          {
+            "series": "2018",
+            "points": [
+              [
+                "fresh pollen",
+                89.8
+              ],
+              [
+                "stored at −30°C",
+                66.0
+              ],
+              [
+                "stored at 4°C",
+                62.7
+              ],
+              [
+                "stored at 28°C",
+                22.5
+              ]
+            ]
+          },
+          {
+            "series": "2019",
+            "points": [
+              [
+                "fresh pollen",
+                89.5
+              ],
+              [
+                "stored at −30°C",
+                69.0
+              ],
+              [
+                "stored at 4°C",
+                63.4
+              ],
+              [
+                "stored at 28°C",
+                18.2
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The conclusion contrasts cold storage, which preserves much of the pollen’s effectiveness, with warm storage, which largely destroys it. The graph shows that in both 2018 and 2019, pollen stored at 4°C or −30°C produced fruit set above 60%, while pollen stored at 28°C produced fruit set of only about 22% and 18%. Choice D reports this contrast.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, but compares storage with fresh pollen rather than cold with warm storage",
+          "why_wrong": "This is accurate, but it shows only that every kind of stored pollen did worse than fresh pollen; it does not compare cold storage with warm storage, which is the point of the conclusion."
+        },
+        "B": {
+          "recipe": "IRREL: accurate, wrong comparison axis (years)",
+          "why_wrong": "This is accurate, but it compares the two years for one storage temperature instead of comparing cold and warm storage."
+        },
+        "C": {
+          "recipe": "INACC: the two cold conditions reversed",
+          "why_wrong": "According to the graph, pollen stored at −30°C produced a slightly higher fruit set than pollen stored at 4°C in both years, so this statement is false."
+        }
+      },
+      "models": [
+        "2.25",
+        "2.3",
+        "1.22",
+        "1.28"
+      ],
+      "word_count": 89,
+      "sources": [
+        {
+          "what": "Kadri K, Elsafy M, Makhlouf S, Awad MA 2022, Saudi Journal of Biological Sciences 29(2): 1050-1058, Effect of pollination time, the hour of daytime, pollen storage temperature and duration on pollen viability, germinability, and fruit set of date palm cv Deglet Nour: artificial pollination with viable pollen crucial; Laboratory of biotechnology and oasis genetic resources, Regional Center of Research in the Agricultural Oasis of Degache, Tunisia; pollen stored at 28, 4 and −30 °C. Table 3 (storage for 12 months), fruit set % 2018 / 2019: fresh 89.80 / 89.53; 28 °C 22.46 / 18.16; 4 °C 62.66 / 63.38; −30 °C 66.04 / 68.97",
+          "url": "https://doi.org/10.1016/j.sjbs.2021.09.062"
+        }
+      ],
+      "notes": "Medium. Agricultural science. Values from the paper's Table 3, rounded to one decimal; the abstract gives different rounded figures (85, 75, 65, 45%), so the table is used. Fresh pollen is the control; the key compares the two cold treatments with the warm one in both years. A and B are accurate but compare the wrong groups or years; C reverses the two cold conditions. 'Pollinate artificially' follows the paper's 'artificial pollination'. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [
+          "Table 3 values (12-month storage, 2018 and 2019) checked against the PMC full text; the abstract's rounded field figures (85, 75, 65, 45%) are never stated in the item, so passage, graph and options all follow the one stated source (Table 3); site (Degache) and years confirmed in Methods"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.medium.w8b2_18",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a historian supports a two-part claim about an art club (modernist method joined to Chinese identity)",
+      "tier": "medium",
+      "passage": "In 1921, at the age of fifteen, Yun Gee emigrated from China to join his father in San Francisco, where he later studied painting at the California School of Fine Arts. In 1926 he founded the Chinese Revolutionary Artists’ Club, which offered instruction in advanced painting techniques and theory and whose initial members were all young Chinese immigrant men. A student writing about Gee’s early career claims that the club sought to combine the methods of modernist painting with a distinctly Chinese identity.",
+      "stem": "Which quotation from a work by a historian would be the most effective evidence for the student to include in support of this claim?",
+      "options": [
+        "“Working in a small studio in Chinatown that supplied many of their subjects, the club’s members practiced modernist oil painting, aiming, as Gee’s teacher Otis Oldfield put it, at work ‘that is essentially Chinese.’”",
+        "“Gee’s own early paintings explored the tension between warm and cool colors, an interest he developed while studying with Otis Oldfield, whose work was inspired by Cézanne.”",
+        "“Although Gee was close to the Nationalist party, the Kuomintang, he probably thought of the club as a potential ally of the Communist Party, which he never joined.”",
+        "“The club lasted into the following decade, dissolving sometime in the 1930s, well after Gee himself had left San Francisco in 1927 to live and exhibit in Paris.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The student’s claim has two parts: the club practiced modernist painting, and it tied that painting to a Chinese identity. Choice A supports both: the members “practiced modernist oil painting” and aimed at work “that is essentially Chinese,” drawing many of their subjects from their Chinatown studio.",
+      "distractors": {
+        "B": {
+          "recipe": "half-match: modernist method only, and Gee rather than the club",
+          "why_wrong": "This quotation concerns the modernist influences on Gee’s own painting; it says nothing about the club or about a Chinese identity in its members’ work."
+        },
+        "C": {
+          "recipe": "keyword lure: the club’s politics (“Revolutionary”), not its art",
+          "why_wrong": "This quotation describes how Gee may have viewed the club’s political position, not how its members combined modernist methods with a Chinese identity."
+        },
+        "D": {
+          "recipe": "OFF: the club’s history, not its aims",
+          "why_wrong": "When the club ended and where Gee went are facts about the club’s history; they do not show what the club tried to do in its painting."
+        }
+      },
+      "models": [
+        "2.23",
+        "2.29",
+        "1.19"
+      ],
+      "word_count": 83,
+      "sources": [
+        {
+          "what": "Yun Gee (1906-1963): crossed to San Francisco in 1921 at 15 to join his father; studied at the California School of Fine Arts with Otis Oldfield; in 1926 founded the Chinese Revolutionary Artists' Club, which taught advanced painting techniques and theory, initial members all young Chinese immigrant men, small studio in Chinatown that provided much of their subjects; Oldfield: the club focused on doing [modernist oil] work that is essentially Chinese; Anthony W. Lee: Gee close to the Kuomintang but probably saw the club as a potential ally of the CP, never joined the CP; club dissolved sometime in the 1930s; Gee moved to Paris in 1927; Oldfield's Cézanne-inspired paintings influenced Gee, whose work explored the tension between warm and cool colors",
+          "url": "https://en.wikipedia.org/wiki/Yun_Gee"
+        }
+      ],
+      "notes": "Medium. Arts (Chinese American modernism). Every fact inside the invented historian quotations is on the cited page (studio in Chinatown supplying subjects; Oldfield's phrase; warm and cool colors under Oldfield's Cézanne-inspired influence; Kuomintang and Communist Party; dissolution in the 1930s after Gee's 1927 move to Paris). The key quotes Oldfield's phrase as the page gives it, without the page's bracketed gloss. B is the half-match (method only), C the keyword lure on “Revolutionary,” D off-target. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "quotations checked clause by clause against the Wikipedia page: D said the club 'did not long outlast the decade', but the page says only that it dissolved sometime in the 1930s; rewritten ('lasted into the following decade, dissolving sometime in the 1930s', Gee's 1927 move to Paris named); A, B, C supported"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w8b2_19",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: read one cell of a table (value-only options)",
+      "tier": "easy",
+      "passage": "Feral swine, among the most destructive invasive animals in the world, turn over soil as they root for food and often dig deeper than 20 centimeters. Over six years, Richard M. Engeman of the US National Wildlife Research Center and colleagues inspected 293 archaeological sites on Eglin Air Force Base in Florida, all eligible for the US National Register of Historic Places, and recorded which sites showed signs of swine disturbance. Among the sites with both prehistoric and historic components, the number that showed swine disturbance was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "33.",
+        "39.",
+        "50.",
+        "82."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Feral Swine Disturbance at Archaeological Sites on Eglin Air Force Base, by Age Category",
+        "columns": [
+          "Age category of site",
+          "Number of sites inspected",
+          "Number of sites with swine disturbance",
+          "Number of sites with artifacts within 10 centimeters of the surface"
+        ],
+        "rows": [
+          [
+            "prehistoric",
+            "104",
+            "39",
+            "78"
+          ],
+          [
+            "historic",
+            "103",
+            "50",
+            "87"
+          ],
+          [
+            "both prehistoric and historic",
+            "86",
+            "33",
+            "82"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement asks how many sites with both prehistoric and historic components showed swine disturbance. In the table’s row for those sites, the column for swine disturbance shows 33, so Choice A completes the statement.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong row: prehistoric sites",
+          "why_wrong": "39 is the number of prehistoric sites with swine disturbance, not the number of sites with both components."
+        },
+        "C": {
+          "recipe": "wrong row: historic sites",
+          "why_wrong": "50 is the number of historic sites with swine disturbance, not the number of sites with both components."
+        },
+        "D": {
+          "recipe": "wrong column: artifacts near the surface",
+          "why_wrong": "82 is the number of sites with both components that had artifacts within 10 centimeters of the surface, not the number with swine disturbance."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.12",
+        "1.40"
+      ],
+      "word_count": 88,
+      "sources": [
+        {
+          "what": "Engeman RM, Meyer JS, Allen JB 2017, Scientific Reports 7: 40287, Prevalence of feral swine disturbance at important archaeological sites over a large landscape in Florida: over 6 years, 293 significant archaeological sites inspected; feral swine rooting commonly exceeds 20 cm in depth; Richard M. Engeman, USDA National Wildlife Research Center. Table 1 (sites eligible for the US National Register of Historic Places on Eglin Air Force Base), observed / with swine disturbance / artifacts at 10 cm or less: prehistoric 104 / 39 / 78; historic 103 / 50 / 87; both components 86 / 33 / 82",
+          "url": "https://doi.org/10.1038/srep40287"
+        }
+      ],
+      "notes": "Easy. Archaeology and wildlife management. One-cell lookup with value-only options: two wrong rows and one wrong column (as in 1.30). Percentages and the 20-centimeter column of the paper's table are left out; the totals row is dropped. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "table checked against the paper's Table 1 (104/39/78, 103/50/87, 86/33/82) and the abstract (293 sites, six years, rooting over 20 cm)"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w8b2_20",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a comparative hypothesis (which kind of report better matches observed behavior)",
+      "tier": "easy",
+      "passage": "Surveys often overestimate how frequently people attend religious services, probably because attending is seen as admirable and respondents want to appear in a good light. In a rural village on the island of Vanua Levu in Fiji, John H. Shaver of the University of Otago and colleagues recorded who actually attended 48 church services over eight months. They hypothesized that villagers’ judgments of how often their neighbors attended would reflect actual attendance more accurately than people’s reports about themselves would.",
+      "stem": "Which finding, if true, would most directly support Shaver and colleagues’ hypothesis?",
+      "options": [
+        "Nearly all of the villagers reported that they attended church services at least once a week during the study.",
+        "More people attended church services on holidays than on ordinary weeks during the eight months of the study.",
+        "Villagers who said they attended church often also described themselves as very religious.",
+        "Villagers’ estimates of their neighbors’ attendance were closer to the observed attendance than people’s estimates of their own attendance were."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The hypothesis compares two kinds of reports against actual attendance: neighbors’ judgments should match it better than self-reports. Choice D shows exactly that: villagers’ estimates of their neighbors’ attendance were closer to the attendance the researchers observed than people’s estimates of their own attendance were.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: self-reports alone, with no comparison",
+          "why_wrong": "This finding describes only what people said about themselves; it does not compare self-reports or neighbors’ judgments with observed attendance."
+        },
+        "B": {
+          "recipe": "OFF: when attendance was high, not which report is accurate",
+          "why_wrong": "Differences in attendance from one week to another say nothing about whether neighbors’ judgments or self-reports better match what was observed."
+        },
+        "C": {
+          "recipe": "OFF: two kinds of self-report agree with each other",
+          "why_wrong": "This links two of people’s own reports to each other; it does not compare either one with observed attendance or with neighbors’ judgments."
+        }
+      },
+      "models": [
+        "1.29",
+        "1.1",
+        "1.35",
+        "1.45"
+      ],
+      "word_count": 80,
+      "sources": [
+        {
+          "what": "Shaver JH, White TAJ, Vakaoti P, Lang M 2021, PLoS ONE 16(10): e0257160, A comparison of self-report, systematic observation and third-party judgments of church attendance in a rural Fijian village: social desirability reporting leads to overestimates of church attendance; over eight months of observational data (48 services) compared with self-report in a rural village on Vanua Levu; self-report does not reliably predict observed attendance; third-party judgments by fellow villagers are more reliably associated with observed attendance than self-report; John H. Shaver, Religion Programme, University of Otago",
+          "url": "https://doi.org/10.1371/journal.pone.0257160"
+        }
+      ],
+      "notes": "Easy. Social science (anthropology of religion). The passage frames the paper's finding as the researchers' hypothesis, which the study supported; the key is that finding worded as a hypothetical. All three wrong options are off-target (one report alone, timing, two self-reports compared). Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "checked against the PLOS ONE abstract and Methods (Vanua Levu, 48 services over eight months, third-party judgments closer than self-report, Otago)"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w8b2_21",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: the maximum in a single-series bar graph (factorial options)",
+      "tier": "easy",
+      "passage": "Nuclear power plants generate electricity without burning coal, oil, or natural gas, and several European countries rely on them for a large part of their electricity supply. Data compiled by the energy research group Ember show how large that part was in 2019 for five countries. Among these countries, Slovakia generated ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the statement?",
+      "options": [
+        "a smaller share of its electricity from nuclear power than Hungary did but a larger share than Bulgaria did.",
+        "a larger share of its electricity from nuclear power than any of the other four countries did.",
+        "a smaller share of its electricity from nuclear power than any of the other four countries did.",
+        "a larger share of its electricity from nuclear power than Hungary did but a smaller share than Bulgaria did."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": {
+        "kind": "bar graph",
+        "title": "Share of Electricity Generated from Nuclear Power in Five European Countries, 2019",
+        "x_axis": "Country",
+        "y_axis": "Share of electricity from nuclear power (%)",
+        "description": "Five bars; the vertical axis runs from 0 to 60 percent in steps of 10. Slovakia about 54 percent; Hungary about 48 percent; Bulgaria about 38 percent; Slovenia about 37 percent; Czechia about 35 percent.",
+        "data": [
+          {
+            "series": "2019",
+            "points": [
+              [
+                "Slovakia",
+                54.2
+              ],
+              [
+                "Hungary",
+                47.5
+              ],
+              [
+                "Bulgaria",
+                37.9
+              ],
+              [
+                "Slovenia",
+                36.6
+              ],
+              [
+                "Czechia",
+                35.3
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "According to the graph, Slovakia generated about 54% of its electricity from nuclear power in 2019, more than Hungary (about 48%), Bulgaria (about 38%), Slovenia (about 37%), or Czechia (about 35%). Choice B completes the statement accurately.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong rank: Hungary's position",
+          "why_wrong": "Slovakia’s share (about 54%) was larger than Hungary’s (about 48%), not smaller."
+        },
+        "C": {
+          "recipe": "reversed extreme",
+          "why_wrong": "Slovakia’s bar is the tallest in the graph, so its share was the largest, not the smallest."
+        },
+        "D": {
+          "recipe": "wrong rank: Bulgaria's position",
+          "why_wrong": "Slovakia’s share (about 54%) was larger than Bulgaria’s (about 38%), not smaller."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.21",
+        "1.23"
+      ],
+      "word_count": 52,
+      "sources": [
+        {
+          "what": "Share of electricity production from nuclear, 2019 (Ember and other sources, compiled by Our World in Data): Slovakia 54.17%, Hungary 47.52%, Bulgaria 37.88%, Slovenia 36.63%, Czechia 35.29%",
+          "url": "https://ourworldindata.org/grapher/share-electricity-nuclear"
+        }
+      ],
+      "notes": "Easy. Technology and energy. A single-series maximum with the factorial option set of 1.9 (larger than all, smaller than all, and two mixed rankings). Values rounded to one decimal. Ember is the energy think tank OWID cites for these data. Finland, which appears in the live Sweden-Finland item w4b6_21, is not used; the indicator (nuclear share of electricity) is shared with that item but the countries and the template differ. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "all five values checked against the OWID share-electricity-nuclear CSV for 2019; same indicator as w4b6_21 (Sweden vs Finland mix, a different template, countries and year), judged not a duplicate"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w8b2_22",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a historian supports a claim about the sources of an artist’s work",
+      "tier": "easy",
+      "passage": "Helen Kalvak (1901–1984), a Copper Inuk artist, lived a traditional life on Victoria Island in the Canadian Arctic for most of her years. After moving to the settlement of Holman (now Ulukhaktok) in 1960, she began making drawings for a newly founded cooperative, and from 1965 her drawings were turned into prints sold around the world. A student writing about Kalvak claims that her artwork drew on the spiritual traditions she had learned before converting to Christianity.",
+      "stem": "Which quotation from a work by an art historian would be the most effective evidence for the student to include in support of this claim?",
+      "options": [
+        "“By 1978, when Parkinson’s disease had left her unable to use her hands, Kalvak had produced an estimated 2,000 drawings.”",
+        "“In 1979, Canada Post used one of Kalvak’s works, The Dance, for its 17-cent postage stamp.”",
+        "“Although Kalvak became a Christian, her drawings continued to reflect traditional Inuit religion and the stories she had learned as a child.”",
+        "“Kalvak’s drawings for the cooperative showed the way people used to dress and live, and she also made drawings for sealskin tapestries and designs for clothing such as kamiks, parkas, and mitts.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The student claims that Kalvak’s artwork drew on the spiritual traditions she learned before becoming a Christian. Choice C states that, although she became a Christian, her drawings “continued to reflect traditional Inuit religion” and the stories she had learned as a child.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: how much she produced",
+          "why_wrong": "This quotation tells how many drawings Kalvak made, not what traditions her drawings drew on."
+        },
+        "B": {
+          "recipe": "OFF: recognition of her work",
+          "why_wrong": "This quotation shows that Kalvak’s work was honored, but it says nothing about the spiritual traditions behind it."
+        },
+        "D": {
+          "recipe": "half-match: traditional life, but not spiritual traditions",
+          "why_wrong": "This quotation links her drawings to traditional Inuit dress and daily life, but not to the spiritual traditions the student’s claim is about."
+        }
+      },
+      "models": [
+        "1.19",
+        "1.15",
+        "1.26",
+        "1.32"
+      ],
+      "word_count": 77,
+      "sources": [
+        {
+          "what": "Helen Kalvak (1901-1984), Copper Inuk graphic artist from Ulukhaktok (formerly Holman): born on Victoria Island, lived a traditional Inuit lifestyle for most of her life; her father Halukhit taught her to be an angatkuq (spiritual healer); although she later converted to Christianity, she continued to reflect her traditional Inuit religion in her artwork, along with the stories she had learned as a child; moved to Holman in 1960; helped set up the Holman Eskimo Co-op in 1961 and began her artwork; from 1965 her artwork was turned into prints sold throughout the world; an estimated 2,000 drawings by 1978, when Parkinson's disease left her unable to use her hands; Canada Post used The Dance for the 17-cent stamp the following year (1979); her daughter Elsie Nilgak: drawings showed the way people used to dress and live, designs for sealskin tapestries, kamiks, parkas, mitts",
+          "url": "https://en.wikipedia.org/wiki/Helen_Kalvak"
+        }
+      ],
+      "notes": "Easy. Arts (Inuit printmaking). Every fact inside the invented historian quotations is on the cited page, including the daughter's account of the drawings and designs. One wrong option is a half-match (traditional daily life, not spirituality); two are off-target (output, recognition). Replaces a Rail Band draft that twinned the Bembeya Jazz item in this batch. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "quotations checked clause by clause against the Wikipedia page: C added that the childhood stories came 'from her father' (the page does not say so) and D added 'in their camps' (not on the page); both removed, D now follows the daughter's account (drawings for sealskin tapestries, designs for kamiks, parkas and mitts)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.easy.w8b2_23",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a single claim about what the speaker wishes to keep",
+      "tier": "easy",
+      "passage": "“The Prayer of the Year” is an 1895 poem by Ethelwyn Wetherald. In the poem, the speaker accepts the prospect of losing other comforts in old age but pleads to keep hope: ______",
+      "stem": "Which quotation from “The Prayer of the Year” most effectively illustrates the claim?",
+      "options": [
+        "“Chill my lover, dull my friend, / Only, while I grope / To the dark the silent end, / Leave me Hope!”",
+        "“Blight my bloom when I am old, / Bid my sunlight cease;”",
+        "“Let November to the cold / Bare each leafy tree;”",
+        "“If it need be from my hold / Take the hand of Peace.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that the speaker accepts losing other comforts in old age but pleads to keep hope. In Choice A, the speaker accepts that a lover may be chilled and a friend dulled, but asks “Only, while I grope / To the dark the silent end, / Leave me Hope!”",
+      "distractors": {
+        "B": {
+          "recipe": "half-match: accepts loss, no mention of hope",
+          "why_wrong": "These lines show the speaker accepting the loss of youth and happiness, but they do not mention hope."
+        },
+        "C": {
+          "recipe": "off-target: a seasonal image",
+          "why_wrong": "These lines describe autumn stripping the trees; they do not show the speaker asking to keep hope."
+        },
+        "D": {
+          "recipe": "half-match: gives up peace, no mention of hope",
+          "why_wrong": "The speaker is willing to give up peace here, but nothing in these lines asks to keep hope."
+        }
+      },
+      "models": [
+        "1.42",
+        "1.11",
+        "1.16",
+        "1.39"
+      ],
+      "word_count": 32,
+      "sources": [
+        {
+          "what": "Text of “The Prayer of the Year” in Ethelwyn Wetherald, The House of the Trees & Other Poems (Boston: Lamson, Wolffe & Co., copyright 1895)",
+          "url": "https://www.gutenberg.org/ebooks/52448"
+        }
+      ],
+      "notes": "Easy. Literature (Canadian poetry). Single claim; two wrong options show the speaker accepting loss without asking for hope (half-match), one is a seasonal image. Lines copied exactly; line breaks shown with slashes as in CB poem options. Wetherald is used by no official item or claim. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "text copied exactly from Gutenberg #52448 (copyright 1895); claim reworded without 'she' because the poem never genders the speaker, and to avoid check_rw's shared-wording flag"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.easy.w8b2_24",
+      "template": "Q1_P4_trend",
+      "subtype": "Data completion: a decline over time chosen from a multi-line graph",
+      "tier": "easy",
+      "passage": "Guinea worm disease spreads when people drink stagnant water containing tiny water fleas infected with the parasite; roughly a year later, an adult worm emerges painfully through the skin, usually on the lower leg. In the mid-1980s the disease was endemic in 20 countries. Eradication programs that distributed cloth filters for drinking water and kept people with emerging worms away from water sources dramatically reduced reported cases in several West African countries, sometimes to zero. For example, ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the example?",
+      "options": [
+        "in Ghana, reported cases rose slightly from 1995 to 1999.",
+        "in Nigeria, reported cases fell from more than 16,000 in 1995 to fewer than 100 in 2007.",
+        "in Niger, reported cases were higher in 2003 than in 1995.",
+        "in Ghana, reported cases were higher in 2007 than in 2003."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Reported Cases of Guinea Worm Disease in Three West African Countries, 1995–2015",
+        "x_axis": "Year",
+        "y_axis": "Reported cases",
+        "description": "Three lines, Ghana, Niger and Nigeria, at the years 1995, 1999, 2003, 2007, 2011 and 2015; the vertical axis runs from 0 to 18,000 in steps of 2,000. Ghana: about 8,900 in 1995, about 9,000 in 1999, about 8,300 in 2003, about 3,400 in 2007, and 0 in 2011 and 2015. Niger: about 13,800 in 1995, about 1,900 in 1999, about 300 in 2003, nearly 0 in 2007, and 0 in 2011 and 2015. Nigeria: about 16,400 in 1995, about 13,200 in 1999, about 1,500 in 2003, fewer than 100 in 2007, and 0 in 2011 and 2015.",
+        "data": [
+          {
+            "series": "Ghana",
+            "points": [
+              [
+                "1995",
+                8894
+              ],
+              [
+                "1999",
+                9027
+              ],
+              [
+                "2003",
+                8290
+              ],
+              [
+                "2007",
+                3358
+              ],
+              [
+                "2011",
+                0
+              ],
+              [
+                "2015",
+                0
+              ]
+            ]
+          },
+          {
+            "series": "Niger",
+            "points": [
+              [
+                "1995",
+                13821
+              ],
+              [
+                "1999",
+                1920
+              ],
+              [
+                "2003",
+                293
+              ],
+              [
+                "2007",
+                14
+              ],
+              [
+                "2011",
+                0
+              ],
+              [
+                "2015",
+                0
+              ]
+            ]
+          },
+          {
+            "series": "Nigeria",
+            "points": [
+              [
+                "1995",
+                16374
+              ],
+              [
+                "1999",
+                13237
+              ],
+              [
+                "2003",
+                1459
+              ],
+              [
+                "2007",
+                73
+              ],
+              [
+                "2011",
+                0
+              ],
+              [
+                "2015",
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The text calls for an example of a sharp reduction in reported cases. According to the graph, Nigeria’s reported cases fell from about 16,400 in 1995 to fewer than 100 in 2007. Choice B gives this example.",
+      "distractors": {
+        "A": {
+          "recipe": "contradicts the claim: a true rise offered as an example of reduction",
+          "why_wrong": "The graph does show a slight rise in Ghana from 1995 to 1999, but a rise is not an example of programs sharply reducing cases."
+        },
+        "C": {
+          "recipe": "wrong direction",
+          "why_wrong": "Niger’s reported cases fell from about 13,800 in 1995 to about 300 in 2003, so they were lower in 2003, not higher."
+        },
+        "D": {
+          "recipe": "wrong direction",
+          "why_wrong": "Ghana’s reported cases fell from about 8,300 in 2003 to about 3,400 in 2007, so this statement is false."
+        }
+      },
+      "models": [
+        "1.10",
+        "1.6"
+      ],
+      "word_count": 78,
+      "sources": [
+        {
+          "what": "Reported cases of guinea worm disease in humans, by country and year (WHO data as compiled by Our World in Data): Ghana 1995 8,894; 1999 9,027; 2003 8,290; 2007 3,358; 2011 0; 2015 0. Niger 13,821; 1,920; 293; 14; 0; 0. Nigeria 16,374; 13,237; 1,459; 73; 0; 0",
+          "url": "https://ourworldindata.org/grapher/number-of-reported-guinea-worm-dracunculiasis-cases"
+        },
+        {
+          "what": "WHO fact sheet: transmission mostly by drinking stagnant water contaminated by parasite-infected water fleas; worm emerges 10-14 months after infection, a blister on the lower leg in about 90% of cases; endemic in 20 countries in the mid-1980s; interventions include cloth or pipe filters and discouraging contact with water sources when worms emerge",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)"
+        }
+      ],
+      "notes": "Easy. Public health (disease eradication). Real reported counts, every fourth year. One wrong option is a true rise offered as an example of reduction (the 1.10 move); two are false readings in the wrong direction. Blind solve by the writer: the key.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 18,
+        "fixes": [
+          "all 18 plotted values checked against the OWID guinea worm CSV; WHO fact sheet facts (20 countries in the mid-1980s, filters, emergence on the lower leg) as sourced"
+        ],
+        "status": "pass"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1705 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w13b3",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one)"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w13b3_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim that ants' risk aversion comes from proportional (logarithmic) perception of sweetness; the key supplies the test where proportional balance and average amount diverge; TRAP reward never worse, TRAP training-order effect, OPP equal avoidance at small spread",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Massimo De Agrò and colleagues trained individual foragers of the black garden ant (Lasius niger) to associate one scent with a steady feeder that invariably offered a 0.55 molar (M) sucrose solution and another scent with a variable feeder that unpredictably offered either a 0.1 M or a 1.0 M solution. Although both feeders provided identical average quantities of sugar, 91% of the ants subsequently chose the scent of the steady feeder. According to the Weber–Fechner law, animals perceive differences between stimuli proportionally rather than absolutely, so a decrease from 0.55 M to 0.1 M registers as a considerably larger change than an increase to 1.0 M. The researchers concluded that such proportional perception explains the ants’ preference.",
+      "stem": "Which finding from De Agrò and colleagues’ further experiments, if true, would most directly support their conclusion?",
+      "options": [
+        "When the steady feeder held 0.25 M and the variable feeder held either 0.25 M or 1.5 M, most ants chose the variable feeder.",
+        "Ants preferred the steady feeder by about the same margin when the variable feeder’s two solutions were 0.5 M and 0.6 M as when they were 0.1 M and 1.0 M.",
+        "Ants that had encountered the steady feeder first during training chose it more often in the test than did ants that had encountered the variable feeder first.",
+        "Ants chose about equally often between a steady 0.3 M feeder and a variable feeder holding 0.1 M or 0.9 M, though the variable one gave more sugar on average."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The conclusion is that ants judge rewards by proportions, not amounts. In choice D, 0.1 M is one-third of 0.3 M and 0.9 M is three times 0.3 M, so the possible loss and the possible gain are equal in proportional terms; proportional perception predicts no preference, even though the variable feeder offers more sugar on average ((0.1 + 0.9) ÷ 2 = 0.5 M). Ants choosing about equally would match that prediction and would be hard to explain if they simply weighed average amounts or always avoided the variable feeder.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: result expected under any account (the variable feeder is never worse)",
+          "why_wrong": "Here the variable feeder gives at least as much sugar as the steady one every time, so any ant should prefer it however it perceives sweetness; the result cannot show that proportional perception explains the original choice."
+        },
+        "B": {
+          "recipe": "OPP: equal avoidance where proportional perception predicts little or none",
+          "why_wrong": "With solutions of 0.5 M and 0.6 M, a fall to 0.5 M and a rise to 0.6 M are nearly equal proportional changes from 0.55 M, so proportional perception predicts little preference; avoiding this feeder as strongly as the 0.1 M or 1.0 M feeder would count against the conclusion."
+        },
+        "C": {
+          "recipe": "TRAP: training-order effect, bears on learning not on perception",
+          "why_wrong": "An effect of which feeder came first in training concerns how the ants learned the scents; it says nothing about whether the ants weigh sugar concentrations in proportional terms."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.45",
+        "3.28"
+      ],
+      "word_count": 118,
+      "sources": [
+        {
+          "what": "De Agrò, Grimwade, Bach, Czaczkes 2021, Animal Cognition 24: 1171–1180, Irrational risk aversion in an ant (Europe PMC full text): individual Lasius niger trained to one scent with 0.55 M sucrose and another with an equal chance of 0.1 or 1.0 M; 91% chose the safe option; Weber–Fechner logarithmic evaluation predicted and supported; further experiments: 0.1/0.9 M vs 0.3 M gave indifference, 0.25/1.5 M vs 0.25 M gave a strong preference for the risky option, and an effect of the feeder presented first in training",
+          "url": "https://europepmc.org/article/PMC/PMC8492575"
+        }
+      ],
+      "notes": "Band 7 moves: the conclusion needs a premise the passage does not give (a test in which proportional balance and average amount come apart); the key supplies it, and the student must work out that 0.1, 0.3 and 0.9 M are threefold steps (three operations). The proportional principle sits in sentence 3, not in the claim sentence. A and C are TRAPs that look like tests but cannot decide the claim; B is OPP. The key and A report real results of the study (experiments 3 and 5); C is hypothetical (the paper found no effect of the feeder presented first); B is hypothetical. Life science (insect behavior). Duplicate check: De Agrò, Czaczkes, Lasius, risk aversion, Weber–Fechner: Lasius items in the bank concern other premises (flavor-switch devaluation, trail pheromones); no item on ant risk sensitivity.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "notes: the paper found no training-order effect (Europe PMC text: 'no effect of the first presented feeder'), so C is described as hypothetical"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "The key supplies the missing test (proportionally balanced 0.1/0.3/0.9 M steps where the average favors the variable feeder) and needs the ratio worked out; A is a TRAP (variable never worse, any account predicts it), B the OPP, C the one OFF; stem 18 words naming the team; passage 118 words."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w13b3_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim of separate origin (newcomers, not descendants) where the shared toolkit alone could reflect independent invention; key supplies the missing premise of ancestry (DNA); TRAP shared hunting ecology, TRAP local raw material, OPP intermediate tools",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Neanderthals once inhabited much of Europe and western Asia, and some eventually reached the Altai Mountains of southern Siberia. At Chagyrskaya Cave, in the foothills of the Altai, archaeologist Kseniya A. Kolobova and colleagues recovered approximately 90,000 stone artifacts and 74 Neanderthal bones and teeth from layers dated to roughly 59,000 to 49,000 years ago. The cave’s toolkit closely resembles the Micoquian tradition of central and eastern Europe, over 3,000 kilometers farther west, whereas tools from Altai sites occupied by earlier Neanderthals lack distinctively Micoquian features. The researchers concluded that the Chagyrskaya toolmakers were most likely not descendants of those earlier Altai populations but immigrants from eastern Europe.",
+      "stem": "Which finding about the Chagyrskaya Neanderthals, if true, would most directly support Kolobova and colleagues’ conclusion?",
+      "options": [
+        "DNA from the Chagyrskaya remains more closely resembles DNA from Neanderthals of Croatia and the northern Caucasus than DNA from earlier Altai Neanderthals.",
+        "Like the Micoquian toolmakers of eastern Europe, the Chagyrskaya Neanderthals mainly hunted bison on open, dry grasslands.",
+        "DNA from the Chagyrskaya remains more closely resembles DNA from earlier Altai Neanderthals than DNA from Denisovans, a related group of early humans.",
+        "Tools from the deepest and therefore oldest layers at Chagyrskaya combine the features of the earlier Altai toolkits with a small number of Micoquian features."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "A shared style of toolmaking could mean that people moved from eastern Europe to the Altai, but it could also mean that local Neanderthals arrived at similar tools on their own. The conclusion is about ancestry, so it needs evidence of a biological link. If the Chagyrskaya Neanderthals’ DNA more closely resembled that of Neanderthals from Croatia and the northern Caucasus than that of earlier Altai Neanderthals, they would most likely be newcomers from the west rather than descendants of the local population.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: a shared way of life, consistent with both origins",
+          "why_wrong": "Hunting the same prey in the same kind of landscape could lead unrelated groups to make similar tools, so this finding would leave open whether the Chagyrskaya Neanderthals descended from local ancestors."
+        },
+        "C": {
+          "recipe": "TRAP: a genetic comparison on the wrong contrast (Neanderthals vs Denisovans)",
+          "why_wrong": "Any Neanderthal population, whether newcomers from Europe or descendants of the earlier Altai groups, would be genetically closer to other Neanderthals than to Denisovans, so this comparison cannot show which Neanderthals the Chagyrskaya toolmakers descended from."
+        },
+        "D": {
+          "recipe": "OPP: tools suggesting gradual local development",
+          "why_wrong": "Tools that blend the older Altai style with a few Micoquian features would suggest that local Neanderthals gradually developed the new style, which favors descent from the earlier Altai population, not arrival from Europe."
+        }
+      },
+      "models": [
+        "3.15",
+        "3.42",
+        "3.45"
+      ],
+      "word_count": 106,
+      "sources": [
+        {
+          "what": "Kolobova, Roberts, Chabai, Jacobs et al. 2020, Proceedings of the National Academy of Sciences 117: 2879–2885, Archaeological evidence for two separate dispersals of Neanderthals into southern Siberia (abstract and Europe PMC full text): Chagyrskaya Cave in the Altai foothills, around 90,000 Middle Paleolithic artifacts and 74 Neanderthal remains from deposits dating to between 59 and 49 thousand years ago; hominins adapted to dry steppe and hunted bison; toolkit closely resembles Micoquian assemblages from central and eastern Europe more than 3,000 km to the west; earlier Altai Neanderthal populations lacked Micoquian-like artifacts; eastern Europe identified as the most probable source region, supported by DNA results linking the remains with populations in northern Croatia and the northern Caucasus",
+          "url": "https://europepmc.org/article/PMC/PMC7022189"
+        }
+      ],
+      "notes": "Band 7 moves: the claim needs a premise the passage does not state (that the shared toolkit reflects ancestry rather than independent invention); the key supplies it with a biological link, which the student must see is the only option that bears on descent. B and C are TRAPs consistent with either origin (reviewer: C, local stone, was a one-glance OFF and became a DNA comparison on the wrong contrast, Neanderthal vs Denisovan, so the option type 'DNA' no longer gives the key away); D is OPP. The key is grounded in the paper's statement that DNA results link the remains with Croatian and northern Caucasus Neanderthals. Stem 15 words naming the claimants. Archaeology / anthropology. Duplicate check: Chagyrskaya, Micoquian, Altai, Denisova, Kolobova: no item on Altai Neanderthals or their dispersal; Neanderthal items in the bank concern other sites and premises (Nesher Ramla, Krapina, Le Rozel, Bruniquel).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "option C (local raw stone, killed at a glance) replaced by a DNA comparison on the wrong contrast (closer to earlier Altai Neanderthals than to Denisovans), so a DNA option alone no longer marks the key; why_wrong rewritten",
+          "passage: 'were not descendants' narrowed to 'were most likely not descendants' (the paper names eastern Europe 'the most probable' source)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "After the fix the key is the only option that tests ancestry against the right comparison group: B (shared bison hunting) and C (Neanderthal-vs-Denisovan DNA) are TRAPs consistent with both origins, D is the OPP; the student must see that a shared toolkit needs a biological link and that C's genetic link is on the wrong contrast. Stem 15 words naming the claimants; passage 106 words."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w13b3_03",
+      "template": "T1_compete",
+      "subtype": "Competing explanations for cave vs megalithic-tomb burial (adult roles within one community vs distinct communities); key a childhood custom (weaning age) that differs; TRAP restates the known diet difference, OPP no difference in early-childhood teeth, TRAP preservation",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In the Rioja Alavesa region of northern Spain, Late Neolithic communities interred some of their dead in natural caves and others in megalithic tombs, and radiocarbon dating indicates that both burial practices were used during broadly the same centuries. Previous isotopic studies of skeletons had shown that individuals buried at the two kinds of sites differed in diet, apparently obtaining food from different zones of the local landscape. One possibility is that this difference reflected occupations people adopted as adults within a single community, such as upland herding or valley agriculture. Teresa Fernández-Crespo and colleagues, who analyzed chemical signatures in teeth that formed at successive ages during childhood, argue instead that the two burial traditions belonged to distinct communities.",
+      "stem": "Which finding, if true, would most directly support Fernández-Crespo and colleagues’ argument over the alternative explanation?",
+      "options": [
+        "People buried in caves had typically stopped breastfeeding at a younger age than people buried in megalithic tombs had.",
+        "In the last years of their lives, people buried in caves had eaten more of the foods available in the uplands than people buried in megalithic tombs had.",
+        "The chemical traces in teeth that formed in early childhood were alike for people buried in caves and people buried in megalithic tombs.",
+        "Teeth from the megalithic tombs were generally better preserved than teeth from the caves, so more of them could be analyzed."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The alternative ties the burial difference to “occupations people adopted as adults,” so it predicts no difference in how the two groups were raised as small children. A difference in the age at which children stopped breastfeeding is a child-rearing custom that appears years before anyone takes up an adult occupation, so it points to people raised in different communities with different ways of life, as Fernández-Crespo and colleagues argue.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: restates the known adult diet difference, fits both explanations",
+          "why_wrong": "The passage already says the two groups obtained food from different parts of the landscape; upland herders within one community would also eat more upland food as adults, so a difference late in life does not favor either explanation."
+        },
+        "C": {
+          "recipe": "OPP: the rival's prediction (no difference in childhood)",
+          "why_wrong": "If the two groups were raised alike as young children, the difference between them would seem to arise later in life, which is what the explanation based on adult occupations predicts; this would weaken, not support, the argument."
+        },
+        "D": {
+          "recipe": "TRAP: property of the samples, irrelevant to the question",
+          "why_wrong": "How well teeth were preserved affects how many could be studied, not what they show about the people’s upbringing, so it bears on neither explanation."
+        }
+      },
+      "models": [
+        "3.8",
+        "3.14",
+        "3.15"
+      ],
+      "word_count": 119,
+      "sources": [
+        {
+          "what": "Fernández-Crespo, Snoeck, Ordoño, de Winter, Czermak, Mattielli, Lee-Thorp, Schulting 2020, Science Advances 6: eaay2169, Multi-isotope evidence for the emergence of cultural alterity in Late Neolithic Europe (Europe PMC full text): 32 broadly coeval Late Neolithic individuals from caves and megalithic graves in the Rioja Alavesa, northern Iberia; earlier work showed delta-13C differences between caves and monuments linked to landscape use; reasons may be social status or economic specialization (upland herding versus valley farming) within the same community, or distinct populations; incremental dentine and enamel of first and second molars track juvenile diet; weaning cessation at 3.3 years (caves) vs 3.9 years (megalithic graves); authors posit distinct communities with distinct lifestyles",
+          "url": "https://europepmc.org/article/PMC/PMC6976287"
+        }
+      ],
+      "notes": "Competing explanations (form: T1_compete). The rival is unattributed and narrowed to adult roles (the paper names status and upland herding vs valley farming within the same community); the key (the real weaning result) splits the two, B fits both, C is the rival's prediction, D is an irrelevant property of the same objects. Archaeology. Duplicate check: Fernández-Crespo, Rioja Alavesa, alterity, megalithic, weaning: megalith hits are other subjects (Copper Age owl plaques, Poulnabrone, Scottish stone balls); no item on this study or on Neolithic burial-location isotopes. Reviewer: the old B ('had eaten more of the foods available in the uplands') under the stem 'finding about the teeth' read as a childhood diet difference, which also supports the argument (the paper itself reports childhood dentine carbon differences); B is now set in the last years of life and the stem no longer limits the finding to teeth.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "second defensible option: B, read as a teeth (childhood) diet difference, also favored distinct communities (Europe PMC text: childhood dentine d13C differs between caves and megaliths). B now concerns diet in the last years of life, the stem drops 'about the teeth', and why_wrong is rewritten"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w13b3_04",
+      "template": "T1_compete",
+      "subtype": "Weaken a risk-sensitive explanation (solitary reef-fish settlers gamble on variable feeding) against a search-cost rival; key: no wider spread in feeding or growth among solitary fish; TRAP equal averages (expected by the hypothesis), OPP extremes belong to solitary fish, TRAP restates known mortality",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "When larvae of the bluehead wrasse (Thalassoma bifasciatum), a Caribbean reef fish, settle onto a reef, each either joins a group of other settlers or remains solitary, a decision it rarely reverses during its first days there. Grouped individuals suffer lower mortality from predators, yet smaller settlers tend to remain solitary. Emma E. Bogdan and colleagues evaluated a risk-sensitive explanation: because a solitary fish does not compete with groupmates for planktonic prey, its foraging success should be more variable, offering an undersized fish an opportunity for an exceptional payoff even if its average consumption is no higher. An alternative possibility is that locating and joining a group is simply too costly for small fish.",
+      "stem": "Which finding from the researchers’ comparison of solitary and grouped fish, if true, would most directly weaken the risk-sensitive explanation?",
+      "options": [
+        "Solitary fish and grouped fish had eaten about the same average number of prey items.",
+        "The fullest stomachs and the fastest growth rates recorded in the study belonged to solitary fish.",
+        "The gap between the best-fed and the worst-fed fish, in both prey eaten and growth, was no wider among solitary fish than among grouped fish.",
+        "During their first few days on the reef, solitary fish were considerably more likely than grouped fish to be eaten by predators such as larger reef fish."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The risk-sensitive explanation depends on one premise: a solitary fish’s feeding success “should be more variable,” offering a chance at a large payoff. If the spread between the best-fed and worst-fed fish was no wider for solitary fish than for grouped fish, there would be no larger payoff for a small fish to gamble on, so the explanation would lose its basis while the search-cost explanation would be untouched.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: equal averages are what the hypothesis itself allows",
+          "why_wrong": "The explanation says a solitary fish may benefit “even if its average consumption is no higher,” so equal averages are consistent with it and do not weaken it."
+        },
+        "B": {
+          "recipe": "OPP: supports the high-payoff premise",
+          "why_wrong": "If the best outcomes belonged to solitary fish, that would suggest solitary fish do have a chance at a large payoff, which strengthens rather than weakens the risk-sensitive explanation."
+        },
+        "D": {
+          "recipe": "TRAP: restates the known cost of staying alone, fits both explanations",
+          "why_wrong": "The passage already says grouped fish suffer lower mortality from predators; both explanations accept this cost, so the finding does not count against either."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.10",
+        "3.48"
+      ],
+      "word_count": 114,
+      "sources": [
+        {
+          "what": "Bogdan, Dingeldein, Bertrand, White 2020, PeerJ 8: e8333, Risk-sensitive foraging does not explain condition-dependent choices in settling reef fish larvae (abstract and Europe PMC full text): bluehead wrasse settlers join groups or remain solitary; grouped fish have lower mortality; smaller settlers less likely to join groups; hypothesis that solitary fish have higher variance in foraging success (chance of a high payoff despite no large difference in the average); compared mean, standard deviation and maximum of stomach prey and otolith growth on St. Croix; no support; alternative explanation the costs of searching for and joining groups",
+          "url": "https://europepmc.org/article/PMC/PMC6964687"
+        }
+      ],
+      "notes": "Weaken polarity (about a third of T1_compete should be weaken). The key is the study's real result (no difference in standard deviation or maximum), paraphrased away from the passage's 'more variable'. A is a TRAP drawn from the hypothesis's own wording about the average; B is OPP; D restates a known cost. Life science (marine ecology). Duplicate check: Thalassoma, bluehead wrasse, Bogdan, Dingeldein, settlement, risk-sensitive: no hits in the bank, pending waves or official items.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w13b3_05",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: a two-part conclusion at one condition (highest grazer density: algae nearly removed, and coral recruitment reduced); IRREL moderate density, IRREL surface comparison, INACC biomass",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "On coral reefs, algae and corals compete for the same surfaces, so herbivorous animals that graze on algae are generally considered beneficial to reef recovery. To study how grazing by the sea urchin Diadema savignyi affects reefs, Viet Do Hung Dang and colleagues attached cages containing 0, 8, or 16 urchins per square meter to a reef in Kenting National Park, Taiwan, during the principal season when young corals settle. Each cage contained terracotta plates, some grooved and some flat, on which algae could accumulate and coral recruits (newly settled corals) could attach. After three months, the researchers concluded that at the highest density, the urchins nearly eliminated algae but simultaneously hindered coral recruitment.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "At a density of 8 urchins per square meter, algal cover was about half that in cages without urchins, while coral recruits on grooved plates were about as numerous as in cages without urchins.",
+        "On both grooved and flat plates, coral recruits were less numerous at a density of 16 urchins per square meter than at 8 urchins per square meter, but algal biomass was greater.",
+        "At a density of 16 urchins per square meter, algal cover and biomass were lower than at either of the other densities, and so were coral recruit densities on both grooved and flat plates.",
+        "At every density, coral recruits were more numerous on grooved plates than on flat plates, with the largest difference occurring in cages holding 8 urchins per square meter."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Algae and Coral Recruits on Plates after Three Months, by Sea Urchin Density",
+        "columns": [
+          "Urchins per square meter",
+          "Algal cover (%)",
+          "Algal biomass (grams per 100 cm²)",
+          "Coral recruits on grooved plates (per 100 cm²)",
+          "Coral recruits on flat plates (per 100 cm²)"
+        ],
+        "rows": [
+          [
+            "0",
+            "95",
+            "1.5",
+            "2.9",
+            "0.47"
+          ],
+          [
+            "8",
+            "47",
+            "0.5",
+            "3.1",
+            "0.13"
+          ],
+          [
+            "16",
+            "16",
+            "0.02",
+            "0.8",
+            "0"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion has two parts, both about the highest density: the urchins nearly eliminated algae, and they hindered coral recruitment. Choice C covers both. At 16 urchins per square meter, algal cover (16%) and biomass (0.02 grams) were lower than at 0 or 8 urchins, and coral recruits were also fewest on grooved plates (0.8, against 2.9 and 3.1) and on flat plates (0, against 0.47 and 0.13).",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, but about the moderate density",
+          "why_wrong": "The figures are accurate (47% against 95% cover; 3.1 against 2.9 recruits), but they describe 8 urchins per square meter, and they show no harm to coral recruitment, so they do not bear on what happens at the highest density."
+        },
+        "B": {
+          "recipe": "INACC: a false reading of algal biomass",
+          "why_wrong": "Coral recruits were indeed fewer at 16 urchins than at 8 on both plate types, but algal biomass was lower at 16 urchins (0.02 grams) than at 8 (0.5 grams), not greater."
+        },
+        "D": {
+          "recipe": "IRREL: accurate, but compares plate surfaces",
+          "why_wrong": "Recruits were more numerous on grooved plates at every density, and the gap was largest at 8 urchins (3.1 against 0.13), but this compares plate types; it says nothing about algae or about how the highest density affected recruitment."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.26",
+        "2.42"
+      ],
+      "word_count": 114,
+      "sources": [
+        {
+          "what": "Do Hung Dang, Fong, Shiu, Nozawa 2020, Scientific Reports 10: 20346, Grazing effects of sea urchin Diadema savignyi on algal abundance and coral recruitment processes (Europe PMC full text): inclusion cages with 0, 8, 16 individuals per square meter, March to June 2019, Kenting National Park, southern Taiwan, during the major coral recruitment season; terracotta plates with grooved and plane surfaces; after three months algal cover 95%, 47%, 16%; algal biomass 1.5, 0.5, 0.02 g per 100 cm2; coral recruit density on grooved plates 2.9, 3.1, 0.8 and on plane plates 0.47, 0.13, 0 per 100 cm2; authors call for balancing strong algal control against physical damage to coral recruitment",
+          "url": "https://europepmc.org/article/PMC/PMC7684293"
+        }
+      ],
+      "notes": "Passage-plus-display multipart claim at one condition; the student must check four cells at the 16-urchin row against both other rows (eight comparisons). A and D are accurate statements in the key's frame about the wrong cells; B is a compound with one false clause. 'Nearly eliminated' paraphrases the paper's 'almost zero' biomass and 16% cover. Life science (reef ecology). Duplicate check: Diadema, sea urchin grazing, coral recruitment, Nozawa, Kenting: one transitions item on Diadema's tube-foot photoreceptors; no item on urchin grazing or coral recruits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w13b3_06",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part claim (detests his wealth, because the bargain has cut him off from others); half-matches: disgust with gold from surfeit, shame at having no shadow; nearby emotion: regret of the bargain",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Peter Schlemihl is an 1814 novella by Adelbert von Chamisso, translated in 1824 by John Bowring. The narrator has exchanged his shadow with a mysterious stranger for a purse that inexhaustibly produces gold. Chamisso suggests that the narrator comes to despise his newfound wealth precisely because of the isolation from humanity that the bargain has imposed on him: ______",
+      "stem": "Which quotation from Peter Schlemihl most effectively illustrates the claim?",
+      "options": [
+        "“With weariness and disgust I pushed away from me the gold, which but a little time before had satiated my foolish heart: I now in my perplexity knew not how to dispose of it.”",
+        "“What would I not have given in that moment for a shadow! I was obliged to conceal my shame, my anguish, my despair, by sinking back into the carriage.”",
+        "“Perchance I might be lucky enough to discover him—and oh! what bliss if he as well as I repented of our foolish bargain.”",
+        "“I lay . . . far removed from any earthly consolation, starving in the midst of riches. They gave me no enjoyment; I cursed them; they had cut me off from mankind.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: the narrator despises his wealth, and he despises it because the bargain has isolated him from other people. In choice D he curses his riches (“I cursed them”) and gives the reason: “they had cut me off from mankind.” No other quotation joins a rejection of his wealth to his isolation.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: rejects the gold, but from surfeit, not isolation",
+          "why_wrong": "The narrator pushes the gold away “with weariness and disgust,” but only after having gorged himself on it; nothing here links his disgust to being cut off from other people."
+        },
+        "B": {
+          "recipe": "half-match: shame at having no shadow, wealth not mentioned",
+          "why_wrong": "This shows his anguish at lacking a shadow in public, but it says nothing about his feelings toward his wealth."
+        },
+        "C": {
+          "recipe": "nearby emotion: regret of the bargain",
+          "why_wrong": "The narrator wishes the bargain could be undone, but the quotation neither shows him hating his riches nor connects any feeling to separation from others."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.34",
+        "3.37"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Text of Peter Schlemihl in John Bowring's translation (Project Gutenberg #21943, transcribed from the 1861 third edition); quotations copied from chapters 1 to 3",
+          "url": "https://www.gutenberg.org/ebooks/21943"
+        },
+        {
+          "what": "1814 novella by Adelbert von Chamisso",
+          "url": "https://en.wikipedia.org/wiki/Peter_Schlemihl"
+        },
+        {
+          "what": "Bowring's translation published in 1824",
+          "url": "https://en.wikipedia.org/wiki/John_Bowring"
+        }
+      ],
+      "notes": "Hard literary item: older translated prose and a two-part claim with an indirect causal link. Key adapted CB style with an ellipsis for an omitted simile (“like Taffner by his stronghold,”). Duplicate check: Chamisso, Schlemihl, Bowring: no item in the bank, pending waves or official items of any skill.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "all four quotations checked against Gutenberg #21943 (dashes and the key's ellipsis as CB style)"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.hard.w13b3_07",
+      "template": "Q2_P5_control",
+      "subtype": "Data description: treated groups compared with a third, baseline condition (standard-diet eggs) on the one measure the conclusion names; IRREL the two treatments compared with each other, INACC hormone reversed, IRREL egg production",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Thyroid hormones, which a mother bird deposits in the yolks of her eggs, are indispensable for embryonic development, and every molecule of these hormones incorporates iodine, an element animals must obtain from their diet. Tom Sarraude and colleagues first collected eggs from captive rock pigeons (Columba livia) consuming a standard pigeon diet. They subsequently fed some females a diet deficient in iodine and others a diet supplemented with iodine and collected their eggs as well, measuring yolk iodine and the thyroid hormone T4. The researchers concluded that the low-iodine diet reduced the iodine that females transferred to their eggs to below its customary level.",
+      "stem": "Which choice best describes data from the table that support Sarraude and colleagues’ conclusion?",
+      "options": [
+        "Eggs from females on the low-iodine diet contained less yolk iodine than eggs collected while the birds ate the standard diet, whereas eggs from females on the supplemented diet contained more.",
+        "Eggs from females on the low-iodine diet contained only about one-eighth as much yolk iodine as eggs from females on the supplemented diet did, a difference of more than 100 nanograms per gram of yolk.",
+        "Eggs from females on the two experimental diets contained similar amounts of T4, though eggs from females on the low-iodine diet contained slightly more.",
+        "Fewer than two-thirds of the females on the low-iodine diet laid eggs, compared with nearly all of the females on the supplemented diet."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Yolk Iodine, Yolk T4, and Egg Laying in Rock Pigeons on Three Diets",
+        "columns": [
+          "Diet",
+          "Yolk iodine (nanograms per gram of yolk)",
+          "Yolk T4 (picograms per milligram of yolk)",
+          "Females that laid eggs"
+        ],
+        "rows": [
+          [
+            "standard diet (before the experiment)",
+            "29.7",
+            "no data available",
+            "no data available"
+          ],
+          [
+            "low-iodine diet",
+            "16.1",
+            "7.13",
+            "11 of 19"
+          ],
+          [
+            "iodine-supplemented diet",
+            "123.4",
+            "7.48",
+            "18 of 19"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion compares the low-iodine diet with the usual level of iodine in eggs, which only the eggs laid on the standard diet can show. Choice A makes that comparison: yolk iodine was 16.1 nanograms per gram on the low-iodine diet, below the 29.7 found in standard-diet eggs (and far below the 123.4 of the supplemented diet).",
+      "distractors": {
+        "B": {
+          "recipe": "IRREL: accurate, but compares the two treatments, not the baseline",
+          "why_wrong": "16.1 is indeed about one-eighth of 123.4, but the supplemented diet raised yolk iodine far above normal, so this comparison cannot show that the low-iodine diet pushed yolk iodine below its usual level."
+        },
+        "C": {
+          "recipe": "INACC: the hormone comparison reversed, and the wrong measure",
+          "why_wrong": "T4 was slightly lower, not higher, in eggs from the low-iodine diet (7.13 against 7.48); and T4 is a hormone, not the yolk iodine the conclusion concerns."
+        },
+        "D": {
+          "recipe": "IRREL: accurate, but egg production rather than yolk iodine",
+          "why_wrong": "11 of 19 is under two-thirds and 18 of 19 is nearly all, but how many females laid eggs says nothing about how much iodine went into the eggs that were laid."
+        }
+      },
+      "models": [
+        "3.43",
+        "3.5",
+        "2.3"
+      ],
+      "word_count": 104,
+      "sources": [
+        {
+          "what": "Sarraude, Hsu, Ruuskanen, Groothuis 2021, Journal of Experimental Biology 224: jeb242203, Is maternal thyroid hormone deposition subject to a trade-off between self and egg because of iodine? An experimental study in rock pigeon (Europe PMC full text): captive rock pigeons in Groningen fed a standard pigeon diet before the experiment, when untreated eggs were collected; iodine-restricted (I-) and iodine-supplemented (I+) diets; yolk iodine untreated 29.7, I- 16.1, I+ 123.4 ng per g yolk; yolk T4 I- 7.13, I+ 7.48 pg per mg yolk; first clutches laid by 11 of 19 I- females and 18 of 19 I+ females; THs contain iodine, which cannot be synthesised; embryos rely on maternal THs",
+          "url": "https://europepmc.org/article/PMC/PMC8545739"
+        }
+      ],
+      "notes": "Hard design wrinkle (Q2_P5 recipe): a third condition (baseline eggs from the standard diet) is the only group that can show 'below its usual level', so the obvious treated-vs-treated comparison (B) is an accurate trap; one false reading (C) and one accurate wrong-measure option (D). Operations: identify the baseline row, compare it with the low-iodine row, and reject the supplemented-row comparison as uninformative about the usual level (three steps). Life science (bird physiology). Duplicate check: iodine, thyroid, Sarraude, rock pigeon: iodine hits are an Ethiopian nutrition-education item; rock pigeon hits concern other premises; no item on maternal hormones or yolk iodine.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w13b3_08",
+      "template": "Q2_P8_quantifier",
+      "subtype": "Data description: a quantified two-measure claim (happy music matched with colors both lighter and yellower than for every other emotion); PART one row without comparison, half-match lightness plus an irrelevant measure, INACC darkest colors",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In the CIE Lab color system, a color is characterized by its lightness (0 for black, 100 for white), its a* value (positive for reddish, negative for greenish), and its b* value (positive for yellowish, negative for bluish). Per Lindborg and Anders Friberg asked 22 participants to listen to 27 film-music excerpts, among them excerpts that listeners had previously rated as strongly expressing one of five emotions, and to manipulate a patch of color on a tablet until it corresponded to the music. Looking over the averages, a student claims that music expressing happiness was matched with colors that were both lighter and yellower, on average, than the colors matched with music expressing any other emotion.",
+      "stem": "Which choice best describes data from the table that support the student’s claim?",
+      "options": [
+        "Colors matched with happy music had an average lightness of 58.1 and an average b* value of 31.4, while colors matched with angry music had an average a* value of 27.5.",
+        "The average lightness and the average b* value of colors matched with happy music were each higher than the corresponding averages for every one of the other four emotions.",
+        "Colors matched with happy music had a higher average lightness than those matched with any other emotion, while colors matched with angry music had the highest average a* value.",
+        "Of the five emotions, only sad and tender music were matched with colors that had negative average b* values, and those colors were also the darkest on average."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Average Color Values Chosen to Match Film Music, by Emotion Expressed",
+        "columns": [
+          "Emotion expressed",
+          "Lightness",
+          "a* value",
+          "b* value"
+        ],
+        "rows": [
+          [
+            "anger",
+            "43.2",
+            "27.5",
+            "22.5"
+          ],
+          [
+            "fear",
+            "37.2",
+            "15.1",
+            "2.2"
+          ],
+          [
+            "happiness",
+            "58.1",
+            "14.4",
+            "31.4"
+          ],
+          [
+            "sadness",
+            "40.8",
+            "9.1",
+            "−6.7"
+          ],
+          [
+            "tenderness",
+            "50.0",
+            "5.6",
+            "−11.2"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The claim needs two comparisons against all four other emotions: happy music’s colors must be lighter and yellower (higher b*) than every other emotion’s. Choice B states exactly this, and the table confirms it: happiness has the highest lightness (58.1, against 50.0 or less) and the highest b* value (31.4, against 22.5 or less).",
+      "distractors": {
+        "A": {
+          "recipe": "PART: accurate values for one row, no comparison, plus an irrelevant measure",
+          "why_wrong": "The values are accurate, but giving happy music’s lightness and b* value without comparing them with the other emotions cannot show that they are higher than all the others, and anger’s a* value concerns redness, not lightness or yellowness."
+        },
+        "C": {
+          "recipe": "half-match: the lightness comparison only, plus an irrelevant measure",
+          "why_wrong": "The first part is accurate, but it covers only lightness; the claim also says the colors were yellower, and anger’s high a* value describes redness, which the claim does not concern."
+        },
+        "D": {
+          "recipe": "INACC: false reading of the darkest colors",
+          "why_wrong": "Sad and tender music did have the only negative b* values, but the darkest colors went with fear (37.2), and tender music’s colors (50.0) were the second lightest; in any case, this says nothing about happy music."
+        }
+      },
+      "models": [
+        "3.20",
+        "3.24",
+        "3.23"
+      ],
+      "word_count": 116,
+      "sources": [
+        {
+          "what": "Lindborg, Friberg 2015, PLoS ONE 10: e0144013, Colour Association with Music Is Mediated by Emotion: Evidence from an Experiment Using a CIE Lab Interface and Interviews (Europe PMC full text): 27 film music excerpts, 22 participants manipulating the colour and size of an on-screen patch on a tablet; happy music associated with yellow; Table 2, colour response parameters to excerpts expressive of five discrete emotions: lightness anger 43.2, fear 37.2, happy 58.1, sad 40.8, tender 50.0; a* 27.5, 15.1, 14.4, 9.1, 5.6; b* 22.5, 2.2, 31.4, -6.7, -11.2",
+          "url": "https://europepmc.org/article/PMC/PMC4671663"
+        }
+      ],
+      "notes": "Quantified two-measure claim ('for every one of the other four'); the conclusion is a student's, since the paper's own tests do not find every pairwise difference significant. The 27 excerpts were chosen from Eerola and Vuoskoski's set to span both discrete and dimensional emotions; the table reports the discrete-emotion excerpts only. The size column is left out of the table. The CIE Lab glosses follow the standard definitions (L* 0 black to 100 white; +a* red, -a* green; +b* yellow, -b* blue). Psychology / music. Duplicate check: Lindborg, Friberg, CIE Lab, colour and music: two boundaries items mention color and music in other senses; no item on music-color matching.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.hard.w13b3_09",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: a passage criterion (platinum marks river-borne gold) applied to pick the pairwise contrast between two same-period coins from different mints; wrong measure gold, wrong coin later Ravenna solidus, wrong coin Constantinople tremissis",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Gold can be extracted from primary deposits embedded within rock or from secondary deposits of particles that rivers have eroded from rock and transported downstream. Platinum is extremely rare in primary deposits but commonly accompanies gold in secondary ones, so the concentration of platinum in an ancient gold object can indicate the source of its gold. Using X-ray fluorescence at the Elettra synchrotron in Trieste, Italy, researchers analyzed four fifth-century gold coins of the Roman Empire, including two solidi of Emperor Arcadius issued in the same period at different mints. The results suggest that those two solidi were manufactured from gold of different origins: whereas the Ravenna solidus contained 0.1% platinum, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "the Constantinople solidus contained 1.0% platinum.",
+        "the Constantinople solidus contained 96.2% gold.",
+        "the Ravenna solidus from about 440 CE contained 0.7% platinum.",
+        "the Constantinople tremissis contained 0.9% platinum."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Composition of Four Roman Gold Coins Measured by X-Ray Fluorescence",
+        "columns": [
+          "Coin",
+          "Approximate date (CE)",
+          "Mint",
+          "Gold (%)",
+          "Silver (%)",
+          "Platinum (%)"
+        ],
+        "rows": [
+          [
+            "solidus of Arcadius",
+            "409",
+            "Ravenna",
+            "97.8",
+            "0.1",
+            "0.1"
+          ],
+          [
+            "solidus of Arcadius",
+            "409",
+            "Constantinople",
+            "96.2",
+            "0.4",
+            "1.0"
+          ],
+          [
+            "tremissis of Theodosius II",
+            "417",
+            "Constantinople",
+            "96.2",
+            "0.3",
+            "0.9"
+          ],
+          [
+            "solidus of Valentinian III",
+            "440",
+            "Ravenna",
+            "96.1",
+            "0.8",
+            "0.7"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement compares the two solidi of Arcadius from the same period, one from Ravenna and one from Constantinople, and the passage explains that platinum content is the clue to a gold source. The Ravenna solidus has 0.1% platinum, while the Constantinople solidus of the same date has 1.0%, ten times as much, which fits gold from a different, river-borne source.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong measure: gold rather than platinum",
+          "why_wrong": "96.2% is the right coin’s gold content, but the passage makes platinum, not gold, the clue to where the gold came from, and the statement contrasts platinum amounts."
+        },
+        "C": {
+          "recipe": "wrong row: a later coin from the same mint",
+          "why_wrong": "The solidus from about 440 CE was issued under a different emperor about thirty years later; it is not one of the two solidi of Arcadius the statement compares."
+        },
+        "D": {
+          "recipe": "wrong row: a different coin type and date",
+          "why_wrong": "The tremissis came from Constantinople but is a smaller coin issued under Theodosius II around 417 CE, so it is not the Constantinople solidus of Arcadius."
+        }
+      },
+      "models": [
+        "3.29",
+        "3.30",
+        "2.18"
+      ],
+      "word_count": 112,
+      "sources": [
+        {
+          "what": "Carlomagno, Zeller, Amati, Aquilanti, Prenesti, Marussi, Crosera, Adami 2022, Scientific Reports 12: 15919, Combining synchrotron radiation techniques for the analysis of gold coins from the Roman Empire (Europe PMC full text): four fifth-century gold coins analyzed by XRF and XANES at Elettra Sincrotrone Trieste; Table 5: A solidus of Arcadius, Ravenna (COM), 409; B solidus of Arcadius, Constantinople (CON), 409; C tremissis of Theodosius II, Constantinople, 417; D solidus of Valentinian III, Ravenna, 440; Table 2 concentrations (%): Au 97.8, 96.2, 96.2, 96.1; Ag 0.1, 0.4, 0.3, 0.8; Pt 0.1, 1.0, 0.9, 0.7; Pt very rare in primary deposits and commonly associated with secondary deposits from fluvial transport; Pt/Au used to identify gold sources; A and B issued in the same period at different mints suggest different gold origins",
+          "url": "https://europepmc.org/article/PMC/PMC9508250"
+        }
+      ],
+      "notes": "Passage criterion plus pairwise comparison, modeled on 3.29 (rule in the passage, start of the contrast given, student finds the matching cell). The dates are the paper's estimates (midpoints of each emperor's reign) and are shown as approximate; the paper calls its analysis semi-quantitative, so the passage says 'suggest'. The lead author's given name is not in the source XML, so the team is described by its facility. History / archaeometry. Duplicate check: solidus, Roman gold coin, platinum, Ravenna, Carlomagno, synchrotron: no item on coin composition or gold sources (platinum hits are the kilogram, platinum prints, osmium, a catalyst).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.hard.w13b3_10",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description: a composition shift that follows only through the passage (nitrate is part of total nitrogen, so nitrate rising faster than the total means a larger share); IRREL total nitrogen alone, IRREL ammonia's early rise, IRREL nitrate's fluctuation without the total",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Nitrogen transported by the Mississippi River contributes to an oxygen-depleted “dead zone” in the Gulf of Mexico each summer. The river’s total nitrogen load comprises several chemical forms of the element, including nitrate and ammonia. Using measurements collected at the river’s outlet from 1975 to 2017, Sarah Stackpoole and colleagues estimated how the loads of total nitrogen and of individual forms changed, after statistically removing the influence of year-to-year fluctuations in streamflow. A student who has studied the estimates claims that over the entire period, nitrate came to constitute a larger proportion of the nitrogen the river carried.",
+      "stem": "Which choice best describes data from the table that support the student’s claim?",
+      "options": [
+        "Between 1975 and 2017, total nitrogen load increased by 18%, after rising by 46% between 1975 and 1985.",
+        "Ammonia load rose by 75% between 1975 and 1985, a larger increase than that of any other nutrient in any interval.",
+        "Nitrate load decreased between 1985 and 1995 and again between 1995 and 2005 but then increased by 7% between 2005 and 2017, its largest rise after 1985.",
+        "Between 1975 and 2017, nitrate load increased by 29%, a larger percentage increase than the 18% increase in total nitrogen load."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Percent Change in Nutrient Loads at the Mouth of the Mississippi River",
+        "columns": [
+          "Nutrient",
+          "1975–1985",
+          "1985–1995",
+          "1995–2005",
+          "2005–2017",
+          "1975–2017"
+        ],
+        "rows": [
+          [
+            "total nitrogen",
+            "+46",
+            "−22",
+            "about 0",
+            "+3.6",
+            "+18"
+          ],
+          [
+            "nitrate",
+            "+32",
+            "−7",
+            "−2",
+            "+7",
+            "+29"
+          ],
+          [
+            "ammonia",
+            "+75",
+            "−55",
+            "−32",
+            "−25",
+            "−60"
+          ],
+          [
+            "total phosphorus",
+            "−8",
+            "about 0",
+            "+22",
+            "−2",
+            "+9"
+          ]
+        ],
+        "note": "Changes of less than 1% are shown as about 0."
+      },
+      "figure": null,
+      "explanation": "Nitrate is part of the total nitrogen load. If nitrate grew by a larger percentage (29%) than the total did (18%) between 1975 and 2017, nitrate must have come to account for a larger share of that total, which is exactly what the student claims. Choice D reports both figures for the full period.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, but total nitrogen alone says nothing about its makeup",
+          "why_wrong": "These figures are accurate, but they describe only the total; without comparing nitrate with the total, they cannot show that nitrate’s share grew."
+        },
+        "B": {
+          "recipe": "IRREL: accurate, but one early interval for the wrong form",
+          "why_wrong": "Ammonia’s rise from 1975 to 1985 is accurate, but it concerns ammonia in one decade, not nitrate over the whole period; if anything, it points to a growing ammonia share early on."
+        },
+        "C": {
+          "recipe": "IRREL: accurate fluctuation of nitrate without the total",
+          "why_wrong": "The pattern is accurate, but it tracks nitrate in three later intervals without comparing it with total nitrogen, so it cannot show a change in nitrate’s share over the whole period."
+        }
+      },
+      "models": [
+        "3.40",
+        "3.13",
+        "3.23"
+      ],
+      "word_count": 98,
+      "sources": [
+        {
+          "what": "Stackpoole, Sabo, Falcone, Sprague 2021, Water Resources Research 57: e2021WR030318, Long-Term Mississippi River Trends Expose Shifts in the River Load Response to Watershed Nutrient Balances Between 1975 and 2017 (Europe PMC full text): excess nutrients from the Mississippi River contribute to hypoxia in the Gulf of Mexico; flow-normalized loads at the Mississippi River Outlet remove random variation in streamflow; Table 1, percent change in nutrient fluxes: TN +46, -22, <-1, +3.6, total +18; NO23 +32, -7, -2, +7, +29; NH3 +75, -55, -32, -25, -60; TP -8, <-1, +22, -2, +9",
+          "url": "https://europepmc.org/article/PMC/PMC9983731"
+        }
+      ],
+      "notes": "The trend matters only through the passage's statement that nitrate is part of total nitrogen (the band-7 'proxy' move at band-6 strength). The paper's NO23 is nitrate plus nitrite, called 'nitrate' here; the paper's '<-1' cells (declines of under 1%) are shown as 'about 0' with a note. Orthophosphate and suspended sediment rows left out. Earth science (hydrology). Duplicate check: Mississippi River nutrient loads, Stackpoole, hypoxia, dead zone, nitrate: Mississippi hits are canals, steamboats and distributaries; nitrate hits concern film stock, Cabo Verde runoff and orchard soils.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w13b3_11",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a generalization claim (fight outcome affects memory beyond memories of danger); OFF restates the earlier danger-memory result, SUBJ social isolation instead of fight outcome, OFF feeding after the fight",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Earlier experiments with the estuarine crab Neohelice granulata found that after two males fought, the loser was subsequently better than the winner at remembering a threatening visual stimulus, such as a shape moving overhead. To determine how far this effect extends, M. Jimena Santos and colleagues collected male crabs from the Argentine coast, staged 10-minute confrontations between matched pairs, and immediately trained each crab in one of several memory tasks, testing its retention a day later. The team concluded that winning or losing a fight influences more than a crab’s capacity to remember danger.",
+      "stem": "Which finding from the study, if true, would most directly support the team’s conclusion?",
+      "options": [
+        "Crabs that had lost a fight remembered a frightening stimulus better than the crabs that had beaten them did.",
+        "Crabs that had been kept alone before training remembered a frightening stimulus less well than crabs that had been kept in groups did.",
+        "Crabs that had lost a fight remembered a task in which they were rewarded with food better than the crabs that had beaten them did.",
+        "Crabs that had won a fight ate more food in the hours after the fight than the crabs they had beaten did."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The earlier work showed that a fight’s outcome affects how well crabs remember danger, and the team concludes that the effect reaches beyond such memories. If losers also remembered a task rewarded with food better than winners did, the fight’s outcome would be shown to affect a kind of memory that has nothing to do with danger, which directly supports the conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "restates the earlier finding (memory of danger only)",
+          "why_wrong": "This repeats what the earlier experiments already found about remembering danger; it does not show any effect beyond that kind of memory."
+        },
+        "B": {
+          "recipe": "wrong subject: social isolation, not fight outcome",
+          "why_wrong": "This compares crabs kept alone with crabs kept in groups, so it concerns isolation, not winning or losing a fight, and it again involves only a memory of danger."
+        },
+        "D": {
+          "recipe": "off-target: feeding, not memory",
+          "why_wrong": "Eating more after a fight is a difference in behavior, not in memory, so it does not show that fight outcomes affect any kind of remembering."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.21",
+        "1.17"
+      ],
+      "word_count": 94,
+      "sources": [
+        {
+          "what": "Santos, Merlo, Kaczer, Pedreira 2021, Animal Cognition 24: 1007–1026, Social context shapes cognitive abilities: associative memories are modulated by fight outcome and social isolation in the crab Neohelice granulata (abstract and Europe PMC full text): previous work (Kaczer et al. 2007) found subordinates have higher retention of a visual danger stimulus memory; males collected at San Clemente del Tuyú, Argentina; 10-min encounters, dominant or subordinate determined, then trained in aversive or appetitive memory and tested 24 h later; subordinates retained memory better in both aversive and appetitive tasks; isolated crabs showed no memory retention compared with grouped crabs",
+          "url": "https://europepmc.org/article/PMC/PMC8009927"
+        }
+      ],
+      "notes": "Generalization claim (form 'generalization across cases'). The key is the study's real appetitive-memory result. The visual danger stimulus in this paradigm is a moving screen passing over the crab; 'a shape passing overhead' is a simplification. Life science (animal cognition). Duplicate check: Neohelice, Chasmagnathus, Santos, Pedreira, Kaczer: one words-in-context item uses N. granulata carapace shape as a pollution biomarker (different premise); no item on crab fights or memory.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w13b3_12",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a contrast claim (work changes over the year, yet stays a pleasure); half-matches: hard work without pleasure, steady work over time without pleasure, pleasure in nature rather than work",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The Farmer’s Boy is an 1800 poem by Robert Bloomfield. The poem follows Giles, a fatherless boy employed on a small English farm, through a year of agricultural labor. Bloomfield suggests that although Giles’s responsibilities change continually with the seasons, his work remains a dependable source of contentment: ______",
+      "stem": "Which quotation from The Farmer’s Boy most effectively illustrates the claim?",
+      "options": [
+        "“Again disturb’d, when Giles with wearying strides / From ridge to ridge the ponderous harrow guides; / His heels deep sinking every step he goes, / Till dirt usurp the empire of his shoes.”",
+        "“And, as revolving SEASONS chang’d the scene / From heat to cold, tempestuous to serene, / Though every change still varied his employ, / Yet each new duty brought its share of joy.”",
+        "“There Giles, untaught and unrepining, stray’d / Thro’ every copse, and grove, and winding glade; / There his first thoughts to Nature’s charms inclin’d, / That stamps devotion on th’ inquiring mind.”",
+        "“Hour after hour, and day to day succeeds; / Till every clod and deep-drawn furrow spreads / To crumbling mould; a level surface clear, / And strew’d with corn to crown the rising year;”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Giles’s work changes over the year, and it remains a source of contentment for him. In choice B, the seasons change “from heat to cold,” and “every change still varied his employ” (his work), yet “each new duty brought its share of joy,” so the quotation shows both the changing work and the contentment it brings.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: heavy work, no pleasure",
+          "why_wrong": "This describes one exhausting task, harrowing with “wearying strides,” but it shows no pleasure and no change in his work over the year."
+        },
+        "C": {
+          "recipe": "half-match: pleasure in nature, not in work",
+          "why_wrong": "Giles is “unrepining” and drawn to “Nature’s charms” as he wanders the woods, but the lines describe his wanderings, not his work or how it changes."
+        },
+        "D": {
+          "recipe": "half-match: labor going on over time, no pleasure",
+          "why_wrong": "These lines show the plowing continuing “hour after hour” until the field is sown, but they show neither a change in Giles’s tasks nor any pleasure he takes in them."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.35",
+        "2.17"
+      ],
+      "word_count": 49,
+      "sources": [
+        {
+          "what": "Text of The Farmer's Boy, Spring section (Project Gutenberg #9092); quotations copied from it",
+          "url": "https://www.gutenberg.org/ebooks/9092"
+        },
+        {
+          "what": "The Farmer's Boy (1800) by Robert Bloomfield",
+          "url": "https://en.wikipedia.org/wiki/Robert_Bloomfield"
+        }
+      ],
+      "notes": "Medium literary item, contrast claim (changing work vs steady pleasure). Capitals in SEASONS kept as in the source. Duplicate check: Bloomfield, Farmer's Boy, Giles: no item in the bank, pending waves or official items.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "note": "quotations checked against Gutenberg #9092"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w13b3_13",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a contrast claim (the king's great fondness vs no security); half-match: the king's affection shown as secure; off-target: More's general good fortune; off-target: More's preference for freedom over court life",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The Household of Sir Thomas More is an 1852 novel by Anne Manning, written as the diary of More’s daughter Margaret. More, an English statesman, served King Henry VIII. In the novel, Manning portrays More as recognizing that the king’s considerable affection for him provides no genuine security: ______",
+      "stem": "Which quotation from The Household of Sir Thomas More most effectively illustrates the claim?",
+      "options": [
+        "“I believe he doth as singularly favour me as any Subject within this Realm. Howbeit, son Roper, I may tell thee between ourselves, I feel no Cause to be proud thereof, for if my Head would win him a Castle in France, it shoulde not fail to fly off.”",
+        "“The Cardinall may rage, but he can’t rob him of the royal Favour. The King was here yesterday, and walked for an Hour or soe about the Garden, with his Arm round Father’s Neck.”",
+        "“His Favour at home and abroad is immense: he hath good Health, soe have we alle; and his Family are established to his Mind, and settled alle about him, still under the same fostering Roof.”",
+        "“‘Happier?’ says Father, somewhat heating; ‘how can that be compassed in a Way so abhorrent to my Genius? At present, I live as I will, to which very few Courtiers can pretend.’”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim contrasts the king’s affection for More with More’s awareness that it does not keep him safe. In choice A, More grants that the king favors him as much “as any Subject within this Realm,” yet says he has “no Cause to be proud thereof,” because the king would let his head “fly off” if it would win “a Castle in France.” The quotation shows both the affection and More’s clear sense that it gives no protection.",
+      "distractors": {
+        "B": {
+          "recipe": "half-match: the king's fondness, presented as secure",
+          "why_wrong": "Margaret describes the king’s affection (“his Arm round Father’s Neck”) and treats it as safe from the Cardinal, so the quotation shows the fondness but not More’s awareness that it offers no security."
+        },
+        "C": {
+          "recipe": "off-target: More's general good fortune",
+          "why_wrong": "Margaret lists her father’s favor, health and settled family as blessings; nothing suggests he sees any danger in the king’s fondness."
+        },
+        "D": {
+          "recipe": "off-target: More prefers his freedom to court service",
+          "why_wrong": "More explains that he lives as he likes, unlike most courtiers, but the quotation does not mention the king’s fondness for him or any risk it carries."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.36",
+        "2.11"
+      ],
+      "word_count": 49,
+      "sources": [
+        {
+          "what": "Text of The Household of Sir Thomas More (Project Gutenberg #45187); quotations copied from Margaret's entries, with the source's italic markers removed",
+          "url": "https://www.gutenberg.org/ebooks/45187"
+        },
+        {
+          "what": "Anne Manning's novel in the form of a diary written by More's daughter Margaret, listed as 1852",
+          "url": "https://en.wikipedia.org/wiki/Anne_Manning_(novelist)"
+        }
+      ],
+      "notes": "Medium literary item with a contrast claim; the novel's archaic spelling is kept exactly (Cardinall, soe, alle, shoulde). The key's last clause echoes a remark More made according to William Roper's biography, which Manning puts in the diary; the remark is not widely taught. The other line about the king as 'a Lion that may, any Minute, fall on him' was left out because it would also fit the claim. Duplicate check: Anne Manning, Household of Sir Thomas More, Margaret More, Roper: no item in the bank, pending waves or official items.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "quotations checked against Gutenberg #45187 (inner double quotes rendered single); Wikipedia lists the novel as 1852"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w13b3_14",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two within-country comparisons whose directions must be opposite; IRREL overall country averages, INACC Swedish values swapped, IRREL across-country comparison within one sex",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Economists Juan-Camilo Cárdenas, Anna Dreber, Emma von Essen, and Eva Ranehill had children aged 9 to 12 in Bogotá, Colombia, and Stockholm, Sweden, participate in a cooperation game during physical education classes. Each child, paired with a classmate, split 10 balls between a private bin, which earned that child alone three points per ball, and a shared bin, which earned both children in the pair two points apiece for every ball. In the researchers’ data, whether boys or girls cooperated more apparently depended on the country: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Colombian children placed an average of 4.00 balls in the shared bin, compared with an average of 4.25 for Swedish children.",
+        "in Colombia, boys placed an average of 4.46 balls in the shared bin and girls placed 3.54, while in Sweden, boys placed an average of 4.55 balls and girls placed 3.98.",
+        "in Colombia, boys placed more balls in the shared bin than girls did (4.46 vs. 3.54), whereas in Sweden, girls placed more than boys did (4.55 vs. 3.98).",
+        "Swedish girls placed more balls in the shared bin than Colombian girls did, an average of 4.55 compared with an average of 3.54."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Average Number of Balls (out of 10) Children Placed in the Shared Bin",
+        "columns": [
+          "Country",
+          "Boys",
+          "Girls",
+          "All children"
+        ],
+        "rows": [
+          [
+            "Colombia",
+            "4.46",
+            "3.54",
+            "4.00"
+          ],
+          [
+            "Sweden",
+            "3.98",
+            "4.55",
+            "4.25"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "Balls placed in the shared bin measure cooperation, and the statement says the sex that cooperated more differed by country. Choice C shows this: in Colombia boys gave more than girls (4.46 vs. 3.54), but in Sweden girls gave more than boys (4.55 vs. 3.98).",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, but overall averages hide the sexes",
+          "why_wrong": "These country averages are accurate, but they do not separate boys from girls, so they cannot show which sex cooperated more in each country."
+        },
+        "B": {
+          "recipe": "INACC: Swedish values swapped between boys and girls",
+          "why_wrong": "The Colombian figures are right, but in Sweden boys placed 3.98 balls and girls 4.55, not the reverse; as written, boys would lead in both countries."
+        },
+        "D": {
+          "recipe": "IRREL: accurate, but compares countries within one sex",
+          "why_wrong": "This compares girls in the two countries; it does not compare boys with girls within each country, which is what the statement is about."
+        }
+      },
+      "models": [
+        "2.32",
+        "2.28",
+        "1.3"
+      ],
+      "word_count": 87,
+      "sources": [
+        {
+          "what": "Cárdenas, Dreber, von Essen, Ranehill 2014, PLoS ONE 9: e90923, Gender and cooperation in children: experiments in Colombia and Sweden (Europe PMC full text): children aged 9–12 in Bogotá and Stockholm; a prisoner's dilemma played in a physical education class, dividing 10 balls between a private bin (three points per ball to the child) and a public bin (two points per ball to each child); Table 2 average cooperation: Colombia boys 4.46, girls 3.54, all 4.00; Sweden boys 3.98, girls 4.55, all 4.25",
+          "url": "https://europepmc.org/article/PMC/PMC3948702"
+        }
+      ],
+      "notes": "Medium pairwise item with two comparisons that must run in opposite directions (like 2.32's one comparison per year). The paper reports the Swedish gender difference as only marginally significant (p = 0.066), so the passage states only the observed averages ('whether boys or girls cooperated more'). Economics / psychology. Duplicate check: Cárdenas, Dreber, Ranehill, prisoner's dilemma, Colombia and Sweden: one WIC item mentions economic games in an unrelated study; no item on children's cooperation by sex.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w13b3_15",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: treated vs untreated on the measure the claim names (current density, coated vs bare cell); IRREL two treated cells compared, wrong measure voltage, wrong measure efficiency",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Conventional silicon solar cells cannot absorb all of the incoming sunlight, so some of its energy is wasted. Maryam Hekmat and colleagues investigated whether silver nanoparticles embedded in a cell’s antireflective coating of diamond-like carbon could capture additional light. They compared a bare, uncoated cell with two coated cells: one coating contained a single layer of small nanoparticles, and the other contained two layers, the outer one composed of larger particles. Each coating increased the electric current the cell generated: for example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "the cell with two layers of nanoparticles had a current density of 38.4 mA/cm², compared with 34.2 mA/cm² for the cell with one layer.",
+        "the bare cell had an open-circuit voltage of 360 millivolts, compared with 407 millivolts for the cell with two layers of nanoparticles.",
+        "the cell with two layers of nanoparticles had an efficiency of 4.98%, nearly twice the 2.54% efficiency of the bare cell.",
+        "the cell with one layer of nanoparticles had a current density of 34.2 mA/cm², compared with 22.5 mA/cm² for the bare cell."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Performance of Three Silicon Solar Cells under Simulated Sunlight",
+        "columns": [
+          "Cell",
+          "Open-circuit voltage (millivolts)",
+          "Current density (mA/cm²)",
+          "Efficiency (%)"
+        ],
+        "rows": [
+          [
+            "bare cell (no nanoparticles)",
+            "360",
+            "22.5",
+            "2.54"
+          ],
+          [
+            "one layer of nanoparticles",
+            "396",
+            "34.2",
+            "4.08"
+          ],
+          [
+            "two layers of nanoparticles",
+            "407",
+            "38.4",
+            "4.98"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example must show a coating raising the current a cell produced, so it must compare a coated cell with the bare cell on current density. Choice D does this: the cell with one layer of nanoparticles reached 34.2 mA/cm², against 22.5 mA/cm² for the bare cell.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong comparison: two coated cells, no bare cell",
+          "why_wrong": "Both cells in this comparison have coatings, so it cannot show that a coating raised the current compared with an uncoated cell."
+        },
+        "B": {
+          "recipe": "wrong measure: voltage",
+          "why_wrong": "The figures are accurate, but open-circuit voltage is not the current the cell produced, which is what the example is about."
+        },
+        "C": {
+          "recipe": "wrong measure: efficiency",
+          "why_wrong": "The figures are accurate (4.98% is nearly twice 2.54%), but efficiency is a different measure from current density, so this is not an example of the coatings raising the current."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.19",
+        "2.14"
+      ],
+      "word_count": 83,
+      "sources": [
+        {
+          "what": "Hekmat, Shafiekhani, Khabir 2022, Scientific Reports 12: 19663, Near field and far field plasmonic enhancements with bilayers of different dimensions AgNPs@DLC for improved current density in silicon solar cells (Europe PMC full text): Ag nanoparticles embedded in an anti-reflective diamond-like carbon (DLC) layer; bare reference cell, cell with a monolayer of Ag@DLC, cell with a bilayer of different-size Ag@DLC (outer layer larger particles); under AM 1.5 G illumination (results table and text, 'open circuit voltage of 360 mV' for the bare cell): VOC 360, 396, 407; Jsc 22.5, 34.2, 38.4 mA/cm2; PCE 2.54, 4.08, 4.98%",
+          "url": "https://europepmc.org/article/PMC/PMC9668829"
+        }
+      ],
+      "notes": "Medium condition-vs-control completion with three rows and three measures; the key is the only option that compares a coated cell with the bare cell on current. The text gives the bare cell's open-circuit voltage as 360 mV, so the table's VOC column is in millivolts; 'simulated sunlight' renders AM 1.5 G illumination; 'current density' is the short-circuit current density. Technology. Duplicate check: plasmonic, silver nanoparticles, diamond-like carbon, Hekmat: no hits.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.medium.w13b3_16",
+      "template": "Q2_P5_control",
+      "subtype": "Data description: treated vs control on the measure the conclusion names (all nesting including hay use); IRREL nesting without hay (goes the other way), IRREL lying, INACC inactivity",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Before giving birth, a pig experiences a powerful instinct to construct a nest, but sows confined in farrowing crates ordinarily lack suitable building material. Lauren E. Edwards and colleagues provided sows in farrowing crates with one kilogram of lucerne (alfalfa) hay daily beginning two days before their expected farrowing date, while comparable sows received no hay. Based on video recorded during the 18 hours before the sows gave birth, the researchers concluded that the hay enabled the sows to perform more nest-building behavior.",
+      "stem": "Which choice best describes data from the table that support Edwards and colleagues’ conclusion?",
+      "options": [
+        "Sows given hay spent 9.0% of the time on nest-building behaviors that did not involve hay, compared with 11.1% for sows not given hay.",
+        "Sows given hay spent 14.8% of the time on nest-building behaviors, including their use of the hay, compared with 11.1% for sows not given hay.",
+        "Sows given hay and sows not given hay spent nearly the same share of the time lying on their sides, about 52% and 53%, respectively.",
+        "Sows given hay spent more than 80% of the 18 hours before giving birth inactive, a larger share of that time than sows not given hay spent inactive."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Percentage of Time Sows Spent on Selected Behaviors in the 18 Hours before Giving Birth",
+        "columns": [
+          "Behavior",
+          "Sows given hay",
+          "Sows not given hay"
+        ],
+        "rows": [
+          [
+            "Nest building, not involving hay",
+            "9.0",
+            "11.1"
+          ],
+          [
+            "Nest building, including hay use",
+            "14.8",
+            "11.1"
+          ],
+          [
+            "Lying on side",
+            "52.0",
+            "53.0"
+          ],
+          [
+            "Inactive",
+            "80.7",
+            "83.1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion is that the hay let sows perform more nest-building behavior. The row that counts all nest building, including use of the hay, shows sows given hay at 14.8% of the time against 11.1% for sows without hay, so choice B reports the comparison that supports the conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, but the measure excludes the hay and points the other way",
+          "why_wrong": "The figures are accurate, but they leave out nest building with the hay, and they show sows given hay doing less of this behavior, so they do not support the conclusion."
+        },
+        "C": {
+          "recipe": "IRREL: accurate, but not a nest-building measure",
+          "why_wrong": "Lying on the side is not nest building, so similar figures for the two groups say nothing about whether the hay increased nest building."
+        },
+        "D": {
+          "recipe": "INACC: comparison reversed",
+          "why_wrong": "Sows given hay were inactive 80.7% of the time, less than the 83.1% for sows not given hay; in any case, inactivity is not nest building."
+        }
+      },
+      "models": [
+        "2.25",
+        "2.3",
+        "1.22"
+      ],
+      "word_count": 83,
+      "sources": [
+        {
+          "what": "Edwards, Plush, Ralph, Morrison, Acharya, Doyle 2019, Animals 9: 558, Enrichment with Lucerne Hay Improves Sow Maternal Behaviour and Improves Piglet Survival (Europe PMC full text): sows in farrowing crates given 1 kg lucerne hay daily from 2 days before expected farrowing or no enrichment; Table 4, proportions of behaviours in the 18 h prior to farrowing, lucerne (n = 35) vs control (n = 32): vacuum nesting behaviours only 9.0 vs 11.1; vacuum nesting plus lucerne use 14.8 vs 11.1; lateral lying 52.0 vs 53.0; inactive 80.7 vs 83.1; lucerne sows performed more nest-building behaviour",
+          "url": "https://europepmc.org/article/PMC/PMC6719939"
+        }
+      ],
+      "notes": "Medium treated-vs-control item with two nesting measures, only one of which bears on the conclusion (the bank's 'two outcome measures' wrinkle at medium strength). Row labels paraphrase the paper's 'vacuum nesting behaviours only' and 'vacuum nesting behaviours + lucerne use'. Agriculture / animal welfare. Duplicate check: farrowing, lucerne, sow, piglet, Edwards, Doyle: no item on sow enrichment (piglet hits are a CID item on another subject).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.medium.w13b3_17",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a person supports a claim (the painter's work responded directly to political events at home); off-target: European influences, a Dominican folk subject, book illustration abroad",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The Dominican painter Jaime Colson (1901–1975) spent much of his career abroad, receiving his artistic training in Barcelona and Madrid and subsequently working in Paris, Mexico, and Cuba. He is best known for Neohumanism, a distinctive style that combines elements of Cubism, Surrealism, and Neoclassicism. In a paper about Colson, a student claims that his art was not detached from politics but responded directly to contemporary political developments in his native country.",
+      "stem": "Which quotation from an art historian best supports the student’s claim?",
+      "options": [
+        "“During his decade in Paris, Colson studied the paintings of Pablo Picasso and Giorgio De Chirico, and both artists left their mark on the canvases he produced through the 1930s and 1940s.”",
+        "“In Los héroes de la calle Espaillat, a 1962 painting, Colson took up very recent history, paying tribute to the student revolutionaries whom the dictatorship had arrested and killed only the year before.”",
+        "“Colson’s 1949 painting Baquiní y la ciguapa del Camú depicts a ritual wake held for a dead infant, one of many works in which he returned to religious and mystical themes.”",
+        "“While living in Mexico in the 1930s, Colson provided striking surrealist drawings for Eco, a 1934 book by his friend the poet Elías Nandino, and the drawings were much admired when the book appeared.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The student claims that Colson’s art responded directly to political events in the Dominican Republic. Choice B describes a 1962 painting that pays tribute to “the student revolutionaries whom the dictatorship had arrested and killed only the year before,” so it shows his work taking up a recent political event at home.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: artistic influences, not politics",
+          "why_wrong": "This explains which European painters influenced Colson’s style; it says nothing about politics or events in the Dominican Republic."
+        },
+        "C": {
+          "recipe": "off-target: religious themes, not politics",
+          "why_wrong": "A ritual wake and religious or mystical themes are not political events, so the quotation does not show Colson’s art responding to politics."
+        },
+        "D": {
+          "recipe": "off-target: work abroad, unrelated to politics",
+          "why_wrong": "Illustrating a friend’s book of poems in Mexico has nothing to do with political events in Colson’s home country."
+        }
+      },
+      "models": [
+        "2.23",
+        "2.29",
+        "1.15"
+      ],
+      "word_count": 72,
+      "sources": [
+        {
+          "what": "Jaime Colson (Wikipedia): Dominican modernist painter, 1901–1975; studied in Barcelona from 1919 and at the San Fernando School in Madrid; lived in Paris 1924 to 1934, where the works of Picasso and De Chirico greatly influenced his paintings of the 1930s and 1940s; in Mexico illustrated Eco by his friend the poet Elías Nandino (1934) with surrealistic drawings; taught in Havana; Neohumanism blends Cubism, Surrealism, Symbolism, Expressionism and Neoclassicism; Baquiní y la ciguapa del Camú (1949) shows a ritual wake for a dead infant; Los heroes de la calle Espaillat (1962) paid tribute to the student revolutionaries arrested, tortured and killed by the dictatorship on October 20, 1961",
+          "url": "https://en.wikipedia.org/wiki/Jaime_Colson"
+        }
+      ],
+      "notes": "Invented, unattributed art-historian quotations; every fact in them is on the cited page (checked clause by clause: decade in Paris = 1924 to 1934; 'only months before' = October 1961 to 1962; the page groups Baquiní with works exploring religious or mystical themes). Arts and humanities. Duplicate check: Jaime Colson, Neohumanism, calle Espaillat, Baquiní, Nandino: no hits in the bank, pending waves or official items. Phrase searches of the invented quotations could not be run (DuckDuckGo returned a challenge page; no other engine reachable); the quotations were written fresh and share no five-word run with the source page except names. Reviewer: 'only months before' (the killings were on October 20, 1961, a year-dated 1962 painting) narrowed to 'only the year before'; phrase searches of all four quotations run on WebSearch (exact phrases from each: 'Colson took up very recent history', 'left their mark on the canvases he produced', 'one of many works in which he returned to religious and mystical themes', 'striking surrealist drawings for Eco', 'student revolutionaries whom the dictatorship had arrested and killed'): no published match.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "key: 'completed in 1962 ... killed only months before' changed to 'a 1962 painting ... killed only the year before' (Wikipedia: killings on October 20, 1961; painting dated 1962); explanation quotation updated",
+          "invented quotations phrase-searched (WebSearch): no published match"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w13b3_18",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: one named cell (female alpacas aged 4 to 10 years); wrong cells from the same row or column",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Llamas and alpacas, domesticated animals originating in South America, have become increasingly popular in Germany: over half of the owners who responded to an online questionnaire distributed by Saskia Neubert and colleagues had begun keeping the animals within the previous six years. Altogether, the respondents reported 3,062 alpacas on 220 farms, and the table shows how those alpacas were distributed by age and sex. The table indicates that among these alpacas, the females aged 4 to 10 years numbered ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "467.",
+        "305.",
+        "268.",
+        "830."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Alpacas Reported on 220 German Farms, by Age and Sex",
+        "columns": [
+          "Age (years)",
+          "Females",
+          "Males",
+          "Castrated males"
+        ],
+        "rows": [
+          [
+            "under 1",
+            "240",
+            "235",
+            "17"
+          ],
+          [
+            "1–3",
+            "467",
+            "273",
+            "132"
+          ],
+          [
+            "4–10",
+            "830",
+            "305",
+            "268"
+          ],
+          [
+            "over 10",
+            "181",
+            "75",
+            "39"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement asks for female alpacas aged 4 to 10 years. In the table, the row for ages 4–10 and the column for females meet at 830.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row: females aged 1 to 3",
+          "why_wrong": "467 is the number of female alpacas aged 1–3, not 4–10."
+        },
+        "B": {
+          "recipe": "wrong column: males aged 4 to 10",
+          "why_wrong": "305 is the number of male alpacas aged 4–10, not females."
+        },
+        "C": {
+          "recipe": "wrong column: castrated males aged 4 to 10",
+          "why_wrong": "268 is the number of castrated male alpacas aged 4–10, not females."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.37",
+        "1.44"
+      ],
+      "word_count": 80,
+      "sources": [
+        {
+          "what": "Neubert, von Altrock, Wendt, Wagener 2021, Animals 11: 102, Llama and Alpaca Management in Germany: Results of an Online Survey among Owners (Europe PMC full text): 255 questionnaires; 55.1% of owners started keeping South American camelids in the last six years (2014–2019); Table 2, age and sex distribution of 3,062 alpacas on 220 farms (totals column and percentages omitted here)",
+          "url": "https://europepmc.org/article/PMC/PMC7825519"
+        }
+      ],
+      "notes": "Easy lookup with value-only options, all taken from neighboring cells (the bank's commonest easy recipe). Social science / agriculture (animal husbandry survey). Duplicate check: llama, alpaca, camelid, Neubert: other alpaca items concern crias' survival in the Peruvian Andes, Lake Titicaca diets and Chilean fibre herds; no item on German owners or herd structure.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w13b3_19",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports an existence claim (frogs find new pools by the smell of stagnant water); off-target options on load size, rain, tadpole growth",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "After the eggs of the brilliant-thighed poison frog (Allobates femoralis) hatch on the forest floor, the tadpoles are carried piggyback, usually by their fathers, to standing water, where the young complete their development. Suitable pools are scarce and temporary in the rainforest, so how the frogs locate new ones has remained unclear. In French Guiana, Shirley J. Serrano-Rojas and Andrius Pašukonis installed 60 artificial pools, filling some with water that smelled like an old, stagnant pool and others with clean water. They hypothesized that the frogs discover new pools by detecting the odor of stagnant water.",
+      "stem": "Which finding, if true, would most directly support the researchers’ hypothesis?",
+      "options": [
+        "More tadpoles were deposited in the pools filled with stagnant-smelling water than in the pools filled with clean water.",
+        "Frogs carried anywhere from 1 to 25 tadpoles at a time from the leaf-litter sites where their eggs had hatched to the water.",
+        "Frogs deposited more tadpoles during weeks of heavy rain than during dry weeks.",
+        "Tadpoles in pools with fallen leaves grew faster than tadpoles in pools without leaves."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The hypothesis is that frogs find new pools by the smell of stagnant water. If the stagnant-smelling pools received more tadpoles than the clean-water pools, frogs must have found and used those pools more often, which is what the hypothesis predicts.",
+      "distractors": {
+        "B": {
+          "recipe": "off-target: number of tadpoles carried",
+          "why_wrong": "How many tadpoles a frog carries says nothing about how it finds a pool."
+        },
+        "C": {
+          "recipe": "off-target: rain, not odor",
+          "why_wrong": "A link between rain and tadpole deposits does not involve the smell of the water at all."
+        },
+        "D": {
+          "recipe": "off-target: tadpole growth after deposit",
+          "why_wrong": "This concerns how tadpoles grow once in a pool, not how the frogs locate pools."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.5",
+        "1.29"
+      ],
+      "word_count": 96,
+      "sources": [
+        {
+          "what": "Serrano-Rojas, Pašukonis 2021, Journal of Experimental Biology 224: jeb243122, Tadpole-transporting frogs use stagnant water odor to find pools in the rainforest (abstract and Europe PMC full text): Allobates femoralis at the Nouragues Ecological Research Station, French Guiana; males carry 1 to 25 tadpoles to small pools; 60 artificial pools in three conditions (stagnant water, tadpole water, clean water control); more tadpoles and frogs at pools with stagnant odor cues; frogs use stagnant-water odor to discover new pools",
+          "url": "https://europepmc.org/article/PMC/PMC8627569"
+        }
+      ],
+      "notes": "Easy one-step existence claim; the key is the study's real result (10.6 tadpoles per stagnant-water pool vs about 1 for the others). The tadpole-water condition is left out of the passage for an easy item. Life science. Duplicate check: Allobates femoralis appears in a pending CoE item on territorial attacks (w7b2_14) and a WIC item on foster tadpoles (w10b7_19); neither concerns how frogs find pools or odor cues; stagnant, odor, Serrano-Rojas: no hits. The source says primarily males carry the tadpoles, hence 'usually by their fathers'.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Duplicate judged: Allobates femoralis also appears in pending w7b2_14 (territorial attacks on calling models) and w10b7_19 (foster-tadpole transport, WiC); this item's premise (finding new pools by stagnant-water odor) is in neither, and the species-shared, premise-distinct pattern is accepted elsewhere in the bank (Larinioides, red squirrel), so kept"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w13b3_20",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: the maximum of one bar graph series (camels by county), name-and-value options",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Kenya is home to roughly 4.7 million camels and produces more camel milk than any other country, and the animals are kept primarily by pastoral communities in the arid north and northeast. Camels are far from evenly distributed even within that region, however, as figures compiled by Stephen Oselu and colleagues demonstrate. Among the four counties in the graph, the county with the most camels was ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the statement?",
+      "options": [
+        "Garissa, with about 0.8 million camels.",
+        "Turkana, with about 0.3 million camels.",
+        "Mandera, with about 1.8 million camels.",
+        "Wajir, with about 1.2 million camels."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": {
+        "kind": "bar graph",
+        "title": "Camel Populations of Four Counties in Kenya",
+        "x_axis": "County",
+        "y_axis": "Number of camels (thousands)",
+        "description": "Bar graph with four bars; y-axis 0 to 2,000 in steps of 500. Garissa: about 816 thousand. Mandera: about 1,829 thousand (the tallest bar). Turkana: about 262 thousand. Wajir: about 1,177 thousand.",
+        "data": [
+          {
+            "series": "Number of camels (thousands)",
+            "points": [
+              [
+                "Garissa",
+                816
+              ],
+              [
+                "Mandera",
+                1829
+              ],
+              [
+                "Turkana",
+                262
+              ],
+              [
+                "Wajir",
+                1177
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The tallest bar in the graph belongs to Mandera, at about 1,829 thousand, or about 1.8 million camels, which is more than any of the other three counties shown.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong bar: a smaller value",
+          "why_wrong": "Garissa has about 0.8 million camels, fewer than Mandera and Wajir."
+        },
+        "B": {
+          "recipe": "wrong extreme: the smallest bar",
+          "why_wrong": "Turkana has the smallest camel population of the four counties, about 0.3 million."
+        },
+        "D": {
+          "recipe": "wrong bar: the second largest",
+          "why_wrong": "Wajir, at about 1.2 million camels, has the second-largest population; Mandera’s is larger."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.21",
+        "1.23"
+      ],
+      "word_count": 67,
+      "sources": [
+        {
+          "what": "Oselu, Ebere, Arimi 2022, International Journal of Food Science 2022: 1237423, Camels, Camel Milk, and Camel Milk Product Situation in Kenya in Relation to the World (Europe PMC full text): Table 1 (FAOSTAT 2019) Kenya 4,721,900 camels; Kenya the leading camel milk producer globally (abstract and Table 3, 1,165,210 tonnes); Table 2 camel population in selected counties: Mandera 1,828,665, Wajir 1,176,532, Garissa 816,057, Turkana 261,923; north-eastern counties host most camels; pastoral communities",
+          "url": "https://europepmc.org/article/PMC/PMC8923781"
+        }
+      ],
+      "notes": "Easy extreme item on a single-series bar graph, values in thousands. Source is a review of camel milk in Kenya. Geography / agriculture. Duplicate check: Mandera, Wajir, Garissa, Kenya camels: only a Garissa camel mobile library item; other camel items concern milk composition in Mongolia, physiology, salt caravans.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.easy.w13b3_21",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a single-trait claim (a boy consumed by a plan to give a gift); wrong subject: Miss Endell's love of flowers, Miss Endell's kindness to Johnny; off-target: Johnny's illness",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "“All A-Growin’ and A-Blowin’” is an 1880 short story by Louise Chandler Moulton. In the story, Johnny, the young nephew of a London landlady, becomes devoted to Miss Endell, a writer renting rooms in the house. Moulton portrays Johnny as preoccupied with a plan to present Miss Endell with a gift: ______",
+      "stem": "Which quotation from “All A-Growin’ and A-Blowin’” most effectively illustrates the claim?",
+      "options": [
+        "“Miss Endell had one extravagance. She could not bear to be without flowers. She did not care much for the cut and wired bouquets of the florist, but she seldom came home from her walks without some handful of wall-flowers, or a knot of violets or forget-me-nots.”",
+        "“A wild desire grew in him to buy her tea-roses—not one, only, but a whole bunch. He spent his days in thinking how it was to be done, and his nights in dreaming about it.”",
+        "“Often she took an hour from her work to read little tales to him, and it was reward enough to see how his eyes brightened, and the color came into his pale little face.”",
+        "“The next day he was taken ill. He had a fever,—a low, slow fever.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Johnny is preoccupied with a plan to give Miss Endell a gift. In choice B, Johnny wants to buy “her tea-roses,” and the plan fills both “his days” and “his nights,” showing how fully it occupies him.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong subject: Miss Endell's love of flowers",
+          "why_wrong": "This describes Miss Endell’s fondness for flowers, not Johnny’s plan to give her anything."
+        },
+        "C": {
+          "recipe": "wrong subject: Miss Endell's kindness to Johnny",
+          "why_wrong": "Here Miss Endell gives Johnny her time; the quotation is about her kindness to him, not his plan to give her a gift."
+        },
+        "D": {
+          "recipe": "off-target: Johnny's illness",
+          "why_wrong": "This tells only that Johnny fell ill; it says nothing about a gift."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.39",
+        "1.16"
+      ],
+      "word_count": 52,
+      "sources": [
+        {
+          "what": "Text of All A-Growin' and A-Blowin', the first story in New Bed-Time Stories by Louise Chandler Moulton (copyright 1880; Project Gutenberg #60418); quotations copied from it",
+          "url": "https://www.gutenberg.org/ebooks/60418"
+        }
+      ],
+      "notes": "Easy literary item, single-trait claim. Miss Endell is writing a book in the story ('Noted Irishwomen'), hence 'a writer'. Duplicate check: Louise Chandler Moulton, Bed-Time Stories, Miss Endell, tea-roses: no item in the bank, pending waves or official items.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "note": "quotations checked against Gutenberg #60418"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.easy.w13b3_22",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two comparisons between two rows of a table (farther travel but fewer roosts), full 2x2 factorial options",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The brown long-eared bat (Plecotus auritus) and the grey long-eared bat (Plecotus austriacus) look so similar that they are difficult to distinguish without careful examination. In the Havelland region of Germany, Nicole Starik and colleagues equipped five females of each species with radio transmitters and tracked their nightly movements. The researchers discovered that the two species behaved quite differently: compared with the brown long-eared bats, the grey long-eared bats traveled ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "longer distances per night and used more roosts.",
+        "shorter distances per night and used more roosts.",
+        "longer distances per night but used fewer roosts.",
+        "shorter distances per night but used fewer roosts."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Average Nightly Behavior of Radio-Tracked Female Long-Eared Bats",
+        "columns": [
+          "Species",
+          "Distance traveled per night (kilometers)",
+          "Activity area per night (hectares)",
+          "Number of roosts used"
+        ],
+        "rows": [
+          [
+            "brown long-eared bat",
+            "4.23",
+            "101.46",
+            "2.4"
+          ],
+          [
+            "grey long-eared bat",
+            "12.72",
+            "548.19",
+            "1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table shows that the grey long-eared bats traveled 12.72 kilometers per night, compared with 4.23 for the brown long-eared bats, so they traveled longer distances. But the grey long-eared bats used 1 roost on average, compared with 2.4 for the brown long-eared bats, so they used fewer roosts.",
+      "distractors": {
+        "A": {
+          "recipe": "reversed direction on roosts",
+          "why_wrong": "The grey long-eared bats did travel farther, but they used fewer roosts (1 vs. 2.4), not more."
+        },
+        "B": {
+          "recipe": "reversed direction on both measures",
+          "why_wrong": "The grey long-eared bats traveled longer distances (12.72 vs. 4.23 km) and used fewer roosts (1 vs. 2.4)."
+        },
+        "D": {
+          "recipe": "reversed direction on distance",
+          "why_wrong": "The grey long-eared bats used fewer roosts, but they traveled longer distances per night (12.72 vs. 4.23 km), not shorter."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.23",
+        "1.9"
+      ],
+      "word_count": 71,
+      "sources": [
+        {
+          "what": "Starik, Göttert, Zeller, Kanwal 2021, Animals 11: 3460, Spatial Behavior and Habitat Use of Two Sympatric Bat Species (Europe PMC full text): Plecotus auritus and P. austriacus radio-tracked in the Havelland region of Brandenburg; high phenotypic similarity; Table 1, five females of each species: travel distance per night 4.23 vs 12.72 km, activity area per night 101.46 vs 548.19 ha, number of roosts 2.4 vs 1",
+          "url": "https://europepmc.org/article/PMC/PMC8697949"
+        }
+      ],
+      "notes": "Easy pairwise item modeled on 1.3 (full factorial of two comparisons in opposite directions); the activity-area column is a neighbor the statement does not use. Life science. Duplicate check: Plecotus, long-eared bat, Starik, Havelland: only a rhetorical synthesis item on long-eared bats' quiet calls and detector surveys (different premise).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

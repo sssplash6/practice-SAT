@@ -1,0 +1,1100 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w12b1",
+  "domain": "Craft and Structure",
+  "done": true,
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      },
+      {
+        "code": "S2_hidden_assumption",
+        "name": "Agree: shared methodological assumption under a dispute"
+      },
+      {
+        "code": "S3_difference",
+        "name": "Difference: how the two authors view an object, compared on one axis"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      },
+      {
+        "code": "S1_rival_hypothesis",
+        "name": "Respond: rival hypothesis with evidence the target does not account for"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w12b1_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 1802, naturalist Alexander von Humboldt climbed Chimborazo, a volcano in Ecuador, and recorded the elevations at which its plants grew. In 2012, ecologist Naia Morueta-Holme and colleagues resurveyed the volcano. Comparing their observations with Humboldt’s, they found that the upper elevation limits of individual plant groups had risen by more than 500 meters on average as temperatures increased and glaciers retreated. <u>Thus, a warming climate has driven Chimborazo’s vegetation dramatically upslope.</u>\n\nText 2\n\nPierre Moret and colleagues found overlooked documents from Humboldt’s expedition showing that the upper part of his famous diagram of Chimborazo’s vegetation partly relied on unverified observations, and that most of his plant records from above the tree line were actually collected on Antisana, another Ecuadorian volcano. Resurveying Antisana, the team found that plants had shifted upslope by 215 to 266 meters since Humboldt’s visit: roughly half of previous estimates for the region, though consistent with shifts documented worldwide.",
+      "stem": "Based on the texts, how would Moret and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that plants in the region have moved upslope since 1802 but arguing that the movement reflects retreating glaciers rather than rising temperatures",
+        "By granting that plants in the area now grow at higher elevations than in Humboldt’s day but contending that the comparison overstates this by misplacing the source of his data",
+        "By acknowledging that parts of Humboldt’s diagram rest on observations he never verified but maintaining that his records from Chimborazo still support a shift of more than 500 meters",
+        "By accepting that Humboldt’s records can reveal how far plants have moved over time but objecting that a shift of 215 to 266 meters is too small to be linked to a changing climate"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says that plants on Chimborazo have moved “dramatically upslope,” a shift Text 1 puts at “more than 500 meters.” Moret and colleagues accept that plants have moved: on Antisana plants there “had shifted upslope by 215 to 266 meters since Humboldt’s visit.” But they found that most of Humboldt’s high-elevation plant records “were actually collected on Antisana,” not Chimborazo, and their own estimate is “roughly half of previous estimates for the region.” So they would grant the upslope movement but say the Chimborazo comparison overstates it because it assigns Humboldt’s data to the wrong mountain.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (right concession, add-on rebuttal)",
+          "why_wrong": "Text 2 grants the upslope movement, but it never weighs glaciers against temperature as causes; glaciers appear only in Text 1, alongside temperature, and Text 2 disputes the size of the shift, not its cause."
+        },
+        "C": {
+          "recipe": "D2 wrong side (right concession, Text 1’s figure kept)",
+          "why_wrong": "Text 2 does say the diagram “partly relied on unverified observations,” but it reports a shift of only “215 to 266 meters” and says most of the relevant records came from Antisana, so it would not uphold the figure of more than 500 meters."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The figure of 215 to 266 meters is Text 2’s own estimate, and Text 2 calls it “consistent with shifts documented worldwide”; nothing in Text 2 suggests the shift is too small to be linked to climate."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "word_count": 151,
+      "sources": [
+        {
+          "what": "Morueta-Holme, Engemann, Sandoval-Acuña, Jonas, Segnitz, Svenning 2015, PNAS, Strong upslope shifts in Chimborazo’s vegetation over two centuries since Humboldt (abstract): Humboldt ascended Chimborazo in 1802 and recorded plant distributions; revisited in 2012; maximum elevation limits of plant taxa up >500 m on average; consistent with increased temperatures and glacier retreat; global warming strongly reshaping tropical plant distributions",
+          "url": "https://europepmc.org/article/MED/26371298"
+        },
+        {
+          "what": "Moret, Muriel, Jaramillo, Dangles 2019, PNAS, Humboldt’s Tableau Physique revisited (abstract): overlooked historical documents; top section above tree line an intuitive construct based on unverified, partly false field data; primary plant data above tree line mostly collected on Mt. Antisana, not Chimborazo; resurvey of Antisana shows a 215- to 266-m shift over 215 years, about twice lower than previous estimates for the region, consistent with the upslope shift observed worldwide",
+          "url": "https://europepmc.org/article/MED/31138688"
+        }
+      ],
+      "notes": "Area: natural science (plant ecology, history of science), Ecuador. Concession is that plants have moved upslope (Text 2’s own Antisana result); rebuttal is the size, because Humboldt’s high-elevation data belong to another mountain. Text 2 states Moret’s findings as the team’s; it does not say that warming caused the Antisana shift, only that it matches worldwide shifts, so the key concedes movement, not cause. Author names from Crossref. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): Humboldt, Chimborazo, Antisana, Tableau, Morueta, Moret, resurvey, upslope/uphill shift: Chimborazo hits are a ceramicist, a glacier-volume table and the equatorial-bulge summit; upslope hits are pikas, mosquitoes, bears and the w9 CTC downhill-shift debate (Crimmins vs Dobrowski, a different question: cause of shift direction, not the reliability of a historical baseline).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "shortened key B, which was the longest option by over 30 percent; same meaning"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w12b1_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn an influential 1969 study, Brent Berlin and Paul Kay hypothesized that color vocabularies evolve along a narrowly constrained trajectory. According to their model and subsequent refinements of it, <u>languages acquire basic color terms in a largely predetermined sequence (a term for red, for instance, invariably precedes one for green), and a basic color term, once acquired, is never lost</u>.\n\nText 2\n\nHannah Haynie and Claire Bowern used phylogenetic methods, which model change along a genealogical tree of related languages, to reconstruct the history of basic color terms in 189 Pama-Nyungan languages of Australia. For most color pairs the model assigns to adjacent stages, the evidence was consistent with a fixed order of addition, and terms were gained considerably more often than lost. Yet models that prohibited losses failed to fit the data. Approximately 11 percent of the languages possessing a term for green lack one for red, most probably because red was abandoned.",
+      "stem": "Based on the texts, how would Haynie and Bowern (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that basic color terms are almost never lost but arguing that the order in which they are added varies from one language family to another",
+        "By granting that the sequence holds for Pama-Nyungan languages but contending that languages elsewhere lose basic color terms more often than they gain them",
+        "By acknowledging that some languages have a term for green but none for red while maintaining that this shows those languages acquired green first",
+        "By accepting that basic color terms tend to enter languages in a predictable sequence but disputing that such terms always remain once they are added"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim has two parts: color terms are acquired in a largely predetermined sequence, and a term once acquired is never lost. Haynie and Bowern found that for most color pairs “the evidence was consistent with a fixed order of addition,” which supports the first part, but “models that prohibited losses failed to fit the data,” and red was “most probably” abandoned in languages that have green but not red, which contradicts the second. Choice D states both responses.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (halves reversed)",
+          "why_wrong": "Text 2 supports a fixed order for most color pairs and reports that terms are lost, so it would neither call losses nearly nonexistent nor argue that the order varies by family; it studies only one family."
+        },
+        "B": {
+          "recipe": "D7 half right (add-on rebuttal)",
+          "why_wrong": "Text 2 examines only Pama-Nyungan languages and finds gains far more common than losses; it says nothing about languages elsewhere losing terms more often than they gain them."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 does report languages with green but no red, but it explains them as cases in which red was “most probably” abandoned, not as languages that acquired green first."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9"
+      ],
+      "word_count": 152,
+      "sources": [
+        {
+          "what": "Haynie, Bowern 2016, PNAS 113: 13666-13671, Phylogenetic approach to the evolution of color term systems (full text, PMC): Berlin and Kay 1969 model and refinements make two evolutionary claims, unidirectional development (languages gain but do not lose basic color terms) and a largely fixed order of addition; all WCS pathways add red before green; 189 Pama-Nyungan languages (Chirila database), Bayesian phylogenetic methods; broad support for the theory but extensive evidence for loss as well as gain; models setting the loss rate to zero fail to converge, a strict prohibition on loss is not compatible with the data, though additions substantially outnumber losses; for most color pairs added in adjacent mainline stages, strong evidence of dependent evolution consistent with a fixed order; no term for red in 11% of the Pama-Nyungan languages that have green, more likely a loss of red according to ancestral state reconstructions",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5137717/"
+        }
+      ],
+      "notes": "Area: social science (linguistics, cognitive anthropology), Australia. Both halves of the underlined claim come from the paper’s own statement of the Berlin and Kay model; the concession is the fixed-order support, the rebuttal is the evidence for loss. “Always comes before” follows the paper (“all pathways in the WCS model involve the addition of red before green”). Text 2 keeps the paper’s hedge (“more likely”, here “most probably”) on the loss of red. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): color terms, color naming, basic color, World Color Survey, Berlin and Kay, Pama-Nyungan, grue, Haynie, Bowern: the colour-vocabulary items in the bank are about perception (Greek and Russian blues, live WIC w3b1_06 and w3b7_08) and Vietnamese grue (transitions); none on how color vocabularies evolve.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w12b1_03",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nThe Acheulean, a toolmaking tradition characterized by large stone cutting implements such as handaxes, persisted for more than 1.5 million years, and for much of that period its tools appear to have changed remarkably little. Some researchers have attributed this apparent conservatism to the toolmakers’ cognition, proposing that early Acheulean toolmakers possessed more limited working memory and less capacity for technological invention than later humans did.\n\nText 2\n\nAt Konso in southern Ethiopia, Katsuhiro Sano and colleagues identified a 1.4-million-year-old fragment of hippopotamus thighbone that had been flaked on both faces into a handaxe. Wear along one edge suggests it was used for cutting or sawing. Contemporaneous stone tools from Konso exhibit refined shaping, including a flaking technique previously documented only at sites roughly half a million years younger. The team interprets the bone tool as further evidence of how skilled, and how versatile, its makers already were.",
+      "stem": "Based on the texts, how would Sano and colleagues (Text 2) most likely respond to the proposal discussed in Text 1?",
+      "options": [
+        "By suggesting that the finds at Konso reveal a level of technical ability among early Acheulean toolmakers that the proposal underestimates",
+        "By agreeing that early Acheulean toolmakers had limited capacities but arguing that working bone required less skill than working stone did",
+        "By pointing out that it fails to explain why early Acheulean toolmakers would have turned to bone when stone was available at Konso",
+        "By claiming that the Acheulean lasted as long as it did because its handaxes were already well suited to cutting and sawing"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s proposal explains the Acheulean’s apparent lack of change by the limited cognitive capacities of its makers. Sano and colleagues report that 1.4-million-year-old stone tools at Konso already “exhibit refined shaping,” including a technique “previously documented only at sites roughly half a million years younger,” and they interpret the bone handaxe as “further evidence of how skilled, and how versatile, its makers already were.” That evidence suggests the proposal underestimates what early Acheulean toolmakers could do.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (wrong concession)",
+          "why_wrong": "Text 2 treats the bone handaxe as a sign of high skill; it neither grants that the toolmakers had limited capacities nor compares the skill needed for bone and stone."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions both bone and stone tools at Konso, but it never says stone was available when the bone tool was made or raises the question of why bone was used."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says wear suggests the bone tool was used for cutting or sawing, but neither text explains the tradition’s long duration by how well suited its handaxes were."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Sano, Beyene, Katoh, Koyabu, Endo, Sasaki, Asfaw, Suwa 2020, PNAS 117: 18393-18400, A 1.4-million-year-old bone handaxe from Konso, Ethiopia, shows advanced tool technology in the early Acheulean (full text, PMC): Acheulean a long-term tradition (>1.5 million years) showing considerable conservatism, interpreted as stemming from restricted capacities of its makers (hierarchical perception, working memory, cognitive fluidity for invention) relative to later Homo; however, East African early Acheulean assemblages show considerable advances; bifacially flaked hippopotamus femur fragment from ~1.4 Mya Konso sediments; use-wear consistent with cutting and/or sawing; Kombewa method at Konso nearly half a million years earlier than previously known; refined blank shaping at ~1.4-1.25 Mya; bone handaxe interpreted as an additional indicator of the high level and varied repertoire of hominin skill attained by that time",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7414090/"
+        }
+      ],
+      "notes": "Area: natural science (paleoanthropology, archaeology), Ethiopia. The position in Text 1 is the one the paper itself reports and argues against (with its references), stated without names; Text 2 reports the team’s finds and their own reading. Key hedged (“suggesting ... underestimates”) because the paper says the rarity of bone handaxes precludes a definitive assessment; that caveat is left out of Text 2 so that no option turns on it. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): Acheulean (Cave of Hearths spheroids, Fordwich handaxe dating), handaxe, bone tool (Contrebandiers Cave hide tools, Tasmania tool loss), Kombewa, Konso, Olduvai (a leopard lair), Homo erectus (official CoE 2.8 Evron Quarry fire), Sano, Suwa: no item on this subject or on Acheulean conservatism.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "note": "writer note judged: “a 1.4-million-year-old” is a 2-word numeric modifier shared with the source title, far below the 6-word own-words threshold; kept",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w12b1_04",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nMany linguists hold that languages are shaped by pressure toward communicative efficiency and that this pressure tends to simplify linguistic forms. A long-standing illustration of the idea comes from the history of Chinese writing. <u>Over the more than three thousand years for which written records survive, Chinese characters are said to have grown progressively simpler in form.</u>\n\nText 2\n\nSimon Han and colleagues tested that claim against a dataset of over 500,000 images of Chinese characters, ranging from the earliest known inscriptions to modern handwriting. They found no consistent evidence of simplification over time; on average, modern characters are visually more complex than their earliest known counterparts. The researchers propose that simplicity trades off against distinctiveness, which becomes harder to maintain as a writing system’s stock of characters grows. Their results, they argue, are therefore compatible with efficiency-based accounts of language.",
+      "stem": "Based on the texts, how would Han and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By rejecting the view that pressure toward efficiency shapes writing systems, since Chinese characters became more complex rather than simpler",
+        "By conceding that the claim describes the earliest stages of Chinese writing accurately but disputing that it applies to characters in modern use",
+        "By maintaining that the evidence does not show the supposed trend, though the pressure the claim illustrates may help explain the change that did occur",
+        "By suggesting that the claim confuses the visual complexity of individual characters with the total number of different characters that writers had to learn"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says that Chinese characters grew “progressively simpler.” Han and colleagues “found no consistent evidence of simplification” and report that modern characters are “visually more complex than their earliest known counterparts,” so the record does not support the claimed trend. Yet they explain the increase by a trade-off between simplicity and distinctiveness and call their results “compatible with efficiency-based accounts of language,” so the efficiency pressures behind the claim may still help explain what happened.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement (rejects the framework the authors keep)",
+          "why_wrong": "Han and colleagues reject the simplification trend, not the role of efficiency: they argue that their results “are therefore compatible with efficiency-based accounts of language.”"
+        },
+        "B": {
+          "recipe": "D7 half right (invented concession)",
+          "why_wrong": "Text 2 reports “no consistent evidence of simplification over time” and compares the earliest and modern forms; it never grants that early Chinese writing simplified."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions the growing inventory of characters only to explain why distinctiveness matters; it does not accuse the claim of confusing complexity with the number of characters."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 139,
+      "sources": [
+        {
+          "what": "Han, Kelly, Winters, Kemp 2022, Open Mind 6: 264-279, Simplification Is Not Dominant in the Evolution of Chinese Characters (abstract and full text, PMC9987343): linguistic systems hypothesised to be shaped by pressures toward communicative efficiency driving simplification; longstanding illustration is the claim that Chinese characters progressively simplified; dataset of more than half a million images spanning more than 3,000 years (oracle bone, bronze, seal, traditional and modern forms); no consistent evidence of simplification, modern characters higher in visual complexity than earliest counterparts; simplicity trades off with distinctiveness, which is harder for large inventories and more relevant as the character inventory grew; findings compatible with functional accounts of language",
+          "url": "https://europepmc.org/article/MED/36891037"
+        }
+      ],
+      "notes": "Area: social science (linguistics, cultural evolution), China. The hard trap is A: Text 2 refutes the simplification trend but keeps the efficiency framework, so the key concedes the framework and rejects the trend. “On average” renders the paper’s net increase (some characters, such as the one for mountain, did simplify). Text 1 states the hypothesis and the long-standing claim as the paper describes them, unattributed. Idea check: the live RS item on simplified vs traditional characters (rhetorical_synthesis.DIFF.medium.w4b1_07) describes the twentieth-century reform, not long-run evolution. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): Chinese characters (20 hits: Chu Nom, MingKwai typewriter, Cangjie, telegraph codes, Xu Bing’s invented characters, dazibao, Martian script and others), oracle bone, communicative efficiency, Han, Kemp: no item on the long-run complexity of Chinese characters.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "key C reworded: the underlined claim illustrates the efficiency pressure rather than appealing to it, and trimmed so it is no longer the longest option; D lengthened by one word"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w12b1_05",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nRadiocarbon dating is a mainstay of archaeology, but on its own a date from a skeleton seldom pins down when that person lived. Once calibrated, a measurement typically corresponds to a broad span of possible years, and where the calibration curve reverses direction, a single measurement can match more than one span. <u>Such imprecision can make it difficult for archaeologists to place the individuals buried at a site in chronological order.</u>\n\nText 2\n\nAncient DNA can now reveal how people buried together were related—which individuals were the parents of others, for example. Ken Massy and colleagues combined such family-tree information with radiocarbon dates in a statistical model, treating the sequence of generations as evidence of relative age. In tests using simulated family trees, this approach often narrowed age estimates by 20 to 50 percent or more, and it could partly or almost entirely resolve dates left ambiguous by reversals in the calibration curve.",
+      "stem": "Based on the texts, how would Massy and colleagues (Text 2) most likely respond to the underlined portion of Text 1?",
+      "options": [
+        "They would argue that genetic evidence of family relationships should replace radiocarbon measurements as the main way of dating burials.",
+        "They would contend that reversals in the calibration curve matter less for dating skeletons than the precision of each radiocarbon measurement.",
+        "They would claim that the difficulty arises mainly because members of different generations were often buried together in the same graves.",
+        "They would point out that knowing how buried individuals were related can help make their radiocarbon dates more exact."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that imprecise and ambiguous radiocarbon dates make it hard to put the people buried at a site in chronological order. Massy and colleagues combined “family-tree information with radiocarbon dates,” using “the sequence of generations as evidence of relative age,” and found that this “often narrowed age estimates” and could “resolve dates left ambiguous” by the calibration curve. They would therefore say that knowledge of kinship can make those dates more exact.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Massy and colleagues combine kinship information with radiocarbon dates; Text 2 never suggests that genetic evidence should replace radiocarbon measurements."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions reversals in the calibration curve only as a source of ambiguity its method can help resolve; it does not rank them against the precision of individual measurements."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says how individuals were buried in graves; Text 1 traces the difficulty to the imprecision of calibrated dates."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7",
+        "2.11"
+      ],
+      "word_count": 151,
+      "sources": [
+        {
+          "what": "Massy, Friedrich, Mittnik, Stockhammer 2022, PLoS ONE 17: e0270374, Pedigree-based Bayesian modelling of radiocarbon dates (abstract): archaeogenetic analysis reveals biological relatedness; combining relative chronological information from pedigrees with absolute radiocarbon dates by Bayesian modelling improves age determinations; artificial pedigrees with simulated dates show improvement in many cases of at least 20 to 50%; calibrated ranges more constrained than calibrating dates independently; ambiguous calibrated dates caused by inversions of the calibration curve can be partly or almost entirely resolved; case studies of Early Bronze Age southern Germany; dates more applicable for chronological placement of the dated individuals",
+          "url": "https://doi.org/10.1371/journal.pone.0270374"
+        }
+      ],
+      "notes": "Area: natural and social science (archaeological dating, archaeogenetics), Germany. Text 1 is a problem statement in the author’s voice built from the problem the abstract addresses (imprecise and ambiguous calibrated dates, chronological placement of individuals); Text 2 reports the team’s method and simulated results. “20 to 50 percent or more” renders the abstract’s “at least between 20 to 50%.” Idea check against official 3.6 (Sterkfontein, a dating method that avoids misdating from disturbed layers): different problem (calibration imprecision) and different remedy (kinship as relative chronology). Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): pedigree (wolves, potato genebank, a Viking warrior-woman trial item), radiocarbon near kinship/relatives/genealogy, Hallstatt plateau, calibration curve, Massy, Stockhammer, Lech valley: no item on this subject.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.hard.w12b1_06",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn the 1500s and 1600s, Muslim nobles of the Mughal Empire in South Asia sponsored the translation of numerous Sanskrit texts into Persian. Historians long credited this translation movement to the tolerant, open-minded personal dispositions of the emperors themselves. Recent scholars, however, have argued that <u>the movement is best explained by practical considerations, such as the empire’s political requirements and the everyday processes through which the region’s cultures interacted</u>.\n\nText 2\n\nReligious studies scholar Shankar Nair examined one translation from that era, Mir Findiriski’s Persian rendering of a Sanskrit text, the Laghu-Yoga-Vasistha. Comparing it with the original and analyzing how it was produced, Nair concluded that Sufi thought, including Sufi conceptions of the nature of being, guided the work of translating itself. Accounts of the movement, Nair argues, must seriously consider how the Sufi outlook of the nobles involved shaped both how it operated and why it happened.",
+      "stem": "Based on the texts, how would Nair (Text 2) most likely characterize the underlined claim in Text 1?",
+      "options": [
+        "As failing to account for an influence on both the motives behind the translations and the way in which they were carried out",
+        "As wrongly dismissing the earlier view that the personal open-mindedness of the emperors was what chiefly drove the translation movement",
+        "As exaggerating how much the Persian translations of the period altered the content of the Sanskrit texts they were based on",
+        "As correct that the movement served the empire’s political requirements but mistaken in suggesting that the region’s cultures interacted in everyday ways"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim explains the translation movement by practical considerations alone. Nair concludes that Sufi thought “guided the work of translating itself” and argues that accounts of the movement must consider how the nobles’ Sufi outlook “shaped both how it operated and why it happened.” He would therefore see the claim as leaving out an influence on both why and how the translations were made.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Nair adds the nobles’ religious outlook to the account; he never defends the older view that the emperors’ personal open-mindedness chiefly drove the movement."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Nair did compare the translation with the Sanskrit original, but the underlined claim says nothing about how much translations altered their sources, so there is nothing for Nair to call exaggerated."
+        },
+        "D": {
+          "recipe": "D7 half right",
+          "why_wrong": "Text 2 never disputes either part of the practical explanation; Nair says accounts must also consider the nobles’ Sufi outlook, not that the region’s cultures failed to interact in everyday ways."
+        }
+      },
+      "models": [
+        "3.8",
+        "2.7",
+        "1.15"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Shankar Nair (Dept. of Religious Studies, University of Virginia) 2014, Sufism as Medium and Method of Translation, Studies in Religion/Sciences Religieuses 43(3): 390-410 (abstract via Crossref): Muslim nobles facilitated translation of Sanskrit texts into Persian at the height of the Mughal Empire (16th-17th c.); movement long attributed to the reputedly liberal, tolerant personal inclinations of the emperors; recent scholars argue practical socio-political considerations and quotidian cultural processes best explain it; such analyses lack sustained consideration of how the Islamic and Sufi worldview of the nobles shaped its inner workings and motivations; Nair examines Mir Findiriski’s Muntakhab-i Jug Basisht, a translation of the Laghu-Yoga-Vasistha, its content against the Sanskrit original and how Sufi thought and metaphysics informed the process of translation",
+          "url": "https://doi.org/10.1177/0008429814538228"
+        }
+      ],
+      "notes": "Area: humanities (religious studies, translation history), South Asia. Second-factor relation as in 3.8: Text 2 does not reject the practical explanation, it adds the nobles’ Sufi outlook. Text 1’s two views (older credit to the emperors, newer practical account) are those Nair’s abstract reports; Text 1 attributes them to historians and scholars without names. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): Mughal (33 hits: Hamzanama, Babur, Nur Jahan, Ibadat Khana, kos minars, globes and other subjects; none on Sanskrit-Persian translation), Findiriski/Fendereski, Yoga-Vasistha, Razmnama, Sanskrit...Persian, Truschke, Nair: no item on this subject.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_hidden_assumption.hard.w12b1_07",
+      "template": "S2_hidden_assumption",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nBlack holes in binary systems are usually discovered through the x-rays they emit while drawing material from a companion star. Todd Thompson and colleagues adopted a different approach, combining measurements of a rapidly rotating red giant’s velocity and brightness to demonstrate that it orbits a massive unseen companion every 83 days. Using estimates of the giant’s mass and size, the team calculated the companion’s mass and concluded that it is most likely a low-mass black hole, though possibly an unexpectedly massive neutron star.\n\nText 2\n\nAstrophysicists Ed van den Heuvel and Thomas Tauris contend that the companion need not be a black hole. If the red giant has about the same mass as the Sun, they argue, the companion could instead be a tightly bound pair of ordinary stars, each with about nine-tenths of the Sun’s mass. Such an arrangement would also account for the absence of detectable x-rays from the system.",
+      "stem": "Based on the texts, Thompson and colleagues (Text 1) and van den Heuvel and Tauris (Text 2) would most likely agree with which statement?",
+      "options": [
+        "The red giant in the system probably has a mass close to that of the Sun.",
+        "The red giant’s unseen companion is most likely a single object rather than a pair of stars.",
+        "What the red giant’s unseen companion is depends on how massive the red giant itself is.",
+        "A black hole in a binary system can be identified only by the x-rays it gives off."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Thompson and colleagues calculated the companion’s mass, and so its likely identity, from “estimates of the giant’s mass and size.” Van den Heuvel and Tauris argue that if “the red giant has about the same mass as the Sun,” the companion could be a pair of ordinary stars. Although they reach different conclusions, both treat the identity of the companion as following from the giant’s mass.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only (Text 2’s premise)",
+          "why_wrong": "A mass near the Sun’s is the condition van den Heuvel and Tauris propose; Thompson and colleagues’ conclusion that the companion is most likely a black hole rests on different constraints on the giant’s mass."
+        },
+        "B": {
+          "recipe": "D4 one text only (Text 1’s conclusion)",
+          "why_wrong": "Thompson and colleagues treat the companion as a single object, but van den Heuvel and Tauris argue that it could be “a tightly bound pair of ordinary stars.”"
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says black holes are “usually” discovered through x-rays and describes a different strategy, so Thompson and colleagues would reject the claim that x-rays are the only way to identify one."
+        }
+      },
+      "models": [
+        "3.1",
+        "3.4"
+      ],
+      "word_count": 149,
+      "sources": [
+        {
+          "what": "Thompson, Kochanek, Stanek, Badenes, et al. 2019, Science 366: 637-640, A noninteracting low-mass black hole-giant star binary system (abstract): black hole binaries typically found via x-ray emission from interaction and accretion; radial velocity and photometric variability data show that the bright, rapidly rotating giant 2MASS J05215658+4359220 is in a binary with a massive unseen companion; orbital period ~83 days; constraints on the giant’s mass and radius imply a companion mass indicating a noninteracting low-mass black hole or an unexpectedly massive neutron star",
+          "url": "https://europepmc.org/article/MED/31672898"
+        },
+        {
+          "what": "van den Heuvel, Tauris 2020, Science 368, Comment on “A noninteracting low-mass black hole-giant star binary system” (abstract): if the red giant’s mass is ~1 solar mass, its companion can be a close binary of two main-sequence stars, which would explain why no x-ray emission is detected",
+          "url": "https://europepmc.org/article/MED/32381688"
+        },
+        {
+          "what": "Thompson et al. 2020, Science 368, Response to Comment (abstract): van den Heuvel and Tauris argue the companion could be a binary of two 0.9 solar-mass stars if the giant has 1 solar mass; the data are most consistent with a more massive giant, implying a black hole companion",
+          "url": "https://europepmc.org/article/MED/32381689"
+        }
+      ],
+      "notes": "Area: natural science (astronomy); the star’s catalog name (2MASS J05215658+4359220) is left out of the passage. Hidden shared assumption as in 3.1: the two sides disagree about the companion, but both derive its identity from the giant’s mass. “A tightly bound pair of ordinary stars” renders “a close binary consisting of two main-sequence stars”; “nine-tenths of the Sun’s mass” is the 0.9 solar mass that Thompson’s response attributes to the comment. The companion’s mass figure is left out (the abstracts give it only as a formula). Each side’s view is stated in its own name; Thompson’s rebuttal is not used. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): black hole (blazars, Fermi bubbles, the official boundaries item on circumbinary disks, hypervelocity stars), neutron star, red giant (Mira, a Thorne-Zytkow object, the Hubble constant), radial velocity (exoplanet methods), unseen companion, Thompson, Tauris, van den Heuvel: no item on this subject.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "Text 2 reworded to break a 6-word run shared with the comment abstract (“the red giant’s mass is”); explanation quote updated"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S3_difference.hard.w12b1_08",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nMonkeys appear in several Bronze Age wall paintings from the Aegean, including one at Akrotiri on the island of Thera. Such images have traditionally been regarded as descendants of Egyptian and Near Eastern depictions. Drawing on primatology, scientific illustration, and art history, Marie Nicole Pareja and colleagues looked for features revealing which species the Akrotiri painters intended. They identified the monkeys as gray langurs of South Asia, an indication that, with Mesopotamia as an intermediary, the Aegean had connections with the Indus River Valley.\n\nText 2\n\nBernardo Urbani and Dionisios Youlatos contend that the langur identification rests solely on how the painted monkeys hold their tails. After comparing tail postures in langurs and vervet monkeys, examining the painted animals’ facial and bodily features, and reviewing evidence of the Aegean’s foreign contacts, they defend the traditional identification: the Akrotiri monkeys, like those in related paintings from Thera and Crete, are African, predominantly vervets.",
+      "stem": "Which choice best describes a difference in how Pareja and colleagues (Text 1) and Urbani and Youlatos (Text 2) view the monkeys in the Akrotiri painting?",
+      "options": [
+        "Pareja and colleagues identify the monkeys mainly from their faces and bodies, whereas Urbani and Youlatos identify them mainly from the way they hold their tails.",
+        "Pareja and colleagues regard the monkeys as evidence that the Aegean had links reaching as far as South Asia, whereas Urbani and Youlatos consider them African species.",
+        "Pareja and colleagues think that Aegean painters saw monkeys while visiting Mesopotamia, whereas Urbani and Youlatos think that the painters simply copied Egyptian images.",
+        "Pareja and colleagues consider the painting too lacking in detail to show any one species, whereas Urbani and Youlatos believe that its details reveal a particular species."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says Pareja and colleagues identified the monkeys “as gray langurs of South Asia, an indication that ... the Aegean had connections with the Indus River Valley.” Text 2 says Urbani and Youlatos conclude that the monkeys “are African, predominantly vervets.” The two teams therefore differ on where the painted monkeys came from and what they reveal about the Aegean’s contacts.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 halves reversed",
+          "why_wrong": "Text 2 says it is the langur identification that “rests solely on how the painted monkeys hold their tails,” while Urbani and Youlatos examined tails, faces, and bodies, so the option assigns the methods the wrong way around."
+        },
+        "C": {
+          "recipe": "D7 half right (invented halves)",
+          "why_wrong": "Text 1 calls Mesopotamia “an intermediary” in the Aegean’s connections with the Indus River Valley but says nothing about painters visiting it, and Text 2 never says the painters copied Egyptian images."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Pareja and colleagues looked for features indicating a species and named one, gray langurs, so they do not consider the painting too vague to show any one species."
+        }
+      },
+      "models": [
+        "3.10",
+        "1.8",
+        "1.14"
+      ],
+      "word_count": 150,
+      "sources": [
+        {
+          "what": "Pareja, McKinney, Mayhew, Setchell, Nash, Heaton 2020 (online 2019), Primates 61: 159-168, A new identification of the monkeys depicted in a Bronze Age wall painting from Akrotiri, Thera (abstract): Bronze Age Aegean wall paintings from Crete and Thera depict monkeys; traditionally considered related to and descended from Egyptian, Near Eastern and Mesopotamian monkey imagery; Aegean paintings typically lack species-level detail; team of primatologists, a taxonomic illustrator and an art historian/archaeologist identified species-indicative visual characteristics; new source region identified, the Indus River Valley; Mesopotamia as intermediary",
+          "url": "https://europepmc.org/article/MED/31808015"
+        },
+        {
+          "what": "Urbani, Youlatos 2020, Primates, Occam’s razor, archeoprimatology, and the ‘blue’ monkeys of Thera: a reply to Pareja et al. (abstract): Pareja et al. suggested the Room 6 monkeys represent Hanuman or gray langurs (Semnopithecus), a conjecture based only on the posture of the tail; Urbani and Youlatos analysed tail postures of langurs and vervets, described body and facial characteristics of the painted monkeys, reviewed evidence of cultural and trade contacts; conclude the monkeys of this fresco and related frescoes from Thera and Crete are African, Chlorocebus and Papio",
+          "url": "https://europepmc.org/article/MED/32405911"
+        },
+        {
+          "what": "Pareja, McKinney, Setchell 2020, Primates, reply to Urbani and Youlatos (abstract): Urbani and Youlatos argue for the traditional identification of the Room 6 monkeys as vervet monkeys",
+          "url": "https://europepmc.org/article/MED/32889632"
+        }
+      ],
+      "notes": "Area: arts and history (Bronze Age Aegean wall painting, archaeoprimatology), Greece. Both texts report each team’s view in that team’s name; neither is stated as the author’s own. “Traditional identification” in Text 2 follows Pareja’s reply (“argue for the traditional identification ... as vervet monkeys”). Text 2 says “predominantly vervets” because the reply assigns the Room 6 monkeys to Chlorocebus and related frescoes also to Papio. The team is described as the abstract lists it (“a collaborative team of primatologists, a taxonomic illustrator, and an art historian/archaeologist”); no role is given to Pareja herself. Later contributions (Pruetz and Greenlaw 2021 on other guenons) are left out. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): Akrotiri and Thera (live items on the town’s lack of human remains and the eruption’s radiocarbon date, a w10 CTC item on that date), Minoan (Gournia, Cypro-Minoan, Malia obsidian, a Phaistos-area find), fresco, langur, guenon, vervet (a conformity study), Pareja, Urbani, Youlatos: no item on the painted monkeys.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w12b1_09",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nThe San, hunter-gatherers of southern Africa, are known for a distinctive material culture that includes bone points for tipping arrows, wooden digging sticks, and ornamental beads of shell and ostrich eggshell. Comparable objects appear at archaeological sites throughout the region. <u>Most archaeologists have maintained that the hunter-gatherer adaptation these objects represent did not emerge until approximately 20,000 years ago</u>.\n\nText 2\n\nFrancesco d’Errico and colleagues reexamined organic artifacts from Border Cave in South Africa. These include bone points resembling the arrowheads San hunters use, one of them incised with a spiral groove containing red ochre, much as San hunters identify their own arrowheads. The team also dated a digging stick to roughly 39,000 years ago and beads of marine shell and ostrich eggshell to roughly 42,000 years ago. Essential components of San material culture, the researchers conclude, were present at Border Cave approximately 44,000 years ago.",
+      "stem": "Based on the texts, how would d’Errico and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that the San way of life first developed outside southern Africa and only later reached sites such as Border Cave",
+        "By noting that objects closely matching those of the San were being made roughly twice as long ago as the claim allows",
+        "By pointing out that the beads found at Border Cave were ornaments, so they reveal little about how people there obtained food",
+        "By agreeing that San culture began about 20,000 years ago but suggesting that a different group made the Border Cave artifacts"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says the hunter-gatherer adaptation of the San did not emerge until about 20,000 years ago. d’Errico and colleagues found San-like arrow points, a digging stick dated to roughly 39,000 years ago, and beads dated to roughly 42,000 years ago, and they conclude that “essential components of San material culture ... were present at Border Cave approximately 44,000 years ago.” That is roughly twice as long ago as the claim allows, so they would cite these objects against it.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 places early San material culture at Border Cave, in South Africa; it says nothing about the way of life arising elsewhere first."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The beads are part of the evidence in Text 2, which also includes arrow points and a digging stick; d’Errico and colleagues use all of them as signs of San material culture, not to separate ornaments from food getting."
+        },
+        "D": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 concludes that essential components of San material culture were already present about 44,000 years ago, so the team would not accept the 20,000-year date."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10",
+        "1.4"
+      ],
+      "word_count": 145,
+      "sources": [
+        {
+          "what": "d’Errico, Backwell, Villa, Degano, Lucejko, Bamford, Higham, Colombini, Beaumont 2012, PNAS 109: 13214-13219, Early evidence of San material culture represented by organic artifacts from Border Cave, South Africa (abstract): most archaeologists think San hunter-gatherer cultural adaptation emerged 20,000 years ago; reanalysis of Border Cave organic artifacts shows notched bones, wooden digging sticks, bone awls and bone points similar to those used by San as arrowheads; a point decorated with a spiral groove filled with red ochre, closely paralleling marks San make to identify their arrowheads; marine shell and ostrich eggshell beads directly dated to ~42,000 BP; digging stick dated to ~39,000 BP; key elements of San material culture place modern hunter-gatherer adaptation at ~44,000 years ago",
+          "url": "https://europepmc.org/article/MED/22847420"
+        }
+      ],
+      "notes": "Area: social science and history (archaeology), South Africa. Counterexample to a dating claim, as in 2.4 and 2.10: Text 2 supplies much older San-type objects. Text 1’s view is the one the abstract attributes to “most archaeologists.” “Roughly twice as long ago” in the key: 39,000 to 44,000 years against 20,000. The poison applicator (ricinoleic acid, a point later disputed in Evans 2012 and d’Errico’s reply) is left out of the passage. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): Border Cave (a withdrawn Lebombo bone claim), San hunter-gatherers (Twyfelfontein engravings, a quiver-tree name), ostrich eggshell (a bead exchange network 50,000 to 33,000 years ago, a different premise), bone tools (Contrebandiers Cave), arrow poison, Later Stone Age, d’Errico (Zhoukoudian ornaments): no item on this subject.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "dropped “Nevertheless,” before the underlined claim: the widespread objects do not contrast with a late date, so the connective misled"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w12b1_10",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nDiamonds often contain tiny crystals of other minerals, and geologists work out a diamond’s age and the depth at which it formed by studying these inclusions. Nearly all such research rests on one assumption: <u>that the mineral inclusions in a diamond are syngenetic—that is, that they formed at the same time as their host diamond and through the same chemical processes</u>.\n\nText 2\n\nFabrizio Nestola and colleagues examined an exceptional fragment of diamond-bearing peridotite, a type of mantle rock, together with a gem-quality diamond from it. Crystals of the mineral clinopyroxene in the surrounding rock matched the clinopyroxene inclusions in the diamond in both chemistry and crystal orientation, showing that the inclusions already existed before the diamond grew around them. Such inclusions, the researchers note, may still share the diamond’s age, because once enclosed in the diamond they are cut off from any further isotopic exchange.",
+      "stem": "Based on the texts, how would Nestola and colleagues (Text 2) most likely respond to the underlined assumption in Text 1?",
+      "options": [
+        "By arguing that ages measured from mineral inclusions can never reveal when the diamonds containing them formed",
+        "By noting that at least some inclusions formed before the diamonds that now enclose them, even if they may share those diamonds’ age",
+        "By suggesting that inclusions form through the same chemical processes as their host diamonds but at greater depths",
+        "By pointing out that gem-quality diamonds tend to contain fewer mineral inclusions than other diamonds do"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined assumption is that inclusions formed “at the same time as their host diamond.” Nestola and colleagues found that clinopyroxene inclusions matched crystals in the surrounding rock, “showing that the inclusions already existed before the diamond grew around them.” They add that such inclusions “may still share the diamond’s age.” Their finding is a counterexample to the assumption, though not a rejection of inclusion ages.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 says pre-existing inclusions “may still share the diamond’s age,” so Nestola and colleagues do not claim that inclusion ages can never date a diamond."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 shows that the inclusions existed before the diamond grew, so it does not support their forming through the same processes as the diamond; it says nothing about their forming at greater depths."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 mentions that the diamond studied was of gem quality, but neither text compares how many inclusions different kinds of diamonds contain."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10",
+        "1.4"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Nestola, Jung, Taylor 2017, Nature Communications 8: 14168, Mineral inclusions in diamonds may be synchronous but not syngenetic (abstract and full text, PMC5286202): widely assumed that inclusions and host diamonds are syngenetic, formed simultaneously and from the same chemical processes; diamond ages and depths of formation determined from inclusions, virtually every paper based on the syngenesis assumption; protogenetic inclusions formed earlier; minerals can have the same age as the diamonds once enclosed and isolated from further isotopic exchange (synchronous, not syngenetic); exceptional fragment of a diamond-bearing peridotite, its clinopyroxene and a gem-quality diamond; clinopyroxenes in the xenolith had the same chemistry and crystallographic orientation as inclusions in the diamond; a major portion of inclusions in such diamonds are protogenetic",
+          "url": "https://europepmc.org/article/MED/28117335"
+        }
+      ],
+      "notes": "Area: natural science (geology, mineralogy). Counterexample to an “always” assumption, as in 2.10: one well-documented case of inclusions older than their diamond. The key keeps the paper’s distinction between protogenetic and synchronous (A is the trap that turns the finding into a rejection of inclusion ages). “A type of mantle rock” glosses peridotite (the paper calls the fragment a mantle xenolith). Idea check: the live boundaries item on a water-bearing ringwoodite inclusion (w1b2_07) uses an inclusion as a sample of the mantle; this item concerns when inclusions form relative to the diamond. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): diamond (78 hits: ringwoodite, kimberlite ascent, lab-grown diamonds, Botswana, Anna Mani, suevite and others), inclusion near diamond, peridotite (Semail ophiolite), xenolith, Nestola: no item on this subject.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w12b1_11",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nAn influential view among social scientists holds that community life in wealthy countries has been eroding for decades, as fewer people join voluntary associations. Leisure is often offered as evidence. <u>People, this view suggests, are increasingly leaving clubs and organized groups and pursuing their hobbies and pastimes on their own instead.</u>\n\nText 2\n\nErik van Ingen and Paul Dekker analyzed Dutch time-use surveys from 1975 to 2005, in which people reported whether they had done each of many leisure activities in a club, in some other group, or alone. Over those thirty years, the share of activities done in clubs and associations stayed about the same, the share done in informal groups rose, and the share done alone actually fell. Only in certain areas, such as sports, did solitary activities gain ground on activities in clubs.",
+      "stem": "Based on the texts, how would van Ingen and Dekker (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By pointing out that Dutch residents took part in more leisure activities of every kind in 2005 than they had in 1975",
+        "By agreeing that people are leaving clubs and organized groups but arguing that they are joining informal groups rather than acting alone",
+        "By suggesting that the claim is accurate for the Netherlands but may not apply to other wealthy countries",
+        "By noting that a shift toward solitary leisure appears in only some areas of leisure rather than across leisure as a whole"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says people are leaving clubs and increasingly pursuing leisure individually. Van Ingen and Dekker found that the share of activities in clubs and associations “stayed about the same,” that the share done alone “actually fell,” and that “only in certain areas, such as sports, did solitary activities gain ground.” So they would say the shift toward solitary leisure holds in some areas but not for leisure as a whole.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 reports shares of activities performed in different settings; it says nothing about whether people took part in more leisure activities overall."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Informal groups did gain share, but Text 2 says the share of activities in clubs and associations “stayed about the same,” so people were not leaving clubs."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Van Ingen and Dekker studied only the Netherlands, and their data show that the claim does not hold there for leisure as a whole."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9",
+        "1.10"
+      ],
+      "word_count": 134,
+      "sources": [
+        {
+          "what": "van Ingen, Dekker 2011, Social Indicators Research 100: 209-224, Dissolution of Associational Life? Testing the Individualization and Informalization Hypotheses on Leisure Activities in The Netherlands Between 1975 and 2005 (abstract and full text, PMC2995203): decline-of-community thesis (Putnam), declining memberships; individualization = growing share of leisure activities performed individually, informalization = growing share in informal groups; Dutch Time Use Survey, each activity answered as not performed, in a club/voluntary association, in another kind of group, or alone; evidence for informalization but, contrary to popular belief, not for individualization; share in voluntary associations remained the same, rise in informal group activity went with a decrease in individual activities; in sports individual activities gain importance over associational activities",
+          "url": "https://europepmc.org/article/MED/21212815"
+        }
+      ],
+      "notes": "Area: social science (sociology of leisure, civil society), the Netherlands. Limit of scope as in 2.9: the claimed shift appears only in some domains (sports). Text 1 states the decline-of-community view without naming Putnam, as the paper frames it (“contrary to popular belief”). “Thirty years” is 1975 to 2005. The paper counts activities, not time spent; Text 2 speaks of shares of activities accordingly. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): leisure (39 hits, other subjects: elite hiring, Arctic expedition newspapers and more), Bowling Alone/Putnam (publisher credits and Putnam County only), informalization, individualization, voluntary association, time-use survey, van Ingen, Dekker: no item on this subject.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w12b1_12",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nAccounts of how human musical ability arose have drawn on both biological and social perspectives. Charles Darwin proposed that musicality evolved through sexual selection: in his view, making music served as a courtship display that influenced the choice of a mate. Notably, Darwin did not treat musicality as a trait belonging mainly to one sex, a view consistent with evidence that women and men alike make and enjoy music.\n\nText 2\n\nManuela Marin and Ines Rathgeber showed heterosexual university students photographs of averagely attractive faces of the other sex, each preceded by a brief piano piece presented as a performance by the person pictured. After this musical priming, women rated the faces as more attractive and expressed greater interest in dating the person. Men also expressed greater interest in dating the person, although their ratings of the faces’ attractiveness did not change significantly.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the findings reported in Text 2?",
+      "options": [
+        "As consistent with Darwin’s view, because music made its supposed performers more appealing as partners to women and men alike",
+        "As consistent with Darwin’s view, because women in the study found the faces more attractive than men did",
+        "As a challenge to Darwin’s view, because men’s ratings of the faces’ attractiveness did not change significantly",
+        "As unrelated to Darwin’s view, because the participants listened to music instead of producing it"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 explains that Darwin saw music-making as “a courtship display that influenced the choice of a mate” and did not treat musicality as belonging “mainly to one sex.” In Text 2, music presented as the pictured person’s performance raised women’s attraction to that person and raised both women’s and men’s “interest in dating the person.” The author of Text 1 would therefore see these findings as fitting Darwin’s view.",
+      "distractors": {
+        "B": {
+          "recipe": "D6 right verdict, wrong reason",
+          "why_wrong": "Text 2 reports changes within each sex after musical priming; it never compares how attractive women and men found the faces."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Men’s attractiveness ratings did not change significantly, but their interest in dating the performer did increase, which still fits the idea of music as a display influencing the choice of a partner."
+        },
+        "D": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "In Text 2 the music is presented as the pictured person’s own performance, so the participants are judging a potential partner who produced the music, as in Darwin’s idea of a courtship display."
+        }
+      },
+      "models": [
+        "1.11",
+        "2.2",
+        "2.6"
+      ],
+      "word_count": 141,
+      "sources": [
+        {
+          "what": "Marin, Rathgeber 2022, Frontiers in Psychology 13: 971988, Darwin’s sexual selection hypothesis revisited: Musicality increases sexual attraction in both sexes (abstract): theories of the origins of musicality incorporate biological and social perspectives; Darwin argued musicality evolved by sexual selection, functioning as a courtship display in reproductive partner choice; Darwin did not regard musicality as a sexually dimorphic trait, paralleling evidence that both sexes produce and enjoy music; target presented as the performer of the music (prime), 25-s piano solo primes, other-sex faces of average attractiveness; 35 female and 23 male heterosexual psychology students; after musical priming females’ attractiveness and dating desirability ratings increased significantly, in males only dating desirability increased significantly; results corroborate the sexual selection hypothesis",
+          "url": "https://europepmc.org/article/MED/36092107"
+        }
+      ],
+      "notes": "Area: social science and arts (music psychology). Case fits frame, Text 1 speaking (as in 1.11 and 2.2): Text 1 lays out Darwin’s view in the author’s voice, and the key follows the paper’s own conclusion that its results corroborate the hypothesis. The hard-looking trap is C: the men’s attractiveness ratings did not change, but their dating interest did. Participants are given as university students (the abstract says psychology students). Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): musicality, origins of music, music evolution (Patel and von Rueden on synchronous music-making, a different premise; cultural evolution rates), lullabies, music and attractiveness, Darwin and music (a Charles Darwin University affiliation only), Marin, Rathgeber: no item on this subject.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "shortened key A (was the longest option by over 30 percent); same meaning"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w12b1_13",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nMany territorial animals react less aggressively when familiar neighbors intrude than when strangers do, a tendency termed the “dear enemy” effect. A large review of published studies has confirmed that the effect is common, though it varies with whether the territory holder is breeding. One explanation is that owners can relax their defenses against neighbors whenever those neighbors pose little threat, using the time and energy saved for other activities.\n\nText 2\n\nHuisheng Wang and colleagues played recorded songs of neighboring and unfamiliar males in the territories of male dusky warblers, a songbird, at different stages of breeding. While the residents’ mates were laying eggs, a time when neighboring males could father some of the young, residents responded to neighbors as strongly as to strangers. Later, while eggs were being incubated and chicks raised, residents responded much more strongly to strangers than to neighbors.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the findings reported in Text 2?",
+      "options": [
+        "As consistent with the explanation in Text 1, because the warblers reacted to neighbors as strongly as to strangers only when neighbors posed a greater threat",
+        "As consistent with the explanation in Text 1, because the warblers reacted more strongly to strangers than to neighbors throughout the breeding season",
+        "As a challenge to the explanation in Text 1, because the warblers did not always respond less aggressively to neighbors than to strangers",
+        "As irrelevant to the explanation in Text 1, because the researchers played recorded songs instead of observing actual intrusions"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 suggests that owners relax their defenses against neighbors “whenever those neighbors pose little threat.” In Text 2, warblers treated neighbors like strangers only while their mates were laying eggs, “a time when neighboring males could father some of the young,” and responded more weakly to neighbors later. The author of Text 1 would see this pattern as fitting the explanation: defenses rose against neighbors when they became a greater threat.",
+      "distractors": {
+        "B": {
+          "recipe": "D6 right verdict, wrong reason",
+          "why_wrong": "Text 2 says that during egg laying residents “responded to neighbors as strongly as to strangers,” so the stronger response to strangers did not last through the whole breeding season."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "The explanation in Text 1 does not predict weaker responses to neighbors at all times, only when neighbors pose little threat; equal responses during egg laying, when neighbors threatened the residents’ paternity, fit it."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text questions the use of recorded songs; Text 2 reports the residents’ responses to the playbacks as evidence about how they treat neighbors and strangers."
+        }
+      },
+      "models": [
+        "1.11",
+        "2.2",
+        "2.6"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "Wang, Ma, Wang, Hou 2022, Behavioural Processes 200: 104706, Modulation of dear enemy effects by male dusky warblers (Phylloscopus fuscatus) at different reproductive stages (abstract): dear enemy effect, less aggression to neighbours than strangers; playback experiments simulating incursions by neighbours and strangers during egg-laying and incubation/nestling periods; males responded similarly to neighbours and strangers during egg laying, significantly more strongly to strangers during incubation/nestling; neighbouring males threaten paternity during egg laying; when neighbours are less of a threat, lowering defences frees time and energy for other fitness-improving activities",
+          "url": "https://europepmc.org/article/MED/35839943"
+        },
+        {
+          "what": "Werba, Stuckert, Edwards, McCoy 2022, Behavioural Processes, Stranger danger: A meta-analysis of the dear enemy hypothesis (abstract): territorial individuals less aggressive toward known neighbours than strangers; the phenomenon is common; taxonomic class and breeding status correlate with its expression",
+          "url": "https://europepmc.org/article/MED/34818561"
+        }
+      ],
+      "notes": "Area: natural science (animal behavior), China. Case fits frame, Text 1 speaking (as in 2.2 and 1.11): the frame states a threat-based reading of the dear enemy effect, built from Wang’s own explanation and the Werba meta-analysis; Text 2 gives the warbler results with the paternity point, and the key applies the frame to them. “Played recorded songs” renders “playback experiments simulating incursions.” Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): dear enemy (a Jean Webster novel only), nasty neighbor, familiar neighbor, playback with neighbors or strangers, dusky warbler, Phylloscopus, paternity (Himba fathers, land snail darts): no item on this subject.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w12b1_14",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "passage": "Text 1\n\nMilkweeds defend themselves with cardenolides, toxins that disable the sodium-potassium pump found in animal cells. Over the course of their evolution, milkweed butterflies have acquired changes in this pump’s amino acids that make it more and more resistant to cardenolides. Biologists have widely assumed that such resistance in insects evolved because it let them feed on chemically defended plants.\n\nText 2\n\nIn chemical, physiological, and growth experiments, Georg Petschenka and Anurag Agrawal found that milkweed butterfly caterpillars did not need resistant pumps to cope with the cardenolides they ate. Instead, how resistant a species’ pump was matched how much cardenolide the insects stored in their bodies, which protects them from predators. The researchers conclude that this adaptation may be linked through evolution to storing toxins rather than to eating toxic plants.",
+      "stem": "Based on the texts, the author of Text 1 and Petschenka and Agrawal (Text 2) would most likely agree with which statement?",
+      "options": [
+        "Milkweed butterflies have evolved changes to the sodium-potassium pump that make it less vulnerable to cardenolides.",
+        "Milkweed butterfly caterpillars could not feed on milkweeds without a resistant sodium-potassium pump.",
+        "Milkweed butterflies gained resistance to cardenolides mainly as a way of protecting themselves from predators.",
+        "Milkweeds produce smaller amounts of cardenolides in places where milkweed butterflies are common."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that milkweed butterflies “have acquired changes in this pump’s amino acids that make it more and more resistant to cardenolides.” Petschenka and Agrawal disagree about why this happened, linking it to storing toxins, but they too call it an “adaptation” and compare “how resistant a species’ pump was” with how much toxin it stores. Both texts therefore accept that the butterflies evolved a pump less vulnerable to these toxins.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one text only (Text 1’s assumption)",
+          "why_wrong": "Petschenka and Agrawal found that the caterpillars “did not need resistant pumps to cope with the cardenolides they ate,” so they would reject this statement."
+        },
+        "C": {
+          "recipe": "D4 one text only (Text 2’s conclusion)",
+          "why_wrong": "Linking resistance to defense against predators is Text 2’s conclusion; the author of Text 1 presents the assumption that resistance evolved so that insects could eat defended plants."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses how much cardenolide milkweeds produce in different places."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3",
+        "1.5"
+      ],
+      "word_count": 129,
+      "sources": [
+        {
+          "what": "Petschenka, Agrawal 2015, Proceedings of the Royal Society B 282: 20151865, Milkweed butterfly resistance to plant toxins is linked to sequestration, not coping with a toxic diet (abstract): insect resistance to plant toxins widely assumed to have evolved in response to using defended plants as food; milkweed butterflies (Danaini) have progressively evolved higher resistance to cardenolides through amino acid substitutions in the Na+/K+-ATPase; chemical, physiological and caterpillar growth assays on diverse milkweeds; resistant pumps not necessary to cope with dietary cardenolides; sequestration of cardenolides in the body as a defence against predators associated with the levels of resistance; major adaptations to plant toxins may be linked to sequestration and not necessarily a means to eat toxic plants",
+          "url": "https://europepmc.org/article/MED/26538594"
+        }
+      ],
+      "notes": "Area: natural science (chemical ecology, evolution). Shared premise as in 2.1: the texts disagree about why the resistance evolved, but both take the evolved, more resistant pump as given. That cardenolides act on the sodium-potassium pump is stated in the abstract (resistance “based on amino acid substitutions of their cellular sodium-potassium pump”). Text 1 states the general assumption as the abstract frames it, unattributed. Idea check: the live inferences item on Rhabdophis snakes storing toad toxins (w4b2_19) concerns where a defense comes from, not why a resistance evolved; the monarch-milkweed medication item (Lefevre 2010) is a different premise. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): milkweed, cardenolide, Danaini, Asclepias, sodium-potassium pump, sequestration of toxins, Petschenka, Agrawal: no item on this subject.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_rival_hypothesis.medium.w12b1_15",
+      "template": "S1_rival_hypothesis",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nThe Atlantic Forest of eastern South America is among the most biologically diverse regions on Earth. A long-standing explanation for such richness, the forest refuge hypothesis, holds that during glacial periods tropical forests contracted into isolated patches surrounded by open habitats, and that populations stranded in these refuges became separated and diverged into new species. A recent version associates high present-day diversity with areas where forest remained stable throughout those periods.\n\nText 2\n\nDuring the last glacial period, part of the continental shelf off eastern South America lay above sea level. Yuri Leite and colleagues combined models of where suitable forest conditions could have existed with DNA from mammal species of the central Atlantic Forest. Suitable habitat, they found, was more fragmented during the last interglacial period, and is more fragmented today, than at the peak of the last glaciation, when favorable conditions extended onto the exposed shelf and could have allowed forests to expand.",
+      "stem": "Based on the texts, how would Leite and colleagues (Text 2) most likely respond to the forest refuge hypothesis as presented in Text 1?",
+      "options": [
+        "By suggesting that the forest’s mammal species first evolved on the continental shelf before spreading into isolated refuges",
+        "By agreeing that the forest broke into patches during glacial periods but questioning whether open habitats surrounded those patches",
+        "By noting that the hypothesis may explain the diversity of the forest’s mammals but cannot account for the diversity of its plants",
+        "By arguing that it overlooks evidence that the forest may have expanded rather than broken apart during the last glacial period"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The refuge hypothesis says that during glacial periods forests “contracted into isolated patches.” Leite and colleagues found that habitat was “more fragmented” in the last interglacial and today “than at the peak of the last glaciation,” when favorable conditions “extended onto the exposed shelf and could have allowed forests to expand.” They would therefore say the hypothesis overlooks evidence that the forest may have grown, not split up, during the last glacial period.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions the exposed shelf and mammal DNA, but it never says that mammal species first evolved on the shelf; it argues that suitable forest conditions spread onto the shelf."
+        },
+        "B": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Leite and colleagues found habitat less fragmented at the peak of the last glaciation, so they would not agree that the forest broke into patches then."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 uses mammal DNA as evidence about the forest’s past, but neither text separates the diversity of mammals from that of plants."
+        }
+      },
+      "models": [
+        "2.5"
+      ],
+      "word_count": 153,
+      "sources": [
+        {
+          "what": "Leite, Costa, Loss, Rocha, Batalha-Filho, Bastos, Quaresma, et al. 2016, PNAS 113: 1008-1013, Neotropical forest expansion during the last glacial period challenges refuge hypothesis (abstract): forest refuge hypothesis, forest retraction and fragmentation in glacial periods promoting isolation and speciation in refuges surrounded by open habitats; revitalized version links high contemporary diversity to historically stable forest areas; role of the emerged continental shelf ignored; species distribution models plus coalescent simulations on DNA of mammals co-occurring in the central Atlantic Forest; more fragmentation in the last interglacial and the present than in the LGM; suitable conditions expanded onto the emerged shelf in the LGM, which would have allowed forests to expand; refuges played a minor role, if any",
+          "url": "https://europepmc.org/article/MED/26755597"
+        }
+      ],
+      "notes": "Area: natural science (biogeography, phylogeography), Brazil. Rival hypothesis as in 2.5: Text 2’s model evidence points to glacial expansion, which the refuge view does not account for; the key hedges (“may have expanded”) as the abstract does (“would have allowed”). Text 1 is the standard view, unattributed, as the abstract states it. A critique by Raposo do Amaral et al. (PNAS 2016 letter) exists; Text 2 reports Leite’s findings as theirs and the key claims only what they would say. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): refuge hypothesis, refugia, forest refuge, Pleistocene refuge, Atlantic Forest, continental shelf, last glacial maximum, Leite: hits are coral-reef refugia, beaver-dam refugia, island biocultural refugia, gorges as dry-season refugia and unrelated Atlantic Forest subjects (palm seeds, canoes, capuchins, cover change); no item on glacial forest refuges.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.medium.w12b1_16",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nAccurate maps of where people are located are vital for responding to disasters, conflicts, and epidemics. Remote sensing and geographic information systems have transformed how such maps are produced, yet population mapping remains constrained by its reliance on censuses and surveys, which are logistically demanding and infrequent. Consequently, <u>shifts in where people are over a few days, weeks, or months, or from year to year, remain hard to measure</u>.\n\nText 2\n\nPierre Deville and colleagues analyzed more than one billion mobile phone call records collected in Portugal and France, each linked to the cell tower that handled the call. From these records, they generated estimates of population density across both countries and compared them with maps created through other methods. The team also produced maps of population change over multiple timescales while keeping phone users anonymous, noting that network providers around the world collect comparable data daily.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the problem presented in Text 1?",
+      "options": [
+        "By recommending that governments conduct censuses more frequently in regions that experience disasters or epidemics",
+        "By pointing out that estimates based on mobile phone records are less reliable than census figures for measuring population density",
+        "By suggesting that a widely collected source of data could reveal short-term shifts in population that censuses fail to capture",
+        "By arguing that remote sensing has made censuses and surveys unnecessary for producing maps of where people live"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that because population mapping relies on infrequent censuses and surveys, shifts “over a few days, weeks, or months” remain “hard to measure.” Text 2 reports that Deville and colleagues used phone call records to map population density and “population change over multiple timescales,” and that providers worldwide “collect comparable data daily.” The author of Text 2 would therefore present such data as a way to track the short-term changes that censuses miss.",
+      "distractors": {
+        "A": {
+          "recipe": "D9 generic recommendation",
+          "why_wrong": "Text 2 offers phone data as an alternative to relying on censuses; it never recommends conducting censuses more often."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the team compared its estimates with maps made by other methods, but it reports no finding that phone-based estimates are less reliable than census figures."
+        },
+        "D": {
+          "recipe": "D2 wrong side (Text 1 detail turned around)",
+          "why_wrong": "Text 1 says remote sensing transformed mapping but that mapping is still constrained by censuses; Text 2 is about phone records, not remote sensing."
+        }
+      },
+      "models": [
+        "2.11"
+      ],
+      "word_count": 145,
+      "sources": [
+        {
+          "what": "Deville, Linard, Martin, Gilbert, Stevens, Gaughan, Blondel, Tatem 2014, PNAS 111: 15888-15893, Dynamic population mapping using mobile phone data (abstract): remote sensing, GIS and GPS have transformed population mapping, but mapping remains constrained by the logistics of censuses and surveys; changes across days, weeks, months or year to year are difficult to assess, limiting use in disasters, conflicts or epidemics; mobile phone calls geolocated to the tower level may overcome many limitations; more than 1 billion call records from Portugal and France; population density estimates at national scales compared with alternative mapping methods; maps of population change over multiple timescales while preserving anonymity; similar data collected every day by network providers worldwide",
+          "url": "https://europepmc.org/article/MED/25349388"
+        }
+      ],
+      "notes": "Area: social science (human geography, demography), Portugal and France. Solution relation as in 2.11: Text 1 states the problem in the author’s voice from the abstract’s own framing; Text 2 reports the method. The key hedges (“could”) as the abstract does (“may overcome many limitations ... provided that the use of MP data is properly assessed”). Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): mobile phone or cell phone (26 hits, none on population mapping or movement), call records, population maps from phones, census (111 hits, read for phone or mobility data: none), satellite poverty mapping (a different method and premise), Deville, Tatem: no item on this subject.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w12b1_17",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "passage": "Text 1\n\nThe Arabian horse is among the world’s most ancient breeds of domestic animal. It developed in the hot, dry Middle East, and it is admired for its beauty, its graceful movement, its endurance, and its ability to thrive in a harsh climate. Many horse lovers also believe that Arabians made an important contribution to the ancestry of the Thoroughbred racehorse.\n\nText 2\n\nElissa Cosgrove and colleagues studied the genomes of 378 Arabians from a dozen countries. They found considerable genetic diversity among Arabians from the Middle East, and their results support the idea that the breed first appeared in that region. However, the team detected no significant genetic contribution from Arabians to Thoroughbreds. The only exception was recent interbreeding between Thoroughbreds and the Arabians that are raced on flat tracks.",
+      "stem": "Based on the texts, the author of Text 1 and Cosgrove and colleagues (Text 2) would most likely agree with which statement?",
+      "options": [
+        "Arabian horses contributed greatly to the early ancestry of the Thoroughbred.",
+        "The Arabian horse breed first developed in the Middle East.",
+        "Arabian horses from different countries show very little genetic variation.",
+        "Thoroughbreds have more endurance than Arabian horses do."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The author of Text 1 says that the Arabian horse “developed in the hot, dry Middle East.” Cosgrove and colleagues report that their results “support the idea that the breed first appeared in that region.” Although the texts disagree about the Arabian’s role in Thoroughbred ancestry, both accept that the breed first developed in the Middle East.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This is the belief that Text 1 describes, but Cosgrove and colleagues “detected no significant genetic contribution from Arabians to Thoroughbreds,” apart from recent interbreeding."
+        },
+        "C": {
+          "recipe": "D2 contradicts Text 2",
+          "why_wrong": "Cosgrove and colleagues found “considerable genetic diversity” among Arabians, and Text 1 says nothing about genetic variation."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 1 praises the Arabian’s endurance, but neither text compares the endurance of Arabians and Thoroughbreds."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.6",
+        "1.12"
+      ],
+      "word_count": 128,
+      "sources": [
+        {
+          "what": "Cosgrove, Sadeghi, Schlamp, et al. 2020, Scientific Reports 10: 9702, Genome Diversity and the Origin of the Arabian Horse (abstract): the Arabian horse, one of the world’s oldest breeds of any domesticated animal, known for beauty, graceful movement and athletic endurance, developed in the arid Middle East; 378 Arabian horses from 12 countries, SNP arrays and whole-genome sequencing; high genetic variation and complex ancestry in Middle Eastern Arabians; contrary to popular belief, no significant genomic contribution of the Arabian to the Thoroughbred, including Y chromosome ancestry; strong evidence for recent interbreeding of Thoroughbreds with Arabians used for flat-racing competitions; data support an origin of the Arabian horse in the Middle East",
+          "url": "https://europepmc.org/article/MED/32546689"
+        }
+      ],
+      "notes": "Area: natural science (animal genetics, domestication), Middle East. Shared premise under a visible disagreement, as in 1.5 and 1.6. The belief in Text 1 is the “popular belief” the abstract names, credited to unnamed enthusiasts; that Thoroughbreds are the main racing breed is general knowledge used only as a gloss. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): Arabian (Gertrude Bell, the Arabian camel, Arabian points, footprints in the Arabian interior and other subjects), Thoroughbred, racehorse, horse breed (the Finnhorse in w12 CID, a different breed and premise), Cosgrove: no item on this subject.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.easy.w12b1_18",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "passage": "Text 1\n\nPolynesian settlers introduced taro, a tropical crop, to New Zealand after 1280 CE, yet evidence that they actually cultivated it is limited. Archaeological sites from the early period of settlement instead contain abundant evidence of hunting large animals. Thus, <u>the first settlers of New Zealand appear to have obtained their food by hunting</u>.\n\nText 2\n\nMatthew Prebble and colleagues examined sediment deposits from wetlands on Ahuahu, a small island near New Zealand’s northern coast, and discovered taro pollen dating from between 1300 and 1550 CE. Because taro plants rarely flower when they are harvested frequently, the pollen indicates that people there kept cultivating taro over many growing seasons. Eventually, settlers switched to sweet potato, a crop better suited to cooler conditions.",
+      "stem": "Based on the texts, how would Prebble and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that early settlers on Ahuahu hunted more big game than settlers in other parts of New Zealand did",
+        "By noting that taro pollen is easier to find in wetland sediment than in the soil of most archaeological sites",
+        "By pointing out that hunting was not the only way that some early settlers of New Zealand obtained food",
+        "By suggesting that the first settlers brought sweet potato to New Zealand before they brought taro"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 claims that the first settlers got their food by hunting. Prebble and colleagues found taro pollen from 1300 to 1550 CE on Ahuahu showing that “people there kept cultivating taro over many growing seasons.” So they would point out that some early settlers also grew crops, meaning hunting was not their only source of food.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about hunting on Ahuahu; it reports evidence that people there grew taro."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Prebble and colleagues did examine wetland sediment, but neither text compares how easily pollen is found in different kinds of sites."
+        },
+        "D": {
+          "recipe": "D2 reversed detail",
+          "why_wrong": "Text 2 says settlers “eventually” switched to sweet potato, after growing taro, so it does not suggest that sweet potato came first."
+        }
+      },
+      "models": [
+        "1.15"
+      ],
+      "word_count": 119,
+      "sources": [
+        {
+          "what": "Prebble, Anderson, Augustinus, et al. 2019, PNAS 116: 8824-8833, Early tropical crop production in marginal subtropical and temperate Polynesia (abstract): Polynesians introduced taro to temperate New Zealand after 1280 CE but evidence for its cultivation is limited, contrasting with abundant evidence for big game hunting and raising questions about the initial importance of crop production; fossil data from wetland sedimentary deposits on Ahuahu, a northern New Zealand offshore island; taro pollen 1300-1550 CE indicates perennial cultivation over multiple growing seasons, as plants rarely flower when frequently harvested; taro production briefly attempted before being supplanted by sweet potato, a more temperate climate-adapted crop",
+          "url": "https://europepmc.org/article/MED/30962379"
+        }
+      ],
+      "notes": "Area: social science and history (Pacific archaeology), New Zealand. Second factor as in 1.15: Text 2 adds crop growing to the hunting that Text 1 treats as the whole story. Text 1’s conclusion is its unnamed author’s, drawn from the contrast the abstract describes; no real person is credited with it. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w12, claims.txt, round1/round2; all hits read): taro (Kuk Swamp New Guinea, poi, ancient Mediterranean names), moa (ancient DNA, Haast’s eagle, seed dispersal), kumara, Polynesian crops in New Zealand, Ahuahu, Prebble: no item on this subject. The sweet potato items (Polynesian sweet potato origin) concern a different premise.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract or full text (Europe PMC, Crossref)"
+      }
+    }
+  ]
+}

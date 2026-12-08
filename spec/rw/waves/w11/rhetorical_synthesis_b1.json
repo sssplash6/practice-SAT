@@ -1,0 +1,1218 @@
+{
+  "skill": "Rhetorical Synthesis",
+  "slug": "rhetorical_synthesis",
+  "part": "w11b1",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "EXPL",
+        "name": "Explain (cause, origin, advantage, mechanism, definition, significance)"
+      },
+      {
+        "code": "STUDY",
+        "name": "Research study (aim, method, results)"
+      },
+      {
+        "code": "OVERVIEW",
+        "name": "Overview or summary"
+      },
+      {
+        "code": "RANK",
+        "name": "Order or relative degree"
+      },
+      {
+        "code": "NARR",
+        "name": "Begin a narrative"
+      },
+      {
+        "code": "DIFF",
+        "name": "Difference"
+      },
+      {
+        "code": "AUD_NEW",
+        "name": "Introduce or describe to an unfamiliar or new audience"
+      },
+      {
+        "code": "EMPH",
+        "name": "Emphasize one attribute"
+      },
+      {
+        "code": "SIM",
+        "name": "Similarity"
+      },
+      {
+        "code": "AUD_FAM",
+        "name": "Present or describe to an already familiar audience"
+      },
+      {
+        "code": "SPEC",
+        "name": "Specify or identify a single fact"
+      },
+      {
+        "code": "QUOTE",
+        "name": "Quotation"
+      },
+      {
+        "code": "DESC",
+        "name": "Describe"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "rhetorical_synthesis.EXPL.hard.w11b1_01",
+      "template": "EXPL",
+      "subtype": "Explain why (chain of bullets)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Barnard’s Star, a red dwarf about six light-years away, has the highest known proper motion, the rate at which a star’s position shifts across the sky.\n• From the early 1960s, astronomer Peter van de Kamp maintained that slight deviations in that motion indicated Jupiter-mass planets.\n• His measurements came from photographic plates exposed at Sproul Observatory’s refracting telescope.\n• In 1973, astronomers using another observatory and newer measuring techniques could not confirm the planets.\n• Astronomer John L. Hershey found that the deviations coincided with adjustments to the Sproul telescope’s objective lens.",
+      "stem": "The student wants to explain why van de Kamp’s evidence for planets orbiting Barnard’s Star came to be doubted. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Van de Kamp’s evidence came to be doubted once it emerged that the Sproul telescope’s objective lens had been adjusted to correct the deviations he attributed to planets.",
+        "Studying photographic plates from Sproul Observatory, van de Kamp contended that slight deviations in the motion of Barnard’s Star revealed planets about the mass of Jupiter.",
+        "The deviations that van de Kamp attributed to planets coincided with adjustments to the Sproul telescope’s lens, which pointed to the instrument, not the star, as their source.",
+        "In 1973, astronomers at another observatory found that the deviations van de Kamp had reported were produced by adjustments to the objective lens of their own telescope."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to explain why van de Kamp’s evidence was doubted. The notes say that his evidence was “slight deviations” in the star’s motion, recorded with the Sproul telescope and that Hershey “found that the deviations coincided with adjustments to the Sproul telescope’s objective lens.” Choice C links those facts: because the deviations lined up with changes to the telescope, the telescope rather than the star was the likely cause, which is why the planets were doubted.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (goal-shaped: reversed causal link)",
+          "why_wrong": "It gives a reason for doubt but reverses the link in the notes. Hershey found that the deviations “coincided with adjustments to the Sproul telescope’s objective lens,” which suggests the adjustments produced the deviations; nothing says the lens was adjusted to correct them."
+        },
+        "B": {
+          "recipe": "OG (the claim, not the reason it was doubted)",
+          "why_wrong": "It describes van de Kamp’s claim and his evidence but says nothing about why that evidence came to be doubted."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: wrong telescope)",
+          "why_wrong": "It attaches the lens adjustments to the other observatory’s telescope. According to the notes, the 1973 astronomers simply “could not confirm the planets”; it was the Sproul telescope’s lens whose adjustments matched the deviations."
+        }
+      },
+      "models": [
+        "3.13",
+        "3.17",
+        "ee51ad04",
+        "3fa48bf3"
+      ],
+      "word_count": 89,
+      "sources": [
+        {
+          "what": "Wikipedia, Barnard's Star (fetched): red dwarf 5.96 ly away; highest known proper motion; van de Kamp from the early 1960s claimed Jupiter-mass planets from perturbations in proper motion on Sproul Observatory plates; 1973 Gatewood and Eichhorn at a different observatory with newer plate-measuring techniques could not verify; Hershey found the apparent shifts matched the timing of adjustments to the Sproul refractor's objective lens",
+          "url": "https://en.wikipedia.org/wiki/Barnard%27s_Star"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science (astronomy: the disputed van de Kamp planets of Barnard’s Star). Band 7 moves: a why-goal over a three-link chain (deviations as evidence, the Sproul telescope as their source, lens adjustments matching their dates); two goal-shaped FALSE options that each give a reason for doubt but misstate one link (lens adjusted to correct the deviations; the other observatory’s telescope), plus an OG that states the claim. Idea check: no Barnard’s Star, van de Kamp, Sproul or retracted-planet item in satbank/rw, cb_api, waves w1 to w11 or claims (Python scan). The later confirmed small planets are left out because the goal does not need them. Reviewer idea check (w11b1): the live Inferences peryton item (Parkes bursts traced to microwave ovens) is a different case and premise (beam pattern, not instrument maintenance); kept.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "dropped “periodic” from the van de Kamp note and explanation (not on the fetched page)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Three-link why-chain (deviations as evidence, Sproul plates, lens adjustments matching them); the key states a derived relation (the instrument, not the star) the notes do not state; two goal-shaped FALSE options each give a reason for doubt and misstate one link (purpose of the lens adjustments; whose telescope); note register 5.3 chars per word. Matches 3fa48bf3 and ee51ad04."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.STUDY.hard.w11b1_02",
+      "template": "STUDY",
+      "subtype": "Study findings (two numeric findings)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Persistent winds can desiccate soil and damage the foliage of low-growing vegetable crops.\n• Windbreaks, rows of trees or tall plants bordering a field, reduce the velocity of the wind crossing it.\n• In a two-year field trial, agronomists bordered some lettuce plots with rows of tall sorghum and left adjacent plots unsheltered.\n• Finding: average wind speed at crop height was 40% lower in the sheltered plots than in the unsheltered plots.\n• Finding: the sheltered plots yielded 15% more marketable lettuce heads per hectare than the unsheltered plots.",
+      "stem": "The student wants to present the findings of the field trial. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The agronomists found that bordering lettuce plots with sorghum both slowed the wind at crop height and raised the number of marketable heads the plots yielded.",
+        "The agronomists found that wind speed at crop height was 40% lower in the unsheltered plots and that the sheltered plots yielded 15% more marketable lettuce heads.",
+        "Sorghum windbreaks cut wind speed at crop height by 40%, the agronomists found, and made the lettuce heads in the sheltered plots 15% heavier than those in the unsheltered plots.",
+        "To learn whether a windbreak could protect a low-growing crop, agronomists bordered some lettuce plots with tall sorghum and left neighboring plots unsheltered."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to present the trial’s findings. The notes give two: wind speed at crop height “was 40% lower in the sheltered plots than in the unsheltered plots,” and the sheltered plots “yielded 15% more marketable lettuce heads per hectare.” Choice A presents both findings accurately without the figures: the sorghum borders slowed the wind and raised the number of marketable heads.",
+      "distractors": {
+        "B": {
+          "recipe": "FALSE (goal-shaped: finding attached to the wrong plots)",
+          "why_wrong": "It reports both findings but attaches the lower wind speed to the unsheltered plots. According to the notes, wind speed “was 40% lower in the sheltered plots.”"
+        },
+        "C": {
+          "recipe": "FALSE (goal-shaped: wrong measure)",
+          "why_wrong": "Its wind finding is accurate, but it says the sheltered lettuce heads were 15% heavier. The notes say the sheltered plots yielded 15% more marketable heads per hectare; they give no figure for the weight of each head."
+        },
+        "D": {
+          "recipe": "OG (aim and method offered for findings)",
+          "why_wrong": "It describes why and how the trial was carried out but reports neither finding."
+        }
+      },
+      "models": [
+        "3.21",
+        "5645f119",
+        "3.10"
+      ],
+      "word_count": 86,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md). Subject replaced in review: agriculture (windbreaks for a vegetable crop). The original subject (ground seashells raising the pH of acidic pasture soil) repeated the premise of pending rhetorical_synthesis.EXPL.medium.w9b4_10 (shell sand, calcium carbonate reducing soil acidity on machair) and sat close to the eggshell roof-coating STUDY w8b1_02. Unnamed, plainly generic trial with invented figures (WAVE.md); no team, place, year or variety is named, so it points to no real study. Band 7 moves (5645f119 pattern): two numeric findings, a key that drops the numbers, two goal-shaped FALSE options (a finding attached to the wrong plots; a true first finding followed by a change of measure, heavier heads for more heads), and one aim-and-method swap. Idea check (Python scan of satbank/rw, cb_api, waves w1 to w11, claims, round1/round2): no windbreak or shelterbelt crop trial; the only windbreak hits are the Fukugi homestead trees of the Ryukyu Islands (CoE, interviews on uses), a different premise.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "replaced the subject: ground seashells raising the pH of acidic pasture repeated the premise of pending rhetorical_synthesis.EXPL.medium.w9b4_10 (shell calcium carbonate reducing soil acidity on machair); new unnamed generic windbreak trial (sorghum borders on lettuce plots) with the same band-7 shape",
+          "claimed the new subject and withdrew the old claim in claims.txt",
+          "blind_answer and agreed refer to the original item (blind-solved before review); the replacement was written by the reviewer and re-solved: one defensible option, key A"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "5645f119 pattern: two numeric findings, the key drops the numbers, two goal-shaped FALSE options misattach a finding (wrong plots) or keep one true finding and change the measure (heavier heads for more heads); no wrong option fails on its first clause alone."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.OVERVIEW.hard.w11b1_03",
+      "template": "OVERVIEW",
+      "subtype": "Historical overview",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Shinty, played mainly in Scotland, and hurling, played mainly in Ireland, are traditional Gaelic stick-and-ball games.\n• Composite rules shinty–hurling, a hybrid of the two, was devised so that players of each game could compete against one another.\n• The first such matches took place in London in 1896, between the clubs London Camanachd and London GAA.\n• After a long interruption, international fixtures between Scotland and Ireland resumed in the 1970s.\n• The rules are designed to give neither side an advantage; only goalkeepers, for instance, may catch the ball.",
+      "stem": "The student wants to provide a historical overview of composite rules shinty–hurling. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "A hybrid of two Gaelic games, composite rules shinty–hurling allows only goalkeepers to catch the ball so that neither shinty players nor hurling players gain an advantage.",
+        "Devised so that shinty and hurling players could compete, composite rules shinty–hurling was first played in 1896 by national teams from Scotland and Ireland, whose fixtures resumed in the 1970s.",
+        "First played by two London clubs in 1896, composite rules shinty–hurling has brought Scotland and Ireland together in international fixtures without a break ever since.",
+        "Composite rules shinty–hurling, created so that players of the two games could meet, dates to 1896 matches between London clubs; after a long gap, Scotland–Ireland fixtures resumed in the 1970s."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is a historical overview. Choice D spans the history in the notes: why the hybrid was created (“so that players of each game could compete against one another”), its first matches, played “in London in 1896, between the clubs London Camanachd and London GAA,” and the return of Scotland–Ireland fixtures “in the 1970s” after “a long interruption.”",
+      "distractors": {
+        "A": {
+          "recipe": "PART (purpose and one rule, no history)",
+          "why_wrong": "It explains what the hybrid is and gives one of its rules but includes none of its history, such as the 1896 matches or the 1970s revival."
+        },
+        "B": {
+          "recipe": "FALSE (goal-shaped: wrong teams for the first matches)",
+          "why_wrong": "It spans the history but says the 1896 matches were played by national teams from Scotland and Ireland. According to the notes, they were played in London “between the clubs London Camanachd and London GAA.”"
+        },
+        "C": {
+          "recipe": "FALSE (goal-shaped: overclaim)",
+          "why_wrong": "It correctly names the 1896 London matches but says Scotland and Ireland have met “without a break ever since.” The notes say international fixtures resumed in the 1970s “After a long interruption.”"
+        }
+      },
+      "models": [
+        "964c6055",
+        "3.22",
+        "3.8"
+      ],
+      "word_count": 87,
+      "sources": [
+        {
+          "what": "Wikipedia, Composite rules shinty–hurling (fetched): hybrid of the Gaelic games shinty and hurling to allow international matches; first games were challenge matches between London Camanachd and London GAA in 1896; resumption of international fixtures in the 1970s; rules designed so neither side gains an advantage; players may not catch the ball unless they are the goalkeeper",
+          "url": "https://en.wikipedia.org/wiki/Shinty%E2%80%93hurling"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: social science and culture (sport history). Real subject; facts from the fetched page; that shinty is mainly Scottish and hurling mainly Irish is general knowledge. Band 7 moves: overview of a dated arc (purpose, 1896 start, 1970s revival); two goal-shaped FALSE options that each span the history but misstate it (reversed order; continuous play against “after a long gap”) and a PART that gives purpose and a rule but no history. Idea check: no shinty, hurling, composite-rules or Gaelic-games item in satbank/rw, cb_api, waves or claims (Python scan).",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "hardened: B now spans the history but gives the 1896 matches to national teams (they were London clubs); C names the 1896 London matches correctly before the false “without a break”; key D rewritten so it no longer echoes the notes or is the longest option"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "After hardening, both FALSE options span the whole history like the key and each fails on one later detail (who played in 1896; continuity since); the key paraphrases and is not the longest option. Comparable to 964c6055, whose distractors are weaker (VAGUE, PART, PART)."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.RANK.hard.w11b1_04",
+      "template": "RANK",
+      "subtype": "Relative size on two measures",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Cave chambers can be ranked by floor area or by volume, the amount of space they enclose.\n• Malaysia’s Sarawak Chamber, discovered by British cavers in 1981, was laser-surveyed in 2011.\n• That survey measured its floor area at 164,459 square meters and its volume at about 9.58 million cubic meters.\n• China’s Miao Room, discovered by a French expedition in 1989, was laser-surveyed in 2013.\n• That survey measured its floor area at about 154,500 square meters and its volume at about 10.78 million cubic meters.",
+      "stem": "The student wants to emphasize how the sizes of the two chambers compare. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The Sarawak Chamber has a floor area of 164,459 square meters and a volume of about 9.58 million cubic meters, and the Miao Room’s figures are about 154,500 square meters and 10.78 million cubic meters.",
+        "Although the Sarawak Chamber covers a larger floor area than the Miao Room does, the Miao Room encloses a greater volume of space.",
+        "The Miao Room, discovered eight years after the Sarawak Chamber, is larger than that chamber in both floor area and volume.",
+        "The Sarawak Chamber’s floor area exceeds the Miao Room’s by about 10,000 square meters, and its volume exceeds the Miao Room’s by about 1.2 million cubic meters."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize how the chambers’ sizes compare. The notes give two measures that point in opposite directions: the Sarawak Chamber’s floor area (164,459 square meters) is larger than the Miao Room’s (about 154,500), but the Miao Room’s volume (about 10.78 million cubic meters) is larger than the Sarawak Chamber’s (about 9.58 million). Choice B states both comparisons with the right direction.",
+      "distractors": {
+        "A": {
+          "recipe": "LIST (all four figures, no comparison)",
+          "why_wrong": "It lists both chambers’ figures but never says which chamber is larger on either measure, so it leaves the comparison to the reader."
+        },
+        "C": {
+          "recipe": "FALSE (goal-shaped: one measure misread)",
+          "why_wrong": "It says the Miao Room is larger in both measures, but the notes give the Sarawak Chamber the larger floor area, 164,459 square meters against about 154,500."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: first comparison right, second reversed)",
+          "why_wrong": "Its first comparison is right (164,459 against about 154,500 square meters, a difference of about 10,000), but it reverses the second: the notes give the Miao Room the greater volume, about 10.78 million cubic meters against about 9.58 million."
+        }
+      },
+      "models": [
+        "5fa51c86",
+        "3.15",
+        "2.37"
+      ],
+      "word_count": 83,
+      "sources": [
+        {
+          "what": "Wikipedia, Sarawak Chamber (fetched): largest known cave chamber by area, second by volume after the Miao Room; Gunung Mulu National Park, Sarawak; discovered January 1981 by British cavers Andy Eavis, Dave Checkley and Tony White; 2011 laser-scan figures 9,579,205 m3 and 164,459 m2",
+          "url": "https://en.wikipedia.org/wiki/Sarawak_Chamber"
+        },
+        {
+          "what": "Wikipedia, Miao Room (fetched): largest known cave chamber by volume; Gebihe cave system, Ziyun Getu He National Park, Guizhou; discovered by the French expedition Gebihe '89 in 1989; measured with 3-D laser scanners by a British-led expedition in 2013; area 154,500 m2, volume 10,780,000 m3",
+          "url": "https://en.wikipedia.org/wiki/Miao_Room"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science (geology and caving). Band 7 moves (5fa51c86 pattern): two measures pointing in opposite directions; the key states both relations without numbers; one LIST option and two goal-shaped FALSE comparisons (one measure misread; both reversed). Figures rounded from the fetched pages (9,579,205 to about 9.58 million). Idea check: no Sarawak Chamber, Miao Room, Gebihe or largest-cave-chamber item in satbank/rw, cb_api, waves or claims (Python scan); the deepest-caves item (Veryovkina, Krubera) concerns depth, a different premise. Reviewer idea check (w11b1): the live RS SPEC item on Hang Son Doong (largest cave passage, location) is a different premise; kept.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "replaced D, which mirrored the key with both directions reversed, with a comparison whose first half is true (about 10,000 square meters more floor area) and whose second half reverses the volume relation"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "5fa51c86 pattern: two measures pointing opposite ways, key states both relations without numbers; LIST option plus two goal-shaped FALSE comparisons, one of them true on area and reversed on volume (derived differences), so no wrong option mirrors the key."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.NARR.hard.w11b1_05",
+      "template": "NARR",
+      "subtype": "Begin a narrative",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Transandine Railway traversed the Andes between Mendoza, Argentina, and Los Andes, Chile, ascending to nearly 3,200 meters.\n• In 1874, Chile’s government awarded brothers Juan and Mateo Clark a concession to construct the line.\n• Financial difficulties postponed construction until 1887, and the complete line did not open until 1910.\n• Trains frequently became stuck in snowbanks, sometimes stranding passengers for days.\n• Never a commercial success, the railway stopped running across the Andes in 1984.",
+      "stem": "The student wants to begin a narrative about the history of the Transandine Railway. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "After years in which trains were trapped in snowbanks and passengers stranded for days, the Transandine Railway, never a commercial success, stopped running across the Andes in 1984.",
+        "Delayed by financial problems, construction of the Transandine Railway finally began in 1887, and the line would open in its entirety in 1910.",
+        "In 1874, the Chilean government gave brothers Juan and Mateo Clark permission to build a railway across the Andes from Mendoza, Argentina, to Los Andes, Chile.",
+        "In 1874, brothers Juan and Mateo Clark opened a railway that carried passengers across the Andes between Mendoza, Argentina, and Los Andes, Chile."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "A narrative about the railway’s history should begin with its earliest event. According to the notes, that is the 1874 concession: “Chile’s government awarded brothers Juan and Mateo Clark a concession to construct the line.” Choice C opens there and identifies the railway’s route.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (jumps to the end of the story)",
+          "why_wrong": "It describes the railway’s troubles and its 1984 closure, the end of the history rather than its beginning."
+        },
+        "B": {
+          "recipe": "PART (starts in the middle)",
+          "why_wrong": "It begins with the 1887 start of construction, which the notes place after the 1874 concession and after the financial delays it mentions, so it does not start the history at its beginning."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: wrong event for the date)",
+          "why_wrong": "It has the right date and people but says the Clarks opened the railway in 1874. The notes say 1874 was when they received a concession to build it; the full line did not open until 1910."
+        }
+      },
+      "models": [
+        "af88c47a",
+        "3.5"
+      ],
+      "word_count": 73,
+      "sources": [
+        {
+          "what": "Wikipedia, Transandine Railway (fetched): Mendoza to Santa Rosa de Los Andes via Uspallata Pass; initiated by Juan and Mateo Clark, Chilean government concession 1874; financial problems, work began at Los Andes in 1887; entire line opened 1910; highest point almost 3,200 m (summit tunnel); trains often stuck in snowbanks, passengers sometimes stranded for days; never a commercial success; out of service since 1984",
+          "url": "https://en.wikipedia.org/wiki/Transandine_Railway"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: history (railway history, Argentina and Chile). Band 7 moves: the chronological start must be found among four dated events; a goal-shaped FALSE that keeps the opening date and names but swaps the event (concession made an opening), a PART that starts mid-story with a later beginning (construction), and an OG that jumps to the end. Idea check: no Transandine, Uspallata or Clark brothers item; the only Andes-railway item is a CoE table on Andes vs Alps summit elevations, a different premise (Python scan).",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The goal reduces to finding the earliest event, and the goal-shaped FALSE option (opened in 1874) fails on one stated fact; the other two wrong options start plainly later. Hardening with a scene-setting opener would make a second option defensible as a narrative opening, so it stays a strong band 6 on a band-7 template (af88c47a)."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w11b1_06",
+      "template": "DIFF",
+      "subtype": "Difference between two items",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• In brickwork, a stretcher is a brick laid with its long side exposed; a header is laid with its short end exposed.\n• Bricklayers arrange these bricks in patterns called bonds.\n• English bond alternates courses (horizontal rows) consisting entirely of stretchers with courses consisting entirely of headers.\n• Flemish bond alternates individual stretchers and headers within every course.\n• In both bonds, each header is centered above a stretcher in the course below.",
+      "stem": "The student wants to emphasize a difference between English bond and Flemish bond. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "English bond alternates whole courses of stretchers with whole courses of headers, whereas Flemish bond alternates stretchers and headers within each course.",
+        "In both English bond and Flemish bond, each header is centered above a stretcher in the course below it.",
+        "In Flemish bond, every course alternates stretchers, which are laid with their long sides exposed, and headers, which are laid with their ends exposed.",
+        "English bond and Flemish bond are two of the patterns, known as bonds, in which bricklayers arrange stretchers and headers."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize a difference between the two bonds. The notes say that English bond alternates “courses ... consisting entirely of stretchers with courses consisting entirely of headers,” while Flemish bond “alternates individual stretchers and headers within every course.” Choice A sets these two arrangements side by side with “whereas.”",
+      "distractors": {
+        "B": {
+          "recipe": "REL (similarity instead of difference)",
+          "why_wrong": "It states something the two bonds have in common, the placement of headers over stretchers, rather than a difference."
+        },
+        "C": {
+          "recipe": "PART (one bond only)",
+          "why_wrong": "It describes only Flemish bond, so it does not contrast it with English bond."
+        },
+        "D": {
+          "recipe": "OG (introduces both bonds)",
+          "why_wrong": "It identifies both as bonds but says nothing about how they differ."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.23",
+        "2.41"
+      ],
+      "word_count": 70,
+      "sources": [
+        {
+          "what": "Wikipedia, Brickwork (fetched): stretcher, a brick laid flat with its long narrow side exposed; header, laid flat with its width exposed; English bond, alternating stretching and heading courses with headers centred over the midpoint of the stretchers; Flemish bond, one stretcher between headers within the course, headers centred over the stretchers in the course below",
+          "url": "https://en.wikipedia.org/wiki/Brickwork"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: arts (architecture and building craft). Parallel pair with exactly one shared trait (header placement) for the REL option. Idea check: no English bond, Flemish bond, header-stretcher or brick-bond item (Python scan); the adobe vs rammed earth DIFF item compares wall materials, a different premise.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w11b1_07",
+      "template": "DIFF",
+      "subtype": "Difference between two practices",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Hae Nang Maew is a Cambodian and Thai folk ritual for summoning rain during droughts.\n• Villagers parade a cat in a basket while onlookers splash it with water.\n• Thai anthropologist Phraya Anuman Rajadhon explained that cats hate getting wet and have traditionally been linked to droughts.\n• In Cambodia, the procession is still performed with a live cat.\n• In Thailand, some villages substitute a stuffed teddy bear to avoid mistreating animals.",
+      "stem": "The student wants to emphasize a difference between how the ritual is performed in Cambodia and in Thailand. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In both Cambodia and Thailand, villagers perform Hae Nang Maew during droughts, parading a figure through the village in a procession meant to summon rain.",
+        "Phraya Anuman Rajadhon, a Thai anthropologist, explained that cats have traditionally been linked to droughts, which is why onlookers splash them with water.",
+        "Hae Nang Maew, a ritual meant to summon rain, is not performed in quite the same way in Thailand as it is in Cambodia.",
+        "While the ritual is still performed with a live cat in Cambodia, a stuffed teddy bear sometimes takes the cat’s place in Thailand."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize how the ritual differs between the two countries. The notes say that in Cambodia “the procession is still performed with a live cat,” while in Thailand “some villages substitute a stuffed teddy bear.” Choice D contrasts these two practices with “While.”",
+      "distractors": {
+        "A": {
+          "recipe": "REL (similarity instead of difference)",
+          "why_wrong": "It describes what the ritual has in common in both countries rather than how it differs."
+        },
+        "B": {
+          "recipe": "OG (the reason for splashing the cat)",
+          "why_wrong": "It explains why water is poured on the cat but does not compare the ritual in Cambodia and Thailand."
+        },
+        "C": {
+          "recipe": "VAGUE (difference asserted, not specified)",
+          "why_wrong": "It says the ritual differs between the countries but never says how."
+        }
+      },
+      "models": [
+        "2.30",
+        "2.19",
+        "1.2"
+      ],
+      "word_count": 70,
+      "sources": [
+        {
+          "what": "Wikipedia, Hae Nang Maew (fetched): rainmaking cat procession in Cambodia and Central and Northeast Thailand during drought; cat in a bamboo or rattan basket, band, bystanders pour water on the cat; Phraya Anuman Rajadhon: cats dislike being wet and have since olden days been associated with causing droughts; still done as such in Cambodia, in Thailand updated to avoid what could be interpreted as animal torture; in Isan the cat has sometimes been replaced by a stuffed teddy bear",
+          "url": "https://en.wikipedia.org/wiki/Hae_Nang_Maew"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: social science and culture (folk ritual, Southeast Asia). Option A says “a figure” so that it stays true for both countries. Idea check: no Hae Nang Maew or cat-procession item; the only rain-ritual item is a Transitions item on European rogations (Python scan).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w11b1_08",
+      "template": "AUD_NEW",
+      "subtype": "Describe a practice to an unfamiliar audience",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Kumortuli is a neighborhood in North Kolkata, India, along the Hooghly River.\n• It has long been known as a potters’ quarter.\n• Its potters originally shaped pots from river clay and sold them at a nearby market.\n• Today, Kumortuli’s artisans are known for sculpting clay idols of gods and goddesses for religious festivals.\n• The idols are used throughout Kolkata and beyond, and Kumortuli regularly exports them.",
+      "stem": "The student wants to describe the work that Kumortuli’s artisans are known for today to an audience unfamiliar with Kumortuli. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Kumortuli’s artisans are known for sculpting clay idols of gods and goddesses, which are used well beyond the city.",
+        "Artisans in Kumortuli, a potters’ quarter in the Indian city of Kolkata, are known for sculpting clay idols of deities for religious festivals.",
+        "Kumortuli lies in North Kolkata along the Hooghly River, the source of the clay its potters originally used.",
+        "Kumortuli, a neighborhood in North Kolkata, India, was originally home to potters who shaped pots from river clay and sold them at a nearby market."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to describe the artisans’ present-day work for readers who do not know Kumortuli. Choice B first identifies Kumortuli as “a potters’ quarter in the Indian city of Kolkata” and then states what its artisans are known for today: “sculpting clay idols of deities” for “religious festivals.”",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (no orienting context)",
+          "why_wrong": "It describes the idols but never says what or where Kumortuli is, which an unfamiliar audience would need to know."
+        },
+        "C": {
+          "recipe": "OG (location, not the work)",
+          "why_wrong": "It locates Kumortuli but does not describe the work its artisans are known for."
+        },
+        "D": {
+          "recipe": "OG (past work, not present work)",
+          "why_wrong": "It introduces Kumortuli but describes the pots its potters originally made, not the idols its artisans are known for today."
+        }
+      },
+      "models": [
+        "2.34",
+        "2.36",
+        "2.8"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Wikipedia, Kumortuli (fetched): traditional potters' quarter in North Kolkata, between Rabindra Sarani and the Hooghly River; potters originally used river clay for pots sold at Sutanuti Bazar; makes clay idols for various festivals and regularly exports them; Durga and Ganesha idols",
+          "url": "https://en.wikipedia.org/wiki/Kumortuli"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: arts and culture (craft quarter, Kolkata). Idea check: no Kumortuli or Durga idol item (Python scan of Kumortuli, Kumartuli, Durga, clay idol).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "removed “such as Durga and Ganesha” from the notes and option A: the fetched page names those deities only for a temple idol, not as Kumortuli’s work; now “gods and goddesses” (page: images of gods and goddesses)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.medium.w11b1_09",
+      "template": "EMPH",
+      "subtype": "Emphasize an attribute (loss)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Majuli is a river island in the Brahmaputra, located in the northeastern Indian state of Assam.\n• In 2016, it became India’s first island to be made an administrative district.\n• Guinness World Records lists Majuli as the largest inland river island on Earth.\n• In the 1790s, the island encompassed approximately 1,300 square kilometers.\n• By 2024, persistent erosion by the river had diminished its area to approximately 880 square kilometers.",
+      "stem": "The student wants to emphasize how much of Majuli’s area has been lost to erosion. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Named the largest inland river island on Earth by Guinness World Records, Majuli lies in the Brahmaputra in the northeastern Indian state of Assam.",
+        "In 2016, Majuli, a river island in the Brahmaputra, became India’s first island to be made an administrative district.",
+        "Erosion has cost Majuli roughly a third of its area, shrinking the island from about 1,300 square kilometers to about 880.",
+        "As of 2024, Majuli, a river island in the Brahmaputra, encompassed approximately 880 square kilometers."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize how much land Majuli has lost. The notes say that in the 1790s the island “encompassed approximately 1,300 square kilometers” and that by 2024 erosion “had diminished its area to approximately 880 square kilometers.” Choice C gives both figures and stresses the scale of the loss, roughly a third of the island.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (emphasizes size, not loss)",
+          "why_wrong": "It stresses how large Majuli is, not how much of it erosion has removed."
+        },
+        "B": {
+          "recipe": "OG (district status)",
+          "why_wrong": "It gives Majuli’s status as a district, which has nothing to do with erosion."
+        },
+        "D": {
+          "recipe": "PART (present area only)",
+          "why_wrong": "It gives the island’s current area but not its earlier area, so it does not show how much was lost."
+        }
+      },
+      "models": [
+        "2.40",
+        "2.20",
+        "1.16"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "Wikipedia, Majuli (fetched): largest river island in Assam, in the Brahmaputra; about 1,300 km2 in the 1790s; erosion reduced it to about 880 km2 as of 2024; first island in India designated a district, 2016; Guinness World Records: world's largest inland river island",
+          "url": "https://en.wikipedia.org/wiki/Majuli"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science and geography (river erosion). Key derives “roughly a third” from 1,300 and 880 (a loss of 420, about 32%). Idea check: no Majuli or river-island erosion item (Python scan; the only “river island” hit is a frog study site).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.medium.w11b1_10",
+      "template": "EMPH",
+      "subtype": "Emphasize an attribute (thoroughness)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Morris Villarroel, a professor of animal psychology, works at Spain’s Technical University of Madrid.\n• In February 2010, he began systematically documenting his daily life, a practice known as lifelogging.\n• He took up the practice hoping it would sharpen his memory and help him manage his time.\n• At intervals of 15 to 30 minutes, he records his activities and whereabouts in a notebook.\n• By December 2019, he had filled 307 notebooks.\n• He additionally tracks his physical activity with a wearable fitness device.",
+      "stem": "The student wants to emphasize the thoroughness of Villarroel’s record of his life. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Recording his activities and whereabouts every 15 to 30 minutes, Villarroel had filled 307 notebooks by December 2019.",
+        "Villarroel, a professor of animal psychology at Spain’s Technical University of Madrid, began lifelogging in February 2010.",
+        "Villarroel documents his daily life, a practice known as lifelogging.",
+        "Lifelogging, the practice of systematically documenting one’s daily life, is something that Villarroel has been doing ever since February 2010."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize how thorough Villarroel’s record is. The notes say that “At intervals of 15 to 30 minutes, he records his activities and whereabouts in a notebook” and that “By December 2019, he had filled 307 notebooks.” Choice A combines how often he writes with how much he has written.",
+      "distractors": {
+        "B": {
+          "recipe": "OG (identity and start date)",
+          "why_wrong": "It tells who Villarroel is and when he began, not how thorough his record is."
+        },
+        "C": {
+          "recipe": "VAGUE (names the practice without detail)",
+          "why_wrong": "It says that he keeps a record but gives nothing that shows how thorough it is."
+        },
+        "D": {
+          "recipe": "OG (how long, not how thorough)",
+          "why_wrong": "It defines lifelogging and says how long he has done it, which emphasizes duration rather than the detail of his record."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.33",
+        "2.14"
+      ],
+      "word_count": 81,
+      "sources": [
+        {
+          "what": "Wikipedia, Morris Villarroel (fetched): Spanish professor of animal psychology at the Technical University of Madrid; lifelogging since February 2010; writes what he is doing and where at intervals of about 15 to 30 minutes; 307 notebooks as of December 2019; records movements with a fitness tracker",
+          "url": "https://en.wikipedia.org/wiki/Morris_Villarroel"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: social science (self-tracking, a living academic described only through his public lifelogging project; no family details used). Job title from the fetched page. The camera years are left out so that no wrong option carries a second sign of thoroughness. Idea check: no Villarroel or lifelogging item (Python scan).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXPL.medium.w11b1_11",
+      "template": "EXPL",
+      "subtype": "Explain why",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Teegarden’s Star is a red dwarf about 12.5 light-years from the Solar System.\n• With an apparent magnitude of 15, it is so faint that it can be seen only through large telescopes.\n• Its relatively low temperature also makes such a star difficult to detect.\n• A team led by NASA astrophysicist Bonnard J. Teegarden discovered it in 2003.\n• The team spotted it in archival data from NEAT, an asteroid-tracking program.",
+      "stem": "The student wants to explain why Teegarden’s Star was not discovered until 2003 even though it is relatively close to the Solar System. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Discovered in 2003, Teegarden’s Star is a red dwarf located about 12.5 light-years from the Solar System.",
+        "A team led by NASA astrophysicist Bonnard J. Teegarden found the star in archival data from NEAT, a program that tracked asteroids.",
+        "Teegarden’s Star, which is named after the astrophysicist who led the team that found it, is a red dwarf.",
+        "Because it is cool and so faint that only large telescopes can reveal it, Teegarden’s Star went unnoticed until 2003."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to explain why so close a star was found so late. The notes give two reasons: the star “can be seen only through large telescopes,” and its “relatively low temperature also makes such a star difficult to detect.” Choice D links these reasons to the late discovery with “Because.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (what and where, no reason)",
+          "why_wrong": "It gives the star’s type, distance and discovery date but no reason it went undetected."
+        },
+        "B": {
+          "recipe": "OG (how it was found, not why it was missed)",
+          "why_wrong": "It describes the data in which the star was found but does not explain why it had not been noticed earlier."
+        },
+        "C": {
+          "recipe": "OG (origin of the name)",
+          "why_wrong": "It explains the star’s name, not why its discovery came so late."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.15",
+        "2.7"
+      ],
+      "word_count": 69,
+      "sources": [
+        {
+          "what": "Wikipedia, Teegarden's Star (fetched): red dwarf 12.5 ly away; magnitude 15, seen only through large telescopes; discovered 2003 in NEAT asteroid data taken years earlier, team led by Bonnard J. Teegarden of NASA Goddard; its low temperature explains why it was not discovered earlier",
+          "url": "https://en.wikipedia.org/wiki/Teegarden%27s_Star"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science (astronomy). Job title from the fetched page. Idea check: no Teegarden or late-discovered nearby red dwarf item (Python scan); the Kelu-1 FSS item concerns a brown dwarf found in a survey, a different premise. Reviewer idea check (w11b1): pending Transitions w8b4_04 says red dwarfs in general are too faint to see unaided (visible stars unrepresentative); this item is one star’s late discovery, a different premise; kept, though the batch now has two red-dwarf items (01, 11) with different premises.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.medium.w11b1_12",
+      "template": "SIM",
+      "subtype": "Similarity between two items",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Gyeongbokgung, established in 1395, served as the first royal palace of Korea’s Joseon dynasty.\n• Gyeongbokgung was destroyed by fire in 1592, in the Imjin War, and was not rebuilt until the 1860s.\n• Changdeokgung, built as a secondary palace, was first completed in Seoul in 1405.\n• Changdeokgung was destroyed by fire in 1592, in the Imjin War, and its first restoration was finished in 1610.\n• Most Joseon kings preferred to live in Changdeokgung, which later became the dynasty’s main palace.",
+      "stem": "The student wants to emphasize a similarity between Gyeongbokgung and Changdeokgung. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Whereas Changdeokgung’s first restoration was finished in 1610, Gyeongbokgung was not rebuilt until the 1860s.",
+        "Both Gyeongbokgung and Changdeokgung, palaces of Korea’s Joseon dynasty, were destroyed by fire in 1592, in the Imjin War.",
+        "Established in 1395, Gyeongbokgung was the Joseon dynasty’s first royal palace, and fire destroyed it in 1592.",
+        "Most Joseon kings preferred to live in Changdeokgung, a secondary palace first completed in 1405."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize a similarity between the palaces. The notes say of each one that it “was destroyed by fire in 1592, in the Imjin War.” Choice B names both palaces and states this shared fact with “Both.”",
+      "distractors": {
+        "A": {
+          "recipe": "REL (difference instead of similarity)",
+          "why_wrong": "It contrasts when the two palaces were rebuilt after the war rather than stating something they share."
+        },
+        "C": {
+          "recipe": "PART (one palace only)",
+          "why_wrong": "It mentions only Gyeongbokgung, so it cannot show what the two palaces have in common."
+        },
+        "D": {
+          "recipe": "OG (one palace’s role)",
+          "why_wrong": "It describes only Changdeokgung and the kings’ preference for it."
+        }
+      },
+      "models": [
+        "2.24",
+        "2.46",
+        "1.11"
+      ],
+      "word_count": 79,
+      "sources": [
+        {
+          "what": "Wikipedia, Gyeongbokgung (fetched): established 1395, first royal palace of Joseon; completely burned down in 1592 during the Imjin War; mostly unused for around 270 years; rebuilt from 1865",
+          "url": "https://en.wikipedia.org/wiki/Gyeongbokgung"
+        },
+        {
+          "what": "Wikipedia, Changdeokgung (fetched): built from 1404, first phase completed 1405, a secondary palace, the second palace built in Seoul; all the city's palaces burned in 1592 in the Imjin War; first restorations finished in 1610; most kings preferred to live there; effectively the main palace for several centuries",
+          "url": "https://en.wikipedia.org/wiki/Changdeokgung"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: history (Korean palaces). Exactly one shared trait is stated for each palace (burned in 1592); the location in Seoul is given for Changdeokgung only, so no second similarity is available. Idea check: no Gyeongbokgung, Changdeokgung, Imjin War or Joseon palace item (Python scan).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "“lay largely unused for about 270 years” is not on the current page: now “was not rebuilt until the 1860s” (page: gate rebuilt 1865, throne hall 1867); “finished in 1395” to “established in 1395”; “completed in 1405” to “first completed”; “favored by many kings, effectively served as the main palace for centuries” to “Most Joseon kings preferred to live in Changdeokgung, which later became the dynasty’s main palace” (page: a majority of kings preferred to reside there; after the 1610 restoration it became the definitive main palace); options A and D adjusted"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.RANK.medium.w11b1_13",
+      "template": "RANK",
+      "subtype": "Order of two events",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Agatha Christie’s murder mystery The Mousetrap opened in London’s West End in November 1952.\n• By tradition, audience members are asked to keep the killer’s identity a secret.\n• The Fantasticks, a musical, premiered in May 1960 at a small theater in Greenwich Village, a neighborhood of New York City.\n• Its first production ran at that theater, the Sullivan Street Playhouse, for more than four decades.\n• That production closed in January 2002 after 17,162 performances.",
+      "stem": "The student wants to emphasize the order in which the two productions began their runs. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The Fantasticks, which premiered in May 1960, closed in January 2002 after 17,162 performances at the Sullivan Street Playhouse.",
+        "Agatha Christie’s murder mystery The Mousetrap opened in London’s West End in November 1952.",
+        "The Mousetrap began its run in London in November 1952, more than seven years before The Fantasticks premiered in Greenwich Village.",
+        "The Fantasticks premiered in New York in 1960, several years before The Mousetrap began its run in London."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize which production began its run first. According to the notes, The Mousetrap “opened in November 1952” in London’s West End, and The Fantasticks “premiered in May 1960” in Greenwich Village. Choice C gives both dates and states the order: The Mousetrap came first, more than seven years earlier.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (one production’s whole run)",
+          "why_wrong": "It gives when The Fantasticks opened and closed but never mentions The Mousetrap, so it shows no order between the two."
+        },
+        "B": {
+          "recipe": "PART (one production only)",
+          "why_wrong": "It gives only The Mousetrap’s opening, so it cannot show which production began first."
+        },
+        "D": {
+          "recipe": "FALSE (order reversed)",
+          "why_wrong": "It reverses the order. The Mousetrap began its run in 1952, about seven years before The Fantasticks premiered in 1960."
+        }
+      },
+      "models": [
+        "2.37",
+        "2.44",
+        "1.20"
+      ],
+      "word_count": 73,
+      "sources": [
+        {
+          "what": "Wikipedia, The Mousetrap (fetched): murder mystery play by Agatha Christie; opened in London’s West End in 1952, beginning its run on 25 November 1952 at the Ambassadors Theatre; audiences are asked not to reveal the identity of the killer to anyone outside the theatre",
+          "url": "https://en.wikipedia.org/wiki/The_Mousetrap"
+        },
+        {
+          "what": "Wikipedia, The Fantasticks (fetched): a musical (music by Harvey Schmidt, lyrics and book by Tom Jones); premiered on May 3, 1960, at the Sullivan Street Playhouse, a small off-Broadway theatre in New York City’s Greenwich Village; closed on January 13, 2002, after 17,162 performances; the original production thus ran for more than four decades (1960 to 2002)",
+          "url": "https://en.wikipedia.org/wiki/The_Fantasticks"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages. Subject replaced in review: arts (theater history). The original subject ranked Angel Falls (979 m) above Tugela Falls (948 m official), but the Tugela Falls page now gives a 2016 Czech measurement of 983 m and says that by some measurements Tugela is the world’s tallest waterfall, so the key could be contested; waterfall heights are also already ranked in the bank (Icelandic waterfalls CoE, Kaieteur EMPH). The new ranking is by opening date, which no source disputes. The authors and longest-run records are left out so that no wrong option carries a second ranking. Idea check (Python scan of satbank/rw, cb_api, waves w1 to w11, claims, round1/round2): no Mousetrap, Fantasticks, Sullivan Street or West End item; the Agatha Christie hits are TSP items on detective novels, a different premise.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "replaced the subject: the Tugela Falls page now gives a 2016 Czech measurement of 983 m and says that by some measurements it is the world’s tallest waterfall, so “Angel Falls is taller” could be contested; new ranking by opening date (The Mousetrap, November 1952; The Fantasticks, May 1960), facts from the two fetched pages",
+          "claimed the new subject and withdrew the old claim in claims.txt",
+          "blind_answer and agreed refer to the original item (blind-solved before review); the replacement was written by the reviewer and re-solved: one defensible option, key C"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.STUDY.medium.w11b1_14",
+      "template": "STUDY",
+      "subtype": "Study results",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Sun-dried bricks of mud and straw, known as adobe, tend to soften and disintegrate when exposed to moisture.\n• Mucilage is a viscous gel found in the pads of the prickly pear cactus.\n• Researchers investigated whether mixing mucilage into the mud would make adobe more water-resistant.\n• They manufactured bricks with and without mucilage and sprayed each with water for an hour.\n• The bricks containing mucilage lost about 60% less material than those without it.",
+      "stem": "The student wants to present the study’s results. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Adobe bricks containing prickly pear mucilage lost about 60% less material under spraying than bricks without it, the researchers found.",
+        "Researchers investigated whether mixing mucilage from the prickly pear cactus into mud would make adobe bricks more resistant to water.",
+        "The researchers produced adobe bricks with and without prickly pear mucilage and then sprayed each brick with water for an hour.",
+        "Sun-dried bricks of mud and straw, known as adobe, tend to soften and disintegrate when they are exposed to moisture."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to present the study’s results. The notes report the result in the last bullet: “The bricks containing mucilage lost about 60% less material than those without it.” Choice A presents that result and ties it to the spraying test.",
+      "distractors": {
+        "B": {
+          "recipe": "OG (aim offered for results)",
+          "why_wrong": "It states what the researchers wanted to find out, not what they found."
+        },
+        "C": {
+          "recipe": "OG (method offered for results)",
+          "why_wrong": "It describes how the bricks were made and tested but gives no result."
+        },
+        "D": {
+          "recipe": "OG (background)",
+          "why_wrong": "It gives the background problem the study addressed, not the study’s results."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.2",
+        "3.1"
+      ],
+      "word_count": 73,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science and technology (building materials). Unnamed, plainly generic study with an invented figure (WAVE.md); no team, place or year is named, so it points to no real study. Background facts are common knowledge. Idea check: no item on cactus mucilage in building materials (Python scan; mucilage hits concern seeds and seagrass pollen); the adobe vs rammed earth DIFF item compares wall-building methods, a different premise. Reviewer check (w11b1): a search found many cactus-mucilage earthen-building studies (Mexico, Peru) but none with this design or a single headline figure, so the generic study is not recognisable as one real study.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_FAM.medium.w11b1_15",
+      "template": "AUD_FAM",
+      "subtype": "Present findings to a familiar audience",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A living wall is a vertical garden in which plants grow on panels attached to a building’s exterior.\n• Living walls are often installed to cool buildings and improve their appearance.\n• Researchers covered half of a facade facing a busy road with a living wall, leaving the other half bare.\n• Indoor sound levels were about 5 decibels lower behind the living wall than behind the bare facade.\n• The researchers attributed the difference to the plants and their growing medium absorbing traffic noise.",
+      "stem": "The student wants to present the study’s findings to an audience already familiar with living walls. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Researchers found that indoor sound levels were about 5 decibels lower behind a living wall, a vertical garden whose plants grow on panels attached to a building’s exterior, than behind a bare facade.",
+        "Living walls, which are vertical gardens attached to the outside of buildings, are often installed to cool buildings and improve their appearance.",
+        "Researchers covered half of a facade facing a busy road with a living wall and left the rest of the facade bare.",
+        "Researchers found indoor sound levels about 5 decibels lower behind a living wall facing a busy road than behind a bare facade, crediting the plants and their growing medium."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to present the findings to readers who already know what a living wall is. Choice D reports the finding (indoor sound levels “about 5 decibels lower behind the living wall”) and the researchers’ explanation, and it uses the term “living wall” without defining it.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (redefines what the audience knows)",
+          "why_wrong": "It reports the finding but stops to define a living wall, which this audience already knows."
+        },
+        "B": {
+          "recipe": "AUD and OG (definition and common uses)",
+          "why_wrong": "It defines living walls and lists their usual purposes but gives none of the study’s findings."
+        },
+        "C": {
+          "recipe": "PART (method without findings)",
+          "why_wrong": "It describes how the study was set up but not what the researchers found."
+        }
+      },
+      "models": [
+        "2.1",
+        "3.7",
+        "2.18"
+      ],
+      "word_count": 81,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science and technology (urban acoustics). Unnamed, plainly generic study with an invented figure (WAVE.md). The redefining option A is otherwise complete (2.1 D pattern). Idea check: no living-wall or traffic-noise study item (Python scan of living wall, green wall, vertical garden, noise barrier). Reviewer check (w11b1): a search found green-wall acoustics studies (impedance tube, rooftop, facade insulation of 1 to 3 dB) but none with this half-facade design, so the generic study is not recognisable as one real study.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SPEC.medium.w11b1_16",
+      "template": "SPEC",
+      "subtype": "Specify a single fact (how found)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A balangay is a wooden boat whose planks are joined edge to edge with pins, dowels, and fiber lashings.\n• The Butuan boats are balangays unearthed in Butuan, a city on the Philippine island of Mindanao.\n• Local residents prospecting for gold near the Masao River came upon the boats in the 1970s.\n• Radiocarbon dating places the boats between roughly the seventh and tenth centuries CE.\n• In 1987, the Philippine government named the Butuan boats National Cultural Treasures.",
+      "stem": "The student wants to specify how the Butuan boats came to be found. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Made of planks fastened edge to edge with pins, dowels, and fiber lashings, the Butuan boats are balangays found on Mindanao.",
+        "Local residents who were prospecting for gold near the Masao River came across the Butuan boats in the 1970s.",
+        "Radiocarbon dating suggests that the Butuan boats, found in the Philippine city of Butuan, date from roughly the seventh to the tenth centuries CE.",
+        "In 1987, the Philippines declared the Butuan boats, a group of balangays from Mindanao, National Cultural Treasures."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to specify how the boats were found. The notes say that “Local residents prospecting for gold near the Masao River came upon the boats in the 1970s.” Choice B gives that fact.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (how the boats were built)",
+          "why_wrong": "It explains how balangays are constructed, not how the Butuan boats were found."
+        },
+        "C": {
+          "recipe": "OG (age of the boats)",
+          "why_wrong": "It gives the boats’ age from radiocarbon dating, not the circumstances of their discovery."
+        },
+        "D": {
+          "recipe": "OG (later designation)",
+          "why_wrong": "It reports the boats’ 1987 national designation, not how they came to be found."
+        }
+      },
+      "models": [
+        "2.45",
+        "2.39",
+        "1.9"
+      ],
+      "word_count": 76,
+      "sources": [
+        {
+          "what": "Wikipedia, Balangay (fetched): lashed-lug boat built by joining planks edge-to-edge using pins, dowels and fiber lashings; Butuan boats found in Butuan, Agusan del Norte, by locals searching for alluvial gold near the Masao River, late 1970s (Boat 1 excavated 1976); AMS dating roughly 7th to 10th centuries CE; National Cultural Treasures, Presidential Proclamation No. 86, 1987",
+          "url": "https://en.wikipedia.org/wiki/Balangay"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: history and archaeology (Philippines). Idea check: no balangay, Butuan or Masao item (Python scan); the carvel vs clinker RS item and the sewn-boat TSP item concern hull construction, which this item does not test.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.QUOTE.medium.w11b1_17",
+      "template": "QUOTE",
+      "subtype": "Use a quotation",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The plains vizcacha is a burrowing rodent of the South American pampas.\n• Naturalist W. H. Hudson described it in his book The Naturalist in La Plata (1892).\n• He wrote that vizcachas live in “societies, usually numbering twenty or thirty members.”\n• He described the vizcacha’s habit of heaping beside its burrow “every portable object that by dint of great strength he can carry.”\n• He reported that a person who lost a “whip, pistol, or knife” at night would visit the nearby burrows the next morning, “quite sure of finding it there.”",
+      "stem": "The student wants to use a quotation from Hudson to show that people who lost things could count on the vizcacha’s collecting habit. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "According to Hudson, people who lost belongings at night could count on recovering them from the vizcachas’ burrows the next morning.",
+        "Hudson wrote that vizcachas live in “societies, usually numbering twenty or thirty members.”",
+        "Hudson reported that someone who lost a “whip, pistol, or knife” at night would search the nearby burrows the next morning, “quite sure of finding it there.”",
+        "Hudson described the vizcacha’s habit of heaping beside its burrow “every portable object that by dint of great strength he can carry.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal calls for a quotation showing that people could rely on the vizcacha’s habit of collecting objects. Choice C quotes Hudson’s report that someone who lost a “whip, pistol, or knife” would visit the burrows the next morning “quite sure of finding it there,” which shows that confidence in Hudson’s own words.",
+      "distractors": {
+        "A": {
+          "recipe": "NOQ (paraphrase, no quotation)",
+          "why_wrong": "It makes the right point but does not quote Hudson, as the goal requires."
+        },
+        "B": {
+          "recipe": "OG (quotation that does another job)",
+          "why_wrong": "It quotes Hudson on the size of vizcacha groups, not on people recovering lost objects."
+        },
+        "D": {
+          "recipe": "PART (quotation on the habit, not on people relying on it)",
+          "why_wrong": "It quotes Hudson on the collecting habit itself but says nothing about people counting on it to find what they had lost."
+        }
+      },
+      "models": [
+        "2.29",
+        "2.9",
+        "3.6"
+      ],
+      "word_count": 90,
+      "sources": [
+        {
+          "what": "W. H. Hudson, The Naturalist in La Plata, Project Gutenberg ebook 7446 (third edition, 1895), chapter XX, Biography of the Vizcacha (fetched): “The vizcachas on the pampas of Buenos Ayres live in societies, usually numbering twenty or thirty members”; “Another remarkable habit of the vizcacha, that of dragging to and heaping about the mouth of his burrow every stalk he cuts down, and every portable object that by dint of great strength he can carry”; “So well known is this habit, that whatever article is lost by night--whip, pistol, or knife--the loser next morning visits the vizcacheras in the vicinity, quite sure of finding it there.”",
+          "url": "https://www.gutenberg.org/cache/epub/7446/pg7446.txt"
+        },
+        {
+          "what": "Wikipedia, William Henry Hudson (fetched): Anglo-Argentine author, naturalist and ornithologist (1841–1922); works list gives The Naturalist in La Plata (1892)",
+          "url": "https://en.wikipedia.org/wiki/William_Henry_Hudson"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages. Subject replaced in review: natural history (the plains vizcacha, described by W. H. Hudson). The original QUOTE item quoted Lev Gumilev in the English translation of a Wikipedia editor, so its wording could not be confirmed from any published English text, and Gumilev is a contested figure (ethnogenesis theory, nationalist reception) better avoided. Hudson’s English text is public domain; all three quotations are copied exactly from the Project Gutenberg text (the double hyphen of the e-text dashes is not quoted). Idea check (Python scan of satbank/rw, cb_api, waves w1 to w11, claims, round1/round2): no vizcacha, Naturalist in La Plata or animal-hoarding-lost-objects item; the packrat items concern middens as vegetation records, and the W. H. Hudson hits are Words in Context literary excerpts from his novels, not this book or subject.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced the subject: the Gumilev quotations exist only in a Wikipedia editor’s English translation, so their wording is not secure, and Gumilev is a contested figure; new QUOTE item on W. H. Hudson’s account of the plains vizcacha, three quotations copied exactly from the Project Gutenberg text of The Naturalist in La Plata, the 1892 date from his Wikipedia page",
+          "claimed the new subject and withdrew the old claim in claims.txt",
+          "blind_answer and agreed refer to the original item (blind-solved before review); the replacement was written by the reviewer and re-solved: one defensible option, key C"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SPEC.easy.w11b1_18",
+      "template": "SPEC",
+      "subtype": "Specify a single fact (location)",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Calcio storico, or calcio fiorentino, is a centuries-old style of football that survives in Florence, Italy.\n• Its rules were first recorded in the late 1500s.\n• Each year, three matches are held in the Piazza Santa Croce, a square in Florence.\n• Each team fields 27 players, and injured competitors cannot be replaced.\n• The four teams represent the city’s four historic neighborhoods.",
+      "stem": "The student wants to specify where calcio storico matches are held each year. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Calcio storico is a centuries-old style of football whose rules were first recorded in the late 1500s.",
+        "In calcio storico, each team fields 27 players, and injured competitors cannot be replaced.",
+        "The four calcio storico teams each represent one of the four historic neighborhoods of Florence, Italy.",
+        "Each year, three calcio storico matches are held in the Piazza Santa Croce, a square in Florence."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to specify where the matches take place. The notes say that “three matches are held in the Piazza Santa Croce, a square in Florence.” Choice D gives that location.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (history of the rules)",
+          "why_wrong": "It tells when the rules were first recorded, not where matches are held."
+        },
+        "B": {
+          "recipe": "OG (team size)",
+          "why_wrong": "It gives the number of players on a team, not the location of the matches."
+        },
+        "C": {
+          "recipe": "OG (what the teams represent)",
+          "why_wrong": "It says which parts of Florence the teams represent, not where the matches are played."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.5",
+        "1.4"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "Wikipedia, Calcio Fiorentino (fetched): early form of football still played in Florence; three matches each year in Piazza Santa Croce in the third week of June; 27 players per team, no substitutions for injured or expelled players; a team from each of four quartieri; rules first recorded by Giovanni de' Bardi in the late 16th century",
+          "url": "https://en.wikipedia.org/wiki/Calcio_Fiorentino"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: social science and culture (traditional sport, Italy). Idea check: no calcio storico or calcio fiorentino item (Python scan; one Transitions note lists calcio among Venetian factions, not as a subject).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.easy.w11b1_19",
+      "template": "SIM",
+      "subtype": "Similarity between two items",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• In 2023, NASA’s Lucy spacecraft flew past Dinkinesh, an asteroid approximately 790 meters wide in the main asteroid belt.\n• In Amharic, Lucy, the fossil of an early human relative discovered in Ethiopia, is called Dinkinesh.\n• During the flyby, the spacecraft discovered a small moon orbiting Dinkinesh.\n• The International Astronomical Union subsequently approved the name Selam for the moon.\n• Selam is the name of the fossil of a young early human relative, also discovered in Ethiopia.",
+      "stem": "The student wants to emphasize a similarity between the names Dinkinesh and Selam. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Both Dinkinesh and Selam are named after fossils of early human relatives discovered in Ethiopia.",
+        "Dinkinesh, an asteroid approximately 790 meters wide, is named after Lucy, a fossil discovered in Ethiopia.",
+        "In 2023, NASA’s Lucy spacecraft flew past the asteroid Dinkinesh and discovered its moon, Selam.",
+        "Whereas Dinkinesh is an asteroid approximately 790 meters wide, Selam is a small moon that orbits it."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize what the two names have in common. The notes say that Dinkinesh is the Amharic name of Lucy, “the fossil of an early human relative discovered in Ethiopia,” and that Selam is the name of “the fossil of a young early human relative, also discovered in Ethiopia.” Choice A states this shared origin with “Both.”",
+      "distractors": {
+        "B": {
+          "recipe": "PART (one name only)",
+          "why_wrong": "It explains only where the name Dinkinesh comes from and says nothing about Selam."
+        },
+        "C": {
+          "recipe": "OG (the flyby)",
+          "why_wrong": "It describes the flyby and the moon’s discovery, not the names’ shared origin."
+        },
+        "D": {
+          "recipe": "REL (difference instead of similarity)",
+          "why_wrong": "It contrasts the two objects instead of stating a similarity between their names."
+        }
+      },
+      "models": [
+        "1.10",
+        "1.22",
+        "1.11"
+      ],
+      "word_count": 75,
+      "sources": [
+        {
+          "what": "Wikipedia, 152830 Dinkinesh (fetched): main-belt asteroid about 790 m across its equator; Dinkinesh is the Amharic name for the Lucy fossil; Lucy flyby 1 November 2023 discovered a moon",
+          "url": "https://en.wikipedia.org/wiki/152830_Dinkinesh"
+        },
+        {
+          "what": "Wikipedia, Selam (moon) (fetched): discovered by Lucy during the flyby on 1 November 2023; named after the Selam fossil, a three-year-old Australopithecus afarensis found in Ethiopia",
+          "url": "https://en.wikipedia.org/wiki/Selam_(moon)"
+        },
+        {
+          "what": "Wikipedia, Lucy (hominid) (fetched): Lucy, a skeleton of a female Australopithecus afarensis, discovered in 1974 in Ethiopia, at Hadar",
+          "url": "https://en.wikipedia.org/wiki/Lucy_(hominid)"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science (astronomy and the naming of solar system bodies). The meaning of “Selam” in Amharic is left out so that only one shared trait is available. Idea check: no Dinkinesh or Selam item (Python scan); the Dikika items concern cut-marked bones, a different premise. Reviewer idea check (w11b1): live Transitions w1b4_12 (the Lucy mission named for the fossil) and pending CoE w10b5_19 (Lucy flyby data) are different premises from the two names’ shared fossil origin; kept.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "added the Lucy (hominid) page as the source for Lucy being found in Ethiopia, the one fact not on the Dinkinesh and Selam pages (IAU approval of the name Selam is on the Selam page)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DESC.easy.w11b1_20",
+      "template": "DESC",
+      "subtype": "Describe appearance",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Dancheong is a style of decorative painting applied to wooden buildings in Korea.\n• It typically appears on important structures, such as temples and palaces.\n• Its palette is based on five basic colors: blue, white, red, black, and yellow.\n• Its patterns include colorful geometric designs and depictions of plants and animals.\n• The paint additionally protects the wood from insects.",
+      "stem": "The student wants to describe what dancheong looks like. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Dancheong, a Korean style of decorative painting, is usually applied to important wooden buildings such as temples and palaces.",
+        "Dancheong, a Korean style of decorative painting, uses five basic colors in geometric designs and images of plants and animals.",
+        "In addition to decorating important wooden buildings such as temples, the paint used in dancheong also helps protect the wood from insects.",
+        "Dancheong is a distinctive style of decorative painting found on buildings in Korea."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to describe dancheong’s appearance. The notes give its colors (“five basic colors: blue, white, red, black, and yellow”) and its patterns (“colorful geometric designs and depictions of plants and animals”). Choice B combines both visual features.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (where it is used)",
+          "why_wrong": "It tells where dancheong is found, not what it looks like."
+        },
+        "C": {
+          "recipe": "OG (function)",
+          "why_wrong": "It explains a practical benefit of the paint, not its appearance."
+        },
+        "D": {
+          "recipe": "VAGUE (names a style without describing it)",
+          "why_wrong": "It calls dancheong “distinctive” but gives no detail of its colors or patterns."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.1",
+        "1.18"
+      ],
+      "word_count": 58,
+      "sources": [
+        {
+          "what": "Wikipedia, Dancheong (fetched): Korean decorative colouring on wooden buildings and artifacts; usually used on important places such as temples and palaces; based on five basic colours, blue, white, red, black and yellow; patterns include colorful geometric patterns (bidan munui) and designs based on a single plant or animal (dandok munui); protects the wood against insects",
+          "url": "https://en.wikipedia.org/wiki/Dancheong"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: arts (architectural decoration, Korea). Idea check: no dancheong item (Python scan); the Kutani ware RS item names a five-colour overglaze palette on porcelain, a different object and premise.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.easy.w11b1_21",
+      "template": "AUD_NEW",
+      "subtype": "Introduce a person to a new audience",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Abilkhan Kasteev (1904–1973) was a Kazakh painter.\n• He trained at an art studio in Almaty, Kazakhstan.\n• Kasteev is credited with founding Kazakhstan’s national school of painting.\n• The State Museum of Arts in Almaty, holding over 23,000 works, is Kazakhstan’s biggest art museum.\n• In 1984, the museum took Kasteev’s name in his honor.",
+      "stem": "The student wants to introduce Kasteev to an audience unfamiliar with him. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In 1984, the State Museum of Arts in Almaty, Kazakhstan’s biggest art museum, took Kasteev’s name in his honor.",
+        "The State Museum of Arts in Almaty, which took a new name in 1984, is Kazakhstan’s biggest art museum.",
+        "Abilkhan Kasteev, a Kazakh painter credited with founding his country’s national school of painting, gave his name to Kazakhstan’s biggest art museum.",
+        "Kasteev, who lived from 1904 to 1973, trained at an art studio in Almaty, the city where a museum now bears his name."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to introduce Kasteev to readers who do not know him. Choice C identifies him as “a Kazakh painter,” explains that he is “credited with founding Kazakhstan’s national school of painting,” and adds that the country’s biggest art museum bears his name.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (no identification)",
+          "why_wrong": "It mentions Kasteev without saying who he was, so an unfamiliar reader would not know why the museum honors him."
+        },
+        "B": {
+          "recipe": "OG (the museum, not the painter)",
+          "why_wrong": "It describes the museum and never mentions Kasteev."
+        },
+        "D": {
+          "recipe": "AUD (no profession or importance)",
+          "why_wrong": "It gives his dates and training but does not say that he was a painter or why he matters."
+        }
+      },
+      "models": [
+        "1.12",
+        "2.36"
+      ],
+      "word_count": 52,
+      "sources": [
+        {
+          "what": "Wikipedia, Abilkhan Kasteev (fetched): Soviet and Kazakhstani painter, 1904–1973; studied at the Nadezhda Krupskaya art studio in Almaty",
+          "url": "https://en.wikipedia.org/wiki/Abilkhan_Kasteev"
+        },
+        {
+          "what": "Wikipedia, A. Kasteyev State Museum of Arts (fetched): founder of the Kazakh national school of painting; largest art museum in Kazakhstan, Almaty; renamed in 1984 to honour Kasteev",
+          "url": "https://en.wikipedia.org/wiki/A._Kasteyev_State_Museum_of_Arts"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: arts (painting, Kazakhstan). Idea check: no Kasteev or Kasteyev item (Python scan); the only Kazakh-artist hit is a withdrawn invented composer.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

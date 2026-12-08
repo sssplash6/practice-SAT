@@ -1,0 +1,2260 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w10",
+  "domain": "Craft and Structure",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S1_alt_explanation",
+        "name": "Respond: the behavior might be explained without the target's interpretation"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S4_relate",
+        "name": "Relationship: function of each text"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      },
+      {
+        "code": "S2_joint_inference",
+        "name": "Agree: joint inference from two compatible studies"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S1_rival_hypothesis",
+        "name": "Respond: rival hypothesis with evidence the target does not account for"
+      },
+      {
+        "code": "S3_difference",
+        "name": "Difference: how the two authors view an object, compared on one axis"
+      },
+      {
+        "code": "S1_framework_critique",
+        "name": "Respond: critique of the target's framework or standard"
+      },
+      {
+        "code": "S2_hidden_assumption",
+        "name": "Agree: shared methodological assumption under a dispute"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w10b1_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nThe European flat oyster (Ostrea edulis) once formed vast beds across the North Sea, and the beds’ intricate structure supported a remarkable diversity of other species. Its populations declined massively during the early twentieth century, and restoring them has become a focal point of conservation in the region. <u>Restoration projects should therefore measure their success against the stable state in which these oyster beds persisted before the industrial era.</u>\n\nText 2\n\nNo one disputes the severity of the flat oyster’s twentieth-century decline. But when Lasse Sander and colleagues examined a fossil oyster bed recently discovered off the island of Helgoland, they determined that the population died out around 700 CE, a date that rules out excessive harvesting as the cause. The researchers suggest that increased sedimentation, associated with early medieval changes in rivers and land use, placed the oysters under stress.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that restoring North Sea oyster beds is a worthwhile goal but arguing that such projects should focus on limiting sedimentation rather than harvesting",
+        "By conceding that the Helgoland oyster bed had been declining for centuries before 700 CE but maintaining that harvesting played no part in that decline",
+        "By accepting that North Sea oyster populations collapsed in the early twentieth century but questioning whether the beds were reliably stable before industrial times",
+        "By acknowledging that sedimentation can harm oysters but insisting that intensive harvesting was nonetheless the main cause of the North Sea’s twentieth-century collapse"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim treats the oyster beds’ condition “before the industrial era” as a stable benchmark. The author of Text 2 grants “the severity of the flat oyster’s twentieth-century decline,” but reports that a bed off Helgoland “died out around 700 CE,” long before industrial times and not because of harvesting. The author would therefore accept the modern collapse while doubting that preindustrial beds were reliably stable.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (plausible concession, unsupported recommendation)",
+          "why_wrong": "Text 2 does not tell restoration projects where to focus; it challenges the idea of a stable preindustrial benchmark."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 reports only when the Helgoland bed died out and suggests sedimentation as a stressor; it says nothing about a centuries-long decline before 700 CE."
+        },
+        "D": {
+          "recipe": "D2 wrong side / add-on",
+          "why_wrong": "Text 2 does not discuss what caused the twentieth-century collapse, and its own case points away from harvesting."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9"
+      ],
+      "word_count": 143,
+      "sources": [
+        {
+          "what": "Sander, Hass, Michaelis, Gross, Hausen, Pogoda 2021, PLoS ONE 16(2): e0242208, ‘The late Holocene demise of a sublittoral oyster bed in the North Sea’ (abstract): fossil Ostrea edulis bed recently encountered offshore Helgoland; oyster habitat structure supports large associated biodiversity; vast historical North Sea populations declined massively in the early 20th century; restoration a current focal point; demise of the population around 700 CE, ruling out excessive harvest; river activity and early medieval land use changes suggest increased sedimentation was a viable stressor; study challenges the assumption of a stable preindustrial state",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33591987/"
+        }
+      ],
+      "notes": "Area: natural science (marine ecology, historical ecology), North Sea. Text 1 is an unattributed view (the abstract names the ‘assumption of a stable preindustrial state’ it challenges); Text 1 gives no cause for the twentieth-century decline, since the source gives none. The concession is the twentieth-century decline; the rebuttal needs the 700 CE date plus its distance from the industrial era. First name from the Europe PMC record.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band": "band 6: the rebuttal needs two links (700 CE die-off plus its distance from the industrial era); A and D each carry a true concession and fail on the second half; B invents a long decline."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w10b1_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nThe Châtelperronian, a stone tool industry of western Europe, is generally recognized as the region’s first genuine Upper Paleolithic industry, and it is commonly attributed to Neanderthals. That attribution rests on reported associations of Neanderthal skeletal remains with Châtelperronian artifacts at two French sites, La Roche-à-Pierrot at Saint-Césaire and the Grotte du Renne at Arcy-sur-Cure. <u>These associations indicate that Neanderthals were the makers of the Châtelperronian.</u>\n\nText 2\n\nThat the Châtelperronian is an Upper Paleolithic industry is widely accepted, but the reliability of its link to Neanderthal remains has been fiercely contested. Brad Gravina and colleagues reassessed the layer at Saint-Césaire that held the Neanderthal skeletal material, studying a new, larger sample of stone artifacts, refitting broken pieces, and mapping the positions of diagnostic tools. They found no reliable evidence that the skeletal remains and the Châtelperronian artifacts were associated.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By accepting that the Châtelperronian is a genuine Upper Paleolithic industry but doubting that the findings at Saint-Césaire actually connect it to Neanderthals",
+        "By conceding that the Neanderthal remains at Saint-Césaire lay among the stone tools but denying that those tools belong to the Châtelperronian industry",
+        "By granting that the association at Saint-Césaire is sound but arguing that the remains at the Grotte du Renne were moved there long after they were buried",
+        "By acknowledging that the Châtelperronian is an Upper Paleolithic industry but concluding that modern humans, not Neanderthals, made its tools"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says that the reported associations at two sites show “that Neanderthals were the makers of the Châtelperronian.” The author of Text 2 grants that the industry’s Upper Paleolithic status “is widely accepted,” but reports that Gravina’s team “found no reliable evidence” of an association between the Neanderthal remains and the artifacts at Saint-Césaire, one of the two sites the attribution rests on. The author would therefore accept the classification while doubting the evidence for Neanderthal authorship.",
+      "distractors": {
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 questions whether the remains and the artifacts are associated, not whether the artifacts are Châtelperronian."
+        },
+        "C": {
+          "recipe": "D2 wrong side plus add-on",
+          "why_wrong": "Text 2 rejects the association at Saint-Césaire and says nothing about the Grotte du Renne."
+        },
+        "D": {
+          "recipe": "D7 half right (right concession, rebuttal goes beyond the text)",
+          "why_wrong": "Text 2 removes one piece of evidence for Neanderthal authorship but does not name modern humans as the makers."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "Gravina, Bachellerie, Caux, Discamps, Faivre, Galland, Michel, Teyssandier, Bordes 2018, Scientific Reports 8: 15134, ‘No reliable evidence for a Neanderthal-Chatelperronian association at La Roche-a-Pierrot, Saint-Cesaire’ (abstract): the Chatelperronian, generally recognized as the first genuine Upper Palaeolithic industry in Western Europe, commonly attributed to Neanderthals; attribution based on reported associations of Neanderthal skeletal material with Chatelperronian assemblages at only two sites, La Roche-a-Pierrot (Saint-Cesaire) and the Grotte du Renne (Arcy-sur-Cure); reliability of such an association the subject of heated controversy; taphonomic, spatial and typo-technological reassessment of level EJOP sup, new larger lithic sample, systematic refitting and spatial projections of diagnostic artifacts produced no reliable evidence for an association",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30310091/"
+        }
+      ],
+      "notes": "Area: social science / history (Paleolithic archaeology), France. Text 2 speaks only to Saint-Césaire and makes no claim about the Grotte du Renne or about who the makers were (the paper calls for ‘a critical reappraisal of who exactly were the makers’), so D overreaches and C invents a claim. Author first name from the Europe PMC record. No other item uses the Châtelperronian, Saint-Césaire or the Grotte du Renne.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Text 2 “is not in serious doubt” softened to “is widely accepted” (the abstract: “now generally recognized”)"
+        ],
+        "status": "fixed",
+        "band": "band 6: key paraphrases (classification granted, Saint-Césaire link doubted); D shares the right concession and overreaches on the makers, C and B twist the site and the industry."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w10b1_03",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nArchaeologists have offered diverse hypotheses to explain why the cities of the southern Maya lowlands were abandoned from the eighth through the tenth centuries CE. Although no single factor is thought responsible, environmental degradation resulting from large-scale deforestation is a commonly accepted cause. The most compelling scientific evidence for this view comes from Copán, in present-day Honduras, where analysis of a sediment core suggested a dramatic increase in forest clearance during the Late Classic period (600–900 CE).\n\nText 2\n\nAnalyzing a longer sediment core from the Copán valley, Cameron McNeil, David Burney, and Lida Pigott Burney found that forest cover increased from 400 to 900 CE. By roughly 780–980 CE, arboreal pollen accounted for 60 to 71 percent of all pollen in the core. The most extensive deforestation they detected occurred around 900 BCE, probably coinciding with the widespread adoption of agriculture.",
+      "stem": "Based on the texts, how would McNeil, Burney, and Burney (Text 2) most likely respond to the view of Copán presented in Text 1?",
+      "options": [
+        "By agreeing that forest clearance rose sharply at Copán during the Late Classic period but doubting that it was extensive enough to threaten the city’s food supply",
+        "By noting that their record undercuts the deforestation explanation for Copán, since the valley grew more forested as the city’s decline approached",
+        "By pointing out that the clearance recorded in the earlier core in fact took place around 900 BCE, when agriculture first became widespread in the Copán valley",
+        "By suggesting that although deforestation cannot explain the decline of Copán, it remains the likeliest reason the other southern lowland cities were abandoned"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says the strongest support for deforestation as a cause of the Maya decline comes from a Copán core that seemed to show “a dramatic increase in forest clearance during the Late Classic period (600–900 CE).” In Text 2, a longer core shows that “forest cover increased from 400 to 900 CE,” in the period leading up to the abandonment Text 1 places in the eighth to tenth centuries. The researchers would therefore say their record weakens the deforestation explanation for Copán.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side (grants what Text 2 contradicts)",
+          "why_wrong": "Text 2 does not accept a Late Classic rise in clearance; its core shows forest cover increasing from 400 to 900 CE."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The deforestation around 900 BCE is a finding of the new, longer core; Text 2 does not say the earlier core’s clearance was misdated."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 reports only on the Copán valley and says nothing about why other lowland cities were abandoned."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "McNeil, Burney, Burney 2010, PNAS 107(3): 1017-1022, ‘Evidence disputing deforestation as the cause for the collapse of the ancient Maya polity of Copan, Honduras’ (abstract): diverse hypotheses for collapse of southern lowland cities 8th to 10th centuries; commonly accepted cause environmental degradation from large-scale deforestation; most compelling evidence a Copan sediment core suggesting dramatic increase in forest clearance in the Late Classic (AD 600-900); longer core shows forest cover increased AD 400-900, arboreal pollen 59.8-71.0% by about AD 780-980; highest deforestation about 900 BC, likely coinciding with widespread adoption of agriculture; second, less pronounced peak about AD 400; results refute the former hypothesis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20018691/"
+        }
+      ],
+      "notes": "Area: social science / history (Maya archaeology, palynology), Central America. Author names from the Europe PMC record (Cameron L. McNeil, David A. Burney, Lida Pigott Burney). Figures rounded from the abstract (59.8-71.0% to 60 to 71 percent). Two links: the forest increase plus Text 1’s dates for the decline. Distinct from the Witzna warfare item (inferences w9b3_22) and the Copán stairway item (boundaries w5b5_08): neither concerns deforestation.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band": "band 6: needs forest increase 400-900 CE plus Text 1's dates for the decline; C recycles the 900 BCE detail, A and D carry partly true concessions."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_alt_explanation.hard.w10b1_04",
+      "template": "S1_alt_explanation",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nShielding remains from scavengers and decay is widely considered a requirement for the fossilization of soft tissues such as skin, and extremely rapid burial is the mechanism most often cited. Dinosaur “mummies,” fossils that retain skin over much of the skeleton, therefore present a puzzle: they seem to require both a period of drying out and rapid burial, processes that are difficult to reconcile. <u>Such specimens, in this view, must be products of truly exceptional conditions.</u>\n\nText 2\n\nStephanie Drumheller and colleagues examined a recently prepared Edmontosaurus mummy whose well-preserved skin is deflated and bears injuries consistent with the bites of carnivores. They propose that scavengers, by consuming the carcass only partially, created openings through which the gases, fluids, and microbes of decomposition escaped. Durable tissues such as skin could then persist through the weeks or months of drying that preceded burial.",
+      "stem": "Based on the texts, how would Drumheller and colleagues (Text 2) most likely respond to the view expressed in the underlined sentence in Text 1?",
+      "options": [
+        "Such specimens may indeed require exceptional conditions, since skin bearing the marks of carnivores is rarely preserved on any fossil.",
+        "Such specimens probably formed where a carcass was buried before scavengers could reach it, as most fossils preserving soft tissue are thought to have done.",
+        "Such specimens could be explained by rapid burial alone, without any earlier interval during which the carcass dried out.",
+        "Such specimens might be explained without exceptional conditions, because partial scavenging could have let a carcass dry out before burial."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 holds that dinosaur mummies “must be products of truly exceptional conditions,” because they seem to need both drying and rapid burial. Drumheller and colleagues propose that partial scavenging “created openings” through which decomposition escaped, so that skin “could then persist through the weeks or months of drying that preceded burial.” They would say such specimens can be explained without exceptional conditions.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side with a twisted detail",
+          "why_wrong": "Text 2 uses the bite marks to explain the preservation, not to show that it required exceptional conditions."
+        },
+        "B": {
+          "recipe": "D2 restates Text 1’s framework",
+          "why_wrong": "Text 2’s mummy was scavenged and dried out before burial, the opposite of being buried before scavengers arrived."
+        },
+        "C": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "Text 2 makes drying before burial the key step; it does not explain the mummy by rapid burial."
+        }
+      },
+      "models": [
+        "3.12"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Drumheller, Boyd, Barnes, Householder 2022, PLoS ONE 17(10): e0275240, ‘Biostratinomic alterations of an Edmontosaurus mummy reveal a pathway for soft tissue preservation without invoking exceptional conditions’ (abstract): protection from predators and scavengers widely seen as a requirement for soft-tissue preservation, extremely rapid burial an oft-cited mechanism; dinosaur mummies seemingly require desiccation and rapid burial, mutually exclusive under that framework; recently prepared Edmontosaurus mummy with well-preserved but deflated skin marked by injuries consistent with carnivore activity; incomplete scavenging provided a route for gases, fluids and microbes of decomposition to escape, letting durable soft tissues (skin, nails) persist through the weeks to months required for desiccation prior to entombment",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36223345/"
+        }
+      ],
+      "notes": "Area: natural science (paleontology, taphonomy). Text 1’s underlined conclusion paraphrases the framework the paper argues against (its title: ‘without invoking exceptional conditions’); it is unattributed. Text 2 proposes rather than proves, so the key hedges (“might”, “could”). Author name from the Europe PMC record. No other item uses dinosaur mummies or soft-tissue taphonomy (searched mummy, Edmontosaurus, soft tissue).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "B no longer carries “only” (it still fails: Text 2’s mummy was scavenged and dried before burial)"
+        ],
+        "status": "fixed",
+        "band": "band 6: key must connect partial scavenging to drying before burial; B restates Text 1's rapid-burial frame, A misuses the bite marks, C keeps rapid burial; the key echoes 'exceptional conditions' somewhat, as official 3.12 does."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w10b1_05",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nNo-take marine reserves, areas closed to all fishing, are established to conserve biodiversity and to make nearby fisheries more sustainable. Yet a reserve’s benefits often fail to materialize where fishers poach inside it, and reliable estimates of how much poaching occurs can be expensive and logistically challenging to obtain, particularly where little money is available for surveillance and enforcement.\n\nText 2\n\nOn coral reefs around islands in Australia’s Great Barrier Reef Marine Park, David Williamson and colleagues measured the density of derelict fishing line, line lost or abandoned by anglers. Line was consistently scarcer in reserves protected for over twenty years than on fished reefs, and after the team cleared line from some sites, it re-accumulated inside reserves at about a third of the rate outside. Such measurements, the researchers conclude, offer a useful proxy for fishing effort.",
+      "stem": "Based on the texts, how would Williamson and colleagues (Text 2) most likely respond to the problem described in Text 1?",
+      "options": [
+        "They would suggest that surveys of lost fishing line could indicate how much fishing occurs in a reserve without fishers being observed directly.",
+        "They would argue that poaching ceases to be a serious problem once a reserve has been protected for more than twenty years, as their measurements show.",
+        "They would contend that removing derelict fishing line from reefs is likely an effective way to discourage anglers from fishing inside reserves.",
+        "They would maintain that surveillance patrols, despite their considerable cost, give more dependable estimates of poaching than surveys of fishing line do."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes a problem: estimates of poaching in reserves “can be expensive and logistically challenging to obtain,” especially where surveillance is underfunded. Williamson and colleagues found that derelict fishing line was scarcer in long-protected reserves and re-accumulated there more slowly, and they conclude that such measurements “offer a useful proxy for fishing effort.” They would therefore offer line surveys as a way to gauge fishing in reserves without watching fishers directly.",
+      "distractors": {
+        "B": {
+          "recipe": "D5 overstatement of a finding",
+          "why_wrong": "Line still re-accumulated inside old reserves at about a third of the outside rate, so Text 2 does not show that fishing there stopped."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The researchers cleared line in order to measure how fast it re-accumulated; Text 2 never presents removal as a deterrent."
+        },
+        "D": {
+          "recipe": "D2 reverse of the speaker’s view",
+          "why_wrong": "Text 2 presents line surveys as a useful measure of fishing effort and makes no comparison that favors patrols, so the researchers would not rank patrols above line surveys."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Williamson, Ceccarelli, Evans, Hill, Russ 2014, PLoS ONE 9(12): e114395, ‘Derelict fishing line provides a useful proxy for estimating levels of non-compliance with no-take marine reserves’ (abstract): no-take marine reserves established to conserve biodiversity and enhance fishery sustainability; reserve effects fail where non-compliance (poaching) is high; reliable estimates of non-compliance expensive and logistically challenging, particularly with limited resources for surveillance and enforcement; derelict (lost and abandoned) fishing line on fringing reefs in three island groups of the GBR Marine Park; line densities consistently lower in old (>20 year) reserves than on fished reefs; after removal, lines re-accumulated in reserves at about one third (32.4%) of the rate on fished reefs over 32 months; proxy for fishing effort and non-compliance",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25545154/"
+        }
+      ],
+      "notes": "Area: natural science / social science (marine conservation, enforcement), Australia. Not mentioned in Text 2 but not against its position: new (5-year) reserves did not differ from fished reefs, and the study concluded non-compliance was higher than previously assumed; neither weighs against the method. 32.4% rounded to ‘about a third’. Author name from the Europe PMC record. Distinct from the rhino dehorning solution item (w7b1_16) and the Apo Island reserve item (TSP w3b3_23).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "D reworded so it is not dismissed on “the only”: now an unsupported comparison favoring patrols over line surveys"
+        ],
+        "status": "fixed",
+        "band": "band 6: key paraphrases 'proxy' as indicating fishing without observing fishers; B overstates the 20-year result, C twists the clearing experiment, D now an unsupported comparison."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S4_relate.hard.w10b1_06",
+      "template": "S4_relate",
+      "subtype": "Relationship",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nMagnetic measurements of rocks collected during the Apollo missions have been widely interpreted as evidence that a dynamo in the Moon’s molten core once generated a magnetic field. In 2017, Sonia Tikoo, Benjamin Weiss, and colleagues reported that the glassy matrix of a young lunar rock had been magnetized in a weak field about 1 to 2.5 billion years ago, extending the dynamo’s known lifetime by at least a billion years.\n\nText 2\n\nJohn Tarduno and colleagues found that glass associated with a lunar crater only about two million years old carries a strong magnetization. This finding is evidence that impacts can impart intense magnetic signals to lunar material. Moreover, silicate crystals that formed 3.2 to 3.9 billion years ago, whose magnetic inclusions are capable of recording a strong core field, recorded no such field.",
+      "stem": "Which choice best describes how Text 1 and Text 2 relate to each other?",
+      "options": [
+        "Text 1 outlines a long-standing assumption about the Moon’s core, whereas Text 2 describes a study that extends that assumption to rocks formed more recently.",
+        "Text 1 argues that the magnetization of lunar samples was probably produced by impacts, whereas Text 2 argues that it was produced by a dynamo in the Moon’s core.",
+        "Text 1 presents a conclusion about the Moon drawn from magnetized lunar samples, whereas Text 2 presents evidence that the magnetization could have another explanation.",
+        "Text 1 describes a disagreement among researchers about when the Moon’s core dynamo ceased, whereas Text 2 reports new measurements that resolve that disagreement in favor of an earlier end."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports the conclusion, drawn from magnetized Apollo samples, that the Moon had a core dynamo and that it lasted “at least a billion years” longer than previously known. Text 2 shows that impacts “can impart intense magnetic signals to lunar material” and that crystals able to record a strong core field “recorded no such field.” Text 2 thus offers another source for the magnetization and evidence against the conclusion in Text 1.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side (stance of Text 2 reversed)",
+          "why_wrong": "Text 2 does not extend the dynamo view; its findings point to impacts as a source of magnetization and to the absence of a strong core field."
+        },
+        "B": {
+          "recipe": "D2 sides swapped",
+          "why_wrong": "It is Text 2 that points to impacts; Text 1 attributes the magnetization to a core dynamo."
+        },
+        "D": {
+          "recipe": "D7 half right (wrong description of Text 1)",
+          "why_wrong": "Text 1 reports one team’s conclusion rather than a disagreement, and Text 2 questions whether a long-lived dynamo existed rather than settling when it ended."
+        }
+      },
+      "models": [
+        "3.11"
+      ],
+      "word_count": 137,
+      "sources": [
+        {
+          "what": "Tikoo, Weiss, Shuster, Suavet, Wang, Grove 2017, Science Advances 3: e1700207, ‘A two-billion-year history for the lunar dynamo’ (abstract): magnetic studies of lunar rocks indicate a core dynamo; melt glass matrix of a young regolith breccia magnetized in a ~5 microtesla dynamo field at ~1 to ~2.5 Ga; extends known lifetime of the lunar dynamo by at least 1 billion years",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28808679/"
+        },
+        {
+          "what": "Tarduno, Cottrell, Lawrence, Bono et al. 2021, Science Advances 7: eabi7647, ‘Absence of a long-lived lunar paleomagnetosphere’ (abstract): Apollo impact glass associated with a young 2-million-year-old crater records a strong Earth-like magnetization, evidence that impacts can impart intense signals; silicate crystals bearing magnetic inclusions formed at ~3.9, 3.6, 3.3 and 3.2 Ga are capable of recording strong core dynamo-like fields but do not; Moon did not have a long-lived core dynamo",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34348904/"
+        }
+      ],
+      "notes": "Area: natural science (planetary science, paleomagnetism). Text 2 reports the two findings and leaves the conclusion to the reader, so the key hedges (“could have another source”, “may not hold”); the debate continues (Mighani et al. 2020 and Zhou et al. 2024 take opposite sides), and neither text claims to settle it. Distinct from the Apollo water item (cross_text_connections.S1_refute_data.hard.w6b1_03): that one concerns water in volcanic glass, not magnetism.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "trimmed toward model 3.11 (141 words): Text 1 merged its first two sentences, “breccia” to “rock”; Text 2 “provides evidence” to “is evidence”",
+          "key C shortened from 34 to 25 words so it is no longer the conspicuously longest option"
+        ],
+        "status": "fixed",
+        "band": "band 6: relation item with three two-part options each half right; key no longer the longest (trimmed); needs reading Text 2's impact and null-crystal findings as an alternative source."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.hard.w10b1_07",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nSince the great cormorant gained legal protection under the European Union’s Birds Directive, its wintering population has spread across France. Range shifts are generally attributed to climate change or land use, and the cormorants’ gradual occupation of France’s colder northeast seems to fit a familiar pattern of warming. <u>The expansion, in this view, is primarily a response to milder winters.</u>\n\nText 2\n\nDrawing on 13 national counts spanning three decades, Loïc Marion and Benjamin Bergerot reconstructed how wintering cormorants spread through France. The birds first settled the areas farthest from their main breeding range, Atlantic and Mediterranean lagoons and then large rivers, and occupied the coldest northeastern areas last, once other areas were saturated. Climate change favored that final occupation locally, they found, but played only a minor role: competition for feeding areas among the growing numbers of birds drove the pattern.",
+      "stem": "Based on the texts, how would Marion and Bergerot (Text 2) most likely characterize the view presented in the underlined sentence in Text 1?",
+      "options": [
+        "As premature, because three decades of counts are too few to reveal how climate affects where birds spend the winter",
+        "As overstating the role of warming, because the birds reached the colder northeast only after competition had filled more favorable feeding areas",
+        "As overlooking the importance of protection itself, which allowed cormorants to remain in lagoons where they had once been hunted",
+        "As essentially correct, because milder winters did make the colder parts of France more hospitable to the wintering birds"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined sentence treats the cormorants’ expansion as “primarily a response to milder winters.” Marion and Bergerot found that the birds occupied the coldest areas “last, once other areas were saturated,” and that climate change “played only a minor role,” while “competition for feeding areas among the growing numbers of birds drove the pattern.” They would say the view gives warming too much weight.",
+      "distractors": {
+        "A": {
+          "recipe": "D9 generic method objection",
+          "why_wrong": "Marion and Bergerot base their own conclusion on those three decades of counts; they raise no doubt that the period is long enough."
+        },
+        "C": {
+          "recipe": "D6 plausible verdict, wrong reason",
+          "why_wrong": "Protection matters in Text 2 because it let numbers grow and competition rise; Text 2 says nothing about hunting in the lagoons."
+        },
+        "D": {
+          "recipe": "D10 understatement (partly true detail, wrong verdict)",
+          "why_wrong": "Text 2 grants that climate change favored occupation of the northeast locally, but it calls that role minor, so it would not call the view correct."
+        }
+      },
+      "models": [
+        "3.8"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Marion, Bergerot 2018, Ecology and Evolution 8: 8364-8379, ‘Northern range shift may be due to increased competition induced by protection of species rather than to climate change alone’ (abstract): range shifts generally attributed to climate change or land use; progressive conquest of France, the most important European wintering area for great cormorant, in three decades since its legal protection by the EU Birds Directive; 13 exhaustive national counts; cormorants first occupied the farthest areas (Atlantic and Mediterranean lagoons, then larger rivers) from the main breeding area, the northeast later; mainly from competition for optimal feeding areas; coldest areas occupied last, once other areas were saturated; occupancy favored locally by global climate change, but it played a minor role",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30250709/"
+        }
+      ],
+      "notes": "Area: natural science (ornithology, range shifts), France. Text 1 is an unattributed view; the abstract says range shifts of other recently protected species have been attributed to climate change alone. Second factor: competition among growing numbers after protection. Author forenames from the PubMed record. Distinct from the blackcaps-wintering-in-Britain item (words_in_context.B2.easy.w4b2_20), which concerns a new migration route and garden feeders.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band": "band 6: key needs the order of occupation plus 'minor role' of climate; C misplaces protection's role with an invented hunting mechanism, D concedes the local climate effect, A invents a sample-size objection."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_joint_inference.hard.w10b1_08",
+      "template": "S2_joint_inference",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nVideos marketed as educational tools for infants have become enormously popular with parents. In 2010, Judy DeLoache and colleagues had 12- to 18-month-old children watch a popular DVD designed to teach vocabulary several times a week for four weeks at home. These children learned no more of the DVD’s target words than children in a control group did. The most learning occurred when parents, using no video, tried to teach the same words during everyday activities.\n\nText 2\n\nSarah Roseberry, Kathy Hirsh-Pasek, and Roberta Michnick Golinkoff taught unfamiliar verbs to toddlers aged 24 to 30 months under one of three conditions: in-person interaction, video chat, or a prerecorded video of an experimenter. During video chat, the experimenter could respond to what each child said and did; the prerecorded video could not. The toddlers learned the verbs both in person and over video chat but not from the prerecorded video.",
+      "stem": "Based on the texts, if DeLoache and colleagues (Text 1) and Roseberry and colleagues (Text 2) were aware of the findings of both studies, they would most likely agree with which statement?",
+      "options": [
+        "Parents’ everyday teaching probably worked well in the 2010 study mainly because the children already knew the voices of the adults who were teaching them.",
+        "Children learn more new words over video chat than they do from a parent who is in the same room with them.",
+        "Young children learn new words best when an adult teaches them during everyday activities rather than in a planned lesson.",
+        "The DVD in the 2010 study probably lacked a quality that let some toddlers in the later study learn words through a screen."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports that children who watched a word-teaching DVD “learned no more of the DVD’s target words than children in a control group did.” Text 2 reports that toddlers learned unfamiliar verbs “both in person and over video chat but not from the prerecorded video,” and it explains the difference: during video chat “the experimenter could respond to what each child said and did; the prerecorded video could not.” A DVD, like a prerecorded video, cannot respond to the child watching it. Taken together, the findings suggest that the DVD lacked the responsiveness that let toddlers in the later study learn words through a screen, a statement both teams would most likely accept.",
+      "distractors": {
+        "A": {
+          "recipe": "D6 true first part, unsupported reason",
+          "why_wrong": "Text 1 does find parents’ teaching most effective, but neither text mentions familiar voices, and in Text 2 toddlers learned from an experimenter over video chat, which points to responsiveness instead."
+        },
+        "B": {
+          "recipe": "D5 overstatement (comparison neither text makes)",
+          "why_wrong": "Text 2 reports learning both in person and over video chat but does not say video chat produced more; Text 1 found the most learning when parents taught without any video."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 compares everyday teaching only with the DVD and a control group, and Text 2’s toddlers learned in planned sessions, so neither study compares everyday teaching with planned lessons."
+        }
+      },
+      "models": [
+        "3.4"
+      ],
+      "word_count": 151,
+      "sources": [
+        {
+          "what": "DeLoache, Chiong, Sherman, Islam, Vanderborght, Troseth, Strouse, O’Doherty 2010, Psychological Science 21(11): 1570-1574, ‘Do babies learn from baby media?’ (PubMed abstract; forenames from Crossref): 12- to 18-month-olds viewed a popular DVD several times a week for 4 weeks at home; viewers learned no more words than a control group; highest learning in a no-video condition in which parents taught the target words during everyday activities",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20855901/"
+        },
+        {
+          "what": "Roseberry, Hirsh-Pasek, Golinkoff 2014, Child Development 85(3): 956-970, ‘Skype me! Socially contingent interactions help toddlers learn language’ (PMC full text): toddlers aged 24-30 months (N = 36) exposed to novel verbs by live interaction, socially contingent video chat, or noncontingent yoked video; the yoked video ‘was not dependent on the child’s responses’; children learned the verbs only in the live and video-chat conditions",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3962808/"
+        }
+      ],
+      "notes": "Area: social science (developmental psychology, children and screen media), United States. Reviewer replacement for the monarch magnetic-compass item: its flight-simulator definition and fall-orientation premise repeated the round-1 Inferences monarch draft (Tenger-Trolander, Kronforst), and the batch was natural-science heavy. Joint inference in the manner of official 3.4: Text 2’s contrast (responsive video chat works, prerecorded video does not) plus Text 1’s DVD gives a statement about the earlier study that neither text makes. The two teams are independent (DeLoache at Virginia; Roseberry, Hirsh-Pasek and Golinkoff at Washington, Temple and Delaware), and their findings are compatible. Ages differ (12-18 vs 24-30 months), so the key is hedged (“probably”, “some toddlers”) and B and C are comparisons neither study makes. Idea check: no item uses DeLoache, Roseberry, baby media, DVDs or video chat; the live toddler items concern overheard words (WIC Akhtar) and toy number (CTC Dauch).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "subject replaced (writer flag upheld): the monarch item’s flight-simulator definition (“a device that continuously records the direction in which a tethered butterfly attempts to fly”) and fall-orientation premise repeated the round-1 Inferences draft (spec/rw/fidelity/round1/sets/inferences.txt item on Tenger-Trolander and Kronforst); new subject in another field: baby DVDs (DeLoache et al. 2010) and video chat vs prerecorded video (Roseberry, Hirsh-Pasek, Golinkoff 2014), both fetched"
+        ],
+        "status": "fixed",
+        "blind_answer_original": "D",
+        "note": "original item agreed with the key on the blind solve; the replacement was solved again after writing (key D)",
+        "band": "band 6 (replacement): two linked steps (DVD = unresponsive prerecorded video; responsiveness let toddlers learn over a screen); A, B, C each start from a true detail and fail on an unsupported reason or comparison."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w10b1_09",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn 1971, W. D. Hamilton proposed that prey animals may congregate for purely self-interested reasons. Each individual has a “domain of danger,” the area in which an attacking predator would be closer to it than to any other animal, and by approaching its neighbors it can shrink that area and reduce its own vulnerability. More than 600 studies have invoked this “selfish herd” hypothesis to interpret prey behavior, but its central assumption has rarely been examined directly in a natural predator-prey system.\n\nText 2\n\nAt Seal Island in South Africa, where white sharks ambush Cape fur seals from beneath the surface, Alta De Vos and M. Justin O’Riain towed rafts of four or five seal-shaped decoys behind a boat and documented 36 shark attacks. Attacked decoys had significantly larger domains of danger than untargeted ones, and the larger a decoy’s domain, the more frequently it was struck.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the experiment described in Text 2?",
+      "options": [
+        "As valuable, because it puts the hypothesis’s central assumption to a direct test with an actual predator",
+        "As unconvincing, because decoys cannot show whether real seals move toward their neighbors when sharks are near",
+        "As surprising, because it indicates that seals lower their risk by spreading apart rather than by drawing together",
+        "As unnecessary, because the hundreds of earlier studies had already confirmed the hypothesis’s central assumption"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 notes that the selfish herd hypothesis has been widely invoked but that “its central assumption has rarely been examined directly in a natural predator-prey system.” In Text 2, real sharks attacked decoys, and those with larger domains of danger were struck more often. The author of Text 1 would therefore value the experiment as a direct test of that assumption.",
+      "distractors": {
+        "B": {
+          "recipe": "D6 plausible attitude, wrong reason",
+          "why_wrong": "Text 1 is concerned with whether a smaller domain of danger lowers risk, which the decoys test directly; it raises no doubt about using decoys."
+        },
+        "C": {
+          "recipe": "D2 reverse of the finding",
+          "why_wrong": "In Text 2, decoys with larger domains of danger, those farther from neighbors, were attacked more, which favors drawing together."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says the 600 studies invoked the hypothesis to interpret behavior but that its central assumption has rarely been examined directly."
+        }
+      },
+      "models": [
+        "1.11",
+        "2.2",
+        "2.6"
+      ],
+      "word_count": 149,
+      "sources": [
+        {
+          "what": "De Vos, O’Riain 2010, Biology Letters 6(1): 48-50, ‘Sharks shape the geometry of a selfish seal herd: experimental evidence from seal decoys’ (PMC full text): Hamilton’s selfish herd hypothesis (1971); domain of danger, the area in which a predator appearing would be closest to the individual; moving toward neighbors reduces it; more than 600 studies; critical assumptions untested in real predator-prey systems; white sharks and Cape fur seals at Seal Island, False Bay, South Africa; decoy rafts of four and five decoys towed 30 m behind a boat; 36 attacks; attacked decoys had significantly larger domains of danger; positive correlation between domain of danger and relative predation risk",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2817263/"
+        }
+      ],
+      "notes": "Area: natural science (behavioral ecology), South Africa. Text 1 is the frame and speaks about Text 2’s case (official 1.11, 2.2, 2.6 direction). The paper says the critical assumptions ‘have remained collectively untested’; Text 1 softens this to ‘rarely been tested directly’. ‘Ambush ... from below’: the paper’s ambush shark attacks on surface prey. No other item uses the selfish herd or the Seal Island decoys (searched selfish, domain of danger, fur seal, Seal Island, white shark).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "“several different configurations” narrowed to the paper’s arrangements (rafts of four or five decoys; PMC full text: two arrangements of four and five decoys)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w10b1_10",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn 1963, N. P. Ashmole proposed that when vast numbers of seabirds breed together, intense competition among foragers that must repeatedly return to the same breeding site should progressively deplete the surrounding prey. The resulting zone of scarcity, known as Ashmole’s halo, would ultimately limit how large the colony could grow. Indirect and theoretical support for the idea has steadily accumulated, but direct evidence of such a halo has remained exceptionally scarce.\n\nText 2\n\nAt Ascension Island, the seabird colony that first inspired Ashmole’s hypothesis, Sam Weber and colleagues combined more than 2,800 kilometers of ship-based surveys of flying fish, the birds’ primary prey, with GPS tracking of the birds themselves. Flying fish were scarcer closer to the colony, with reduced densities detectable more than 150 kilometers away, and the birds’ foraging effort followed the opposite trajectory. Environmental variation could not account for the gradient.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the findings described in Text 2?",
+      "options": [
+        "As puzzling, because the seabirds at Ascension Island travel much farther to feed than the hypothesis predicts",
+        "As limited, because the study examined only flying fish even though the seabirds depend on many kinds of prey",
+        "As significant, because they offer the sort of direct evidence for the hypothesis that has rarely been obtained",
+        "As unexpected, because they suggest that seabird colonies have little effect on prey far from their islands"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 notes that “direct evidence of such a halo has remained exceptionally scarce.” Text 2 reports that flying fish “were scarcer closer to the colony,” with reduced densities detectable “more than 150 kilometers away,” a pattern that environmental variation could not explain. The author of Text 1 would therefore see the findings as rare direct evidence for Ashmole’s halo.",
+      "distractors": {
+        "A": {
+          "recipe": "D6 plausible attitude, wrong reason",
+          "why_wrong": "Text 1 makes no prediction about how far the birds travel, so a wide halo would not puzzle its author."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 calls flying fish the birds’ primary prey; neither text says the birds depend on many kinds of prey."
+        },
+        "D": {
+          "recipe": "D2 reverse of the finding",
+          "why_wrong": "Text 2 reports that the colony’s effect on prey was detectable more than 150 kilometers away."
+        }
+      },
+      "models": [
+        "1.11",
+        "2.2"
+      ],
+      "word_count": 147,
+      "sources": [
+        {
+          "what": "Weber, Richardson, Brown, Bolton, Clark, Godley, Leat, Oppel, Shearer, Soetaert, Weber, Broderick et al. 2021, PNAS 118(28): e2101325118, ‘Direct evidence of a prey depletion halo surrounding a pelagic predator colony’ (PMC full text): competition among large numbers of spatially constrained foragers should produce a zone of prey depletion limiting colony size, known as Ashmole’s halo (Ashmole 1963, Ibis); indirect and theoretical support accumulated, direct evidence exceptionally scarce; test at the Ascension Island seabird colony that first inspired the hypothesis; >2,800 km of ship-based surveys; flying fish (primary prey) depleted, reduced density detectable >150 km from the colony; opposing trend in seabird foraging effort; not explained by confounding environmental variability; GPS tracking",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8285945/"
+        }
+      ],
+      "notes": "Area: natural science (seabird ecology), South Atlantic. Year and initials from the paper’s reference list (Ashmole N. P. 1963, Ibis 103b). Text 1, the frame, speaks about Text 2’s case (official 1.11 and 2.2 direction). Author forename from the PubMed record. No other item uses Ashmole’s halo or Ascension Island seabirds (the w6 FSS Ascension item concerns the planted cloud forest).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w10b1_11",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nSince the Sicilian mafia first appeared in the late 1800s, the reasons for its emergence have remained a puzzle. Arcangelo Dimico, Alessia Isopi, and Ola Olsson attribute it to surging overseas demand for oranges and lemons, which became valuable after citrus fruits were discovered to cure scurvy. Where citrus growers earned substantial profits but the rule of law was weak, they argue, the mafia arose to protect this lucrative trade; records from an 1881–1886 parliamentary inquiry show that mafia presence was strongly related to citrus production.\n\nText 2\n\nPaolo Buonanno and colleagues emphasize sulphur, then Sicily’s most valuable export. When international demand for sulphur rose steeply, they argue, the state’s inability to enforce property rights created demand for private protection and opportunities for extortion. Historical records indicate that early mafia activity was more prevalent in municipalities with greater sulphur reserves.",
+      "stem": "Based on the texts, Dimico, Isopi, and Olsson (Text 1) and Buonanno and colleagues (Text 2) would most likely agree with which statement?",
+      "options": [
+        "The mafia first took hold in Sicilian towns where oranges and lemons were grown for sale overseas.",
+        "Many of the mafia’s earliest members had previously worked in Sicily’s sulphur mines or citrus groves.",
+        "Overseas demand for Sicily’s citrus fruits and its sulphur rose for the same reason: both were used to treat disease.",
+        "The mafia gained ground where a lucrative export trade met authorities unable to safeguard producers’ property."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 links the mafia to places “where citrus growers earned substantial profits but the rule of law was weak,” and Text 2 links it to sulphur at a time when “the state’s inability to enforce property rights created demand for private protection.” Although the texts name different products, both hold that the mafia grew where a valuable export coincided with weak state protection of property.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only (the conflict point stated as fact)",
+          "why_wrong": "This is Text 1’s explanation; Buonanno and colleagues tie the mafia’s spread to sulphur instead."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says anything about the earlier occupations of mafia members."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Only citrus is linked to disease (scurvy) in Text 1; Text 2 gives no reason for the rise in demand for sulphur."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "Dimico, Isopi, Olsson 2017, Journal of Economic History 77(4): 1083-1115, ‘Origins of the Sicilian Mafia: The Market for Lemons’ (IDEAS abstract): mafia first appeared in the late 1800s; arose as a response to a shock in demand for oranges and lemons after Lind’s discovery that citrus cured scurvy; mafia appeared where producers made high profits from citrus for overseas export, in an environment with weak rule of law; data from the 1881-1886 Damiani parliamentary inquiry show mafia presence strongly related to citrus production",
+          "url": "https://ideas.repec.org/a/cup/jechis/v77y2017i04p1083-1115_00.html"
+        },
+        {
+          "what": "Buonanno, Durante, Prarolo, Vanin 2015, Economic Journal 125(586): F175-F202, ‘Poor Institutions, Rich Mines: Resource Curse in the Origins of the Sicilian Mafia’ (IDEAS abstract): with weak law-enforcement institutions, a rise in the value of natural resources increases demand for private protection and opportunities for extortion; severe lack of state property-rights enforcement coincided with a steep rise in international demand for sulphur, Sicily’s most valuable export; historical data on early mafia activity and sulphur reserves show more mafia in municipalities with greater sulphur availability",
+          "url": "https://ideas.repec.org/a/wly/econjl/v125y2015i586pf175-f202.html"
+        }
+      ],
+      "notes": "Area: social science (economic history), southern Europe. The IDEAS abstract of Buonanno et al. says “twentieth century Sicily”, apparently a slip for the nineteenth (their data are early mafia records); the passage gives no century for Text 2. Author first names from Crossref. Shared premise: valuable export plus weak protection of property; the conflict point is which product.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "Text 1: the weak rule of law is now the authors’ argument and the 1881–1886 inquiry data show only the citrus link, as the abstract says (“we show that mafia presence is strongly related to the production of oranges and lemons”)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w10b1_12",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nBody size is often positively correlated with trophic position, an organism’s level within a food web. Physiological and mechanical constraints help explain the pattern: larger animals have greater metabolic demands, and bigger mouths allow them to capture larger prey, including other predators. <u>When a lineage of fish includes species of very different sizes, then, the largest species can reasonably be expected to occupy the highest trophic positions.</u>\n\nText 2\n\nUsing stable isotope analysis, Edward Burress and colleagues measured the trophic positions of minnows (family Cyprinidae) in several freshwater communities. Across lineages and communities, they found a significant negative relationship: larger species fed lower in the food web. Because many large cyprinids are bottom-dwelling herbivores, the researchers propose that a big body accommodates the elongated intestine required to digest algae and other nutrient-poor resources.",
+      "stem": "Based on the texts, how would Burress and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that stable isotope analysis gives a more reliable picture of a fish’s diet than the size of its mouth does",
+        "By noting that in one large family of fish, bigger species tend to feed lower in the food web than smaller ones",
+        "By agreeing that large cyprinids prey on smaller fish but adding that they also eat algae when such prey is scarce",
+        "By suggesting that plant-eating fish tend to be smaller than meat-eating fish, since plants supply too little energy for a large body"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim predicts that the largest species in a lineage of fish will occupy the highest trophic positions. Burress and colleagues found the reverse among minnows: “larger species fed lower in the food web.” They would therefore point to cyprinids as a family in which the expected pattern does not hold.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on (method comparison)",
+          "why_wrong": "Text 2 uses stable isotope analysis but never compares it with mouth size as a guide to diet."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 describes many large cyprinids as bottom-dwelling herbivores; it does not say they prey on smaller fish."
+        },
+        "D": {
+          "recipe": "D2 reverse of the speaker’s view",
+          "why_wrong": "Text 2 proposes the opposite: that a big body accommodates the long intestine herbivorous cyprinids need to digest nutrient-poor food."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10"
+      ],
+      "word_count": 135,
+      "sources": [
+        {
+          "what": "Burress, Holcomb, Bonato, Armbruster 2016, Royal Society Open Science 3: 150652, ‘Body size is negatively correlated with trophic position among cyprinids’ (abstract): body size often positively correlated with metabolism, prey size and trophic position owing to physiological and mechanical constraints; stable isotopes of minnows across multiple assemblages; significant negative relationship between body size and trophic position across lineages and assemblages, contrary to conventional knowledge; clades of large benthic or small pelagic species; herbivorous cyprinids probably selected for larger bodies to accommodate longer intestinal tracts for digesting nutrient-poor resources such as algae",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27293777/"
+        }
+      ],
+      "notes": "Area: natural science (freshwater ecology). Author first name from the Europe PMC record. Text 1 is an unattributed general expectation (the abstract’s “conventional knowledge”). Distinct from the whale-shark omnivory item (text_structure_and_purpose w4b3_25), which concerns one species’ diet, not the size and trophic-position relationship across a family.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "D reworded without “must” (still the reverse of Text 2’s proposal)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w10b1_13",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nAn adaptive radiation occurs when a lineage rapidly diversifies into many species that occupy distinct ecological niches. Lemurs, the primates found only on Madagascar, are often described as a classic example, having diversified into species with markedly different diets and activity patterns. <u>Lemurs, in this view, display all the hallmarks that the theory of adaptive radiation predicts.</u>\n\nText 2\n\nUsing the most complete family tree of living and extinct lemurs yet assembled, James Herrera tested predictions of adaptive radiation theory. As predicted, lemurs speciated nearly twice as fast as their closest relatives on the mainland, and body sizes diverged early among dietary and activity niches. Contrary to the theory, however, lemur diversification rates did not decline over time. Herrera concludes that lemurs only partially fulfill the theory’s predictions, though he cautions that some 50 million years of extinctions may have blurred the pattern.",
+      "stem": "Based on the texts, how would Herrera (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By suggesting that the evolutionary history of lemurs matches some of the theory’s predictions but not others",
+        "By arguing that lemurs did not in fact diversify as fast as their closest relatives on the mainland",
+        "By claiming that extinctions over some 50 million years have erased the evidence needed to judge whether lemurs fit the theory",
+        "By pointing out that lemur body sizes likely changed very little as the lineage spread into different dietary niches"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says that lemurs “display all the hallmarks” the theory predicts. Herrera found that some predictions held (lemurs “speciated nearly twice as fast” as their mainland relatives) but that “lemur diversification rates did not decline over time,” and he concludes that lemurs “only partially fulfill the theory’s predictions.” He would therefore limit the claim.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 reverse of a finding",
+          "why_wrong": "Herrera found that lemurs speciated nearly twice as fast as their mainland relatives."
+        },
+        "C": {
+          "recipe": "D5 overstatement of a caution",
+          "why_wrong": "Herrera cautions that extinctions may have blurred the pattern, yet he still tests the theory and reaches a conclusion."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says body sizes diverged early among dietary and activity niches."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9"
+      ],
+      "word_count": 145,
+      "sources": [
+        {
+          "what": "Herrera 2017, Royal Society Open Science 4: 161014, ‘Testing the adaptive radiation hypothesis for the lemurs of Madagascar’ (abstract): lemurs thought to represent a classic example of adaptive radiation; most complete phylogeny of living and extinct lemurs; speciation rate exceeded that of their sister clade (mainland relatives) by nearly twofold; diversification rates did not decline over time, contrary to prediction; optimal body masses diverged among dietary and activity pattern niches, an early burst; lemurs only partially fulfil the predictions; caution that over about 50 million years the early-burst signal may have been eroded by extinction",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28280597/"
+        }
+      ],
+      "notes": "Area: natural science (evolutionary biology), Madagascar. ‘Family tree’ for phylogeny; ‘closest relatives on the mainland’ for the sister clade, as the abstract’s ‘lemurs and mainland relatives’. The caution about extinction is included so Text 2 does not omit the point that weighs against its own conclusion. Author first name from the Europe PMC record. Distinct from the CID adaptive-radiation spider item (024eb2ec) and the TSP w9b2_15 item, which concern other groups.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "C reworded without “impossible”: now an overstatement of Herrera’s caution"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w10b1_14",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn the United States, women born in 1908 had an average of 2.27 children, while women born in 1932 had 3.21. This baby boom reached its height after World War II, when jobs were plentiful and the economy was expanding rapidly following the hardship of the Great Depression. <u>The boom, by this reasoning, was primarily a response to postwar prosperity.</u>\n\nText 2\n\nStefania Albanesi and Claudia Olivetti highlight a development that began in the mid-1930s: huge improvements in maternal health, as childbirth became considerably less dangerous. Comparing states where pregnancy-related deaths declined by different amounts, they found that the decline in maternal mortality was associated with higher fertility among women born between 1921 and 1940. These improvements, they argue, contributed to the baby boom, though by raising women’s education they later helped lower fertility for the generations that followed.",
+      "stem": "Based on the texts, how would Albanesi and Olivetti (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that fertility rose most sharply among women born after 1940, when postwar prosperity had begun to fade",
+        "By claiming that the hardship of the Great Depression, rather than later prosperity, led women to have more children",
+        "By suggesting that safer pregnancy and childbirth also help explain why women in that period had more children",
+        "By pointing out that the states where maternal health improved most were also the states whose economies grew fastest"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says the boom “was primarily a response to postwar prosperity.” Albanesi and Olivetti point to “huge improvements in maternal health” and found that “the decline in maternal mortality was associated with higher fertility among women born between 1921 and 1940,” arguing that these improvements “contributed to the baby boom.” They would therefore add safer pregnancy and childbirth as a further cause.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 links higher fertility to women born between 1921 and 1940, not after 1940, and says nothing about prosperity fading."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 does not credit the Great Depression with raising fertility; it points to improvements in maternal health."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 compares states by how much pregnancy-related deaths fell, not by how fast their economies grew."
+        }
+      },
+      "models": [
+        "2.7",
+        "1.15"
+      ],
+      "word_count": 141,
+      "sources": [
+        {
+          "what": "Albanesi, Olivetti 2010, NBER Working Paper 16146, ‘Maternal Health and the Baby Boom’ (abstract; published 2016 in Quantitative Economics 7(1), doi 10.3982/qe315): US fertility rose from 2.27 children for women born in 1908 to 3.21 for women born in 1932; huge improvements in maternal health starting in the mid 1930s contributed to the baby boom; cross-state variation in the decline of pregnancy-related mortality; decline in maternal mortality associated with a rise in fertility for women born 1921-1940; improvements generated a rise in women’s human capital, ultimately leading to a decline in desired fertility for subsequent cohorts",
+          "url": "https://www.nber.org/papers/w16146"
+        },
+        {
+          "what": "Wikipedia, Mid-20th century baby boom (Causes): explanations, including Easterlin’s, that treat post-war economic prosperity following the deprivation of the Great Depression as the main cause; relative-income account cites plentiful job opportunities after the war (background for Text 1’s unattributed view)",
+          "url": "https://en.wikipedia.org/wiki/Mid-20th_century_baby_boom"
+        }
+      ],
+      "notes": "Area: social science (economic history, demography), United States. Reviewer replacement for the Late Quaternary brain-size item (writer flag upheld: relative brain size as an advantage for mammals repeats official Inferences 45f66433, and megafaunal extinction causes already appear in w9 CTC items). Text 1 is an unattributed view (the prosperity explanation Wikipedia attributes to Easterlin and others); its figures are the paper’s cohort figures. Second factor in the manner of 2.7 and 1.15: Text 2 adds a cause without denying prosperity, so no option has Text 2 reject prosperity. No job label (none on the fetched page). Idea check: no item uses the baby boom, Albanesi or Olivetti; the only maternal-mortality item (CoE w6b5_15) charts modern country ratios.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "subject replaced (writer flag upheld): relative brain size as a survival advantage for mammals repeats the premise of official Inferences 45f66433 (brain-to-body ratio after the dinosaurs’ extinction), and megafaunal extinction causes are already in w9 CTC items; new subject in another field: maternal health and the US baby boom (Albanesi, Olivetti, NBER w16146), fetched"
+        ],
+        "status": "fixed",
+        "blind_answer_original": "C",
+        "note": "original item agreed with the key on the blind solve; the replacement was solved again after writing (key C)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.medium.w10b1_15",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nSmall fish that school near the ocean’s surface are important prey for many marine predators, and knowing where these fish are can greatly improve models of how the predators use their habitat. Measuring the fishes’ distribution, however, is notoriously difficult. The schools are extremely patchy, crowding densely into some stretches of water while leaving nearby stretches almost empty.\n\nText 2\n\nAt Banks Peninsula, New Zealand, Tom Brough, William Rayment, and Steve Dawson tested echosounders of the recreational grade that anglers use to locate fish. After checking the devices’ readings against 259 schools of fish, the team ran 136 acoustic surveys while recording Hector’s dolphins and little penguins. The echosounders readily detected fish schools, and the amount of prey helped explain where the predators were. With some technical limitations addressed, the researchers conclude, such devices could become valuable and inexpensive research tools.",
+      "stem": "Based on the texts, how would Brough, Rayment, and Dawson (Text 2) most likely respond to the problem described in Text 1?",
+      "options": [
+        "By arguing that models of predators’ habitat use should not depend on data about prey",
+        "By noting that affordable equipment can help reveal where such prey fish are found",
+        "By suggesting that dolphins and penguins compete with each other for the same fish",
+        "By pointing out that anglers find patchy schools of fish more easily than researchers do"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that the distribution of small schooling fish is “notoriously difficult” to measure because the schools are patchy. In Text 2, recreational-grade echosounders “readily detected fish schools,” and the researchers conclude that such devices “could become valuable and inexpensive research tools.” They would therefore offer this equipment as a way to address the problem.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 reverse of the speakers’ view",
+          "why_wrong": "Text 2 uses prey data to help explain where the predators were, so the researchers value such data."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 records both predators but says nothing about competition between them."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions anglers only as the users of such echosounders; it does not compare their success with researchers’."
+        }
+      },
+      "models": [
+        "2.11"
+      ],
+      "word_count": 143,
+      "sources": [
+        {
+          "what": "Brough, Rayment, Dawson 2019, PLoS ONE 14(5): e0217013, ‘Using a recreational grade echosounder to quantify the potential prey field of coastal predators’ (abstract): quantifying prey distribution improves models of predator habitat use; small epipelagic fishes important prey, distribution difficult to quantify due to extreme patchiness; recreational grade echosounders at Banks Peninsula, New Zealand; ground-truthed with 259 schools; 136 hydro-acoustic surveys with concurrent observations of Hector’s dolphin and little penguins; schools readily detected; models explained 43% and 37% of deviance in dolphin and penguin abundance; limitations of calibration and data formatting can be overcome; valuable, inexpensive tools",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31116761/"
+        }
+      ],
+      "notes": "Area: natural science (marine ecology, methods), New Zealand. ‘Recreational grade that anglers use to locate fish’ glosses recreational-grade echosounders (fish finders). Author forenames from the PubMed record. Distinct from the CoE echosounder item (w3b7_18, whale detections and ship echosounders).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_rival_hypothesis.medium.w10b1_16",
+      "template": "S1_rival_hypothesis",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nThe origin of the remarkably diverse animal communities of the deep sea has been debated since the mid-nineteenth century. Drawing on biogeographic patterns and molecular clock estimates, recent hypotheses date key deep-sea groups to the end of the Mesozoic era or the early Cenozoic. On this view, episodes in which the oceans became severely depleted of oxygen repeatedly devastated deep-sea life, which was then replaced by species that migrated down from shallow water.\n\nText 2\n\nBen Thuy and colleagues described a well-preserved assemblage of echinoderms, the group that includes sea stars and sea urchins, from northeastern Atlantic sediments deposited at depths of 1,000 to 1,500 meters about 114 million years ago. The assemblage strikingly resembles modern deep-sea communities, and several of its groups have no fossil record in shallow water after that time, so they cannot have recolonized the deep sea from shallow habitats.",
+      "stem": "Based on the texts, how would Thuy and colleagues (Text 2) most likely respond to the hypotheses described in Text 1?",
+      "options": [
+        "By arguing that molecular clock estimates are more reliable than fossils for dating the origin of deep-sea animal groups",
+        "By noting that the hypotheses overlook deep-sea groups that date back some 114 million years and could not have migrated from shallow water since",
+        "By agreeing that oxygen-depleted episodes destroyed most deep-sea life but adding that echinoderms survived them because they tolerate low oxygen",
+        "By suggesting that much of the modern deep-sea fauna first evolved in the shallow waters of the northeastern Atlantic"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes hypotheses in which deep-sea life was repeatedly wiped out and “replaced by species that migrated down from shallow water.” Thuy and colleagues found a 114-million-year-old deep-sea assemblage resembling modern communities, with groups that “have no fossil record in shallow water after that time,” so those groups “cannot have recolonized the deep sea from shallow habitats.” The hypotheses fail to account for such long-lived deep-sea groups.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 reverse of the speaker’s method",
+          "why_wrong": "Thuy and colleagues rely on fossils to challenge dates drawn partly from molecular clocks; they would not rank molecular clocks above fossils."
+        },
+        "C": {
+          "recipe": "D3 twisted detail with overstatement",
+          "why_wrong": "Text 2 does not grant that most deep-sea life was destroyed, and it says nothing about echinoderms tolerating low oxygen; its point is that some groups have lived in the deep sea for 114 million years."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The northeastern Atlantic assemblage came from deep-sea sediments; Text 2’s point is that these groups did not come from shallow water."
+        }
+      },
+      "models": [
+        "2.5"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Thuy, Gale, Kroh, Kucera, Numberger-Thuy, Reich, Stohr 2012, PLoS ONE 7(10): e46913, ‘Ancient origin of the modern deep-sea fauna’ (abstract): origin of the diverse modern deep-sea fauna debated since the mid-nineteenth century; recent hypotheses from biogeographic patterns and molecular clocks support a latest Mesozoic or early Cenozoic origin of key groups; consistent with extinction during Jurassic and Cretaceous Oceanic Anoxic Events and repeated re-colonization from shallow-water habitats; well-preserved echinoderm assemblage from deep-sea (1000-1500 m paleodepth) sediments of the NE Atlantic, Early Cretaceous (114 Ma), strikingly similar to extant bathyal communities; several taxa have no shallow-water fossil record postdating the assemblage, precluding recolonization from shallow habitats for those groups",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23071660/"
+        }
+      ],
+      "notes": "Area: natural science (paleontology, deep-sea biology). Oceanic anoxic events glossed as ‘episodes in which the oceans became severely depleted of oxygen’; the abstract also names mid-Cenozoic cooling, left out for length. ‘Echinoderms’ glossed (sea stars, sea urchins). Author first name from the Europe PMC record.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "C reworded without “the only group”: now an unsupported reason (tolerance of low oxygen)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w10b1_17",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nMolecular evidence suggests that bilaterians, animals whose bodies have matching left and right sides, may have originated early in the Ediacaran period. Until recently, however, no fossils from that time had confirmed it. In 2012, Ernesto Pecoits and colleagues reported burrows made by such animals in the Tacuarí Formation of Uruguay. Because granite intrusions cut across these rock layers, they argued, the burrows must be at least 585 million years old.\n\nText 2\n\nClaudio Gaucher and colleagues dispute the age that Pecoits’s team assigned to the trace fossils of the Tacuarí Formation. According to Gaucher, the granite did not intrude into the layers after they formed. Instead, it is the older bedrock on which the layers were deposited, so it cannot establish a minimum age for the burrows. Gaucher’s team also reports identical trace fossils in nearby glacial deposits from the much later Carboniferous and Permian periods.",
+      "stem": "Based on the texts, Pecoits and colleagues (Text 1) and Gaucher and colleagues (Text 2) would most likely agree with which statement?",
+      "options": [
+        "The Tacuarí Formation contains trace fossils left by burrowing animals.",
+        "The burrows in the Tacuarí Formation are at least 585 million years old.",
+        "Bilaterian animals first appeared during the Carboniferous and Permian periods.",
+        "Trace fossils found in glacial deposits are easier to date than trace fossils found in other kinds of rock."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports that Pecoits and colleagues found “burrows made by such animals in the Tacuarí Formation of Uruguay.” Gaucher and colleagues “dispute the age that Pecoits’s team assigned to the trace fossils of the Tacuarí Formation,” so they too accept that the formation holds burrow traces. Both groups would therefore agree that the formation contains trace fossils left by burrowing animals.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one text only (the conflict point stated as fact)",
+          "why_wrong": "This is Pecoits’s claim; Gaucher and colleagues argue that the granite cannot set that minimum age."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions the Carboniferous and Permian only as the age of nearby glacial deposits with identical traces; neither text says when bilaterians first appeared."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text compares how easily trace fossils in different kinds of rock can be dated; the texts disagree about whether this granite can date the burrows."
+        }
+      },
+      "models": [
+        "1.12",
+        "1.5"
+      ],
+      "word_count": 149,
+      "sources": [
+        {
+          "what": "Pecoits, Konhauser, Aubet, Heaman, Veroslavsky, Stern, Gingras 2012, Science 336: 1693-1696, ‘Bilaterian burrows and grazing behavior at >585 million years ago’ (PubMed abstract): molecular clocks and biomarkers suggest bilaterians may have emerged early in the Ediacaran, but no fossils or trace fossils from this time reported; oldest bilaterian burrows in glaciomarine sediments of the Tacuari Formation, Uruguay; U-Pb dating of zircons in cross-cutting granite dykes constrains the burrows to at least 585 million years old",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22745427/"
+        },
+        {
+          "what": "Gaucher, Poire, Bossi, Sanchez Bettucci, Beri 2013, Science 339: 906, Comment on ‘Bilaterian burrows and grazing behavior at >585 million years ago’ (PubMed abstract): Pecoits et al. describe bilaterian trace fossils and assign an Ediacaran age based on a granite interpreted as intrusive; the granite is not intrusive but the basement of the sedimentary succession; identical trace fossils occur in nearby Carboniferous-Permian glacigenic rocks",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23430638/"
+        },
+        {
+          "what": "Pecoits et al. 2013, Science 339: 906, Response to comment (PubMed abstract): reaffirm an Ediacaran age for the Tacuari Formation from new and previous field and petrographic evidence",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23430639/"
+        }
+      ],
+      "notes": "Area: natural science (paleontology, geology), Uruguay. Comment pair: Text 1 gives Pecoits’s case, Text 2 Gaucher’s objection; Pecoits’s team replied and kept its Ediacaran age, so neither text claims the dispute is settled. ‘Bilaterians’ glossed as animals with matching left and right sides; ‘molecular evidence’ simplifies the abstract’s molecular clocks and biomarker studies. Author forenames from the PubMed records. Distinct from the Dickinsonia biomarker item (cross_text_connections.S4_relate.hard.w2b1), which concerns whether an Ediacaran fossil was an animal.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "“originated” hedged to “may have originated” (abstract: “it is possible that bilaterian life emerged early in the Ediacaran”); D no longer a superlative claim about granite"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.easy.w10b1_18",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nChimpanzees live in fiercely territorial communities. They can attack and even kill chimpanzees from outside their own group, so distinguishing insiders from outsiders matters a great deal to them. Because primates have long been thought to have a weak sense of smell, research on smell in apes has been scarce. It follows that smell plays little part in how chimpanzees recognize other chimpanzees.\n\nText 2\n\nAt Leipzig Zoo in Germany, Stefanie Henkel and Joanna Setchell presented chimpanzees with boxes containing urine from group members, urine from unfamiliar chimpanzees, or no odor. The chimpanzees sniffed the urine longer than the unscented boxes, and they sniffed odors from outsiders longer than odors from group members. The more closely related a chimpanzee was to the donor, the longer it sniffed.",
+      "stem": "Based on the texts, how would Henkel and Setchell (Text 2) most likely respond to the conclusion in Text 1?",
+      "options": [
+        "By claiming that chimpanzees rely more on smell than on sight to recognize members of their group",
+        "By arguing that chimpanzees kept in zoos behave differently from wild chimpanzees",
+        "By pointing out that chimpanzees can use smell to learn about other chimpanzees",
+        "By suggesting that chimpanzees prefer the smell of group members to that of outsiders"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 concludes that “smell plays little part in how chimpanzees recognize other chimpanzees.” Henkel and Setchell found that chimpanzees “sniffed odors from outsiders longer than odors from group members” and that sniffing time was linked to relatedness. They would point out that smell does give chimpanzees information about others.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 tests only smell; it never compares smell with sight."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 studies zoo chimpanzees but does not compare them with wild ones."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The chimpanzees sniffed outsiders’ odors longer, not group members’."
+        }
+      },
+      "models": [
+        "1.15"
+      ],
+      "word_count": 129,
+      "sources": [
+        {
+          "what": "Henkel, Setchell 2018, Proceedings of the Royal Society B 285: 20181527, ‘Group and kin recognition via olfactory cues in chimpanzees (Pan troglodytes)’ (abstract): primates traditionally thought to have a reduced sense of smell; research on smell in non-human apes scarce; chimpanzees highly territorial and can kill individuals not of their own community; two groups at Leipzig Zoo; urine from group members, outgroup individuals and an unscented control in aerated boxes; sniffed longer at urine than control and longer at outgroup odours than group members’; duration of sniffing positively correlated with relatedness; chimpanzees use olfactory cues to obtain information about social relationships",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30355708/"
+        }
+      ],
+      "notes": "Area: natural science (primate behavior), Germany. Text 1’s conclusion is an unattributed inference from the traditional view the abstract describes. Author forenames from the PubMed record. No other item concerns chimpanzee olfaction (searched chimpanzee with smell, odor, olfact).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "A reworded without “unable”: now an unsupported comparison of smell with sight"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S3_difference.easy.w10b1_19",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nConservation groups often raise money by asking donors to sponsor a single appealing “flagship” species, such as a rare bird. Such campaigns do bring in new funds, but I believe they are an inefficient way to protect wildlife. The money goes to the animals that donors find most attractive, while many other threatened species receive little attention.\n\nText 2\n\nJoseph Bennett and colleagues examined what private sponsorship of flagship species achieves. They used data on conservation actions for the 700 most threatened species in New Zealand. Because some actions benefit several species at once, sponsoring a flagship also helped protect additional species. When sponsors’ money was directed to such shared actions, the expected gains more than doubled, though they remained smaller than if the money could be spread ideally among all threatened species.",
+      "stem": "Which choice best describes a difference in how the author of Text 1 and the author of Text 2 view private sponsorship of flagship species?",
+      "options": [
+        "The author of Text 1 thinks such sponsorship brings in very little money, whereas the author of Text 2 thinks it is the largest source of conservation funding.",
+        "The author of Text 1 is concerned mainly with sponsorship in New Zealand, whereas the author of Text 2 considers sponsorship programs around the world.",
+        "The author of Text 1 believes donors should choose which species to support, whereas the author of Text 2 believes that sponsorship should end.",
+        "The author of Text 1 sees such sponsorship as an inefficient use of funds, whereas the author of Text 2 presents evidence that it can also help species that are not sponsored."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The author of Text 1 says flagship campaigns “are an inefficient way to protect wildlife.” Text 2 reports that “sponsoring a flagship also helped protect additional species,” and that the gains more than doubled when money went to shared actions. So the texts differ on whether such sponsorship is worthwhile.",
+      "distractors": {
+        "A": {
+          "recipe": "D8 wrong axis",
+          "why_wrong": "Text 1 says such campaigns “do bring in new funds,” and Text 2 does not compare sponsorship with other sources of funding."
+        },
+        "B": {
+          "recipe": "D2 sides swapped",
+          "why_wrong": "It is Text 2 that uses data from New Zealand; Text 1 names no country."
+        },
+        "C": {
+          "recipe": "D1 invented views",
+          "why_wrong": "Text 1 objects to letting donors’ tastes decide, and Text 2 suggests ways to direct sponsorship money, not ending it."
+        }
+      },
+      "models": [
+        "1.14",
+        "1.8"
+      ],
+      "word_count": 135,
+      "sources": [
+        {
+          "what": "Bennett, Maloney, Possingham 2015, Proceedings of the Royal Society B 282: 20142693, ‘Biodiversity gains from efficient use of private sponsorship for flagship species conservation’ (abstract): private sponsorship of charismatic flagship species an important source of new funding but criticized as inefficient; conservation actions for the 700 most threatened species in New Zealand; private flagship funding results in additional species and phylogenetic diversity conserved via shared actions; when incorporated into a prioritization protocol to sponsor shared actions, expected gains more than doubled; gains consistently smaller than a hypothetical optimal allocation among all threatened species",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25808885/"
+        }
+      ],
+      "notes": "Area: social science / natural science (conservation funding), New Zealand. Text 1 is an unattributed first-person opinion stating the criticism the abstract mentions; Text 2 reports the study, including the limitation that gains fell short of an ideal allocation. Author first name from the Europe PMC record.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w10b2_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nHistorians such as Kenneth Pomeranz and Prasannan Parthasarathi have argued that the “great divergence” between the economies of Europe and Asia is a relatively recent development. Wage evidence appears to support them: in the advanced parts of India and China, grain wages (the quantity of grain a worker’s pay could buy) were comparable to those in northwestern Europe. <u>Until about 1800, it seems, Asia’s most prosperous regions were as economically developed as Europe’s.</u>\n\nText 2\n\nStephen Broadberry and Bishnupriya Gupta accept the grain-wage comparison but doubt that it settles the question. In both India and China, they point out, silver wages, which measured what a worker’s pay could buy of goods and services traded between regions, were considerably lower than northwestern Europe’s from 1500 to 1800. Those high European silver wages, they argue, were more than a monetary effect: they reflected strong productivity in industries manufacturing goods for trade. Judged by this standard, Asia’s richest regions looked less like Europe’s prospering northwest than like its stagnating south, center, and east.",
+      "stem": "Based on the texts, how would Broadberry and Gupta (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By accepting that grain wages in the advanced parts of Asia matched those in northwestern Europe but arguing that the gap between the two regions opened once European industry began to expand around 1800",
+        "By granting that workers in the advanced parts of India and China matched northwestern Europe on one wage measure but arguing that another shows a gap already present before 1800",
+        "By conceding that silver wages were lower in India and China than in northwestern Europe but maintaining that this difference reflected the value of money in each region rather than productivity",
+        "By agreeing that Europe’s economic lead over Asia was well established by 1800 but questioning whether wage data can show how developed a region’s economy was"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Broadberry and Gupta “accept the grain-wage comparison,” the evidence Text 1 cites, so they grant that by that measure Asian workers kept pace. But they point to silver wages, which “were considerably lower than northwestern Europe’s” from 1500 to 1800, and say that Europe’s high silver wages reflected “strong productivity in industries manufacturing goods for trade.” By that second measure, Asia’s richest regions had already fallen behind, so the claim that they were “as economically developed as Europe’s” until about 1800 does not hold.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (right concession, rebuttal reversed)",
+          "why_wrong": "The concession is right, but Text 2 places the gap before 1800, not after European industry began to expand; its silver-wage evidence describes the period before 1800."
+        },
+        "C": {
+          "recipe": "D2 wrong side (rebuttal reversed)",
+          "why_wrong": "Broadberry and Gupta say Europe’s high silver wages “were more than a monetary effect” and reflected “strong productivity,” the opposite of this rebuttal."
+        },
+        "D": {
+          "recipe": "D7 half right (true stance, invented objection)",
+          "why_wrong": "Text 2 does hold that Europe had pulled ahead, but it relies on wage data (silver wages) to show it; it never questions whether wages can reveal development."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "word_count": 168,
+      "sources": [
+        {
+          "what": "Broadberry and Gupta 2006, Economic History Review 59(1): 2–31, ‘The early modern great divergence: wages, prices and economic development in Europe and Asia, 1500–1800’ (summary via Crossref): contrary to the claims of Pomeranz, Parthasarathi and other world historians, prosperous parts of Asia 1500–1800 look similar to the stagnating southern, central and eastern parts of Europe rather than the developing north-western parts; in advanced parts of India and China grain wages were comparable to those in north-western Europe, but silver wages, which conferred purchasing power over tradable goods and services, were substantially lower; high silver wages of north-western Europe were not simply a monetary phenomenon but reflected high productivity in the tradable sector; the great divergence was already well underway before 1800",
+          "url": "https://doi.org/10.1111/j.1468-0289.2005.00331.x"
+        }
+      ],
+      "notes": "Area: social science (economic history), Asia and Europe. Text 1’s position is the one Broadberry and Gupta attribute to Pomeranz and Parthasarathi (divergence not underway before 1800); the grain-wage evidence is stated by Text 1’s author, and it is a fact Text 2 grants, so the concession is real. No job labels used (the page gives none). The rebuttal needs two links: a second wage measure, and its reading as productivity, placing the gap before 1800. A and B share the concession and differ on the rebuttal’s timing; C keeps the silver-wage fact but reverses its meaning; D keeps Text 2’s verdict but adds an objection it never makes.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "Text 2 rewritten in own words (three clauses near-copied the Broadberry and Gupta summary: 'were substantially lower', 'not merely money but high productivity', 'resembled the stagnating southern, central, and eastern parts'); explanation and C quotes updated",
+          "hard passages fell below CB register after the own-words rewrites; a few plain words in items 01, 05, 06, 07, 08 replaced with CB-level ones (no padding)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Concede-rebut with two-part options; A shares the true concession and fails only on the timing of the gap, C keeps the silver-wage fact but reverses its meaning, D keeps Text 2's verdict but adds an objection it never makes. Key paraphrased ('one wage measure', 'another shows a gap'). Solid band 6."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w10b2_02",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 2001, Jonathan Weinberg, Shaun Nichols, and Stephen Stich published one of the papers that gave rise to experimental philosophy. They asked respondents whether characters in brief scenarios knew certain things, and they reported that the answers differed depending on respondents’ ethnic background and socioeconomic status. If such findings are robust, philosophers who treat their own intuitions about knowledge as evidence may be relying on judgments that are far from universal.\n\nText 2\n\nDespite the 2001 paper’s influence, Hamid Seyedsayamdost found that no one had attempted to replicate its experiments. He collected data from four sources, two online and two in person, in several cases with larger samples than the original study used. None of these data sets revealed statistically significant differences between the groups, and he concluded that people’s intuitions about knowledge vary less across ethnic and socioeconomic lines than the 2001 paper suggests.",
+      "stem": "Based on the texts, how would Seyedsayamdost (Text 2) most likely respond to the findings reported by Weinberg, Nichols, and Stich in Text 1?",
+      "options": [
+        "By accepting that intuitions about knowledge differ across ethnic and socioeconomic groups but denying that such differences matter for how philosophers should work",
+        "By suggesting that the differences reported in 2001 arose mainly because respondents were surveyed in person, where they may have tried to please the researchers",
+        "By arguing that the differences between ethnic groups reported in Text 1 would disappear if researchers took respondents’ socioeconomic status into account",
+        "By cautioning that the group differences reported in Text 1 may not be real, since repeated efforts to reproduce them, some with more participants, came up empty"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports that answers “differed depending on respondents’ ethnic background and socioeconomic status.” When Seyedsayamdost repeated the experiments with four data sets, some larger than the original, none of his data sets “revealed statistically significant differences between the groups,” and concluded that intuitions “vary less” across those groups than the 2001 paper suggests. He would therefore doubt that the reported differences are real.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side (concession the speaker does not make)",
+          "why_wrong": "Seyedsayamdost does not accept that the differences exist; his data showed no significant differences, and Text 2 says nothing about what such differences would mean for philosophers."
+        },
+        "B": {
+          "recipe": "D3 twisted detail (online vs in person)",
+          "why_wrong": "Text 2 mentions online and in-person sources only to describe the new data, and it found no differences in any of them; it never says how the 2001 study surveyed people or blames that for the result."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on (a statistical fix)",
+          "why_wrong": "Text 2 finds no differences between either kind of group; it does not propose that one factor explains away the other."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 143,
+      "sources": [
+        {
+          "what": "Seyedsayamdost 2015, Episteme 12(1), ‘On Normativity and Epistemic Intuitions: Failure of Replication’ (abstract via OpenAlex): Weinberg, Nichols and Stich (2001), one of the earlier influential papers that gave rise to the experimental philosophy movement, reported that respondents displayed different epistemic intuitions depending on ethnic background and socioeconomic status; findings, if robust, would have important implications for philosophical methodology; more than four hundred citations; no replication attempt; data from four sources (two online, two in person), in various cases larger samples; failed to detect significant differences between the groups; intuitions more uniform across ethnic and socioeconomic groups than Weinberg et al. indicate",
+          "url": "https://doi.org/10.1017/epi.2014.27"
+        }
+      ],
+      "notes": "Area: philosophy (experimental epistemology). First names of Weinberg (Jonathan M.), Nichols (Shaun) and Stich (Stephen) are on the Seyedsayamdost abstract. ‘Characters in brief scenarios’ and knowledge judgments: the 2001 paper’s vignettes (the OSF replication record of its Zebra case concerns knowledge ascriptions). Text 2 is hedged to the abstract’s own claim (‘more uniform than’, not ‘identical’). The key needs the null result plus its bearing on the 2001 finding; A misplaces the commitment, B twists the online and in-person detail, C invents an explanation.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "Text 2's conclusion reworded away from the abstract ('more uniform ... than Weinberg et al. indicates'); key D paraphrased so it no longer echoes 'larger samples' and 'failed to detect'; explanation quotes updated",
+          "also: phrase 'detected no significant differences between the groups' shared wording with live WiC w6b1_01 (check_rw); reworded"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Refute-by-data; key now paraphrased away from Text 2 ('repeated efforts ... came up empty'); A is a plausible concede-and-limit move, B and C misuse details (online vs in person, SES). A little easier than 01 but each option needs the null result read against Text 1; band 6."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_alt_explanation.hard.w10b2_03",
+      "template": "S1_alt_explanation",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn a 1948 paper, B. F. Skinner described pigeons that received food at fixed intervals no matter what they were doing. Each bird came to repeat its own idiosyncratic action between deliveries, and Skinner attributed this to accidental reinforcement: whatever a pigeon happened to be doing when food arrived was strengthened. He likened the result to human superstition, proposing that both arise when a reward happens to follow some action.\n\nText 2\n\nEduardo Fernandez and William Timberlake ran four experiments in which food arrived on a fixed schedule regardless of the animals’ behavior, testing pigeons as well as roller pigeons, ring-necked doves, and bantam chickens. In none of these studies did the birds show idiosyncratic responding. Instead, food-getting behaviors typical of each species emerged, apparently because frequent deliveries of food occurred in a setting that supported such foraging.",
+      "stem": "Based on the texts, how would Fernandez and Timberlake (Text 2) most likely respond to Skinner’s explanation in Text 1?",
+      "options": [
+        "By suggesting that the behavior Skinner observed may reflect birds’ ordinary ways of seeking food, not habits produced by accidental rewards",
+        "By agreeing that accidental pairings of food and action shape the behavior of pigeons but arguing that this process does not occur in other birds",
+        "By arguing that Skinner’s pigeons likely acquired idiosyncratic actions because their food arrived at irregular intervals, unlike the food in Text 2’s experiments",
+        "By pointing out that Skinner studied too few pigeons to show that the actions he described were anything more than chance occurrences"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Skinner explained each pigeon’s “idiosyncratic action” as the result of “accidental reinforcement.” Fernandez and Timberlake, using the same kind of fixed food schedule with several bird species, found no “idiosyncratic responding” at all; instead, “food-getting behaviors typical of each species emerged.” They would therefore say that the birds’ behavior can be explained as natural foraging, without appealing to accidental rewards.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (concession the speakers reject)",
+          "why_wrong": "Fernandez and Timberlake did not find the idiosyncratic responding that accidental reinforcement is meant to explain, even in pigeons, so they would not grant that it shapes pigeons’ behavior."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (misreads Text 1's schedule)",
+          "why_wrong": "Text 1 says Skinner’s pigeons received food “at fixed intervals,” the same kind of schedule Text 2 describes, and Fernandez and Timberlake explain the behavior by species-typical foraging, not by the timing of meals."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on (a sample-size critique)",
+          "why_wrong": "Text 2 says nothing about how many birds Skinner studied; it offers a different explanation of the behavior, not a statistical objection."
+        }
+      },
+      "models": [
+        "3.12"
+      ],
+      "word_count": 136,
+      "sources": [
+        {
+          "what": "Fernandez and Timberlake 2020, Behavioural Processes 171: 103979, ‘Superstition revisited: Sex, species, and adventitious reinforcement’ (abstract, PubMed 31722232): Skinner’s (1948) ‘Superstition’ in the Pigeon paper proposed that accidental response-reward contingencies, via adventitious reinforcement, could condition pigeons’ behavior under fixed-time (response-independent) food schedules; he likened it to human superstitious behavior, both the result of contiguous pairings of rewards following some response; idiosyncratic responding is a critical element of Skinner’s explanation; four fixed-time experiments with male and female pigeons, roller pigeons, ring-necked doves and bantam chickens; in all, a lack of idiosyncratic responding and emergence of species-typical foraging behavior; the ‘superstitious’ behavior is elicited species-typical food-getting behavior, emerging from frequent food deliveries in environments that support such foraging. First names (Eduardo J., William) from the Europe PMC record",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31722232/"
+        }
+      ],
+      "notes": "Area: social science (psychology, animal learning). Skinner’s 1948 account is taken from the 2020 abstract’s summary of it (no details such as head-tossing that the page does not give). The earlier alternative accounts the abstract mentions (Staddon and Simmelhag 1971) are left out. The male-female comparison is left out of Text 2 because the abstract’s sentence on it is ambiguous. Key: the behavior might be explained without Skinner’s interpretation (model 3.12), phrased as an alternative mechanism.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "hardened C: the old 'food delivered too rarely' option was killed by one word of Text 2 ('frequent'); new C needs a check against Text 1's 'fixed intervals'"
+        ],
+        "status": "fixed",
+        "note": "Fame judged: Skinner's superstitious pigeons are textbook material, but memory of Skinner gives only Text 1's view; the key (species-typical foraging, Fernandez and Timberlake 2020) is not reachable from background knowledge, so kept.",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Alternative explanation; after hardening C needs a check against Text 1 ('fixed intervals'), B fails only because pigeons too lacked idiosyncratic responding ('In none of these studies'). Key paraphrases 'species-typical food-getting'. Band 6."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w10b2_04",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nOctopuses, squid, and cuttlefish are known for their vivid displays of color. Yet the eyes of these cephalopods contain only a single type of photoreceptor, a kind of light-sensitive cell, and an animal with just one type would be expected to see the world in shades of a single color. How such apparently color-blind animals could make use of their colorful behavior has therefore seemed a paradox.\n\nText 2\n\nAlexander Stubbs and Christopher Stubbs have proposed a mechanism that bears on this question. A lens brings different wavelengths of light into focus at different distances behind it, an effect called chromatic aberration, so an eye could in principle gain information about color from which wavelengths are in sharpest focus. Using a computer model of the cephalopod eye, the pair showed how the animals’ off-center pupils, which are characteristic of cephalopods, could make such information available.",
+      "stem": "Based on the texts, how would Stubbs and Stubbs (Text 2) most likely respond to the paradox described in Text 1?",
+      "options": [
+        "They would argue that cephalopods’ colorful displays are aimed mainly at predators and prey that, unlike the cephalopods themselves, are able to see color.",
+        "They would contend that cephalopod eyes probably contain a second type of photoreceptor that earlier studies of these animals failed to detect.",
+        "They would suggest that cephalopods might tell colors apart by exploiting how their eyes focus different wavelengths of light.",
+        "They would claim that chromatic aberration blurs cephalopods’ vision so badly that these animals likely depend on senses other than sight."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s paradox is that animals with “only a single type of photoreceptor” display vivid colors they seemingly cannot see. Text 2 proposes that, because of “chromatic aberration,” an eye “could in principle gain information about color,” and that cephalopods’ “off-center pupils” could make that information available. Stubbs and Stubbs would therefore answer that the animals might distinguish colors through the way their eyes focus light, even with one photoreceptor type.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on (a rival answer neither text gives)",
+          "why_wrong": "Text 2 does not discuss who views the displays; its mechanism is meant to let cephalopods themselves gain color information."
+        },
+        "B": {
+          "recipe": "D2 wrong side (denies the shared premise)",
+          "why_wrong": "Stubbs and Stubbs accept that cephalopods have one photoreceptor type; their mechanism works without a second one."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (chromatic aberration as a handicap)",
+          "why_wrong": "In Text 2, chromatic aberration is the source of color information, not a flaw that drives the animals to rely on other senses."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7",
+        "2.11"
+      ],
+      "word_count": 143,
+      "sources": [
+        {
+          "what": "Stubbs and Stubbs 2016, PNAS 113(29): 8206–8211, ‘Spectral discrimination in color blind animals via chromatic aberration and pupil shape’ (abstract, Europe PMC, PMC4961147): mechanism by which organisms with a single photoreceptor (a monochromatic view of the world) can achieve color discrimination; off-axis pupil plus chromatic aberration (different wavelengths focus at different distances behind a lens); computer model of the visual system of cephalopods (octopus, squid, cuttlefish) with a single unfiltered photoreceptor type; numerical simulations show how chromatic aberration can be exploited to obtain spectral information, especially through nonaxial pupils characteristic of coleoid cephalopods; offers a possible solution to the apparent paradox of vivid chromatic behaviors in color blind animals. Authors Alexander L. Stubbs (Integrative Biology, Berkeley) and Christopher W. Stubbs (Physics, Harvard)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27382180/"
+        }
+      ],
+      "notes": "Area: natural science (sensory biology, optics). No job labels (the authors are a biologist and a physicist by affiliation; the item does not need them). Text 2 states the proposal at the paper’s strength (‘could’, ‘in principle’). The key needs the lens effect plus the pupil shape mapped onto the one-photoreceptor paradox; it is phrased in the stem’s They-would shell (model 3.6).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Solution to a paradox; D is partly true to the source (chromatic blurring) but reverses its role, B denies the shared premise, A is a rival answer. Key needs the focus mechanism plus pupils mapped onto the one-photoreceptor paradox. Band 6."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S4_relate.hard.w10b2_05",
+      "template": "S4_relate",
+      "subtype": "Relationship",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 2008, Sabine Begall and colleagues reported that domestic cattle around the world, viewed in satellite images, tend to align their bodies roughly north to south. Because wind and light could be excluded, the team judged alignment with Earth’s magnetic field the simplest explanation. A team led by Jiří Hert, however, examined satellite photographs of 3,412 cattle in Europe, found no such alignment, and suggested that problems such as a lack of blinding in evaluating the images might explain the discrepancy.\n\nText 2\n\nSeeking additional independent evidence, researchers at Masaryk University in the Czech Republic used a blinded protocol to score the positions of 2,235 cattle in 74 herds in satellite snapshots. Like the original study, theirs found that grazing cattle tend to align their bodies along a north-south axis. The team also reported something new: the spacing between individual animals within a herd influenced how strongly the herd showed this preference.",
+      "stem": "Which choice best describes how Text 1 and Text 2 relate to each other?",
+      "options": [
+        "Text 1 presents a reported pattern and a study that failed to confirm it, whereas Text 2 describes research that addresses a concern raised in that study and supports the pattern.",
+        "Text 1 describes a disagreement between two research teams about cattle behavior, whereas Text 2 explains why the satellite images used by both teams were too unreliable to settle it.",
+        "Text 1 argues that cattle can sense Earth’s magnetic field, whereas Text 2 suggests that the spacing of animals in a herd, rather than the magnetic field, governs how cattle orient their bodies.",
+        "Text 1 reports conflicting results about the orientation of grazing cattle, whereas Text 2 describes a new technique that lets researchers measure cattle’s magnetic sense directly."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports Begall’s finding that cattle “align their bodies roughly north to south,” then Hert’s team, which “found no such alignment” and pointed to “a lack of blinding.” Text 2 describes a study that used “a blinded protocol,” answering that concern, and whose results, like those of “the original study,” show a north-south tendency. So Text 1 presents a pattern and a failed confirmation, and Text 2 offers support for the pattern from research designed around the critics’ objection.",
+      "distractors": {
+        "B": {
+          "recipe": "D3 misassigned function (Text 2 as a critique of both)",
+          "why_wrong": "Text 2 itself relies on satellite snapshots and supports one team’s finding; it does not call both teams’ images unreliable."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (herd density as a rival cause)",
+          "why_wrong": "Text 1 presents both sides rather than arguing one, and Text 2 says herd spacing affected how strongly cattle showed the north-south preference, not that it replaces the magnetic explanation."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on (a direct measurement)",
+          "why_wrong": "Text 2’s study scored body positions in satellite snapshots with a blinded protocol; it did not measure a magnetic sense directly."
+        }
+      },
+      "models": [
+        "3.11"
+      ],
+      "word_count": 150,
+      "sources": [
+        {
+          "what": "Begall, Cerveny, Neef, Vojtech, Burda 2008, PNAS 105: 13451–13455, ‘Magnetic alignment in grazing and resting cattle and deer’ (abstract, PMC2533210): satellite images, cattle (n = 8,510 in 308 pastures) across the globe align body axes roughly north-south; wind and light conditions could be excluded; magnetic alignment the most parsimonious explanation. First author Sabine Begall (Europe PMC record)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18725629/"
+        },
+        {
+          "what": "Hert, Jelinek, Pekarek, Pavlicek 2011, J Comp Physiol A 197: 677–682, ‘No alignment of cattle along geomagnetic field lines found’ (abstract): Google satellite photographs, 232 herds with 3,412 individuals, several European states; no alignment found; possible reasons for the discrepancy include poor photo quality, difficulty determining body axis, selection of herds or animals, lack of blinding, possible subconscious bias. First author Jiří Hert (Charles University, Plzeň; first name from the record’s e-mail)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21318402/"
+        },
+        {
+          "what": "Slaby, Tomanova, Vacha 2013, J Comp Physiol A, ‘Cattle on pastures do align along the North-South axis, but the alignment depends on herd density’ (abstract): aim to enlarge the pool of independently gained data; satellite snapshots, blinded protocol, 2,235 individuals in 74 herds; results in line with the original findings of prevailing N-S orientation of grazing cattle; mutual distances between animals within herds (herd density) affect their N-S preference. Affiliation: Masaryk University, Brno, Czech Republic",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23700176/"
+        }
+      ],
+      "notes": "Area: natural science (animal behavior, sensory ecology). Text 2’s team is unnamed (Europe PMC gives only initials for its authors) and placed by its affiliation. Hert’s reasons are given as one example (‘problems such as’), hedged to ‘might explain’ as in the abstract. The key needs the link between Hert’s blinding concern and the blinded protocol (model 3.11’s ‘additional detail’ move, here in support rather than doubt). Begall’s 2011 reply, which reanalysed Hert’s images, is left out to keep the pair to two moves.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Text 2 rewritten in own words (near-copied the Slaby et al. abstract: 'independently gained data', 'in line with the original findings of prevailing N-S orientation', 'mutual distances ... affect their N-S preference'); explanation quote updated"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Relationship item; the key needs linking Hert's blinding concern in Text 1 to the blinded protocol in Text 2; B, C, D each misassign one text's function with true details. Band 6."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.hard.w10b2_06",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nEarth’s climate has alternated many times between cold “icehouse” and warm “greenhouse” conditions over its 4.6-billion-year history. During the very hottest intervals, called supergreenhouses, the planet is generally believed to have possessed no active cryosphere, the frozen part of its surface that includes ice sheets and permafrost. <u>Accordingly, researchers have pictured the Cretaceous period, the archetypal supergreenhouse, as a time of persistently ice-free conditions.</u>\n\nText 2\n\nJuan Pedro Rodríguez-López and colleagues found evidence that permafrost existed even during the Cretaceous supergreenhouse, in deposits from plateau deserts in China dating to about 132 million years ago, and they compared these ancient conditions with a frozen desert system they documented in present-day Xinjiang. The Cretaceous permafrost lay at a subtropical latitude but 3 to 4 kilometers above sea level. The team argues that the ice-free view has discouraged researchers from considering whether thawing permafrost supplied carbon and nutrients to the period’s oceans and atmosphere.",
+      "stem": "Based on the texts, how would Rodríguez-López and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that the Cretaceous was free of ice at low elevations but arguing that present-day Xinjiang is a poor model for conditions on Cretaceous plateaus",
+        "By arguing that the Cretaceous should no longer be classed as a supergreenhouse, since cold conditions existed in regions such as the Chinese plateau deserts",
+        "By accepting that ice was uncommon during the Cretaceous but proposing that the period’s high temperatures were caused largely by carbon released from thawing permafrost",
+        "By pointing out that frozen ground existed in at least one Cretaceous landscape and that belief in an ice-free world has narrowed researchers’ questions"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s underlined claim pictures the Cretaceous “as a time of persistently ice-free conditions.” Text 2 reports evidence that permafrost “existed even during the Cretaceous supergreenhouse” in Chinese plateau deserts about 132 million years ago, and its authors argue that “the ice-free view has discouraged researchers from considering” what thawing permafrost may have contributed. They would therefore object both that the picture is inaccurate for at least one landscape and that it has limited research.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (plausible concession, reversed use of a detail)",
+          "why_wrong": "Text 2 uses the frozen desert in present-day Xinjiang as a comparison for the ancient conditions, not as a poor model, and it says nothing about low elevations being ice-free."
+        },
+        "B": {
+          "recipe": "D5 overstatement (rejects the label the authors keep)",
+          "why_wrong": "Text 2 says that permafrost existed “even during the Cretaceous supergreenhouse,” so it keeps that label and challenges only the ice-free picture."
+        },
+        "C": {
+          "recipe": "D7 half right (overreaching second clause)",
+          "why_wrong": "Text 2 says only that researchers have not considered whether thawing permafrost supplied carbon and nutrients; it does not claim that such carbon caused the period’s warmth."
+        }
+      },
+      "models": [
+        "3.14",
+        "1.7"
+      ],
+      "word_count": 150,
+      "sources": [
+        {
+          "what": "Rodríguez-López, Wu, Vishnivetskaya, Murton, Tang, Ma 2022, Nature Communications 13: 7710 (abstract, Europe PMC PMC9792593), ‘Permafrost in the Cretaceous supergreenhouse’: climate over 4.6 billion years changed repeatedly between icehouse and greenhouse; the hottest (supergreenhouse) conditions widely assumed to have lacked an active cryosphere; during the archetypal supergreenhouse Cretaceous an active cryosphere with permafrost existed in Chinese plateau deserts (ca. 132.49–132.17 Ma); modern analogue an aeolian-permafrost system in the Qiongkuai Lebashi Lake area, Xinjiang; Cretaceous permafrost at subtropical palaeolatitude and 3–4 km palaeoaltitude; a mindset of persistent ice-free greenhouse conditions has stifled consideration of permafrost thaw as a contributor of C and nutrients to the palaeo-oceans and palaeo-atmosphere. First author’s full name from the Europe PMC record",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36572668/"
+        }
+      ],
+      "notes": "Area: natural science (geology, paleoclimate), China. The definition of the cryosphere is general knowledge, kept short. Text 2 does not mention the coeval Arctic and Australian indicators, to keep the pair to one case. Key is two-part (inaccurate for one landscape, and the assumption narrowed research), like 3.14’s ‘disputing the idea’ plus the overlooked fact; each wrong option has one defensible-sounding half.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "Text 1's first two sentences rewritten in own words (near-copied the abstract's opening: 'changed repeatedly between cold (icehouse) and warm (greenhouse)', 'widely assumed to have lacked an active cryosphere')"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Framework critique with two-part options; each wrong option has a defensible-sounding half (A, C) or a label overreach (B); key needs both the counter-case and the 'narrowed questions' half. Band 6."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_hidden_assumption.hard.w10b2_07",
+      "template": "S2_hidden_assumption",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nThe Bronze Age eruption of the volcano on Thera (Santorini) is a key time marker for the eastern Mediterranean, yet its date remains disputed. In 2006, Walter Friedrich and colleagues reported a unique find: an olive tree buried alive, in its growth position, by the eruption’s pumice and ash. Radiocarbon measurements on a sequence of the tree’s rings placed the eruption between 1627 and 1600 BCE, about a hundred years before the date implied by conventional Egyptian chronologies.\n\nText 2\n\nArchaeological evidence has generally pointed to a later date for the eruption. Charlotte Pearson and colleagues have now reported radiocarbon evidence from an olive shrub that was carbonized by the same eruption deposits on the neighboring island of Therasia. Its radiocarbon age is slightly younger than that of the olive found on Thera, and by combining calibrated dates with counts of the shrub’s growth increments, the team made a mid-sixteenth-century BCE date more probable.",
+      "stem": "Based on the texts, Friedrich and colleagues (Text 1) and Pearson and colleagues (Text 2) would most likely agree with which statement?",
+      "options": [
+        "The eruption of Thera most likely took place in the middle of the sixteenth century BCE.",
+        "Radiocarbon dating of olive plants killed by the eruption can provide evidence of when the eruption occurred.",
+        "Dates for the eruption based on Egyptian chronologies are more trustworthy than dates based on radiocarbon.",
+        "The olive tree found on Thera died more than a century before the shrub found on Therasia did."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Although the two teams reach different dates, both base their conclusions on the same kind of evidence: Friedrich’s team dated an olive tree “buried alive” by the eruption, and Pearson’s team dated an olive shrub “carbonized by the same eruption deposits.” Each therefore assumes that radiocarbon measurements on olive plants killed by the eruption can reveal when it happened.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This is Pearson’s conclusion; Friedrich’s team placed the eruption between 1627 and 1600 BCE, in the seventeenth century."
+        },
+        "C": {
+          "recipe": "D2 neither text holds it",
+          "why_wrong": "Both teams rely on radiocarbon; Text 1 presents its result as differing from the Egyptian-based date, and Text 2 does not say the Egyptian-based dates are more trustworthy."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the Therasia shrub’s radiocarbon age is “slightly younger” than that of the Thera olive, not a century younger, and both plants were killed by the same eruption."
+        }
+      },
+      "models": [
+        "3.1"
+      ],
+      "word_count": 152,
+      "sources": [
+        {
+          "what": "Friedrich, Kromer, Friedrich, Heinemeier, Pfeiffer, Talamo 2006, Science 312: 548, ‘Santorini eruption radiocarbon dated to 1627–1600 B.C.’ (abstract, PubMed 16645088): the Minoan eruption of Santorini (Thera), a global Bronze Age time marker; unique find of an olive tree buried alive in life position by the tephra (pumice and ashes); radiocarbon wiggle-matching of tree-ring segments constrains the eruption to 1627–1600 B.C. (95.4%); a century earlier than the date derived from traditional Egyptian chronologies. First author Walter L. Friedrich (Europe PMC record)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16645088/"
+        },
+        {
+          "what": "Pearson, Sbonias, Tzachili, Heaton 2023, Scientific Reports 13: 6994, ‘Olive shrub buried on Therasia supports a mid-16th century BCE date for the Thera eruption’ (abstract, PMC10147620): discrepancy between archaeological and radiocarbon-based dating; the radiocarbon-dated olive branch buried on Thera a critical though controversial piece of evidence; new radiocarbon evidence from an olive shrub carbonized by the same eruption deposits on neighboring Therasia; dates slightly younger than the previous olive branch; calibrated results and growth increment counts indicate increased probabilities for a mid-16th century BCE date. First author Charlotte Pearson (Laboratory of Tree-Ring Research, University of Arizona)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37117199/"
+        },
+        {
+          "what": "Pearson et al. 2018, Science Advances 4: eaar8241 (abstract): long-running debate over a discrepancy between radiocarbon (late 17th–early 16th century BCE) and archaeological (mid 16th–early 15th century BCE) dating evidence for Thera",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30116779/"
+        }
+      ],
+      "notes": "Area: natural science and history (geochronology, Bronze Age archaeology), Aegean. Shared methodological assumption under a dating dispute, as in model 3.1. Text 2 keeps Pearson’s hedge (‘increase the probability’) and does not say the matter is settled. The ice-core overlap in the 2023 abstract is left out. Distractors: A and the seventeenth-century date are each one team’s view; C is held by neither; D twists ‘slightly younger’.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "reworded two sentences that copied the abstracts ('a century earlier than the date derived from traditional Egyptian chronologies'; 'dates slightly younger than the previous olive branch ... increased probabilities'); D quote updated"
+        ],
+        "status": "fixed",
+        "note": "Fame judged: the Thera dating dispute is known, but background knowledge would suggest a radiocarbon-versus-archaeology split, not the key (both teams rely on radiocarbon on olive wood); kept.",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Hidden shared assumption under a dating dispute; A is one team's conclusion, D twists 'slightly younger' and needs 'same eruption deposits'. Key requires abstracting from two different plants to one method. Band 6."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S3_difference.hard.w10b2_08",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nHildegard of Bingen (1098–1179), among the most influential women writers of the Middle Ages, dictated her works in Latin, whose finer points of grammar she never fully mastered, and she let her secretaries correct her spelling and grammar. Her last secretary, Guibert of Gembloux, was permitted to do more: he could give her language greater stylistic elegance. Still, the visionary texts produced during his secretaryship remain Hildegard’s own works, merely polished by another hand.\n\nText 2\n\nMike Kestemont, Stefaan Moens, and Jeroen Deploige examined two of those texts, the Visio ad Guibertum missa and the Visio de Sancto Martino, using stylometry, which identifies authors through statistical patterns in their writing. They compared the two texts with letters by Hildegard, by Guibert, and by Bernard of Clairvaux. The style-based procedures attributed both texts to Guibert, and the researchers conclude that he must have reworked them extensively.",
+      "stem": "Which choice best describes a difference in how the author of Text 1 and Kestemont, Moens, and Deploige (Text 2) view the visionary texts produced while Guibert was Hildegard’s secretary?",
+      "options": [
+        "The author of Text 1 regards Guibert as a corrector of Hildegard’s Latin, whereas the researchers in Text 2 think he probably added new visions to the texts.",
+        "The author of Text 1 treats the texts as evidence of Hildegard’s weak command of Latin, whereas the researchers in Text 2 treat them as evidence of Guibert’s unusual skill as a Latin writer.",
+        "The author of Text 1 sees Guibert’s changes as polish on writing that remains Hildegard’s, whereas the researchers in Text 2 suggest that his revisions made the style more his than hers.",
+        "The author of Text 1 believes that the texts show the influence of Bernard of Clairvaux, whereas the researchers in Text 2 argue that they show the influence of Guibert."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The author of Text 1 grants that Guibert could give her language “greater stylistic elegance” but insists that the texts “remain Hildegard’s own works, merely polished by another hand.” In Text 2, stylometric procedures “attributed both texts to Guibert,” and the researchers conclude that he “must have reworked them extensively.” The two views thus differ on how far Guibert’s changes went: polish on Hildegard’s writing, or revision deep enough that the style is his.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (true first half, invented second half)",
+          "why_wrong": "Text 1 does present Guibert as an editor of Hildegard’s Latin, but Text 2 says nothing about Guibert adding visions; its finding concerns the texts’ style."
+        },
+        "B": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "Neither text uses the visions as evidence of either writer’s skill; Text 1 mentions Hildegard’s Latin only to explain why secretaries edited her work, and Text 2 makes no judgment of Guibert’s talent."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (comparison corpus read as influence)",
+          "why_wrong": "Bernard of Clairvaux appears only in Text 2, as one of the writers whose letters served for comparison; Text 1 never mentions him."
+        }
+      },
+      "models": [
+        "3.10",
+        "1.9"
+      ],
+      "word_count": 143,
+      "sources": [
+        {
+          "what": "Kestemont, Moens, Deploige 2013, Digital Scholarship in the Humanities (Literary and Linguistic Computing) 30(2), ‘Collaborative authorship in the twelfth century: A stylometric study of Hildegard of Bingen and Guibert of Gembloux’ (abstract via OpenAlex): Hildegard (1098–1179) one of the most influential female authors of the Middle Ages; dictated her texts to secretaries in Latin, a language of which she did not master all grammatical subtleties, and allowed scribes to correct her spelling and grammar; her last collaborator Guibert of Gembloux seems to have considerably reworked her works; other scribes only superficial changes, Guibert permitted to render her language stylistically more elegant; focus on Visio ad Guibertum missa and Visio de Sancto Martino, both allegedly authored by Hildegard during Guibert’s secretaryship; corpus of letter collections of Hildegard, Guibert and Bernard of Clairvaux; common stylometric techniques; Guibert must have reworked the disputed visionary texts to such an extent that style-oriented computational procedures attribute them to Guibert",
+          "url": "https://doi.org/10.1093/llc/fqt063"
+        }
+      ],
+      "notes": "Area: humanities (medieval literature, stylometry). Text 1 is the author’s own thesis (the conventional attribution the abstract calls ‘allegedly authored’); its background facts are all on the abstract. No labels such as abbess or monk (not on the page). Axis of difference: how far Guibert’s changes went. A recycles Text 1’s ‘spelling and grammar’; B and D use details on the wrong dimension. The Synergy Hypothesis mentioned in the abstract is left out.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "Text 1's background sentences rewritten in own words (near-copied the abstract); option A rebuilt so its first half is true and it no longer fails on the absolute word 'only'; explanation quote updated"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Difference on one axis; A now has a true first half, B and D use real details on the wrong dimension; key needs Text 1's 'merely polished' against Text 2's stylometric attribution. Band 6."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w10b2_09",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nA basic principle of finance holds that investors can expect high returns only by accepting high risk. On this view, a trading strategy that earns large profits for several years is not necessarily evidence of special insight. Its gains are often compensation for exposure to severe losses, and if those losses arrive, they can erase much of what the strategy earned in good years.\n\nText 2\n\nOlivier Accominotti and David Chambers studied currency speculation in the 1920s and 1930s, comparing two well-known technical trading strategies, called carry and momentum, with the record of a trader who based his decisions on economic fundamentals: John Maynard Keynes. Through the 1920s the technical strategies were highly lucrative, beating even Keynes. In the 1930s, however, they and Keynes alike fared relatively poorly.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the results described in Text 2?",
+      "options": [
+        "As consistent with the principle, because strategies that earned large profits in the 1920s went on to perform poorly in the following decade",
+        "As surprising, because a trader who relied on economic fundamentals should have outperformed technical strategies in both decades",
+        "As evidence against the principle, because Keynes’s insight allowed him to avoid the losses that the technical strategies suffered",
+        "As unremarkable, because currency markets in the 1920s and 1930s were too stable to offer large profits to any kind of trader"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 holds that large profits are “often compensation for exposure to severe losses.” In Text 2, the technical strategies were “highly lucrative” through the 1920s but “fared relatively poorly” in the 1930s. The author of Text 1 would see this as the principle at work: the strategies’ earlier gains came with a risk that later materialized.",
+      "distractors": {
+        "B": {
+          "recipe": "D6 right attitude word, wrong reason",
+          "why_wrong": "Text 1 never claims that trading on fundamentals should beat technical strategies; its principle concerns risk and return, not trading styles."
+        },
+        "C": {
+          "recipe": "D2 wrong side (contradicts Text 2)",
+          "why_wrong": "Text 2 says that Keynes, like the technical strategies, “fared relatively poorly” in the 1930s, so he did not avoid the losses."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 reports that the technical strategies were “highly lucrative” through the 1920s, so the markets did offer large profits."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6",
+        "1.11"
+      ],
+      "word_count": 126,
+      "sources": [
+        {
+          "what": "Accominotti and Chambers 2016, Journal of Economic History 76(2): 342–386, ‘If You’re So Smart: John Maynard Keynes and Currency Speculation in the Interwar Years’ (abstract via OpenAlex): risks and returns to currency speculation in the 1920s and 1930s; two well-known technical trading strategies (carry and momentum) compared with a fundamentals-based trader, John Maynard Keynes; technical strategies highly profitable during the 1920s and even outperformed Keynes; in the 1930s both technical strategies and Keynes performed relatively poorly; profits were necessary compensation for enduring the substantial risks that all strategies entailed",
+          "url": "https://doi.org/10.1017/S0022050716000589"
+        }
+      ],
+      "notes": "Area: social science (economics, financial history). Text 1 states the general risk-return principle in plain terms (no named source; it is the reading the abstract itself gives its results). Text 1 speaks about Text 2’s case (models 2.2, 2.6). As-adjective shell (model 1.11); each wrong option pairs an attitude with a reason the texts do not support. No job label for Keynes beyond the abstract’s ‘fundamentals-based trader’.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "last two sentences of Text 2 reworded (copied the abstract word for word: 'highly profitable during the 1920s and even outperformed Keynes ... performed relatively poorly'); quotes updated"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w10b2_10",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "passage": "Text 1\n\nEdvard Munch later recalled the experience behind his painting The Scream: “the sky suddenly turned bloody red.” Some researchers have attributed that sky to the 1883 eruption of the volcano Krakatau, which injected so much ash into the atmosphere that vivid, multicolored sunsets were seen across most of the world. On this view, the painting’s sky documents an actual atmospheric spectacle from those months.\n\nText 2\n\nSvein Fikke, Fred Prata, and Øyvind Nordli argue that the Krakatau hypothesis cannot be valid. They point instead to nacreous, or “mother-of-pearl,” clouds, irregular but often dazzling displays seen after sunset that form near polar regions high in the stratosphere, 18 to 30 kilometers up. Such clouds can develop when stable air rises as westerly winds pass over Norway’s mountains, and in the researchers’ view a display of them could have profoundly affected the young painter.",
+      "stem": "Based on the texts, the researchers mentioned in Text 1 and Fikke, Prata, and Nordli (Text 2) would most likely agree with which statement?",
+      "options": [
+        "Munch painted The Scream while dust from the eruption of Krakatau was still coloring the skies over Norway.",
+        "Nacreous clouds are more likely than volcanic dust to give a sunset sky the appearance of blood.",
+        "Munch’s account of the sky was meant to convey his feelings rather than to describe what he saw.",
+        "The red sky in The Scream may have been inspired by something Munch actually saw."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers in Text 1 think the painting’s sky “documents an actual atmospheric spectacle,” the Krakatau sunsets. Fikke, Prata, and Nordli reject Krakatau but propose another real phenomenon, nacreous clouds, a display of which “could have profoundly affected the young painter.” Despite disagreeing about the cause, both hold that Munch’s red sky may reflect something he really saw.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This follows from the Krakatau hypothesis in Text 1, which Fikke, Prata, and Nordli say “cannot be valid.”"
+        },
+        "B": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Only Text 2 favors nacreous clouds; the researchers in Text 1 credit volcanic ash, so they would not accept this comparison."
+        },
+        "C": {
+          "recipe": "D2 wrong side (both reject it)",
+          "why_wrong": "Both texts tie the sky to a real phenomenon, either the Krakatau sunsets or nacreous clouds, so neither treats Munch’s account as purely an expression of feeling."
+        }
+      },
+      "models": [
+        "2.1",
+        "1.5",
+        "1.12"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Fikke, Prata, Nordli 2020, Revue de l’Art 210: 40–49, ‘Edvard Munch ou le cri des nuages’ (English abstract via OpenAlex): Munch describes an episode when the ‘sky suddenly turned bloody red’; nacreous or mother-of-pearl clouds, an irregular but often very spectacular phenomenon occurring after sunset in the stratosphere 18 to 30 km above the earth’s surface near polar regions, and how this could have influenced the sensitive mind of a young man; an earlier hypothesis based on volcanic dust from the Krakatau eruption cannot be valid",
+          "url": "https://doi.org/10.3917/rda.210.0040"
+        },
+        {
+          "what": "Weather 72(5) 2017, ‘In this issue of Weather’ (editorial summary of Fikke, Kristjánsson, Nordli, ‘Screaming clouds’): bright colours in Munch’s paintings associated with nacreous (‘mother-of-pearl’) clouds, formed by the ascent of stable air in westerly winds across the mountains of Norway",
+          "url": "https://doi.org/10.1002/wea.3038"
+        },
+        {
+          "what": "Dobosiewicz 2020, Anglica Wratislaviensia 58 (abstract): 1883 Krakatoa eruption threw billions of tons of volcanic ash into the atmosphere, producing multi-coloured sunsets experienced by most of the world",
+          "url": "https://doi.org/10.19195/0301-7966.58.1"
+        }
+      ],
+      "notes": "Area: arts (painting) with atmospheric science, Norway. Munch’s words are quoted as the 2020 abstract gives them in English. The Krakatau researchers are unnamed (‘some researchers’; the abstract calls it ‘an earlier hypothesis’). Text 2 keeps the abstract’s hedge (‘could have’), so the key hedges (‘may have’). Painting date and Krakatau’s location omitted (not on the fetched pages).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "Text 2's description of nacreous clouds rewritten in own words (near-copied the abstract)"
+        ],
+        "status": "fixed",
+        "note": "Fame judged: The Scream is famous, but the popular background view is that the sky is expressive (option C, wrong), so outside knowledge pulls away from the key; kept."
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w10b2_11",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "passage": "Text 1\n\nCompared with the offspring of other primates, human newborns exhibit an unusual degree of physical and neurological immaturity, a condition known as altriciality. An influential explanation, first termed the “obstetrical dilemma” in 1960, holds that natural selection favored both a larger infant brain and a narrower pelvis suited to bipedal locomotion. Humans, on this view, resolved the conflict by giving birth earlier in development, before an infant became too large to pass through the birth canal.\n\nText 2\n\nHolly Dunsworth and colleagues offer a different account of human altriciality, one that challenges the importance of pelvic anatomy in determining the timing of human birth. They acknowledge that evolutionary changes to the pelvis and the enlargement of the brain contributed to the difficulty of present-day childbirth. But their analyses suggest that limits on the mother’s metabolism are what chiefly restrict how long a human pregnancy lasts and how much the fetus grows.",
+      "stem": "Based on the texts, the author of Text 1 and Dunsworth and colleagues (Text 2) would most likely agree with which statement?",
+      "options": [
+        "The narrowness of the human pelvis is the main reason that human pregnancies end when they do.",
+        "Human infants are born at a relatively immature stage of development.",
+        "The amount of energy a mother can supply limits how large a fetus can grow before birth.",
+        "Human childbirth is no more difficult than childbirth in other primates is."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 states that human newborns “exhibit an unusual degree of physical and neurological immaturity” and explains it by the pelvis. Dunsworth and colleagues offer “a different account of human altriciality”: they reject the pelvis as the main factor in “the timing of human birth” but still seek to explain when birth occurs and how much a fetus grows, offering the mother’s metabolism instead. Both accept that human infants are born relatively immature; they disagree about why.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This is the obstetrical dilemma described in Text 1; Dunsworth and colleagues challenge “the importance of pelvic anatomy in determining the timing of human birth.”"
+        },
+        "C": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This is Text 2’s metabolic explanation; Text 1 attributes the timing of birth to the size of the birth canal, not to the mother’s energy supply."
+        },
+        "D": {
+          "recipe": "D2 wrong side (both reject it)",
+          "why_wrong": "Text 2 acknowledges “the difficulty of present-day childbirth,” and Text 1’s dilemma rests on a tight fit between infant and birth canal."
+        }
+      },
+      "models": [
+        "2.1",
+        "1.5"
+      ],
+      "word_count": 149,
+      "sources": [
+        {
+          "what": "Haeusler, Grunstra, Martin, Krenn, Fornai, Webb 2021, Biological Reviews 96, ‘The obstetrical dilemma hypothesis: there’s life in the old dog yet’ (abstract, PMC8518115): term coined by Washburn in 1960; trade-off between selection for a larger birth canal for a big-brained neonate and smaller pelvic dimensions required for bipedal locomotion; suggested solution to give birth prematurely, explaining the unusual degree of neurological and physical immaturity (secondary altriciality) of human infants compared with other primates",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34013651/"
+        },
+        {
+          "what": "Dunsworth, Warrener, Deacon, Ellison, Pontzer 2012, PNAS 109(38): 15212–15216, ‘Metabolic hypothesis for human altriciality’ (abstract, PMC3458333): evidence that challenges the importance of pelvic morphology and mechanics in the evolution of human gestation and altriciality; limits to maternal metabolism are the primary constraints on human gestation length and fetal growth; pelvic remodeling and encephalization contributed to the present parturitional difficulty, but little evidence that pelvic constraints have altered the timing of birth. First author Holly M. Dunsworth (Europe PMC record)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22932870/"
+        }
+      ],
+      "notes": "Area: natural science (human evolution, biological anthropology). Washburn is not named (the page gives no first name); the term’s 1960 coinage is on the Haeusler page. No job label for Dunsworth. Key: the shared premise beneath the dispute (both explain human altriciality; Dunsworth’s title is a hypothesis ‘for human altriciality’). A and C are the two rival explanations, each held by one side; D is denied by both.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "Text 2 now states that Dunsworth and colleagues explain human altriciality (the source's own framing, 'Metabolic hypothesis for human altriciality'), so the shared premise in the key is grounded in Text 2 rather than inferred; last sentence reworded away from the abstract; quotes updated"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w10b2_12",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nFacial behavior is a routine basis for inferring what other people feel and intend. A gasping face, for instance, is commonly interpreted as displaying fear and an intention to submit. <u>Because this interpretation recurs so consistently, it has widely been regarded as universal, shared by people in every culture</u>, even though most of the supporting evidence derives from Western societies.\n\nText 2\n\nCarlos Crivelli and colleagues, a team spanning several disciplines whose members spoke the local language and were experienced fieldworkers, worked with the Trobrianders of Papua New Guinea, a small-scale Melanesian society largely cut off, culturally and visually, from Western influence. When Trobriand adolescents were asked to attribute emotions or social motives to a set of facial displays, they consistently associated the gasping face with anger and threat. And when instructed to identify the threatening face, Trobrianders selected the gasping face, whereas Spanish participants selected a scowling one.",
+      "stem": "Based on the texts, how would Crivelli and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "In most cultures, the gasping face is more often interpreted as a sign of anger than as a sign of fear.",
+        "Trobriand adolescents are less skilled than Spanish participants at recognizing the emotions shown in faces.",
+        "Members of one society interpret the gasping face as a sign of threat rather than of fear.",
+        "The scowling face, unlike the gasping face, is read as a sign of threat in both Trobriand and Spanish society."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim holds that reading the gasping face as fear and submission is “shared by people in every culture.” Crivelli and colleagues found that Trobriand adolescents “consistently associated the gasping face with anger and threat” and selected it as the threatening face. That one society is a counterexample, so the researchers would say the face is not read the same way everywhere.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overgeneralization",
+          "why_wrong": "Text 2 reports results from one society compared with Spanish participants; it gives no basis for a claim about most cultures."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 shows that Trobrianders interpret the gasping face differently, not that they are worse at reading faces."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 reports that Spanish participants chose the scowling face as the threatening one but Trobrianders chose the gasping face; it gives no evidence that Trobrianders read the scowl as a threat."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10",
+        "1.4"
+      ],
+      "word_count": 147,
+      "sources": [
+        {
+          "what": "Crivelli, Russell, Jarillo, Fernández-Dols 2016, PNAS 113(44): 12403–12407, ‘The fear gasping face as a threat display in a Melanesian society’ (abstract, PMC5098662): humans attribute emotions and intentions to others on the basis of facial behavior; a gasping face can be seen as showing fear and intent to submit; the assumption that such interpretations are pancultural derives largely from Western societies; Trobrianders of Papua New Guinea, a small-scale Melanesian society with considerable cultural and visual isolation from the West; adolescents asked to attribute emotions, social motives or both; gasping face consistently matched to anger and threat; asked to select the threatening face, Trobrianders chose the fear gasping face whereas Spaniards chose an angry scowling face. First author Carlos Crivelli (Europe PMC record)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27791137/"
+        }
+      ],
+      "notes": "Area: social science (psychology, anthropology), Papua New Guinea. Text 1 is an unattributed view taken from the abstract’s own framing, and it keeps the abstract’s caveat about Western samples so it does not overstate the evidence. Statement shell (models 2.4, 1.4). The key’s ‘at least one society’ matches the scope of Text 2.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "Text 1's first sentence and Text 2's description of the team and society reworded (near-copied the abstract); option D rebuilt because 'by people in every culture' let it be ruled out by an absolute phrase"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w10b2_13",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nDoes winning office improve a candidate’s prospects in the next election? Using data on elections to the US House of Representatives from 1946 to 1998, David S. Lee compared candidates who had narrowly won with those who had narrowly lost, two groups likely to be otherwise comparable. Narrow victory raised a candidate’s probability of subsequent success by about 0.40 to 0.45, which Lee interpreted as striking evidence that incumbency confers a genuine electoral advantage.\n\nText 2\n\nAnalyzing all Brazilian mayoral elections from 1996 to 2012, Marko Klašnja and Rocío Titiunik found that becoming the incumbent party produced substantial losses in subsequent elections. They attribute this pattern to term limits combined with weak parties, to which politicians are only loosely attached, a combination that alters politicians’ incentives and behavior in ways that damage their parties. Data from Mexico, Peru, Chile, Costa Rica, and Colombia revealed comparable negative effects.",
+      "stem": "Based on the texts, how would Klašnja and Titiunik (Text 2) most likely respond to the conclusion presented in Text 1?",
+      "options": [
+        "By noting that the electoral benefit of holding office may depend on features of a country’s political system, such as term limits and party strength",
+        "By arguing that comparing candidates who narrowly won with those who narrowly lost tends to exaggerate the advantages that incumbents enjoy",
+        "By suggesting that incumbency is an advantage in national elections but a disadvantage in local elections such as races for mayor",
+        "By pointing out that voters in Brazil tend to place a higher value on politicians’ experience in office than voters in the United States typically do"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Lee concludes from US House elections that “incumbency confers a genuine electoral advantage.” Klašnja and Titiunik found the reverse in Brazil and several other countries, and they trace it to “term limits combined with weak parties.” They would therefore say that the advantage Lee found is not universal but may hold only where a country’s political system lacks such features.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 unaddressed add-on (a method critique)",
+          "why_wrong": "Text 2 never discusses Lee’s method; it explains its own contrary result by features of Brazil’s political system."
+        },
+        "C": {
+          "recipe": "D8 wrong dimension (level of office)",
+          "why_wrong": "Text 2 explains the negative effect by term limits and weak parties, not by whether an election is local or national."
+        },
+        "D": {
+          "recipe": "D2 wrong side (an explanation Text 2 does not give)",
+          "why_wrong": "Text 2 says nothing about how voters value experience; it attributes the losses to politicians’ behavior under term limits and weak parties."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.8"
+      ],
+      "word_count": 145,
+      "sources": [
+        {
+          "what": "Lee 2001, NBER Working Paper 8441, ‘The Electoral Advantage to Incumbency and Voters’ Valuation of Politicians’ Experience’ (abstract; published 2008 in J Econometrics as ‘Randomized experiments from non-random selection in U.S. House elections’): US House elections 1946–1998; candidates who just barely won comparable to those who barely lost; regression discontinuity analysis provides striking evidence that incumbency has a significant causal effect of raising the probability of subsequent electoral success, by about 0.40 to 0.45",
+          "url": "https://www.nber.org/papers/w8441"
+        },
+        {
+          "what": "Klašnja and Titiunik 2017, American Political Science Review 111(1): 129–148, ‘The Incumbency Curse: Weak Parties, Term Limits, and Unfulfilled Accountability’ (abstract via OpenAlex): all Brazilian mayoral elections 1996–2012, regression discontinuity design; becoming the incumbent party results in large subsequent electoral losses; term limits combined with political parties to which politicians are only weakly attached affect incentives and behavior so that their parties suffer systematic losses; negative effects also in Mexico, Peru, Chile, Costa Rica and Colombia",
+          "url": "https://doi.org/10.1017/S0003055416000575"
+        }
+      ],
+      "notes": "Area: social science (political science), United States and Latin America. Lee’s result concerns candidates; Klašnja and Titiunik’s concerns parties, and each text says so. The key hedges (‘may depend’) because Text 2 offers an explanation, not a proof. C is the close distractor: the House-versus-mayor contrast invites it, but Text 2 names other causes and other countries.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w10b2_14",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nInside two marine reserves in New Zealand, predatory fishes and lobsters are abundant, and so is kelp; on the adjacent fished coastlines, both are scarce. The contrast is widely attributed to a trophic cascade: predators eat the plant-eating sea urchins that graze on kelp, and with fewer urchins remaining, kelp forests can flourish. <u>On this view, predators protect kelp by removing urchins.</u>\n\nText 2\n\nArie Spyksma and colleagues observed that sea urchins (Evechinus chloroticus) inside the reserves were not only rarer but also remained concealed in crevices until they reached larger sizes than urchins on the fished coastlines did. In a tank experiment, adding crushed urchins, a cue signaling nearby predators, induced urchins to hide, but adding drift kelp as food did not. The researchers conclude that the urchins’ fear of predators also plays an important role in the cascade.",
+      "stem": "Based on the texts, how would Spyksma and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that urchins inside the reserves hide in crevices mainly because drift kelp tends to collect there and gives them plenty to eat",
+        "By pointing out that predators may also benefit kelp by changing how urchins behave, not only by reducing how many urchins there are",
+        "By suggesting that lobsters, rather than predatory fishes, are responsible for removing most of the urchins that would otherwise graze inside the reserves",
+        "By noting that urchins inside the reserves grow larger than urchins elsewhere because they face less competition for food"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 holds that “predators protect kelp by removing urchins.” Spyksma and colleagues found that urchins inside the reserves “remained concealed in crevices” longer and that a predator cue, not extra food, “induced urchins to hide.” They conclude that fear of predators “also plays an important role in the cascade,” so they would say that predators help kelp not only by eating urchins but also by changing their behavior.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side (the hypothesis the experiment ruled against)",
+          "why_wrong": "In the tank experiment, “adding drift kelp as food did not” make urchins hide; the hiding was a response to a predator cue."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 does not compare the effects of lobsters and fishes; it is about how predators change urchin behavior."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says urchins remained concealed until they reached larger sizes, not that urchins in the reserves grow larger, and it gives no role to competition."
+        }
+      },
+      "models": [
+        "1.15",
+        "2.7",
+        "3.8"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Spyksma, Taylor, Shears 2017, Oecologia 183(3): 821–829, ‘Predation cues rather than resource availability promote cryptic behaviour in a habitat-forming sea urchin’ (abstract, PubMed 28091726): predator-sea urchin-kelp trophic cascade widely assumed to be driven by removal of urchins by predators; inside two New Zealand marine reserves with abundant predatory fishes and lobsters and kelp, Evechinus chloroticus rarer and cryptic (in crevices) to larger sizes than on adjacent fished coasts where predators and kelp are rare; mesocosm experiment: cryptic behaviour induced by simulated predation (crushed conspecifics) but not by addition of drift kelp; fear of predators more important than food availability in promoting cryptic behaviour; both density- and behaviourally mediated interactions important in the cascade. First author Arie J. P. Spyksma (Europe PMC record)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28091726/"
+        }
+      ],
+      "notes": "Area: natural science (marine ecology), New Zealand. ‘Tank experiment’ renders ‘mesocosm experiment’. The paper says both density- and behaviour-mediated effects matter, so the key keeps removal (‘not only’) and adds behavior (second-factor pattern of model 1.15). A states the food hypothesis the experiment tested and rejected.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.medium.w10b2_15",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nThe best-known silk comes from the domesticated silkworm, Bombyx mori, but many wild silks, spun by other moth species, have also been woven into textiles for thousands of years. Archaeological finds, museum pieces, and ethnographic collections all contain such silks, yet they remain poorly documented. Determining which species produced the silk in a particular artifact is a challenge, especially since any method applied to heritage objects must leave them undamaged.\n\nText 2\n\nLouise de Palaminy, Céline Daher, and Christophe Moulherat, of the musée du quai Branly–Jacques Chirac in Paris, developed a non-destructive approach that pairs infrared spectroscopy with statistical techniques for grouping samples by their chemical signatures. Tested on wild silks including cocoons from the museum’s collections, the method distinguished cocoons of the moth Borocera madagascariensis from those of species in the family Saturniidae, results the team calls very encouraging.",
+      "stem": "Based on the texts, how would de Palaminy, Daher, and Moulherat (Text 2) most likely respond to the challenge described in Text 1?",
+      "options": [
+        "By arguing that wild silks are too rare in museum collections to justify developing new methods for studying them",
+        "By recommending that museums gather fresh cocoons of every wild silk moth before analyzing older textiles",
+        "By claiming that wild silks can be told apart from the silk of Bombyx mori simply by viewing them under a microscope",
+        "By noting that a method that leaves heritage objects intact shows promise for identifying which moths produced a wild silk"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes the difficulty of determining “which species produced the silk” in an artifact when methods “must leave them undamaged.” The researchers in Text 2 developed “a non-destructive approach” that distinguished the cocoons of one moth species from those of another family, with results they call “very encouraging.” They would therefore present their method as a promising answer to that challenge.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 1 says such silks appear throughout archaeological, museum, and ethnographic collections, and the researchers in Text 2 developed exactly such a method."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on (a recommendation)",
+          "why_wrong": "Text 2 tested cocoons already in the museum’s collections and makes no recommendation about gathering fresh ones."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on (a different method)",
+          "why_wrong": "Text 2’s method uses infrared spectroscopy and statistics, not microscopy, and it distinguishes wild silk species from one another rather than from Bombyx mori silk."
+        }
+      },
+      "models": [
+        "2.11",
+        "3.6"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "de Palaminy, Daher, Moulherat 2022, Spectrochimica Acta A 269: 120788, ‘Development of a non-destructive methodology using ATR-FTIR and chemometrics to discriminate wild silk species in heritage collections’ (abstract, PubMed 34990920): non-destructive methodology applicable to heritage artifacts to discriminate species of wild silks; wild silks less known than domestic silk from Bombyx mori but numerous and used in textile weaving for thousands of years; archaeological, museum and ethnographic artifacts deserve to be better documented regarding wild silks; ATR-FTIR coupled with chemometric analyses (PCA, HCA); corpus including cocoons from the musée du quai Branly-Jacques Chirac collections; differentiated cocoons of Borocera madagascariensis (Lasiocampidae) from samples of the Saturniidae family; very encouraging results. Authors’ first names and affiliation (musée du quai Branly) from the Europe PMC record",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34990920/"
+        }
+      ],
+      "notes": "Area: arts and heritage science (textiles, conservation). Text 1’s ‘must leave them undamaged’ restates the abstract’s aim of a non-destructive method ‘applicable to heritage artifacts’. ‘Statistical techniques for grouping samples’ renders PCA and hierarchical cluster analysis. Key hedged (‘shows promise’) to match ‘very encouraging’ results on one comparison. No other wild-silk premise in the bank (scan of silk, moth, Bombyx).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w10b2_16",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "passage": "Text 1\n\nIn past centuries, Londoners occasionally held “frost fairs” on the River Thames when it froze; the first is often said to have taken place in 1608, and the last was held in 1814. These festive gatherings are commonly invoked to support the idea that the Maunder minimum, the period from about 1645 to 1715 when the Sun was almost free of sunspots, made the climate colder. With diminished solar activity, the reasoning goes, winters became harsh enough to freeze the river.\n\nText 2\n\nMike Lockwood and colleagues reject this connection. Winters in which the Thames froze were actually slightly more frequent before the Maunder minimum began than during it. To explain the freezing, the researchers point instead to the old London Bridge, demolished in 1825. Its many narrow arches held back the current, so that ice could form and build up. Nor, they add, was a fair held every winter in which the river froze.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Low solar activity during the Maunder minimum caused the Thames to freeze.",
+        "The old London Bridge was demolished because ice kept damaging its arches.",
+        "The River Thames in London sometimes froze over in past centuries.",
+        "The Thames froze more often during the Maunder minimum than before it."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes frost fairs held on the Thames “when it froze,” and Text 2 discusses winters “in which the Thames froze” and how, at the old bridge, “ice could form and build up.” The authors disagree about why the river froze, but both accept that it sometimes did.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This is the view Text 1 describes; Lockwood and colleagues “reject this connection.”"
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text gives a reason for the bridge’s demolition."
+        },
+        "D": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 says freezes were “slightly more frequent before the Maunder minimum began than during it.”"
+        }
+      },
+      "models": [
+        "1.5",
+        "1.12",
+        "1.6"
+      ],
+      "word_count": 153,
+      "sources": [
+        {
+          "what": "Lockwood, Owens, Hawkins, Jones, Usoskin 2017, Astronomy & Geophysics 58(2): 2.17–2.23, ‘Frost fairs, sunspots and the Little Ice Age’ (article page): the frost fairs held on the frozen Thames are often invoked as evidence for an effect of the Maunder minimum on climate; the interval when the Sun was almost free of sunspots (c. 1645–1715); first fair often said to be 1608, last in 1814; Thames freeze years slightly more frequent before the Maunder minimum began; the old London Bridge had many small arches and elements of a weir, which slowed the flow and allowed ice to form and thicken; demolished in 1825; the often-quoted result that fairs were enhanced during the Maunder minimum is false",
+          "url": "https://doi.org/10.1093/astrogeo/atx057"
+        }
+      ],
+      "notes": "Area: history and earth science (climate history), London. Text 1 is the popular view the article itself describes (‘often invoked’). The article’s concession that low solar activity could increase cold European winters is not about the frost fairs and is left out; Text 2 rejects only the fairs as evidence, as the article does. First name Mike from the OpenAlex record. Easy shared-premise pattern (models 1.5, 1.12).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "bridge sentence reworded (copied the article: 'slowed the flow, allowing ice to form and thicken'); explanation quote updated"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.easy.w10b2_17",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "passage": "Text 1\n\nWhy were so many people in early modern Europe prosecuted for witchcraft? Emily Oster has proposed that the trials were a form of scapegoating provoked by economic hardship. The busiest period of witch trials coincided with the “Little Ice Age,” when colder temperatures made crop failures more frequent and food shortages more common. Struggling communities, in this interpretation, blamed supposed witches for their misfortunes.\n\nText 2\n\nPeter Leeson and Jacob Russ studied data on more than 43,000 people tried for witchcraft in 21 European countries, along with records of more than 400 conflicts between Catholics and Protestants. They found that witch trials were most intense where the two churches competed most fiercely for followers. Weather and income, factors that earlier explanations of the trials had stressed, were of minor importance by comparison.",
+      "stem": "Based on the texts, how would Leeson and Russ (Text 2) most likely respond to Oster’s proposal in Text 1?",
+      "options": [
+        "Cold weather and the food shortages it caused probably did little to drive the witch trials.",
+        "Witch trials were more common in places where a single church had no rivals.",
+        "Communities that suffered crop failures were less likely than others to hold witch trials.",
+        "The Little Ice Age lasted longer than many historians once believed it did."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Oster links the trials to the “Little Ice Age,” when colder weather caused crop failures and food shortages. Leeson and Russ found that the trials followed competition between Catholics and Protestants and that weather and income, which earlier explanations “had stressed,” were “of minor importance by comparison.” They would therefore say that cold weather and food shortages probably did little to cause the trials.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 found the most trials where the two churches “competed most fiercely,” the opposite of places with a single unrivaled church."
+        },
+        "C": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Leeson and Russ found weather unimportant, not that crop failures made trials less likely."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses how long the Little Ice Age lasted."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.3"
+      ],
+      "word_count": 130,
+      "sources": [
+        {
+          "what": "Oster 2004, Journal of Economic Perspectives 18(1): 215–228, ‘Witchcraft, Weather and Economic Growth in Renaissance Europe’ (abstract via OpenAlex): witchcraft trials as a large-scale example of violence and scapegoating prompted by a deterioration in economic conditions, brought on by a decrease in temperature and resulting food shortages; the most active period of the trials coincides with the little ice age; colder temperatures increased the frequency of crop failure",
+          "url": "https://doi.org/10.1257/089533004773563502"
+        },
+        {
+          "what": "Leeson and Russ 2018, The Economic Journal 128(613): 2066–2105, ‘Witch Trials’ (abstract via OpenAlex): witch trials reflected non-price competition between the Catholic and Protestant churches for religious market share; data on more than 43,000 people tried for witchcraft across 21 European countries and more than 400 Catholic-Protestant conflicts; more intense religious-market contestation led to more intense witch-trial activity; compared to it, factors that existing hypotheses claim were important (weather, income, state capacity) were not",
+          "url": "https://doi.org/10.1111/ecoj.12498"
+        }
+      ],
+      "notes": "Area: history and social science (economic history of religion), Europe. No job labels (the pages give none). Statement shell as in model 1.1. ‘Early modern Europe’ matches Leeson and Russ’s ‘great age of European witch trials’ and Oster’s Renaissance framing.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "last sentence of Text 2 reworded (copied the abstract's 'compared to ... the factors that existing hypotheses claim were important ... were not'); explanation quote updated"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.easy.w10b2_18",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "passage": "Text 1\n\nPublished vocal scores of Broadway musicals usually name a single composer, implying sole authorship of the music. Archives tell a more complicated story. During the 1940s and 1950s, turning a composer’s songs into a Broadway score almost always took a team, which might include amanuenses, copyists, arrangers, or orchestrators. Even Cole Porter, who sometimes produced fair copies of his own songs, regularly used an amanuensis. The named composer kept an important role, but in practice worked as one member of a team.\n\nText 2\n\nManuscripts of the Broadway composer Frank Loesser show that his way of working changed over time. Early in his career, Loesser relied on an amanuensis, an assistant who transcribed the music he composed. Later, he produced detailed musical fragments and delivered them to his arrangers, who developed them into the performance scores used in his productions.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard Loesser’s working methods as described in Text 2?",
+      "options": [
+        "As unusual, because most Broadway composers of the period wrote out complete performance scores themselves",
+        "As typical, because Broadway composers of the period generally relied on others to help produce their scores",
+        "As regrettable, because relying on arrangers kept Loesser from receiving credit for the music he composed",
+        "As surprising, because Broadway composers stopped employing amanuenses before Loesser began his career"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that in the 1940s and 1950s turning a composer’s songs into a Broadway score “almost always took a team, which might include amanuenses, copyists, arrangers, or orchestrators.” Loesser’s reliance first on an amanuensis and then on arrangers is an instance of that pattern, so the author of Text 1 would regard it as typical.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 1 says producing a score “almost always took a team,” the opposite of composers writing complete scores alone."
+        },
+        "C": {
+          "recipe": "D6 wrong reason",
+          "why_wrong": "Text 1 notes that published scores do name the composer; neither text says Loesser lost credit."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 1 lists amanuenses among the collaborators of the 1940s and 1950s; nothing suggests they had stopped being used."
+        }
+      },
+      "models": [
+        "1.11"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "McHugh 2015, Journal of the American Musicological Society 68(3): 605–652, ‘“I’ll Never Know Exactly Who Did What”: Broadway Composers as Musical Collaborators’ (abstract via OpenAlex): published vocal scores of Broadway musicals imply sole musical authorship but the archives reveal a more complex picture; five case studies from the 1940s and 1950s; Cole Porter regularly used an amanuensis but sometimes produced fair copies; Frank Loesser initially used an amanuensis but later produced detailed fragments of music for his arrangers to turn into performance scores; score production nearly always collaborative, involving amanuenses, copyists, arrangers or orchestrators; the named composer retains an authorial role but works as a member of a team",
+          "url": "https://doi.org/10.1525/jams.2015.68.3.605"
+        }
+      ],
+      "notes": "Area: arts (music, musical theater). Text 1 is the general claim and Text 2 the case, both from McHugh’s abstract; Text 1 speaks about Text 2 (model 1.11, As-adjective shell). Amanuensis glossed in Text 2 for easy tier. No show titles (none on the page). Different premise from official CTC 3.7 (credit sequences as a research record) and from the bank’s Broadway items (a 1957 transfer, a makeup artist).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "Text 1's key sentence reworded (copied McHugh's abstract: 'score production was nearly always a collaborative activity ... amanuenses, copyists, arrangers, or orchestrators'); quotes updated"
+        ],
+        "status": "fixed"
+      }
+    }
+  ]
+}

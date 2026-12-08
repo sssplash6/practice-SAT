@@ -1,0 +1,1245 @@
+{
+  "skill": "Inferences",
+  "slug": "inferences",
+  "part": "w11b2",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1",
+        "name": "Controlled comparison of two groups"
+      },
+      {
+        "code": "S2",
+        "name": "Principle plus case leads to consequence (S10 trade-off folded in)"
+      },
+      {
+        "code": "S3",
+        "name": "Rule or timeline plus observation rejects a premise"
+      },
+      {
+        "code": "S5",
+        "name": "Undercut leads to a hedged conclusion"
+      },
+      {
+        "code": "S6",
+        "name": "X but not Y, so Z"
+      },
+      {
+        "code": "S7",
+        "name": "Two cases or two accounts lead to a conditional or a common ground"
+      },
+      {
+        "code": "S8",
+        "name": "Co-occurrence or repeated pattern leads to a link"
+      },
+      {
+        "code": "S9",
+        "name": "Behaviour, design or content reveals a motive or belief (S12 example folded in)"
+      },
+      {
+        "code": "S11",
+        "name": "Received view plus counterevidence leads to revision"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "inferences.S2.hard.w11b2_01",
+      "template": "S2",
+      "subtype": "T4 trade-off: a seed cost that exactly fills the gap in larval load implies that seeds and larvae share one resource budget",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In many plant species whose individuals are either male or female, males harbor more parasites than females do, a pattern whose cause has been unclear. Kirsty Yule and Kevin Burns investigated Aristotelia serrata, a tree endemic to New Zealand whose parasites include the larvae of the puriri moth (Aenetus virescens). Male trees supported more larvae than female trees did, but when the researchers converted the energy each female invested in its annual seed crop into an equivalent number of larvae and added that figure to the female’s actual larval count, the difference between the sexes disappeared. These results suggest that, in female trees of this species, ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "seed production uses more energy than male trees lose to the larvae they host.",
+        "seed production and larvae appear to draw on a shared, limited supply of resources.",
+        "most larvae feed on the developing seeds rather than on other parts of the tree.",
+        "less energy is used in total than in male trees, since fewer larvae are present."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Female trees held fewer larvae, yet once the energy each female “invested in its annual seed crop” was counted as larvae and added to its larval count, “the difference between the sexes disappeared.” A female’s seeds and larvae together add up to about what a male loses to larvae alone, which is what one would expect if both draw on one limited budget, so that what goes into seeds is not available to larvae, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The seed cost was added to the females’ own larvae, and the sum only matched the males’ load, so the seed cost by itself must be smaller than what males lose to larvae, not larger."
+        },
+        "C": {
+          "recipe": "detail echo (ECHO)",
+          "why_wrong": "The seed crop was converted into an equivalent number of larvae only for comparison; the text never says that any larvae feed on seeds."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Females do host fewer larvae, but once the seed crop is counted they match males, so the text points to similar total use of resources, not lower use."
+        }
+      },
+      "models": [
+        "3.4",
+        "3.16",
+        "3.34"
+      ],
+      "sources": [
+        {
+          "what": "Yule KJ, Burns KC 2019, Biology Letters 15: 20180761 (abstract, Europe PMC; author names from the record): male-biased susceptibility to parasites common in dioecious plants and unexplained; females subsidize post-fertilization costs (seed and fruit development) so may have smaller resource pools available to parasites; tested in New Zealand's largest native moth Aenetus virescens, whose larvae parasitize Aristotelia serrata, an endemic dioecious tree; male trees harboured more larvae; when female loads plus the energetic cost of seed set expressed as an equivalent number of larvae were compared with males, the difference disappeared; male-biased parasitism could arise from parasite-offspring competition for female resources",
+          "url": "https://doi.org/10.1098/rsbl.2018.0761"
+        }
+      ],
+      "notes": "Area: natural science (plant ecology). S2 hard, T4: the student must combine the equal totals with the sex difference to reach the resource-competition explanation (two steps), and reject the 'fewer resources' and 'more energy' readings that each misread the equality. 'Puriri moth' is the common name of Aenetus virescens (the abstract calls it New Zealand's largest native moth; the common name is standard). Idea check: no dioecious-plant, puriri moth, Aristotelia or seed-cost parasitism item in satbank/rw, waves w6 to w11, official items or claims; author surnames Yule and Burns searched (only unrelated hits). Reviewer: completion reframed from 'female trees ______' (an explanation, the same kind of question as item 02) to the trade-off the result implies; options rebuilt to that frame.",
+      "word_count": 107,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "passage: 'a pattern that has long resisted explanation' softened to 'whose cause has been unclear' (abstract: 'unclear')",
+          "completion reframed from 'female trees ______' to 'in female trees, ______' so the item asks for the trade-off the equal totals imply, not an explanation (item 02 already asks for a mechanism); all four options rebuilt: key B a shared limited budget (paraphrases 'parasite-offspring competition for female resources'), A seed cost exceeds the male load (MIX), C larvae eat seeds (ECHO), D lower total use (REV)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key needs two links (seed cost plus larvae equals the male load, so one budget is shared) and is worded away from the passage; A and D each start from a true premise (seed cost, fewer larvae) and fail on the equality."
+      }
+    },
+    {
+      "id": "inferences.S2.hard.w11b2_02",
+      "template": "S2",
+      "subtype": "T4 mechanism: why a trend message works against the current majority (preconformity)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "People are well known to conform to static norms, which describe what most others currently do. Psychologists Gregg Sparkman and Gregory Walton asked whether people also respond to dynamic norms, which convey how the behavior of others is shifting, using as their test case meat consumption, a habit that remains widespread in the United States but is in decline. Messages describing that decline increased participants’ interest in eating less meat and, in a field experiment at a café, doubled orders of meatless meals, even though the prevailing static norm still favored eating meat. According to the researchers, dynamic norms can motivate change in this way because people who learn of such a trend ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "tend to follow whatever most people around them are doing at that moment.",
+        "conclude that eating meat has already become uncommon among people like them.",
+        "assume that the decline reflects new evidence about meat’s health risks and cut back to protect themselves.",
+        "anticipate that the behavior will become more common and begin adjusting to that future norm now."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "A dynamic norm describes where others’ behavior is heading, and the café result came “even though the prevailing static norm still favored eating meat.” Conformity to the present majority cannot explain a shift away from meat, so the message must work through expectations: people anticipate that eating less meat will become more common and start conforming to that future norm now, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Following what most people currently do is conformity to the static norm, which still favored meat; it would predict no move toward meatless meals."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says meat consumption “remains widespread” and the static norm “still favored eating meat,” so the messages could not have worked by making people think meat eating was already uncommon."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text attributes the effect to information about how “the behavior of others is shifting,” a norm, and never mentions health evidence; the messages described the decline, not its causes."
+        }
+      },
+      "models": [
+        "3.19",
+        "3.2",
+        "3.33"
+      ],
+      "sources": [
+        {
+          "what": "Sparkman G, Walton GM 2017, Psychological Science 28(11): 1663-1674 (abstract, Europe PMC; author names from the record): people conform to normative information about others' current attitudes and behaviors; dynamic norms are information about how others' behavior is changing over time; experiments on high meat consumption, a normative behavior decreasing in the US; dynamic norms motivated change despite prevailing static norms, increasing interest in eating less meat and doubling meatless orders at a cafe (Experiment 4); mediators included anticipation of less meat eating in the future (preconformity) and the inference that reducing meat consumption mattered to other people",
+          "url": "https://doi.org/10.1177/0956797617719950"
+        }
+      ],
+      "notes": "Area: social science (social psychology). S2 hard, T4: the principle (static conformity) cannot explain the café result, so the student must supply the future-oriented mechanism the paper names (preconformity). The key paraphrases 'anticipation of less meat eating in the future'; the second mediator (it matters to others) is not offered, so no option is a second correct mechanism. Idea check: no dynamic-norm, meatless-order or preconformity item anywhere; Sparkman not found; Walton hits are other people (Marc Walton, a fixed-theory-of-interest item by Gregory Walton with O'Keefe and Dweck on a different premise).",
+      "word_count": 113,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "why_wrong B typo fixed ('meat eating meat consumption')",
+          "C (health benefit, off-topic) replaced with a trend-based rival mechanism (the decline taken as health evidence), so the key is no longer the only option that reads the trend"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The static-norm principle cannot explain the cafe result, so the student must supply the future-oriented mechanism (preconformity) that the passage never names; A, B and C each start from the trend or the norm and fail on one link."
+      }
+    },
+    {
+      "id": "inferences.S2.hard.w11b2_03",
+      "template": "S2",
+      "subtype": "T3 prediction: a hypothesis about when rationalization peaks applied to a survey timed around a ban",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "People tend to rationalize the status quo, perceiving existing arrangements in an exaggeratedly favorable light, and they likewise rationalize realities they merely anticipate, highlighting the benefits and downplaying the costs of policies that are about to take effect. Psychologist Kristin Laurin hypothesized that the moment an anticipated reality becomes current produces an additional, measurable surge in such rationalization, and in one field study she tested this idea by surveying San Francisco residents about a newly adopted municipal ban on plastic water bottles. If her hypothesis is correct, residents questioned during the days just after the ban took effect should ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "judge the ban more favorably than people surveyed in the days just before it began.",
+        "notice the ban’s costs in daily life more sharply and so view it less favorably than earlier respondents did.",
+        "view the ban just as favorably as earlier respondents, whose expectations had already been rationalized.",
+        "favor the ban more if they had supported it beforehand and less if they had opposed it beforehand."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Laurin proposed that the moment an anticipated reality becomes current produces “an additional, measurable surge” in rationalization. Since rationalizing means perceiving something “in an exaggeratedly favorable light,” people asked just after the ban began should view it more favorably than people asked just before, as A says (this is what the study found).",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "It is intuitive that costs feel sharper once a ban arrives, but the hypothesis predicts the opposite: more rationalization, so more favorable views, right after it takes effect."
+        },
+        "C": {
+          "recipe": "half the evidence (PART)",
+          "why_wrong": "People do rationalize realities they expect, but the hypothesis adds a boost when the reality becomes current, so the two groups should not be equal."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The hypothesis concerns a general boost when a reality takes effect; it says nothing about prior supporters and opponents moving in opposite directions."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.33",
+        "3.9"
+      ],
+      "sources": [
+        {
+          "what": "Laurin K 2018, Psychological Science 29(4): 483-495, 'Inaugurating rationalization' (abstract, Europe PMC; first name from the record): people rationalize the status quo, reconstruing it in an exaggeratedly positive light, and rationalize the status quo they anticipate, emphasizing upsides and minimizing downsides of realities they expect to take effect; hypothesis that an anticipated reality becoming current triggers an observable boost in rationalization; San Franciscans rationalized a ban on plastic water bottles more in the days immediately after it became current than in the days immediately before",
+          "url": "https://doi.org/10.1177/0956797617738814"
+        }
+      ],
+      "notes": "Area: social science (psychology). S2 hard, T3: the student applies a two-part principle (anticipatory rationalization plus a boost at onset) to before-and-after respondents; C is the near miss that uses only the first part. The other field studies (an Ontario smoking ban, a US presidency) are left out to keep politics out of the passage. Idea check: no rationalization-at-onset item; Laurin not found; 'plastic water bottle' hits are unrelated (bottle-ban data items on other premises).",
+      "word_count": 99,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Two-part hypothesis (anticipatory rationalization plus a boost at onset): C uses only the first part, B is the intuitive reversal; the key paraphrases rather than echoes."
+      }
+    },
+    {
+      "id": "inferences.S2.hard.w11b2_04",
+      "template": "S2",
+      "subtype": "T3 consequence: northern demand plus a crop that fits the Spanish fleets poorly during wars with the north implies illicit trade",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "From the 1570s through the early 1600s, ginger, an Asian root, thrived on Hispaniola and Puerto Rico, where Spain’s monarchs had sought to promote its cultivation. According to historian Bethany Aram, however, the spice found more buyers in England and the Low Countries than it did in Castile, a contrast that Aram traces to humoral medicine. Ginger was also poorly suited to the fleet system through which Spain transported its colonial commerce, a difficulty compounded by Spain’s wars against both the English and the Dutch. These circumstances likely ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "reduced the demand for Caribbean ginger in England and the Low Countries, since little of it could arrive through Spain’s fleets.",
+        "made Caribbean ginger more valuable in Castile than in England, since little of it reached northern Europe.",
+        "encouraged trade in Caribbean ginger with English and Dutch merchants by means that Spain prohibited.",
+        "led growers on the islands to replace ginger with crops that were better suited to the fleet system."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Ginger “found more buyers in England and the Low Countries,” the route for it was Spain’s fleet system, to which it was “poorly suited,” and Spain was at war “against both the English and the Dutch.” Growers with a crop wanted mainly by Spain’s enemies and poorly served by the official route had every reason to trade with English and Dutch merchants outside the law, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Northern demand rested on humoral medicine, not on how much ginger arrived; a shipping problem limits supply, and with buyers still eager it points to other routes for the spice, not to lower demand."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says the spice “found more buyers in England and the Low Countries than it did in Castile,” the opposite of this claim."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says ginger “thrived” on the islands and never mentions growers abandoning it for other crops."
+        }
+      },
+      "models": [
+        "3.11",
+        "3.16",
+        "3.28"
+      ],
+      "sources": [
+        {
+          "what": "Aram B 2015, Journal of Global History 10(3): 410-430, 'Caribbean ginger and Atlantic trade, 1570-1648' (Crossref abstract): ginger smuggled out of Asia flourished on Hispaniola and Puerto Rico in the late 16th and early 17th centuries; Spanish sovereigns sought to stimulate its transplantation; it enjoyed more of a market in England and the Low Countries than in Castile; the differentiated demand in northern and southern Europe reflected humoral medicine and influenced trade; ginger's poor adaptation to the Spanish fleet system, exacerbated by the revolt of the Low Countries and the Anglo-Spanish War, fomented rather than inhibited prohibited practices from privateering to contraband, with English and Dutch merchant-privateers interested in ginger",
+          "url": "https://doi.org/10.1017/s1740022815000200"
+        }
+      ],
+      "notes": "Area: history (Atlantic economic history). S2 hard, T3: three premises (northern demand, poor fit with the legal route, war with the northern buyers) combine into the consequence Aram states (illicit trade fomented rather than inhibited). The key paraphrases 'contraband'; the passage never says contraband or smuggling of the crop out of the Caribbean. Idea check: no ginger trade, fleet-system or Caribbean contraband item in any skill or pending wave; 'ginger' hits are a cook's spice list, an economist named Ginger Jin and a cardamom note.",
+      "word_count": 89,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "opening 'an Asian root originally smuggled out of its native region' cut: 'smuggled' primed the contraband key",
+          "'far more buyers' narrowed to 'more buyers' (abstract: 'more of a market')",
+          "A ('led Spain's monarchs to stop encouraging ginger') was defensible under 'likely'; replaced with a supply-for-demand swap that fails because northern demand rested on humoral medicine"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Three premises (northern demand, poor fit with the legal route, war with the buyers) must combine into illicit trade, which the passage never names; each wrong option uses one premise and fails on another."
+      }
+    },
+    {
+      "id": "inferences.S2.hard.w11b2_05",
+      "template": "S2",
+      "subtype": "T3 risk: a print-only property rule applied to a dramatist who publishes a popular play",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Theater historian Jane Wessel observes that eighteenth-century dramatists retained little or no authority over the staging of their plays after an initial run concluded. Although copyright developed considerably during that century, literary property law originally protected only the printing of a work, not its performance, and a theatrical company that acquired the text of a play was free to produce it without the author’s permission. A dramatist in this period who allowed a successful play to be printed would therefore ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "gain the legal power to stop other companies from performing it, since printing brought the play under copyright.",
+        "risk giving rival companies the one thing they needed to stage the play without the dramatist’s consent.",
+        "lose the ability to profit from sales of the printed play, since anyone could reprint the text freely.",
+        "make the play less attractive to rival companies, since audiences could now read it instead of seeing it staged."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Property law “protected only the printing of a work, not its performance,” and a company that acquired a play’s text “was free to produce it without the author’s permission.” The text was all a rival company needed, and printing puts it within reach of every company, so the dramatist would risk handing rivals what they needed to stage the play without asking, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Printing did bring the work under the law’s protection, but that protection covered printing, “not its performance,” so it gave no power over other companies’ productions."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The law “protected” the printing of a work, so the text gives no reason to think anyone could reprint it freely."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "Printing would make the text easy for companies to obtain, and any company holding it could stage the play; nothing in the text suggests that readers would stop going to performances."
+        }
+      },
+      "models": [
+        "3.12",
+        "3.28",
+        "3.11"
+      ],
+      "sources": [
+        {
+          "what": "Wessel J 2015, Theatre Survey 56(3): 268-290, 'Possessing parts and owning plays: Charles Macklin and the prehistory of dramatic literary property' (Crossref abstract): eighteenth-century dramatists had little or no control over the production of their plays after the initial run; despite major strides in copyright during the century, literary property law initially extended only to print publication, not performance; any theatrical company able to get hold of a playtext could produce the play without the author's permission; as a result dramatists received far less than they otherwise might have",
+          "url": "https://doi.org/10.1017/s0040557415000265"
+        }
+      ],
+      "notes": "Area: humanities (theater history, literary property). S2 hard, T3 with a 'risk' consequence: the student links printing (which spreads the text) to the rule that any company holding a text may stage it. Macklin, the article's case study, is left out because his own strategy is not stated in the abstract; The passage states only what the abstract says (no country is named there, so none is named here). Idea check: no dramatic literary property, performance-right or playtext item; Macklin and Wessel hits are other people (a hydrologist Macklin, a psychologist David Wessel). Reviewer: 'consequently' (a causal link the abstract does not draw) replaced by 'and'; key reworded away from the passage ('the one thing they needed', the text) and D rebuilt to fail on one link (availability of the text does not deter rival productions).",
+      "word_count": 81,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "'; consequently,' replaced by ', and' (the abstract lists the two facts without a causal link), reworded to avoid a six-word run from the abstract",
+          "key reworded away from the passage ('the one thing they needed', the text)",
+          "D (printers sharing earnings, off-topic) rebuilt to fail on one link (an available text does not deter rival productions)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Before the fix the key restated the passage (band 5). Now the student must see that the text was all a rival needed and that printing hands it over; A is the strong copyright trap."
+      }
+    },
+    {
+      "id": "inferences.S9.hard.w11b2_06",
+      "template": "S9",
+      "subtype": "T2 what an action reveals: a government's ban read against what it did not reject",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Many Egyptians welcomed Coca-Cola in the mid-twentieth century, but their enthusiasm declined sharply after the company agreed, in April 1966, to an Israeli bottling franchise. When the company proved unwilling to revoke that decision, Egypt’s post-independence government dismissed the corporation’s claims to be fostering the country’s development, began treating the beverage as a political threat, supported an Arab League boycott, and eventually barred it from the country altogether. Historian Maurice Labelle Jr., who examines the episode as part of Egypt’s decolonization, argues that this step did not signify that Cairo was rejecting cultural globalization or economic modernization or isolating itself from international flows of goods and ideas. Rather, the ban suggests that the government ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "came to regard foreign consumer goods in general as obstacles to Egypt’s economic development.",
+        "expected the boycott to force the company to close its Israeli franchise within a short time.",
+        "objected to the company’s Israeli franchise while still accepting the company’s account of its role in Egypt’s development.",
+        "made decolonization its priority among several global processes in which Egypt still took part."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Labelle says the ban did not signify rejecting “cultural globalization or economic modernization” or international flows of goods and ideas. The government acted against a company whose product it treated “as a political threat” to a newly sovereign nation, and Labelle examines the episode “as part of Egypt’s decolonization,” so the ban reflects a choice to put decolonization first while still taking part in those other processes, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Labelle explicitly says the ban did not signify that Egypt rejected economic modernization or global flows of goods, so it cannot show hostility to foreign goods in general."
+        },
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says the company “proved unwilling to revoke that decision” and gives no sign that Egypt expected a quick reversal; the ban is described as the last of several steps, not a short-term lever."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The government did object to the Israeli franchise, but it “dismissed the corporation’s claims to be fostering the country’s development,” so it did not accept the company’s account of that role."
+        }
+      },
+      "models": [
+        "3.6",
+        "2.9",
+        "3.7"
+      ],
+      "sources": [
+        {
+          "what": "Labelle MM Jr 2014, Journal of Global History 9(1): 122-142, 'De-coca-colonizing Egypt: globalization, decolonization, and the Egyptian boycott of Coca-Cola, 1966-68' (Crossref abstract): many Egyptians welcomed Coca-Cola in the mid-twentieth century; the embrace declined drastically when, in April 1966, the firm consented to the opening of a bottling franchise in Israel; the company's reluctance to revoke this obliged the government to reject the corporation's discourse of development, view Coke as a political threat, vote for an Arab League boycott and close its borders to Coca-Cola; the Cairo government did not reject cultural globalization or economic modernization, nor was it disconnected from global flows of capital, people, ideas and goods, but chose to concentrate its support on decolonization",
+          "url": "https://doi.org/10.1017/s1740022813000521"
+        }
+      ],
+      "notes": "Area: history (decolonization, global history). S9 hard, T2: the student reads the ban against the processes Labelle says Egypt did not reject, and must name the one it put first. Reviewer: 'refused' narrowed to 'proved unwilling' (the abstract says 'reluctance'); 'newly independent' (Egypt in 1966) replaced by the abstract's 'post-independence'. Idea check: no Coca-Cola boycott, Egyptian ban or Arab League item in any skill; 'boycott' hits concern free produce, Gold Coast cocoa and a Bristol bus boycott; Labelle not found.",
+      "word_count": 115,
+      "review": {
+        "blind_answer": "C",
+        "agreed": false,
+        "facts_checked": 6,
+        "fixes": [
+          "blind solve chose C: its second half ('continuing to welcome the company's contribution to Egypt's development') read as the 'not rejecting modernization' point; C now says the government kept 'accepting the company's account of its role in Egypt's development', which the passage plainly contradicts ('dismissed the corporation's claims')",
+          "'refused to revoke' narrowed to 'proved unwilling to revoke' (abstract: 'reluctance')",
+          "'newly independent Egypt' (Egypt in 1966) replaced by the abstract's 'post-independence'"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key must be read off what the ban was not (Labelle) plus the decolonization framing; C is a close half-true trap that now fails on one stated fact, A and B overreach or invent an expectation."
+      }
+    },
+    {
+      "id": "inferences.S3.hard.w11b2_07",
+      "template": "S3",
+      "subtype": "rule plus observation rejects a premise: a fossil plant record without grasslands rules out the classic grassland explanation for early high-crowned teeth",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Hypsodonty, the possession of high-crowned cheek teeth, is classically regarded as an adaptation that plant-eating mammals evolved as grass-dominated habitats spread across much of the globe. Accordingly, the appearance of hypsodont mammals in Patagonian fossil faunas about 38 million years ago has been taken as a sign that grasslands arose there some 20 million years earlier than anywhere else. But when Caroline Strömberg and colleagues analyzed a record of plant silica particles (phytoliths) from Patagonia spanning 43 to 18 million years ago, they found that although open-habitat grasses were present from about 40 million years ago, they remained minor components of landscapes that were largely forested throughout that interval. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the high-crowned teeth of these early Patagonian mammals were probably favored by some condition other than widespread grassland.",
+        "grasslands first spread across Patagonia about 40 million years ago, earlier than anywhere else on Earth.",
+        "hypsodonty in these Patagonian mammals must have evolved only after grasslands spread through the region, about 18 million years ago.",
+        "the hypsodont mammals fed mainly on the open-habitat grasses that grew in small numbers among Patagonia’s forests."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The classic view ties hypsodonty to the spread of “grass-dominated habitats,” so hypsodont fossils from about 38 million years ago were read as a sign of early Patagonian grasslands. The phytoliths show, however, that grasses “remained minor components of landscapes that were largely forested” from 40 to 18 million years ago. Since the teeth appeared while forests still dominated, widespread grassland cannot have been what favored them there, and some other condition probably was, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Grasses were present from about 40 million years ago, but they were “minor components” of mostly forested landscapes, so the findings show that grasslands had not yet spread."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Hypsodont mammals appear in Patagonian faunas “about 38 million years ago,” long before 18 million years ago, so the teeth cannot have evolved only after that date."
+        },
+        "D": {
+          "recipe": "detail echo (ECHO)",
+          "why_wrong": "The text says nothing about what these mammals ate, and grasses were only “minor components” of the landscape, so the findings give no reason to think grasses were their main food."
+        }
+      },
+      "models": [
+        "3.27",
+        "3.32",
+        "2.5"
+      ],
+      "sources": [
+        {
+          "what": "Strömberg CAE, Dunn RE, Madden RH, Kohn MJ, Carlini AA 2013, Nature Communications 4: 1478, 'Decoupling the spread of grasslands from the evolution of grazer-type herbivores in South America' (abstract, Europe PMC, PMID 23403579; author names from the record): hypsodonty (high-crowned cheek teeth) classically regarded as an adaptive response to the near-global spread of grass-dominated habitats; precocious hypsodonty in middle Eocene (about 38 Myr) Patagonian faunas thought to signal Earth's first grasslands, 20 Myr earlier than elsewhere; a 43-18 Myr phytolith record from Patagonia shows open-habitat grasses present since about 40 Myr but minor floral components in overall forested habitats between 40 and 18 Myr; continent-specific conditions (arid grasslands versus ash-laden forests) triggered convergent cheek-tooth evolution",
+          "url": "https://doi.org/10.1038/ncomms2508"
+        }
+      ],
+      "notes": "Area: natural science (paleontology). Reviewer replacement for the Edwin Forrest and Pushmataha subject (see review). S3 hard: a classic rule (hypsodonty as a response to spreading grasslands) plus a phytolith record that removes the grasslands, so the rule cannot explain these teeth; two steps, reject the grassland reading and infer another cause, as in 3.27 and 3.32. The abstract's alternative (ash-laden forests) is left out so that the key stays an inference rather than a restatement. Wrong options: B takes 'grasses present' for 'grasslands', C reverses the timeline, D turns the minor grasses into a diet. Idea check (scan of satbank/rw, waves w4 and w6 to w11, official items, claims and round1/round2 for hypsodon, high-crowned, cheek teeth, grazer, first grasslands, spread of grass, Patagoni, Eocene, Stromberg/Strömberg, Madden, Kohn, Carlini, Regan): no hypsodonty, fossil-tooth-and-habitat or Strömberg item; phytolith hits concern tea, rice and dental calculus; Eocene hits are fish, pythons, amber liverworts, whale falls and bear dogs; author-name hits are other people. Claim appended.",
+      "word_count": 114,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "subject replaced. The death date (24 Dec 1824, Washington) checks out in the Mississippi Encyclopedia and Wikipedia (monument inscription), and the anecdote in Hughes 2018 and Wikipedia ('Forrest would claim'). But Alger's 1877 Life of Edwin Forrest (archive.org, vol. 1 pp. 126-7), the main biography, makes the friend a 24-year-old chief named Push-ma-ta-ha and says 'the elder chief died in Washington', so the passage's premise that the biographies put the chief who died in 1824 with Forrest in 1825 misstates its sources, and the key was a one-step date check (band 5)",
+          "new subject: Patagonian Eocene hypsodonty decoupled from grasslands (Strömberg et al. 2013 Nat Commun, abstract fetched from Europe PMC), S3 hard, key A; grepped (no hypsodonty, high-crowned teeth or Strömberg item anywhere) and claimed; the Forrest claim withdrawn in claims.txt"
+        ],
+        "status": "fixed",
+        "replaced": "Edwin Forrest among the Choctaw in summer 1825 and Pushmataha's death in December 1824 (Hughes 2018 Theatre Survey)"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Rule plus record: the student must reject the grassland reading (B confuses grasses present with grasslands) and infer another cause; C reverses the timeline, D turns the minor grasses into a diet. Reviewer-written replacement, solved by the reviewer only."
+      }
+    },
+    {
+      "id": "inferences.S6.hard.w11b2_08",
+      "template": "S6",
+      "subtype": "X but not Y: neither stressor alone affects growth, both together do; the key draws the consequence for one-at-a-time testing",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Reef-building corals confront numerous stressors, yet most investigations of how stressors interact have focused on abiotic factors such as sedimentation; in a field experiment, Julie Zill, Michael Gil, and Craig Osenberg exposed juvenile Porites corals to heavy sedimentation, to the vermetid snail Ceraesignum maximum, to both stressors simultaneously, or to neither. Neither stressor detectably affected coral growth in isolation, yet corals exposed to both grew significantly less, and roughly seven times as much sediment remained on corals near the snails, apparently because the snails’ mucus made it adhere. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "removing vermetid snails from a reef would do little to help young Porites corals there as long as heavy sedimentation continued.",
+        "vermetid mucus harms corals directly, so the snails would slow coral growth even where little sediment settles.",
+        "testing threats to corals one at a time may miss harm that arises only when the threats occur together.",
+        "corals can grow normally under heavy sedimentation as long as vermetid mucus is present to trap the sediment."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Neither stressor “detectably affected coral growth in isolation,” but together they cut growth, with the snails’ mucus apparently holding sediment on the corals. A study that tested sediment or snails separately would have found no harm, so examining threats one at a time can miss damage that appears only in combination, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Heavy sedimentation alone did not detectably affect coral growth; growth fell only when snails were present too, so removing the snails would remove the combination that did the harm."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The mucus apparently mattered because it held sediment on the corals, and snails alone did not detectably affect growth, so the text gives no sign of direct harm where sediment is scarce."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The mucus kept sediment on the corals, and corals exposed to both sediment and snails grew less, so the mucus made matters worse rather than protecting them."
+        }
+      },
+      "models": [
+        "3.20",
+        "3.25",
+        "3.29"
+      ],
+      "sources": [
+        {
+          "what": "Zill JA, Gil MA, Osenberg CW 2017, Biology Letters 13: 20160957 (abstract, Europe PMC; author names from the record): most studies of multiple stressors focus on combinations of abiotic stressors; field experiment on juvenile massive Porites corals with four treatments (neither stressor, sedimentation, vermetid snail Ceraesignum maximum, both); no effect of either stressor in isolation but a significant decrease in coral growth with both; seven times more sediment remained on corals with vermetids, likely owing to adhesion via vermetid mucus; environmental factors can combine to have negative interactive effects even when individual effects are not detectable, 'ecological surprises' easily overlooked",
+          "url": "https://doi.org/10.1098/rsbl.2016.0957"
+        }
+      ],
+      "notes": "Area: natural science (reef ecology). S6 hard: 'no effect alone, effect together' leads to a T3 consequence about study design that matches the authors' own conclusion ('may be easily overlooked'). Distractors: CMP between two null effects, a rival mechanism, and a reversal of the mucus role. Idea check: no vermetid, Porites, coral-sediment-interaction or combined-stressor item in any skill or pending wave; Osenberg hits are Rosenberg (substring); 'snail mucus' hit is a love-dart paternity item.",
+      "word_count": 92,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "A (sediment more dangerous than snails) and B (competition for space) were each killed by one stated fact; replaced with a misapplied conditional (removing snails would not help while sediment stays high: REV) and a direct-mucus rival (CAUSE)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key generalizes from no effect alone and an effect together to study design; A now needs the student to apply the interaction correctly, B fails on snails alone having no effect."
+      }
+    },
+    {
+      "id": "inferences.S11.hard.w11b2_09",
+      "template": "S11",
+      "subtype": "received view (ecology sets a species' place on a slow-fast cognitive axis) undercut by a clustering that ignores nesting ecology; negative frame",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Interspecific differences in cognition are frequently attributed to differences in ecology and life history; according to this view, species with contrasting ways of life should also differ in a suite of cognitive traits arranged along a single continuum, from slow but accurate to fast but error-prone. Catherine Tait, Axel Brockmann, and Dhruba Naug measured multiple cognitive traits in individual bees from four honeybee species whose behavior and life history differ in ways associated with their nesting ecology. The species formed two distinct clusters, one slow and one fast, but the clusters did not correspond to the species’ nesting ecology, instead tracking differences in brain size—a result that weakens the view that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the honeybee species studied can be sorted into slow and fast groups based on several cognitive traits measured together.",
+        "the way each of these species lives in the wild determines whether its cognition is slow or fast.",
+        "honeybee species that build exposed nests travel farther to find food than species that nest in enclosed spaces do.",
+        "the four species differ in brain size in ways that correspond to their differences in cognition."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The view under test predicts that species whose ways of life differ will sit at different points on the slow-fast axis, and these species differ in behavior and life history in ways “associated with their nesting ecology.” But “the clusters did not correspond to the species’ nesting ecology,” so the result weakens the idea that how each species lives sets its place on that axis, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "polarity trap (POL)",
+          "why_wrong": "The species “formed two distinct clusters, one slow and one fast,” so the result supports this idea rather than undermining it."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text never discusses how far bees travel to find food, so the result neither supports nor undermines this claim."
+        },
+        "D": {
+          "recipe": "polarity trap (POL)",
+          "why_wrong": "The clusters were “tracking differences in brain size,” so the result is consistent with this idea rather than undermining it."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.10",
+        "2.4"
+      ],
+      "sources": [
+        {
+          "what": "Tait C, Brockmann A, Naug D 2021, Animal Cognition 24(6): 1227-1235 (abstract, Europe PMC; author names from the record): slow-fast behavioral and life history differences tied to slow-fast variation in cognition as part of a speed-accuracy tradeoff; interspecific differences in cognition shown to be a function of ecology and life history, so should be reflected in multiple traits on the slow-fast axis; four honeybee species that differ in behavior and life history associated with nesting ecology; cognitive traits covary within each species into slow and fast phenotypes; the species group into two distinct clusters on a slow-fast axis whose positions do not align with known differences in life history and nesting ecology; cognitive differences correlate with brain size",
+          "url": "https://doi.org/10.1007/s10071-021-01515-2"
+        }
+      ],
+      "notes": "Area: natural science (animal cognition). S11 hard in a negative frame (calls into question): two polarity traps state what the evidence supports, and C is unaddressed. 'Exposed nests' versus 'enclosed spaces' in C is invented for the distractor and is not attributed to the study. Idea check: no honeybee slow-fast or speed-accuracy cognition item; honeybee hits concern hornets, hive cells, shimmering, pollution sampling and winter weight; Tait hits are unrelated (a film director, a Flaubert critic).",
+      "word_count": 112,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "key paraphrased away from the passage (it repeated 'nesting ecology' from the result sentence): now 'the way each of these species lives in the wild determines...'"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Negative frame with two polarity traps (A and D are both supported by the result) and a key that must be linked back through 'ways of life' to nesting ecology."
+      }
+    },
+    {
+      "id": "inferences.S1.hard.w11b2_10",
+      "template": "S1",
+      "subtype": "T1 from a multi-arm comparison: only acceleration matters, not size or speed of the score",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Fitness applications and video games frequently display scores that climb as users act, even though such numbers are, in themselves, entirely meaningless. Across six experiments conducted in laboratory and field settings, Luxi Shen and Christopher Hsee had participants perform ongoing tasks while viewing a score that increased at an accelerating rate, a score that increased at a constant or decelerating rate, or no score at all. Participants performed better with the accelerating score than in any other condition, an effect that emerged regardless of the score’s absolute magnitude or velocity and even when the score was not tied to any reward, suggesting that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "people work harder when a score climbs quickly than when it climbs slowly, whatever its pattern of change.",
+        "a rising score improves people’s performance only when it can be exchanged for some kind of reward.",
+        "showing people any score that rises as they act is enough to make them perform better than they would without one.",
+        "the pattern in which a number grows, rather than its size or speed, may influence how hard people work."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Only the score that “increased at an accelerating rate” improved performance, and the effect held “regardless of the score’s absolute magnitude or velocity.” A score rising at a constant rate did no better than the others, so what matters is the pattern of the increase (speeding up), not the number’s size or speed, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The effect emerged “regardless of the score’s absolute magnitude or velocity,” and a score rising at a constant rate did not help; speed alone is not what mattered."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The effect emerged “even when the score was not tied to any reward.”"
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Scores that increased at a constant or decelerating rate also climbed as people acted, yet performance was better only with the accelerating score."
+        }
+      },
+      "models": [
+        "3.21",
+        "3.17",
+        "2.6"
+      ],
+      "sources": [
+        {
+          "what": "Shen L, Hsee CK 2017, Psychological Science 28(8): 1077-1086, 'Numerical nudging' (abstract, Europe PMC; author names from the record): inherently meaningless numbers such as scores in health apps or video games that increase as people act; key factor is acceleration, whether the number increases at an increasing velocity; six experiments in lab and field showed better performance on an ongoing task with a number increasing at an increasing velocity than with no number or a number increasing at a decreasing or constant velocity; the effect occurred regardless of absolute magnitude or absolute velocity and even when the number was not tied to any reward",
+          "url": "https://doi.org/10.1177/0956797617700497"
+        }
+      ],
+      "notes": "Area: social science (behavioral economics, judgment). S1 hard: four conditions, and the key must isolate the one factor that separated them while dropping size and speed (A is the close miss, C overgeneralizes to any rising score). Idea check: no accelerating-score or numerical-nudging item; Hsee items in the bank are on other studies (mere urgency effect, unit asking); 'accelerat' hits concern chart-climbing speed of albums.",
+      "word_count": 103,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Four conditions; A (climbing quickly) is a close speed-for-acceleration swap and C overgeneralizes to any rising score; the key is worded away from the passage."
+      }
+    },
+    {
+      "id": "inferences.S7.hard.w11b2_11",
+      "template": "S7",
+      "subtype": "opposite outcomes for one advertising appeal across two products lead to a 'depends on' conclusion",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Historian Dmitri van den Bersselaar has examined how schnapps gin and beer were marketed in Ghana and Nigeria between 1949 and 1975, a period encompassing the final years of colonial rule and the first years of national independence. Analyzing published newspaper advertisements together with company correspondence, briefs prepared for advertising agencies, and market research, he found that the advertisements were shaped through negotiation among foreign manufacturers, local businesses, and consumers themselves. He also found that campaigns associating a drink with a “modern” lifestyle succeeded for beer but failed for schnapps. This contrast suggests that the effectiveness of an appeal to modernity in such advertising ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "depended on the particular meanings that consumers attached to the product being advertised.",
+        "depended on whether a campaign ran in Ghana or in Nigeria during the years after independence.",
+        "was greater after independence than before it, when foreign companies controlled advertising.",
+        "was limited because foreign firms wrote advertisements without input from consumers."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The same appeal, a “modern” lifestyle, “succeeded for beer but failed for schnapps.” Since the appeal was held constant and the outcome changed with the drink, whether it worked must have turned on something about the product itself, namely what consumers took that drink to mean, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The contrast the text reports is between two drinks, not between two countries; nothing says the appeal worked in one country and failed in the other."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text never compares how the appeal fared before and after independence, and it says the advertisements were “shaped through negotiation,” not by foreign control alone."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says the advertisements were “shaped through negotiation” that included “consumers themselves,” the opposite of companies working without consumer input."
+        }
+      },
+      "models": [
+        "3.14",
+        "1.2",
+        "2.8"
+      ],
+      "sources": [
+        {
+          "what": "van den Bersselaar D 2011, Journal of African History 52(3): 385-408, 'Who belongs to the Star People? Negotiating beer and gin advertisements in West Africa, 1949-75' (Crossref abstract): trajectories of advertising for schnapps gin and beer in Ghana and Nigeria during decolonisation and independence up to 1975; newspaper advertisements analysed alongside correspondence, advertising briefs and market research reports from business archives; advertising that promoted a 'modern' life-style worked for beer, but not for gin; advertisements became the product of negotiations between foreign companies, local businesses and consumers; insights into the differing ways in which African consumers attached meanings to specific commodities",
+          "url": "https://doi.org/10.1017/s002185371100048x"
+        }
+      ],
+      "notes": "Area: history (business and cultural history, West Africa). S7 hard: a single appeal with opposite outcomes yields a conditional, as in 3.14 (location) and 1.2; B swaps in the wrong distinguishing feature (country). The key paraphrases the abstract's 'differing ways in which consumers attached meanings to specific commodities'. Idea check: no West African advertising, beer and gin, or schnapps item in any skill or pending wave; 'gin' hits are a London gin-craze item and two literary or cotton-gin uses; author surname not found.",
+      "word_count": 104,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "One appeal, opposite outcomes by product: the key infers consumer meanings; B swaps in country, C an unmeasured period; D is the weakest option (one stated fact), a reversal CB keeps in band-6 sets."
+      }
+    },
+    {
+      "id": "inferences.S11.medium.w11b2_12",
+      "template": "S11",
+      "subtype": "received view (college liberalizes religious belief) revised by a longitudinal comparison",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Attending college has traditionally been assumed to make students’ religious beliefs more liberal. To test this assumption, sociologists Damon Mayrl and Jeremy Uecker used longitudinal survey data that followed the same young Americans over a period of several years, comparing how religious beliefs changed among people who went to college and among people who did not. Overall, college students were no more likely than their peers to develop more liberal religious beliefs, and in some cases students seemed more likely to retain their original beliefs. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "young adults who do not attend college are more likely than students to adopt liberal religious beliefs.",
+        "college students tend to stop attending religious services sooner than young adults who do not attend college.",
+        "attending college may do little, in itself, to shift young people’s religious beliefs in a liberal direction.",
+        "college strongly affects students’ religious beliefs, though the direction of the effect varies from school to school."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Students were “no more likely than their peers to develop more liberal religious beliefs,” and some “seemed more likely to retain their original beliefs.” That undercuts the assumption that college makes beliefs more liberal: attending college, by itself, may not push beliefs that way, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The phrase “no more likely” means students and their peers were similar, not that people who skipped college were more likely to adopt liberal beliefs."
+        },
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study compared how “religious beliefs” changed; the text says nothing about attending services."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The findings show little difference between students and their peers, which does not fit a strong effect of college, and the text never compares schools."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.13",
+        "2.15"
+      ],
+      "sources": [
+        {
+          "what": "Mayrl D, Uecker JE 2011, Social Forces 90(1): 181-208 (abstract, Europe PMC PMC3365855; author names from the record): going to college has long been assumed to liberalize students' religious beliefs; longitudinal data from the National Survey of Youth and Religion compare change in the content of religious beliefs of those who do and do not attend college; college students are in general no more likely to develop liberal religious beliefs than nonstudents; in some cases collegians appear more likely to retain their initial beliefs; change is more strongly associated with network effects; college's effect on beliefs is weak and fragmented",
+          "url": "https://doi.org/10.1093/sf/90.1.181"
+        }
+      ],
+      "notes": "Area: social science (sociology of religion). S11 medium: a stated assumption, then a comparison that undercuts it; the key revises the view with a hedge. The network finding is left out so that the key is the revision itself and no option is a second, network-based answer. Idea check: no college-and-religious-belief item in any skill; 'liberaliz' hits are a Chinese trade item and a Franco-era rehabilitation item; authors not found.",
+      "word_count": 89,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S2.medium.w11b2_13",
+      "template": "S2",
+      "subtype": "listeners' rule (local English signals inauthenticity, not found for Malay or Chinese) locates what the low opinion is aimed at",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In a study of Singapore’s pop music market, Yasser Mattar argues that many Singaporean listeners consider locally made English-language pop music weaker than English-language recordings from the West. These listeners treat the variety of English a performer uses as an indicator of authenticity, and they regard the English spoken in Singapore as inferior to the varieties spoken in the West. Mattar found no comparable attitude, however, toward Singapore’s Malay-language and Chinese-language pop. Mattar’s findings suggest that these listeners’ unfavorable judgment of local English-language pop is directed primarily at ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "Singaporean performers in general, whatever language they happen to sing in.",
+        "the kind of English its performers use rather than the fact that they are Singaporean.",
+        "Western English-language recordings, which local listeners regard as less authentic.",
+        "the Western musical styles that local English-language performers tend to imitate."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Listeners treat a performer’s English “as an indicator of authenticity” and regard Singapore’s English as inferior, and Mattar “found no comparable attitude” toward Singapore’s Malay- and Chinese-language pop. Since local performers singing in those languages escape that judgment, it is aimed at the English the English-language performers use, not at their being Singaporean, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Mattar “found no comparable attitude” toward Singapore’s Malay- and Chinese-language pop, so the low opinion does not extend to local performers in every language."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Western English-language recordings are the ones listeners prefer; local English-language pop is the music they consider weaker."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text ties the judgment to “the variety of English a performer uses,” not to musical style, and it never mentions local performers imitating Western styles."
+        }
+      },
+      "models": [
+        "2.3",
+        "2.12",
+        "2.22"
+      ],
+      "sources": [
+        {
+          "what": "Mattar Y 2009, Popular Music 28(2): 179-195, 'Popular cultural cringe: language as signifier of authenticity and quality in the Singaporean popular music market' (Crossref abstract): a 'cultural cringe' for domestic English-language music, considered inferior to English-language music from Western countries; consumers use the English language as a signifier of authenticity and so of quality; local musicians deemed inauthentic because consumers perceive the local variant of English as inferior to Western variants; such a phenomenon is not observed in the vernacular Malay and Chinese-language music industries",
+          "url": "https://doi.org/10.1017/s0261143009001779"
+        }
+      ],
+      "notes": "Area: humanities and social science (popular music studies). S2 medium: the listeners' rule (local English signals inauthenticity) plus the Malay and Chinese contrast locate what the low opinion targets; two steps. Reviewer: the frame 'a Singaporean singer would likely ______' asked the same kind of question as item 05 (a rule applied to one person's choice); reframed and options rebuilt. Idea check: the only related bank item is a transitions item on the government's campaign against Singlish (a policy premise, not listeners' judgments of singers); no Singapore pop or cultural cringe item.",
+      "word_count": 89,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "frame 'a Singaporean singer would likely ______' asked the same kind of question as item 05 (a rule applied to one person's choice); reframed to what the listeners' judgment is aimed at, options rebuilt (A and C REV, D CAUSE)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S5.medium.w11b2_14",
+      "template": "S5",
+      "subtype": "undercut: a correlation from natural infections allows a reverse explanation, so the causal claim is not established",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The horned passalus beetle (Odontotaenius disjunctus), which contributes to the decomposition of fallen logs in the eastern United States, hosts a nematode, Chondronema passali, that occurs naturally in the beetles and appears to cause them little harm. Andrew Davis and Cody Prouty housed 113 adult beetles with wood for three months and found that nematode-infected beetles converted wood into fine debris approximately 15 percent faster per day than uninfected beetles did. The researchers suspected that infected beetles compensate for the parasite by eating more, but because the beetles had acquired the nematode naturally, it is also possible that beetles that already consumed more wood were more likely to become infected. Therefore, ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the infected beetles’ faster wood processing does not by itself prove that the nematode makes beetles eat more.",
+        "the nematode probably harms horned passalus beetles more seriously than researchers had previously assumed.",
+        "beetles that process large amounts of wood are necessarily more likely than other beetles to become infected.",
+        "infected beetles would break down wood more slowly than uninfected beetles if both groups were given less wood to eat."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The data fit the idea that infection makes beetles eat more, but the text gives a reverse account that is “also possible”: beetles “that already consumed more wood were more likely to become infected.” With two explanations open, the result does not prove that the nematode causes the extra eating, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says the nematode “appears to cause them little harm” and reports nothing suggesting greater harm."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The reverse account is offered only as something “also possible”; the results cannot show that heavy eaters are necessarily more likely to be infected."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study did not vary how much wood the beetles received, so the text gives no basis for this prediction."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.11",
+        "2.20"
+      ],
+      "sources": [
+        {
+          "what": "Davis AK, Prouty C 2019, Biology Letters 15: 20180842, 'The sicker the better: nematode-infected passalus beetles provide enhanced ecosystem services' (abstract, Europe PMC; author names from the record): horned passalus Odontotaenius disjunctus in the eastern US hosts the nematode Chondronema passali, which appears to cause little harm; suspicion of compensatory food consumption; 113 adult beetles housed individually with wood for three months; parasitized beetles' daily processing rate was 15% greater; because results are based on natural infections, the authors cannot rule out that beetles with heightened wood consumption are simply more likely to acquire the parasite",
+          "url": "https://doi.org/10.1098/rsbl.2018.0842"
+        }
+      ],
+      "notes": "Area: natural science (forest ecology, parasitology). S5 medium: claim plus an equally good reverse explanation, so the key is a hedge, as in 2.18. 'Housed individually' is simplified to 'housed'. The 6 percent size difference is left out. Idea check: no passalus, Chondronema or parasite-boosts-wood-processing item; nematode hits concern carnivorous plants, a root signal, wasps and nasturtium.",
+      "word_count": 111,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S1.medium.w11b2_15",
+      "template": "S1",
+      "subtype": "T1 from a comparison of two populations that differ in tradition",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "How culture affects individual cognition has become a central question for primatologists, and field studies have documented that wild primates pass tool-use behaviors down through generations. Raphael Moura Cardoso and Eduardo Ottoni conducted a field experiment that gave a new probing task to wild bearded capuchin monkeys (Sapajus libidinosus) in two Brazilian savanna populations, populations distinguished by the tools they habitually use. Only the population that already used probing tools customarily solved the task, and only that population, which also relies on stone tools in more kinds of situations, tried to use stones on the problem. These results suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "capuchins in the population without a probing tradition are less intelligent than capuchins in the other population.",
+        "capuchins in both populations would eventually solve the task if they were given enough time with it.",
+        "the capuchins that solved the task learned how to do so by watching the researchers set it up.",
+        "the tool traditions a capuchin population already has may shape how its members approach unfamiliar problems."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The two populations are “distinguished by the tools they habitually use,” and only the one that “already used probing tools customarily” solved the probing task and tried stones on it. That pattern points to existing traditions shaping how the monkeys approached a new problem, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The study compared tool traditions, not intelligence; failing a probing task does not show that a population is less intelligent."
+        },
+        "B": {
+          "recipe": "speculative future (FUT)",
+          "why_wrong": "The text gives no information about what would happen with more time."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text never mentions the monkeys watching the researchers; it links success to the population’s existing use of probing tools."
+        }
+      },
+      "models": [
+        "1.1",
+        "2.6",
+        "1.14"
+      ],
+      "sources": [
+        {
+          "what": "Cardoso RM, Ottoni EB 2016, Biology Letters 12: 20160604 (abstract, Europe PMC; author names from the record): field experiment comparing bearded capuchins (Sapajus libidinosus) from two wild savannah populations with distinct toolkits in a probing task; only the population that already exhibited customary use of probing tools succeeded, suggesting that their cultural repertoire shaped their approach; only this population, which uses stone tools in a broader range of contexts, tried to use them on the problem; behavioural traditions affect how non-human primates solve novel foraging problems",
+          "url": "https://doi.org/10.1098/rsbl.2016.0604"
+        }
+      ],
+      "notes": "Area: natural science (primate behavior). S1 medium: two groups that differ in one stated property (tool tradition) and an outcome that differs, generalized one step. Distractors: EXT to intelligence, FUT, CAUSE. Idea check: capuchin items in the bank concern stone-flake making at Serra da Capivara, millipede anointing and a control-for-difficulty official item; no probing-task or tradition-and-problem-solving item; author hits are other people (Ariane Cardoso, Silvana Cardoso, an Ottoni in a pig study). Reviewer: the opening sentence asked whether traditions affect how members deal with new problems and reported that they may in chimpanzees, which gave the key away; replaced with the abstract's framing (culture and individual cognition; transmission of tool use over generations).",
+      "word_count": 101,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "opening sentence asked whether traditions affect how members deal with new problems and reported that they may in chimpanzees, which gave the key away; replaced with the abstract's framing (culture and individual cognition; tool use passed down over generations)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S3.medium.w11b2_16",
+      "template": "S3",
+      "subtype": "a re-identification removes the evidence on which a date rested",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Domestic sheep and goats reached northeastern Africa from the Near East over 9,000 years ago, but their subsequent spread southward was gradual. Their earliest appearance in southern Africa has been placed at roughly 2,000 years ago, partly on the basis of bones and teeth from Leopard Cave in Namibia that had been identified as sheep or goat from their morphology and that represented the region’s oldest directly dated remains of such animals. Because these domesticates closely resemble small wild antelopes, Louise Le Meillour and colleagues instead identified the remains through preserved proteins and found that they belonged to a wild antelope species. Therefore, the Leopard Cave remains ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "show that sheep and goats reached southern Africa even earlier than had been thought.",
+        "indicate that no domestic animals were kept anywhere in the southern part of Africa until much later.",
+        "cannot serve as evidence that domestic sheep or goats were present at the cave about 2,000 years ago.",
+        "suggest that southern Africa’s domestic sheep and goats descended from wild antelopes."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The date of about 2,000 years ago rested partly on Leopard Cave remains “identified as sheep or goat from their morphology,” and the protein analysis “found that they belonged to a wild antelope species.” Remains of a wild antelope cannot show that domestic animals were present, so they no longer support that date, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The remains turned out to be wild antelope, so they cannot push the arrival of domestic animals earlier; if anything, they remove support for the early date."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The date rested only “partly” on Leopard Cave, so re-identifying its remains says nothing about domestic animals everywhere else in the region."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The text says domestic sheep and goats came “from the Near East”; the antelope finding concerns what these particular bones were, not where sheep and goats came from."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.16",
+        "1.5"
+      ],
+      "sources": [
+        {
+          "what": "Le Meillour L, Zirah S, Zazzo A, Cersoy S, Detroit F, et al., Lesur J 2020, Scientific Reports 10: 14427 (abstract, Europe PMC; author names from the record): domestic caprines introduced to north-eastern Africa from the Near East more than 9000 years ago; their diffusion southwards was slow; thought to have appeared in the southern part of the continent ca. 2000 years ago at a few Later Stone Age sites including Leopard Cave (Erongo region, Namibia), which provided the oldest directly dated remains assigned to sheep or goat on the basis of the morphology of bones and teeth; morphological similarity to small wild antelopes raised questions; palaeoproteomics (protein markers in collagen) shows the remains belong to a wild antelope species; domestic caprines first appeared at Leopard Cave 1500 years later than previously thought",
+          "url": "https://doi.org/10.1038/s41598-020-71374-3"
+        }
+      ],
+      "notes": "Area: history and archaeology (African pastoralism). S3 medium: the evidence for a date is removed (as in 2.5, the item cannot be what it was claimed to be). B overgeneralizes from one cave to the region (the abstract names a few sites); the later appearance at the cave is not stated in the passage, so no option needs it. Idea check: no Leopard Cave or southern African caprine item; caprine hit is an Asikli Hoyuk management item; palaeoproteomics hits concern other premises (ZooMS of bone tools, beaver fur, a fossil ape).",
+      "word_count": 109,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S8.medium.w11b2_17",
+      "template": "S8",
+      "subtype": "a naming pattern that tracks social change links names to outlooks on death",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Conventional historical sources reveal relatively little about how people in many African societies regarded death in the past. Investigating names given between 1900 and 2005 in Bunyoro, in western Uganda, historian Shane Doyle determined that nearly one-third of the names that parents bestowed on their infants during the colonial era referred to death. Such names became progressively less frequent beginning in the 1940s, a period in which Christianity, formal education, and population growth were reshaping the Nyoro worldview. Considered alongside these broader social changes, the naming pattern suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "Nyoro parents stopped giving their children traditional names of any kind after the 1940s.",
+        "the choice of names in Bunyoro may reflect how parents’ attitudes toward death changed over time.",
+        "names referring to death were given more often in Bunyoro after the 1940s than during the colonial period.",
+        "Nyoro naming practices were shaped mainly by the requirements of colonial officials."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Death-related names were common in the colonial era and then “became progressively less frequent” as “Christianity, formal education, and population growth were reshaping the Nyoro worldview.” A naming pattern that shifts along with such changes in outlook suggests that the names parents chose tracked their changing attitudes toward death, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text says only that death-related names “became progressively less frequent”; it does not say that traditional names in general disappeared."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says such names “became progressively less frequent beginning in the 1940s,” the opposite of this claim."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text links the change to Christianity, formal education, and population growth, not to rules set by colonial officials."
+        }
+      },
+      "models": [
+        "1.7",
+        "2.19",
+        "2.21"
+      ],
+      "sources": [
+        {
+          "what": "Doyle S 2008, Journal of African History 49(3): 361-382, 'The child of death: personal names and parental attitudes towards mortality in Bunyoro, western Uganda, 1900-2005' (Crossref abstract): traditional sources tell little about how Africans perceived death in the past; in some societies changing attitudes towards mortality can be identified from names given to babies; in Bunyoro almost a third of names given during the colonial period referred to death; the declining frequency of death-related names from the 1940s offers insights into the impact of Christianity, education and population growth on the Nyoro worldview",
+          "url": "https://doi.org/10.1017/s0021853708003678"
+        }
+      ],
+      "notes": "Area: history (social history, East Africa). S8 medium: a pattern (names) lines up with social change, so the names are linked to outlooks on death, one step more general than the data. The AIDS-era finding is left out because the abstract does not say what it indicates. Idea check: Bunyoro appears only in a Buganda history note; no personal-names-and-mortality item in any skill; Doyle hits are Arthur Conan Doyle (official item) and an unrelated Doyle. Reviewer: the opening said Doyle found names an illuminating source on perceptions of death, which gave the key away; it now states only the gap in sources ('traditional sources' rendered as 'conventional historical sources', not 'written records'); 1900 to 2005 from the article's title.",
+      "word_count": 90,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "opening said Doyle found names an illuminating source on perceptions of death, which gave the key away; rewritten to state only the gap in sources",
+          "'written records' corrected to 'conventional historical sources' (abstract: 'traditional sources'); 1900 to 2005 from the title"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S9.medium.w11b2_18",
+      "template": "S9",
+      "subtype": "T2: a powerful society's habitual choice of legal targets reveals what it expected",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Under an 1872 statute, New York City required theater managers to pay $500 for an operating license, with the proceeds going to the Society for the Reformation of Juvenile Delinquents, a charity that ran the city’s House of Refuge and whose wealthy, prominent members made it a formidable presence in city affairs. The society, convinced that theaters corrupted young people, prosecuted unlicensed theaters, but it typically pursued cheap entertainment venues in impoverished neighborhoods. In 1874, however, a group of newsboys associated with the Grand Duke Theatre challenged the society over the fee and prevailed. The society’s customary choice of targets suggests that it ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "expected such venues to be unable to put up a strong fight in court.",
+        "believed that the fee would be easier to collect from theaters in wealthy neighborhoods.",
+        "wanted to protect expensive theaters from competition by cheaper ones.",
+        "had been told by the city to enforce the law only in poor neighborhoods."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The society was “a formidable presence,” and it “typically pursued cheap entertainment venues in impoverished neighborhoods.” Picking the weakest opponents makes sense if it expected them not to resist effectively, which is why a win by a group of newsboys stood out, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The society usually pursued venues “in impoverished neighborhoods,” the opposite of what it would do if it found wealthy theaters easier to collect from."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text says the society was “convinced that theaters corrupted young people” and received the fees, not shielding expensive theaters from competition."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says the statute required theater managers in general to pay the fee and never mentions any city instruction limiting enforcement."
+        }
+      },
+      "models": [
+        "3.7",
+        "1.8",
+        "2.9"
+      ],
+      "sources": [
+        {
+          "what": "Granshaw M 2013, Theatre Survey 55(1): 48-80, 'The mysterious victory of the newsboys: the Grand Duke Theatre's 1874 challenge to the theatre licensing law' (Crossref abstract): in 1874 a group of newsboys took on some of the wealthiest, most powerful New Yorkers and won; the Society for the Reformation of Juvenile Delinquents, whose prominent members and financial power made it a formidable force, faced challenges over the licensing fee; under the 1872 Act to Regulate Places of Public Amusement in the City of New York managers paid $500 for a license; the city gave the fees to the society, which ran the House of Refuge; the society believed theatres corrupted youth; in proceedings against unlicensed theatres it typically targeted cheap entertainment establishments in poor neighborhoods, which 'were not particularly powerful and presumably would not put up too strenuous a legal battle'",
+          "url": "https://doi.org/10.1017/s0040557413000537"
+        }
+      ],
+      "notes": "Area: humanities (theater history). S9 medium, T2: the key states the expectation the article attributes to the society's choice, which the passage leaves for the student to infer; the newsboys' upset confirms it. The newsboys' link to the Grand Duke Theatre comes from the article's title and abstract ('a group of newsboys took on' the society; 'the Grand Duke Theatre's 1874 challenge'). Idea check: no theater licensing, House of Refuge or newsboys-theater item; a live WIC item cites a different Granshaw article (Irish dioramas), a different premise; 'juvenile delinquency' hit is a comic-books item.",
+      "word_count": 103,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S1.easy.w11b2_19",
+      "template": "S1",
+      "subtype": "T1 from a pre-post comparison with a control group",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Ageism is prejudice against people because of their age. Dialogue with Time, an interactive museum exhibit in Israel, was made to change negative attitudes toward old age by giving visitors an encounter with aging that breaks common stereotypes. To find out whether it works, researchers Moran Fruhauf, Israel Doron, and Yuval Palgi gave visitors a survey about ageism before and after they went through the exhibit. People in a comparison group, who did not visit the exhibit, filled out the same survey twice. Ageist attitudes went down significantly among the exhibit’s visitors, but they did not change in the comparison group. This finding suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "most museum visitors already have positive attitudes toward older people.",
+        "older visitors enjoy interactive exhibits more than younger visitors do.",
+        "a museum exhibit can make people less biased against older adults.",
+        "answering a survey about ageism twice makes people less ageist."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Ageist attitudes “went down significantly among the exhibit’s visitors,” but “they did not change in the comparison group.” The exhibit is the difference between the groups, so it likely made visitors less biased against older adults, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text does not report how positive visitors’ attitudes were to begin with; it reports that ageist attitudes went down."
+        },
+        "B": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text never compares older and younger visitors or how much they enjoyed the exhibit."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "People in the comparison group also “filled out the same survey twice,” and their attitudes did not change."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.4",
+        "1.14"
+      ],
+      "sources": [
+        {
+          "what": "Fruhauf M, Doron II, Palgi Y 2020, International Psychogeriatrics 32(6): 777-780, 'Ageism: can a museum exhibit make a difference?' (abstract, Europe PMC; author names from the record): 'Dialogue with Time' is an original Israeli interactive museum exhibit that aims to change negative ageist attitudes; pre-post design with a comparison group, 100 participants each; questionnaire before and after; significant reduction in ageism in the experimental group, no significant change in the control group; combating ageism can be sustained by means of museum exhibits",
+          "url": "https://doi.org/10.1017/s1041610220000617"
+        }
+      ],
+      "notes": "Area: social science (gerontology, museum studies). S1 easy: two groups, one factor (the exhibit), a one-step generalization. D is ruled out by the comparison group, the easy-tier version of a rival mechanism. Idea check: no ageism or attitude-change exhibit item in any skill; authors not found. Reviewer: wording eased toward CB's easy-tier register (shorter sentences, plainer words), facts unchanged.",
+      "word_count": 106,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "eased toward CB's easy register (shorter sentences, 'survey' for 'questionnaire'); facts unchanged"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S9.easy.w11b2_20",
+      "template": "S9",
+      "subtype": "design choices reveal an aim: classy flyers for early hip hop events",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Between 1978 and 1984, the artist Buddy Esquire made more than 300 flyers advertising hip hop events in New York City’s Bronx. During those years, hip hop developed from a neighborhood scene into a commercial success. Music scholar Amanda Lalonde, who has studied the flyers closely, notes that Esquire mostly left out obvious graffiti elements. Instead, his flyers drew on the style of disco nightclubs and on the Art Deco designs of the 1920s, a style that many people associated with elegance. Esquire most likely designed his flyers this way because he wanted ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "to make the flyers cheaper to print than other flyers.",
+        "graffiti artists to be the main audience for the events.",
+        "the flyers to match old posters he had collected.",
+        "the events to seem stylish and sophisticated."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Esquire “mostly left out obvious graffiti elements” and drew instead on disco nightclubs and Art Deco, “a style that many people associated with elegance.” Those choices make the most sense if he wanted the events to look classy, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text never mentions printing costs."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Esquire “mostly left out obvious graffiti elements,” which would be an odd choice if graffiti artists were the audience he wanted."
+        },
+        "C": {
+          "recipe": "detail echo (ECHO)",
+          "why_wrong": "The flyers borrowed a 1920s style, but the text says nothing about Esquire collecting old posters or copying particular ones."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.9",
+        "1.11"
+      ],
+      "sources": [
+        {
+          "what": "Lalonde A 2014, Popular Music 33(1): 19-38, 'Buddy Esquire and the early hip hop flyer' (Crossref abstract): between 1978 and 1984 Buddy Esquire designed over 300 hip hop flyers; his career coincided with the Bronx scene's shift from a community-based event to a commercial phenomenon; his 'neo-deco' style communicates the aspiration of live hip hop to classiness by suppressing overt graffiti elements, alluding to the nightclub culture of disco and using the Art Deco stylings of the Jazz Age as a signifier of sophistication",
+          "url": "https://doi.org/10.1017/s0261143013000512"
+        }
+      ],
+      "notes": "Area: humanities (graphic design, popular music history). S9 easy: three design choices point to one motive, stated in the article as an aspiration to classiness. 'Jazz Age' is rendered as 'the 1920s'; 'graffiti-style elements found in other art of the scene' paraphrases 'overt graffiti elements' (graffiti being part of early hip hop culture is the article's premise). Idea check: no Buddy Esquire, hip hop flyer or Art Deco-in-hip-hop item; hip hop hits concern pedagogy, dance judging, sampling and syncopation. Reviewer: wording eased toward CB's easy-tier register (shorter sentences, plainer words), facts unchanged.",
+      "word_count": 94,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "eased toward CB's easy register (sentence split, plainer verbs); facts unchanged"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S6.easy.w11b2_21",
+      "template": "S6",
+      "subtype": "X but not Y: the sexes match on learning but not on participation",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In a bumble bee colony, the female worker bees gather food both for themselves and for the colony’s young. Male bumble bees, however, gather food only for themselves while searching for mates. Tian Manning and colleagues tested more than 500 bumble bees from nine colonies on a learning task that gave food rewards. The males learned the task just as well as the workers did. But a smaller proportion of males than of workers participated in the entire test. These results suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "male bumble bees learn better while they are searching for mates.",
+        "males’ lower participation does not indicate that they are poorer learners than workers.",
+        "males take part in such tests less often because they learn the tasks more slowly than workers do.",
+        "workers take part in such tests more often because they gather food only for themselves."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "“The males learned the task just as well as the workers did,” yet a smaller proportion of them “participated in the entire test.” Since the two groups learned equally well, males’ lower participation cannot be a sign of poorer learning, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text never compares males’ learning while searching for mates with their learning at other times."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text states, “The males learned the task just as well as the workers did,” so slower learning cannot explain their lower participation."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The text says workers gather food “for themselves and for the colony’s young”; it is males that gather food only for themselves."
+        }
+      },
+      "models": [
+        "1.10",
+        "1.12",
+        "2.7"
+      ],
+      "sources": [
+        {
+          "what": "Manning TH, Austin MW, MuseMorris K, Dunlap AS 2021, Behavioural Processes 193: 104528, 'Equivalent learning, but unequal participation' (abstract, Europe PMC; author names from the record): worker bumble bees forage for themselves and developing brood, males forage only for themselves while mate-searching; more than 500 bees from nine colonies in a differential conditioning protocol with nutritional rewards; equivalent proportions of workers and males successfully completed the assessment, while a significantly lower proportion of males participated in the entire protocol; title states that males learn comparably to females; sex differences in participation must be accounted for",
+          "url": "https://doi.org/10.1016/j.beproc.2021.104528"
+        }
+      ],
+      "notes": "Area: natural science (insect cognition). S6 easy: same on one property, different on another, so the difference cannot come from the first. Workers are female, as the source states ('worker females'). Idea check: no bumble bee sex-difference or test-participation item in any skill; bumble bee hits concern other premises (colony life cycle in an official passage, learning, pollination, temperature). Reviewer: wording eased toward CB's easy-tier register (shorter sentences, plainer words), facts unchanged.",
+      "word_count": 84,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "eased toward CB's easy register (sentence split, plainer words); 'significantly smaller' dropped to 'smaller'"
+        ],
+        "status": "fixed"
+      }
+    }
+  ],
+  "done": true
+}

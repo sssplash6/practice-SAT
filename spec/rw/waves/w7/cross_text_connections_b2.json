@@ -1,0 +1,1032 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w7b2",
+  "domain": "Craft and Structure",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_framework_critique",
+        "name": "Respond: critique of the target's framework or standard"
+      },
+      {
+        "code": "S1_alt_explanation",
+        "name": "Respond: the behavior might be explained without the target's interpretation"
+      },
+      {
+        "code": "S2_joint_inference",
+        "name": "Agree: joint inference from two compatible studies"
+      },
+      {
+        "code": "S4_relate",
+        "name": "Relationship: function of each text"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      },
+      {
+        "code": "S3_difference",
+        "name": "Difference: how the two authors view an object, compared on one axis"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w7b2_01",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nMany reef fishes begin life as minuscule larvae that drift in open water for weeks before settling onto a reef. Because ocean currents can transport such larvae considerable distances, marine ecologists traditionally assumed that reef fish populations function as open systems: <u>the juveniles recruited to any particular reef, in this view, originate almost entirely in distant populations.</u>\n\nText 2\n\nTo evaluate this assumption, Geoffrey Jones and colleagues chemically marked the otoliths (ear bones) of more than ten million damselfish embryos at Lizard Island on Australia’s Great Barrier Reef. Of approximately 5,000 juveniles subsequently settling at that location, 15 carried the mark. Because only a small proportion of the island’s embryos had been marked, the researchers estimated that as many as 15 to 60 percent of the new recruits may have originated locally.",
+      "stem": "Based on the texts, how would Jones and colleagues (Text 2) most likely respond to the assumption presented in the underlined portion of Text 1?",
+      "options": [
+        "By agreeing that most juveniles reaching Lizard Island came from other reefs but adding that a few larvae were carried back by shifting currents",
+        "By arguing that the assumption likely underestimates how many young fish settle on the reef where they hatched, even if the exact share is uncertain",
+        "By claiming that damselfish larvae, unlike the larvae of most other reef fishes, almost never leave the reef where they hatched",
+        "By pointing out that since only 15 of the 5,000 juveniles carried the mark, locally hatched fish made up a very small share of the new arrivals"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 presents the assumption that the juveniles recruited to a reef “originate almost entirely in distant populations.” Jones and colleagues found that “as many as 15 to 60 percent of the new recruits may have originated locally,” so they would likely say the assumption underestimates how many fish return to their home reef. The wide range of the estimate means the exact share is uncertain, which the answer also reflects.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (invented mechanism)",
+          "why_wrong": "Text 2 never says how larvae got back to Lizard Island, and its estimate (“as many as 15 to 60 percent”) is offered to challenge, not to support, the idea that newcomers come mostly from elsewhere."
+        },
+        "C": {
+          "recipe": "D5 overstatement plus unaddressed comparison",
+          "why_wrong": "Text 2 does not compare damselfish with other reef fishes, and its estimate of up to 15 to 60 percent local juveniles does not show that larvae “almost never” leave."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "This reads the raw count of 15 marked fish without the step Text 2 adds: “only a small proportion of the island’s embryos had been marked,” so the true local share was estimated to be far larger."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 130,
+      "sources": [
+        {
+          "what": "Jones, Milicich, Emslie and Lunow 1999, Nature 402: 802-804: larvae assumed to disperse away so local populations are open; otoliths of over 10 million damselfish (Pomacentrus amboinensis) embryos marked at Lizard Island, GBR; 15 marked among 5,000 settling juveniles; with 0.5-2% of embryos marked, as many as 15-60% of juveniles may return to natal population",
+          "url": "https://www.nature.com/articles/45538"
+        }
+      ],
+      "notes": "Area: natural science (marine ecology). Refute by new data; the estimate's range (as many as 15 to 60 percent, from an assumed marking fraction) is kept so the key hedges. D is the trap for a reader who stops at the raw count.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Nature abstract (Jones et al. 1999) fetched: open-population assumption, >10 million embryos marked at Lizard Island, 15 marked of 5,000 settlers, as many as 15-60% may self-recruit; the pair reports the study fairly; the species is the Ambon damselfish of live inferences w3b1_09 (UV face patterns), unnamed here and a different concept, so kept"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w7b2_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nWhen a wild population shrinks to a few dozen animals, managers are sometimes tempted to bring in individuals from a related population to add genetic variety. Many conservation biologists have urged caution. Animals from elsewhere carry genes suited to other conditions, and <u>crossing them with the remaining natives may dilute the local adaptations that make the endangered population distinct, leaving its offspring less fit.</u>\n\nText 2\n\nWorries about mixing populations deserve careful study before any release, but they must be weighed against the cost of doing nothing. Florida’s remnant panthers showed signs of inbreeding depression when, in 1995, managers released eight female pumas from Texas into the population. A 2010 assessment led by Warren Johnson found that panther numbers had tripled, genetic diversity had doubled, and survival had improved, though habitat loss and some inbreeding remained concerns.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By conceding that introduced animals can sometimes dilute local adaptations but arguing that the pumas brought from Texas were already well suited to conditions in Florida",
+        "By rejecting the claim as unfounded, since the Florida case shows that animals brought in from other populations never reduce the fitness of a native population",
+        "By accepting that the claim is persuasive but recommending that managers release males as well as females in future efforts of this kind",
+        "By allowing that the outcome the claim describes should be studied but citing a case in which an introduction left the native population healthier"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 warns that crossing outside animals with natives “may dilute the local adaptations” of an endangered population. The author of Text 2 grants that such worries “deserve careful study before any release” but describes the Florida case, in which numbers “had tripled, genetic diversity had doubled, and survival had improved” after eight Texas pumas were released. So the author accepts the risk as worth studying while showing that an introduction can help.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (right concession, invented rebuttal)",
+          "why_wrong": "Text 2 says nothing about whether the Texas pumas were suited to Florida’s conditions; its point is the improvement in numbers, diversity, and survival."
+        },
+        "B": {
+          "recipe": "D2 wrong commitment (denial where the speaker concedes)",
+          "why_wrong": "Text 2 says the worries “deserve careful study,” so it does not dismiss the claim, and one case cannot show that introductions “never” reduce fitness."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 mentions that the released pumas were female but makes no recommendation about releasing males."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9"
+      ],
+      "word_count": 135,
+      "sources": [
+        {
+          "what": "Johnson et al. 2010, Science 329: 1641-1645: in 1995 managers translocated eight female pumas from Texas to Florida to reverse inbreeding depression; panther numbers increased threefold, heterozygosity doubled, survival and fitness improved; continued habitat loss and persistent inbreeding remain dilemmas",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20929847/"
+        }
+      ],
+      "notes": "Area: natural science (conservation genetics). Concede and rebut; Text 1 is an unattributed general view. The study's remaining problems (habitat loss, persistent inbreeding) are kept in Text 2.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "PubMed abstract (Johnson et al. 2010) fetched: 1995 release of eight Texas females, numbers tripled, heterozygosity doubled, survival improved, habitat loss and persistent inbreeding remain; fair"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w7b2_03",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nBefore writing Little Women (1868), Louisa May Alcott published dozens of melodramatic thrillers in popular weeklies, usually anonymously or under the pseudonym A. M. Barnard. These stories were lucrative, and Alcott consistently withheld her own name from them. Preoccupied with disguise, revenge, and psychological manipulation, they seem remote from the domestic novels on which her reputation rests and are best regarded as a profitable sideline rather than as part of her serious literary achievement.\n\nText 2\n\nAdmittedly, stories such as Behind a Mask (1866) were written for magazine income. Yet their heroines are recognizably Alcott’s. Jean Muir, an actress who impersonates a demure governess and maneuvers her way into a wealthy family’s fortune, shares the restless determination of Jo March in Little Women. The thrillers dramatize, in sensational form, a preoccupation that pervades Alcott’s best-known fiction: how a woman with limited options might achieve some control over her own circumstances.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the conclusion about Alcott’s thrillers presented in Text 1?",
+      "options": [
+        "By granting that the thrillers were produced largely for income while disputing that they stand apart from the concerns of Alcott’s major fiction",
+        "By agreeing that the thrillers differ in subject matter from Alcott’s major fiction but arguing that they are more skillfully written than Little Women",
+        "By acknowledging that Alcott concealed her authorship of the thrillers but insisting that her publishers, not Alcott herself, required her to do so",
+        "By disputing that the thrillers were written for money and claiming that Alcott valued them more highly than the novels that made her famous"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 concludes that the thrillers are “best regarded as a profitable sideline rather than as part of her serious literary achievement.” The author of Text 2 agrees that they “were written for magazine income” but argues that they dramatize “a preoccupation that pervades Alcott’s best-known fiction,” comparing Jean Muir with Jo March. So the author grants the financial motive while rejecting the idea that the thrillers are separate from Alcott’s major work.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (invented judgment of quality)",
+          "why_wrong": "Text 2 compares the thrillers’ heroines and themes with Alcott’s other fiction; it never ranks the quality of their writing above Little Women."
+        },
+        "C": {
+          "recipe": "D7 half right (invented reason for the pseudonym)",
+          "why_wrong": "Text 1 says Alcott “consistently withheld her own name from them,” and Text 2 does not discuss who wanted the pseudonym at all."
+        },
+        "D": {
+          "recipe": "D2 wrong commitment (denial where the speaker concedes)",
+          "why_wrong": "Text 2 concedes that the stories “were written for magazine income,” and it says nothing about how Alcott ranked them against her novels."
+        }
+      },
+      "models": [
+        "3.9"
+      ],
+      "word_count": 148,
+      "sources": [
+        {
+          "what": "Behind a Mask, or A Woman's Power (1866), published as A. M. Barnard in The Flag of Our Union; Jean Muir, a deceitful governess and actress, wins the Coventry family's fortune; critic Christine Doyle Francis links Jean's activeness and determination to Jo in Little Women; Madeleine Stern's 1975 republication prompted reconsideration of Alcott's career. Main Alcott article: thrillers usually published anonymously or as A. M. Barnard; important to her income because they paid well",
+          "url": "https://en.wikipedia.org/wiki/Behind_a_Mask"
+        }
+      ],
+      "notes": "Area: literature (criticism). Concede and rebut on an author's minor genre; architecture differs from 3.9 (Text 1 is about money and pseudonym, Text 2 builds the link through one heroine). Both texts are in the authors' own voices.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wikipedia Behind a Mask and Louisa May Alcott pages fetched: A. M. Barnard thrillers, Jean Muir an actress posing as a governess who wins the Coventry fortune, critic links Jean to Jo; both texts are the authors' own judgments"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w7b2_04",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nAccurate rainfall measurements are essential for forecasting floods and managing water resources, but <u>in many regions the instruments that provide such measurements are too sparsely distributed to capture how precipitation varies across a landscape.</u> A rain gauge registers only what falls at a single point, and weather radar, which can monitor extensive areas, is expensive to construct and maintain, leaving substantial portions of the world with few reliable observations.\n\nText 2\n\nCellular telephone networks, which now extend across much of the world, transmit signals between towers along microwave links, and rainfall attenuates those signals as they travel. Network operators routinely record the strength of the signal received at each tower. Engineer Hagit Messer and colleagues demonstrated that these records, already collected in the course of operating a network, could be converted into rainfall estimates that proved reliable when compared with radar and rain gauge measurements.",
+      "stem": "Based on the texts, how would Messer and colleagues (Text 2) most likely respond to the underlined portion of Text 1?",
+      "options": [
+        "They would argue that rain gauges are more accurate than weather radar and should be installed wherever cellular towers already stand.",
+        "They would contend that weather radar could become affordable if it were operated by the companies that run cellular networks.",
+        "They would suggest that equipment already present across much of the world could provide rainfall data where dedicated instruments are lacking.",
+        "They would claim that because rain weakens microwave signals, cellular networks are unreliable in regions where heavy rainfall is common."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 states that in many regions the instruments for measuring rain “are too sparsely distributed to capture how precipitation varies across a landscape.” Messer and colleagues showed that signal records from cellular networks, “which now extend across much of the world,” records “already collected in the course of operating a network,” can yield reliable rainfall estimates. They would therefore suggest that this existing equipment can fill the gaps left by gauges and radar.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 uses gauges and radar only as a check on the network estimates; it never ranks gauges above radar or calls for new gauges at towers."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2’s method uses the signals the networks already carry, not radar, so it says nothing about having network companies run radar systems."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (side effect taken as the point)",
+          "why_wrong": "Text 2 treats the weakening of signals by rain as a source of rainfall data, not as a flaw that makes cellular networks unreliable."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7"
+      ],
+      "word_count": 143,
+      "sources": [
+        {
+          "what": "Messer, Zinevich and Alpert 2006, Science 312: 713: weather causes propagation impairments on radio links; the global spread of wireless networks; received signal level measurements made in a cellular network provide reliable measurements of surface rainfall, compared with radar and rain gauges, without additional cost",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16675693/"
+        }
+      ],
+      "notes": "Area: social science and technology (environmental monitoring). Solution mapping as in 3.6 and 3.7; the key names the general fix (existing equipment) rather than repeating microwave links.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "PubMed abstract (Messer et al. 2006) fetched: received signal level in a cellular network gives reliable rainfall measurements, compared with radar and rain gauges, without additional cost; fair"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.hard.w7b2_05",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn the early nineteenth century, Danish archaeologist Christian Jürgensen Thomsen classified the artifacts in Copenhagen’s Museum of Northern Antiquities into three successive periods according to the materials of their tools and weapons: a Stone Age, a Bronze Age, and an Iron Age. The scheme imposed chronological order on European prehistory, and it was subsequently applied far beyond Europe, as archaeologists searched elsewhere for the same progression from stone to bronze to iron.\n\nText 2\n\nArchaeologists investigating sub-Saharan Africa have found the three-age scheme a misleading guide to the region’s past. Throughout most of the region, copper metallurgy did not precede iron working; ironworking technology generally appeared without any intermediate stage of copper or bronze. Archaeologist Graham Connah has argued that attempts to impose the European model on African archaeology have produced “little more than confusion.”",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the use of Thomsen’s scheme described in Text 1?",
+      "options": [
+        "By questioning the assumption that the order in which materials came into use in European prehistory reflects a pattern that holds across regions",
+        "By conceding that bronze objects were widely used in sub-Saharan Africa but arguing that they mattered less there than tools made of iron or stone",
+        "By rejecting the scheme even as a guide to European prehistory, since it was devised before archaeologists could date artifacts precisely",
+        "By suggesting that Thomsen’s categories should be revised to place iron working before stone toolmaking in the African sequence"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 explains that Thomsen’s scheme was “applied far beyond Europe, as archaeologists searched elsewhere for the same progression from stone to bronze to iron.” The author of Text 2 reports that in most of sub-Saharan Africa “ironworking technology generally appeared without any intermediate stage of copper or bronze” and quotes Connah on the “confusion” the European model has caused. The author would therefore question the idea that Europe’s sequence is a pattern every region follows.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 says that “copper metallurgy did not precede iron working” in most of the region; it does not grant that bronze was widely used there."
+        },
+        "C": {
+          "recipe": "D8 wrong target",
+          "why_wrong": "Text 2 criticizes the scheme’s use in Africa, not its value for Europe, and it says nothing about dating methods; Text 1 even credits the scheme with imposing “chronological order on European prehistory.”"
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says iron appeared without a bronze stage before it, not that iron came before stone; nor does it propose a revised sequence of Thomsen’s categories."
+        }
+      },
+      "models": [
+        "3.14",
+        "1.7"
+      ],
+      "word_count": 133,
+      "sources": [
+        {
+          "what": "Three-age system: originates with Danish archaeologist Christian Jurgensen Thomsen's studies of artifacts in the Museum of Northern Antiquities, Copenhagen; later applied to the Americas, Australasia and Africa and criticized as Eurocentric; Graham Connah: attempts to apply the model to African archaeology have produced little more than confusion. Iron metallurgy in Africa: the three-age system is ill-suited to sub-Saharan Africa, where copper metallurgy generally does not precede iron working",
+          "url": "https://en.wikipedia.org/wiki/Three-age_system"
+        }
+      ],
+      "notes": "Area: history (archaeology). Framework critique as in 3.14: the key names the assumption (one sequence for all regions) at one step of abstraction above the passage. Connah's words are quoted exactly as given on the page.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wikipedia Three-age system and Iron metallurgy in Africa fetched: Thomsen, Museum of Northern Antiquities, later applied beyond Europe; copper metallurgy generally does not precede iron working in sub-Saharan Africa; Connah's 'little more than confusion' quoted exactly"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_alt_explanation.hard.w7b2_06",
+      "template": "S1_alt_explanation",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 1938, Wilhelm König, then director of the Iraq Museum in Baghdad, described a clay jar, roughly 15 centimeters tall, that had been excavated near the city two years earlier. Inside the jar was a copper cylinder held in place by asphalt, and inside the cylinder was a corroded iron rod. Because this arrangement resembles a simple galvanic cell, König proposed that the jar was a kind of battery, perhaps used to plate objects with gold.\n\nText 2\n\nThe jar’s parts could, in principle, produce a weak current, which makes the battery hypothesis appealing. However, no ancient object from the region has been shown to have been electroplated. Moreover, comparable jars from nearby Seleucia held bronze cylinders containing remains of papyrus. The jar may simply have been a container for a blessing or incantation written on papyrus or another perishable material.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to König’s interpretation of the jar described in Text 1?",
+      "options": [
+        "It is probably correct, since the jars found at Seleucia indicate that devices producing an electric current were common in that region.",
+        "It is plausible, but it overlooks the possibility that the current was used to plate objects with copper rather than with gold.",
+        "It may be right about how the jar was used, but it places the jar’s manufacture in a period earlier than the evidence allows.",
+        "It may be unnecessary, since the jar can be explained by a purpose that did not involve electricity at all."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "König proposed that the jar “was a kind of battery.” The author of Text 2 notes that “no ancient object from the region has been shown to have been electroplated” and that comparable jars from Seleucia held “remains of papyrus,” so the jar “may simply have been a container for a blessing or incantation.” The author therefore suggests that the jar can be explained without König’s electrical interpretation.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 uses the Seleucia jars as evidence for a nonelectrical use; jars holding “remains of papyrus” do not suggest that batteries were common."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The copper in Text 1 is the cylinder inside the jar, not a plating metal, and Text 2 doubts that any plating took place, since “no ancient object from the region has been shown to have been electroplated.”"
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 1 says only when the jar was excavated and described, and neither text questions when it was made, so Text 2 offers no objection to its dating."
+        }
+      },
+      "models": [
+        "3.12"
+      ],
+      "word_count": 139,
+      "sources": [
+        {
+          "what": "Eggert, G. 1996, The Enigmatic 'Battery of Baghdad', Skeptical Inquirer 20(3): 31-34 (Eggert, a conservation chemist, Rheinisches Landesmuseum Bonn): Wilhelm Konig, in the thirties director of the Iraq Museum in Baghdad; object unearthed 1936 at Khuyut Rabbou'a near Baghdad; Konig's description: clay vase about 15 cm high, copper cylinder held by asphalt, completely oxidized iron rod; Konig (1938) conjectured a galvanic element or battery and argued from a gold-plating process of Baghdad silversmiths; Konig noted parallel finds from Seleucia, bronze cylinders with papyrus relics inside; one can get some current some of the time; archaeometry could not prove any ancient Near Eastern object to be electrogilded; containers for blessings or incantations written on organic material more probable",
+          "url": "https://cdn.centerforinquiry.org/wp-content/uploads/sites/29/1996/05/22165042/p31.pdf"
+        }
+      ],
+      "notes": "Area: history (archaeology). Alternative explanation as in 3.12: Text 2 is the author's general caution, hedged (may), and does not claim the jar's own contents were papyrus. Rebuilt in review on Eggert 1996 (the earlier source was a Wikipedia page flagged for fringe theories): König is director of the Iraq Museum as Eggert says, the plating hypothesis is gold plating in general (Eggert does not say silver), the Seleucia jars hold bronze cylinders with papyrus remains, and the alternative is a container for blessings or incantations on perishable material.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "rebuilt Text 1 and Text 2 on Eggert 1996 (Skeptical Inquirer, by a museum conservation chemist) in place of the fringe-flagged Wikipedia page: König 'then director of the Iraq Museum', excavated 'two years earlier' (1936), plating 'objects with gold' (not 'silver objects'), 'no ancient object from the region has been shown to have been electroplated', Seleucia jars held 'bronze cylinders containing remains of papyrus', container 'for a blessing or incantation'; explanation, A/B/C why_wrong, sources and notes updated"
+        ],
+        "status": "fixed",
+        "note": "Eggert 1996 PDF fetched and read; every clause of both texts now on that page"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_joint_inference.hard.w7b2_07",
+      "template": "S2_joint_inference",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nCapsaicin, the compound that gives chili peppers their heat, causes a burning sensation by activating a pain-sensing receptor called TRPV1. In 2002, Sven-Eric Jordt and David Julius compared versions of this receptor from different animals. The rat version responded strongly to capsaicin, whereas the chicken version was insensitive to it, even though, like the rat’s, it was activated by heat. The researchers then identified the region of the receptor responsible for the difference.\n\nText 2\n\nWild chilies depend on animals to carry their seeds away from the parent plant, but not every animal that eats the fruit is helpful. Field studies of wild chilies, including work by ecologists Joshua Tewksbury and Gary Nabhan, indicate that birds disperse chili seeds in viable condition, so the seeds can still germinate after being eaten. Rodents, by contrast, are seed predators: they destroy the chili seeds they consume.",
+      "stem": "Based on the texts, if Jordt and Julius (Text 1) and Tewksbury and Nabhan (Text 2) were aware of the findings of both studies, they would most likely agree with which statement?",
+      "options": [
+        "Birds that eat wild chilies probably feel the burning sensation that capsaicin causes but tolerate it because chili fruits make up an important part of their diet.",
+        "The capsaicin in wild chilies probably deters the kinds of animals that destroy the seeds while having little effect on the kinds of animals that disperse them.",
+        "Wild chili plants that produce more capsaicin probably produce seeds that are more likely to germinate after passing through a bird’s digestive tract.",
+        "The ability of TRPV1 to detect heat probably arose in birds only after the receptor had already acquired that ability in mammals."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports that the rat version of TRPV1 “responded strongly to capsaicin,” whereas the chicken version “was insensitive to it.” Text 2 reports that “birds disperse chili seeds in viable condition,” while rodents “destroy the chili seeds they consume.” Together, these findings suggest that capsaicin discourages rodents such as rats, which destroy the seeds, but not birds, which disperse them. Neither text alone supports that conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 contradicted by one text",
+          "why_wrong": "Text 1 says the chicken version of the receptor “was insensitive to” capsaicin, so the texts give no reason to think birds feel the burn and merely tolerate it."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text compares chili plants with different amounts of capsaicin or links capsaicin levels to germination."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says both versions of the receptor are “activated by heat” but says nothing about which animal group acquired that ability first."
+        }
+      },
+      "models": [
+        "3.4"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "Jordt and Julius 2002, Cell 108: 421-430: identified a domain of the rat vanilloid receptor (TRPV1) that confers capsaicin sensitivity on the normally insensitive chicken ortholog; like the mammalian receptor, the chicken receptor is activated by heat",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11853675/"
+        },
+        {
+          "what": "Tewksbury and Nabhan 2001, Nature 412: 403-404, Directed deterrence by capsaicin in chillies (abstract): capsaicin selectively discourages vertebrate predators without deterring more effective seed dispersers",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11473305/"
+        },
+        {
+          "what": "Levey, Tewksbury, Cipollini and Carlo 2006, Oecologia 150: 61-68 (abstract): previous work suggests seed-dispersing birds but not seed-destroying rodents consume chili fruits; fruit removal by birds, mostly species known to disperse chili seeds in viable condition",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16896774/"
+        }
+      ],
+      "notes": "Area: natural science (sensory physiology and seed ecology). Joint inference as in 3.4: Text 1 alone gives the receptor difference, Text 2 alone gives the seed fates; the key (directed deterrence) needs both. The key hedges from rat and chicken to kinds of animals. Narrowed in review: the earlier Text 2 (seeds pass birds intact, mammals crush them with molars) rested on Wikipedia; it now says only what the Tewksbury and Nabhan and Levey et al. abstracts state (birds disperse seeds in viable condition, rodents are seed destroyers), and rodents in Text 2 now pair with the rat in Text 1.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Text 2 narrowed to the fetched abstracts: 'birds disperse chili seeds in viable condition' and 'Rodents ... destroy the chili seeds they consume' replace the Wikipedia-only premise (seeds pass birds intact; mammals crush seeds with molars); sources now Jordt and Julius 2002, Tewksbury and Nabhan 2001 and Levey et al. 2006 (PubMed); explanation updated"
+        ],
+        "status": "fixed",
+        "note": "Tewksbury and Nabhan 2001 has no fuller abstract than one sentence (capsaicin selectively discourages vertebrate predators without deterring more effective seed dispersers); Levey, Tewksbury et al. 2006 abstract states seed-dispersing birds and seed-destroying rodents; capsaicin and TRPV1 also open live central_ideas_and_details w3b1_11 (tree shrew), a different finding, so kept"
+      }
+    },
+    {
+      "id": "cross_text_connections.S4_relate.hard.w7b2_08",
+      "template": "S4_relate",
+      "subtype": "Relationship",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nAssociative learning, in which an animal links a cue to a consequence and changes its behavior as a result, had long been firmly demonstrated only in animals such as vertebrates, insects, and mollusks. These animals all belong to one branch of the animal tree, and most have a centralized brain. Many researchers therefore regarded this kind of learning as a capacity that depends on complex, centralized neural circuits.\n\nText 2\n\nThe box jellyfish Tripedalia cystophora navigates among the mangrove roots where it feeds by means of four sensory structures called rhopalia, which carry its eyes; it has no centralized brain. In a 2023 study, Jan Bielecki and colleagues found that these jellyfish, after repeatedly bumping into obstacles, learned to avoid them, combining what they saw with the feel of each collision. The learning took place in the nervous system of the rhopalia.",
+      "stem": "Which choice best describes how Text 1 and Text 2 relate to each other?",
+      "options": [
+        "Text 1 describes a long-standing debate over whether a centralized brain is needed for learning, whereas Text 2 explains why jellyfish cannot be used to settle that debate.",
+        "Text 1 presents evidence that associative learning is limited to animals that have eyes, whereas Text 2 offers an example that is consistent with that evidence.",
+        "Text 1 explains the basis for a widely held view about what associative learning requires, whereas Text 2 reports a finding that calls that view into question.",
+        "Text 1 argues that associative learning evolved several times in different groups of animals, whereas Text 2 suggests that it evolved only once."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 explains why researchers “regarded this kind of learning as a capacity that depends on complex, centralized neural circuits”: it had been demonstrated only in animals that “all have a centralized brain.” Text 2 reports that box jellyfish, which have “no centralized brain,” learned to avoid obstacles. Text 2 therefore presents a finding that challenges the view described in Text 1.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (invented function for Text 2)",
+          "why_wrong": "Text 1 describes a single prevailing view, not a debate, and Text 2 uses jellyfish to test that view rather than explaining why they cannot."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 links associative learning to a centralized brain, not to having eyes, and Text 2’s jellyfish lack such a brain, so they do not fit the view Text 1 describes."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses how many times associative learning evolved."
+        }
+      },
+      "models": [
+        "3.11"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Bielecki, Dam Nielsen, Nachman and Garm 2023, Current Biology 33: 4150: associative learning had never been unequivocally shown outside bilaterians such as vertebrates, arthropods or mollusks; box jellyfish Tripedalia cystophora showed operant conditioning in its obstacle avoidance behavior among mangrove prop roots; the rhopalial nervous system is the learning center; combines visual and mechanical stimuli; it lacks a conventional centralized brain, challenging the notion that associative learning requires complex neuronal circuitry",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37741280/"
+        }
+      ],
+      "notes": "Area: natural science (animal behavior). Relate stem; unlike 3.11 the relation is view versus challenging finding. Four rhopalia is standard cubozoan anatomy.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Text 1: 'all have a centralized brain' softened to 'most have a centralized brain' (not every mollusk has one)"
+        ],
+        "status": "fixed",
+        "note": "PubMed abstract (Bielecki et al. 2023) fetched: associative learning never unequivocally shown outside bilaterians; obstacle avoidance among mangrove roots; rhopalial nervous system is the learning center; combines visual and mechanical stimuli; no centralized brain; same species as live boundaries.S3_comma_pair.medium.w1b4_15 (its 24 eyes), a different concept, so kept"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w7b2_09",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nIn mammals, whether an embryo develops as male or female is ordinarily determined by a single gene, SRY, located on the Y chromosome. When present, SRY activates another gene, SOX9, which initiates the formation of testes. <u>Because this mechanism is conserved across virtually all mammalian species, SRY is frequently characterized as the master switch without which a mammal cannot develop as male.</u>\n\nText 2\n\nIn the Amami spiny rat, a rodent endemic to Japan, both males and females possess a single X chromosome and no Y chromosome, so males lack SRY entirely. In 2022, a research team in Japan reported that males of this species instead carry a duplicated segment of DNA that enhances the activity of SOX9. This duplication, the researchers propose, has assumed the function that SRY performs in other mammals.",
+      "stem": "Based on the texts, what would the researchers in Text 2 most likely say about the underlined claim in Text 1?",
+      "options": [
+        "It does not hold for every mammal, since at least one species produces males even though it lacks the SRY gene.",
+        "It is largely accurate, since SOX9 plays no part in the development of male Amami spiny rats.",
+        "It will soon be outdated, since most mammal species are likely to lose their Y chromosomes before long.",
+        "It overlooks the fact that in the Amami spiny rat, it is the females rather than the males that carry the SRY gene."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 claims that SRY is the “master switch without which a mammal cannot develop as male.” The researchers in Text 2 found that Amami spiny rat males “lack SRY entirely” yet still develop as males, apparently because a duplicated segment of DNA enhances SOX9. They would therefore say that the claim does not hold for every mammal.",
+      "distractors": {
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the duplication “enhances the activity of SOX9,” so SOX9 does take part in male development in this species."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text predicts that most mammals will lose the Y chromosome."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says both sexes lack a Y chromosome, so neither carries SRY; females do not carry it either."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.4"
+      ],
+      "word_count": 131,
+      "sources": [
+        {
+          "what": "Terao et al. 2022, PNAS 119: e2211574119: mammalian sex determined by SRY on the Y chromosome; in the Amami spiny rat (Tokudaia osimensis) males and females have a single X (XO/XO) and the Y chromosome and Sry are completely lost; males carry a male-specific duplication of an enhancer of Sox9; proposed to substitute for Sry function",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36442104/"
+        }
+      ],
+      "notes": "Area: natural science (genetics). Counterexample to a 'cannot without' claim; It-statement shell as in 2.10. The passage says the researchers propose the mechanism, as the paper does.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "PNAS abstract (Terao et al. 2022) fetched via PubMed: XO males and females, Y and Sry lost, male-specific Sox9 enhancer duplication proposed to substitute for Sry; fair"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w7b2_10",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nA goal of 10,000 steps a day is widely promoted, and the figure has become so familiar that many people regard it as a minimum requirement. According to this common view, walking 10,000 steps daily is necessary for good health, and individuals who fall well short of that number gain comparatively little from the walking they do.\n\nText 2\n\nTo investigate the relationship between walking and health, epidemiologist I-Min Lee and colleagues had nearly 17,000 women, whose average age was 72, wear accelerometers, devices that recorded their steps, for a week. Over the subsequent four years or so, women who averaged approximately 4,400 steps a day had significantly lower death rates than those who averaged approximately 2,700. Death rates continued declining as step counts increased, but only up to about 7,500 steps a day; beyond that point, they leveled off.",
+      "stem": "Based on the texts, how would Lee and colleagues (Text 2) most likely respond to the view described in Text 1?",
+      "options": [
+        "By arguing that the speed at which people walk matters more for their health than the number of steps they take",
+        "By claiming that women who walked more than 7,500 steps a day gained no health benefit from walking",
+        "By agreeing that walking brings little benefit to people who take far fewer than 10,000 steps a day",
+        "By suggesting that walking may be associated with lower death rates well before a person reaches the popular goal"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes the view that 10,000 steps a day “is necessary for good health” and that individuals who fall well short of it “gain comparatively little.” Lee and colleagues found that women who averaged “approximately 4,400 steps a day had significantly lower death rates than those who averaged approximately 2,700,” and that the decline leveled off at “about 7,500 steps a day.” They would likely respond that walking is linked to lower death rates at step counts well below 10,000.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 reports only how many steps the women took; it says nothing about how fast they walked."
+        },
+        "B": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 says death rates “leveled off” beyond about 7,500 steps, not that those women gained nothing; they still had lower death rates than women who walked much less."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "This is the view in Text 1. Lee and colleagues found lower death rates among women averaging about 4,400 steps, far fewer than 10,000."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Lee, Shiroma, Kamada, Bassett, Matthews and Buring 2019, JAMA Internal Medicine 179(8): 1105-1112, Association of Step Volume and Intensity With All-Cause Mortality in Older Women (abstract): a goal of 10 000 steps/d is commonly believed by the public to be necessary for health but has limited scientific basis; 16 741 women of the Women's Health Study, mean age 72.0, wore an accelerometer for 7 days between 2011 and 2015; mean follow-up 4.3 years, 504 deaths; about 4400 steps/d significantly related to lower mortality than about 2700 steps/d; mortality rates progressively decreased before leveling at approximately 7500 steps/d; Lee: Department of Epidemiology, Harvard T.H. Chan School of Public Health",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31141585/"
+        }
+      ],
+      "notes": "Area: natural science (public health). Limit degree: benefits appear well below the popular goal and level off near 7,500 steps; the key hedges (may be associated), since the study is observational. Medium distractors one each of D1, D5 and D2, as the report gives for medium. Replaced in review: the Reich et al. 2006 CO2 and nitrogen subject cloned the live item cross_text_connections.S1_limit_degree.medium.w5b2_09 (CO2 fertilization smaller than models assume, same template and tier).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "replaced the subject: Reich et al. 2006 (CO2 fertilization limited by nitrogen) cloned the live item cross_text_connections.S1_limit_degree.medium.w5b2_09 (CO2 fertilization smaller than crop models assume, same template and tier); new pair on the 10,000-steps belief and Lee et al. 2019 (JAMA Intern Med, mortality leveling near 7,500 steps), new options, explanation and distractors (D1, D5, D2 as the report gives for medium); grepped and claimed, old claim withdrawn in claims.txt; register tuned so the medium tier meets CB's long-word share"
+        ],
+        "status": "fixed",
+        "note": "PubMed abstract (Lee et al. 2019) fetched: 10,000 steps commonly believed necessary with limited basis, 16,741 women aged 72 on average, 7-day accelerometer, mean follow-up 4.3 years, ~4,400 vs ~2,700 steps lower mortality, leveling near 7,500; blind_answer is for the original Reich item; the replacement was solved blind afterwards and also gives D"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w7b2_11",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nTrees remove pollutants from the air: fine particles settle on their leaves, and gases such as ozone are absorbed through the tiny pores in leaf surfaces. Citing these processes, many city governments promote tree planting as a way to clean the air residents breathe, and some advocates describe urban forests as natural filters capable of transforming a city’s air quality.\n\nText 2\n\nUsing computer simulations based on local environmental data, David Nowak and colleagues estimated that trees and forests in the contiguous United States removed 17.4 million metric tons of air pollution in 2010. The associated health benefits were considerable, including more than 850 avoided deaths and 670,000 avoided cases of acute respiratory symptoms. Yet this removal corresponded to an average improvement in air quality of less than one percent.",
+      "stem": "Based on the texts, how would Nowak and colleagues (Text 2) most likely respond to the description of urban forests in Text 1?",
+      "options": [
+        "By rejecting the idea that trees remove a meaningful amount of pollution, since the improvement they estimated was too small to affect human health",
+        "By suggesting that although trees remove pollutants in ways that benefit health, their effect on overall air quality is fairly small",
+        "By pointing out that trees in rural areas absorb more ozone than trees in cities do because rural air contains more ozone",
+        "By arguing that cities should rely on computer simulations rather than direct measurements when deciding where to plant trees"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports that some advocates see urban forests as “capable of transforming a city’s air quality.” Nowak and colleagues found real benefits, “more than 850 avoided deaths,” but also that pollution removal “corresponded to an average improvement in air quality of less than one percent.” They would likely say that trees help but that their effect on overall air quality is modest, far from transforming.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement contradicted by the text",
+          "why_wrong": "Text 2 reports “considerable” health benefits, including more than 850 avoided deaths, so the researchers would not say the removal is too small to affect health."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 does not compare rural and urban trees or say where ozone is more concentrated."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions that the estimates came from simulations, but it does not advise cities on how to choose planting sites."
+        }
+      },
+      "models": [
+        "2.8",
+        "1.10"
+      ],
+      "word_count": 128,
+      "sources": [
+        {
+          "what": "Nowak, Hirabayashi, Bodine and Greenfield 2014, Environmental Pollution 193: 119-129: trees remove pollution by particle interception and gas uptake through stomata; computer simulations with local environmental data; trees and forests in the conterminous US removed 17.4 million t of air pollution in 2010; health impacts included more than 850 avoided deaths and 670,000 avoided incidences of acute respiratory symptoms; average air quality improvement of less than one percent",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25016465/"
+        }
+      ],
+      "notes": "Area: natural science (environmental science). Limit degree with the study's health benefits kept, so A (denial) is ruled out by a result that favors trees. Text 1's advocates are unnamed.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "PubMed abstract (Nowak et al. 2014) fetched: simulations with local data, 17.4 million t removed in 2010, more than 850 avoided deaths and 670,000 acute respiratory cases, under 1% air quality improvement; fair"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w7b2_12",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nWhen a new community is settled by people from many regions, the dialects they bring come into contact. Sociolinguists who study such communities describe a characteristic pattern: adult settlers largely retain their original ways of speaking, but their children, who interact mainly with one another, sort through the competing features and gradually converge on a shared local variety. The process can require more than one generation to complete.\n\nText 2\n\nMilton Keynes, an English town designated for development in 1967, drew residents from across Britain. Linguists Paul Kerswill and Ann Williams recorded 48 children born in the town, aged 4, 8, and 12, along with each child’s main caregiver and several elderly residents born in the area. Analyzing ten features of pronunciation, they found that the children’s speech had converged substantially, though not completely, and showed little continuity with the area’s older local speech.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely respond to the findings described in Text 2?",
+      "options": [
+        "By arguing that the children should have adopted the speech of the elderly residents who had grown up in the area before the town was built",
+        "By claiming that the findings show that the process described in Text 1 usually reaches completion within a single generation",
+        "By treating them as an example of the typical pattern, since the children were moving toward a shared variety that was not yet fully formed",
+        "By suggesting that in new communities, adults rather than children are the speakers most likely to abandon their original dialects"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes a pattern in which children in a new community “gradually converge on a shared local variety,” a process that “can require more than one generation to complete.” Kerswill and Williams found that the Milton Keynes children’s speech “had converged substantially, though not completely.” The author of Text 1 would therefore see the findings as an example of that pattern still in progress.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 1’s pattern has children forming a new variety from the mix of features, not adopting older local speech, and Text 2 found “little continuity” with that speech."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The children’s speech had converged “though not completely,” which fits Text 1’s point that the process can take more than one generation."
+        },
+        "D": {
+          "recipe": "D2 reverse of the frame",
+          "why_wrong": "Text 1 says the adult settlers “largely retain their original ways of speaking”; it is the children who form a new variety."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.2",
+        "1.11"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "Kerswill and Williams 2000, Language in Society 29(1): 65-115: koineization in the New Town of Milton Keynes, designated 1967; recordings of 48 Milton Keynes-born children aged 4, 8 and 12, each child's principal caregiver, and several elderly locally born residents; ten phonetic variables show substantial but not complete focusing in the child generation; lack of linguistic continuity demonstrated",
+          "url": "https://eprints.whiterose.ac.uk/id/eprint/75325/"
+        }
+      ],
+      "notes": "Area: social science (sociolinguistics). Text 1 speaks about Text 2's case (the 2.6 and 2.2 direction). Text 1 states the general new-dialect pattern without naming a scholar.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "White Rose eprint abstract (Kerswill and Williams 2000) fetched: Milton Keynes designated 1967, 48 children aged 4, 8, 12, caregivers and elderly locals, ten phonetic variables, substantial but not complete focusing, lack of continuity; fair"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w7b2_13",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "passage": "Text 1\n\nThe Nebra sky disc, a bronze disc inlaid with gold symbols representing the Sun or Moon, a crescent, and stars, was illegally excavated by treasure hunters in Germany in 1999. According to the finders, it lay alongside bronze swords and axes. Because those weapons date to approximately 1600 BCE, and subsequent excavation at the reported location corroborated the finders’ account, most archaeologists regard the disc as an Early Bronze Age artifact.\n\nText 2\n\nIn 2020, archaeologists Rupert Gebhard and Rüdiger Krause disputed that chronology. Reexamining the documentation of the find, they concluded that the excavated location was probably not where the disc had been unearthed and that there was no convincing evidence that the weapons had been deposited with it. The disc must therefore be evaluated independently, they argued, and its imagery corresponds more closely to the iconography of the Iron Age, a millennium later.",
+      "stem": "Based on the texts, most archaeologists (Text 1) and Gebhard and Krause (Text 2) would most likely agree with which statement about the Nebra sky disc?",
+      "options": [
+        "Whether the disc was buried together with the swords and axes matters for judging how old the disc is.",
+        "The disc was most likely made at around the same time as the swords and axes that were reportedly found with it.",
+        "The finders’ account of where they dug up the disc was confirmed by later excavation at the site.",
+        "The gold symbols on the disc were probably added several centuries after the disc itself was made."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Most archaeologists date the disc to the Early Bronze Age because the swords and axes reportedly found with it “date to approximately 1600 BCE.” Gebhard and Krause reject that date because they found “no convincing evidence that the weapons had been deposited with it,” so the disc “must therefore be evaluated independently.” Both sides thus treat the disc’s link to the other objects as important for dating it.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This is the view of most archaeologists in Text 1; Gebhard and Krause place the disc about a millennium after the Bronze Age objects."
+        },
+        "C": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Text 1 says excavation “corroborated the finders’ account,” but Gebhard and Krause concluded that the excavated location “was probably not where the disc had been unearthed.”"
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses when the gold symbols were added to the disc."
+        }
+      },
+      "models": [
+        "2.1",
+        "1.5"
+      ],
+      "word_count": 143,
+      "sources": [
+        {
+          "what": "Nebra sky disc: bronze disc with gold symbols interpreted as Sun or full Moon, crescent and stars; found 1999 by treasure hunters operating illegally with a metal detector, with two bronze swords, axes, a chisel and armbands; dated c. 1800-1600 BC (radiocarbon of birch bark from a sword hilt 1600-1560 BC); excavation at the site supported the looters' claims",
+          "url": "https://en.wikipedia.org/wiki/Nebra_sky_disc"
+        },
+        {
+          "what": "Goethe University Frankfurt press release on Gebhard and Krause 2020 (Archaologische Informationen): the excavated site is with high probability not the looters' find site; no convincing evidence that the swords, axes and bracelets form an ensemble; the disc must be evaluated as an individual find; stylistically closer to the Iron Age, about 1,000 years younger",
+          "url": "https://www.uni-frankfurt.de/91718893/New_dating_of_Nebra_sky_disk"
+        },
+        {
+          "what": "Deutsche Gesellschaft fur Ur- und Fruhgeschichte (publisher of Archaologische Informationen) page on Gebhard and Krause 2020, Kritische Anmerkungen zum Fundkomplex der sog. Himmelsscheibe von Nebra, Arch. Inf. 43: 325-346: the disc probably dates not to the Early Bronze Age but to the Iron Age, about 1,000 years younger; it cannot belong with the other finds that seemed to date it; dated from its motifs; with Pernicka et al. 2020 reply (Archaeologia Austriaca 104)",
+          "url": "https://dguf.de/himmelsscheibe.html"
+        }
+      ],
+      "notes": "Area: arts and history (archaeology of an artwork). Shared premise under a dating dispute (the 3.1 hidden-assumption idea at medium difficulty): both sides make the date hinge on the find association. Text 1 states the majority view without naming Pernicka.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "added the DGUF page (the society that publishes Archäologische Informationen) on Gebhard and Krause 2020 beside the Goethe University release; the paper itself sits behind a bot check, and every clause of Text 2 is on both pages"
+        ],
+        "status": "fixed",
+        "note": "Nebra sky disc Wikipedia page fetched for Text 1 (1999 illegal find with swords and axes, sword dated 1600-1560 BC, excavation supported the looters' account); Text 1 states the majority view and Text 2 the critique, fairly"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w7b2_14",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "passage": "Text 1\n\nHistorians of American slang have traced the word “jazz” to San Francisco sports journalism. In March 1913, a reporter covering a local baseball team at its spring training camp used the word to signify energy or enthusiasm, and in April another columnist for the same newspaper celebrated “jazz” as “a futurist word which has just joined the language.” Only around 1915, in Chicago, did the word begin designating a musical style.\n\nText 2\n\nA newspaper article from 1912, publicized by a librarian in 2003, complicates the account of the word’s San Francisco origin. In the article, baseball pitcher Ben Henderson explains that he calls one of his curveballs the “Jazz ball because it wobbles and you simply can’t do anything with it.” Henderson’s usage, which preceded any musical application by several years, denotes an unpredictable trajectory rather than exuberance.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "The word “jazz” originally referred to the unpredictable motion of a ball thrown by a pitcher.",
+        "The word “jazz” was invented by a San Francisco sportswriter who was covering baseball in 1913.",
+        "The musical meaning of “jazz” spread from Chicago to San Francisco by the spring of 1913.",
+        "The word “jazz” appeared in writing about baseball before it was used to describe a style of music."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 traces the word to 1913 baseball reporting and adds, “Only around 1915, in Chicago, did the word begin designating a musical style.” Text 2 describes a 1912 baseball article whose usage “preceded any musical application by several years.” Although the texts disagree about the word’s earliest date and meaning, both indicate that it appeared in baseball writing before it described music.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This fits Henderson’s usage in Text 2, but Text 1 says the 1913 sportswriters used the word “to signify energy or enthusiasm,” and Text 2 does not claim Henderson’s meaning was the original one."
+        },
+        "B": {
+          "recipe": "D4 contradicted by the other text",
+          "why_wrong": "Text 2’s 1912 article shows the word in use before the 1913 San Francisco reports, and neither text says a sportswriter invented it."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says the musical meaning arose in Chicago around 1915, two years after the San Francisco reports, not that it had spread by 1913."
+        }
+      },
+      "models": [
+        "1.5",
+        "2.1"
+      ],
+      "word_count": 137,
+      "sources": [
+        {
+          "what": "Jazz (word): originated as slang around 1912 on the US West Coast and did not initially refer to music; came to mean jazz music in Chicago around 1915; E. T. 'Scoop' Gleeson's San Francisco Bulletin baseball reports from the Seals' training camp, March 3, 1913, used 'jazz' for pep; April 5, 1913, Bulletin article by Ernest J. Hopkins, 'In Praise of Jazz, a Futurist Word Which Has Just Joined the Language'; in 2003 a librarian's find of an April 2, 1912 article quoting Ben Henderson on his 'Jazz ball because it wobbles and you simply can't do anything with it'",
+          "url": "https://en.wikipedia.org/wiki/Jazz_(word)"
+        }
+      ],
+      "notes": "Area: arts (music history and word history). Shared premise under a dispute over the earliest use. The 1912 paper is left unnamed (sources disagree on which paper it was).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wikipedia Jazz (word) fetched: Gleeson's March 1913 Bulletin baseball reports ('pep', 'enthusiasm'), Hopkins's April 1913 'futurist word', musical sense in Chicago about 1915, 2003 librarian's find of the April 1912 Henderson 'Jazz ball' quotation"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w7b2_15",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nMany English spellings preserve pronunciations that have since vanished. In Middle English, the gh in words such as “light” represented a consonant resembling the final sound of the Scottish word “loch.” Over subsequent centuries that consonant disappeared from speech, but the spelling remained unchanged. <u>English silent letters, in this view, are remnants of sounds that speakers once pronounced and eventually abandoned.</u>\n\nText 2\n\nSome silent letters in English were never pronounced at all. English borrowed “debt” and “doubt” from the French words dette and doute, which contained no b. Writers later inserted the letter so that the English words would visually resemble their Latin relatives, although no one pronounced it. The s in “island” has a comparable history: it was introduced because the word was mistakenly associated with “isle,” which derives from Latin.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that the gh in “light” was added by writers who wanted English spellings to look more like French ones",
+        "By pointing out that the claim does not account for letters that were added to spellings without ever being pronounced",
+        "By suggesting that English spelling became fixed before any of the sound changes described in Text 1 took place",
+        "By agreeing with the claim but adding that words borrowed from Latin kept more silent letters than words borrowed from French"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 claims that silent letters “are remnants of sounds that speakers once pronounced and eventually abandoned.” The author of Text 2 states, “Some silent letters in English were never pronounced at all”: the b in “debt” and “doubt” and the s in “island” were inserted into spellings. So the author would say that the claim leaves out a second source of silent letters.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says writers inserted letters to make words resemble Latin, not French, and it says nothing about the gh in “light,” which Text 1 explains as a lost sound."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says the spelling of “light” stayed the same as the sound was lost; neither text dates the fixing of English spelling."
+        },
+        "D": {
+          "recipe": "D7 half right (invented comparison)",
+          "why_wrong": "Text 2 does not grant that every silent letter reflects a lost sound, and it never compares Latin and French borrowings."
+        }
+      },
+      "models": [
+        "2.7",
+        "1.15"
+      ],
+      "word_count": 131,
+      "sources": [
+        {
+          "what": "Silent letter: silent letters arise from sound changes without spelling change (gh in Middle English light was pronounced [x]); letters consciously inserted to reflect etymology: b in debt and doubt (from French dette, doute) inserted to match Latin cognates; silent s inserted in isle (Latin insula) and extended to Germanic island since they were mistakenly thought related",
+          "url": "https://en.wikipedia.org/wiki/Silent_letter"
+        }
+      ],
+      "notes": "Area: social science (linguistics, history of English spelling). Second source rather than second cause; Text 2 does not name the period of the respellings, since the fetched page does not date them.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wikipedia Silent letter fetched: Middle English gh as [x] in light; b in debt and doubt (French dette, doute) inserted to match Latin; s inserted in isle and extended to island by mistaken association"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w7b2_16",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "passage": "Text 1\n\nAccording to a popular story, pizza Margherita was invented in Naples, Italy, in June 1889. Pizza maker Raffaele Esposito was invited to prepare pizzas for Queen Margherita, who was visiting the city. The queen particularly enjoyed one topped with tomato, mozzarella, and basil, whose red, white, and green matched the colors of the Italian flag, and the pizza was named in her honor. A letter of gratitude, said to come from the royal household, is still displayed in Esposito’s former shop.\n\nText 2\n\nHistorian Zachary Nowak has questioned this account of pizza Margherita’s royal origin. No newspapers or other documents from 1889 mention the queen’s supposed visit to Esposito, the authenticity of the displayed letter is doubtful, and the story was first widely promoted decades later, during the 1930s and 1940s. Moreover, a writer listed basil, tomatoes, and mozzarella among the toppings used on Neapolitan pizzas as early as 1849.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Queen Margherita chose the pizza’s toppings so that they would match the colors of the Italian flag.",
+        "Raffaele Esposito was the first pizza maker in Naples to put mozzarella on a pizza.",
+        "Pizza topped with tomato, mozzarella, and basil was being made in Naples by the late 1800s.",
+        "Newspapers in 1889 reported on the queen’s visit to Raffaele Esposito’s pizza shop."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that a pizza topped with “tomato, mozzarella, and basil” was made in Naples in 1889. Text 2 doubts the royal story but notes that these toppings were “used on Neapolitan pizzas as early as 1849.” Both authors would therefore agree that such pizza was being made in Naples by the late 1800s.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only (and twisted)",
+          "why_wrong": "Text 1 says the queen “particularly enjoyed” this pizza, not that she chose its toppings, and Text 2 doubts that the royal episode happened at all."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says Esposito was the first to use mozzarella; Text 2 records mozzarella on Naples pizzas by 1849."
+        },
+        "D": {
+          "recipe": "D4 contradicted by one text",
+          "why_wrong": "Text 2 says no documents from 1889 “mention the queen’s supposed visit to Esposito.”"
+        }
+      },
+      "models": [
+        "1.5",
+        "1.6"
+      ],
+      "word_count": 148,
+      "sources": [
+        {
+          "what": "Pizza Margherita: popular legend of 10 June 1889, Raffaele Esposito, Queen Margherita, tomato, mozzarella and basil in the colours of the Italian flag; later research (Zachary Nowak 2014, Food, Culture & Society 17(1): 103-124, Folklore, Fakelore, History: Invented Tradition and the Origins of the Pizza Margherita) found no media of the period reported the visit and the story and name were first promoted in the 1930s-1940s; in 1849 Emanuele Rocco recorded toppings including basil, tomatoes and thin slices of mozzarella",
+          "url": "https://en.wikipedia.org/wiki/Pizza_Margherita"
+        }
+      ],
+      "notes": "Area: history (food history). Shared fact under a dispute over origin, as in 1.5 and 1.6. Text 2 says the writer listed the three toppings among others, as the page does.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wikipedia Pizza Margherita fetched: 1889 Esposito legend, no media of the period reported the visit, story and name promoted in the 1930s-1940s, letter's authenticity doubted, Rocco's 1849 list of basil, tomatoes and mozzarella"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.easy.w7b2_17",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "passage": "Text 1\n\nA widely repeated story credits the Venetian merchant Marco Polo with introducing pasta to Italy. According to this account, Polo encountered noodles during his extended residence in China and brought the concept home when he returned at the end of the thirteenth century. Italians subsequently adopted the unfamiliar food, which eventually became central to the national cuisine.\n\nText 2\n\nMany historians consider the Marco Polo story a myth. In 1154, approximately a century before Polo’s birth, the geographer Muhammad al-Idrisi described a settlement on the island of Sicily where workers manufactured enormous quantities of itriyya, a dried pasta formed into strings. According to al-Idrisi, the pasta was exported from Sicily to Calabria, in southern Italy, and to numerous other lands.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the story described in Text 1?",
+      "options": [
+        "Pasta was being made in what is now Italy long before Marco Polo could have brought it back from China.",
+        "Marco Polo most likely learned about pasta from traders in Sicily rather than from people in China.",
+        "Pasta became popular in China only after Marco Polo described Italian dishes to the people there.",
+        "Most of the pasta eaten in Italy today is still produced in factories on the island of Sicily."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes the story that Marco Polo brought pasta to Italy from China at “the end of the thirteenth century.” Text 2 reports that in 1154, “approximately a century before Polo’s birth,” pasta was being made in Sicily and exported to Calabria. The author of Text 2 would therefore say that pasta was made in Italy long before Polo’s return.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about where Marco Polo learned about pasta; its point is that pasta was made in Sicily before he was born."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses how popular pasta was in China or anything Polo told people there."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 describes pasta made in Sicily in 1154, not where pasta is produced today."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.3"
+      ],
+      "word_count": 118,
+      "sources": [
+        {
+          "what": "Pasta: the belief that Marco Polo introduced pasta to Italy from China is considered a myth by many historians; al-Idrisi's geographical text compiled for Roger II of Sicily in 1154 mentions itriyya (string-like shapes of semolina, dried) manufactured at Trabia in Sicily in vast quantities and exported to Calabria and to Muslim and Christian countries",
+          "url": "https://en.wikipedia.org/wiki/Pasta"
+        }
+      ],
+      "notes": "Area: history (food history). Easy refute: one step, an earlier date. Polo's birth year (1254) and return (1295) are standard; Calabria is glossed as southern Italy so the key's 'what is now Italy' is supported.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wikipedia Pasta fetched: Polo story called a myth by many historians; al-Idrisi 1154, itriyya made at Trabia in Sicily and exported to Calabria and to Muslim and Christian countries"
+      }
+    },
+    {
+      "id": "cross_text_connections.S3_difference.easy.w7b2_18",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "easy",
+      "passage": "Text 1\n\nIn 1715, Rembrandt’s painting The Night Watch was trimmed on all four sides, probably so that it would fit between two columns in Amsterdam’s town hall, and the cut pieces were never found. In 2021, the Rijksmuseum used artificial intelligence, guided by a seventeenth-century copy of the painting by Gerrit Lundens, to reconstruct the missing strips in Rembrandt’s colors and brushstrokes. The result is thrilling: with its leaders off-center once again, the militia advances toward open space, full of momentum.\n\nText 2\n\nThe Rijksmuseum’s reconstruction of the lost edges of The Night Watch is ingenious, but viewers should remember what they are observing. The software could only extrapolate from what Gerrit Lundens recorded in his copy, and Lundens was a different painter working from a different vantage point. However convincing the additions appear, they present one artist’s interpretation of another’s work, processed by a computer, not Rembrandt’s own painting.",
+      "stem": "Which choice best describes a difference in how the author of Text 1 and the author of Text 2 view the Rijksmuseum’s reconstruction of The Night Watch?",
+      "options": [
+        "The author of Text 1 believes the reconstruction relied too heavily on Lundens’s copy, whereas the author of Text 2 believes it should have relied on that copy more.",
+        "The author of Text 1 focuses on why the painting was trimmed in 1715, whereas the author of Text 2 focuses on where the painting was first displayed.",
+        "The author of Text 1 is excited by what the reconstruction reveals, whereas the author of Text 2 cautions that the added strips are not truly Rembrandt’s work.",
+        "The author of Text 1 argues that the missing pieces may still be found, whereas the author of Text 2 argues that they were destroyed long ago."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The author of Text 1 calls the reconstruction “thrilling,” noting that “the militia advances toward open space, full of momentum.” The author of Text 2 calls it “ingenious” but warns that the additions present “one artist’s interpretation of another’s work, processed by a computer, not Rembrandt’s own painting.” So Text 1 is excited about the reconstruction, while Text 2 is cautious about what it shows.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side (invented views)",
+          "why_wrong": "Text 1 does not criticize the use of Lundens’s copy, and Text 2 points out the copy’s limits rather than wanting more reliance on it."
+        },
+        "B": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "Text 1 mentions the trimming only as background, and Text 2 says nothing about where the painting was first displayed."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 1 says the cut pieces “were never found,” but neither author predicts whether they may still turn up."
+        }
+      },
+      "models": [
+        "1.14",
+        "1.9"
+      ],
+      "word_count": 147,
+      "sources": [
+        {
+          "what": "The Night Watch: in 1715 the painting was moved to the Amsterdam Town Hall and trimmed on all four sides, presumably to fit between two columns; the missing portions have not been found; a 17th-century copy by Gerrit Lundens shows the original composition; in 2021 the trimmed sections were recreated with convolutional neural networks based on Lundens's copy, correcting for his viewing angle and using Rembrandt's colours and brushstrokes; the restored edges place the lieutenants off-centre, marching toward an empty space",
+          "url": "https://en.wikipedia.org/wiki/The_Night_Watch"
+        }
+      ],
+      "notes": "Area: arts (painting and museum practice). Difference in attitude, as in 1.14. Both texts are the authors' own judgments; facts follow the page.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wikipedia The Night Watch fetched: trimmed on all four sides in 1715 presumably to fit between two columns, pieces not found, Lundens copy, 2021 AI reconstruction; Text 2 is an opinion and does not misstate the method"
+      }
+    }
+  ]
+}

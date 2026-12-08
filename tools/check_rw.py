@@ -157,6 +157,13 @@ def problems(it: dict, slug: str, off: dict, off_grams: set) -> list[str]:
     blanks = it.get("passage", "").count(BLANK)
     if (slug in BLANK_SKILLS or "______" in it.get("stem", "")) and blanks != 1:
         bad.append(f"{blanks} blanks")
+    elif slug in BLANK_SKILLS and blanks == 1 and key in ("A", "B", "C", "D") and len(opts) == 4:
+        # the keyed option read into the blank must not repeat the words beside it ("type of
+        # ______ kimberlite" with "volcanism: kimberlite" reads "kimberlite kimberlite"; reports 26, 27)
+        before, after = (words(x) for x in it["passage"].split(BLANK))
+        o = words(opts["ABCD".index(key)])
+        if any(o[-k:] == after[:k] or o[:k] == before[-k:] for k in range(1, len(o) + 1)):
+            bad.append("the keyed option repeats the words beside the blank")
     models = [off[slug][m] for m in it.get("models", []) if m in off.get(slug, {})]
     if not models:
         bad.append("no official models listed")

@@ -1,0 +1,1299 @@
+{
+  "skill": "Inferences",
+  "slug": "inferences",
+  "part": "w10b3",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1",
+        "name": "Controlled comparison of two groups"
+      },
+      {
+        "code": "S2",
+        "name": "Principle plus case leads to consequence (S10 trade-off folded in)"
+      },
+      {
+        "code": "S3",
+        "name": "Rule or timeline plus observation rejects a premise"
+      },
+      {
+        "code": "S5",
+        "name": "Undercut leads to a hedged conclusion"
+      },
+      {
+        "code": "S6",
+        "name": "X but not Y, so Z"
+      },
+      {
+        "code": "S7",
+        "name": "Two cases or two accounts lead to a conditional or a common ground"
+      },
+      {
+        "code": "S8",
+        "name": "Co-occurrence or repeated pattern leads to a link"
+      },
+      {
+        "code": "S9",
+        "name": "Behaviour, design or content reveals a motive or belief (S12 example folded in)"
+      },
+      {
+        "code": "S11",
+        "name": "Received view plus counterevidence leads to revision"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "inferences.S2.hard.w10b3_01",
+      "template": "S2",
+      "subtype": "T3 requirement: a one-shot heat engine (trapped air heated by poured water expels water drawn in by cooling) must be reset before it can work again",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Tea pets are ornamental ceramic figurines associated with tea brewing in China, and one of them, the pee-pee boy, is a hollow figurine that emits a jet of water when hot water is poured over its head; a long jet supposedly indicates water sufficiently hot for brewing. Analyzing its thermodynamics, Vanessa Lee and Daniel Attinger determined that the jet is propelled by an internal air pocket expanding as it heats. Beforehand, the figurine is immersed in hot water, expelling air, then in room-temperature water, where the remaining air contracts, drawing water inside. Consequently, before producing another jet, a figurine that has just been used would need to ______",
+      "options": [
+        "have water hotter than before poured over its head, since the first jet will have exhausted the air that drives it.",
+        "lose the heat it gained from the first pour and then refill with water.",
+        "be filled with water that is already hot, so that its internal air starts out as warm as the water poured over it.",
+        "have any water remaining inside it drained, since that water prevents the trapped air from expanding."
+      ],
+      "answer_letter": "B",
+      "explanation": "The jet is propelled by “an internal air pocket expanding as it heats,” and it pushes out water that the figurine drew in when its remaining air contracted in “room-temperature water.” A figurine that has just produced a jet has been warmed by the hot water and has pushed out its water, so before it can jet again it must cool, letting its air contract, and take in water once more, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The first jet expels the water drawn in, not the air; the air is still inside, and hotter water poured over a figure with no water in it would have nothing to push out."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Water is drawn in when the air contracts in room-temperature water; air that started as warm as the poured water would not expand and so would not drive a jet."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The water inside is what the expanding air pushes out as the jet, so draining it would remove what the jet is made of."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.11",
+        "3.2"
+      ],
+      "sources": [
+        {
+          "what": "Lee and Attinger 2016, Scientific Reports 6:28609 (abstract and PMC full text PMC4949419): pee-pee boy, a hollow boy-shaped zisha tea pet associated with tea brewing; jets water shortly after hot water is poured on its head; long jet said to indicate water hot enough to brew tea; jetting caused by thermal expansion of an interior air pocket; filling procedure: immersed in hot water to evacuate air by expansion and bubbling, then immersed in room-temperature water, which fills it by thermally contracting the internal air pocket; turning the one-shot process into a cycle would require cooling down to ambient temperature and refilling",
+          "url": "https://doi.org/10.1038/srep28609"
+        }
+      ],
+      "notes": "Area: humanities and arts (Chinese tea ceramics) with physics. S2 hard T3: principle (heated air expels water drawn in by cooling) applied to a figure that has just been used gives the reset requirement, which the paper states (cooling to ambient temperature and refilling). Key paraphrases away from 'cooled' and 'draws water in'. Distractors: MIX (air vs water used up), REV (hot fill removes the temperature difference), REV (draining removes the jet's water). Lee's and Attinger's fields not stated since not checked.",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 108,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "“traditionally accompany tea brewing” narrowed to “associated with tea brewing” (page: a class of ornamental ceramic objects associated with tea brewing)",
+          "key B paraphrased away from the passage (“return to room temperature and take in a fresh supply of water” echoed “room-temperature water ... drawing water inside”); explanation rewritten to match",
+          "“hollow figure” to “hollow figurine” (register)"
+        ],
+        "status": "fixed",
+        "idea_check": "Filling procedure (hot then room-temperature immersion) and the reset requirement (cool to ambient and refill) confirmed in the PMC full text. Idea check: pee-pee boy, tea pet, zisha, Attinger, thermopneumatic, thermometer, air pocket: no item on the subject; aerogel air pockets (official) and Galileo thermometer (w10 Boundaries) are other premises."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "No band-7 official items for Inferences hard cells. The key needs three links (heated air drives the jet, water enters only as the air cools, a used figurine is hot and emptied), now paraphrased; A mixes up air and water, C and D reverse a link. Sound band 6."
+      }
+    },
+    {
+      "id": "inferences.S2.hard.w10b3_02",
+      "template": "S2",
+      "subtype": "T3 consequence: an opt-in survey that undercounted women among readers likely undercounted them among editors too",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "A frequently cited statistic holding that fewer than 13% of Wikipedia’s contributors are women derives from a 2008 opt-in survey, one in which site visitors decided for themselves whether to participate. That same survey estimated that only 39.9% of Wikipedia’s readers in the United States were women, a finding contradicted by a representative survey of American adults that the Pew Research Center conducted less than two months later. Analyzing both surveys, Benjamin Mako Hill and Aaron Shaw argued that the frequently cited statistic probably ______",
+      "options": [
+        "overstates the proportion of contributors who are women, since the opt-in survey reached a larger share of female readers than the Pew survey did.",
+        "describes Wikipedia’s contributors accurately even though it misjudged the site’s readers, since contributing and reading are distinct activities.",
+        "reveals that women read Wikipedia less often than men do but contribute to it at about the same rate once they have started reading it.",
+        "understates the proportion of contributors who are women, as women appear to have been less inclined than men to answer the survey."
+      ],
+      "answer_letter": "D",
+      "explanation": "The opt-in survey put women at “only 39.9%” of US readers, a finding “contradicted” by a representative survey, so women were apparently less likely than men to choose to take part. If that bias also affected contributors who answered, women would be undercounted among them too, making the 13% figure too low, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The opt-in survey’s figure for female readers was contradicted as too low (“only 39.9%”), so it reached a smaller, not a larger, share of women than a representative survey would."
+        },
+        "B": {
+          "recipe": "true but not the step (REP)",
+          "why_wrong": "Reading and contributing do differ, but the problem lies in who chose to answer the survey; a bias against female respondents would distort both figures, not only the readers’ figure."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The passage treats the low figure for female readers as a flaw of the survey, not as a fact about how often women read Wikipedia, and it gives no rates of contributing among readers."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.12",
+        "3.34"
+      ],
+      "sources": [
+        {
+          "what": "Hill and Shaw 2013, PLoS ONE 8(6):e65782 (abstract; authors Benjamin Mako Hill and Aaron Shaw per Europe PMC): opt-in surveys produce biased results without non-response adjustment; a 2008 Wikimedia Foundation and UNU-MERIT survey is the source of the frequently cited statistic that less than 13% of Wikipedia contributors are female; the same study suggested only 39.9% of US Wikipedia readers were female, a finding contradicted by a representative Pew Research Center survey of American adults conducted less than two months later; revised estimates put the proportion of female US adult editors 27.5% higher (22.7% vs 17.8%) and of all female editors 26.8% higher (16.1% vs 12.7%)",
+          "url": "https://doi.org/10.1371/journal.pone.0065782"
+        }
+      ],
+      "notes": "Area: social science (survey methods, online communities). S2 hard T3: principle (self-selection biases an opt-in survey) shown on readers via the Pew comparison, then applied to contributors. The passage leaves the direction of the Pew contradiction implicit in 'only 39.9%', so the student must read it as an undercount. Key hedged ('probably', 'appear'); the paper's revised figure (16.1%) is not given, so the key claims only direction. Distractors: REV (direction), REP (true distinction, wrong step), MIX (bias read as a fact about readers).",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 85,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "Core claim (13% statistic from the 2008 opt-in survey, readers 39.9% contradicted by Pew less than two months later, revised estimates higher) confirmed in the abstract. Idea check: opt-in, Mako Hill, Aaron Shaw, response bias, Wikipedia plus gender: only INF w2b2_01 (Chinese Wikipedia block) and CoE w6b5_01 (barnstars), other premises."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Direction must be read from “only 39.9%” plus “contradicted,” then carried from readers to contributors; A reverses the direction, B is a true distinction at the wrong step. Solid band 6."
+      }
+    },
+    {
+      "id": "inferences.S2.hard.w10b3_03",
+      "template": "S2",
+      "subtype": "T3 risk: a reconstruction method shown to err widely on scrolls of known length endangers conclusions drawn from it alone",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Damage inflicted on a rolled scroll recurs at intervals along its length, and because the distance between consecutive damaged areas corresponds to the scroll’s circumference at that point, mathematical models can use those intervals to estimate how much of a fragmentary scroll is missing. Scholars have then drawn inferences about the lost text from such estimates. Testing the standard model on comparatively intact scrolls from Qumran whose actual lengths could be measured, Eshbal Ratzon and Nachum Dershowitz found errors of about 40% for the best-performing scroll and substantially larger errors for others. Scholars who rely on the model alone to reconstruct a scroll’s lost contents therefore risk ______",
+      "options": [
+        "basing claims about a text on a figure for its missing length that could be far from correct.",
+        "assuming that scrolls were damaged while rolled up, an assumption that the size of the errors shows to be false for most scrolls.",
+        "overestimating the lengths of well-preserved scrolls while consistently underestimating the lengths of badly damaged ones.",
+        "overlooking the text that survives on the intact portions of a scroll in favor of speculating about the portions that were lost."
+      ],
+      "answer_letter": "A",
+      "explanation": "Scholars draw “inferences about the lost text” from the model’s estimate of how much is missing, yet even on intact scrolls of known length the model erred by “about 40%” for the best-performing scroll and by “substantially larger” amounts on others. Anyone relying on the model alone could therefore build conclusions on a badly wrong length, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The errors show that the model’s estimates are unreliable, not that scrolls were never damaged while rolled; the passage gives no figure for how many scrolls the assumption fits."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The passage reports how large the errors were, not their direction, and the test scrolls were all comparatively intact, so it says nothing consistent about badly damaged scrolls."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The problem the study identifies lies in estimating how much is missing; nothing suggests that scholars neglect the surviving text."
+        }
+      },
+      "models": [
+        "3.12",
+        "3.33",
+        "3.18"
+      ],
+      "sources": [
+        {
+          "what": "Ratzon and Dershowitz 2020, PLoS ONE 15(10):e0239831 (abstract and full text via NCBI efetch, PMC7577460; Ratzon at Ariel University, Dershowitz at Tel Aviv University): models estimate the missing length of deteriorated scrolls (Egypt, Qumran, Herculaneum), and the content of ancient literature is deduced from such estimates; Stegemann's method assumes the repeating damage patterns were introduced while the scroll was rolled and that the distance between consecutive damage points is the scroll's circumference there; tested on comparatively intact scrolls, highly significant errors are frequent; best results for 11Q5 with approximately 40% error, poorest for 1QS with average around 240% and up to 1800%; methods should be used only in conjunction with other considerations",
+          "url": "https://doi.org/10.1371/journal.pone.0239831"
+        }
+      ],
+      "notes": "Area: humanities (textual scholarship, manuscript reconstruction). S2 hard T3 with the 'risk' frame of official 3.12: principle (the model can be far off even on intact scrolls of known length) applied to scholars who use it alone. 'Substantially larger errors for others' stands for the paper's up to 250% and 1QS average about 240%. Dead Sea Scroll items in the bank are on parchment chemistry (CID w8b3_08) and a WIC item, not on length reconstruction. Distractors: EXT (assumption false), EXT (direction), OUT (neglecting surviving text).",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 108,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "40% best result (11Q5) and far larger errors (1QS, up to 1800%) confirmed in the PMC full text; Qumran scrolls tested. Idea check: Qumran, Dead Sea, Dershowitz, Ratzon, Stegemann, scroll plus damage or length: CID w8b3_08 (Temple Scroll parchment) and official INF En-Gedi scroll (virtual unrolling), other premises."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Key links the error size to claims about lost text; B (assumption shown false) and C (direction of error) are tempting overreaches. Lower edge of band 6 but fair."
+      }
+    },
+    {
+      "id": "inferences.S2.hard.w10b3_04",
+      "template": "S2",
+      "subtype": "T3 consequence: principle (a load heats a bee near its limit) applied to hot weather",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "A bumblebee colony’s development depends on the pollen its workers collect, and laboratory studies suggest that carrying a load increases a bee’s metabolic rate. Measuring the thoracic temperatures of common eastern bumblebee (Bombus impatiens) workers foraging in North Carolina, Malia Naumchik and Elsa Youngsteadt found that each milligram of pollen a bee carried raised its temperature by about 0.07°C, or roughly 2°C across the range of loads they documented. Many bees were already foraging within a few degrees of the temperature at which bumblebees begin experiencing spasms. These findings suggest that in hot weather, bumblebee workers may ______",
+      "options": [
+        "avoid overheating by gathering nectar instead of pollen, since carrying nectar does not raise a bee’s metabolic rate.",
+        "carry larger pollen loads than usual, since a warmer thorax helps a bee’s flight muscles work at full strength.",
+        "face a trade-off between how much pollen they bring back to the colony and how close they come to overheating.",
+        "be unable to supply their colonies with any pollen, since every load raises a bee’s temperature to a dangerous level."
+      ],
+      "answer_letter": "C",
+      "explanation": "A colony’s development “depends on the pollen its workers collect,” yet each milligram of pollen raised a bee’s temperature, and many bees were already “within a few degrees of the temperature at which bumblebees begin experiencing spasms.” In hot weather, then, a heavier load brings a worker closer to that limit, so the more pollen a bee carries home, the greater its risk of overheating, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The passage says that laboratory studies suggest “carrying a load increases a bee’s metabolic rate,” and nectar is a load too; nothing suggests that carrying nectar avoids this effect."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Many bees were already close to the temperature at which they begin experiencing spasms, so in hot weather the extra heat from a larger load would be a danger, not a help."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Each load adds heat, but the effect grows with the size of the load (about 2°C across the observed range); nothing suggests that every load, however small, is dangerous or that colonies would get no pollen at all."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.33",
+        "3.12"
+      ],
+      "sources": [
+        {
+          "what": "Naumchik and Youngsteadt 2023, Biology Letters 19(5):20220581 (abstract via Europe PMC; full text via NCBI efetch, PMC10189305; authors Malia Naumchik and Elsa Youngsteadt, North Carolina State University): field study of Bombus impatiens workers at the JC Raulston Arboretum, Raleigh, North Carolina; prior laboratory studies suggest carrying a pollen or nectar load increases metabolism; successful colony development depends on the quantity and quality of pollen; thoracic temperature rose 0.07°C per milligram of pollen, about a 2°C increase across the observed range of loads; many bees were already foraging with thoracic temperatures within a few degrees of their CTmax (described as the onset of spasms); bees likely adopt strategies to counteract the heat stress of pollen transport, which may limit their foraging opportunities as temperatures rise",
+          "url": "https://doi.org/10.1098/rsbl.2022.0581"
+        }
+      ],
+      "notes": "Reviewer replacement (w10b3 review) for the White Sands lizard item, whose premise (a reptile's colour serves both concealment from predators and heat absorption) repeats pending CoE w9b1_01 (ratsnake thermal melanism vs background matching). Area: natural science (insect thermal biology). S2 hard T3: principle (a pollen load heats a forager that is already near its heat limit) plus case (hot weather) gives the consequence the paper draws (heat stress may limit foraging). Key paraphrases the paper away from the passage (trade-off between load and overheating). Distractors: MIX (nectar as an exempt load, contradicted by 'carrying a load'), REV (warmth as a benefit, true in cold, wrong near the limit), EXT (every load dangerous). Duplicate scan (scan.py over satbank/rw, cb_api, waves w1-w11, claims, round1/2): pollen load, Naumchik, Youngsteadt: 0 hits; bumblebee plus heat: CTC w2b1_06 (warm flowers as a reward in cold), a different premise.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 98,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "subject replaced: the White Sands lizard draft (pale colour for concealment vs its thermal cost) repeated the premise of pending CoE w9b1_01 (ratsnake colour: thermal melanism vs background matching, reptile colour serving both heat absorption and concealment); new subject Naumchik and Youngsteadt 2023 Biol Lett (PMC10189305), bumblebee pollen loads and heat stress, fetched (abstract and full text), grepped across satbank/rw, cb_api, waves w1-w11, claims and round1/round2 with no idea match, claimed in claims.txt and the lizard claim withdrawn"
+        ],
+        "status": "fixed",
+        "idea_check": "Pollen load heats foragers: 0 hits; bumblebee plus heat: CTC w2b1_06 (warm flowers as a reward in the cold), a different premise."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Key joins colony need, load heating and the near-limit margin into a trade-off, paraphrased; A (nectar exempt) is killed by “carrying a load,” B (warmth helps flight muscles) is true in the cold but wrong near the limit, D overreaches from “each load adds heat.” Solid band 6."
+      }
+    },
+    {
+      "id": "inferences.S2.hard.w10b3_05",
+      "template": "S2",
+      "subtype": "T3 prediction: if partition dependence reaches market prices, an outcome split into two contracts should be priced higher in total than as one",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "When possible outcomes are divided into N categories, people systematically judge the probability of each as closer to 1/N than is warranted. Consequently, an outcome seems likelier when subdivided into several separate possibilities than when presented as one. Economists have traditionally emphasized that markets aggregate traders’ information into rational prices, but Ulrich Sonnemann, Colin Camerer, and colleagues detected this bias in prediction markets, where a contract’s price can be interpreted as the probability of the event on which it pays out. Their findings suggest that if a market divided “the home team wins” into two contracts—“wins by fewer than ten points” and “wins by ten or more”—their combined price would tend to ______",
+      "options": [
+        "match the price of a single contract on the home team’s winning, since trading would pool what the traders knew about the teams.",
+        "fall below the price of a single contract on the home team’s winning, since each of the two narrower outcomes would seem less likely than winning itself.",
+        "exceed what a single contract on the home team’s winning would cost.",
+        "depend mainly on the judgments of the traders who knew the most about the two teams."
+      ],
+      "answer_letter": "C",
+      "explanation": "An outcome “seems likelier when subdivided into several separate possibilities than when presented as one,” and the study found this bias in market prices. Splitting “the home team wins” into two contracts should therefore make the home win seem likelier in total, so the two prices together should exceed the price of one contract on the same outcome, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "This is the economists’ expectation that the study’s findings run against; the bias was detected in market prices, so splitting the outcome should change its total price."
+        },
+        "B": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Each narrower outcome may be priced below the whole, but the bias concerns their total: an outcome broken into parts seems likelier overall, so the two prices together should be higher, not lower."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The passage says nothing about which traders’ judgments drive prices; it concerns how dividing the outcomes affects them."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.34",
+        "3.9"
+      ],
+      "sources": [
+        {
+          "what": "Sonnemann, Camerer, Fox, Langer 2013, PNAS 110(29):11779-11784 (abstract; Sonnemann at Finance Center Muenster per Europe PMC): economists emphasize markets' capacity to aggregate information into rational equilibrium prices; judged likelihoods vary with how the event space is partitioned, with probabilities of each of N partitioned events biased toward 1/N; combining events lowers perceived probability and unpacking raises it; prices in prediction markets can be interpreted as probabilities; clear evidence of partition dependence in a laboratory experiment and in a field experiment on NBA and FIFA World Cup events, and consistent evidence in field data on economic derivatives and horse races",
+          "url": "https://doi.org/10.1073/pnas.1206326110"
+        }
+      ],
+      "notes": "Area: social science (behavioral economics). S2 hard T3: principle (unpacking raises judged probability) shown to hold in market prices, applied to a hypothetical split of one outcome into two contracts. The home-team example is constructed for the item; the passage presents it as a hypothetical, not as one of the study's markets. Distractors: REV (rational pooling, the view the findings challenge), MIX (each part lower than the whole, true, but the question is the total), OUT.",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 113,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "The home-team split is plainly framed as a hypothetical (“if a market divided ...”); the key rests only on the passage’s stated principle (unpacking raises judged probability) and on the paper’s finding that this bias appears in market prices, both in the abstract, not on any market the paper lacks. Idea check: partition, unpack, Sonnemann, Camerer, prediction market, betting: only Camerer’s cabdriver study (INF w4b2_08), another premise."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Needs price as probability plus the unpacking effect applied to a total; B is the close trap (each part priced lower, true, but the total rises), A the rational-market view the findings run against. Solid band 6."
+      }
+    },
+    {
+      "id": "inferences.S9.hard.w10b3_06",
+      "template": "S9",
+      "subtype": "T4 purpose of a design: radii anchored to the rock carry vibrations from walking prey to the spider at the hub",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In a typical orb web, the radial threads extending from the central hub terminate at frame threads, which border the web and are themselves anchored to surrounding objects. Comparing the cave orb spider Meta menardi with two related species that live aboveground, zoologists Daniel Simonsen and Thomas Hesselberg found that M. menardi webs have few or no frame threads. Instead, the radii attach directly to the surrounding rock. Since a spider positioned at the hub detects prey through vibrations transmitted along the radii, and since flying insects are comparatively scarce underground, the researchers proposed that this modification allows M. menardi to ______",
+      "options": [
+        "capture more flying insects than its aboveground relatives do, since radii that reach the rock spread the web across a wider area.",
+        "abandon the hub to hunt elsewhere in the cave, since vibrations cannot travel along radii that are fastened to rock.",
+        "detect insects crawling over the rock near its web, not only those that fly into the web itself.",
+        "keep its web steady against air currents in the cave, which would otherwise tear frame threads loose."
+      ],
+      "answer_letter": "C",
+      "explanation": "The spider at the hub “detects prey through vibrations transmitted along the radii,” and in M. menardi webs “the radii attach directly to the surrounding rock.” An insect walking on the rock that bumps into a radius would therefore send vibrations to the spider, which matters where flying insects are “comparatively scarce.” The modification thus lets the spider detect walking prey too, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The passage says flying insects are scarce in caves, which is why a design aimed at them would not explain the change; it also gives no sign that the webs are larger."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The passage says prey is sensed through vibrations along the radii and gives no reason why fastening them to rock would stop vibrations; the spider is described as resting at the hub."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The passage never mentions air currents; the researchers’ reasoning rests on how vibrations reach the hub and on the scarcity of flying prey."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.22",
+        "1.9"
+      ],
+      "sources": [
+        {
+          "what": "Simonsen and Hesselberg 2021, Scientific Reports 11:4 (abstract and full text via NCBI efetch, PMC7794372; affiliations Department of Zoology, University of Oxford): cave-dwelling Meta menardi compared with two aboveground Tetragnathidae (Metellina mengei, Tetragnatha montana); most dramatic web difference was the lack of frame threads, radii attaching directly to the surrounding rock; spider residing in the hub detects prey flying into the web and walking prey colliding with the radii through vibrations transmitted through the radii; modifications argued to be adaptations to also capture walking prey, possibly evolved in response to limited flying prey and abundant walking prey in subterranean habitats",
+          "url": "https://doi.org/10.1038/s41598-020-79868-w"
+        }
+      ],
+      "notes": "Area: natural science (animal behaviour, cave ecology). S9 hard T4: design (radii fixed to rock) plus two stated premises (vibrations along radii reach the hub; flying prey scarce) gives the purpose. 'Frame threads border the web and are anchored to nearby objects' is the paper's own contrast (radii acting as mooring threads). Key paraphrases 'walking prey' as insects crawling over the rock. Distractors: REV (flying prey), REV (vibrations), CAUSE (air currents).",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 102,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "Few or no frame threads, radii attached to rock, prey detected through radii vibrations, walking prey and scarce flying prey confirmed in the PMC full text. Idea check: Meta menardi, cave spider, Hesselberg, frame thread, orb web, web vibrations: other spider items (bark spider, stabilimenta, electrostatic webs, Portia, sound-sensing webs) have other premises."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Walking prey is never named; the student must join radii-to-rock with vibrations-to-hub and scarce flying prey. A and B reverse links, D is an unmentioned rival purpose. Solid band 6."
+      }
+    },
+    {
+      "id": "inferences.S3.hard.w10b3_07",
+      "template": "S3",
+      "subtype": "T1 by exclusion of a source: stones of a rock type the local volcanoes do not produce must have come from overseas",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Volcanic rock carries a chemical signature of the geological setting in which its volcano formed: calc-alkaline lavas, characteristic of volcanic island arcs such as those in the Aegean Sea, differ markedly in their trace-element compositions from the tholeiitic and sodium-rich alkaline lavas of Mount Etna and the Hyblaean Mountains in eastern Sicily. Analyzing volcanic grinding stones from Megara Hyblaea, a Greek colony on the eastern Sicilian coast inhabited for some six centuries, researchers determined that most were manufactured from those eastern Sicilian lavas, but that several querns consisted of calc-alkaline andesites. These findings suggest that the colony’s inhabitants ______",
+      "options": [
+        "quarried calc-alkaline andesite from deposits on the slopes of Mount Etna in addition to its more common sodium-rich alkaline lava.",
+        "relied mainly on imported grinding stones, since several of their querns were made from lava typical of volcanic island arcs.",
+        "obtained some of their grinding stones from distant sources reached by sea.",
+        "began making grinding stones from volcanic rock only after they had established trade with communities in the Aegean."
+      ],
+      "answer_letter": "C",
+      "explanation": "Calc-alkaline lavas are “characteristic of volcanic island arcs such as those in the Aegean Sea” and differ from the lavas “of Mount Etna and the Hyblaean Mountains.” So querns of “calc-alkaline andesites” cannot have come from the colony’s nearby volcanoes; they must have come from overseas, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Etna’s lavas are described as tholeiitic and sodium-rich alkaline, unlike calc-alkaline lavas, so the andesite querns cannot be attributed to Etna."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Several querns were made of calc-alkaline andesite, but “most” of the grinding stones were made from eastern Sicilian lavas, so the colony relied mainly on local stone, not imported stone."
+        },
+        "D": {
+          "recipe": "speculative timing (FUT)",
+          "why_wrong": "The passage gives no sequence for when local and imported stones were used, and most stones came from local lava, so nothing suggests lava use depended on Aegean trade."
+        }
+      },
+      "models": [
+        "3.27",
+        "3.5",
+        "3.32"
+      ],
+      "sources": [
+        {
+          "what": "Santi, Chaigneau, Renzulli 2022, Scientific Reports 12:12464 (abstract and full text via NCBI efetch, PMC9304362): petrographic and geochemical study of volcanic millstones representative of 119 artifacts from the Greek colony of Megara Hyblaea (Sicily), Archaic to Hellenistic; lithotypes from five magmatic series; eastern Sicilian provenance (mugearites from Etna, basalts and basaltic andesites from the Hyblaean Mountains) for all four grinding-device types; sea trade for several saddle querns of calc-alkaline basaltic andesites and andesites (Aegean Islands) and two Morgantina-type millstones of calc-alkaline rhyodacite ignimbrite from Mulargia (Sardinia); calc-alkaline samples show trace-element anomalies distinctive of subduction-related rocks (volcanic arcs); Etna lavas are Na-alkaline; trade constrained through six centuries from the colony's foundation to its destruction at the end of the third century BCE",
+          "url": "https://doi.org/10.1038/s41598-022-16784-1"
+        }
+      ],
+      "notes": "Area: history and archaeology (Greek Sicily, trade) with geochemistry. S3 hard: rule (calc-alkaline arc lavas differ from Etna and Hyblaean lavas) plus observation (some querns are calc-alkaline) rejects a local source, so the stones came by sea. 'Tholeiitic and sodium-rich alkaline lavas of Mount Etna and the Hyblaean Mountains' compresses the paper's Hyblaean tholeiitic basalts and Etna Na-alkaline mugearites. Researchers are unnamed because only initials could be confirmed (Europe PMC and Crossref give P. Santi, C. Chaigneau, A. Renzulli). Distractors: MIX (Etna andesite), EXT (preferred imports), FUT (sequence).",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 99,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "B rewritten so it starts true and fails on one link: the plain “preferred imports because Etna lava was too soft” fell to an unstated fact; now “relied mainly on imported stones, since several querns were arc lava,” killed by “most” local"
+        ],
+        "status": "fixed",
+        "idea_check": "Calc-alkaline andesite querns from the Aegean islands by sea, most stones from Etna and Hyblaean lavas, six centuries confirmed in the abstract and full text. Idea check: chemical provenance of stone is shared in general with official CID (Java Sea bowls matched to kilns) and pending CoE w9b5_03 (obsidian outcrops and social ties); judged a different premise (trace-element setting of lava shows maritime import of querns) rather than a repeat; quern, millstone, Megara, calc-alkaline: CoE w5b7_04 (saddle-quern grinding mechanics), other premise."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Needs the setting rule (calc-alkaline means arc, not Etna or Hyblaean) applied to the querns; A (Etna andesite) is the main trap, B now overreaches from a true part. Lower edge of band 6."
+      }
+    },
+    {
+      "id": "inferences.S6.hard.w10b3_08",
+      "template": "S6",
+      "subtype": "T2/T1 locating a difference: women are less inclined to enter politics but no more likely to quit after a loss, so the gap lies at entry",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Because inexperienced candidates usually lose, the surge of women running for office for the first time after the 2016 US presidential election might do little for women’s long-term representation if defeated women disproportionately abandon politics. Analyzing local and state elections involving more than 200,000 candidates between 1950 and 2018, political scientists Rachel Bernhard and Justin de Benedictis-Kessner found that women who narrowly lost were no more likely than men who narrowly lost to stop seeking office. Since earlier scholarship had found women less inclined than men to pursue office in the first place, the researchers concluded that ______",
+      "options": [
+        "the surge of women candidates after 2016 will probably have little lasting effect, since most of those women lost their first races.",
+        "the gender gap in political ambition appears to open before a first campaign rather than after an electoral defeat.",
+        "women who narrowly win their first elections are more likely than men who narrowly win to seek higher office later.",
+        "a narrow defeat discourages so many candidates of both genders that few of them ever run for office again."
+      ],
+      "answer_letter": "B",
+      "explanation": "Women were already known to be “less inclined than men to pursue office in the first place,” but the study found that women who narrowly lost were “no more likely than men who narrowly lost to stop seeking office.” The difference between the genders therefore shows up when people decide whether to run at all, not in how they respond to a loss, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The worry that the surge would fade rested on defeated women quitting at higher rates, and the study found they do not, so the finding works against this conclusion."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study compares candidates who narrowly lost; the passage says nothing about what narrow winners of either gender do afterward."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The passage compares women’s and men’s rates of quitting after a narrow loss but gives no figure for how many candidates of either gender quit."
+        }
+      },
+      "models": [
+        "3.20",
+        "3.25",
+        "3.29"
+      ],
+      "sources": [
+        {
+          "what": "Bernhard and de Benedictis-Kessner 2021, PNAS 118(26):e2026726118 (abstract; significance statement via NCBI efetch, PMC8255777; affiliations UC Davis political science, Harvard Kennedy School): women's first-time candidacies surged after the 2016 presidential election; inexperienced candidates are more likely to lose and women might be especially discouraged by a loss; regression discontinuity on 212,805 candidates in 22,473 jurisdictions, 1950-2018, focused on local and state races; women who narrowly lose are no more likely to quit politics than men who narrowly lose; drawing on scholarship on women's lower political ambition, women's decision-making differs from men's at the point of entry into politics, not at the point of reentry",
+          "url": "https://doi.org/10.1073/pnas.2026726118"
+        }
+      ],
+      "notes": "Area: social science (political science). S6 hard: two decision points (entering politics, re-entering after a loss), the genders differ on the first but not the second, so the gap is located at entry. Key paraphrases 'point of entry ... not reentry'. 'Stop seeking office' stands for 'quit politics' (the paper measures running again). Distractors: REV (the pessimistic coverage the paper argues against), CMP (narrow winners), OUT (quitting rates).",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 98,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key B paraphrased away from the passage (“whether they become candidates at all ... after narrowly losing a race” mirrored “pursue office in the first place” and “narrowly lost”); explanation adjusted"
+        ],
+        "status": "fixed",
+        "idea_check": "Surge after 2016, 212,805 candidates 1950-2018, narrow losers equally likely to quit, gap at entry not reentry confirmed in the abstract. Idea check: Bernhard, Benedictis, narrowly lose, women candidates: no item."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Two decision points must be separated (entry from earlier work, re-entry from the study); A is the pessimistic expectation the study answers, C and D unsupported. Band 6 after the key was paraphrased."
+      }
+    },
+    {
+      "id": "inferences.S11.hard.w10b3_09",
+      "template": "S11",
+      "subtype": "Received view (inborn taste) plus two site results gives a revision (acquired tolerance)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "On the inhabited Galápagos Islands, some of Darwin’s finches preferentially consume human foods over their natural diet. Because such foods are characteristically oily, salty, or sweet, the birds might possess an inherited preference for those flavors. Biologist Kiyoko Gotanda and colleagues presented small and medium ground finches with pastry flavored to taste oily, salty, or sweet, along with unflavored or bitter pastry, at three locations on Santa Cruz Island that differed considerably in their exposure to human foods. The finches displayed no consistent preference for the human-food flavors anywhere, and only at a remote location lacking human foods did they display a weak aversion to the oily pastry. These findings suggest that ______",
+      "options": [
+        "finches living near people have come to prefer the flavors of human foods through repeated contact with those foods.",
+        "taste plays no role in which foods Darwin’s finches choose to eat, whether or not they live near people.",
+        "small ground finches respond to the flavors of human foods differently than medium ground finches do.",
+        "finches near people may have grown used to the flavors of human foods rather than having been born with a taste for them."
+      ],
+      "answer_letter": "D",
+      "explanation": "The finches “displayed no consistent preference for the human-food flavors anywhere,” so an inherited preference for those flavors is unlikely to explain why some finches choose human foods. And “only at a remote location lacking human foods” did the finches “display a weak aversion to the oily pastry,” which suggests that finches near people have lost that aversion through exposure to human foods, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Contact with human foods may have changed the finches’ responses, but the finches showed no consistent preference for the human-food flavors anywhere, including the locations with human foods."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The finches at the remote location showed an aversion to oily pastry, so taste does affect what at least some of the finches will eat."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The passage reports the finches’ responses by location, not by species, so it gives no basis for comparing small and medium ground finches."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.26",
+        "3.10"
+      ],
+      "sources": [
+        {
+          "what": "Lever, Rush, Thorogood and Gotanda 2022, Royal Society Open Science 9(1):211198 (abstract via Europe PMC; full text via NCBI efetch, PMC8790341; senior author K. M. Gotanda, given name Kiyoko per ORCID 0000-0002-3666-0700, Department of Biological Sciences, Brock University): on the inhabited Galapagos Islands Darwin's finches consume human-introduced foods preferentially; pastry with flavour profiles typical of human foods (oily, salty, sweet) offered with a neutral or bitter control to small (Geospiza fuliginosa) and medium (G. fortis) ground finches at three Santa Cruz Island sites (remote El Garrapatero with no human foods, El Garrapatero beach, Puerto Ayora town); little evidence that human food flavours were preferred at any site; weak aversion to oily foods only at the remote site, with more beak-wiping there after tasting human-food flavours; finches regularly exposed to human foods might have acquired a tolerance, and latent taste preferences are unlikely to have played a major role",
+          "url": "https://doi.org/10.1098/rsos.211198"
+        }
+      ],
+      "notes": "Reviewer replacement (w10b3 review) for the Serbian peat-bog lead item, whose premise (lead deposited from the air records ancient European metal production, which fell after Rome) repeats live rhetorical_synthesis.EXPL.medium (McConnell, Roman lead in Greenland ice, a round-2 subject). Area: natural science (animal behaviour, urban ecology). S11 hard: received view (inborn liking for oily, salty and sweet tastes) plus two results (no preference anywhere; aversion only where human foods are absent) gives the revision the paper states (acquired tolerance, latent preferences unlikely). Key hedged (may) and paraphrased (grown used to for tolerance). Named only Gotanda, whose given name was confirmed on ORCID; the first author's given name is not on any fetched page. Distractors: REV (acquired preference, the paper's rejected second hypothesis), EXT (no role for taste), CMP (species). Duplicate scan: Darwin's finch, ground finch, Geospiza hits are hybrid speciation (WIC), nest permethrin cotton, caltrop spines and vampire finch, none on human foods or taste; human food: only official Boundaries black bears (hibernation chemistry), a different premise.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 113,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "subject replaced: the Serbian peat-bog lead draft repeated the premise of live rhetorical_synthesis.EXPL.medium (lead deposited from the air records ancient European metal production, rising under Rome and falling after it; McConnell, Greenland ice, also a round-2 subject); new subject Lever, Rush, Thorogood and Gotanda 2022 R Soc Open Sci (PMC8790341), Darwin’s finches and the flavours of human foods, fetched (abstract and full text; Gotanda’s given name from ORCID), grepped with no idea match, claimed and the lead claim withdrawn"
+        ],
+        "status": "fixed",
+        "idea_check": "Darwin’s finch, ground finch, Geospiza: hybrid speciation, permethrin nest cotton, caltrop spines, vampire finch, none on taste or human foods; human food: official Boundaries black bears, another premise."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key needs both results: no preference anywhere rules out an inborn taste, and aversion only where human foods are absent points to acquired tolerance. A is the paper’s own rejected hypothesis, B overreaches from the null result, C an unsupported species comparison. Solid band 6."
+      }
+    },
+    {
+      "id": "inferences.S1.hard.w10b3_10",
+      "template": "S1",
+      "subtype": "T3 consequence: leaves from mangroves near people attract fewer young fish in two tests, so human proximity may reduce reef recruitment",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Because mangrove leaf litter reliably signals the proximity of coastal habitat, chemical cues released by mangrove leaves may help guide young reef fishes toward suitable settlement habitat. In choice experiments conducted in Belize and Fiji, Rohan Brooker, Mark Hay, and colleagues found that juvenile fishes were attracted to water scented with mangrove leaves, and more strongly to leaves from mangroves growing far from human settlements than to leaves from mangroves growing near them. On small experimental reefs, leaves from the distant mangroves likewise attracted more newly settling fish, belonging to more species, than leaves from mangroves near people did. These results suggest that ______",
+      "options": [
+        "young reef fishes in Fiji depend more heavily on chemical cues from mangroves than young reef fishes in Belize do.",
+        "juvenile fishes avoid mangroves growing near human settlements because predators of young fish are more common in such areas.",
+        "human activity near the coast may alter mangrove cues in ways that reduce the number of young fish arriving on nearby reefs.",
+        "reefs located far from any mangroves would attract more young fish than reefs located near mangroves do."
+      ],
+      "answer_letter": "C",
+      "explanation": "Mangrove cues may guide young fishes “toward suitable settlement habitat,” but leaves from mangroves “growing near” human settlements were less attractive in the choice experiments, and on experimental reefs leaves from distant mangroves “attracted more newly settling fish.” Since the leaves differed only in how close to people they grew, human activity seems to change the cues, which could mean fewer fish settling on nearby reefs, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The passage reports the same pattern in both countries and gives no comparison of how strongly fish in Belize and Fiji rely on mangrove cues."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The fish responded to scented water and to leaves placed on reefs, so the difference came from the leaves’ cues; nothing in the passage concerns predators near settlements."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Fish were drawn to water scented with mangrove leaves, so the results give no reason to think that reefs far from mangroves would attract more young fish."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.21",
+        "2.10"
+      ],
+      "sources": [
+        {
+          "what": "Brooker, Seyfferth, Hunter, Sneed, Dixson, Hay 2020, Scientific Reports 10:21091 (abstract and full text via NCBI efetch, PMC7713406): mangrove leaf litter is a predictable cue to coastal habitats and could provide settlement cues for coastal fishes; in choice assays (two-channel flume) juvenile fishes from Belize and Fiji were attracted to cues from mangrove leaves and more attracted to cues from mangroves distant from human settlement; in the field, experimental reefs supplemented with leaves grown away from humans attracted more fish recruits from a greater diversity of species than reefs with leaves grown near humans; human use of coastal areas alters natural chemical cues, potentially suppressing recruitment",
+          "url": "https://doi.org/10.1038/s41598-020-77722-7"
+        }
+      ],
+      "notes": "Area: natural science (marine ecology, chemical ecology). S1 hard T3: the controlled factor (leaves from mangroves near vs far from people) in two settings (flume, experimental reefs) plus the premise that cues guide settlement gives the consequence for recruitment. Key hedged ('may', 'in ways that'), as the paper says 'potentially suppressing recruitment'. Distractors: CMP (countries), CAUSE (predators), REV (reefs without mangroves). The bank's reef-sound items (acoustic enrichment) concern a different cue and a restoration method.",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 104,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "Choice assays in Belize and Fiji, stronger attraction to leaves from mangroves far from people, more recruits and species on reefs with those leaves, potentially suppressed recruitment confirmed in the abstract. Idea check: mangrove, Brooker, Dixson, settlement cue, larval odour: Dixson and Hay gobies and seaweed cue (live INF S1), salmon natal odour (CTC), reef acoustic items: other premises."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Needs the cue premise joined to both experiments; B (predators near settlements) is a strong rival killed because the leaves themselves differed. Solid band 6."
+      }
+    },
+    {
+      "id": "inferences.S7.hard.w10b3_11",
+      "template": "S7",
+      "subtype": "T4 conditional: heat cut work hours in boom years but not in the recession, so the response depends on job-market conditions",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Because working in extreme heat poses health risks, employees in heat-exposed industries such as agriculture, construction, and manufacturing might be expected to reduce their working hours when temperatures soar. Matthew Neidell, Joshua Graff Zivin, and colleagues tested this expectation using US time-use survey data from 2003 to 2018. During periods of economic expansion, such workers spent about 2.6 fewer minutes working for every degree above 90°F on a given day; during the Great Recession of 2008–2014, a time of intense competition for employment, temperature did not significantly affect the time they spent working. This finding suggests that ______",
+      "options": [
+        "these workers’ willingness to reduce their hours on extremely hot days may depend on how anxious they are about keeping their jobs.",
+        "the health risks of working in extreme heat were smaller during the Great Recession than during periods of economic growth.",
+        "these workers made up for the time lost on very hot days by working longer on cooler days.",
+        "heat reduced the time worked in agriculture more than it reduced the time worked in construction or manufacturing."
+      ],
+      "answer_letter": "A",
+      "explanation": "On hot days, the workers spent less time working during “periods of economic expansion,” but in the Great Recession, “a time of intense competition for employment,” temperature did not significantly affect working time. Since the heat posed the same kind of risk in both periods, the difference points to the job market: workers seem to cut back only when they are less worried about losing their jobs, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The passage gives no reason to think heat was less dangerous during the recession; what changed between the periods was competition for jobs, not the health risk of working in heat."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study measured time worked on hot days compared with others; the passage says nothing about workers adding hours on cooler days."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The three industries are named together as heat-exposed; the passage reports no comparison among them."
+        }
+      },
+      "models": [
+        "3.14",
+        "3.15",
+        "2.8"
+      ],
+      "sources": [
+        {
+          "what": "Neidell, Graff Zivin, Sheahan, Willwerth, Fant, Sarofim, Martinich 2021, PLoS ONE 16(8):e0254224 (abstract and full text via NCBI efetch, PMC8386856): workers in climate-exposed industries (agriculture, construction, manufacturing) face health risks on high-temperature days and may reduce work; American Time Use Survey 2003-2018; no significant relationship between temperature and hours worked during the Great Recession (2008-2014), perhaps due to high competition for employment; during growth periods (2003-2007, 2015-2018) about 2.6 minutes less work per degree above 90 relative to a 90-degree day; authors attribute the difference to worker bargaining power and job security concerns (supply-side factors)",
+          "url": "https://doi.org/10.1371/journal.pone.0254224"
+        }
+      ],
+      "notes": "Area: social science (labor economics, climate). S7 hard T4: two periods with opposite outcomes give a conditional (the response depends on job-market conditions); the key paraphrases the paper's job-security and bargaining-power reading. An employer-side distractor was avoided because the passage alone could not rule it out. Distractors: CAUSE (risk changed), OUT (compensating hours), CMP (industries).",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 98,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "2.6 minutes per degree above 90 in growth periods, no significant effect in the Great Recession, competition for employment, supply-side reading confirmed in the abstract. Idea check: Neidell, Graff Zivin, heat and hours worked, time use: no item."
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The conditional must be inferred from “intense competition for employment”; B (risk changed) is a tempting rival, C and D unsupported. Solid band 6."
+      }
+    },
+    {
+      "id": "inferences.S5.medium.w10b3_12",
+      "template": "S5",
+      "subtype": "T5 evidential status: residues found equally on unused control stones mean a residue on a tool is not conclusive evidence of use",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Chemical techniques now allow archaeologists to identify microscopic organic residues on stone tools, and such residues are frequently interpreted as evidence of how the tools were used—for butchering animals, for example, or for working wood. At Crvena Stijena, a Middle Paleolithic site in Montenegro, anthropologists Ellery Frahm, Gilliane Monnier, and their colleagues examined stone tools alongside unmodified stones from the same sediments that had never been used as tools. Comparable organic residues adhered to both. This result suggests that an organic residue on a stone tool from such a site ______",
+      "options": [
+        "may not by itself reveal how the tool was used, since similar material clings to unused stones.",
+        "cannot date from the Middle Paleolithic, since comparable residues are also found on stones that no one used as tools during that period.",
+        "is more likely to come from butchering animals than from working wood, since the site’s sediments contain relatively little plant material.",
+        "would be considerably easier to identify if the tool’s surface were thoroughly cleaned before the residue was chemically analyzed."
+      ],
+      "answer_letter": "A",
+      "explanation": "Residues are “frequently interpreted as evidence of how the tools were used,” but comparable residues “adhered to both” the tools and stones “that had never been used as tools.” Since such material turns up on stones no one used, a residue on a tool may simply come from the surrounding sediment, so it is not conclusive evidence of use, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The control result shows only that a residue need not come from use; residue from the sediment could still be ancient, so nothing shows the residues are modern."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "Meat and wood are mentioned only as examples of uses; the passage says nothing about how much plant material the sediments contain."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The passage does not discuss cleaning tools; cleaning could also remove the residue the analysis is meant to study, and nothing suggests it would separate use residues from sediment residues."
+        }
+      },
+      "models": [
+        "2.11",
+        "2.18",
+        "2.20"
+      ],
+      "sources": [
+        {
+          "what": "Frahm, Adler, Gasparyan, Luo, Mallol, Pajović, Tostevin, Yeritsyan, Monnier 2022, PLoS ONE 17(4):e0266362 (abstract; author affiliations from Europe PMC): compositional (SEM, FTIR) identification of organic lithic micro-residues; at Crvena Stijena (Montenegro, Middle Palaeolithic) non-artifact controls studied alongside artifacts showed organic residues adhered to both, indicating they are prevalent throughout the sediments and not necessarily related to use; authors propose starting from the null hypothesis that minuscule organic residues reflect contamination; Frahm (Yale anthropology), Monnier (Minnesota anthropology)",
+          "url": "https://doi.org/10.1371/journal.pone.0266362"
+        }
+      ],
+      "notes": "Area: history and archaeology (research methods in residue analysis). S5 medium T5: the control stones are the equally good rival source, so a residue on a tool is not established as use evidence. 'To cut meat, for example, or to work wood' are illustrative uses written for the passage (the paper concerns use residues generally). Distractors: EXT (not ancient; the paper notes ancient contamination exists), OUT (meat vs wood), OUT (cleaning).",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 91,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "Non-artifact controls at Crvena Stijena carried residues as the tools did, residues not necessarily from use, confirmed in the abstract. Idea check: residues on tools also appear in pending INF w9b1_13 (Pragatto daggers, residues show butchery); judged a different premise (a contamination control that undercuts residue evidence) and kept; organic residues in pottery items are another premise."
+      }
+    },
+    {
+      "id": "inferences.S11.medium.w10b3_13",
+      "template": "S11",
+      "subtype": "T1 revision: female preference for high-frequency calls means echolocation is not shaped by ecology alone",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Bats use echolocation calls both to find food and to communicate. Because the features of a species’ calls are closely tied to how and where it hunts, it has commonly been assumed that echolocation has been shaped by ecological demands. Studying Mehely’s horseshoe bats (Rhinolophus mehelyi) in Bulgaria, Sébastien Puechmaille and colleagues found that a male’s peak call frequency reliably indicates his body size, that females preferred males with higher-frequency calls during the mating season, and that those males sired more offspring. These findings suggest that ______",
+      "options": [
+        "male R. mehelyi with high-frequency calls find more insects to eat than other males do, which is why they grow larger.",
+        "the call frequencies of R. mehelyi may reflect females’ choice of mates as well as the requirements of hunting.",
+        "female R. mehelyi rely on the calls of nearby males rather than on their own calls to locate food during the mating season.",
+        "R. mehelyi call at higher frequencies during the mating season than at other times of the year."
+      ],
+      "answer_letter": "B",
+      "explanation": "Call features had been assumed to be “shaped by ecological demands.” But in R. mehelyi, “females preferred males with higher-frequency calls,” and “those males sired more offspring,” so high-frequency calls are passed on through mating success, not only through success at hunting. Mate choice may therefore have helped shape the species’ call frequencies, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The study links call frequency to body size and to mating success; it reports nothing about how many insects high-frequency males catch, and it does not say the calls make the males larger."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Females are said to use males’ calls in choosing mates; the passage says nothing about females using males’ calls to find food."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study compares males with one another during the mating season; it does not compare the species’ calls across seasons."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.13",
+        "2.15"
+      ],
+      "sources": [
+        {
+          "what": "Puechmaille, Borissov, Zsebok, Allegrini, Hizem, Kuenzel, Schuchmann, Teeling, Siemers 2014, PLoS ONE 9(7):e103452 (abstract and full text via NCBI efetch, PMC4116191): echolocation has a dual role in foraging and communication; call characteristics directly related to the exploitation of ecological niches, so it is commonly assumed that echolocation has been shaped by ecology via natural selection; in Rhinolophus mehelyi, studied under Bulgarian permits (Tabachka Bat Research Station), peak frequency is an honest signal of body size, females preferentially select males with high-frequency calls during the mating season, high-frequency males sire more offspring; data refute the sole role of ecology",
+          "url": "https://doi.org/10.1371/journal.pone.0103452"
+        }
+      ],
+      "notes": "Area: natural science (animal behaviour, sexual selection). S11 medium: received view (echolocation shaped by ecology) plus three linked findings gives the revision (mate choice shapes it too). 'Reliably indicates' paraphrases 'honest signal'. Key avoids 'sexual selection' and 'natural selection'. Distractors: CAUSE (foraging route to size), MIX (females using males' calls to hunt), OUT (seasonal comparison).",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 87,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "Peak frequency an honest signal of size, female preference for high-frequency males, more offspring, refuting the sole role of ecology confirmed in the abstract. Idea check: horseshoe bat, Rhinolophus, Puechmaille, echolocation plus mate: no item on mate choice."
+      }
+    },
+    {
+      "id": "inferences.S11.medium.w10b3_14",
+      "template": "S11",
+      "subtype": "T1 revision: imaging reveals the expected rays, so the painting's apparent departure from convention reflects visibility, not the painter's choice",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Rays of light streaming from Christ toward the surrounding figures are a characteristic element of depictions of the Transfiguration, an episode from the Christian Gospels, and they appear in the sixth-century mosaic of the scene at Saint Catherine’s Monastery in Sinai. In the Transfiguration decorating a Byzantine church at Shivta, in present-day Israel, however, investigators had never identified such rays. Using an imaging technique that makes the pigment Egyptian blue luminesce, archaeologists Ravit Linn, Yotam Tepper, and Guy Bar-Oz detected rays emerging from Christ in areas where no paint is visible to the naked eye. These findings suggest that ______",
+      "options": [
+        "the painter at Shivta deliberately made the rays faint so that the painting would stand apart from other depictions of the Transfiguration.",
+        "the Shivta painting only appeared to depart from the usual way of depicting the scene because part of it can no longer be seen.",
+        "the painter at Shivta most likely copied the composition directly from the mosaic at Saint Catherine’s Monastery.",
+        "the rays were probably added to the Shivta painting by a later artist who wanted it to match other depictions of the scene."
+      ],
+      "answer_letter": "B",
+      "explanation": "Rays from Christ are “a characteristic element” of the scene, yet at Shivta “investigators had never identified such rays.” The imaging found rays “in areas where no paint is visible to the naked eye,” so the painting did include the standard motif; it only seemed to lack it because that part is now invisible, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The rays are invisible to the naked eye today, but nothing suggests the painter meant them to be faint; including them at all shows the painting followed the usual depiction rather than standing apart from it."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Sharing a standard motif with the Sinai mosaic shows only that both follow the usual depiction; it does not show that one was copied from the other."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The passage gives no evidence about when the rays were painted or by whom; it says only that the imaging revealed them."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.13",
+        "1.13"
+      ],
+      "sources": [
+        {
+          "what": "Linn, Tepper, Bar-Oz 2017, PLoS ONE 12(9):e0185149 (abstract, full text via NCBI efetch PMC5614614, affiliations University of Haifa): Transfiguration scene in a Byzantine church at Shivta, Israel; visible induced luminescence imaging mapped Egyptian blue; previously undetected rays of light emerging from the body of Christ and illuminating the other figures; motif is an important part of the Transfiguration narrative and appears in most of its depictions elsewhere, including the 548-565 CE apse mosaic at St Catherine's monastery, Sinai, where rays emerge from Christ to the other figures; not previously identified in this painting as it was undetectable by any other technique; Egyptian blue detected in areas where no paint could be detected by the naked eye",
+          "url": "https://doi.org/10.1371/journal.pone.0185149"
+        }
+      ],
+      "notes": "Area: humanities and arts (Byzantine wall painting) with archaeometry. S11 medium: received picture (Shivta apparently lacks the standard rays) plus counterevidence (imaging reveals them) gives the revision. The other Shivta item in the bank (CoE w5b4_03) is on pigeon bones, a different subject. Distractors: REV (deliberately faint), EXT (copied from Sinai), CAUSE (later addition).",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 100,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "explanation punctuation: closing quotation mark moved after the period (“...such rays.”)"
+        ],
+        "status": "fixed",
+        "idea_check": "Previously undetected rays, Egyptian blue in areas with no visible paint, the Sinai apse mosaic with rays confirmed in the abstract and full text. Idea check: Shivta, Transfiguration, Egyptian blue: CoE w5b4_03 (Shivta pigeons) and RS Egyptian vs Maya blue, other premises."
+      }
+    },
+    {
+      "id": "inferences.S2.medium.w10b3_15",
+      "template": "S2",
+      "subtype": "T3 prediction: competing spellings create uncertainty, so a correctly spelled word with a frequent misspelling should be recognized more slowly",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Readers of a frequently misspelled word encounter both its correct spelling and an incorrect alternative, such as “tomorrow” and “tommorrow.” According to learning theories, the two spellings serve as competing cues to the word’s pronunciation and meaning, and the more nearly equal their frequencies of occurrence, the greater a reader’s uncertainty about how the word is spelled. Linguist Victor Kuperman and colleagues evaluated these theories using eye-tracking experiments in which participants read sentences in Chinese, English, Finnish, Greek, or Hebrew. If the theories are correct, then a word that is spelled correctly should ______",
+      "options": [
+        "be read more quickly in a language whose spelling closely reflects pronunciation than in a language whose spelling does not.",
+        "be recognized more slowly if readers encounter it misspelled almost as often as they encounter it spelled correctly.",
+        "be recognized more slowly the more often readers have previously encountered its correct spelling.",
+        "make readers more likely to misspell it themselves after they have read it in a sentence."
+      ],
+      "answer_letter": "B",
+      "explanation": "The theories say competing spellings create uncertainty, which is greatest when the two spellings occur with “more nearly equal” frequencies. A reader who is uncertain about a word should be slower to recognize it even in its correct form, so a correctly spelled word whose misspelling is almost as common should take longer to recognize, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The theories concern uncertainty created by competing spellings of a word; the passage says nothing about how closely each language’s spelling reflects pronunciation."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Meeting the correct spelling more often makes it more frequent relative to the misspelling, which lowers uncertainty, so it should speed recognition rather than slow it."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The experiments measure how readers recognize words, not how they spell them, and the theories make no claim about readers’ own spelling."
+        }
+      },
+      "models": [
+        "2.3",
+        "2.12",
+        "2.22"
+      ],
+      "sources": [
+        {
+          "what": "Kuperman, Bar-On, Bertram, Boshra, Deutsch, Kyröläinen, Mathiopoulou, Oralova, Protopapas 2021, Journal of Experimental Psychology: General 150(10) (abstract; Kuperman, Department of Linguistics and Languages, per Europe PMC): five languages (Chinese, English, Finnish, Greek, Hebrew); learning theories predict that correct and incorrect spelling alternatives (e.g. tomorrow and tommorrow) provide competing cues to the sound and meaning of a word, and the closer the alternatives are in frequency of occurrence, the more uncertain the reader; entropy as the index; predicted that higher entropy would lead to slower recognition of words even when spelled correctly; confirmed in eye-tracking sentence-reading experiments in all five languages",
+          "url": "https://doi.org/10.1037/xge0001038"
+        }
+      ],
+      "notes": "Area: social science (linguistics, reading research). S2 medium T3: principle (near-equal frequencies of competing spellings raise uncertainty) applied to a correctly spelled word gives the prediction the study confirmed. The 'tomorrow' example is the paper's own. Option A echoes the paper's orthographic-transparency interaction, which the passage does not mention, so it is unsupported by the text. Distractors: OUT, REV, OUT.",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 94,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "Five languages, competing spellings, entropy, slower recognition even of correct spellings confirmed in the abstract. Idea check: misspell, Kuperman, eye tracking: no item on spelling variants."
+      }
+    },
+    {
+      "id": "inferences.S3.medium.w10b3_16",
+      "template": "S3",
+      "subtype": "T5 casting doubt: single-year plant remains in the mortar date both building stages near Herod, ruling out an early Islamic date",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Wilson’s Arch once carried a causeway onto Jerusalem’s Temple Mount, but scholars’ proposed dates for its construction have spanned approximately 700 years, from the reign of Herod the Great to the early Islamic period. Builders frequently incorporated charred plant matter into mortar and plaster, and because seeds, twigs, and grasses each represent a single year’s growth, their radiocarbon ages indicate when the mortar was prepared. Johanna Regev, Elisabetta Boaretto, and colleagues dated such remains from the arch’s two construction stages and determined that both fell within roughly 70 years beginning around Herod’s reign. These results undermine the view that ______",
+      "options": [
+        "the arch was enlarged at some point after its initial construction rather than being completed in a single building campaign.",
+        "charred plant matter preserved in ancient mortar can be radiocarbon dated to establish when the structure containing it was built.",
+        "construction of the arch was initiated during or shortly after the reign of Herod the Great.",
+        "the arch was first built centuries after Herod, in the early Islamic period."
+      ],
+      "answer_letter": "D",
+      "explanation": "Seeds, twigs, and grasses “each represent a single year’s growth,” so their ages show when the mortar was made. The remains from both stages “fell within roughly 70 years beginning around Herod’s reign,” which rules out a first construction some 700 years later in the early Islamic period, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "polarity trap (POL)",
+          "why_wrong": "The arch had “two construction stages,” so the results support, rather than cast doubt on, the idea that it was enlarged after it was first built."
+        },
+        "B": {
+          "recipe": "polarity trap (POL)",
+          "why_wrong": "The study relies on exactly this method, so its results support the idea rather than undermining it."
+        },
+        "C": {
+          "recipe": "polarity trap (POL)",
+          "why_wrong": "The dates begin around Herod’s reign, so the results are consistent with the arch being begun then; they do not cast doubt on it."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.5",
+        "2.16"
+      ],
+      "sources": [
+        {
+          "what": "Regev, Uziel, Lieberman, Solomon, Gadot, Ben-Ami, Regev, Boaretto 2020, PLoS ONE 15(6):e0233307 (abstract and full text via NCBI efetch, PMC7269203): prior opinions on the arch's date spanned some 700 years, from the Herodian period to the Umayyad period; the arch and pier provided access to the Temple Mount (Great Causeway); charred remains were often incorporated as additives in ancient plaster and mortar; dated samples were single pieces of short-lived material (seeds, twigs, grasses) representing a single growth year; two construction stages, the first during or slightly after Herod's reign and the second an enlargement under the Roman procurators, within a range of 70 years rather than 700",
+          "url": "https://doi.org/10.1371/journal.pone.0233307"
+        }
+      ],
+      "notes": "Area: history and archaeology (Jerusalem, dating). S3 medium with the negative frame of official 2.4: rule (single-year plant remains date the mortar) plus observation (both stages within 70 years of Herod) rejects the early Islamic dating. All three wrong options are claims the results support (POL), as in 2.4 D; each is a true statement about the study, which is the trap. 'Early Islamic period' stands for the paper's Umayyad period.",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 100,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "700-year span from Herodian to Umayyad, short-lived single-year remains, two stages within 70 years from Herod, Great Causeway confirmed in the abstract and full text. Idea check: Wilson’s Arch, Temple Mount, Herod, mortar dating: TRN w8b4_01 (lime mortar carbonate dating, limestone contamination) and INF w8b1_19 (Herod’s bathtubs), other premises."
+      }
+    },
+    {
+      "id": "inferences.S7.medium.w10b3_17",
+      "template": "S7",
+      "subtype": "T1 conditional: island birds are usually duller but more colourful where raptors are few, so the outcome depends on predation",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Birds living on islands tend to evolve duller plumage than their mainland relatives, a pattern often attributed to weaker sexual selection on islands. Some island species, however, are noticeably more colorful than their closest mainland relatives, and why this occurs has remained unexplained. Comparing 110 bird species found only on islands with their closest mainland relatives, while accounting for predation and coloration on the mainland, ecologists Louis Bliard, Claire Doutrelant, and colleagues found that island species were likelier to have become more colorful where the islands supported fewer species of raptors—birds of prey—large enough to hunt them. This finding suggests that ______",
+      "options": [
+        "whether an island bird evolves duller or more colorful plumage than its mainland relatives may depend partly on how much threat it faces from predators.",
+        "island birds evolve more colorful plumage chiefly because sexual selection is stronger on islands than it is on the mainland.",
+        "mainland birds would rapidly evolve duller plumage if the raptors that hunt them were to disappear from the mainland.",
+        "island species with colorful plumage maintain larger populations than duller island species do."
+      ],
+      "answer_letter": "A",
+      "explanation": "Island birds “tend to evolve duller plumage,” yet some are “more colorful,” and the colorful cases occur more where islands have “fewer species of raptors.” The direction of change therefore seems to depend in part on predation pressure, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The passage links duller island plumage to weaker sexual selection on islands, and it ties the colorful exceptions to fewer predators, not to stronger sexual selection."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Fewer predators went with more colorful plumage, so losing predators would, if anything, favor brighter rather than duller birds; the study also concerns island species, not mainland ones."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study relates color to the number of predator species; it says nothing about population sizes."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.14",
+        "1.2"
+      ],
+      "sources": [
+        {
+          "what": "Bliard, Paquet, Robert, Dufour, Renoult, Grégoire, Crochet, Covas, Doutrelant 2020, Biology Letters 16(4):20200002 (abstract; Bliard and Doutrelant at CEFE, Montpellier, per Europe PMC): island syndrome in birds includes a tendency for duller plumage, possibly from relaxed sexual selection; some insular species are more colourful than mainland relatives; comparative analyses of 110 pairs of insular endemic species and closest mainland relatives; likely negative relationship between insular coloration and insular richness of raptors of suitable mass, species more likely to become more colourful as the number of insular predators decreased; brightness not influenced by predation",
+          "url": "https://doi.org/10.1098/rsbl.2020.0002"
+        }
+      ],
+      "notes": "Area: natural science (evolution, ornithology). S7 medium: two outcomes on islands (usual dulling, colorful exceptions) and the feature that separates them (few raptors) give a 'depends on' conclusion. 'Large enough to hunt them' renders 'raptors of suitable mass'. 'Ecologists' fits the CEFE ecology lab. Hedged key ('may depend partly'), as the paper reports a 'likely' relationship. Distractors: REV (sexual selection), REV (mainland), OUT.",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 102,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "110 pairs, colourfulness higher where fewer raptors of suitable mass, controlling for mainland predation and colour confirmed in the abstract. Idea check: island plus plumage, Bliard, Doutrelant, raptor: no item on island colour."
+      }
+    },
+    {
+      "id": "inferences.S9.medium.w10b3_18",
+      "template": "S9",
+      "subtype": "T2 belief: insisting that collectors transcribe the music with the words shows a view of melody as integral to a folk song",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In the early 1850s, the French government announced a project to collect the folk songs of France’s provinces. Novelist George Sand, who had been rendering music in her fiction for nearly two decades, most recently the folk music of the rural Berry region, responded in her essay Les Visions de la nuit dans les campagnes (1851–1853) by criticizing the project’s methods of collection as perfunctory. According to scholar Anne Marcoline, Sand was adamant not only that the songs be gathered more rigorously but also that their music be recorded along with their lyrics. Sand’s insistence suggests that she regarded ______",
+      "options": [
+        "the singers of the Berry region as unwilling to share their songs with collectors employed by the government.",
+        "her own novels as a more accurate record of rural French music than any government archive could provide.",
+        "the lyrics of folk songs as less deserving of preservation than the melodies to which they were sung.",
+        "a folk song’s melody as so essential to it that a record of the words alone would not adequately preserve the song."
+      ],
+      "answer_letter": "D",
+      "explanation": "Sand was “adamant” that the songs’ “music be recorded along with their lyrics,” which only makes sense if a collection of lyrics alone would leave out something essential. She therefore saw the melody as part of what a folk song is, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "Sand’s criticism concerns how the collectors worked, not whether singers were willing to share their songs; the passage says nothing about the singers’ attitude."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Sand asked for a more rigorous government collection, which suggests she valued such an archive; nothing indicates she thought her novels could replace it."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Sand wanted the music recorded “along with” the lyrics, so she valued both; nothing suggests she ranked the words below the melodies."
+        }
+      },
+      "models": [
+        "2.9",
+        "3.7",
+        "1.11"
+      ],
+      "sources": [
+        {
+          "what": "Marcoline 2015, Nineteenth-Century Music Review 12(2) (abstract via Crossref): in Les Visions de la nuit dans les campagnes (1851-1853) George Sand responded to the French government's newly announced project of collecting the popular or folk songs of France with a critique of its methods of collection as perfunctory; Sand was adamant about a more rigorous approach and about the inclusion of the music with the lyrics; her critique came after nearly two decades of rendering music in her fiction and a decade focused on folk music in her rustic novels, set in the Berry region; defense against the loss of the musical heritage of provincial France",
+          "url": "https://doi.org/10.1017/S1479409815000300"
+        }
+      ],
+      "notes": "Area: humanities (literature and music history). S9 medium T2: an action (insisting that music be recorded with lyrics) reveals a belief (melody integral to the song). 'Early 1850s' is inferred from the essay's 1851-1853 dates and the abstract's 'newly announced project'; no exact decree year is given. Marcoline's field is not stated (Crossref gives no affiliation), so she is called a scholar. Bank folk-song items (Dutch melodies, Janacek, Komitas) concern other subjects.",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 100,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "Government folk-song project, Sand’s critique as perfunctory, insistence on music with lyrics, Berry and two decades of music in fiction confirmed in the Crossref abstract. Idea check: George Sand (CoE w4b5_10 Devil’s Pool excerpt), folk-song collecting (Janacek INF w9b3_18, Dutch melodies, Komitas): other premises."
+      }
+    },
+    {
+      "id": "inferences.S6.medium.w10b3_19",
+      "template": "S6",
+      "subtype": "T1: the sexes overlap but mates do not, so the separation of partners is not a sex difference in winter range",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Migratory seabirds that pair for life risk failing to reunite with their partners after winter. Partners might minimize this risk by remaining in contact, or males and females might instead winter in separate areas, each particularly favorable to one sex. Tracking southern rockhopper penguins (Eudyptes chrysocome) with light-based geolocators, Jean-Baptiste Thiebot, Maud Poisbleau, and colleagues found that the winter distributions of males and females largely overlapped, yet mates were on average about 600 kilometers apart; all of the tracked females re-paired with their previous partners afterward. These findings suggest that ______",
+      "options": [
+        "because the winter ranges of the two sexes overlap, rockhopper partners generally spend the winter close enough to remain in contact.",
+        "rockhopper pair bonds depend on partners’ keeping in contact during winter, which is why the tracked birds re-paired.",
+        "female rockhopper penguins travel farther from their breeding colonies in winter than male rockhopper penguins do.",
+        "the winter separation of rockhopper partners does not arise from males and females favoring different areas."
+      ],
+      "answer_letter": "D",
+      "explanation": "Males and females had winter distributions that “largely overlapped,” so the sexes did not use separate areas. Yet mates were “about 600 kilometers apart.” Partners’ separation therefore cannot be explained by a difference between the areas the sexes favor, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Overlap between the two sexes as groups does not place any particular pair together; the passage says mates were on average about 600 kilometers apart."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The partners were far apart in winter yet still re-paired, which shows the pair bonds survived without the partners keeping in contact."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The passage compares where the sexes wintered, finding overlap, but gives no comparison of how far each sex traveled from the colony."
+        }
+      },
+      "models": [
+        "2.7",
+        "1.10",
+        "1.12"
+      ],
+      "sources": [
+        {
+          "what": "Thiebot, Bost, Dehnhard, Demongin, Eens, Lepoint, Cherel, Poisbleau 2015, Biology Letters 11(11):20150429 (abstract; Thiebot at the National Institute of Polar Research, Poisbleau at the University of Antwerp, per Europe PMC): risk of failed re-pairing after winter in monogamous migratory seabirds; tested whether partners maintain contact or exploit sex-specific winter niches; light-based geolocation of southern rockhopper penguins Eudyptes chrysocome; spatial distribution of the sexes largely overlapped, yet mates were on average 595 ± 260 km (up to 2500 km) apart; isotopic niches of the sexes overlapped; all tracked females re-mated with previous partners after winter; pair-wise segregation in the absence of sex-specific winter niches",
+          "url": "https://doi.org/10.1098/rsbl.2015.0429"
+        }
+      ],
+      "notes": "Area: natural science (seabird ecology). S6 medium: the sexes do not differ (overlap) but mates do (600 km apart), so the separation of partners is not a sex difference. 'About 600 kilometers' rounds 595 km. The passage's 'all of the tracked females re-paired' follows the abstract ('the tracked females ... all re-mated with their previous partners'). Distractors: MIX (population overlap read as pair proximity), REV (contact needed), CMP (distance from colony; the paper reports only time at sea).",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 91,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "idea_check": "Overlapping winter distributions, mates about 595 km apart, all tracked females re-mated, no sex-specific niches confirmed in the abstract. Idea check: rockhopper, Thiebot, Poisbleau, mates apart in winter: no item."
+      }
+    },
+    {
+      "id": "inferences.S9.easy.w10b3_20",
+      "template": "S9",
+      "subtype": "T4 reason behind a behaviour: monkeys drink less when they eat more flowers, so the flowers supply water",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Brown howler monkeys (Alouatta guariba clamitans) live in the treetops of Brazil’s Atlantic Forest, where they feed on leaves, fruits, and flowers. They also drink water, which they obtain from tree holes and plants high in the canopy as well as from streams and pools on the ground, where the risk from predators is considerably higher. Researchers Óscar Chaves, Júlio César Bicca-Marques, and colleagues monitored fourteen groups of these monkeys and recorded how frequently each group drank. The monkeys drank less often on days when they consumed more flowers. This finding suggests that ______",
+      "options": [
+        "the flowers the monkeys eat provide some of the water their bodies need.",
+        "the monkeys drink more often when their groups live in larger areas of forest.",
+        "flowers make up most of what the monkeys eat at every time of the year.",
+        "the monkeys climb down to drink from streams only when no water can be found in the treetops."
+      ],
+      "answer_letter": "A",
+      "explanation": "The monkeys need water and get some by drinking, but they “drank less often on days when they consumed more flowers.” Needing to drink less when eating flowers suggests that the flowers themselves supply water, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The passage does not compare groups living in forest areas of different sizes; it links drinking to how many flowers the monkeys ate."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The passage lists flowers as one of three foods and says nothing about how much of the diet they make up in any season."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The passage names water sources both in the canopy and on the ground but gives no rule for when the monkeys use the ground sources."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.8",
+        "1.11"
+      ],
+      "sources": [
+        {
+          "what": "Chaves, Fortes, Hass, Azevedo, Stoner, Bicca-Marques 2021, PLoS ONE 16(2):e0236974 (abstract; authors at PUCRS, Porto Alegre, per Europe PMC): 14 wild groups of brown howler monkeys (Alouatta guariba clamitans) in Atlantic Forest fragments, southern Brazil; folivorous-frugivorous arboreal mammal; water sources streams, treeholes, bromeliads in the canopy, pools and rivers; drinking in terrestrial sources carries high predation risk; daily frequency of drinking influenced negatively by flower consumption (and positively by rainfall and temperature); confirms the importance of preformed water in flowers to satisfy the howlers' water needs",
+          "url": "https://doi.org/10.1371/journal.pone.0236974"
+        }
+      ],
+      "notes": "Area: natural science (primate ecology). S9 easy T4: a behaviour pattern (drinking less on flower-eating days) reveals its reason (water from flowers), the paper's own conclusion. 'Plants high in the canopy' stands for bromeliads. Temperature and rainfall effects left out to keep one clear link. Distractors: CMP (fragment size, which the paper found negligible), EXT, EXT.",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 94,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "register: “observed” to “monitored” (easy tier long-word share)"
+        ],
+        "status": "fixed",
+        "idea_check": "Fourteen groups, ground drinking riskier, drinking negatively related to flower consumption, preformed water in flowers confirmed in the abstract. Idea check: howler, Bicca-Marques, water from food: kangaroo rats (TRN) and gerenuk (FSS) state that animals get water from food in other ways; judged a different premise (inferring a water source from drinking frequency)."
+      }
+    },
+    {
+      "id": "inferences.S2.easy.w10b3_21",
+      "template": "S2",
+      "subtype": "T3 consequence: composers expected soloists to play in the tuttis, so performances in which they rest differ from what was intended",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In a concerto, a soloist performs with an orchestra, and in passages called tuttis the full orchestra plays together. Today, soloists performing eighteenth-century flute and oboe concertos usually rest during the tuttis. But researcher Carey Campbell investigated the printed and handwritten parts that players used back then, along with instructions in music books of the period. Campbell found that many composers of the time expected woodwind soloists to keep playing during some or all of the tuttis. This finding suggests that today’s performances of these concertos ______",
+      "options": [
+        "may sound different from the way many of their composers intended.",
+        "would sound better if the orchestra rested whenever the soloist was playing.",
+        "include more flute and oboe concertos than eighteenth-century concerts typically did.",
+        "should be performed by soloists alone, without any orchestra accompanying them."
+      ],
+      "answer_letter": "A",
+      "explanation": "Today, soloists “usually rest during the tuttis,” but many composers “expected woodwind soloists to keep playing” in those passages. So modern performances leave out parts the composers wanted played, which means they may not sound the way the composers intended, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "recommendation (REC)",
+          "why_wrong": "The passage is about what composers expected soloists to do, not about how to make the music sound better, and it says nothing about the orchestra resting."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The passage never compares how many concertos are performed today with how many were performed in the eighteenth century."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The finding concerns the soloist’s part in the tuttis; nothing suggests the orchestra should be removed, and a concerto by definition includes one."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.15"
+      ],
+      "sources": [
+        {
+          "what": "Campbell 2010, Eighteenth-Century Music 7(1) (abstract via Crossref): today late eighteenth-century flute or oboe concerto soloists usually rest during tutti passages, probably not what most composers had in mind; primary source evidence (printed and manuscript parts, supported by statements in contemporary treatises) reveals that many eighteenth-century composers expected woodwind soloists to participate during all or some orchestral ritornellos; reinstating the soloist in the tuttis would alter the way these concertos sound",
+          "url": "https://doi.org/10.1017/S1478570609990455"
+        }
+      ],
+      "notes": "Area: humanities (music history, performance practice). S2 easy T3: principle (composers expected soloists to play in tuttis) applied to today's practice (soloists rest) gives the consequence the paper states (the concertos would sound different with the soloist reinstated). 'Music instruction books' renders 'contemporary treatises' in easy-tier wording. Campbell's field is not stated (Crossref gives none), so 'researcher'. No concerto-performance-practice item in the bank (no hits for tutti or ritornello).",
+      "stem": "Which choice most logically completes the text?",
+      "word_count": 87,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "register eased toward CB easy figures: sentence on Campbell’s sources rewritten in plainer words (“parts that players used back then,” “instructions in music books of the period”), one repeated “eighteenth-century” cut"
+        ],
+        "status": "fixed",
+        "idea_check": "Soloists today rest in tuttis, primary sources and treatises show many composers expected woodwind soloists to play in some or all ritornellos, reinstating them would alter the sound confirmed in the Crossref abstract. Idea check: concerto, tutti, ritornello, Campbell: no item on performance practice."
+      }
+    },
+    {
+      "id": "inferences.S8.easy.w10b3_22",
+      "template": "S8",
+      "subtype": "Co-occurrence (upbeat hits and warm, dry weather) gives a link",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Manuel Anglada-Tort and his team examined approximately 24,000 songs that reached the weekly top charts in the United Kingdom between 1953 and 2019. They measured features of each song, such as how energetic and how cheerful it sounded, and compared them with temperature and rainfall records from the weeks the song spent on the charts. Energetic, cheerful songs were more common on the charts when temperatures were warm and rainfall was low. This remained true even after the team accounted for the year and the month, so the pattern was not simply a result of seasonal differences. This finding suggests that ______",
+      "options": [
+        "songs that come out in the summer usually stay on the charts longer than songs that come out in the winter.",
+        "record companies release most of their cheerful songs during the warmest months of the year.",
+        "the weather may affect what kind of music people want to hear.",
+        "people listen to music less often when the weather is wet than when it is dry."
+      ],
+      "answer_letter": "C",
+      "explanation": "“Energetic, cheerful songs were more common on the charts when temperatures were warm and rainfall was low,” and this “remained true even after the team accounted for the year and the month.” Since the songs that people made popular changed with the weather, the weather may influence what music people want to hear, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study compared features of songs with temperature and rainfall; the passage says nothing about how long summer or winter releases stayed on the charts."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The pattern held after the team accounted for the month, so it cannot be explained by when during the year record companies release their songs."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study looked at what kinds of songs were popular, not at how often people listen to music in different weather."
+        }
+      },
+      "models": [
+        "1.7",
+        "2.21"
+      ],
+      "sources": [
+        {
+          "what": "Anglada-Tort, Lee, Krause and North 2023, Royal Society Open Science 10(5):221443 (abstract via Europe PMC; full text via NCBI efetch, PMC10154925; Manuel Anglada-Tort, Faculty of Music, University of Oxford): all songs reaching the UK weekly top charts 1953-2019, 23,859 unique entries, compared with Met Office weather data; music features reflecting high intensity and positive emotions positively associated with daily temperature and negatively with rainfall; results held after controlling for year (temporal patterns) and month (seasonal patterns); associations strongest for top 10 songs",
+          "url": "https://doi.org/10.1098/rsos.221443"
+        }
+      ],
+      "notes": "Reviewer replacement (w10b3 review) for the El Malpais cave-ice item: its key (people obtained water by melting ice) asked the same kind of question as item 20 (flowers supply the howlers' water) in the same batch. Area: social science (music psychology). S8 easy T1: co-occurrence (upbeat hits and warm, dry weather, not explained by season) gives the link; the top-10 nuance is left out to keep one clear step. Easy register written plain. Distractors: OUT (chart longevity), CAUSE (release timing, ruled out by the month control), OUT (listening amount). Duplicate scan: music plus weather or temperature, Anglada-Tort: only RS w9b3_14 (Anglada-Tort busking experiment, familiar vs unfamiliar songs) and WIC w6b7_09 (Top 40 recordings growing sadder over five decades), different premises.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 102,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "subject replaced: the El Malpais cave-ice draft asked the same kind of question as item 20 in this batch (both keys infer a hidden water source); new subject Anglada-Tort, Lee, Krause and North 2023 R Soc Open Sci (PMC10154925), UK chart songs and the weather, fetched (abstract and full text), written to the easy register, grepped with no idea match, claimed and the cave-ice claim withdrawn"
+        ],
+        "status": "fixed",
+        "idea_check": "Music plus weather or temperature: none; Anglada-Tort also appears in RS w9b3_14 (busking experiment, a different study); Top 40 recordings growing sadder over decades (WIC w6b7_09) is another premise."
+      }
+    }
+  ],
+  "done": true
+}

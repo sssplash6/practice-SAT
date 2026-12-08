@@ -1,0 +1,1396 @@
+{
+  "skill": "Transitions",
+  "slug": "transitions",
+  "part": "w11b1",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "K1_grant_turn",
+        "name": "Concession: grant, then the main claim resumes (but / Still)"
+      },
+      {
+        "code": "K2_qualification",
+        "name": "Concession: supported claim, then a fact that qualifies it"
+      },
+      {
+        "code": "S1_spec_restate",
+        "name": "Specification/restatement: exact content or plain rewording"
+      },
+      {
+        "code": "P1_purpose_aptness",
+        "name": "Purpose and aptness: goal then deliberate act, or a fitting echo"
+      },
+      {
+        "code": "C1_two_subject",
+        "name": "Contrast: two subjects, opposite values"
+      },
+      {
+        "code": "A1_addition",
+        "name": "Addition/similarity: a further item of the same kind"
+      },
+      {
+        "code": "C2_belief_finding",
+        "name": "Contrast: established view or appearance, then a finding that breaks it"
+      },
+      {
+        "code": "E1_consequence",
+        "name": "Cause/effect: condition, principle or evidence, then its consequence"
+      },
+      {
+        "code": "T1_sequence_time",
+        "name": "Sequence/time: next step, earlier or later event, end of a long effort"
+      },
+      {
+        "code": "X1_example",
+        "name": "Example: general claim, then one named instance"
+      },
+      {
+        "code": "C3_limiting_fact",
+        "name": "Contrast: positive claim, then a limiting fact about the same subject"
+      },
+      {
+        "code": "E2_motive_action",
+        "name": "Cause/effect: need or judgment, then the action it motivates"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "transitions.K1_grant_turn.hard.w11b1_01",
+      "template": "K1_grant_turn",
+      "subtype": "Concession: grant, then the main claim resumes (Still)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "When Gujarati writer Manilal Dwivedi was planning Priyamvada, a monthly magazine first issued in 1885, he intended it to include a novel offering readers a glimpse of spiritual existence. Impressed by the mysticism of Edward Bulwer-Lytton’s Zanoni, he selected that novel and serialized his adaptation as Gulabsinh. ______ Dwivedi did not consider Zanoni the finest novel available. Still, he judged it the most appropriate choice for his purpose.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "As a result,",
+        "Of course,",
+        "In addition,",
+        "Specifically,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says Dwivedi chose Zanoni for his magazine. The blank sentence grants a point that seems to count against that choice (he “did not consider Zanoni the finest novel available”), and the next sentence returns to the main claim with “Still”: he “judged it the most appropriate choice for his purpose.” “Of course” fits, since it introduces a point the writer concedes before the main claim resumes.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "Choosing Zanoni did not cause Dwivedi to doubt that it was the finest novel available; that doubt is a point that cuts against the choice, as the “Still” that follows shows."
+        },
+        "C": {
+          "recipe": "additive decoy",
+          "why_wrong": "The blank sentence is not a further point in support of choosing Zanoni; it concedes something that seems to weaken the choice, which is why the next sentence begins “Still.”"
+        },
+        "D": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "Dwivedi’s view that Zanoni was not the finest novel is not a more precise account of how he adapted it; it is a concession that the following “Still” answers."
+        }
+      },
+      "models": [
+        "3.19",
+        "3.17"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "Dwivedi wanted a novel giving a glimpse of spiritual life for his new monthly Priyamvada; chose Zanoni for its mysticism; aware of better novels but considered Zanoni best suited; serialized August 1885 to June 1895 as Gulabsinh; Bulwer-Lytton English writer",
+          "url": "https://en.wikipedia.org/wiki/Gulabsinh"
+        }
+      ],
+      "notes": "K1 has no band-7 official item (band7/transitions.md), so this is a strong band 6 and band_target is 6, not the planned 7. Grant then turn on the 3.19 shape: the blank opens a concession and the next sentence (“Still, ...”) resumes the claim. No adversative decoy: a contrast word is excluded beside a concession key, and However could be heard against the choice of Zanoni. Option set against the models: 3.19 (Furthermore, Similarly, Of course, Thus): 1 shared; 3.17 (However, Of course, Specifically, Moreover): 2 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Trap: In addition for a reader who takes B as another fact about the choice. Subject: literature (Gujarati literature, a nineteenth-century adaptation). The source sentence “Although Dwivedi was aware of better novels, he considered Zanoni best suited to his purpose” is split into the grant and the turn, in my own words. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "rewrote all four sentences (near-copies of the page: 'selected ... mystical novel Zanoni for adaptation', 'aware of better novels ... best suited to his purpose'); passage sentences rewritten in own words after a script compare with the fetched page (6-word runs and sentence similarity)",
+          "explanation and distractor A requoted"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "K1 has no band-7 official item, so a strong band 6 on the 3.19 shape. The concession key (Of course) is outside the core 13 and In addition is a live additive pull, but the following “Still” marks the grant-and-turn plainly, as in 3.19 (band 6)."
+      }
+    },
+    {
+      "id": "transitions.K2_qualification.hard.w11b1_02",
+      "template": "K2_qualification",
+      "subtype": "Qualification: supported claim, then a fact that limits it",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Cryptognatha nodiceps, a lady beetle native to Trinidad and Tobago, has been introduced to Fiji, Hawaii, and other islands as a biological control for the coconut scale, an insect pest that has spread from southern Asia across the tropics. Both larvae and adults prey on the scale. They will also feed on the coconut whitefly; ______ the beetles cannot reproduce when whiteflies are their only prey.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "in other words,",
+        "in turn,",
+        "that said,",
+        "furthermore,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The clause before the blank says the beetles will also feed on the coconut whitefly. The clause after it limits that point: “the beetles cannot reproduce when whiteflies are their only prey,” so whiteflies cannot sustain them the way the scale does. “That said” fits, since it introduces a fact that qualifies the claim just made without cancelling it.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "Being unable to reproduce on whiteflies alone is not a rewording of eating them; it is a new fact that limits the claim."
+        },
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "Feeding on whiteflies does not lead to the beetles being unable to reproduce on them; the second clause limits the first rather than following from it."
+        },
+        "D": {
+          "recipe": "additive decoy",
+          "why_wrong": "The second clause does not add a further point in the same direction as the first; it cuts against the idea that whiteflies are a full food source for the beetle."
+        }
+      },
+      "models": [
+        "3.14",
+        "3.8"
+      ],
+      "word_count": 66,
+      "sources": [
+        {
+          "what": "native to Trinidad and Tobago; introduced into Fiji, French Polynesia, Guam, Vanuatu and Hawaii for biological control of the coconut scale; scale spread from southern Asia to the tropics where coconuts are grown; larvae and adults feed on scale insects including the coconut scale; also consume the coconut whitefly but are unable to reproduce on this alone",
+          "url": "https://en.wikipedia.org/wiki/Cryptognatha_nodiceps"
+        }
+      ],
+      "notes": "Qualification after a semicolon (3.14 position). Decoys are three continuation words (restatement, cause, addition); no contrast word, which is excluded beside a concession key. Option set against the models: 3.14 (thus, for example, that said, similarly): 1 shared; 3.8 (In fact, In other words, Granted, As a result): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Trap: furthermore, for a reader who lists the beetle’s foods without reading the second clause. Subject: natural science (entomology, biological pest control). The coconut whitefly is not called a pest in the passage, since the page does not say so. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "rewrote the passage (near-copies: 'both larvae and adults feed on', 'they also consume the coconut whitefly', 'unable to reproduce on this alone'); passage sentences rewritten in own words after a script compare with the fetched page (6-word runs and sentence similarity)",
+          "explanation requoted"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Planned band 6. K2 qualification after a semicolon, keyed that said (outside the core 13), with three continuation decoys as in 3.14 (band 6); the limit is stated plainly in the clause after the blank, so it does not reach band 7."
+      }
+    },
+    {
+      "id": "transitions.S1_spec_restate.hard.w11b1_03",
+      "template": "S1_spec_restate",
+      "subtype": "Frequency form: the more common case behind a popular image (more often)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "The Hawaiian happy-face spider (Theridion grallator) owes its common name to red, white, or black markings that can form a smiling face on the spider’s translucent yellow abdomen. Research on the species’ color polymorphism, however, complicates the impression that this name creates; ______ researchers have determined, individuals belong to the unpatterned “Yellow” morph, whose abdomen displays no markings at all.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "that said,",
+        "as a result,",
+        "in addition,",
+        "more often,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence describes the smiling-face markings that give the spider its name, and the clause before the blank says that research “complicates the impression that this name creates.” The clause after the blank names the case that research shows to be the usual one: individuals “belong to the unpatterned ‘Yellow’ morph, whose abdomen displays no markings at all.” “More often” fits, since it signals that this plain form is more common than the face-marked spiders the name calls to mind; without it, the clause would claim that no spider has the markings the first sentence describes.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The finding that the spider is usually unmarked does not push back against the point that research complicates the picture; it is what complicates it. Read as a general statement, it would also deny the markings the first sentence describes."
+        },
+        "B": {
+          "recipe": "unearned cause (reversed)",
+          "why_wrong": "The research finding is not a result of the complication; it is the reason the picture is complicated. As a result would also turn the clause into a claim that every spider is unmarked, which the first sentence rules out."
+        },
+        "C": {
+          "recipe": "additive decoy",
+          "why_wrong": "The finding does not add a separate fact to the complication; it is the complication. And as a statement about all spiders, it would contradict the markings described in the first sentence."
+        }
+      },
+      "models": [
+        "d3b7d7a3",
+        "4b7a84b0"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "vernacular name from patterns resembling a smiley face; certain morphs have such patterns; translucent yellow body with red, white and/or black superimposed patterns; some lack markings; most common morph Yellow (unpatterned), 70% of populations",
+          "url": "https://en.wikipedia.org/wiki/Theridion_grallator"
+        }
+      ],
+      "notes": "Band-7 frequency form (band7/transitions.md section 5, S1), rebuilt in review on the d3b7d7a3 pattern: sentence 1 gives the popular image (the name and its face markings), the clause before the semicolon says research “complicates the picture,” and after the blank an interrupter (“researchers have found,”) leads to the more common case, the unmarked Yellow morph. The draft’s “Such patterned individuals are the exception” and its 70 percent figure were cut, since they stated the frequency outright and gave the key away. Decoys: that said (false opposition, pulled by however and complicates), as a result (reversed cause) and in addition (additive), the three relations of the band-7 recipe; each also turns the clause into a claim about every spider, which sentence 1 rules out. No In fact or Indeed on offer (an emphasis word would be defensible). Option set against the models: d3b7d7a3 (for this reason, more often, additionally, nevertheless): 1 shared; 4b7a84b0 (Additionally, On the other hand, More often, Nonetheless): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: natural science (arachnology, color polymorphism). Facts on the page: name from the smiley-face patterns; translucent yellow abdomen with red, white or black patterns; certain morphs have the face; the unpatterned Yellow morph is the most common (about 70 percent of populations). Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "rebuilt as a true band-7 frequency item on the d3b7d7a3 pattern: the draft's 'Such patterned individuals are the exception' and '70 percent' stated the frequency outright and gave the key away; now 'Research ... complicates the impression that this name creates; ______ researchers have determined, individuals belong to the unpatterned Yellow morph'",
+          "decoy likewise replaced by in addition (the additive decoy of the band-7 recipe); explanation, distractors and notes rewritten"
+        ],
+        "status": "fixed",
+        "note": "blind solve was on the draft (agreed, D); the rebuilt item keeps key D. Second-sense test: that said (concession) runs the wrong way, as a result reverses cause, in addition treats the complication's content as a separate fact (CB's own rationale for additionally in d3b7d7a3); each also leaves a claim about every spider that sentence 1 rules out; facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Rebuilt on the band-7 S1 frequency form of d3b7d7a3: popular image (the name), a “however ... complicates” clause, an interrupter (“researchers have determined,”), then the more common case with no stated frequency. Key more often (outside the core 13); a false-opposition decoy (that said) pulled by however and complicates; reversed-cause and additive decoys; passage register 5.5 chars per word; the content after the blank reads as a contrast with the name (surface contrast), the band-7 trap. The draft read band 6: “Such patterned individuals are the exception” and the 70 percent figure stated the answer. Residual risk: “can form” hints that faces are not universal, so a strong solver may move fast; still at the official band-7 item's level."
+      }
+    },
+    {
+      "id": "transitions.P1_purpose_aptness.hard.w11b1_04",
+      "template": "P1_purpose_aptness",
+      "subtype": "Aptness: a title that fits the work (fittingly)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "For the 2010 Venice Biennale, architect Philip Beesley, who teaches at the University of Waterloo, transformed the Canada Pavilion into an artificial forest. He constructed a lattice of tiny transparent acrylic links and covered it with mechanical fronds, filters, and filaments designed to interact with visitors. ______ Beesley titled the installation Hylozoic Ground, after hylozoism, the philosophical doctrine that matter is in some way alive.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Fittingly,",
+        "In other words,",
+        "For instance,",
+        "Instead,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first two sentences describe an “artificial forest” made of acrylic links and “mechanical fronds, filters, and filaments designed to interact with visitors.” The blank sentence says Beesley titled it after hylozoism, “the philosophical doctrine that matter is in some way alive.” “Fittingly” is the logical choice, since the name aptly matches a work in which manufactured matter is made to behave like a living, responsive forest.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The title is not a rewording of the description of the forest; it is a name that suits that forest."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Naming the work after hylozoism is not an instance of the transformation described before; it is a comment on that work."
+        },
+        "D": {
+          "recipe": "false opposition (replacement)",
+          "why_wrong": "Beesley did not name the installation in place of building it; the name goes with the work just described."
+        }
+      },
+      "models": [
+        "3.13",
+        "2.5"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Hylozoic Ground presented at the 2010 Venice Biennale; installation by Philip Beesley; Canada Pavilion transformed into an artificial forest of tiny transparent acrylic meshwork links covered in interactive mechanical fronds, filters and filaments; living technologies; hylozoism holds that matter is alive in some way",
+          "url": "https://en.wikipedia.org/wiki/Hylozoic_Ground"
+        }
+      ],
+      "notes": "P1 has no band-7 official item (band7/transitions.md), so this is a strong band 6 and band_target is 6, not the planned 7. Aptness keyed Fittingly (3.13 shape: a notable fact, then a fitting echo), with the gloss of hylozoism placed after the blank so the link has to be read, not matched. No cause decoy (excluded beside an aptness key) and no Nevertheless or However: “mechanical” against “alive” could let a concession word be heard. Option set against the models: 3.13 (Moreover, Fittingly, Next, However): 1 shared; 2.5 (Nevertheless, Fittingly, By comparison, Instead): 2 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Beesley is called an architect, as his practice (Philip Beesley Architect Inc.) is named on the page. Subject: arts (experimental architecture). Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "rewrote sentences 1 and 2 (near-copy: 'a network of interactive mechanical fronds, filters, and filaments'); passage sentences rewritten in own words after a script compare with the fetched page (6-word runs and sentence similarity)",
+          "explanation requoted"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "P1 has no band-7 official item, so a strong band 6 on the 3.13 shape: the gloss of hylozoism comes after the blank, so the aptness has to be read, and no cause or concession decoy is offered."
+      }
+    },
+    {
+      "id": "transitions.C1_two_subject.hard.w11b1_05",
+      "template": "C1_two_subject",
+      "subtype": "Two approaches to one field, after a semicolon (by contrast)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Many dress historians have studied the clothing of the past through written and visual sources, such as account books, swatch books, and paintings, rather than by examining the garments themselves; ______ object-based research, a fairly recent method, centers on the close study of a surviving piece of clothing to describe its construction, function, and condition.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "in particular,",
+        "by contrast,",
+        "that is,",
+        "likewise,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first clause describes historians who studied clothing “through written and visual sources ... rather than by examining the garments themselves.” The second clause describes a method that does the opposite: it “centers on the close study of a surviving piece of clothing.” “By contrast” fits, since it sets the second approach against the first.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "Object-based research is not a narrower case of working from documents; it is a different approach that examines the garments themselves."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The second clause does not reword the first; it describes a different method with the opposite focus."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "Object-based research does not resemble the documentary approach; it studies exactly what that approach left out, the garments themselves."
+        }
+      },
+      "models": [
+        "3.18",
+        "2.4"
+      ],
+      "word_count": 55,
+      "sources": [
+        {
+          "what": "many dress historians have worked from documentary sources (swatch books, account ledgers, popular press, painting, photographs) rather than examining clothing itself; detailed examination of a piece of clothing to describe and interpret its function, construction and condition introduced relatively recently; object-based research",
+          "url": "https://en.wikipedia.org/wiki/Dress_history"
+        }
+      ],
+      "notes": "C1 has no band-7 official item (band7/transitions.md), so this is a strong band 6 on the 3.18 shape: two scholarly approaches in one long sentence, contrast keyed after a semicolon. Decoys are continuation words (specification, restatement, similarity), as in 3.18; no cause decoy, since a reader could take the new method as a response to the old one. Option set against the models: 3.18 (for example, by contrast, as such, likewise): 2 shared; 2.4 (that is, granted, similarly, by contrast): 2 shared; no official Transitions item (all 194) shares more than 2 of its four strings. No named scholars. Subject: social science and humanities (historical method). Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "C1 has no band-7 official item; a strong band 6 on the 3.18 shape (band 6): two scholarly methods in one long sentence, contrast keyed after a semicolon, continuation decoys only (in particular, that is, likewise)."
+      }
+    },
+    {
+      "id": "transitions.C1_two_subject.medium.w11b1_06",
+      "template": "C1_two_subject",
+      "subtype": "Two subjects, opposite values (interrupter after the subject)",
+      "tier": "medium",
+      "passage": "In white discharge printing, a paste containing a reducing chemical such as hydrosulfite is applied to previously dyed fabric, removing the dye to leave a white or pale pattern. Colored discharge printing, ______ incorporates into the paste a dye that resists the stripping agent, so the pattern that emerges displays that dye’s color instead of appearing white.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "for instance,",
+        "therefore,",
+        "that is,",
+        "in contrast,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence explains that white discharge printing leaves “a white or pale pattern.” The second sentence describes a second technique with a different result: its pattern “displays that dye’s color instead of appearing white.” “In contrast” fits, since it introduces a second subject that differs from the first.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Colored discharge printing is not an instance of white discharge printing; it produces a colored pattern instead of a white one."
+        },
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "Nothing about white discharge printing causes the colored method to add a dye to the paste; the sentence describes a different technique, not a result."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The second sentence does not reword the first; it describes a different method with a different result."
+        }
+      },
+      "models": [
+        "2.6",
+        "1.34",
+        "480ade7e"
+      ],
+      "word_count": 57,
+      "sources": [
+        {
+          "what": "discharge printing applies a discharging agent such as chlorine or hydrosulfite to already-dyed cloth to strip dye and produce a white or light pattern on a darker background; colored discharge printing combines a dye that can withstand the reducing agent, creating a pattern of color instead of white",
+          "url": "https://en.wikipedia.org/wiki/Discharge_printing"
+        }
+      ],
+      "notes": "Two subjects, one attribute (the color of the printed pattern), opposite values, with the connective as an interrupter after the second subject (2.6 position). No similarity decoy: both methods use a stripping paste, and Likewise or Similarly could be argued from that shared step. Option set against the models: 2.6 (in other words, by contrast, for example, similarly): 0 shared; 1.34 (in contrast, specifically, for example, similarly): 1 shared; 480ade7e (Moreover, In contrast, For example, Thus): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: arts (textile printing). Duplicate scan: the bank has resist-dyeing items (Ajrakh, shibori, bandhani) but no discharge printing. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "rewrote sentence 2 (close to the page's 'a dye that can withstand the reducing agent is combined with it'); explanation and distractor C requoted"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.C1_two_subject.medium.w11b1_07",
+      "template": "C1_two_subject",
+      "subtype": "Two subjects, opposite values: a class and one member that lacks its feature",
+      "tier": "medium",
+      "passage": "Ancient Greek temples built in the Doric order typically have a frieze above the architrave: a horizontal band of alternating triglyphs (grooved blocks) and metopes (the intervening panels). ______ the Archaic temple at Kardaki on Corfu, constructed around 500 BCE, lacks a frieze entirely. Scholars regard it as unique among Greek Doric temples in this respect.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "However,",
+        "In particular,",
+        "Likewise,",
+        "Consequently,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence explains that Doric temples “typically have a frieze” of triglyphs and metopes. The blank sentence describes a Doric temple that differs: it “lacks a frieze entirely,” and scholars “regard it as unique among Greek Doric temples in this respect.” “However” fits, since it introduces a subject that contrasts with the general pattern just described.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The temple at Kardaki is not a particular case of a Doric temple with a frieze; it is the one Doric temple that lacks one."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "The temple at Kardaki is not like the temples described in the first sentence; it differs from them in the very feature that sentence describes."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "The frieze found on other Doric temples cannot explain why the temple at Kardaki has none; the second sentence states a difference, not a result."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.1",
+        "1.24"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "Archaic Doric temple at Kardaki, Corfu, built around 500 BC in ancient Korkyra; has no frieze; considered the only Greek temple of Doric architecture without a frieze; lack of a triglyph and metope frieze",
+          "url": "https://en.wikipedia.org/wiki/Kardaki_Temple"
+        },
+        {
+          "what": "Doric frieze above a plain architrave; alternating triglyphs (decoratively grooved) and metopes (the spaces between triglyphs)",
+          "url": "https://en.wikipedia.org/wiki/Doric_order"
+        }
+      ],
+      "notes": "Medium contrast, sentence-initial (2.18 position), with one member of a class set against the class; glossed terms (triglyphs, metopes, architrave) give the medium register. A sentence follows the blank sentence, as in 1.24. Key However rather than By contrast because the second subject is one exception to a general pattern (2.1 kind). Option set against the models: 2.18 (By contrast, Thus, Similarly, For instance): 0 shared; 2.1 (likewise, however, therefore, for example): 2 shared; 1.24 (Similarly, Previously, In other words, However): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: arts and history (Greek architecture). Duplicate scan: no Doric, frieze-absence or Corfu item in the bank. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "rewrote the last sentence (near-copy: 'considered to be the only Greek temple of Doric architecture that does not have a frieze')",
+          "'feature a frieze' made 'typically have a frieze' so the general claim is not absolute; explanation requoted"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source pages (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.C1_two_subject.easy.w11b1_08",
+      "template": "C1_two_subject",
+      "subtype": "Two subjects, opposite values (sentence-initial)",
+      "tier": "easy",
+      "passage": "Euphorbia nivulia is a succulent plant found throughout the Indian subcontinent. Often called the leafy milk hedge, it bears thick, fleshy leaves as long as 25 centimeters. ______ Euphorbia caducifolia, a similar-looking succulent known as the leafless milk hedge, produces small oval leaves that soon fall off its stems.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Consequently,",
+        "Similarly,",
+        "By contrast,",
+        "Firstly,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first two sentences describe a plant with “thick, fleshy leaves as long as 25 centimeters.” The blank sentence describes a similar plant whose leaves are “small” and “soon fall off its stems,” which is why it is called the leafless milk hedge. “By contrast” fits, since it introduces a second plant that differs from the first.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "The leaves of the leafy milk hedge do not cause the other plant to lose its leaves; the two plants are simply compared."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "The leafless milk hedge is not like the first plant in the way described; its leaves are small and soon fall, while the first plant’s are large and fleshy."
+        },
+        "D": {
+          "recipe": "phantom sequence",
+          "why_wrong": "Nothing is being listed in order; the second plant is compared with the first, not presented as the first item of a list."
+        }
+      },
+      "models": [
+        "1.17",
+        "2.18",
+        "1.14"
+      ],
+      "word_count": 49,
+      "sources": [
+        {
+          "what": "E. nivulia found in the Indian subcontinent, commonly known as the leafy milk hedge; succulent; leaves thick and fleshy, up to 25 cm long",
+          "url": "https://en.wikipedia.org/wiki/Euphorbia_nivulia"
+        },
+        {
+          "what": "E. caducifolia succulent known in India as the leafless milk hedge; small oval leaves that soon fall; resembles the leafy milk hedge but has smaller, more transitory leaves",
+          "url": "https://en.wikipedia.org/wiki/Euphorbia_caducifolia"
+        }
+      ],
+      "notes": "Easy contrast on the 1.17 shape: two subjects, one attribute (leaves), opposite values, sentence-initial key from the core set. Option set against the models: 1.17 (For example, Specifically, Firstly, By contrast): 2 shared; 2.18 (By contrast, Thus, Similarly, For instance): 2 shared; 1.14 (In other words, Similarly, Therefore, By comparison): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: natural science (botany). Duplicate scan: leafless-plant items in the bank concern saxaul, the ghost orchid and a kauri stump, not milk hedges. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "reworded sentences 1 and 2 ('commonly known as the leafy milk hedge' copied the page); explanation requoted"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source pages (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.A1_addition.medium.w11b1_09",
+      "template": "A1_addition",
+      "subtype": "Addition: a second distinction of the same structure",
+      "tier": "medium",
+      "passage": "Inaugurated in 1914, the Pamban Bridge established a railway connection between Rameswaram, a town situated on Pamban Island, and Mandapam, on the Indian mainland. The structure represented the first bridge in India constructed across the sea. ______ it retained the distinction of being the country’s longest sea bridge for almost a century, until the Bandra–Worli Sea Link surpassed it in 2010.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In other words,",
+        "Instead,",
+        "For instance,",
+        "Additionally,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence gives one distinction of the Pamban Bridge: it “represented the first bridge in India constructed across the sea.” The blank sentence gives a second, separate distinction: it “retained the distinction of being the country’s longest sea bridge for almost a century.” “Additionally” fits, since it introduces a further point of the same kind.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "Being the longest sea bridge is not a rewording of being the first one; a bridge can be first without being longest, so the blank sentence adds a new fact."
+        },
+        "B": {
+          "recipe": "false opposition (replacement)",
+          "why_wrong": "Holding the record for length does not take the place of being India’s first sea bridge; the bridge had both distinctions."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Holding the length record is not an instance of being the first sea bridge; it is a second, separate distinction."
+        }
+      },
+      "models": [
+        "2.11",
+        "1.7"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Pamban Bridge: railway bridge connecting Rameswaram on Pamban Island with Mandapam in mainland India; opened 24 February 1914; India's first sea bridge; the longest sea bridge in India until the opening of the Bandra–Worli Sea Link in 2010; double-leaf bascule section; rail traffic suspended permanently December 2022 (so the passage uses the past tense)",
+          "url": "https://en.wikipedia.org/wiki/Pamban_Bridge"
+        }
+      ],
+      "notes": "Reviewer replacement: the Leda Valladares draft (a folklorist recording her country's folk music) repeated the premise of the official Violeta Parra item (command_of_evidence 3a489e1e) and the live A1 Maceda field-recordings item (transitions w1b4_07); a wave-9 review dropped a Yupanqui item for the same repeat. Two distinctions of one structure, keyed Additionally (2.11 and 1.7 kind: a further point of the same kind). No similarity decoy (excluded beside an addition key) and no time decoy (Later could be heard for the 2010 date). No cause decoy (being first could be read as leading to the record) and no concession decoy (Nevertheless could be heard as an old bridge keeping its record); Instead, a plain replacement word, is the third decoy. Option set against the models: 2.11 (In sum, Instead, Thus, Additionally): 1 shared; 1.7 (In other words, On the contrary, In addition, Today): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: technology and history (railway engineering, India). Duplicate scan (Pamban, Rameswaram, Mandapam, sea bridge, bascule, drawbridge over every skill's official items, satbank/rw, waves 1 to 11, claims and round1/round2): no hit. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "subject replaced: Leda Valladares (a folklorist recording her country's folk music) repeats the official CoE Violeta Parra premise (3a489e1e) and live A1 Maceda field recordings (transitions w1b4_07); a w9 review dropped a Yupanqui item for the same repeat",
+          "new subject Pamban Bridge (first sea bridge in India, longest until 2010), facts from the fetched Wikipedia page; same template, tier and key letter; decoys In other words, Instead, For instance; no Nevertheless (an old bridge keeping its record could be heard as a concession)",
+          "claims.txt: Valladares withdrawn, Pamban Bridge claimed"
+        ],
+        "status": "fixed",
+        "note": "blind solve was on the Valladares draft (agreed); the replacement was written by the reviewer, so its own solve is not blind: options tested for a second sense (Instead, In other words, For instance each plainly fail); facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.S1_spec_restate.medium.w11b1_10",
+      "template": "S1_spec_restate",
+      "subtype": "Specification: a general claim, then its exact content",
+      "tier": "medium",
+      "passage": "The Cem, a river originating in Kelmend, Albania, and crossing into Montenegro, where it empties into the Morača near Podgorica, drains a basin of exceptional botanical diversity. ______ approximately 40 percent of the plant species recorded in Albania have been identified within the basin, and the river’s canyon harbors a quarter of Montenegro’s documented plant species.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Nevertheless,",
+        "Specifically,",
+        "Likewise,",
+        "Earlier,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence makes a general claim: the Cem drains “a basin of exceptional botanical diversity.” The blank sentence gives the exact content of that claim: about 40 percent of Albania’s plant species and a quarter of Montenegro’s. “Specifically” fits, since it introduces the precise details of the statement just made.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The figures do not hold true in spite of the basin’s botanical diversity; they show how diverse it is."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "The blank sentence does not describe a second, similar case; it gives the details of the same claim about the same basin."
+        },
+        "D": {
+          "recipe": "wrong time",
+          "why_wrong": "The figures do not describe an earlier state of the basin; they give the present-day details of the claim that it is diverse."
+        }
+      },
+      "models": [
+        "2.12",
+        "1.19",
+        "3.3"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "the Cem rises in Kelmend, Albania, crosses into Montenegro and flows into the Morača near Podgorica; about 40% of the total plant species found in Albania identified in the river basin; the canyon hosts a quarter of the total plant species of Montenegro",
+          "url": "https://en.wikipedia.org/wiki/Cem_(river)"
+        }
+      ],
+      "notes": "Specification on the 2.12 shape: a general statement, then the exact content of that same statement. No example decoy (excluded beside a specification key), no In addition (the figures could be heard as a further fact) and no cause decoy (Accordingly could be heard as “consistent with this”); Earlier, a time word the present-perfect verb rules out, is the third decoy. Option set against the models: 2.12 (Thus, In addition, By comparison, Specifically): 1 shared; 1.19 (Regardless, Subsequently, Specifically, Conversely): 1 shared; 3.3 (In addition, In contrast, Specifically, Therefore): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: natural science and geography (plant diversity of a Balkan river). The page’s own percentages are kept as given. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "'Montenegro’s plant species' made 'Montenegro’s documented plant species' (register; the page's 'total plant species of Montenegro')"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.S1_spec_restate.medium.w11b1_11",
+      "template": "S1_spec_restate",
+      "subtype": "Restatement: a term glossed after a dash (that is)",
+      "tier": "medium",
+      "passage": "Probably produced in Lund, a city then under Danish rule, the twelfth-century illuminated manuscript Necrologium Lundense is regarded as the oldest manuscript written in Scandinavia that survives intact. Composed in Latin, it functioned for the canons of Lund Cathedral as a capitulary book—______ a compilation of regulations, accompanied by texts the canons consulted in their daily lives.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "that is,",
+        "nevertheless,",
+        "for example,",
+        "in turn,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The term before the blank, “capitulary book,” is a technical one. The words after the blank explain what it means in plainer terms: “a compilation of regulations, accompanied by texts the canons consulted in their daily lives.” “That is” fits, since it introduces a rewording of the term just used.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The words after the dash do not hold true in spite of the term “capitulary book”; they explain it."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "A compilation of the canons’ regulations is not an instance of a capitulary book; it is what the term means."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "Being a compilation of regulations is not a consequence of being a capitulary book; it is the same thing in other words."
+        }
+      },
+      "models": [
+        "2.15"
+      ],
+      "word_count": 57,
+      "sources": [
+        {
+          "what": "12th-century illuminated manuscript probably made in Lund (then part of Denmark, today part of Sweden) to serve as a book of rules for the canons of Lund Cathedral, with texts used in their daily life; oldest still intact manuscript written in Scandinavia; written in Latin; a so-called capitulary book",
+          "url": "https://en.wikipedia.org/wiki/Necrologium_Lundense"
+        }
+      ],
+      "notes": "Restatement of a technical term after a dash (2.15 position), lowercase options. Option set against the models: 2.15 (for example, likewise, in addition, that is): 2 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: history (medieval manuscripts, Scandinavia). Duplicate scan: no Lund manuscript, necrology or capitulary item in the bank. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "'the oldest Scandinavian-written manuscript' made 'the oldest manuscript written in Scandinavia' (the page's sense, plainer English)"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.C2_belief_finding.medium.w11b1_12",
+      "template": "C2_belief_finding",
+      "subtype": "Long-held view, then the finding that replaced it (interrupter)",
+      "tier": "medium",
+      "passage": "The Carpentras Stele, an ancient Egyptian funerary stone now preserved in southern France, was first published in 1704. Scholars initially disputed the language of its inscription, but a consensus formed that it was Phoenician, a view that prevailed until the early nineteenth century. Since then, ______ scholars have identified the inscription’s language as Aramaic.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "in addition,",
+        "in particular,",
+        "however,",
+        "consequently,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text describes a long-held view: a consensus formed that the inscription “was Phoenician,” and that view “prevailed until the early nineteenth century.” The blank sentence reports the view that replaced it: scholars since then “have identified the inscription’s language as Aramaic.” “However” fits, since it introduces a view that breaks with the earlier one.",
+      "distractors": {
+        "A": {
+          "recipe": "additive decoy",
+          "why_wrong": "Identifying the language as Aramaic is not a further point in support of the earlier view; it overturns that view."
+        },
+        "B": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The later identification is not a more precise version of the Phoenician consensus; it contradicts the consensus."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "The Phoenician consensus did not lead scholars to identify the language as Aramaic; the later view broke with it."
+        }
+      },
+      "models": [
+        "2.16",
+        "2.1",
+        "1.1"
+      ],
+      "word_count": 54,
+      "sources": [
+        {
+          "what": "Egyptian funerary stele now in Carpentras in southern France; first published 1704 by Rigord; considered Phoenician at the time of its discovery; after Barthélemy’s review a consensus formed that the inscription was Phoenician, lasting until the beginning of the 19th century; since the early 19th century the language has been considered Aramaic",
+          "url": "https://en.wikipedia.org/wiki/Carpentras_Stele"
+        }
+      ],
+      "notes": "Belief then finding, with the connective after an introductory phrase inside the sentence (2.1 position: “In 2014, ______ researchers”). Option set against the models: 2.16 (for example, in addition, therefore, though): 1 shared; 2.1 (likewise, however, therefore, for example): 1 shared; 1.1 (As a result, Similarly, However, In conclusion): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. The page says an early dispute was ended by Barthélemy’s review, after which the Phoenician consensus lasted until the beginning of the nineteenth century; the passage says no more. Subject: history and linguistics (Semitic epigraphy). Duplicate scan: no Carpentras or Aramaic-identification item; the forgery-by-anachronism theme does not apply (the stele is genuine). Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.E1_consequence.medium.w11b1_13",
+      "template": "E1_consequence",
+      "subtype": "Consequence: a limitation, then its result (hence)",
+      "tier": "medium",
+      "passage": "Comet Levy, discovered by amateur astronomer David H. Levy in May 1990, was the first comet examined by the Hubble Space Telescope, which observed it on September 27, approximately five months after the telescope’s launch. At that point, however, procedures for tracking objects within the solar system had not yet been established for Hubble. ______ the telescope could obtain only brief exposures of the comet.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Hence,",
+        "Nonetheless,",
+        "For example,",
+        "Similarly,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence states a limitation: procedures for tracking objects within the solar system “had not yet been established for Hubble.” The blank sentence gives the result of that limitation: “the telescope could obtain only brief exposures of the comet.” “Hence” fits, since it introduces a consequence of what was just stated.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "Obtaining only brief exposures is what the missing tracking procedures would lead to, not something that happened in spite of them."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Obtaining only brief exposures is not an instance of the tracking procedures being unready; it is a result of that fact."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The blank sentence does not describe a second, similar case; it states what followed from the limitation."
+        }
+      },
+      "models": [
+        "2.14",
+        "2.9",
+        "578ca79a"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "C/1990 K1 (Levy) discovered by amateur astronomer David H. Levy on 20 May 1990; observed by HST on 27 September 1990, about 5 months after its launch, the first comet HST observed; tracking of Solar System objects had not yet been developed, so HST obtained only short exposures",
+          "url": "https://en.wikipedia.org/wiki/C/1990_K1_(Levy)"
+        }
+      ],
+      "notes": "Condition then consequence (2.14 kind), with a “however” in the sentence before the blank, so a hurried reader is pulled toward the concession decoy. Option set against the models: 2.14 (Hence, Moreover, Nevertheless, Next): 1 shared; 2.9 (Nevertheless, As a result, However, For instance): 0 shared; 578ca79a (Accordingly, In the end, That said, However): 0 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: natural science (astronomy, early Hubble observations). Duplicate scan: Hubble items in the bank concern Earendel, exomoons, globular clusters and the Hubble constant; no Comet Levy item. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "rewrote sentences 1 to 3 (close to the page's 'observed by Hubble Space Telescope ... about 5 months after its launch' and 'tracking of Solar System objects had not yet been developed, HST obtained only short exposures'); explanation and distractors requoted"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.medium.w11b1_14",
+      "template": "T1_sequence_time",
+      "subtype": "Earlier event: a dated first, then what came before it (previously)",
+      "tier": "medium",
+      "passage": "In 1936, the Ohio State University Marching Band introduced Script Ohio, an intricate maneuver in which the musicians, in continual motion, gradually unwind from a triple-Block O formation to spell “Ohio” in cursive. ______ the University of Michigan’s band had produced a cursive “Ohio” formation during a 1932 game against Ohio State, though its musicians marched directly into position.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "As a result,",
+        "Next,",
+        "In other words,",
+        "Previously,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence describes an event of 1936, when Ohio State’s band introduced Script Ohio. The blank sentence describes something that happened before it, in 1932, as the dates and the verb “had produced” show. “Previously” fits, since it introduces an earlier event.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "A 1932 performance cannot be the result of a drill introduced in 1936; it came first."
+        },
+        "B": {
+          "recipe": "wrong time direction",
+          "why_wrong": "“Next” would place Michigan’s formation after Ohio State’s drill, but 1932 is earlier than 1936."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence does not reword the description of Script Ohio; it describes an earlier formation by a different band, made in a different way."
+        }
+      },
+      "models": [
+        "2.2",
+        "1.12"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Script Ohio first performed by the Ohio State University Marching Band on October 10, 1936; band forms a triple-Block O formation and unwinds to form the letters, every musician in continual motion; an Ohio formation in cursive script first performed by the University of Michigan band during a 1932 game against Ohio State, moving directly into the word",
+          "url": "https://en.wikipedia.org/wiki/Script_Ohio"
+        }
+      ],
+      "notes": "Reverse order (2.2 Previously; 1.12 Earlier): the dated event comes first and the earlier one after the blank, with “had produced” to confirm it. No contrast decoy: However could be heard against Ohio State’s claim to the drill. No similarity decoy either, since both bands formed the word. Option set against the models: 2.2 (However, Previously, As a result, Likewise): 2 shared; 1.12 (Earlier, However, Next, As a result): 2 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: arts (marching band, a performance tradition). Duplicate scan: no marching-band item in the bank. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.P1_purpose_aptness.medium.w11b1_15",
+      "template": "P1_purpose_aptness",
+      "subtype": "Purpose: a goal, then the act taken to serve it (to that end)",
+      "tier": "medium",
+      "passage": "The Wright brothers’ experimental gliders of 1900 and 1901 generated considerably less lift than anticipated, leading Wilbur and Orville to question the accuracy of the published figures they had used in their calculations. The brothers therefore resolved to collect more reliable measurements themselves. ______ in late 1901 they built a wind tunnel about six feet long and used it to evaluate dozens of miniature wings.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Nevertheless,",
+        "To that end,",
+        "In other words,",
+        "By comparison,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence states the brothers’ goal: they “therefore resolved to collect more reliable measurements themselves.” The blank sentence describes what they did to reach that goal: they “built a wind tunnel” and used it “to evaluate dozens of miniature wings.” “To that end” fits, since it introduces an action taken to serve the purpose just named.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "Building a wind tunnel does not go against the brothers’ aim of gathering better data; it served that aim."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence does not reword the brothers’ goal; it describes the wind tunnel they built and the tests they ran to reach it."
+        },
+        "D": {
+          "recipe": "false opposition (comparison)",
+          "why_wrong": "The blank sentence does not set a second subject against the brothers’ goal; it describes the step they took to achieve it."
+        }
+      },
+      "models": [
+        "1.21",
+        "3.15",
+        "f5149550"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Wright brothers: the poor lift of the 1900 and 1901 gliders led the Wrights to question the accuracy of Lilienthal's data and the Smeaton coefficient, part of the accepted equation for lift; they then built a 6-foot wind tunnel in their shop and between October and December 1901 conducted systematic tests on dozens of miniature wings; using the home-built wind tunnel they collected more accurate data than any before",
+          "url": "https://en.wikipedia.org/wiki/Wright_brothers"
+        }
+      ],
+      "notes": "Reviewer replacement: the Daniel Klein draft (a scholar sets out to show his vernacular can have its own grammar, to that end writes one) repeated the premise of pending P1 transitions w9b4_04 (Ivar Aasen documents dialects for a written Norwegian, grammar 1848) on the same template and key. Goal then deliberate act (1.21, 3.15 kind), keyed To that end. No cause decoy (excluded beside a purpose key) and no example decoy (the wind tunnel could be read as an instance of their data gathering). Option set against the models: 1.21 (With this in mind, On the contrary, In conclusion, Regardless): 0 shared; 3.15 (To that end, In sum, That is, In addition): 1 shared; f5149550 (In other words, Conversely, To that end, Alternatively): 2 shared; 56336696 (Nevertheless, Likewise, Eventually, In other words): 2 shared (Likewise was replaced by By comparison to avoid a three-way match); no official Transitions item (all 194) shares more than 2 of its four strings. Subject: history of technology (aeronautics). The famous names are not the hinge; the item turns on goal and act. Duplicate scan (Wright, Orville, Wilbur, Kitty Hawk, wind tunnel, Lilienthal, Smeaton over every skill, all waves, claims and round1/round2): no Wright item; wind-tunnel hits are humpback tubercles and bat flight, other premises. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "subject replaced: Daniel Klein (a scholar sets out to show his vernacular can have its own grammar, to that end writes one) repeats pending P1 transitions w9b4_04 (Ivar Aasen, grammar of Norwegian dialects) on the same template and key",
+          "new subject the Wright brothers' 1901 wind tunnel (poor glider lift, doubt about published lift figures, tunnel tests on dozens of miniature wings), facts from the fetched Wikipedia page; same template, tier and key letter",
+          "decoy Likewise replaced by By comparison: Nevertheless, Likewise and In other words would have matched official 56336696 in three options",
+          "claims.txt: Klein withdrawn, Wright wind tunnel claimed"
+        ],
+        "status": "fixed",
+        "note": "blind solve was on the Klein draft (agreed); replacement written by the reviewer, options tested for a second sense (no example or cause decoy, so the wind tunnel cannot be read as an instance or result); facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w11b1_16",
+      "template": "T1_sequence_time",
+      "subtype": "Sequence: the next step of a procedure (then)",
+      "tier": "easy",
+      "passage": "During Egypt’s Twelfth Dynasty, vessels bound for the land of Punt departed from Saww, a Red Sea harbor known today as Mersa Gawasis. Excavations at the harbor have revealed what happened to these vessels after a voyage. When a ship returned from Punt, it was first dismantled. ______ its components were transported to the Nile Valley.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "By comparison,",
+        "For instance,",
+        "Then,",
+        "Likewise,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text gives the first step after a ship returned: “it was first dismantled.” The blank sentence gives the step that followed: “its components were transported to the Nile Valley.” “Then” fits, since it introduces the next step in the process.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "Transporting the components to the Nile Valley is not being compared with dismantling the ship; it is the step that came after."
+        },
+        "B": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Transporting the components is not an instance of dismantling the ship; it is a separate, later step."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The blank sentence does not describe a similar case; it describes what happened next to the same ship."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.8",
+        "1.22"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "Mersa Gawasis (ancient Saww), harbor on the Red Sea used as a port in the reigns of Senusret I to Amenemhat IV of the 12th Dynasty, loading point for expeditions to Punt; ships sailed to Punt and back; ships, as on the outward journey, were disassembled on return and transported to the Nile Valley in pieces",
+          "url": "https://en.wikipedia.org/wiki/Mersa_Gawasis"
+        }
+      ],
+      "notes": "Procedure with “first” before the blank (1.11 shape), keyed Then. Option set against the models: 1.11 (Then, In fact, Likewise, For example): 2 shared; 1.8 (By contrast, Similarly, Next, For example): 0 shared; 1.22 (For example, However, By contrast, Next): 0 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: history (ancient Egyptian seafaring). Duplicate scan: Red Sea harbor items in the bank are Wadi al-Jarf (Merer’s papyri) and Roman Berenike; no item on ships carried in pieces. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "fact fix: 'its components were transported to the Nile Valley, as they had been for the outward journey' said the pieces had gone to the Nile Valley before the voyage; the page says the ships went to the coast in pieces and were taken apart again on return. Clause cut; passage rewritten in own words; explanation and distractors requoted"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w11b1_17",
+      "template": "T1_sequence_time",
+      "subtype": "Earlier event: reverse order of dates (earlier)",
+      "tier": "easy",
+      "passage": "Born in Salmas, in present-day Iran, Nematullah Kishvari was one of the leading Azerbaijani poets of the late fifteenth and early sixteenth centuries. Just one work by Kishvari is known today, a dīvān, or poetry collection, that was discovered in 1946. ______ in 1928, Turkish literary historian İsmail Hikmet Ertaylan had been the first to make Kishvari’s poetry known.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Specifically,",
+        "On the contrary,",
+        "In conclusion,",
+        "Earlier,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence describes an event of 1946, the discovery of Kishvari’s dīvān. The blank sentence describes an event of 1928, when Ertaylan “had been the first to make Kishvari’s poetry known.” Since 1928 comes before 1946, “Earlier” is the logical choice.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "Ertaylan’s 1928 work is not a more precise account of the 1946 discovery; it is a separate, earlier event."
+        },
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "Ertaylan’s work does not contradict the discovery of the dīvān; it simply came first."
+        },
+        "C": {
+          "recipe": "premature summary",
+          "why_wrong": "The blank sentence does not sum up the text; it adds a new fact about an earlier year."
+        }
+      },
+      "models": [
+        "1.12"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Kishvari, 15th- and 16th-century poet, considered one of the leading poets of Azerbaijani literature of that time; likely lived in the latter 15th and early 16th centuries; poetry first brought to light by Turkish literary historian İsmail Hikmet Ertaylan in 1928; in 1946 his only known work, a dīvān, was discovered",
+          "url": "https://en.wikipedia.org/wiki/Kishvari"
+        }
+      ],
+      "notes": "Reverse date order on the 1.12 shape (the later event first, then “Earlier” with a past-perfect verb). Option set against the models: 1.12 (Earlier, However, Next, As a result): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. No similarity decoy: both sentences report a step in recovering Kishvari’s poetry, so Similarly could be argued. Subject: literature (Azerbaijani poetry, literary history). Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "rewrote sentences 2 and 3 (near-copies: 'his only known work, a divan (a collection of poems), was discovered', 'first brought to light by the Turkish literary historian'); explanation requoted"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w11b1_18",
+      "template": "T1_sequence_time",
+      "subtype": "Later event: dated steps in order (later)",
+      "tier": "easy",
+      "passage": "Wood type, movable printing type made of wood, gained popularity during the 1800s as a material for large poster lettering. In the 1820s, Darius Wells began manufacturing it mechanically with a powered router. ______ in 1834, William Leavenworth added a second major innovation: a pantograph that cut each letter’s shape from a pattern, so the same design could be mass-produced.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Regardless,",
+        "Later,",
+        "Conversely,",
+        "In other words,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence describes an innovation of the 1820s, Wells’s machine production of wood type. The blank sentence describes a second innovation that came afterward, in 1834. “Later” fits, since it introduces an event that followed the one just described.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (dismissive concession)",
+          "why_wrong": "“Regardless” would say Wells’s work did not matter to Leavenworth’s, but the text presents Leavenworth’s pantograph as a second innovation added to the first."
+        },
+        "C": {
+          "recipe": "false opposition (contrast)",
+          "why_wrong": "Leavenworth’s pantograph does not reverse or oppose Wells’s use of a router; it is a further innovation that came afterward."
+        },
+        "D": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence does not reword the second sentence; it describes a different innovation made by a different person."
+        }
+      },
+      "models": [
+        "1.18"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "wood type: movable type made of wood, popular in the 19th century for large display type for posters; in the 1820s Darius Wells introduced mechanised wood type production using the powered router; William Leavenworth in 1834 added a second major innovation, a pantograph to cut a letter’s shape from a pattern, making it possible to mass-produce the same design repeatedly",
+          "url": "https://en.wikipedia.org/wiki/Wood_type"
+        }
+      ],
+      "notes": "Dated events in order (1.18 Later). Option set against the models: 1.18 (However, In conclusion, Later, In other words): 2 shared; no official Transitions item (all 194) shares more than 2 of its four strings. No additive decoy (In addition could be argued for a “second major innovation”) and no similarity decoy. Bi Sheng and the China origin are left out (a round-1 draft was flagged for the Gutenberg and Bi Sheng contrast). Subject: technology and history (printing). Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.X1_example.easy.w11b1_19",
+      "template": "X1_example",
+      "subtype": "Example: a general claim, then one named instance",
+      "tier": "easy",
+      "passage": "Composer Iannis Xenakis wrote more than one chamber work for an unusual pairing of instruments: harpsichord and percussion. ______ his 1989 piece Oophaa calls for an amplified harpsichord and a percussionist, who plays seven skin instruments, such as bongos and tom-toms, along with seven ceramic flower pots.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For example,",
+        "Nevertheless,",
+        "As a result,",
+        "In conclusion,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence makes a general claim: Xenakis wrote “more than one chamber work” for harpsichord and percussion. The blank sentence names one such work, Oophaa, and describes its instruments. “For example” fits, since it introduces an instance of the general claim.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "Oophaa does not go against the claim about Xenakis’s chamber works; it is one of those works."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "Oophaa is not a result of Xenakis having written for harpsichord and percussion; it is one of the works the first sentence refers to."
+        },
+        "D": {
+          "recipe": "premature summary",
+          "why_wrong": "The blank sentence does not sum up the text; it introduces one particular work."
+        }
+      },
+      "models": [
+        "1.25",
+        "1.4",
+        "1.37"
+      ],
+      "word_count": 47,
+      "sources": [
+        {
+          "what": "Oophaa (1989), for amplified harpsichord and percussion; marked Xenakis’s return to the unusual chamber ensemble of harpsichord and percussion after Komboï; percussionist plays seven ceramic flower pots and seven skin instruments (bongos, three tom-toms, two bass drums)",
+          "url": "https://en.wikipedia.org/wiki/Oophaa"
+        }
+      ],
+      "notes": "General claim with a quantifier (“more than one”), then one named instance (1.25 shape). “More than one” is what the page supports (Oophaa was a return to the pairing after Komboï). Option set against the models: 1.25 (In conclusion, For example, However, In comparison): 2 shared; 1.4 (In other words, Regardless, In conclusion, For example): 2 shared; 1.37 (On the other hand, All the same, For example, In the second place): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: arts (music, twentieth-century composition). Duplicate scan: Xenakis appears in the bank only as a name in a WIC composer’s list of influences. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.X1_example.easy.w11b1_20",
+      "template": "X1_example",
+      "subtype": "Example: a general trend, then one named instance",
+      "tier": "easy",
+      "passage": "During the eighteenth century, as commerce between China and Western nations grew rapidly, Chinese art and culture became enormously fashionable in Europe. ______ in 1761, architect William Chambers built the Great Pagoda at London’s Kew Gardens, a ten-story tower that a 2019 study called “the most important surviving chinoiserie building in Europe.”",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In contrast,",
+        "Similarly,",
+        "For instance,",
+        "Lastly,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence describes a general trend: Chinese art and culture “became enormously fashionable in Europe.” The blank sentence names one instance of that fashion: the Great Pagoda, a Chinese-inspired tower built at Kew Gardens in 1761. “For instance” fits, since it introduces an example of the trend.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "The Great Pagoda does not contrast with Europe’s taste for Chinese art; it is an example of that taste."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "The blank sentence does not describe a second case similar to the first; it gives one instance of the trend the first sentence describes."
+        },
+        "D": {
+          "recipe": "phantom sequence",
+          "why_wrong": "Nothing is being listed; the Great Pagoda is a single example, not the last item in a series."
+        }
+      },
+      "models": [
+        "1.26",
+        "1.2"
+      ],
+      "word_count": 52,
+      "sources": [
+        {
+          "what": "Great Pagoda at Kew Gardens, southwest London, built 1761 by Sir William Chambers; 10 storeys; 18th century saw great increases in trade between China and the West and an explosion of interest in Chinese art and culture, of which the pagoda was an early example; 2019 study ranked it “the most important surviving chinoiserie building in Europe”",
+          "url": "https://en.wikipedia.org/wiki/Great_Pagoda"
+        }
+      ],
+      "notes": "General trend, then one named instance (1.26 shape, For instance). The quotation is the 2019 study’s phrase as given on the page. Option set against the models: 1.26 (Rather, In other words, That said, For instance): 1 shared; 1.2 (For this reason, For example, However, Likewise): 0 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: arts (architecture, chinoiserie). Duplicate scan: pagoda items in the bank concern Japanese five-story pagodas, the Kuthodaw Pagoda and miniature wooden pagodas; none on Kew or chinoiserie. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "rewrote sentence 1 (near-copy: 'great increases in trade between China and the West ... explosion of interest in Chinese art and culture'); the 2019 study's quoted phrase kept as a marked quotation; explanation and distractor A requoted"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.E1_consequence.easy.w11b1_21",
+      "template": "E1_consequence",
+      "subtype": "Consequence: a condition, then its result (as a result)",
+      "tier": "easy",
+      "passage": "The hooded visorbearer, a small hummingbird, is found only at high elevations within the Chapada Diamantina region of eastern Brazil, an arid landscape of rocky outcrops and poor soils. Because the bird is found nowhere else, its range is relatively small. ______ the conservation organization IUCN rates the species as near threatened.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In other words,",
+        "Regardless,",
+        "Likewise,",
+        "As a result,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that the hooded visorbearer’s “range is relatively small,” since it lives in only one region of Brazil. The blank sentence gives a consequence of that small range: the IUCN “rates the species as near threatened.” “As a result” fits, since it introduces an effect of what was just described.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The conservation rating is not a rewording of the bird’s small range; it is a result of it."
+        },
+        "B": {
+          "recipe": "false opposition (dismissive concession)",
+          "why_wrong": "“Regardless” would say the small range has no bearing on the rating, but the small range is the reason for it."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "The rating is not a case similar to the bird’s small range; it follows from it."
+        }
+      },
+      "models": [
+        "1.36",
+        "1.5",
+        "1.27"
+      ],
+      "word_count": 52,
+      "sources": [
+        {
+          "what": "hooded visorbearer, small hummingbird endemic to Bahia, Brazil, found only at higher altitudes in the Chapada Diamantina; campo rupestre, arid high-elevation area with rocky outcrops and poor soils; feeds primarily on nectar; IUCN rates it near-threatened primarily because of the relatively small size of its range",
+          "url": "https://en.wikipedia.org/wiki/Hooded_visorbearer"
+        }
+      ],
+      "notes": "Condition then consequence on the 1.27 shape (three sentences, the cause stated just before the blank). Option set against the models: 1.36 (Nevertheless, As a result, By contrast, Similarly): 1 shared; 1.5 (Similarly, For instance, Nevertheless, As a result): 1 shared; 1.27 (As a result, Instead, Finally, For instance): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: natural science (ornithology, conservation). Duplicate scan: hummingbird items in the bank are about torpor, tongues, bills, hovering and smell; none on the visorbearer or a range-based threat rating. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.C3_limiting_fact.easy.w11b1_22",
+      "template": "C3_limiting_fact",
+      "subtype": "Contrast: advantages, then a limiting fact about the same machine",
+      "tier": "easy",
+      "passage": "The Wankel engine is an internal combustion engine in which a triangular rotor revolves inside a housing, replacing the pistons of conventional engines. Its design offers considerable advantages: the engine is compact, lightweight, and smooth-running, with fewer components than a piston engine. ______ early Wankel engines consumed fuel inefficiently, largely because of the shape and extensive surface area of their combustion chambers.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Afterward,",
+        "For this reason,",
+        "However,",
+        "Specifically,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence lists the engine’s “considerable advantages”: it is “compact, lightweight, and smooth-running, with fewer components than a piston engine.” The blank sentence gives a drawback of the same engine: early versions “consumed fuel inefficiently.” “However” fits, since it introduces a fact that contrasts with the advantages just described.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong time direction",
+          "why_wrong": "Inefficient fuel use is not something that came after the engine’s advantages; it describes early versions of the same engine, and it contrasts with those advantages."
+        },
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "The engine’s compactness and smoothness are not what made it consume fuel inefficiently; the text names a different cause, the shape and surface area of the combustion chambers."
+        },
+        "D": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "Inefficient fuel use is not a more precise account of the engine’s advantages; it is a drawback that points the other way."
+        }
+      },
+      "models": [
+        "1.10",
+        "1.33"
+      ],
+      "word_count": 62,
+      "sources": [
+        {
+          "what": "Wankel engine: internal combustion engine using an eccentric rotary design; rotor similar in shape to a Reuleaux triangle (the triangular rotor) spins inside an epitrochoidal housing; advantages of compact design, smoothness, lower weight and fewer parts over reciprocating engines; early Wankel engines had poor fuel economy due to the combustion chamber shape and large surface area",
+          "url": "https://en.wikipedia.org/wiki/Wankel_engine"
+        }
+      ],
+      "notes": "Reviewer replacement: the Cyprian Norwid draft (a poet now ranked among the greatest, unappreciated and largely unpublished in his lifetime) repeated live C3 easy items on the same template and key: Cesário Verde (transitions w4b1_20, little attention in his lifetime, only book published after his death) and Edith Södergran (w5b3_20). Positive claim, then a limiting fact about the same subject (1.10, 1.33 shape), keyed However. Option set kept from the draft. Option set against the models: 1.10 (For example, However, Specifically, Similarly): 2 shared; 1.33 (For this reason, Firstly, However, In other words): 2 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: technology (engines). Duplicate scan (Wankel, rotary engine, rotor, Mazda over every skill, all waves, claims and round1/round2): no engine item; the only rotary hits are a rotary quern and a rotary actuator. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "subject replaced: Cyprian Norwid (now a major poet, unappreciated and largely unpublished in his lifetime) repeats live C3 easy items with the same key, Cesario Verde (transitions w4b1_20) and Edith Sodergran (w5b3_20)",
+          "new subject the Wankel engine (compact, light, smooth, few parts; early engines' poor fuel economy from chamber shape and surface area), facts from the fetched Wikipedia page; same template, tier, key letter and option set",
+          "claims.txt: Norwid withdrawn, Wankel engine claimed"
+        ],
+        "status": "fixed",
+        "note": "blind solve was on the Norwid draft (agreed); replacement written by the reviewer with the draft's option set; Afterward, For this reason and Specifically each plainly fail; facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.E2_motive_action.easy.w11b1_23",
+      "template": "E2_motive_action",
+      "subtype": "Motive then action: an observed need, then the design change it led to",
+      "tier": "easy",
+      "passage": "The first prototypes of the Palm Top PC 110, a handheld computer developed by IBM’s Japanese subsidiary with Ricoh, were about as large as a VHS cassette. Engineers saw testers typing on the built-in keyboard with their thumbs, and the case also had to hold a camcorder battery. ______ they made the case much narrower and thicker.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "By contrast,",
+        "For this reason,",
+        "For instance,",
+        "Earlier,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence gives two needs the engineers had to meet: testers were “typing on the built-in keyboard with their thumbs,” and the case had to hold a camcorder battery. The blank sentence gives the action those needs led to: they made the case “much narrower and thicker.” “For this reason” fits, since it introduces an action motivated by what was just described.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "Changing the case does not contrast with what the engineers observed; it responds to it."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Making the case narrower and thicker is not an instance of the testers’ thumb typing; it is what the engineers did about it."
+        },
+        "D": {
+          "recipe": "wrong time direction",
+          "why_wrong": "The change to the case came after the engineers’ observations, not before them."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.16",
+        "1.13"
+      ],
+      "word_count": 57,
+      "sources": [
+        {
+          "what": "Palm Top PC 110 developed jointly by IBM’s Japanese subsidiary and Ricoh; first prototypes roughly the size of a VHS cassette; engineers made the case much narrower and thicker because they observed testers using their thumbs to type with the built-in keyboard and to accommodate the camcorder battery",
+          "url": "https://en.wikipedia.org/wiki/IBM_Palm_Top_PC_110"
+        }
+      ],
+      "notes": "Need then the same agent’s action (1.9, 1.16 kind), keyed For this reason. Both reasons the page gives are in the passage, so the key does not overstate the motive. Option set against the models: 1.9 (Similarly, For this reason, Furthermore, In other words): 1 shared; 1.16 (In the first place, On the other hand, For this reason, In comparison): 1 shared; 1.13 (For example, For this reason, Nowadays, Similarly): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: technology (handheld computer design). Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    },
+    {
+      "id": "transitions.C2_belief_finding.easy.w11b1_24",
+      "template": "C2_belief_finding",
+      "subtype": "Contrast: long-held attribution, then the current one (however)",
+      "tier": "easy",
+      "passage": "In 1821, crews of numerous passing ships observed a volcanic eruption in Antarctica’s South Shetland Islands, the first eruption ever witnessed in Antarctica. For two centuries, the eruption was credited to Penguin Island, whose volcanic landforms appear young. ______ since 2021, the eruption has been assigned to Bridgeman Island.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "However,",
+        "That is,",
+        "For example,",
+        "Lastly,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence gives the long-held view: “for two centuries, the eruption was credited to Penguin Island.” The blank sentence gives the newer view that replaced it: the eruption “has been assigned to Bridgeman Island.” “However” fits, since it introduces a view that contrasts with the earlier one.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "Crediting the eruption to Bridgeman Island is not a rewording of crediting it to Penguin Island; it replaces that view."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The new attribution is not an instance of the old one; it contradicts it."
+        },
+        "D": {
+          "recipe": "phantom sequence",
+          "why_wrong": "Nothing is being listed; the blank sentence gives a newer view, not the last item in a series."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.24"
+      ],
+      "word_count": 49,
+      "sources": [
+        {
+          "what": "Bridgeman Island, one of the South Shetland Islands in Antarctica; first volcano in Antarctica observed erupting; an eruption in 1821 was observed by numerous passing ships; until 2021 it was attributed to Penguin Island, which has young-looking volcanic features",
+          "url": "https://en.wikipedia.org/wiki/Bridgeman_Island"
+        }
+      ],
+      "notes": "Established view, then a finding that breaks it (1.1 shape), keyed However. No cause decoy: Penguin Island’s lack of evidence of recent activity (on the page) is left out so that Thus or As a result cannot read as the reason for the change. Option set against the models: 1.1 (As a result, Similarly, However, In conclusion): 1 shared; 1.24 (Similarly, Previously, In other words, However): 1 shared; no official Transitions item (all 194) shares more than 2 of its four strings. Subject: natural science (volcanology, Antarctica). Duplicate scan: the only South Shetlands item is a Deception Island Boundaries item. Transitions: no fact-checking skill, but every real-subject fact was taken from the fetched page in sources and says no more than it (WAVE.md wave-9 rule). No invented people.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "'nearby Bridgeman Island' made 'Bridgeman Island' (the page does not say nearby); explanation requoted"
+        ],
+        "status": "fixed",
+        "note": "facts checked against the fetched source page (Wikipedia via the API, REST or wikiwand mirror after rate limits); rw_options.py: no second acceptable connective; option set shares at most 2 strings with any official Transitions item (script compare of all 194); duplicate scan of the idea and key words over every skill's official items, satbank/rw, waves 1 to 11, claims.txt and round1/round2 (Python scan, every hit read)"
+      }
+    }
+  ]
+}

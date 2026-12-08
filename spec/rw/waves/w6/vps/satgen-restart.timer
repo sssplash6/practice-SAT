@@ -1,0 +1,10 @@
+[Unit]
+Description=Run satgen-restart once at 2026-11-09 06:05 Tashkent (5 minutes after the weekly reset)
+
+[Timer]
+OnCalendar=2026-11-09 06:05:00 Asia/Tashkent
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

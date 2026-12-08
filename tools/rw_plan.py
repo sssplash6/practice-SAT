@@ -9,6 +9,7 @@ Quotas per wave are what still has to be written, spread evenly over the waves l
     python3 tools/rw_plan.py              # targets, items so far, wave 1 quotas
     python3 tools/rw_plan.py 2 --json     # wave 2 quotas as JSON for the wave brief
     python3 tools/rw_plan.py 5 --pending w4   # counts w4's unpromoted planned cells as written
+    python3 tools/rw_plan.py 8 --pending w6,w7   # several unpromoted waves (the VPS run stages, never promotes)
 """
 
 from __future__ import annotations
@@ -21,7 +22,8 @@ import sys
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOTAL, WAVES, FLOOR = 5000, 5, 0.15
+# 2026-11-07: raised from 5000, 5 for the continuous VPS run ("keep going"); raise again before wave 11
+TOTAL, WAVES, FLOOR = 10000, 10, 0.15
 TIERS = ("easy", "medium", "hard")
 
 
@@ -85,8 +87,9 @@ def pending(w: str) -> Counter:
 def wave(n: int, pend: str | None = None) -> dict[str, dict[str, dict[str, int]]]:
     """skill -> tier -> template -> items to write in wave n (1-based)."""
     official, have = bank()
-    if pend:
-        have += pending(pend)
+    for w in (pend or "").split(","):
+        if w:
+            have += pending(w)
     out = {}
     for s, tiers in targets().items():
         out[s] = {}

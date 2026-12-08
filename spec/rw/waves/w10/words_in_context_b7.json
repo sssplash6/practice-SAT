@@ -1,0 +1,1456 @@
+{
+  "skill": "Words in Context",
+  "slug": "words_in_context",
+  "part": "w10b7",
+  "domain": "Craft and Structure",
+  "plan": {
+    "templates": [
+      {
+        "code": "B1",
+        "name": "Blank completion, restatement clue"
+      },
+      {
+        "code": "B2",
+        "name": "Blank completion, cause or consequence clue"
+      },
+      {
+        "code": "B3",
+        "name": "Blank completion, contrast clue (received view then finding)"
+      },
+      {
+        "code": "B4",
+        "name": "Blank completion, example-pinned clue"
+      },
+      {
+        "code": "B5",
+        "name": "Blank completion, negated frame"
+      },
+      {
+        "code": "B6",
+        "name": "Blank completion, phrase options"
+      },
+      {
+        "code": "M1",
+        "name": "Most nearly mean, underlined word"
+      },
+      {
+        "code": "M2",
+        "name": "Most nearly mean, underlined phrase"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "words_in_context.B6.hard.w10b7_01",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "hard",
+      "passage": "Medieval commerce between Norway and the North Atlantic islands was centered on Bergen. Yet historian Knut Helle contends that for most of the High Middle Ages this commerce remained ______ the town’s own economy: although important to the islanders and to the merchants who specialized in it, it constituted only a small fraction of Bergen’s total trade until much larger shipments of Icelandic dried fish began arriving in the 1340s.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "insulated from",
+        "antithetical to",
+        "peripheral to",
+        "emblematic of"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Peripheral to means of minor importance to, at the edge rather than the center of. The text grants that this commerce was “important to the islanders and to the merchants who specialized in it” but says that “it constituted only a small fraction of Bergen’s total trade” before the 1340s. Commerce that counted for little in the town’s trade, however much it mattered to others, was peripheral to Bergen’s own economy.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Insulated from means cut off and protected from. The text says this commerce was a small fraction of Bergen’s total trade, not that it was separate from the town’s economy or shielded from it; the word names separation where the text describes minor importance."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Antithetical to means directly opposed to or incompatible with. Nothing in the text suggests that the North Atlantic trade worked against Bergen’s economy; the point is only that it made up a small fraction of the town’s total trade."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Emblematic of means serving as a typical example or symbol of. Commerce that constituted only a small fraction of Bergen’s total trade could not represent the town’s economy as a whole, and the text makes no claim about what the trade symbolized."
+        }
+      },
+      "models": [
+        "7afb470b",
+        "3021d9ef",
+        "b411eb09",
+        "3.23"
+      ],
+      "band_target": 7,
+      "word_count": 70,
+      "sources": [
+        {
+          "what": "Knut Helle, Bergen’s role in the medieval North Atlantic trade, AmS-Skrifter 27 (2020), abstract via OpenAlex: North Atlantic trade in the high Middle Ages was centred on Bergen; the connection was important to the North Atlantic islanders and townsmen who specialized in trading with them but up to the early fourteenth century did not count for much in Bergen’s total trade; this changed when larger assignments of Icelandic stockfish were sent to Bergen from the 1340s. Given name from the author list.",
+          "url": "https://doi.org/10.31265/ams-skrifter.v0i27.254"
+        }
+      ],
+      "notes": "Subject: history (medieval Norwegian and North Atlantic trade). Key letter C. Band 7. Raw freq.txt ranks: insulated 48,468; antithetical absent (modern academic word; replaced detrimental 28,955 in review); peripheral absent (modern academic word); emblematic 28,969 (all four past 20,000 or absent; checks 1 to 3 pass). Concessive frame (“although important to the islanders ... it constituted only a small fraction”) and a clue more abstract than the key (a share of total commerce). No option is the plain opposite of the key (central to or integral to would be; none offered). Dried fish is stockfish; the passage avoids the word so as not to echo the live stockfish items, whose premises (Lofoten drying racks, Norwegian export) differ. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; Bergen hits are Bryggen runes, a tall timber building and unrelated people named Bergen; no item on Helle or Bergen’s share of North Atlantic trade.",
+      "band7_moves": [
+        "Academic head with a preposition (peripheral to), as in 7afb470b demarcated from and 3021d9ef proxies for; all four options past rank 10,000.",
+        "Concessive clause carries the logic (important to the islanders, yet a small fraction of total trade), so the student must weigh importance to one party against share of another’s economy; insulated from is the near miss that fails on one feature (separation instead of minor importance)."
+      ],
+      "band7": {
+        "verdict": "band 7",
+        "why": "A word + preposition key with an academic head (as in 7afb470b and 3021d9ef) under a concessive clause, with all four options past raw rank 20,000 or absent once detrimental to was replaced by the rarer antithetical to; insulated from is a near miss that fails on one feature (separation, not minor importance). The logic is one step, so the vocabulary carries it, as in CB's one-step band-7 items (a756aa95 keys peripheral the same way); peripheral is the best known of the four, so this sits at the low end of band 7."
+      },
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "hardened: detrimental to (raw rank 28,955, a plain harm word) replaced by antithetical to (absent from freq.txt), an unsupported option a student cannot reject without knowing the word",
+          "core claim checked on the Helle 2020 abstract (doi 10.31265/ams-skrifter.v0i27.254): North Atlantic trade centred on Bergen, important to islanders and specialist townsmen but minor in Bergen's total trade until larger Icelandic stockfish shipments from the 1340s",
+          "own words checked by script (no shared run of 6 or more words with the abstract)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "words_in_context.B1.hard.w10b7_02",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "hard",
+      "passage": "Igor Krupnik compared successive lists of Yupik bird names compiled in Chukotka, Russia, between the 1930s and the early 2000s. Together, the lists document the steady ______ of this specialized vocabulary: as Russian-language schooling and media increasingly pushed Yupik speakers toward bilingualism, traditional bird names progressively disappeared from everyday use, and speakers came to rely instead on borrowed Russian terms for many of the species they encountered.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "attrition",
+        "codification",
+        "ossification",
+        "embellishment"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Attrition means a gradual wearing away or loss. After the colon, the text explains that “traditional bird names progressively disappeared from everyday use” as speakers shifted toward Russian and that speakers “came to rely instead on borrowed Russian terms.” Lists compiled over some seventy years that show names steadily dropping away document the attrition of this vocabulary.",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Codification means arranging into a fixed, systematic code. Although the names were written down in lists, the text uses the lists as evidence of what happened to the vocabulary over time, and what they show is names disappearing from use, not the vocabulary being organized into a system."
+        },
+        "C": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Ossification means hardening into a fixed form that no longer changes. The vocabulary did change, losing traditional names and coming to rely on Russian borrowings, so it did not become rigid."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Embellishment means decoration or elaboration. The text describes names disappearing and being replaced, not the vocabulary becoming more ornate or elaborate."
+        }
+      },
+      "models": [
+        "3.4",
+        "3.22",
+        "76e4c51d",
+        "3d658a5a"
+      ],
+      "band_target": 6,
+      "word_count": 67,
+      "sources": [
+        {
+          "what": "Igor Krupnik, Siberian Yupik Names for Birds: What Can Bird Names Tell Us about Language and Knowledge Transitions?, Études/Inuit/Studies 2019, abstract via OpenAlex: the sequence of collected Yupik bird name lists from the 1930s to the early 2000s reveals a strong correlation to the advancing language and knowledge shift, as the Chukotka Yupik were increasingly driven to bilingualism by the Russian-dominated speech environment, media and school system; the Yupik had already lost certain layers of their traditional bird taxonomy; as the loss of traditional names continues, the Yupik actively borrow Russian terms. Given name from the author list.",
+          "url": "https://doi.org/10.7202/1061438ar"
+        }
+      ],
+      "notes": "Subject: social science (linguistics, language shift, Indigenous ethnobiology). Key letter A. Band 6 (plan). Raw freq.txt ranks: attrition 56,500; codification absent; ossification absent; embellishment 39,604 (all past 10,000). The student must translate the clause after the colon (names falling out of use, Russian borrowings) into a property of the vocabulary as a whole. No option is the plain opposite of the key (proliferation or enrichment would be; none offered); no option shares a root with a passage word. No role noun given for Krupnik because the abstract gives none. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; Yupik hits are an ulu knife and an Arctic clothing item; no Chukotka, Krupnik or bird-name item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "reworded the date range (from the 1930s to the early 2000s, a 6-word run shared with the abstract) to between the 1930s and the early 2000s",
+          "core claim checked on the Krupnik 2019 abstract (doi 10.7202/1061438ar): successive Yupik bird-name lists from the 1930s to the early 2000s track the shift toward Russian; traditional names lost, Russian terms borrowed"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "words_in_context.B3.hard.w10b7_03",
+      "template": "B3",
+      "subtype": "Blank completion: contrast clue",
+      "tier": "hard",
+      "passage": "It is tempting to envision the women who peddled ballads through the streets of eighteenth-century England as figures from William Hogarth’s engravings: impoverished, degraded, or defiant. While scholar David Atkinson acknowledges that this image contains some truth, he considers it ______: the evidence he assembles, with particular attention to women’s economic roles, indicates that their experiences in the ballad trade were considerably more varied.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "apocryphal",
+        "reductive",
+        "anachronistic",
+        "idealized"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Reductive means presenting something complex in an oversimplified form. Atkinson “acknowledges that this image contains some truth,” so he does not reject it as false; his objection is that women’s “experiences in the ballad trade were considerably more varied” than the image of “impoverished, degraded, or defiant” street sellers allows. An image that is partly true but leaves out most of the variety is reductive.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Apocryphal means of doubtful truth or authenticity. The text says Atkinson “acknowledges that this image contains some truth,” so his complaint is not that the image is false but that it is too narrow."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Anachronistic means belonging to a different period. Hogarth’s engravings come from the same century as the women they would be used to picture, and Atkinson’s objection concerns the narrowness of the image, not its period."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Idealized means shown as better than in reality. The image the text describes is of women who were “impoverished, degraded, or defiant,” which is not a flattering one, so Atkinson could not be faulting it for idealizing them."
+        }
+      },
+      "models": [
+        "22a41819",
+        "e8fb0744",
+        "3.1",
+        "3.10"
+      ],
+      "band_target": 7,
+      "word_count": 64,
+      "sources": [
+        {
+          "what": "David Atkinson, Women and the Ballad Trade in Eighteenth-Century England, FOCUS: Papers in English Literary and Cultural Studies 2018, abstract via OpenAlex: it is a small step to imagining women ballad sellers as characters out of Hogarth’s engravings, impoverished, debased, or defiant; no doubt there is some truth in that characterization, but the variety of women’s experiences in the ballad trade was very much broader; the paper presents evidence for the different ways women were involved, paying attention to their economic role. Given name from the author list.",
+          "url": "https://doi.org/10.15170/focus.11.2018.1.15-25"
+        }
+      ],
+      "notes": "Subject: history and humanities (eighteenth-century print culture, women’s work). Key letter B. Band 7. Raw freq.txt ranks: apocryphal 39,430; reductive absent; anachronistic absent; idealized 29,300 (all four past 20,000 or absent; checks 1 to 3 pass). Received view then finding with a concessive frame (While ... acknowledges ... some truth), as in e8fb0744 and 22a41819; the blank sits on the view being challenged, and apocryphal is the near synonym that fails on one feature (false against oversimplified). No option is the plain opposite of the key (nuanced or comprehensive would be; none offered). Keeps the source’s order: the image has some truth, but the experiences were broader. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; Hogarth hits are translators and a novel title; the ballad hits are woodcuts, Ladino ballads and literary excerpts, none on women in the ballad trade.",
+      "band7_moves": [
+        "Concessive received-view frame (While ... acknowledges that this image contains some truth, he considers it ______), the band-7 B3 pattern of 22a41819 and e8fb0744, with the blank on the view being challenged.",
+        "All four options past rank 20,000 or absent from the corpus; apocryphal is the near synonym that fails on a single feature (falsehood instead of oversimplification), and idealized is the trait the received image plainly lacks."
+      ],
+      "band7": {
+        "verdict": "band 7",
+        "why": "The band-7 B3 pattern of 22a41819 and e8fb0744: a concessive received-view frame (While ... acknowledges ... some truth) with the blank on the view being challenged and the direction left implicit. All four options are rare (apocryphal 39,430, idealized 29,300, reductive and anachronistic absent from freq.txt), so none can be ruled out by a student who does not own it, and apocryphal is a near synonym that fails on one feature (false instead of oversimplified). Two steps: some truth plus far more variety means an oversimplification."
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the Atkinson 2018 abstract (doi 10.15170/focus.11.2018.1.15-25): the Hogarth image (impoverished, debased, or defiant) has some truth but women's experiences in the ballad trade were much broader; passage keeps that order; own words checked by script. Ballad print culture also appears in pending inferences.S9.easy.w7b2_20 (17th-century woodcuts reused on ballads), a different premise. reductive is also keyed in two pending w7 items (w7b3_06, w7b4_02); key repeats are common in the bank (versatile 11, diverse 9), so it was kept."
+      }
+    },
+    {
+      "id": "words_in_context.B5.hard.w10b7_04",
+      "template": "B5",
+      "subtype": "Blank completion: negated frame",
+      "tier": "hard",
+      "passage": "Since Iceland made its fishing quotas fully transferable in 1990, its quota system has often been held up as a model of sustainable fisheries management. Researchers Matthias Kokorsch and Karl Benediktsson offer a less ______ assessment: granting that the system may serve ecological and most economic goals, they find that by 2014 most of Iceland’s coastal fishing communities could be classified as vulnerable.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "nuanced",
+        "empirical",
+        "esoteric",
+        "laudatory"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Laudatory means expressing praise. The usual view “held up” the quota system “as a model of sustainable fisheries management.” Kokorsch and Benediktsson grant that it “may serve ecological and most economic goals” but add that “most of Iceland’s coastal fishing communities could be classified as vulnerable,” so their assessment praises the system less than the usual view does: it is less laudatory.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (ANT)",
+          "why_wrong": "Nuanced means attentive to fine distinctions. Kokorsch and Benediktsson weigh the system’s ecological and economic record against its effect on fishing communities, which makes their assessment more nuanced than simple praise, not less."
+        },
+        "B": {
+          "recipe": "reversal (ANT)",
+          "why_wrong": "Empirical means based on observation or data. The researchers’ assessment rests on what they find about coastal communities by 2014, so nothing suggests it is less grounded in evidence than the view that the system is a model."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Esoteric means understood only by a small, specialized group. The text says nothing about how obscure or specialized either assessment is; the contrast it draws concerns how favorable each is."
+        }
+      },
+      "models": [
+        "d7807ec8",
+        "d5ad34f0",
+        "3.13",
+        "3.21"
+      ],
+      "band_target": 7,
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Matthias Kokorsch and Karl Benediktsson, Prosper or perish? The development of Icelandic fishing villages after the privatisation of fishing rights, Maritime Studies (MAST) 2018, abstract via OpenAlex: Icelandic fish stocks were privatised in 1990, when existing fishing quotas were made fully transferable; the system of individual transferable quotas has since been held up as a paragon of virtue for sustainable fisheries; this might be valid for ecological and most economic concerns, but social impacts must be addressed; the majority of coastal communities can be classified as vulnerable regarding the status of the local fishing industry in 2014. Given names from the author list.",
+          "url": "https://doi.org/10.1007/s40152-018-0089-5"
+        }
+      ],
+      "notes": "Subject: social science (fisheries policy, human geography). Key letter D. Band 7. Raw freq.txt ranks: nuanced 60,581; empirical 44,709; esoteric 30,865; laudatory 39,745 (all four past 20,000; checks 1 to 3 pass). The negation is hidden in a comparative (a less ______ assessment), as in d7807ec8 (less sanguine observers): the student must see that the researchers’ concession plus the vulnerable-communities finding makes theirs the less praising view. No option is the plain opposite of the key (critical or disparaging would be; none offered); nuanced and empirical are traits the researchers’ own assessment has, so “less” makes them false. Role noun kept generic (researchers) because the abstract gives none. Keeps the source’s hedges (may serve; could be classified). idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; quota hits are a US immigration item and Singapore’s vehicle quota; no Icelandic fisheries item.",
+      "band7_moves": [
+        "Hidden negation in a comparative (offer a less ______ assessment), the band-7 B5 move of d7807ec8 (less sanguine observers), instead of a stated not or never.",
+        "Concessive clause (granting that the system may serve ...) before the finding; two wrong options are traits the researchers’ own assessment has, so the comparative makes them false, and all four options are past rank 20,000."
+      ],
+      "band7": {
+        "verdict": "band 6",
+        "why": "It has two band-7 moves (a negation hidden in a comparative, as in d7807ec8, and a concession before the finding) and a real trap (nuanced describes the researchers' view, so a student who misses less picks it). But nuanced, empirical and esoteric are words a strong student owns and can rule out by meaning, leaving the rare key by elimination, close to the band-5 pattern of section 6 check 4. Every rarer near synonym of laudatory that would harden it (sanguine, effusive, complacent) is also true of the researchers' less favorable view under less, so it would add a second defensible option; it was left a strong band 6 rather than hardened through ambiguity."
+      },
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the Kokorsch and Benediktsson 2018 abstract (doi 10.1007/s40152-018-0089-5): quotas fully transferable in 1990, ITQ system held up as a paragon for sustainable fisheries, valid for ecological and most economic concerns, majority of coastal communities vulnerable in 2014. Related live item words_in_context.B2.hard.w2b8_05 (Costello, catch shares halve collapse rates) has a different premise. Own words checked by script."
+      }
+    },
+    {
+      "id": "words_in_context.M1.hard.w10b7_05",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "hard",
+      "passage": "The following text is from Bernard Capes’s 1899 novel Our Lady of Darkness. Ned, a young man, is recovering in his lodgings after several days of fever.\n\nHe felt no uneasiness over his condition, or any present desire to have it ended. For the moment he was blissfully content to gaze out of his window—that commanded obliquely an engaging little <u>prospect</u> of sunny sand and strolling figures—and to pleasantly scrutinise the picture as it passed, in silent camera-obscura, over the tables of his brain.",
+      "stem": "As used in the text, what does the word “prospect” most nearly mean?",
+      "options": [
+        "Expectation",
+        "Candidate",
+        "Vista",
+        "Ambition"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Prospect here means a view or scene spread out before someone. The word names what Ned’s window “commanded,” that is, what it looked out over: “sunny sand and strolling figures,” a scene he is content to “gaze out of his window” at and to “scrutinise” as “the picture” passes before him. A scene seen from a window is a vista.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Expectation is the everyday sense of prospect, as in the prospect of a holiday. Ned is not anticipating sand and strollers; he is gazing at them from his window and watching “the picture as it passed,” so the word names something he sees now, not something he looks forward to."
+        },
+        "B": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Candidate is the sense of prospect used for a person who may be chosen, as a team’s top prospect. The phrase describes sand and strolling figures seen from a window, not a person being considered for anything."
+        },
+        "D": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Ambition draws on prospects in the sense of hopes for the future, as in a young man’s prospects. Ned is “blissfully content” to watch the scene outside, and the sentence concerns what his window shows him, not his hopes."
+        }
+      },
+      "models": [
+        "6557f7fc",
+        "7f935017",
+        "3.11",
+        "3.3"
+      ],
+      "band_target": 7,
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Bernard Capes, Our Lady of Darkness (William Blackwood and Sons, Edinburgh and London, MDCCCXCIX), Project Gutenberg eBook #66489, chapter XIX; excerpt copied exactly (the Gutenberg double hyphens rendered as closed em dashes); context: after a sword wound in the shoulder, Ned lies for some three days in pain and fever and on the fourth morning judges himself a convalescent; he had been conveyed to his lodgings. Title page date checked in the file; Open Library gives first publication 1899.",
+          "url": "https://www.gutenberg.org/ebooks/66489"
+        }
+      ],
+      "notes": "Subject: literature (British novel, 1899). Key letter C. Band 7. Raw freq.txt ranks: expectation 4,664; candidate 6,077; vista 10,050; ambition 2,799. Dense literary prose with a common target in a sense that is not its first (prospect as a view, not a likelihood), as in 6557f7fc (reserve as Constraint) and 7f935017 (manifest as Perceptible). All three distractors are real senses of prospect; Expectation is the trap, because prospect of followed by a noun usually means the likelihood of something, and the student must use the window and the gazing to see that the prospect is being looked at. Vista is the mid-frequency key the band-7 recipe asks for, not a plain everyday synonym. The earlier target commanded was dropped: the bank already has about eight items underlining commanded in the sense of overlooking a view. No option is a near synonym of another (expectation and ambition differ: anticipation against aim). Capes is named in no official item and in no other item of the bank or pending waves (Python scan); no item underlines prospect.",
+      "band7_moves": [
+        "Common target in a secondary sense inside dense prose (prospect as a view), the band-7 M1 pattern of 6557f7fc and 7f935017, with a mid-frequency key (Vista) rather than a plain synonym.",
+        "Every distractor is a genuine sense of prospect, and the everyday sense (Expectation) fits the grammar of prospect of ... loosely, so the student must use the window and the gazing to fix the sense."
+      ],
+      "band7": {
+        "verdict": "band 6",
+        "why": "It follows the M1 band-7 recipe (a common target, prospect, in a secondary sense inside dense 1899 prose, three distractors that are real senses), but the window and the gazing pin the visual sense in one step, Candidate and Ambition fit the sentence nowhere, and only Expectation tempts (through prospect of). The key Vista (10,050) and the distractors (2,799 to 6,077) are common words. Every closer distractor (Outlook, Panorama, Exposure, Lookout) is itself a sense of view and would be defensible, so it stays a strong band 6."
+      },
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "notes": "excerpt matched word for word against Project Gutenberg #66489 chapter XIX by script (double hyphen as closed em dash, italics underscores dropped); title page MDCCCXCIX; Ned lies three days in pain and fever and on the fourth morning is convalescent, having been conveyed to his lodgings at the end of chapter XVIII; no item underlines prospect."
+      }
+    },
+    {
+      "id": "words_in_context.B5.medium.w10b7_06",
+      "template": "B5",
+      "subtype": "Blank completion: negated frame",
+      "tier": "medium",
+      "passage": "Privately owned minibuses called matatu have constituted the backbone of Kenyan public transportation for over half a century. Yet scholar Mbugua wa Mungai observes that despite intense public hostility toward these vehicles, there has never been a concerted effort to ______ them: no public protests have ever been mounted against the minibuses, and the government has never seriously weighed prohibiting them.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "abolish",
+        "decorate",
+        "subsidize",
+        "rename"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Abolish means to do away with entirely. The text explains that despite “intense public hostility,” “no public protests have ever been mounted against the minibuses, and the government has never seriously weighed prohibiting them.” No protests and no proposed ban means no one has seriously tried to get rid of the minibuses: there has been no concerted effort to abolish them.",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Decorate means to make more attractive by adding ornament. The examples after the colon concern protests and a ban, which bear on getting rid of matatu, not on ornamenting them; and hostility would not be expected to lead to decorating."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Subsidize means to support with money. The text never discusses public funding for matatu, and the absence of protests and of a ban says nothing about payments to the minibus owners."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Rename means to give a new name to. Protests and bans are ways of opposing or eliminating something, not of renaming it, so their absence does not show that no one has tried to rename the minibuses."
+        }
+      },
+      "models": [
+        "2.21",
+        "2.10",
+        "2.11",
+        "2.14"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Mbugua wa Mungai, Innovating ‘AlterNative’ Identities: Nairobi Matatu Culture (Edinburgh University Press, 2009), chapter abstract via OpenAlex: few objects command the centrality of place in Kenyan public life enjoyed by matatu, the privately owned vans and minibuses at the core of the country’s public transport sector for slightly over half a century; yet the intensity of public hostility might make one wonder why Kenyans have never staged public protests against them or why the government has never considered banning this mode of transportation. Name as printed on the chapter.",
+          "url": "https://doi.org/10.1515/9780748635214-024"
+        }
+      ],
+      "notes": "Subject: social science and culture (urban transport, Kenya). Key letter A. Medium. Raw freq.txt ranks: abolish 24,443; decorate 24,688; subsidize 74,107; rename absent (one frequency band). Negated frame (there has never been a concerted effort to ______), with the clue in the examples after the colon. No option is the plain opposite of the key (preserve or retain would be; none offered). The passage reports the chapter’s observation about protests and bans, not a claim about policy. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; the one matatu item is a Boundaries item on a road-safety sticker trial (Habyarimana and Jack), a different premise; no item on matatu culture or Mungai.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the Mungai 2009 chapter abstract (doi 10.1515/9780748635214-024): matatu at the core of Kenyan public transport for slightly over half a century; despite public hostility, no public protests and no government consideration of a ban; own words checked by script."
+      }
+    },
+    {
+      "id": "words_in_context.B5.medium.w10b7_07",
+      "template": "B5",
+      "subtype": "Blank completion: negated frame",
+      "tier": "medium",
+      "passage": "Material from the International Potato Center’s genebank was widely presumed to have contributed substantially to potato varieties cultivated by small-scale farmers in poorer countries. Yet that contribution had never been ______ until Vivian Bernal-Galeano and colleagues analyzed pedigree records and estimated that genebank material accounted for 72 percent of the ancestry of Victoria, a variety grown in Uganda.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "acknowledged",
+        "patented",
+        "exaggerated",
+        "quantified"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Quantified means measured or expressed as an amount. The text says that the genebank’s contribution “was widely presumed,” and that the change came when Bernal-Galeano and colleagues “analyzed pedigree records and estimated that genebank material accounted for 72 percent of the ancestry of Victoria.” Putting a percentage on a contribution that had only been presumed is quantifying it, so the contribution had never been quantified before.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (ANT)",
+          "why_wrong": "Acknowledged means recognized or admitted. The text says the contribution “was widely presumed,” so it had been acknowledged long before the pedigree study; saying it had never been acknowledged contradicts the first sentence."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Patented means protected by an official right to an invention. The text says nothing about patents, and the study it describes estimated the genebank’s share in a variety’s pedigree rather than registering any legal claim."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Exaggerated means overstated. The text gives no sign that anyone overstated the genebank’s contribution, and the study’s estimate is presented as a measurement, not as an overstatement that ended a period of modesty."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.13",
+        "2.21",
+        "2.6"
+      ],
+      "word_count": 58,
+      "sources": [
+        {
+          "what": "Vivian Bernal-Galeano et al., Andean potato diversity conserved in the International Potato Center genebank helps develop agriculture in Uganda: the example of the variety ‘Victoria’, Food Security 2020, abstract via OpenAlex: the CIP genebank conserves potato, sweetpotato and Andean roots and tubers; while it is generally understood that genebank material has played an important role in many CIP-related varieties grown by smallholder farmers in lower-income countries, the contribution has not been evaluated in quantitative terms; using pedigree data the estimated genebank contribution to Victoria is 72%; benefits of Victoria measured in Uganda. Given name from the author list.",
+          "url": "https://doi.org/10.1007/s12571-020-01037-8"
+        }
+      ],
+      "notes": "Subject: social science and agriculture (agricultural economics, crop genetic resources). Key letter D. Medium. Raw freq.txt ranks: acknowledged 4,562; patented 39,860; exaggerated 6,194; quantified 45,155. Plain negated frame (had never been ______ until), the band-5 and band-6 B5 pattern. The passage avoids the word quantitative from the abstract, so no passage word shares the key’s root. Disputed was considered and rejected: never disputed would also be true of a contribution that was widely presumed. No option is the plain opposite of the key. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; potato hits concern other subjects (blight, chuño, sweet potato composition); no genebank, CIP or Bernal-Galeano item.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the Bernal-Galeano et al. 2020 abstract (doi 10.1007/s12571-020-01037-8): genebank role generally understood but never evaluated in quantitative terms; pedigree estimate 72% for Victoria; own words checked by script."
+      }
+    },
+    {
+      "id": "words_in_context.B6.medium.w10b7_08",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "medium",
+      "passage": "According to Abdi M. Abdullahi and colleagues, camel dairying in Gode, a town in Ethiopia’s Somali region, originated with a few camel keepers who ______ an emerging market: as small towns expanded, many newcomers from pastoralist backgrounds preferred to drink camel’s milk, so these keepers began selling it, even as others insisted that traditional camel husbandry should be protected.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "objected to",
+        "capitalized on",
+        "withdrew from",
+        "deferred to"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Capitalized on means took advantage of. The text explains that as towns expanded, “many newcomers from pastoralist backgrounds preferred to drink camel’s milk, so these keepers began selling it.” Keepers who saw new demand among townspeople and began selling to them were taking advantage of that market: they capitalized on it.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal: trait of the wrong party (ANT)",
+          "why_wrong": "Objected to means opposed. The text says “others insisted” that traditional camel husbandry should be protected, but the keepers who started dairying did the opposite: they began selling milk in the new market rather than opposing it."
+        },
+        "C": {
+          "recipe": "reversal (ANT)",
+          "why_wrong": "Withdrew from means pulled out of. The keepers did not leave the market; the text says they “began selling” milk to the newcomers, entering it as it emerged."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Deferred to means yielded to someone else’s authority or judgment. A market is not an authority the keepers obeyed; the text describes them seeing a demand and choosing to sell into it."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.4",
+        "2.7",
+        "2.28"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Abdi M. Abdullahi, Seid Mohammed and Abdirahman Eid, Town Camels and Milk Villages (Routledge, 2013), chapter abstract via OpenAlex: field research in Gode from May 2010; others who opposed the system argued that the traditional camel husbandry system and culture of the pastoral community should be protected; camel dairying began with a few individuals who exploited an emerging market in growing small towns, as many newcomers to towns came from pastoralist backgrounds and preferred to drink camel milk. Names from the author list.",
+          "url": "https://doi.org/10.4324/9780203105979-12"
+        }
+      ],
+      "notes": "Subject: social science (pastoralist economies, urbanization in Ethiopia). Key letter B. Medium. Raw freq.txt ranks: objected 5,808; capitalized 54,576; withdrew 3,616; deferred 11,759. Verb + preposition options (B6). Objected to is the trait of the wrong party (those who opposed the system), a CB reversal recipe; it is not the plain opposite of the key. The passage keeps the source’s phrase an emerging market and paraphrases exploited; the key does not share a root with any passage word. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; the camel-milk hit is a Mongolian milk-composition table (CoE), a different premise; no Gode or Somali-region dairying item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the Abdullahi, Mohammed and Eid 2013 chapter abstract (doi 10.4324/9780203105979-12): dairying began with a few individuals who exploited an emerging market of pastoralist newcomers; others argued traditional husbandry should be protected; own words checked by script."
+      }
+    },
+    {
+      "id": "words_in_context.B1.medium.w10b7_09",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "medium",
+      "passage": "In a 2010 assessment of scholarship on Ethiopian music, Betreyohannes Simeneh contends that music has been among the most ______ subjects in Ethiopian studies. Comprehensive surveys of the discipline, dominated by history and linguistics, have scarcely addressed music, and the little musicological research that exists covers only a narrow set of themes.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "contentious",
+        "elusive",
+        "neglected",
+        "lucrative"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Neglected means given little attention. The second sentence explains that comprehensive surveys of Ethiopian studies “have scarcely addressed music” and that “the little musicological research that exists covers only a narrow set of themes.” A subject that surveys hardly mention and that has been studied only narrowly is among the most neglected in the field.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Contentious means causing disagreement. The text describes music as hardly studied, not as a subject over which scholars argue."
+        },
+        "B": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Elusive means hard to grasp or pin down. The text’s point is that scholars have “scarcely addressed music,” not that they tried and found it hard to capture; the problem is lack of attention, not difficulty."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Lucrative means producing a great deal of money. Nothing in the text concerns profit, and a subject that surveys have “scarcely addressed” is not described as rewarding in any way."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.16",
+        "2.23",
+        "2.9"
+      ],
+      "word_count": 52,
+      "sources": [
+        {
+          "what": "Betreyohannes Simeneh, Scholarship on Ethiopian Music: Past, Present and Future Prospects (2010), abstract via OpenAlex: broad appraisals of Ethiopian studies have hardly addressed music, resulting in a dearth of assessments of Ethiopian music scholarship; music is one of the most neglected themes in Ethiopian studies, especially compared with the dominant subjects of history and linguistics; the existing literature remains confined to limited themes. Name from the author list.",
+          "url": "https://doi.org/10.14989/108286"
+        }
+      ],
+      "notes": "Subject: humanities (musicology, Ethiopian studies). Key letter C. Medium. Raw freq.txt ranks: contentious 39,531; elusive 15,718; neglected 3,792; lucrative 23,461. Restatement clue in the next sentence. The key is the source’s own evaluation; the passage avoids the abstract’s wording (hardly addressed, confined to limited themes) beyond the short paraphrase. Celebrated was considered as a reversal and dropped as the plain opposite of the key; no option is an antonym of neglected. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; the Ethiopian-music hits are a lyre comparison (RS) and Ethio-jazz (Boundaries), different premises; no Simeneh item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the Simeneh 2010 abstract (doi 10.14989/108286): appraisals of Ethiopian studies hardly address music, one of the most neglected themes beside history and linguistics; literature confined to limited themes; own words checked by script."
+      }
+    },
+    {
+      "id": "words_in_context.B2.medium.w10b7_10",
+      "template": "B2",
+      "subtype": "Blank completion: cause or consequence clue",
+      "tier": "medium",
+      "passage": "According to a frequently repeated account, the Canadian engineer Robert Foulis, returning home through dense fog in 1853, heard his daughter’s piano in the distance and noticed that only the lowest notes were distinguishable. That observation ______ his design for the first steam-powered foghorn, which emitted a low-frequency tone intended to warn approaching vessels of navigational hazards.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "informed",
+        "postponed",
+        "contradicted",
+        "complicated"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Informed here means shaped or guided. Foulis noticed that in the fog “only the lowest notes were distinguishable,” and the foghorn he went on to design “emitted a low-frequency tone intended to warn approaching vessels.” Because the design put that observation to use, the observation informed it.",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Postponed means delayed. The text gives no sign that the observation held up Foulis’s work; it describes a foghorn whose low-frequency tone matches what he noticed about the piano’s lowest notes."
+        },
+        "C": {
+          "recipe": "reversal (ANT)",
+          "why_wrong": "Contradicted means went against. The foghorn’s “low-frequency tone” agrees with Foulis’s observation that only the lowest notes were distinguishable through the fog, so the observation supported the design rather than conflicting with it."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Complicated means made more difficult. Nothing in the text suggests that the observation made the design harder to work out; it points directly to the foghorn’s low tone."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.22",
+        "2.17",
+        "2.24"
+      ],
+      "word_count": 57,
+      "sources": [
+        {
+          "what": "Wikipedia, Robert Foulis (inventor): in 1853, walking towards his house on a foggy night, he heard his daughter playing her piano; noticing he could only hear the very low notes, he realized that a device emitting low-frequency sound could warn ships approaching the Saint John harbour in dense fog; the foghorn went into service on Partridge Island in 1859 (installed by T. T. Vernon Smith, who had obtained Foulis's plans).",
+          "url": "https://en.wikipedia.org/wiki/Robert_Foulis_(inventor)"
+        },
+        {
+          "what": "Wikipedia, Foghorn: the first automated steam-powered foghorn was invented by Robert Foulis; Foulis is said to have heard his daughter playing the piano in the distance on a foggy night and noticed the low notes were more audible than the higher notes, then designed a device to produce a low-frequency sound.",
+          "url": "https://en.wikipedia.org/wiki/Foghorn"
+        },
+        {
+          "what": "Dictionary of Canadian Biography, Foulis, Robert: in 1853 he conceived the idea of a steam foghorn; in 1859 Vernon-Smith obtained his plans and erected the first steam foghorn anywhere, on Partridge Island in Saint John harbour (the piano anecdote is not in this entry, hence the hedge).",
+          "url": "http://www.biographi.ca/en/bio/foulis_robert_9E.html"
+        }
+      ],
+      "notes": "Subject: history of technology (nineteenth-century Canadian engineering). Key letter A. Medium. Replaced in review: the seabird-nutrient coral-growth subject (Savage 2019) repeated the premise of live transitions.E1_consequence.medium.w1b4_10 (seabird nitrogen fertilizing Chagos reefs). Raw freq.txt ranks: informed 2,234; postponed 10,784; contradicted 13,551; complicated 8,372 (one band). Cause and consequence clue: the observation about the piano's low notes and the foghorn's deep tone; the key is a secondary sense of a familiar word (inform as shape), the medium B2 level of 2.17 (concede) and 2.22 (confirm). Contradicted is a reversal of the logic, not the plain antonym of the key. Canadian engineer as on the Wikipedia page (Canadian inventor, civil engineer). The anecdote is hedged (According to a frequently repeated account) because the Foghorn page says Foulis is said to have heard it and the Dictionary of Canadian Biography does not tell it. Reviewer Python scan (word-boundary regex, accents folded, every hit read) over satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves w1 to w11, claims.txt and round1/round2 for Foulis, fog horn, fog-horn, fog signal, fog bell, Partridge Island, Saint John and New Brunswick: no foghorn or Foulis item; the low-frequency hits (elephant rumbles, whale calls, root drumming) are animal sound premises.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced: seabird nutrients boosting coral growth (Savage 2019) repeated the premise of live transitions.E1_consequence.medium.w1b4_10 (Chagos seabird guano fertilizing reefs); new subject Robert Foulis's 1853 foghorn, checked on the Wikipedia Foulis and Foghorn pages and the Dictionary of Canadian Biography; claim appended to claims.txt"
+        ],
+        "status": "fixed",
+        "notes": "new item blind-solved after writing: A (informed), the only option that fits an observation which the design puts to use; own words checked by script against the fetched pages."
+      }
+    },
+    {
+      "id": "words_in_context.M1.medium.w10b7_11",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "medium",
+      "passage": "The following text is from a 1914 translation of Theodor Fontane’s 1894–95 novel Effi Briest (translated by William A. Cooper). Effi, a young woman, lives with her parents on the family’s country estate.\n\nHer neck was bare and a broad sailor collar fell over her shoulders and back. In everything she did there was a <u>union</u> of haughtiness and gracefulness, and her laughing brown eyes betrayed great natural cleverness and abundant enjoyment of life and goodness of heart.",
+      "stem": "As used in the text, what does the word “union” most nearly mean?",
+      "options": [
+        "Federation",
+        "Organization",
+        "Ceremony",
+        "Combination"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Union here means a joining of different things into one. The sentence says that in everything Effi did there was “a union of haughtiness and gracefulness”: two qualities, pride and grace, appear together in her manner. Two traits joined in one person’s behavior form a combination.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Federation is the political sense of union, a group of states joined under one government. Haughtiness and gracefulness are qualities of Effi’s manner, not states or parties forming an alliance."
+        },
+        "B": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Organization draws on union in the sense of a trade union, a group of workers. The sentence describes two qualities appearing together in what Effi does, not a body of members."
+        },
+        "C": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Ceremony draws on union in the sense of a marriage. No wedding is being described; the word joins two traits of Effi’s manner, haughtiness and gracefulness."
+        }
+      },
+      "models": [
+        "2.3",
+        "2.19"
+      ],
+      "word_count": 47,
+      "sources": [
+        {
+          "what": "Theodor Fontane, Effi Briest, translated by William A. Cooper, in The German Classics of the Nineteenth and Twentieth Centuries, Volume 12 (1914), Project Gutenberg eBook #14470, chapter 1; excerpt copied exactly. First publication: serialized in the Deutsche Rundschau 1894–1895, book form 1895 (Wikipedia, Effi Briest).",
+          "url": "https://www.gutenberg.org/ebooks/14470"
+        }
+      ],
+      "notes": "Subject: literature (German novel in translation). Key letter D. Medium. Target union (common word) in the sense combination of qualities; all three distractors are other senses of union (a federation of states, a trade union, a marriage), the medium M1 pattern of 2.3 (quality: Characteristic) and 2.19 (assumed: Acquired). Marriage itself was not offered because a marriage of two qualities is an idiom for a combination and would be defensible; Ceremony draws on the marriage sense without that problem. Raw freq.txt ranks: federation 14,127; organization 8,342; ceremony 2,929; combination 5,960. The excerpt’s betrayed (revealed) was not used as the target: the bank already has several items keyed Revealed for betrayed. Fontane is named in no official item; the bank’s one Fontane item is a CoE quotation item on a different passage (Effi and Innstetten), and no item underlines union. Date given as the serialization years, as College Board dates Middlemarch (1871–72).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "notes": "excerpt matched word for word against Project Gutenberg #14470 (German Classics vol. 12, copyright 1914, Effi Briest translated by William A. Cooper); no item underlines union. Federation and Organization are distinct senses (political and labor unions), not synonyms of each other."
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w10b7_12",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "easy",
+      "passage": "Many accounts of modernization in Mexico focus on projects controlled by the state. But Christina M. Jiménez argues that from 1880 to 1930, residents of Morelia played a ______ role in improving the city’s infrastructure: in letters and collective petitions, they held officials accountable to their own stated priorities, such as development and public health, and demanded that the streets be properly maintained.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "reluctant",
+        "central",
+        "symbolic",
+        "temporary"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Central means of chief importance. The text sets Jiménez’s view against accounts that “focus on projects controlled by the state” and explains after the colon that Morelia’s residents “held officials accountable to their own stated priorities” and “demanded that the streets be properly maintained.” Residents who drove the government in this way played a central role in improving the city’s infrastructure.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Reluctant means unwilling. Residents who sent letters and collective petitions and demanded that the streets be maintained were pressing to take part, not holding back."
+        },
+        "C": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Symbolic means serving mainly as a sign, without much practical effect. The residents pressed officials on practical matters such as the upkeep of the streets, so the text presents their role as a working one, not merely symbolic."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Temporary means lasting only a short time. The text places the residents’ efforts across the half century from 1880 to 1930 and says nothing about their role ending quickly."
+        }
+      },
+      "models": [
+        "1.6",
+        "1.9",
+        "1.21",
+        "1.53"
+      ],
+      "word_count": 64,
+      "sources": [
+        {
+          "what": "Christina M. Jiménez, Popular Organizing for Public Services: Residents Modernize Morelia, Mexico, 1880-1930, Journal of Urban History 30.4 (2004), abstract via Crossref: contrary to dominant narratives of state-controlled modernization projects in Mexico, urban residents from a range of social classes played a central role in the expansion of modern urban infrastructure in Morelia, Michoacán, 1880 to 1930; based on letters and collective petitions to local authorities, urbanites held the municipal and state governments accountable to their professed priorities of development, liberalism, public health and modernity, and demanded that local government properly maintain city streets.",
+          "url": "https://doi.org/10.1177/0096144204263803"
+        }
+      ],
+      "notes": "Subject: history (urban history, Mexico). Key letter B. Easy. Replaced in review: the dugong and green-turtle seagrass dispersal subject (Tol 2017) joined a saturated theme (animals dispersing seeds, about 30 live and pending items across skills, among them official WiC 1.16, mastodons spreading cucurbit seeds) and its key spread would have been the sixth spread key. Raw freq.txt ranks: reluctant 6,398; central 3,784; symbolic 21,113; temporary 4,540. Restatement clue after the colon (holding officials accountable, demanding street maintenance) with a contrast against state-led accounts in the first sentence. No option is the plain opposite of the key (minor or peripheral would be; none offered). The abstract's account of residents financing and building piped sewers is left out: pending boundaries.S1_comma_conj.hard.w7b5_08 (Orangi residents building their own sewers) has that premise. No role noun for Jiménez because the abstract gives none. Reviewer Python scan (word-boundary regex, accents folded, every hit read) over satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves w1 to w11, claims.txt and round1/round2 for Jiménez and Jimenez, Morelia, petition and sewer: Morelia hits are a person's given name (CoE ladybird item); the petition hits concern other settings (Tlaxcalan privileges, suffrage, annexation); no item on residents petitioning for urban services.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "replaced: dugongs and turtles dispersing seagrass seeds (Tol 2017) repeated a saturated theme (animal seed dispersal, about 30 items, including official WiC 1.16 on mastodons spreading seeds) and would have been the sixth spread key; new subject Jiménez 2004 on Morelia residents' petitions, checked on the Crossref abstract; claim appended to claims.txt"
+        ],
+        "status": "fixed",
+        "notes": "new item blind-solved after writing: B (central); own words checked by script against the abstract (longest shared run 4 words: letters and collective petitions)."
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w10b7_13",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "easy",
+      "passage": "Russian scholar Boris Riftin is renowned for his many writings on China’s popular literature. But art historian Ellen Johnston Laing highlights two less familiar aspects of his career: he frequently drew on Chinese woodblock prints when studying storytelling and opera, and by publicizing the prints kept in collections in Russia, he made them ______ to a much broader audience.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "unfamiliar",
+        "dangerous",
+        "accessible",
+        "identical"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Accessible means available to be used or reached. The text says Riftin worked at “publicizing the prints kept in collections in Russia,” which let “a much broader audience” know about them and study them. Making prints known and available to more people is making them accessible to a broader audience.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (ANT)",
+          "why_wrong": "Unfamiliar means not known. Publicizing the prints made more people aware of them, so it made them more familiar, not unfamiliar, to a broader audience."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Dangerous means likely to cause harm. Nothing in the text suggests the prints were harmful; publicizing them simply brought them to more people’s attention."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Identical means exactly alike. Publicizing the prints would not make them all the same, and the text never compares the prints with one another."
+        }
+      },
+      "models": [
+        "1.10",
+        "1.11",
+        "1.13",
+        "1.33"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Ellen Johnston Laing, Boris Riftin and Chinese Popular Woodblock Prints As Sources on Traditional Chinese Theater, CHINOPERL 2010, abstract via OpenAlex: Riftin (Li Fuqing), of the Institute of World Literature, Russian Academy of Science, is recognized for his extensive publications on Chinese popular literature; two aspects of his career are less well known: he often used Chinese popular woodblock prints in his research on Chinese oral performing literature, and he made Chinese popular prints held in Russian collections available to a broader audience; the essay introduces his efforts to publicize these prints. Names from the article.",
+          "url": "https://doi.org/10.1179/chi.2010.29.1.183"
+        }
+      ],
+      "notes": "Subject: humanities (Chinese popular prints, history of scholarship). Key letter C. Easy. Raw freq.txt ranks: unfamiliar 8,144; dangerous 1,553; accessible 15,210; identical 10,292. Restatement clue in the same clause (publicizing ... to a much broader audience). Oral performing literature is rendered as storytelling and opera, which the essay names as its focus. Unfamiliar is a reversal of the clue, not the plain opposite of the key (inaccessible would be). Laing is described as an art historian; she is a historian of Chinese art and the essay is on popular prints. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; the bank’s nianhua and Chinese-print hits concern other works; no Riftin or Laing item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the Laing 2010 abstract (doi 10.1179/chi.2010.29.1.183): Riftin used Chinese popular woodblock prints in research on oral performing literature and made prints in Russian collections available to a broader audience; own words checked by script."
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w10b7_14",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "easy",
+      "passage": "Certain millipedes defend themselves by releasing hydrogen cyanide, a poison that deters most predators. Yet when Brandt Weary and Kipling Will exposed 18 species of ground beetles to cyanide gas, Promecognathus beetles, which hunt these millipedes, proved remarkably ______: they showed no effects even at concentrations 7 to 15 times higher than those that overcame most of the other beetles.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "resistant",
+        "aggressive",
+        "nocturnal",
+        "sluggish"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Resistant means not harmed by something. The text explains that the Promecognathus beetles “showed no effects even at concentrations 7 to 15 times higher than those that overcame most of the other beetles.” Beetles that the poison does not affect even at such high doses are remarkably resistant to it.",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Aggressive means ready to attack. The beetles do hunt millipedes, but the experiment described tested how they responded to cyanide, and the result after the colon concerns the poison not affecting them, not how readily they attack."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nocturnal means active at night. The text says nothing about when the beetles are active; the result it reports concerns their response to cyanide."
+        },
+        "D": {
+          "recipe": "reversal (ANT)",
+          "why_wrong": "Sluggish means slow and lacking energy. Beetles that “showed no effects” from heavy doses of cyanide were not slowed down by it; sluggishness is what one would expect of the beetles the gas “overcame.”"
+        }
+      },
+      "models": [
+        "1.15",
+        "1.23",
+        "1.26",
+        "1.39"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "Brandt P. Weary and Kipling Will, The Millipede-Predation Behavior of Promecognathus and Exceptional Cyanide Tolerance in Promecognathus and Metrius (Coleoptera: Carabidae), Annals of the Entomological Society of America 2020, abstract via OpenAlex: Promecognathus are specialist predators of polydesmidan millipedes that produce hydrogen cyanide and benzaldehyde as a defense; 18 carabid species were exposed to cyanide vapors for 10 minutes; Promecognathus and Metrius contractus were unaffected by HCN exposures 7–15 times greater than quantities that knocked down all other species. Given names from the author list.",
+          "url": "https://doi.org/10.1093/aesa/saaa023"
+        }
+      ],
+      "notes": "Subject: natural science (entomology, predator-prey chemistry). Key letter A. Easy. Raw freq.txt ranks: resistant 55,844; aggressive 11,138; nocturnal 19,332; sluggish 11,947 (one frequency band). Restatement clue after the colon. Most of the other beetles is used because a second genus, Metrius, was also unaffected. Fragile and sensitive were considered and dropped as near opposites of the key; selective was dropped because specialist predators could be called selective. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; cyanide hits are a Motyxia millipede glow item, cassava residues and an indicator dye; no carabid or Promecognathus item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the Weary and Will 2020 abstract (doi 10.1093/aesa/saaa023): 18 carabid species exposed to HCN vapour; Promecognathus and Metrius unaffected at 7 to 15 times the doses that knocked down all others (hence most of the other beetles); own words checked by script."
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w10b7_15",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "easy",
+      "passage": "Manaus, a Brazilian city of about two million people, lies deep within the Amazon rainforest. After interviewing nearly 400 rural fishers, Daniel Tregidgo and colleagues found that fishing to supply the city has ______ populations of tambaqui, a large fish, across an area reaching more than 1,000 kilometers from Manaus: within that area, catch rates and average fish size have both fallen by roughly half.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "relocated",
+        "protected",
+        "counted",
+        "depleted"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Depleted means reduced in number or amount. After the colon, the text reports that in the area reaching more than 1,000 kilometers from Manaus, “catch rates and average fish size have both fallen by roughly half.” Fish that are harder to catch and smaller show that fishing to supply the city has depleted the tambaqui populations.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Relocated means moved to a new place. The text says catch rates and fish sizes have fallen, not that the fish have moved somewhere else."
+        },
+        "B": {
+          "recipe": "reversal (ANT)",
+          "why_wrong": "Protected means kept safe. Falling catch rates and smaller fish are signs of harm to the populations, the reverse of protection."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Counted means found the total number of. The researchers interviewed fishers, but fishing to supply a city does not count fish; the text describes its effect on the populations."
+        }
+      },
+      "models": [
+        "1.42",
+        "1.50",
+        "1.51",
+        "1.27"
+      ],
+      "word_count": 66,
+      "sources": [
+        {
+          "what": "Daniel J. Tregidgo et al., Rainforest metropolis casts 1,000-km defaunation shadow, PNAS 2017, abstract via Europe PMC: interviews with 392 rural fishers show that fishing has severely depleted tambaqui (Colossoma macropomum), with an impact extending over 1,000 km from Manaus (population 2.1 million); evidence of defaunation includes a 50% reduction in body size and catch rate; declines linked to city-based boats giving rural fishers access to fish buyers and ice. Given name from Crossref.",
+          "url": "https://doi.org/10.1073/pnas.1614499114"
+        }
+      ],
+      "notes": "Subject: natural science and social science (fisheries ecology, urban demand). Key letter D. Easy. Raw freq.txt ranks: relocated absent; protected 5,272; counted 3,133; depleted 26,644. Restatement clue after the colon. Protected is a reversal of the clue, not the plain opposite of the key (replenished would be). Catch rate (catch per unit effort) is rendered as catch rates. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; the tambaqui hit is an FSS item on seed dispersal by tambaqui (Anderson 2011), a different premise; Manaus hit is the Meeting of Waters; no defaunation or urban-fishing item.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "narrowed the location of the halving: the passage said catches and fish size fell by half more than 1,000 km away, but the Europe PMC abstract (doi 10.1073/pnas.1614499114) gives the 50% reduction in body size and catch rate within an impact area extending over 1,000 km from Manaus; now across an area reaching more than 1,000 kilometers ... within that area",
+          "catches made catch rates, as the abstract measures catch per unit effort; explanation and why_wrong updated"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "words_in_context.M1.easy.w10b7_16",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "easy",
+      "passage": "The following text is from W. N. P. Barbellion’s 1919 diary The Journal of a Disappointed Man. The diarist is walking barefoot along a beach on a summer morning.\n\nEverything was wonderful! I strode along over the <u>level</u> sands infatuated with the sheer ability to put one leg in front of the other and walk. I loved to feel the muscles of my thighs working, and to swing my arms in rhythm with the stride. The stiff breeze had blown the sky clear, and was rushing through my long hair, and bellowing into each ear.",
+      "stem": "As used in the text, what does the word “level” most nearly mean?",
+      "options": [
+        "Calm",
+        "Flat",
+        "Equal",
+        "Honest"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Level here means flat, with no rises or dips. The diarist “strode along over the level sands,” delighting in the plain act of walking across the beach. Sand that gives an even surface to stride over is flat.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Calm draws on level in the sense of steady and composed, as in a level voice. The word describes the sands the diarist walks over, not anyone’s mood."
+        },
+        "C": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Equal draws on level in the sense of even with something else, as in a level score. The sentence compares the sands with nothing; it describes their surface."
+        },
+        "D": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Honest draws on the expression on the level, meaning sincere. Sand cannot be sincere; the word describes the beach the diarist strides across."
+        }
+      },
+      "models": [
+        "1.45",
+        "1.54",
+        "1.56",
+        "1.19"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "W. N. P. Barbellion, The Journal of a Disappointed Man (New York: George H. Doran, 1919), Project Gutenberg eBook #39585, entry for June 27 (Camping Out at S---- Sands: A brilliant summer day. Up early, breakfasted, and ... walked up the sands to the boathouse with bare feet); excerpt copied exactly. First publication 1919.",
+          "url": "https://www.gutenberg.org/ebooks/39585"
+        }
+      ],
+      "notes": "Subject: literature (English diary, published 1919). Key letter B. Easy. Target changed in review: flew (the pen simply flew along, keyed Sped) repeated the sense of live words_in_context.M2.easy.w2b2_24, where grannie's pen flies over the paper and the key is Move swiftly; the July 2 excerpt offers no other plain target, so the excerpt moved to the June 27 entry of the same diary. Target level (common word) in the sense flat; all three distractors are other senses of level (a level voice, a level score, on the level), the easy M1 pattern of 1.19 (drew: Pulled, Drained, Inspired, Sketched). Raw freq.txt ranks: calm 1,023; flat 1,876; equal 1,777; honest 1,086 (one band). stiff was not used as the target: live M1 easy w3b6_16 underlines stiff with Sore and Strong among its options. Reviewer Python scan (word-boundary regex, accents folded, every hit read) over satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves w1 to w11, claims.txt and round1/round2: no item underlines level or sheer or keys Flat; Barbellion appears in no other item. Barbellion is the pen name of Bruce Frederick Cummings, the name printed on the book.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "target and excerpt changed: flew (pen moving quickly, keyed Sped) repeated the sense keyed in live words_in_context.M2.easy.w2b2_24 (a pen that flies over paper, Move swiftly); new excerpt from the June 27 entry of the same diary with level (Flat) as target, copied exactly from Gutenberg #39585 and checked by script; claim appended to claims.txt"
+        ],
+        "status": "fixed",
+        "notes": "new item blind-solved after writing: B (Flat)."
+      }
+    },
+    {
+      "id": "words_in_context.M1.easy.w10b7_17",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "easy",
+      "passage": "The following text is from Alexander Teixeira de Mattos’s 1922 translation of Louis Couperus’s 1900 novel The Hidden Force. The novel takes place in the Dutch East Indies, on Java.\n\nThe roomy back-verandah, with the table always laid, stretched away in the dim light of a single hanging lamp. The half-swamped back-garden gleamed wet out of the darkness of the banyan-trees, full of pattering drops but motionless in the impenetrable <u>masses</u> of their velvety foliage.",
+      "stem": "As used in the text, what does the word “masses” most nearly mean?",
+      "options": [
+        "Commoners",
+        "Weights",
+        "Clumps",
+        "Ceremonies"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Masses here means large, dense bodies of something. The word describes the leaves of the banyan trees: the garden lies “motionless in the impenetrable masses of their velvety foliage.” Thick, close-packed bunches of leaves that cannot be seen through are clumps of foliage.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Commoners draws on the masses in the sense of ordinary people. The sentence is about the foliage of the banyan trees; no people are mentioned in the garden."
+        },
+        "B": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Weights draws on mass in the scientific sense, the amount of matter in an object. The sentence describes how thick and dense the foliage looks in the dark, not how heavy it is."
+        },
+        "D": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Ceremonies draws on Mass in the sense of a church service. Nothing religious is happening in the garden; the word describes the trees’ leaves."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.45",
+        "1.14",
+        "1.54"
+      ],
+      "word_count": 47,
+      "sources": [
+        {
+          "what": "Louis Couperus, The Hidden Force: A Story of Modern Java, translated by Alexander Teixeira de Mattos (London: Jonathan Cape, first published 1922; translator’s note dated 20 November 1921), Project Gutenberg eBook #34725; excerpt copied exactly. Original De stille kracht published 1900 (Wikipedia, The Hidden Force: a 1900 novel set on the island of Java).",
+          "url": "https://www.gutenberg.org/ebooks/34725"
+        }
+      ],
+      "notes": "Subject: literature (Dutch novel in translation). Key letter C. Easy. Target masses (common word) in the concrete sense dense bodies of foliage; all three distractors are other senses of mass (the common people, physical mass, the church service). Raw freq.txt ranks: commoners 37,667; weights 20,506; clumps 14,890; ceremonies 9,380. The excerpt’s laid (set, of a table) was not used as the target: a live M1 easy item already keys Set for laid. Translation year from the edition’s own imprint (First published 1922); Wikipedia dates the translation by the note (1921). Couperus is named in no official item; another wave-10 WiC batch (b6) claims a passage from a different Couperus novel, Small Souls, and no other passage from The Hidden Force is in the bank; no item underlines masses (Python scan).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "notes": "excerpt matched word for word against Project Gutenberg #34725 (imprint First published 1922; translator's note dated 20 November 1921); kept as instructed (the w10 b6 reviewer resolves b6's Couperus item)."
+      }
+    },
+    {
+      "id": "words_in_context.M1.easy.w10b7_18",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "easy",
+      "passage": "The following text is from the 1896 nature memoir A-Birding on a Bronco by naturalist Florence A. Merriam. Merriam spent several months of 1894 studying birds in a valley in southern California.\n\nI had no gun, but was armed with opera-glass and note-book, and had Ridgway’s Manual to turn to in all my perplexities. Every morning, right after breakfast, my horse was brought to the door and I set out to make the <u>rounds</u> of the valley. I rode till dinner time, getting acquainted with the migrants as they came from the south, and calling at the more distant nests on the way.",
+      "stem": "As used in the text, what does the word “rounds” most nearly mean?",
+      "options": [
+        "Tours",
+        "Bullets",
+        "Songs",
+        "Stages"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Rounds here means circuits or tours of a set of places. Each morning Merriam rides out “to make the rounds of the valley,” and she explains what that involves: she “rode till dinner time,” meeting migrating birds and “calling at the more distant nests on the way.” A ride that visits place after place across the valley is a tour of it.",
+      "distractors": {
+        "B": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Bullets draws on rounds in the sense of ammunition. Merriam says plainly, “I had no gun,” and her ride is a visit to nests and birds, not shooting."
+        },
+        "C": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Songs draws on a round in the sense of a song sung by voices entering one after another. Merriam is riding through the valley, not singing; the birds’ songs are not what the word refers to."
+        },
+        "D": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Stages draws on rounds in the sense of the parts of a contest or process, as in the rounds of a tournament. Her daily ride is not a competition; it is a circuit of the valley’s nests."
+        }
+      },
+      "models": [
+        "1.4",
+        "1.38",
+        "1.54",
+        "1.56"
+      ],
+      "word_count": 73,
+      "sources": [
+        {
+          "what": "Florence A. Merriam, A-Birding on a Bronco (Boston and New York: Houghton, Mifflin, copyright 1896), Project Gutenberg eBook #33410, chapter 1; excerpt copied exactly; the preface records observations made from March to July 1894 at Twin Oaks in southern California.",
+          "url": "https://www.gutenberg.org/ebooks/33410"
+        }
+      ],
+      "notes": "Subject: literature (American nature writing, 1896). Key letter A. Easy. Target rounds (common word) in the sense circuit of visits; all three distractors are other senses of round (ammunition, a sung round, a stage of a contest), the easy M1 pattern of 1.19 drew. Raw freq.txt ranks: tours 14,594; bullets 6,182; songs 3,189; stages 8,382. Bullets is ruled out by the passage itself (I had no gun), as CB easy items let one sentence settle a tempting sense. The earlier draft passage (a dove that dressed its feathers) was dropped because a live M1 easy item already keys Groomed for a pigeon that dressed her plumage. Merriam is named in no official item; the bank’s one Merriam item is a TSP excerpt on a different passage (the horse Canello), and no item underlines rounds.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "notes": "excerpt matched word for word against Project Gutenberg #33410; preface: observations March to July 1894 at Twin Oaks, southern California; the other Merriam item (pending TSP w9b4_16) uses a different passage."
+      }
+    },
+    {
+      "id": "words_in_context.B6.easy.w10b7_19",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "easy",
+      "passage": "In the poison frog Allobates femoralis, fathers typically transport newly hatched tadpoles on their backs to small pools of water. But when Andrius Pašukonis and colleagues placed unrelated tadpoles on the backs of adult males and females, every frog delivered its foster tadpoles to water, and females proved just as ______ locating suitable pools as males.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "harmed by",
+        "puzzled by",
+        "opposed to",
+        "skilled at"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Skilled at means able to do something well. The text reports that “every frog delivered its foster tadpoles to water,” females included, and the blank compares how well females and males did at “locating suitable pools.” Females that found pools as well as males did were just as skilled at the task.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Harmed by means hurt by. The text gives no sign that locating pools hurt the frogs of either sex; it reports that every frog delivered its tadpoles."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Puzzled by means confused by. Every frog delivered its foster tadpoles to water, and females matched males at finding pools, so nothing suggests that the task confused them."
+        },
+        "C": {
+          "recipe": "reversal (ANT)",
+          "why_wrong": "Opposed to means against. Females delivered the foster tadpoles to water just as males did, so they were not against locating pools; they did it."
+        }
+      },
+      "models": [
+        "1.2",
+        "1.3",
+        "1.17",
+        "1.29"
+      ],
+      "word_count": 57,
+      "sources": [
+        {
+          "what": "Andrius Pašukonis et al., Induced parental care in a poison frog: a tadpole cross-fostering experiment, Journal of Experimental Biology 2017, abstract via Europe PMC: Allobates femoralis has predominantly male parental care; unrelated tadpoles were transferred to the backs of adults of both sexes in the field; all tested individuals transported their foster tadpoles to water pools; no sex difference in the likelihood to transport or in the spatial accuracy of finding tadpole deposition sites. Given name from Crossref.",
+          "url": "https://doi.org/10.1242/jeb.165126"
+        }
+      ],
+      "notes": "Subject: natural science (animal behavior, amphibians). Key letter D. Easy. Raw freq.txt ranks: harmed 18,112; puzzled 2,113 (replaced bored 4,712 in review); opposed 6,009; skilled 8,702. Adjective + preposition options (B6), each taking the gerund locating. Predominantly male care is rendered as fathers typically transport. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; the one Allobates femoralis item is a CoE item on territorial attacks by males (Sonnleitner, Ringler et al. 2020), a different premise; the frog-carrying items concern other species; no cross-fostering item.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "option set matched live words_in_context.B6.easy.w3b3_19 in three options (bored with, opposed to, skilled at); bored with replaced by puzzled by, leaving two shared",
+          "core claim checked on the Europe PMC abstract (doi 10.1242/jeb.165126): all tested individuals transported foster tadpoles to pools; no sex difference in likelihood or spatial accuracy"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "words_in_context.B6.easy.w10b7_20",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "easy",
+      "passage": "The okapi, a hoofed mammal found only in the rainforests of the Congo Basin, is endangered. Yet in one respect it is ______ most endangered species: a 2014 genetic study by David Stanton and colleagues found the okapi to be genetically unique and also remarkably diverse, a pairing seldom seen in threatened species.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "dependent on",
+        "different from",
+        "descended from",
+        "hidden from"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Different from means unlike. The text says that the okapi is “genetically unique and also remarkably diverse, a pairing seldom seen in threatened species.” Having a pairing of traits that threatened species seldom show makes the okapi, in that respect, different from most of them.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Dependent on means relying on. The text compares the okapi’s genetics with those of other endangered species; it says nothing about the okapi relying on them."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Descended from means having as ancestors. The study concerns the okapi’s genetic makeup, and nothing suggests the okapi’s ancestors were other endangered species."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Hidden from means kept out of sight of. The text is about how the okapi’s genetics compare with those of other threatened species, not about anything being concealed."
+        }
+      },
+      "models": [
+        "1.20",
+        "1.43",
+        "1.49",
+        "1.52"
+      ],
+      "word_count": 53,
+      "sources": [
+        {
+          "what": "David W. G. Stanton et al., Distinct and Diverse: Range-Wide Phylogeography Reveals Ancient Lineages and High Genetic Variation in the Endangered Okapi (Okapia johnstoni), PLoS ONE 2014, abstract via Europe PMC: the okapi, an endangered ungulate endemic to the Democratic Republic of Congo whose distribution is confined to the Congo Basin, is both highly genetically distinct and highly genetically diverse, an unusual combination of genetic traits for an endangered species. Given name from the author list.",
+          "url": "https://doi.org/10.1371/journal.pone.0101081"
+        }
+      ],
+      "notes": "Subject: natural science (conservation genetics). Key letter B. Easy. Raw freq.txt ranks: dependent 5,404; different 574; descended 2,326; hidden 1,267. Adjective + preposition options (B6); the clue (a pairing seldom seen in threatened species) restates the key. The passage avoids calling the okapi a giraffe relative, the premise of a live FSS item. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; the okapi hit is that FSS item (okapi mistaken for a zebra relative, closest relative of the giraffe); no okapi genetics item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the Stanton et al. 2014 abstract via Europe PMC (doi 10.1371/journal.pone.0101081): okapi endemic to DR Congo, confined to the Congo Basin, both highly genetically distinct and highly diverse, an unusual combination for an endangered species; own words checked by script."
+      }
+    },
+    {
+      "id": "words_in_context.B2.easy.w10b7_21",
+      "template": "B2",
+      "subtype": "Blank completion: cause or consequence clue",
+      "tier": "easy",
+      "passage": "During the 1500s, Basque whalers pursued bowhead whales from shore stations along the coasts of southern Labrador and eastern Quebec. According to Brad Loewen, as their hunting grew more intense in the 1560s, the whalers spotted a second group of bowheads migrating past in mid-November, so they ______ their hunting season, continuing to pursue whales until the sea froze.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "announced",
+        "described",
+        "extended",
+        "abandoned"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Extended means made longer. The text says the whalers spotted “a second group of bowheads migrating past in mid-November” and kept “continuing to pursue whales until the sea froze.” Hunting later into the year, until freeze-up, means the whalers made their season longer: they extended it.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Announced means made publicly known. The text says nothing about the whalers declaring anything; it describes them hunting later into the year because more whales were passing."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Described means gave an account of. Spotting a second migration would give the whalers a reason to keep hunting, not a reason to write about their season, and the text says they kept hunting until the sea froze."
+        },
+        "D": {
+          "recipe": "reversal (ANT)",
+          "why_wrong": "Abandoned means gave up. The whalers did not give up their season when more whales appeared; the text says they kept “continuing to pursue whales until the sea froze.”"
+        }
+      },
+      "models": [
+        "1.16",
+        "1.44",
+        "1.31",
+        "1.47"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Brad Loewen, Historical Data on the Impact of 16th-Century Basque Whaling on Right and Bowhead Whales in the Western North Atlantic, Canadian Zooarchaeology 26 (2009), UVic repository record and abstract: the Basques pioneered whaling in Newfoundland waters around 1530, hunting from coastal stations in southern Labrador and eastern Québec; they primarily targeted the bowhead whale; as whaling intensified in the 1560s, the Basques noticed a second bowhead migration in mid-November and extended their hunting season until freeze-up.",
+          "url": "https://dspace.library.uvic.ca/items/b45d4060-4ac9-4238-bd15-211e293f7594"
+        }
+      ],
+      "notes": "Subject: history (early modern whaling, Atlantic Canada). Key letter C. Easy. Raw freq.txt ranks: announced 2,120; described 2,318; extended 2,883; abandoned (common, same band). Cause clue (noticed a second migration ..., so they ______). Shortened was considered and dropped as the plain opposite of the key. Freeze-up is rendered as until the sea froze. No role noun for Loewen because the record gives none. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; bowhead hits concern song, testosterone in baleen, a bomb-lance fragment and call detection; no Basque whaling or Red Bay item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the Loewen 2009 abstract (UVic repository API record): bowheads primarily targeted; as whaling intensified in the 1560s, Basques noticed a second bowhead migration in mid-November and extended the season until freeze-up; own words checked by script. Announced and described are different acts (declaring vs giving an account), not synonyms."
+      }
+    },
+    {
+      "id": "words_in_context.B4.easy.w10b7_22",
+      "template": "B4",
+      "subtype": "Blank completion: example-pinned clue",
+      "tier": "easy",
+      "passage": "Nigerian Pidgin, a language based largely on English, is not an official language of Nigeria. Yet scholar Joseph Babasola Osoba observes that it has become remarkably ______: it can be heard in schools, universities, and government offices, and it appears on television and radio and in magazines and newspapers.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "widespread",
+        "outdated",
+        "secretive",
+        "costly"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Widespread means found in many places. The text lists where Nigerian Pidgin is used: “in schools, universities, and government offices,” and “on television and radio and in magazines and newspapers.” A language heard in so many settings across a country has become widespread, even without official status.",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Outdated means no longer in use or in fashion. The examples show the language in current use in schools, offices, and the media, the opposite of being out of date."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Secretive means inclined to hide things. A language that appears “on television and radio and in magazines and newspapers” is used in the most public settings, not kept hidden."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Costly means expensive. Nothing in the text concerns the cost of using or learning Nigerian Pidgin; the examples list the places where it is used."
+        }
+      },
+      "models": [
+        "1.25",
+        "1.7",
+        "1.22",
+        "1.34"
+      ],
+      "word_count": 49,
+      "sources": [
+        {
+          "what": "Joseph Babasola Osoba, The Use of Nigerian Pidgin in Media Adverts, International Journal of English Linguistics 4.2 (2014), abstract via OpenAlex: Nigerian Pidgin has gained a wider currency since independence in 1960; it is used profusely in many spheres of life; in the mass media (television, radio, magazines and newspapers), schools, higher institutions of learning and government offices pidgin discourse abounds, although it is not yet an official lingua franca. Names from the author list.",
+          "url": "https://doi.org/10.5539/ijel.v4n2p26"
+        },
+        {
+          "what": "Osoba, The Use of Nigerian Pidgin in Political Jingles, Journal of Universal Language 15.1 (2014), abstract via OpenAlex: English is the superstrate of Nigerian Pidgin and Nigerian languages such as Hausa, Igbo and Yoruba its substrates (supports based largely on English).",
+          "url": "https://doi.org/10.22425/jul.2014.15.1.105"
+        }
+      ],
+      "notes": "Subject: social science (sociolinguistics, West Africa). Key letter A. Easy. Raw freq.txt ranks: outdated 72,956; secretive 24,019; costly 5,319; widespread 20,619. Example-pinned clue: the list of settings after the colon instantiates the key, as in 1.25 (spans five generations) and 1.7. No option is the plain opposite of the key (rare or limited would be; none offered). No role noun beyond scholar because the abstract gives none. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; Pidgin hits are Hawaiian Pidgin (Census listing, call-center training), Russenorsk, Camfranglais and a novel written in Nigerian Pidgin (Sozaboy), different premises; no item on the spread of Nigerian Pidgin or on Osoba.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the two Osoba 2014 abstracts (doi 10.5539/ijel.v4n2p26 and 10.22425/jul.2014.15.1.105): pidgin discourse abounds in mass media, schools, higher institutions and government offices though not an official lingua franca; English its superstrate; own words checked by script."
+      }
+    },
+    {
+      "id": "words_in_context.B4.easy.w10b7_23",
+      "template": "B4",
+      "subtype": "Blank completion: example-pinned clue",
+      "tier": "easy",
+      "passage": "Televised talent competitions in the Republic of Georgia, like those elsewhere, are dominated by pop and rock numbers, frequently performed in English. But as scholar Matthew Knight notes, these shows have also become an unexpected ______ for traditional Georgian folk polyphony: the multipart folk songs have been performed many times on programs such as Georgia’s Got Talent.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "critic",
+        "rival",
+        "origin",
+        "platform"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Platform here means a place or means for presenting something to the public. The text explains that “the multipart folk songs have been performed many times on programs such as Georgia’s Got Talent.” Shows that broadcast many performances of folk polyphony give it a stage before a national audience: they have become a platform for it.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Critic means one who judges or finds fault. The text says the folk songs “have been performed many times” on the shows, which means the shows present them, not that they judge or attack it."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Rival means a competitor. Although the shows are dominated by pop and rock, the text says the folk songs have been performed on them many times, so they have helped present the songs rather than competing against them."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Origin means the source from which something comes. The text calls the songs “traditional,” so they did not originate on modern television; the shows only present them."
+        }
+      },
+      "models": [
+        "1.18",
+        "1.46",
+        "1.22",
+        "1.25"
+      ],
+      "word_count": 57,
+      "sources": [
+        {
+          "what": "Matthew E. Knight, Folk Polyphony Goes Viral: Televised Singing Competitions and the Play of Authenticity in the Republic of Georgia, MUSICultures 46.1 (2019), article page and abstract: televised talent competitions are a global phenomenon and Georgia is no exception; while such programs usually feature pop-rock repertoire often sung in English, numerous performances of traditional folk polyphony have been featured on shows like Georgia’s Got Talent; three case studies on authenticity, heritage and gender. Name from the article page.",
+          "url": "https://journals.lib.unb.ca/index.php/MC/article/view/29350"
+        }
+      ],
+      "notes": "Subject: arts (ethnomusicology, music on television). Key letter D. Easy. Raw freq.txt ranks: critic 6,418; rival 3,703; origin 5,439; platform 2,762. Example-pinned clue (performances on programs such as Georgia’s Got Talent instantiate the key). No role noun beyond scholar, since the page gives no affiliation. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; the Georgian polyphony hit is a WiC item on Chakrulo and the Voyager record, a different premise; no item on Georgian television or Knight.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the MUSICultures 46.1 article page (Knight 2019): talent shows usually feature pop-rock often sung in English, yet numerous folk polyphony performances on shows like Georgia's Got Talent; own words checked by script. The other Georgian polyphony item (live WiC w5b1_15, Chakrulo on the Voyager record) has a different premise."
+      }
+    },
+    {
+      "id": "words_in_context.B5.easy.w10b7_24",
+      "template": "B5",
+      "subtype": "Blank completion: negated frame",
+      "tier": "easy",
+      "passage": "Luk thung, a style of Thai country music associated with the rural poor, was not readily ______ by the country’s film industry. According to Gerhard Jaiser, producers and moviegoers largely spurned the music throughout the 1950s and 1960s, and not until the 1970s did a style of filmmaking emerge that portrayed the rural communities and culture it came from.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "ignored",
+        "embraced",
+        "recorded",
+        "translated"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Embraced means accepted eagerly. The text explains that “producers and moviegoers largely spurned the music throughout the 1950s and 1960s” and that films portraying its communities emerged only in the 1970s. Music that the film world largely spurned for two decades was not readily embraced by it.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal through the negation (ANT)",
+          "why_wrong": "Ignored means paid no attention to. The text says producers and moviegoers “largely spurned the music,” so saying it was “not readily ignored” would suggest the film world took it up, the reverse of what happened."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Recorded means captured for later playback. The text concerns whether the film industry accepted luk thung, not whether the music was recorded, and nothing it says bears on recording."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Translated means put into another language. The text says nothing about luk thung songs being translated; it describes the film world spurning the music and later producing films that portrayed its communities."
+        }
+      },
+      "models": [
+        "1.24",
+        "1.12",
+        "1.28",
+        "1.37"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Gerhard Jaiser, Tense Harmony: Thai Cinema and Popular Music, Plaridel 15.1 (2018), abstract via OpenAlex: luk krung and luk thung represent different social groups in Thailand; luk thung, identified with the rural poor, was mostly rejected by producers and audience during the 1950s and 1960s; only from the 1970s onward did a cinematic style that represented this sector of Thai society and culture develop. Given name from the author list.",
+          "url": "https://doi.org/10.52518/2018.15.1-04jaiser"
+        }
+      ],
+      "notes": "Subject: arts (Thai popular music and cinema). Key letter B. Easy. Raw freq.txt ranks: ignored 6,635; embraced 8,730; recorded 7,432; translated 6,243 (one band). Negated frame (was not readily ______), the easy B5 pattern of 1.24 (avoiding ... designs) and 1.12 (don’t lose their ... nature). Ignored is the negation-flip reversal; it is not the plain opposite of the key (rejected would be; the passage words its clue as spurned). Country music is the usual English gloss of luk thung. idea, name and author surname scanned (Python scan, every hit read) across satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2; no luk thung, Thai cinema or Jaiser item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "core claim checked on the Jaiser 2018 abstract (doi 10.52518/2018.15.1-04jaiser): luk thung, identified with the rural poor, mostly rejected by producers and audience in the 1950s and 1960s; a cinematic style representing that sector developed only from the 1970s; own words checked by script. Ignored is a negation-flip reversal (the CB band-6 recipe, compare official 1.24, where creative and bold reverse the key traditional), not the plain antonym of embraced (rejected would be); kept."
+      }
+    },
+    {
+      "id": "words_in_context.M2.easy.w10b7_25",
+      "template": "M2",
+      "subtype": "Most nearly mean: underlined phrase",
+      "tier": "easy",
+      "passage": "The following text is from C. F. Gordon Cumming’s 1892 travel book Two Happy Years in Ceylon. Gordon Cumming is on an afternoon drive outside the town of Galle, in Ceylon (now Sri Lanka).\n\nBefore these novelties had lost their first charm we had reached Wakwella, a hill <u>clothed with</u> cocoa and other palms, overlooking a fair valley, richly wooded, and through which the Gindura, a broad river glittering like silver, and with a thousand silvery veins, was winding westward through vividly green rice-fields to the sea.",
+      "stem": "As used in the text, what does the phrase “clothed with” most nearly mean?",
+      "options": [
+        "Outfitted in",
+        "Invested with",
+        "Covered with",
+        "Burdened with"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Clothed with here means covered with. The phrase describes Wakwella, “a hill clothed with cocoa and other palms.” A hill does not wear clothes; the palms grow all over it, covering it the way clothing covers a body.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Outfitted in means dressed in a set of clothes, the literal sense of clothed. A hill cannot wear an outfit; the palms are growing over it."
+        },
+        "B": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Invested with means formally given a power or quality, as when a person is clothed with authority. The hill has not been granted anything; the phrase describes the trees growing on it."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Burdened with means weighed down by a load. The passage admires the view of the palm-covered hill and the valley; nothing suggests the palms are a weight or a hardship."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.56",
+        "2.8"
+      ],
+      "word_count": 55,
+      "sources": [
+        {
+          "what": "C. F. Gordon Cumming, Two Happy Years in Ceylon (London: Chatto & Windus; new edition), Project Gutenberg eBook #78228; excerpt copied exactly; context: an afternoon drive from Galle on arrival in Ceylon. First published 1892 (Open Library first publish year 1892).",
+          "url": "https://www.gutenberg.org/ebooks/78228"
+        }
+      ],
+      "notes": "Subject: literature (Victorian travel writing). Key letter C. Easy. Underlined phrase with phrase options (M2), the pattern of 1.30 (reaching: Arriving at, Consulting with, Running to, Clinging to): Outfitted in and Invested with are other senses of clothe, Burdened with an unsupported reading. Raw freq.txt ranks: outfitted 51,840; invested 7,778; covered 900; burdened 9,482. Dressed in was avoided as an option because the live M1 items on dressed (groomed) would make the clothing sense look familiar. The phrase stem (what does the phrase “clothed with” most nearly mean?) follows 2.1 and 2.8. The excerpt opens with these novelties, which in the book refers to the toys and flowers offered along the road; the sentence is kept whole rather than trimmed mid-sentence. Gordon Cumming is named in no official item and in no other item of the bank or pending waves (Python scan).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "notes": "excerpt matched word for word against Project Gutenberg #78228 (new edition); context is an afternoon drive from Galle (the text: we started for a drive, so as to make the best possible use of the exquisite afternoon); Open Library first publish year 1892."
+      }
+    }
+  ],
+  "done": true
+}

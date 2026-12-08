@@ -1,0 +1,1582 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w11b5",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a participant, critic or scholar supports a claim"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one, every region plus overall)"
+      },
+      {
+        "code": "Q1_P67_criterion",
+        "name": "Data completion: passage criterion or presence/absence combined with the display"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: change over time"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w11b5_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports an explanation for a decline over time (the key supplies the within-group comparison that rules out a change in the sample's makeup)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Metabolic bone disease, a group of disorders in which bones fail to mineralize properly, has long been attributed to inadequate nutrition and insufficient sunlight, and it was once widespread among primates housed in zoos and research facilities. Srishti Sadhir and colleagues examined the skulls of 160 baboons held by the Smithsonian’s National Museum of Natural History. For each specimen, they recorded any skeletal indications of the disease, whether the animal had lived in captivity or in the wild, and whether its remains had been accessioned before or after 1950. Indications of the disease were less frequent among the later specimens, a decline the researchers attribute to improvements in the housing, diet, and veterinary care of captive animals.",
+      "stem": "Which finding from Sadhir and colleagues’ study, if true, would most directly support the researchers’ explanation for the decline?",
+      "options": [
+        "Captive baboons made up a smaller share of the specimens accessioned after 1950 than of the specimens accessioned before 1950.",
+        "Among captive baboons, signs of the disease were rarer in specimens accessioned after 1950, while among wild baboons the frequency changed little.",
+        "Signs of the disease became rarer after 1950 among wild baboons as well, and the size of that decrease matched the decrease among captive baboons.",
+        "In both periods, captive baboons that died young showed signs of the disease more often than captive baboons that died as adults."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers credit the decline to better “housing, diet, and veterinary care of captive animals.” If that is right, the improvement should appear among captive baboons in particular, and wild baboons, which received no such care, should show little change. Choice B describes exactly that pattern, so it ties the decline to captivity rather than to some change that affected all baboons or to a change in which specimens were collected.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: a change in the sample's makeup (fits a rival explanation)",
+          "why_wrong": "If fewer of the later specimens came from captivity, the overall decline could simply reflect that shift in the collection, with no improvement in captive care at all; this finding does not support the researchers’ explanation."
+        },
+        "C": {
+          "recipe": "OPP: affects both groups equally",
+          "why_wrong": "Wild baboons did not benefit from improved captive care, so an equal decline among them would point to some other cause, weakening the explanation."
+        },
+        "D": {
+          "recipe": "OFF: true-looking contrast on another variable (age)",
+          "why_wrong": "A difference between young and adult captive baboons that holds in both periods says nothing about why the disease became less frequent over time."
+        }
+      },
+      "models": [
+        "3.25",
+        "3.39",
+        "3.42"
+      ],
+      "word_count": 117,
+      "sources": [
+        {
+          "what": "Sadhir, Eller, Canington, Sholts 2022, American Journal of Biological Anthropology, Investigating factors of metabolic bone disease in baboons (Papio spp.) using museum collections: 160 baboon specimens at the Smithsonian NMNH accessioned 1890-1971; captive vs non-captive; accession year split 1890-1949 and 1950-1971; MBD most frequent in captive baboons, with a decrease over time 'driven by decreasing disease prevalence in the captive group'; 'within the non-captive group, there was no evidence for a temporal change'; decrease likely reflects improvements in housing, diet, and veterinary care in captive settings; MBD linked to deficiencies in nutrition and sunlight; long associated with captive settings including zoological parks and research facilities",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9300094/"
+        }
+      ],
+      "notes": "Band 7 moves: the claim needs a hidden variable the passage only implies (the decline could come from the sample's makeup or from a cause affecting all baboons), so the key must supply the within-captive comparison with the wild group as control; A is a TRAP (composition shift that would explain the decline without better care), C the rival's prediction (equal decline in both groups), D an OFF age contrast. The key matches the paper's actual result (decline driven by the captive group, no temporal change in the non-captive group). First name from the author list. Life science / history of zoos, United States. Duplicate checks (bank, official, pending w4 and w6-w11, claims, round1/2): baboon, metabolic bone, rickets, captive, Sadhir, Sholts, Smithsonian: no item on bone disease in captive animals.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "The explanation needs a hidden variable the passage only implies: the decline could reflect better captive care, a shift in the sample's makeup or a cause acting on all baboons. The key supplies the difference of differences (captive decline, wild unchanged); A is a composition TRAP that would explain the decline without better care, C the rival's equal-decline prediction, D an off-target age contrast. Passage 117 words, stem 18 words naming the study."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w11b5_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal explanation for a regional difference (the key supplies the difference of differences: the cycle's phase on each coast at the time of the drought)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In 2015 and 2016, an El Niño event weakened the monsoon rains of northern Australia and temporarily lowered sea level, and mangrove forests lining more than 1,000 kilometers of the Gulf of Carpentaria’s coast experienced extensive dieback. In the neighboring Arnhem region, which endured comparable weather and sea levels, dieback was considerably less severe. Neil Saintilan and colleagues attribute this striking contrast to the 18.61-year lunar nodal cycle, which alternately raises and lowers the maximum tide heights a coastline receives and whose timing differs between coastlines with one high tide daily, such as the Gulf of Carpentaria, and those with two, such as Arnhem.",
+      "stem": "Which finding, if true, would most directly support Saintilan and colleagues’ explanation of the contrast?",
+      "options": [
+        "Monsoon rainfall in 2015 and 2016 fell considerably farther below its long-term average in the Gulf of Carpentaria than it did in the neighboring Arnhem region.",
+        "During the El Niño event, mean sea level along the Gulf of Carpentaria dropped by about as much as it did along the Arnhem coast.",
+        "The nodal cycle raised and lowered maximum tide heights by about the same amount along the Gulf of Carpentaria as along the Arnhem coast.",
+        "The El Niño event coincided with the high-tide phase of the nodal cycle along the Arnhem coast but with its low-tide phase in the Gulf of Carpentaria."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers trace the contrast to the nodal cycle, which raises and lowers the highest tides and whose timing differs between the two kinds of coast. For the cycle to explain why the same drought harmed the Gulf’s mangroves far more, the drought must have struck each coast at a different point in the cycle: the Arnhem mangroves, receiving their highest tides of the cycle, would have been buffered, while the Gulf mangroves, receiving their lowest, would not. Choice D describes exactly that difference in timing.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the rival (rainfall) explanation",
+          "why_wrong": "A larger rainfall shortfall in the Gulf would explain the contrast by weather alone, without the nodal cycle, so it would not support the researchers’ explanation."
+        },
+        "B": {
+          "recipe": "TRAP: a factor that affected both coasts equally",
+          "why_wrong": "A drop in mean sea level that was the same along both coasts cannot account for a difference between them."
+        },
+        "C": {
+          "recipe": "TRAP: engages the nodal cycle but is a no-difference comparison",
+          "why_wrong": "Knowing that the cycle changed tide heights by similar amounts on both coasts says nothing about when in the cycle the drought struck each coast, and the explanation depends on that timing, so this finding cannot show why one coast suffered far more than the other."
+        }
+      },
+      "models": [
+        "3.25",
+        "3.39",
+        "3.31"
+      ],
+      "word_count": 104,
+      "sources": [
+        {
+          "what": "Saintilan, Lymburner, Wen, Haigh, Ai, Kelleway, Rogers, Pham, Lucas 2022, Science Advances, The lunar nodal cycle controls mangrove canopy cover on the Australian continent: 18.61-year lunar nodal cycle regulates maximum tide heights and is a dominant control on mangrove canopy cover; contrasting phasing between diurnal and semidiurnal tidal settings mediated the severity of drought impacts in northern bioregions; 2015/2016 dieback of more than 1000 km of mangrove shoreline in the Gulf of Carpentaria linked to a weak monsoon, low rainfall and a temporary fall in mean sea level (ENSO); dieback in adjacent Arnhem and Great Barrier Reef bioregions far less severe despite similar ENSO and IOD effects; Gulf diurnal, Arnhem semidiurnal; nodal diurnal tide maximum in 2006; in Arnhem the 2015-2016 El Nino was timed at the tidal amplitude maximum of the cycle; overall increase in mangrove extent and canopy cover 1987-2020 (Landsat)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9473571/"
+        }
+      ],
+      "notes": "Band 7 moves: an interaction the passage only sets up (the cycle's timing differs by tidal type), so the key must supply the difference of differences (high-tide phase in Arnhem, low-tide phase in the Gulf when the drought struck); A is the rival's prediction (rain), B a TRAP that affected both coasts alike, C an OFF true trend. The key matches the paper: Arnhem's 2015-2016 El Nino fell at the tidal amplitude maximum; the Gulf's diurnal nodal maximum was in 2006, so 2015 was near its minimum (half of 18.61 years later). 'One high tide a day' and 'two' gloss diurnal and semidiurnal. First name from the author list. Earth science / coastal ecology, Australia. Duplicate checks: mangrove (58 hits read: none on canopy cycles, dieback or tides), nodal, lunar wobble, Carpentaria (two hits, other premises), Arnhem, Saintilan: none. Review: C was an OFF true trend (canopy cover rose 1987-2020), which left D the only option that mentioned the nodal cycle, so the option type gave the key away; C is now a no-difference TRAP on the cycle's amplitude (hypothetical; the paper reports a larger nodal effect in the Gulf, so C is not stated as fact anywhere).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "C replaced: an OFF true trend (canopy cover rose 1987-2020) left D the only option naming the nodal cycle, so the option type gave the key away; C is now a no-difference TRAP on the cycle's amplitude; why_wrong and notes updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "As written it read band 6: D was the only option that mentioned the nodal cycle. After the fix two options engage the cycle and two are no-difference comparisons (equal sea-level drop, equal tidal amplitude) that look like tests but cannot decide; the key needs the unstated premise that higher maximum tides buffer drought-stressed mangroves plus the opposite phase on each coast. Passage 104 words, stem names the researchers."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w11b5_03",
+      "template": "T1_compete",
+      "subtype": "Finding discriminates between hunting and poor breeding success as the cause of a bird's decline (the key supplies the survival evidence each view predicts differently)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The northern lapwing, a wading bird that nests on open farmland, grew more numerous across Europe from the 1960s until the 1980s, but its numbers have since fallen by about half. Most researchers attribute the decline mainly to low breeding success on intensively farmed land. Because hunters in several countries shoot an estimated 400,000 lapwings each year, however, some have proposed that hunting is to blame. Guillaume Souchay and Michael Schaub analyzed more than 360,000 records of lapwings marked with numbered leg rings between 1960 and 2010, and they concluded that hunting was probably not a significant cause of the decline.",
+      "stem": "Which finding, if true, would most directly support Souchay and Schaub’s conclusion?",
+      "options": [
+        "The likelihood that a lapwing would survive from one year to the next was about the same after the 1980s as before, for young and older birds alike.",
+        "Lapwings’ chances of surviving from one year to the next dropped after the 1980s, and a growing share of the ringed birds reported dead had been shot.",
+        "The share of lapwing deaths caused by hunting was higher in some regions than in others, in line with differences in each region’s hunting rules.",
+        "The number of lapwings fitted with leg rings each year rose during the 1960s and 1970s and then fell, roughly in step with the population."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Hunting kills birds that would otherwise have lived, so if hunting had caused the decline, lapwings’ chances of surviving from one year to the next should have fallen as their numbers fell after the 1980s. If instead survival stayed about the same for young and older birds alike, the decline must have come from somewhere other than deaths among existing birds, such as fewer young being raised, which fits the view that hunting was not a significant cause. Choice A therefore most directly supports Souchay and Schaub’s conclusion.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: the hunting explanation's prediction",
+          "why_wrong": "Falling survival together with a rising share of birds that had been shot is what the hunting explanation predicts, so this finding would weaken the conclusion rather than support it."
+        },
+        "C": {
+          "recipe": "TRAP: consistent with both views (regional variation, no change over time)",
+          "why_wrong": "Regional differences in how many deaths hunting caused say nothing about whether hunting increased mortality as the population declined, so they fit either explanation of the decline."
+        },
+        "D": {
+          "recipe": "OFF: irrelevant property of the same records",
+          "why_wrong": "How many birds researchers ringed each year reflects how many birds were available to ring; it does not show whether hunting or breeding success drove the decline."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.8",
+        "3.15"
+      ],
+      "word_count": 101,
+      "sources": [
+        {
+          "what": "Souchay and Schaub 2016, PLoS ONE 11(9): e0163850, Investigating Rates of Hunting and Survival in Declining European Lapwing Populations: lapwing populations increased from the 1960s until the 1980s and declined strongly thereafter (by 50% since the 1980s); about 400,000 harvested annually, hunted in several European (France, Greece, Italy, Malta, Spain) and North African countries; main reason for the decline presumably insufficient productivity due to agricultural intensification on breeding areas, but hunting hypothesized to contribute; ring-recovery data set 1960-2010 of more than 360,000 records; no temporal change in survival over 50 years for first-year and older birds; hunting under 0.10 of total mortality; findings lend support to the hypothesis that hunting was not a significant contributor to the decline",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5042549/"
+        }
+      ],
+      "notes": "Reviewer replacement (w11b5 review): the original subject, seasonal calving of Neolithic cattle from molar isotopes (Balasse et al. 2021), repeated the official CoE item on Bronze Age Chinese cattle raised near settlements (bone chemistry) and pending CoE w8b5_01 (Kilshane Neolithic cattle traction); claim withdrawn in claims.txt. Band 6 T1_compete: two named views (hunting vs low breeding success); the key needs the unstated step that hunting adds deaths, so it would lower year-to-year survival, while unchanged survival points to fewer young. B is the hunting view's prediction (OPP), C fits both (regional variation, no change over time), D an irrelevant property of the same ringing records. The key matches the paper's result (no temporal change in survival for first-year and older birds). 'Probably not a significant cause' keeps to 'lend support to the hypothesis that hunting was not a significant contributor'. Names from the author list (Guillaume Souchay, Michael Schaub). Life science (ornithology, conservation), Europe. Duplicate checks (Python scan of satbank/rw, cb_api, waves w4 and w6-w12, claims, round1/2): lapwing, Vanellus, Souchay, Schaub: 0 hits; ring-recovery items (swallows, chimney swift) concern migration routes; hunting-vs-other-cause items (megafauna overkill, Steller's sea cow) are other premises. Own words: passage written from the abstract and introduction, 6-word overlap checked by script.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "subject replaced: seasonal calving of Neolithic cattle from molar isotopes repeated the official CoE item on Bronze Age Chinese cattle raised near settlements (bone chemistry) and pending CoE w8b5_01 (Kilshane Neolithic cattle); new subject Souchay and Schaub 2016 lapwing decline, hunting vs breeding success; passage, stem, options, explanation, distractors, sources and notes rewritten, key kept at A; claims.txt WITHDRAWN line plus new claim",
+          "replacement written by the reviewer, so its solve is not blind; re-solved against each view's prediction: A only"
+        ],
+        "status": "fixed",
+        "note": "blind answer is for the original item (agreed with its key); the replacement was written by the reviewer"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w11b5_04",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: one blend beats the cement row on two measures (cross-cell comparison); distractors are accurate comparisons of the wrong cells plus a false reading of a third measure",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Adding cement to compressed earth blocks, which are manufactured by pressing moist soil into molds, makes them stronger but undermines some of the material’s advantages, such as its low carbon footprint. Near Ouagadougou, Burkina Faso, Philbert Nshimiyimana and colleagues instead stabilized blocks with calcium carbide residue, an industrial by-product, combined in various proportions with rice husk ash. Comparing these blocks with cement-stabilized ones, they measured compressive strength (the load a block withstands before crushing), both dry and after two hours of immersion in water, and thermal conductivity (lower values indicate better insulation). The team concluded that blocks made with the 16:4 combination of residue and ash were at least as strong when dry as cement-stabilized blocks and insulated better.",
+      "stem": "Which choice best describes data from the table that support the team’s conclusion?",
+      "options": [
+        "Blocks made with the residue alone were weaker when dry than cement-stabilized blocks were, but they had a lower thermal conductivity than cement-stabilized blocks did.",
+        "Blocks made with the 16:4 blend had a higher dry compressive strength than blocks made with any other ratio of residue to ash did.",
+        "Blocks made with the 16:4 blend had a higher dry compressive strength and a lower thermal conductivity than cement-stabilized blocks did.",
+        "Blocks made with the 16:4 blend had a higher compressive strength than cement-stabilized blocks did, both when dry and after being soaked."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Properties of Compressed Earth Blocks Made with Different Stabilizers",
+        "columns": [
+          "Stabilizer (ratio of residue to ash)",
+          "Dry compressive strength (MPa)",
+          "Compressive strength after soaking (MPa)",
+          "Thermal conductivity (W/m·K)"
+        ],
+        "rows": [
+          [
+            "Residue only (20:0)",
+            "4.4",
+            "1.8",
+            "0.83"
+          ],
+          [
+            "Residue and ash (18:2)",
+            "6.4",
+            "2.4",
+            "0.73"
+          ],
+          [
+            "Residue and ash (16:4)",
+            "7.0",
+            "2.7",
+            "0.64"
+          ],
+          [
+            "Residue and ash (12:8)",
+            "6.0",
+            "1.9",
+            "0.86"
+          ],
+          [
+            "Cement",
+            "6.2",
+            "3.1",
+            "1.01"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion compares blocks made with the 16:4 blend with cement-stabilized blocks on two measures: dry strength, in which the 16:4 blocks were at least as strong, and insulation, which is better when thermal conductivity is lower. In the table, the 16:4 blocks had a dry compressive strength of 7.0 MPa against 6.2 MPa for cement blocks, and a thermal conductivity of 0.64 against 1.01. Choice C reports both comparisons, so it supports the conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate comparison of the wrong row (residue alone vs cement)",
+          "why_wrong": "It is true (4.4 vs. 6.2 MPa dry; 0.83 vs. 1.01), but it describes blocks made with the residue alone, not the 16:4 blend the conclusion is about."
+        },
+        "B": {
+          "recipe": "IRREL / partial: accurate comparison among blends, no cement comparison",
+          "why_wrong": "It is true (7.0 MPa is the highest of the four ratios), but it compares the blends with one another, not with cement, and it says nothing about insulation."
+        },
+        "D": {
+          "recipe": "INACC: false reading of the soaked-strength column",
+          "why_wrong": "After soaking, the 16:4 blocks reached only 2.7 MPa, less than the 3.1 MPa of cement blocks, so the statement is false."
+        }
+      },
+      "models": [
+        "3.16",
+        "3.18",
+        "3.26"
+      ],
+      "word_count": 119,
+      "sources": [
+        {
+          "what": "Nshimiyimana, Messan, Courard 2020, Materials 13(17):3769, Physico-Mechanical and Hygro-Thermal Properties of Compressed Earth Blocks Stabilized with Industrial and Agro By-Product Binders: earthen material from Kamboinse and by-products available near Ouagadougou, Burkina Faso; calcium carbide residue (CCR) and rice husk ash (RHA), 20 wt% CCR partially substituted by RHA (20:0 to 12:8); Table 4: dry/wet compressive strength 20:0 4.4/1.8, 18:2 6.4/2.4, 16:4 7/2.7, 14:6 6.8/2.3, 12:8 6/1.9, cement (8%) 6.2/3.1 MPa; thermal conductivity 0.83, 0.73, 0.64, 0.69, 0.86, 1.01 W/m K; wet strength tested after 2 h immersion; 16:4 reached higher structural efficiency and lower conductivity than cement CEBs; cement stabilization criticized for undermining low energy and carbon footprint",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7504610/"
+        }
+      ],
+      "notes": "Band 6 Q2_P8 multipart: the key is a cross-cell comparison (one blend row against the cement row on two columns); A and B are accurate comparisons of the wrong cells, D a false reading of the third column (the trap the soaked-strength column sets). The 14:6 row is left out to keep five rows; values copied from Table 4. CCR described only as 'an industrial by-product', as the paper calls it. The conclusion paraphrases the abstract (higher efficiency and lower conductivity than cement); 'outperformed in dry strength' matches 7 vs 6.2 MPa. First name from the author list. Engineering / building materials, Burkina Faso. Duplicate checks: compressed earth, earth block, earth brick, calcium carbide, rice husk, Nshimiyimana: one FSS item on a Sahel school built of earth bricks and one RS item on rice husk ash in fired clay bricks (invented team, no figures); neither uses stabilizer data or compares with cement. Review: the conclusion said the 16:4 blocks 'outperformed' cement in dry strength, but the paper calls the strength 'comparable to' cement (6.2 MPa) and claims superiority only in structural efficiency and conductivity; reworded to 'at least as strong when dry ... and insulated better', which the paper and Table 4 (7.0 vs 6.2 MPa) support. Key and options unchanged.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "conclusion reworded: 'outperformed cement-stabilized blocks in dry strength' overstated the paper, which calls the dry strength comparable to cement and claims superiority in structural efficiency and conductivity; now 'at least as strong when dry as cement-stabilized blocks and insulated better' (7.0 vs 6.2 MPa, 0.64 vs 1.01); explanation updated"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w11b5_05",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation: weariness with an odd errand plus the sense that it is nothing unusual (two-part claim, paraphrased)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The Mountain Lovers is an 1895 novel by Fiona Macleod, the pseudonym of the Scottish writer William Sharp. Early in the novel, Oona, a solitary girl who wanders the pine forests on the slopes of a mountain, hears a man named Nial repeatedly calling her name. Oona considers the peculiar undertaking that Nial wants her to share tiresome, yet she apparently regards it as entirely unremarkable: ______",
+      "stem": "Which quotation from The Mountain Lovers most effectively illustrates the claim?",
+      "options": [
+        "“The voice was nearer, but from its greater lift in the air the child knew that Nial had stopped, and was doubtless looking about him. She made no response. If the searcher were but ten yards away he would not have discovered her.”",
+        "“Suddenly the dancer stopped. She stood in that exquisite poise of arrested motion which for a moment the wave has when it lifts its breast against the wind. Intently she listened: with eyes dilated and nostrils swiftly expanding and contracting, like any wild thing of the woodlands.”",
+        "“Either the child was going through this fantastic byplay for some ulterior reason, or she was wrought by an ecstasy that could be expressed only in this way.”",
+        "“‘I don’t want him. I am tired of helping him to look for his soul.’ The words came from her lips in smileless earnestness. To her, evidently, so fantastical a quest had nothing in it of surprise or strangeness.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Oona is weary of the odd errand Nial wants her to share, and she sees nothing unusual in it. In choice D she says she is “tired of helping him to look for his soul,” which shows the weariness, and the narrator adds that to her “so fantastical a quest had nothing in it of surprise or strangeness,” which shows that she treats the errand as ordinary.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: avoidance without the second part",
+          "why_wrong": "Oona stays silent and hidden while Nial searches for her, but the quotation does not mention his errand at all, so it cannot show that she regards that errand as ordinary."
+        },
+        "B": {
+          "recipe": "nearby state (alert, startled listening)",
+          "why_wrong": "Oona freezes and listens intently, “like any wild thing,” which suggests alertness rather than weariness, and nothing here concerns Nial’s errand."
+        },
+        "C": {
+          "recipe": "keyword lure (fantastic) on another subject",
+          "why_wrong": "The narrator wonders why Oona is dancing; the “fantastic byplay” is her dance, not Nial’s quest, and no weariness is expressed."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.34",
+        "3.11"
+      ],
+      "word_count": 66,
+      "sources": [
+        {
+          "what": "Fiona Macleod (William Sharp), Pharais; and, The Mountain Lovers (Duffield 1910 uniform edition), Project Gutenberg ebook #43485: The Mountain Lovers, chapter I (Oona dancing in the pine forest on Ben Iolair, Nial calling, her reply and the narrator's comment); bibliographical note: The Mountain Lovers was published in 1895 by John Lane; title page: Fiona Macleod (William Sharp); quotations checked by string match (straight quotes curled)",
+          "url": "https://www.gutenberg.org/ebooks/43485"
+        }
+      ],
+      "notes": "Band 6 literary item: late Victorian Celtic-revival prose with long quotations (27 to 46 words); claim paraphrased away from the key's wording ('tiresome' for 'tired', 'entirely unremarkable' for 'nothing of surprise or strangeness'). Wrong options: a half-match (avoidance, no errand), a nearby state (startled alertness), a keyword lure ('fantastic' about the dance). Lines that could show both parts (e.g., 'listlessly moved a step or two forward' after she relaxes) were kept out. The key starts mid-speech at a sentence boundary. Author new to the bank: Fiona Macleod, William Sharp, Pharais, Mountain Lovers: no hits (the only 'Macleod' hit is psychologist Colin MacLeod).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "Quotations matched word for word against Gutenberg #43485 (chapter I of The Mountain Lovers); 1895 and the Fiona Macleod / William Sharp attribution confirmed on the title page and bibliographical note; Nial is the dwarf 'Nial the Soulless', so 'a man named Nial' holds."
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w11b5_06",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an interview supports an argument stated against a simpler view (herders judge pastures by the signs scientists record)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Formal monitoring of rangelands, in Mongolia as elsewhere, is built on scientists’ measurements of vegetation and rarely draws on the knowledge of herders. Chantsallkham Jamsranjav and colleagues interviewed 26 herders in three of Mongolia’s ecological zones, asking each to rate the condition of three sites at different distances from the herder’s winter camp, to describe the signs on which each rating was based, and to explain why pastures stay healthy or decline. Such knowledge might seem too informal to sit alongside scientific monitoring. The researchers argue instead that it could be built into formal monitoring, because herders judge a pasture by many of the same features that scientists record.",
+      "stem": "Which quotation from the interviews would best support Jamsranjav and colleagues’ argument?",
+      "options": [
+        "“When I decide whether a pasture is healthy, I look first at how thickly the plants grow and how much bare ground shows between them. Then I check whether the good forage plants are still there or whether weeds that the animals refuse to eat have spread.”",
+        "“The researchers stretch their tapes across the ground and clip the grass to weigh it, but that is not how a herder knows a pasture. What we know comes from living on the land, and I doubt it could ever be written into their reports.”",
+        "“Herders, government officials, and scientists each use their own words for the condition of a pasture. Before they can work together on monitoring, they will need to agree on terms that all of them understand in the same way.”",
+        "“A pasture stays healthy when a family keeps no more animals than it can feed and moves the herd often enough to let the grass rest. When too many animals stay in one place, or when the summer rains fail, the pasture declines.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers argue that herders’ knowledge could be built into formal monitoring “because herders judge a pasture by many of the same features that scientists record.” In choice A, the herder judges a pasture by “how thickly the plants grow,” “how much bare ground shows,” and whether “good forage plants” or unpalatable weeds dominate, features that scientists also measure. This quotation shows the overlap on which the argument rests.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: sides with the view the text rejects",
+          "why_wrong": "The herder says that herders’ knowledge differs from scientists’ measurements and doubts it could be written into their reports, which supports the view that such knowledge cannot sit alongside scientific monitoring."
+        },
+        "C": {
+          "recipe": "TRAP: a reconciliation that misses the claim",
+          "why_wrong": "A shared vocabulary might help herders and scientists cooperate, but the quotation says nothing about whether herders judge pastures by the same features that scientists record."
+        },
+        "D": {
+          "recipe": "half-match / off-target: causes of change, not signs of condition",
+          "why_wrong": "The herder explains why pastures stay healthy or decline (herd size, moving the herd, rainfall), but the argument concerns the signs by which herders judge a pasture’s condition, which this quotation does not describe."
+        }
+      },
+      "models": [
+        "3.32",
+        "3.21",
+        "3.33"
+      ],
+      "word_count": 109,
+      "sources": [
+        {
+          "what": "Jamsranjav, Fernandez-Gimenez, Reid, Adya 2019, Ecological Applications, Opportunities to integrate herders' indicators into formal rangeland monitoring: an example from Mongolia: traditional knowledge rarely used in formal, Western-science-based monitoring; in-depth interviews with 26 herders in three ecological zones; each herder rated three sites along a livestock-use gradient from the winter camp on a numeric scale, described indicators used and explained causes of healthy or degraded pastures; indicators include plant density (garts), bare ground, good forage plants, weedy unpalatable plants dominating; causes include livestock numbers within carrying capacity, rest and rotation, rainfall; herders use indicators similar to those used in formal monitoring; line point intercept transects and clipped biomass; importance of a common language of monitoring terminology shared by herders, government agencies and researchers; propose integrating herder knowledge into formal monitoring",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6851969/"
+        }
+      ],
+      "notes": "Band 6 T3: the claim sits in the authors' rebuttal of an unattributed simpler view ('might seem too informal'); quotations argue at 40 to 47 words. B sides with the rejected view, C is a reconciliation that misses the claim (shared terminology, a point the paper also makes), D gives causes of change rather than signs of condition. All quotations are invented, unattributed herder remarks; the facts in them (plant density, bare ground, forage plants and unpalatable weeds, tapes and clipped biomass, herd size within carrying capacity, rest and rotation, rainfall, shared terminology) are on the cited page, checked clause by clause, and written in my own words (6-word overlap with the page checked by script). First name from the author list. Geography and ecology, Mongolia. Web phrase search for the invented quotations was unavailable (Brave Search rate-limited, DuckDuckGo returned no parsable results); their 6-word runs were checked by script against the cited page and every bank, official and pending-wave file (no shared run). Duplicate checks: herders (54 hits read: none on herders' indicators vs scientific monitoring; the nearest, a Sami term guohtun RS item, is another premise), Jamsranjav, Fernandez-Gimenez, rangeland monitoring, garts: none.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "note": "Invented herder quotations checked clause by clause against PMC6851969 (plant density, bare ground, palatable forage and unpalatable weeds, line-point transects and clipped biomass, carrying capacity, rest and rotation, rainfall, shared terminology): all on the page; no 6-word run shared with the page; phrase searches ('how much bare ground shows between them', 'whether weeds that the animals refuse to eat have spread', 'stretch their tapes across the ground and clip the grass') found no published match. D (causes of change) fails because the claim concerns the signs herders judge a pasture by."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w11b5_07",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: treatment vs control after a filter (profit-seizure rules only), with a surprise relative to what the policy is meant to do",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Policies targeting illegal markets frequently focus on money laundering, confiscating illicit profits after transactions have occurred, rather than seizing the goods themselves. To compare such approaches, Chian Jones Ritten and colleagues conducted laboratory markets in which 288 participants recruited from the community produced, purchased, and sold a commodity for real earnings under one of several enforcement rules: no confiscation (the control), confiscation of 20 percent of sellers’ profits, buyers’ profits, or both, or confiscation of 20 percent of the goods at the point of sale. The results suggest that targeting laundered profits does little to curb illegal trade; indeed, when ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "goods were subject to seizure at the point of sale, markets averaged roughly a third fewer units traded than the control markets, in which nothing was seized.",
+        "only buyers’ profits were subject to seizure, markets averaged fewer units produced and fewer units traded than markets under either of the other profit-seizure rules.",
+        "the profits of both sellers and buyers were subject to seizure, markets averaged more units traded than the control markets, in which nothing was seized.",
+        "only sellers’ profits were subject to seizure, markets averaged fewer units traded than markets in which goods were subject to seizure at the point of sale."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Average Outcomes in Laboratory Markets under Different Seizure Rules",
+        "columns": [
+          "Seizure rule",
+          "Average units produced",
+          "Average units traded"
+        ],
+        "rows": [
+          [
+            "None (control)",
+            "15.3",
+            "14.7"
+          ],
+          [
+            "20% of sellers’ profits",
+            "15.2",
+            "15.0"
+          ],
+          [
+            "20% of buyers’ profits",
+            "14.2",
+            "13.6"
+          ],
+          [
+            "20% of both sellers’ and buyers’ profits",
+            "16.3",
+            "15.9"
+          ],
+          [
+            "20% of goods at point of sale",
+            "12.0",
+            "10.0"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement concerns rules that target profits, and “indeed” calls for a case showing that such a rule failed to curb trade. When the profits of both sellers and buyers were subject to seizure, markets averaged 15.9 units traded, more than the 14.7 units traded in the control markets with no seizures. Choice C reports this result, so it completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate comparison of the wrong rule (goods, not profits)",
+          "why_wrong": "It is true (10.0 vs. 14.7 units), but it describes seizing goods, not profits, and shows a rule that did curb trade, so it cannot illustrate that targeting profits does little."
+        },
+        "B": {
+          "recipe": "IRREL: accurate comparison among the treatments, with no control",
+          "why_wrong": "It is true (14.2 and 13.6 units, the lowest of the three profit rules), but it compares the profit rules with one another rather than with the control, so it does not show that targeting profits failed to curb trade; if anything, it singles out the profit rule that came closest to doing so."
+        },
+        "D": {
+          "recipe": "INACC: false reading (wrong direction)",
+          "why_wrong": "Markets in which sellers’ profits were subject to seizure averaged 15.0 units traded, more than the 10.0 units traded when goods were seized at the point of sale."
+        }
+      },
+      "models": [
+        "3.38",
+        "3.46",
+        "3.4"
+      ],
+      "word_count": 100,
+      "sources": [
+        {
+          "what": "Jones Ritten, Bastian, Phillips 2021, PLoS ONE, The relative effectiveness of law enforcement policies aimed at reducing illegal trade: Evidence from laboratory markets: six treatments (No Seizure, Seller Profit Seizure, Buyer Profit Seizure, Both Profit Seizure, Product Seizure, Trade Seizure), seizure rate 20%, 36 sessions with 288 participants recruited from the community, tokens exchanged for real dollars; Table 4 estimates: units produced 15.33, 15.17, 14.20, 16.27, 15.90, 12.03; units traded 14.66, 15.03, 13.61, 15.90, 12.51, 10.01; units traded nearly 32% lower under Trade Seizure; seizing laundered profits 'does little to reduce illegal market activity when compared to no law enforcement'; seizing profit from the seller only or from both does not reduce amount produced or sold; buyer-only profit seizure reduces trade significantly but far less than point-of-sale enforcement",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0259254"
+        }
+      ],
+      "notes": "Band 7 moves: a filter (only the profit rules bear on the claim) plus a surprise relative to the policy's purpose (more trade than the control under the both-profits rule); three or more operations (filter rows, compare each with the control, find the case that fits 'indeed'). Distractors: A an accurate comparison of the wrong rule (goods), B an accurate comparison among the profit rules that never involves the control (an earlier draft, 'about one fewer unit traded than the control' under the buyer-only rule, could be read as 'does little' and was replaced), D a false reading. The table keeps five of the six treatments (Product Seizure, enforcement at production, is left out; it is not a profit rule); values rounded to one decimal from Table 4 (units produced averaged over the last five periods, units traded over all twenty, as the paper reports). The 'roughly a third fewer' in A matches the paper's 'nearly 32% lower'. First name from the author list. Economics / criminology, United States (University of Wyoming). Duplicate checks: money laundering, laundered, illicit, illegal market, laboratory market, Jones Ritten: no item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "note": "Table 4 values confirmed in the PLoS text (15.33/14.66, 15.17/15.03, 14.20/13.61, 16.27/15.90, trade seizure 10.01, 'nearly 32% lower'); the paper reports the both-profits increase as significant (p = 0.0056), so C is the key on the data and on the source."
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Q1_P5 at band 7 needs a built-in trap: the student must filter to the profit-seizure rows, compare each with the control, and find the case that fits 'indeed' (more trade than the control, a surprise against the policy's purpose). A and B are accurate readings of the wrong comparisons (IRREL), D a false reading; options run 20 to 25 words in one frame."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w11b5_08",
+      "template": "Q2_P8_quantifier",
+      "subtype": "Data description: a quantified claim (each peak plus the combined total), with a near-miss quantifier, a single-row partial and an accurate but irrelevant ranking",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Glaciers on the highest peaks of Colombia and Ecuador store water on which surrounding communities depend during dry seasons. A 2019 global study estimated the volume of these glaciers from mapped glacier outlines, but in the Northern Andes such outlines frequently incorporate high-altitude snow that persists throughout the year, exaggerating the extent of the ice. Using satellite imagery to distinguish permanent ice from temporary snow cover, Maximillian Van Wyk de Vries and colleagues produced new estimates for eleven glacierized mountains. They report that their estimate is lower than the 2019 study’s for every mountain and that, for all the mountains combined, it amounts to only about half of the earlier figure.",
+      "stem": "Which choice best describes data from the table that support the researchers’ report?",
+      "options": [
+        "For Nevado del Ruiz, the 2019 estimate is more than twice the new estimate, which is the largest difference between the two estimates for any mountain shown.",
+        "For each of the mountains shown, the 2019 estimate is larger than the new estimate, and for all eleven mountains combined, the 2019 estimate is nearly twice the new one.",
+        "For each of the mountains shown, the 2019 estimate is at least one and a half times the new estimate, and for all eleven mountains combined, it is about twice the new estimate.",
+        "Of the mountains shown, Cayambe has the most ice according to the new estimate, whereas Nevado del Ruiz has the most ice according to the 2019 estimate."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Two Estimates of the Volume of Glacier Ice on Peaks in Colombia and Ecuador",
+        "columns": [
+          "Mountain (country)",
+          "2019 global estimate (millions of cubic meters)",
+          "New estimate (millions of cubic meters)"
+        ],
+        "rows": [
+          [
+            "El Cocuy (Colombia)",
+            "800",
+            "640"
+          ],
+          [
+            "Nevado del Ruiz (Colombia)",
+            "1,190",
+            "450"
+          ],
+          [
+            "Cayambe (Ecuador)",
+            "990",
+            "660"
+          ],
+          [
+            "Chimborazo (Ecuador)",
+            "830",
+            "340"
+          ],
+          [
+            "All eleven mountains studied",
+            "8,110",
+            "4,170"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The report has two parts: the new estimate is lower than the 2019 estimate for every mountain, and the combined new estimate is only about half of the earlier one. Choice B states the same two facts from the other side. The 2019 estimate is larger for each mountain shown (800 vs. 640, 1,190 vs. 450, 990 vs. 660, and 830 vs. 340 million cubic meters), and for all eleven mountains it is 8,110 against 4,170, nearly twice the new total, which is the same as saying the new total is about half.",
+      "distractors": {
+        "A": {
+          "recipe": "PART: one mountain where the claim is about every mountain and the total",
+          "why_wrong": "It is true (1,190 vs. 450, a gap of 740 million cubic meters, the largest shown), but one mountain cannot show that the new estimate is lower for every mountain or that the total is about halved."
+        },
+        "C": {
+          "recipe": "INACC: near-miss quantifier (fails for one row) in the key's frame",
+          "why_wrong": "The second half is true, but for El Cocuy the 2019 estimate (800) is only 1.25 times the new estimate (640), so it is not true that the 2019 estimate is at least one and a half times the new one for each mountain."
+        },
+        "D": {
+          "recipe": "IRREL: accurate ranking that does not bear on the report",
+          "why_wrong": "It is true (660 and 1,190 are the largest values in their columns), but which mountain ranks first says nothing about whether the new estimates are lower for every mountain or about half in total."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.20",
+        "3.23"
+      ],
+      "word_count": 111,
+      "sources": [
+        {
+          "what": "Van Wyk de Vries, Carchipulla-Morales, Wickert, Minaya 2022, Scientific Data, Glacier thickness and ice volume of the Northern Andes: tropical glaciers a valuable water resource that alleviates dry-season shortages; RGI polygons overestimate glacier extent because of persistent high-altitude snow cover, so volume methods using them likely overestimate volume; new ice mask from Sentinel-2 image time series; Table 2 area-integrated volumes (10^7 m3), multi-model ensemble mean (Comp) vs Farinotti et al. 2019 (F19): El Cocuy 64 vs 80, Nevado del Ruiz 45 vs 119, Cayambe 66 vs 99, Chimborazo 34 vs 83; Colombia all 168 vs 330, Ecuador all 249 vs 481; overall regional volume 4.17 km3, half of the previous best estimate of 8.11 km3; all eleven peaks lower than F19",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9200720/"
+        }
+      ],
+      "notes": "Band 7 moves: a quantified claim ('every peak' plus the combined total, as in 3.24) with a trap built in: C is a near-miss quantifier that fails on one row (El Cocuy, ratio 1.25), A a true single-row partial, D an accurate but irrelevant ranking. Four of eleven peaks shown plus the eleven-peak total; values converted from 10^7 m3 to millions of cubic meters (x10) from Table 2 (ensemble mean 'Comp' as the new estimate; F19 as the 2019 global estimate); the total 4,170 = 168 + 249 (x10) matches the paper's 4.17 km3, and 8,110 its 8.11 km3. The report keeps to what the table and abstract show (lower for every peak; about half overall). First name from the author list (Maximillian). Earth science / hydrology, Colombia and Ecuador. Duplicate checks: Cayambe, Antisana, Cotopaxi, Cocuy, glacier thickness, ice volume, Van Wyk de Vries: none; Chimborazo and Nevado del Ruiz appear only in other premises (equatorial bulge, the 1985 lahar). The official 1.9 (Swiss glacier areas, largest of three) is a different template and question (one extreme), noted for the reviewer. Review: 'peaks' changed to 'mountains' (El Cocuy and the Sierra Nevada de Santa Marta are ranges, and Table 2 lists eleven glaciers or glacier zones: six in Colombia, five in Ecuador). The key now states the report from the 2019 side ('larger', 'nearly twice') instead of echoing 'lower' and 'about half', and C, the near-miss quantifier, now shares the key's frame and second half, so the key needs the half/twice translation and C needs the row-by-row ratio check. Official 1.9 (writer's flag) compares the areas of three Swiss glaciers to find the largest; this item's premise is a revised estimate that halves a global one because persistent snow was mapped as ice, a different idea, so the subject stays.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "'peaks' changed to 'mountains' (El Cocuy and Santa Marta are ranges; Table 2 lists eleven glaciers or glacier zones)",
+          "key reworded from the 2019 side ('larger', 'nearly twice') so it no longer echoes 'lower' and 'about half'; C now shares the key's frame and true second half, failing only on El Cocuy (1.25); explanation and why_wrong updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "After the fix the key states the report from the 2019 side, so it must be translated ('nearly twice' for 'about half', 'larger' for 'lower'), and C is a near-miss quantifier in the key's own frame with a true second half that fails on one row (El Cocuy, 1.25), so every row must be checked; A and D are accurate but insufficient. This matches the 3.24 pattern (every row plus the overall figure). No passage proxy, the one band-7 signal it lacks."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P67_criterion.hard.w11b5_09",
+      "template": "Q1_P67_criterion",
+      "subtype": "Data completion: a passage benchmark (pH 5.6, pH 6.0) applied to two columns of the display, read through an inverse scale (lower pH = more acidic)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Rain that has absorbed only the carbon dioxide naturally present in the air has a pH of about 5.6. A lower pH, which means more acidic rain, indicates that pollutants released by human activities have entered the rain, whereas a pH above 6.0 suggests that alkaline particles, such as dust from soil, have neutralized much of its acidity. From 2014 to 2017, Ágnes Keresztesi and colleagues collected rainwater in three towns in southwestern Romania, a region with steelworks and mines. Comparing the measurements in the table with these values, a student concludes that ______",
+      "stem": "Which choice most effectively uses data from the table to complete the student’s conclusion?",
+      "options": [
+        "rain in Băile Herculane was more affected by pollutants from human activities than rain in the other two towns was, since both its lowest and its average pH were the highest of the three.",
+        "the steelworks in Reșița released most of the pollutants that made some of the rain acidic during the study, including the rain that fell in the other two towns.",
+        "some rain in each of the three towns showed signs of pollutants from human activities, even though the average pH in every town was high enough to suggest neutralizing particles.",
+        "in all three towns, alkaline particles appear to have neutralized much of the rain’s acidity on average, but only in Reșița and Moldova Nouă did any sample show signs of pollutants from human activities."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "pH of Rainwater Samples Collected in Three Romanian Towns, 2014–2017",
+        "columns": [
+          "Town",
+          "Number of samples",
+          "Lowest pH",
+          "Average pH"
+        ],
+        "rows": [
+          [
+            "Reșița",
+            "81",
+            "4.33",
+            "6.18"
+          ],
+          [
+            "Moldova Nouă",
+            "97",
+            "4.76",
+            "6.81"
+          ],
+          [
+            "Băile Herculane",
+            "97",
+            "6.12",
+            "7.06"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "By the text’s benchmarks, an average pH above 6.0 suggests that alkaline particles neutralized much of the rain’s acidity, and a pH below 5.6 indicates pollutants from human activities. The average pH was above 6.0 in all three towns (6.18, 6.81 and 7.06). The lowest pH fell below 5.6 in Reșița (4.33) and Moldova Nouă (4.76) but not in Băile Herculane, where even the lowest sample measured 6.12. Choice D states both results.",
+      "distractors": {
+        "A": {
+          "recipe": "WDIR: the inverse scale applied the wrong way",
+          "why_wrong": "A lower pH means more acidic rain, so Băile Herculane’s higher values show its rain was the least affected by acid pollutants, not the most."
+        },
+        "B": {
+          "recipe": "OUTS: a cause the display cannot settle",
+          "why_wrong": "The table gives pH values for each town; it says nothing about where the pollutants came from, and no sample in Băile Herculane was below 5.6 at all."
+        },
+        "C": {
+          "recipe": "INACC: one false clause in a compound",
+          "why_wrong": "The second part is true, but in Băile Herculane even the lowest pH (6.12) was above 5.6, so not every town had rain showing signs of human-made pollutants."
+        }
+      },
+      "models": [
+        "3.27",
+        "3.22",
+        "2.8"
+      ],
+      "word_count": 93,
+      "sources": [
+        {
+          "what": "Keresztesi, Nita, Birsan, Bodor, Szép 2020, Environmental Science and Pollution Research 27(9): 9382-9402 (PMC open access), The risk of cross-border pollution and the influence of regional climate on the rainwater chemistry in the Southern Carpathians, Romania: 81 rainwater samples at Reșița, 97 at Moldova Nouă and 97 at Băile Herculane, January 1, 2014 to December 31, 2017; locations significant in terms of mining and industry, steel and machinery industry at Reșița; at normal CO2 the pH of rain tends to be 5.6, values lower than 5.6 indicate a significant impact of anthropogenic activities, values above 6 and 6.5 suggest a major quantity of alkaline species; soil dust contributes Ca and Mg; Table 2 pH: Reșița average 6.18, min 4.33; Moldova Nouă average 6.81, min 4.76; Băile Herculane average 7.06, min 6.12 (volume-weighted means 6.03, 6.78, 7.02)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7089915/"
+        }
+      ],
+      "notes": "Reviewer replacement (w11b5 review): the original subject (Bosscha Observatory sky brightness placed into dark-to-city sky classes) repeated the live RS item w5b5_03 (Bortle scale of night-sky darkness from dark site to inner-city sky, with sky quality meter readings), the writer's own flag; claim withdrawn in claims.txt. Band 6 Q1_P67: the passage gives two benchmarks on an inverse scale (below 5.6 = human-made acid pollutants; above 6.0 = neutralized by alkaline particles); the display gives each town's lowest and average pH; the key applies one benchmark to each column. A applies the scale the wrong way (WDIR), B is a source the display cannot settle (OUTS), C a compound with one false clause (INACC), the P67 distractor set in spec/rw/band7. Table values are the arithmetic averages and minima of Table 2 (the volume-weighted means, 6.03, 6.78 and 7.02, lead to the same conclusion); the number of samples is from the methods. The benchmarks keep to the paper's wording ('indicate a significant impact of anthropogenic activities'; 'suggesting a major quantity of alkaline species'), and the conclusion is framed as a student's. First name from the author list (Ágnes Keresztesi). Earth science (atmospheric chemistry), Romania. Duplicate checks (Python scan): Keresztesi, Moldova Nouă, rain pH, acid rain: no item (one Boundaries item mentions acid rain from a lava plume, another premise); Reșița and Herculane hits are Teresita and Herculaneum only. Own words checked by script against the page.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "subject replaced: the night-sky darkness classes plus sky-meter readings repeated live RS w5b5_03 (Bortle scale and sky quality meters), the writer's flag; new subject Keresztesi et al. 2020 rainwater pH in three Romanian towns against the 5.6 and 6.0 benchmarks; passage, table, options, explanation, distractors, sources and notes rewritten, key kept at D; claims.txt WITHDRAWN line plus new claim",
+          "replacement written by the reviewer, so its solve is not blind; every option checked against each cell: D only"
+        ],
+        "status": "fixed",
+        "note": "blind answer is for the original item (agreed with its key); the replacement was written by the reviewer"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w11b5_10",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation (memoir): declining amusements plus the hosts' acceptance (two-part claim)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "A Narrative of the Life and Travels of Mrs. Nancy Prince is an 1850 memoir by Nancy Prince, who was born in Newburyport, Massachusetts, in 1799. For approximately nine years, Prince resided in St. Petersburg, Russia, where her husband served at the imperial court. Prince recalls declining to participate in certain entertainments at social gatherings there and indicates that her hosts respected her reasons for abstaining: ______",
+      "stem": "Which quotation from A Narrative of the Life and Travels of Mrs. Nancy Prince most effectively illustrates the claim?",
+      "options": [
+        "“I told them my religion did not allow of dancing or dice playing, which formed part of the amusements. As they were very strict in their religion, they indulged me in the same privilege.”",
+        "“While there I attended two of their parties; there were various amusements in which I did not participate, which caused them much disappointment.”",
+        "“As I entered, the Emperor stepped forward with great politeness and condescension, and welcomed and asked me several questions; he then accompanied us to the Empress Elizabeth; she stood in her dignity, and received me in the same manner.”",
+        "“It is a great holiday; they drink and feast on the grave stones, or as near the grave as they can come; some groan and pray, and some have music and dancing.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Prince declined some of the entertainments, and her hosts accepted her reasons. In choice A she explains that her religion “did not allow of dancing or dice playing,” the amusements she refused, and says that her hosts, being “very strict in their religion,” “indulged me in the same privilege,” that is, they respected her choice.",
+      "distractors": {
+        "B": {
+          "recipe": "half-match: the refusal without the acceptance",
+          "why_wrong": "Prince did not join in the amusements, but her hosts are described as disappointed, and nothing shows that they accepted her reasons."
+        },
+        "C": {
+          "recipe": "half-match: courteous hosts without any refusal",
+          "why_wrong": "The emperor and empress receive Prince politely, but she does not decline anything here."
+        },
+        "D": {
+          "recipe": "keyword lure (dancing, festivity)",
+          "why_wrong": "Prince describes a holiday at a burial ground where some people dance, but she says nothing about refusing to join in or about anyone accepting her reasons."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.36",
+        "2.13"
+      ],
+      "word_count": 66,
+      "sources": [
+        {
+          "what": "Nancy Prince, A Narrative of the Life and Travels of Mrs. Nancy Prince (Boston: published by the author, 1850), Project Gutenberg ebook #63579: born in Newburyport in 1799; married and sailed for Russia in 1824; Mr. Prince served at the court (one of the men who opened the palace doors for the emperor); parties and amusements in St. Petersburg; presentation to Emperor Alexander and Empress Elizabeth; burying-ground holiday; left Petersburg in 1833 'having been absent about nine years'; quotations checked by string match (straight quotes curled)",
+          "url": "https://www.gutenberg.org/ebooks/63579"
+        }
+      ],
+      "notes": "Medium two-part claim; the wrong options are two half-matches (refusal without acceptance, courtesy without refusal) and a keyword lure, the official pattern for medium literary items. Prince's husband 'went to serve Princess Purtossozof' and filled a place among the men who attended the emperor's doors, so 'served at the imperial court' keeps to the text. Author new to the bank: Nancy Prince: no hits.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "Quotations matched word for word against Gutenberg #63579; born in Newburyport 1799, absent about nine years and six months, husband among the men who opened the palace doors, all on the page."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w11b5_11",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation (travel book): a remarkable sight that at first falls short of expectations (two-part claim)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "A Voyage in the ‘Sunbeam’ is an 1878 travel book by Annie Brassey, who circumnavigated the globe with her family aboard their yacht in 1876 and 1877. During an excursion to the volcano Kīlauea, on the island of Hawai‘i, Brassey reaches the rim of an old crater at night. She suggests that the spectacle, although extraordinary, initially failed to fulfill her expectations: ______",
+      "stem": "Which quotation from A Voyage in the ‘Sunbeam’ most effectively illustrates the claim?",
+      "options": [
+        "“The moon was hidden by a cloud, and the prospect lighted only by the red glare of the volcano, which hovered before and above us like the Israelites’ pillar of fire, giving us hopes of a splendid spectacle when we should at last reach the long-wished-for crater.”",
+        "“In the evening we saw the Southern Cross for the first time, and were much disappointed in its appearance. The fourth star is of smaller magnitude than the others, and the whole group is only for a very short time in a really upright position, inclining almost always either to one side or the other, as it rises and sets.”",
+        "“Yet the first sensation is rather one of disappointment, as one expects greater activity on the part of the volcano; but the new crater was still to be seen, containing the lake of fire, with steep walls rising up in the midst of the sea of lava.”",
+        "“Everything at this inn is most comfortable, though the style is rough and ready.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: the crater scene was remarkable, and it did not at first meet Brassey’s expectations. In choice C she says that “the first sensation is rather one of disappointment, as one expects greater activity on the part of the volcano,” the shortfall, and adds that there was still the new crater “containing the lake of fire,” a striking sight that shows the scene was remarkable all the same.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: the expectation without the shortfall",
+          "why_wrong": "Brassey describes the glow that gave her “hopes of a splendid spectacle” before she reached the crater, but she does not say that the crater disappointed her."
+        },
+        "B": {
+          "recipe": "wrong subject: disappointment with something else",
+          "why_wrong": "Brassey was “much disappointed” by the Southern Cross, a group of stars seen earlier in the voyage, not by the crater at Kīlauea."
+        },
+        "D": {
+          "recipe": "off-target: a mixed judgment of the inn",
+          "why_wrong": "Brassey judges the inn near the volcano comfortable though rough; the remark is not about the crater or her expectations of it."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.10",
+        "2.31"
+      ],
+      "word_count": 64,
+      "sources": [
+        {
+          "what": "Annie Brassey, A Voyage in the 'Sunbeam', Our Home on the Ocean for Eleven Months, Project Gutenberg ebook #14836: voyage began July 1st, 1876, a circumnavigation in a yacht; chapter XV 'Kilauea by day and by night' (ride to the Volcano House on December 23, edge of the old crater, 'first sensation ... disappointment', Southern Cross passage of August 1876); quotations checked by string match (straight quotes curled)",
+          "url": "https://www.gutenberg.org/ebooks/14836"
+        },
+        {
+          "what": "1878 edition of A Voyage in the Sunbeam (archive.org record, year 1878)",
+          "url": "https://archive.org/details/avoyageinsunbea00brasgoog"
+        }
+      ],
+      "notes": "Medium two-part claim (remarkable, but disappointing at first). Wrong options: a half-match (expectation only), a wrong-subject disappointment (the Southern Cross), an off-target mixed judgment (the inn). A later line ('The grandeur of the view ... increased as the evening wore on') was kept out because it could be read as implying the first view was lesser. The voyage ran from July 1876 to 1877; 'in 1876 and 1877' keeps to the text. Author new to the bank: Brassey, Sunbeam: no hits (one 'Brassey' is a coauthor name in a paleontology source).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "Quotations matched word for word against Gutenberg #14836; B (the Southern Cross) is a disappointment about another sight, so it fails the Kilauea claim."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w11b5_12",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding weakens a prediction (loss of behavioral innovation in a cave population)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Experimenting with unfamiliar foods is thought to be costly for animals, so populations that colonize simple, stable habitats are predicted to lose such behavioral flexibility over time. Gábor Herczeg and colleagues tested this prediction with a freshwater isopod, a small crustacean. One population of the species inhabits Molnár János Cave in Budapest, Hungary, where no plant material arrives from the surface and the only available food consists of bacterial mats; it has had no genetic exchange with surface populations, which consume decaying leaves, for 60,000 years or more. The researchers offered both foods to isopods from the cave and from nearby surface habitats.",
+      "stem": "Which finding, if true, would most directly weaken the prediction as it applies to the cave population?",
+      "options": [
+        "Isopods from the surface populations fed longer on decaying leaves than on bacterial mats, a food they do not normally encounter.",
+        "Isopods from the cave fed readily on decaying leaves, a food absent from their cave, and fed on them longer than on bacterial mats.",
+        "Isopods from the cave seldom fed on decaying leaves but fed readily on the bacterial mats that grow in their cave.",
+        "Isopods from the cave had degenerated eyes and pale bodies, traits typical of animals adapted to life in caves."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The prediction is that a population living in a simple, unchanging habitat, like the cave isopods that have eaten only bacterial mats for at least 60,000 years, will lose the flexibility to try unfamiliar foods. If the cave isopods readily fed on decaying leaves, a food absent from their cave, and fed on them longer than on their usual bacteria, they would still be using an unfamiliar food, which would weaken the prediction.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong subject: the surface populations",
+          "why_wrong": "The prediction concerns the cave population; how surface isopods treat a food unfamiliar to them does not show whether the cave isopods have lost their flexibility."
+        },
+        "C": {
+          "recipe": "OPP: supports the prediction",
+          "why_wrong": "Cave isopods that avoided the unfamiliar leaves while eating their usual food would fit the prediction, not weaken it."
+        },
+        "D": {
+          "recipe": "OFF: other cave adaptations",
+          "why_wrong": "Eye loss and pale bodies show adaptation to cave life, but they say nothing about whether the cave isopods will try unfamiliar food."
+        }
+      },
+      "models": [
+        "2.16",
+        "2.30",
+        "2.21"
+      ],
+      "word_count": 107,
+      "sources": [
+        {
+          "what": "Herczeg, Hafenscher, Balazs, Fiser, Kralj-Fiser, Horvath 2020, Ecology and Evolution 10(12):5323-5331, Is foraging innovation lost following colonization of a less variable environment? A case study in surface- vs. cave-dwelling Asellus aquaticus: behavioral innovation costly, loss predicted after colonizing simple, invariable environments; freshwater isopod; Molnar Janos Cave, a thermokarstic water-filled cave in Budapest, Hungary; organic material from the surface does not enter, only food is cave-growing bacterial mats; surface populations consume living and dead plant material; cave population isolated at least 60,000 years, eye degeneration and depigmentation; animals tested with bacterial mats and decaying leaves; cave individuals more likely to feed; all populations fed longer on leaves than on bacteria, even though leaves novel for cave animals",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7319158/"
+        }
+      ],
+      "notes": "Medium T1 with weaken polarity (as 2.16, 2.30). The key matches the paper's result (cave animals fed on the novel leaves, and longer than on bacteria). Wrong options: the right test on the wrong population (A), the prediction's own outcome (C), an off-target true trait (D). 'Isopod, a small crustacean' glosses the animal; the species name is left out to keep the register near CB's. First name from the author list. Life science / behavioral ecology, Hungary. Duplicate checks: Asellus, isopod (13 hits: parasites, algae, giant isopods, none on caves), Herczeg, Molnar Janos, foraging innovation: none; cave-animal items concern cavefish sleep, numerical discrimination and a German cave loach, other premises.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "Writer's flag (coauthor Gergely Horváth vs Gábor Horváth of the live polarized-light and animal-gait items): different people and research groups, and the passage names only Gábor Herczeg, so the subject stays; the official olm item (cave animals leaving caves for food) is another premise."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w11b5_13",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two comparisons between two countries in one sentence; each wrong option has at least one false comparison",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "People living close to active volcanoes can be exposed to volcanic ash, which can be hazardous to breathe. Judith Covey and colleagues surveyed 2,003 residents living near Sakurajima volcano in Japan, Merapi and Kelud volcanoes in Indonesia, and Popocatépetl volcano in Mexico about the actions they took during heavy ashfall. The answers varied considerably from country to country. Compared with respondents in Japan, for example, respondents in Indonesia were ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "more likely to wear a facemask and also more likely to use an umbrella or parasol.",
+        "less likely to wear a facemask but more likely to hold a hand over their mouth and nose.",
+        "more likely to use an umbrella or parasol but less likely to hold a handkerchief over their mouth and nose.",
+        "more likely to wear a facemask but less likely to hold a handkerchief over their mouth and nose."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Percentage of Survey Respondents Taking Each Action during Heavy Ashfall",
+        "columns": [
+          "Action",
+          "Japan",
+          "Mexico",
+          "Indonesia"
+        ],
+        "rows": [
+          [
+            "Wear a facemask",
+            "67.6",
+            "61.8",
+            "98.8"
+          ],
+          [
+            "Hold a handkerchief over mouth and nose",
+            "72.5",
+            "51.8",
+            "41.0"
+          ],
+          [
+            "Hold a hand over mouth and nose",
+            "71.6",
+            "49.8",
+            "37.8"
+          ],
+          [
+            "Use an umbrella or parasol",
+            "65.0",
+            "15.7",
+            "56.5"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table shows that 98.8% of respondents in Indonesia wore a facemask during heavy ashfall, compared with 67.6% in Japan, while 41.0% of respondents in Indonesia held a handkerchief over their mouth and nose, compared with 72.5% in Japan. Choice D states both comparisons correctly, so it completes the example.",
+      "distractors": {
+        "A": {
+          "recipe": "half true: right on facemasks, wrong direction on umbrellas",
+          "why_wrong": "Respondents in Indonesia did wear facemasks more often, but they used umbrellas or parasols less often than respondents in Japan (56.5% vs. 65.0%)."
+        },
+        "B": {
+          "recipe": "reversed direction on both comparisons",
+          "why_wrong": "Respondents in Indonesia wore facemasks more often than those in Japan (98.8% vs. 67.6%) and held a hand over their mouth and nose less often (37.8% vs. 71.6%)."
+        },
+        "C": {
+          "recipe": "half true: right on handkerchiefs, wrong direction on umbrellas",
+          "why_wrong": "Respondents in Indonesia did use handkerchiefs less often, but they also used umbrellas or parasols less often than respondents in Japan, not more often."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.24",
+        "2.27"
+      ],
+      "word_count": 71,
+      "sources": [
+        {
+          "what": "Covey, Horwell, Rachmawati, Ogawa, Martin-Del Pozzo, Armienta, Nugroho, Dominelli 2019, International Journal of Disaster Risk Reduction, Factors motivating the use of respiratory protection against volcanic ashfall: 2,003 residents near Sakurajima (Japan), Merapi and Kelud (Indonesia) and Popocatepetl (Mexico); respiratory hazards from volcanic ash; Table 2 'Actions taken during heavy ashfall' (Japan / Mexico / Indonesia): wear facemask 67.6 / 61.8 / 98.8; handkerchief over mouth/nose 72.5 / 51.8 / 41.0; hand over mouth/nose 71.6 / 49.8 / 37.8; umbrella/parasol 65.0 / 15.7 / 56.5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6726484/"
+        }
+      ],
+      "notes": "Medium P3: two pairwise comparisons in one sentence, with the Mexico column as an unused distractor column; each wrong option contains at least one false comparison (A and C share the umbrella error but pair it with different true halves; B reverses both). The option set is not the official 2x2 factorial. Four of the table's eleven actions kept; values copied from Table 2 (country columns only; pooled column dropped). Names from the author list. Social science / disaster risk, Japan, Indonesia, Mexico. Duplicate checks: ashfall, volcanic ash, facemask, Covey, Sakurajima (one FSS item on its 1914 eruption, another premise), Merapi, Popocatepetl: no survey item.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "Values matched to Table 2 of PMC6726484 (Japan/Mexico/Indonesia columns)."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w11b5_14",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: treated vs untreated within one species, after a filter on treatment length",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Cold plasma, a partially ionized gas, can eliminate fungi that colonize the surfaces of seeds, but it may also damage the seeds themselves. Jure Mravlje and colleagues exposed seeds of common buckwheat and Tartary buckwheat to cold plasma for various durations and recorded the number of days required for half of each group to germinate. Treatments lasting 30 seconds or longer delayed germination in both species: for example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "Tartary buckwheat seeds treated for 60 seconds took 3.63 days to reach half germination, compared with 1.51 days for untreated Tartary buckwheat seeds.",
+        "common buckwheat seeds treated for 15 seconds took 1.56 days to reach half germination, compared with 1.30 days for untreated common buckwheat seeds.",
+        "untreated Tartary buckwheat seeds took 1.51 days to reach half germination, compared with 1.30 days for untreated common buckwheat seeds.",
+        "Tartary buckwheat seeds treated for 30 seconds took 2.54 days to reach half germination, compared with 2.62 days for the untreated Tartary buckwheat seeds."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Days for Half of Buckwheat Seeds to Germinate after Cold Plasma Treatment",
+        "columns": [
+          "Length of treatment (seconds)",
+          "Common buckwheat (days)",
+          "Tartary buckwheat (days)"
+        ],
+        "rows": [
+          [
+            "0 (untreated)",
+            "1.30",
+            "1.51"
+          ],
+          [
+            "15",
+            "1.56",
+            "2.33"
+          ],
+          [
+            "30",
+            "2.41",
+            "2.54"
+          ],
+          [
+            "45",
+            "2.88",
+            "2.62"
+          ],
+          [
+            "60",
+            "2.40",
+            "3.63"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example must compare seeds treated for 30 seconds or longer with untreated seeds of the same species. Tartary buckwheat seeds treated for 60 seconds took 3.63 days to reach half germination, against 1.51 days for untreated Tartary buckwheat seeds. Choice A gives this comparison, so it illustrates the delay.",
+      "distractors": {
+        "B": {
+          "recipe": "PART / filter: the right comparison for a treatment shorter than 30 seconds",
+          "why_wrong": "The values are correct, but a 15-second treatment is not one of the treatments of 30 seconds or longer that the statement is about."
+        },
+        "C": {
+          "recipe": "IRREL: compares the species without any treatment",
+          "why_wrong": "The values are correct, but the comparison is between two untreated groups, so it says nothing about the effect of cold plasma."
+        },
+        "D": {
+          "recipe": "INACC: misplaced value (the 45-second figure given as the untreated one)",
+          "why_wrong": "Untreated Tartary buckwheat seeds took 1.51 days, not 2.62 days (the figure for the 45-second treatment), and as written the option would show treated seeds germinating sooner."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.19",
+        "2.14"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "Mravlje, Regvar, Staric, Mozetic, Vogel-Mikus 2021, Plants 10(5):851, Cold Plasma Affects Germination and Fungal Community Structure of Buckwheat Seeds: common (CB) and Tartary (TB) buckwheat seeds treated with low-pressure radiofrequency oxygen plasma for 15-120 s; seed-borne fungi can cause disease or produce mycotoxins; Table 1 time to 50% germination (T50, days, from day counts): control 1.30 / 1.51; 15 s 1.56 / 2.33; 30 s 2.41 / 2.54; 45 s 2.88 / 2.62; 60 s 2.40 / 3.63; T50 shows delayed germination with longer treatment in both species, delay of at least 1 day for 30 s and longer",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8145130/"
+        }
+      ],
+      "notes": "Medium P5: treated vs control within a species after a filter on treatment length (as 2.5's single time point); distractors are the right comparison outside the filter (B), a control-only comparison (C) and a misplaced value (D). Values copied from Table 1 (T50); 90 and 120 s rows left out (indices not calculable for common buckwheat). 'Partly ionized gas' glosses cold plasma. First name from the author list. Technology / agriculture, Slovenia. Duplicate checks: plasma (other premises: solar corona, St. Elmo's fire, a mass-spectrometry source), cold plasma, buckwheat (other premises: bee gut, soba noodles), Tartary, Mravlje: none.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "Values matched to Table 1 of PMC8145130 (T50)."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.medium.w11b5_15",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: the claimed effect on two measures in two of three conditions; distractors are one-cell partials, the wrong condition and a false reading",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In conversation, tone of voice and gestures help a listener recognize an indirect reply, such as “It’s hard to give a good presentation” in answer to “What did you think of my presentation?” Text messages lack such cues. Thomas Holtgraves and Caleb Robinson had 76 undergraduates read written exchanges and judge whether a paraphrase, such as “I didn’t like your presentation,” captured what the reply meant. The researchers concluded that adding an emoji to a reply helped participants recognize the indirect meaning when the question asked for an opinion or for personal information.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "When the question asked for a favor, participants judged replies with an emoji more accurately than replies with text only, 85% of the time compared with 83%.",
+        "When the question asked for an opinion, participants responded faster to replies with an emoji than to replies with text only, 1,226 milliseconds compared with 1,421.",
+        "For questions asking for an opinion and for personal information alike, participants responded faster and more accurately to replies with an emoji than to replies with text only.",
+        "When the question asked for personal information, participants responded more slowly to replies with an emoji than to replies with text only, but they judged those replies more accurately."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Judgments of Indirect Replies with and without an Emoji",
+        "columns": [
+          "Question type",
+          "Response time, text only (milliseconds)",
+          "Response time, text and emoji (milliseconds)",
+          "Accuracy, text only (%)",
+          "Accuracy, text and emoji (%)"
+        ],
+        "rows": [
+          [
+            "Asking for an opinion",
+            "1,421",
+            "1,226",
+            "82",
+            "87"
+          ],
+          [
+            "Asking for personal information",
+            "1,406",
+            "1,323",
+            "87",
+            "92"
+          ],
+          [
+            "Asking for a favor",
+            "1,347",
+            "1,287",
+            "83",
+            "85"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion concerns two kinds of questions, those asking for an opinion and those asking for personal information, and helping participants “recognize the indirect meaning,” which the table measures by speed and accuracy. For opinion questions, replies with an emoji were judged faster (1,226 vs. 1,421 milliseconds) and more accurately (87% vs. 82%); for personal-information questions, faster (1,323 vs. 1,406) and more accurately (92% vs. 87%). Choice C states this pattern for both.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate comparison for the wrong condition",
+          "why_wrong": "It is true (85% vs. 83%), but it concerns questions asking for a favor, which the conclusion does not cover."
+        },
+        "B": {
+          "recipe": "PART: one condition and one measure",
+          "why_wrong": "It is true, but it covers only opinion questions and only response time, not questions asking for personal information or accuracy."
+        },
+        "D": {
+          "recipe": "INACC: false reading of response time",
+          "why_wrong": "For personal-information questions, replies with an emoji were judged faster, not more slowly (1,323 vs. 1,406 milliseconds)."
+        }
+      },
+      "models": [
+        "2.42",
+        "2.8"
+      ],
+      "word_count": 93,
+      "sources": [
+        {
+          "what": "Holtgraves, Robinson 2020, PLoS ONE, Emoji can facilitate recognition of conveyed indirect meaning: face-to-face cues lacking in texting; question-reply sequences, replies violating the relation maxim (e.g., 'What did you think of my presentation?' / 'It's hard to give a good presentation', paraphrase 'I didn't like your presentation'); Experiment 1: 76 undergraduates; yes/no judgment of whether the paraphrase was a reasonable interpretation; Table 2 (Experiment 1) RT and ACC: opinion no emoji 1421 / .82, emoji and text 1226 / .87; disclosure 1406 / .87, 1323 / .92; request refusal 1347 / .83, 1287 / .85; emoji facilitated recognition for disclosures and opinions, not for requests",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0232361"
+        }
+      ],
+      "notes": "Medium Q2 multipart: the key needs both measures in both named conditions; A is the right comparison in the wrong condition, B a one-cell partial, D a false reading. Experiment 1 values only (emoji placed before the text); the emoji-alone condition is left out because the conclusion concerns adding an emoji to a reply; accuracy as a percentage of trials on which the face-threatening paraphrase was accepted. 'Disclosure' glossed as 'asking for personal information' and 'request refusal' as 'asking for a favor' (the reply refuses it; the paper's example: 'Can you type my term paper for me?'). Names from the author list. Psychology / linguistics (pragmatics), United States. Duplicate checks: emoji (one withdrawn CID claim, one FSS mention of emoji-laden song titles), indirect reply, Holtgraves: none.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "Values matched to Table 2 of the PMC7192449 full text (Experiment 1)."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.medium.w11b5_16",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: one cell read with a comparison to a named row (value-plus-group options)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Historical records can show how a sea’s wildlife has changed over time. Tomaso Fortibuoni and colleagues compiled descriptions of the fish of the northern Adriatic Sea written by naturalists between 1818 and 1936, along with records from fish markets and research surveys. The naturalists’ books varied considerably in scope; for example, the one published in 1879 by Stossich, a naturalist based in Trieste, described ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "219 species, the same number as the book published by Ninni in 1870.",
+        "227 species, more than the book published by Nardo in 1860.",
+        "252 species, more than any other book shown in the table.",
+        "227 species, fewer than the books published by Faber in 1883 and by Nardo in 1860."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Selected Naturalists’ Books on the Fish of the Northern Adriatic Sea",
+        "columns": [
+          "Author",
+          "Year published",
+          "City where author was based",
+          "Number of species described"
+        ],
+        "rows": [
+          [
+            "Nardo",
+            "1827",
+            "Chioggia",
+            "129"
+          ],
+          [
+            "Nardo",
+            "1860",
+            "Venice",
+            "219"
+          ],
+          [
+            "Ninni",
+            "1870",
+            "Venice",
+            "219"
+          ],
+          [
+            "Stossich",
+            "1879",
+            "Trieste",
+            "227"
+          ],
+          [
+            "Faber",
+            "1883",
+            "Rijeka",
+            "252"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table shows that Stossich’s 1879 book, written in Trieste, described 227 species, which is more than the 219 species described in Nardo’s 1860 book. Choice B completes the example accurately.",
+      "distractors": {
+        "A": {
+          "recipe": "WGRP: another row's value",
+          "why_wrong": "219 species is the number for the books by Ninni (1870) and Nardo (1860), not for Stossich’s book."
+        },
+        "C": {
+          "recipe": "WGRP: the maximum, which belongs to another book",
+          "why_wrong": "252 species is the number for Faber’s 1883 book; Stossich’s book described 227."
+        },
+        "D": {
+          "recipe": "half wrong comparison",
+          "why_wrong": "Stossich’s 227 species is fewer than Faber’s 252 but more than Nardo’s 219, so the comparison with Nardo’s 1860 book is wrong."
+        }
+      },
+      "models": [
+        "2.41",
+        "1.44",
+        "1.37"
+      ],
+      "word_count": 64,
+      "sources": [
+        {
+          "what": "Fortibuoni, Libralato, Arneri, Giovanardi, Solidoro, Raicevich 2017, Scientific Data, Fish and fishery historical data since the 19th century in the Adriatic Sea, Mediterranean: naturalists' descriptions of fish fauna 1818-1936, historical landings from Venice, Trieste and Rijeka fish markets, trawl surveys; Table 1 naturalists' books with the place where the author based his work and number of species described: 1827 G.D. Nardo, Chioggia, 129; 1860 G.D. Nardo, Venice, 219; 1870 A.P. Ninni, Venice, 219; 1879 M. Stossich, Trieste, 227; 1883 G.L. Faber, Rijeka, 252",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5595044/"
+        }
+      ],
+      "notes": "Medium P1 lookup in the 2.41 manner: the options pair a value with a comparison, so the student reads one cell and checks a second. Five of the table's thirty books kept; values copied from Table 1. Authors appear by surname, as the source gives only initials (G.D. Nardo, A.P. Ninni, M. Stossich, G.L. Faber); the passage uses 'trawl surveys' as 'research surveys'. First author's first name from Crossref (Tomaso Fortibuoni). History of science / marine historical ecology, Italy and Croatia. Duplicate checks: Adriatic (9 hits, other premises), Stossich, Ninni, Fortibuoni, naturalists' fish books: none; historical-ecology items use other sources (manatees, trophy fish, gillnets).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w11b5_17",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: read one cell (value-only options)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Traditional fishing boats are a major source of underwater noise in the waters off Cilacap, Indonesia. Using an underwater microphone, Amron and colleagues recorded 53 boats of three sizes as they passed through the port’s shipping lane in 2019. The smallest type, a 3-gross-ton boat with a gasoline outboard engine, reached a peak noise level of ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "134.2 decibels.",
+        "131.2 decibels.",
+        "about 140 decibels.",
+        "137.6 decibels."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Underwater Noise from Three Types of Traditional Fishing Boats in Cilacap, Indonesia",
+        "columns": [
+          "Boat size (gross tons)",
+          "Engine",
+          "Peak noise level (decibels)",
+          "Peak frequency (hertz)"
+        ],
+        "rows": [
+          [
+            "3",
+            "gasoline, outboard",
+            "137.6",
+            "1,100"
+          ],
+          [
+            "5",
+            "diesel, inboard",
+            "131.2",
+            "1,886"
+          ],
+          [
+            "10",
+            "diesel, inboard",
+            "134.2",
+            "1,632"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "According to the table, the 3-gross-ton boat with a gasoline outboard engine had a peak noise level of 137.6 decibels. Choice D completes the statement with this value.",
+      "distractors": {
+        "A": {
+          "recipe": "WGRP: the 10-ton boat's value",
+          "why_wrong": "134.2 decibels is the peak level of the 10-gross-ton boat, not the 3-gross-ton boat."
+        },
+        "B": {
+          "recipe": "WGRP: the 5-ton boat's value",
+          "why_wrong": "131.2 decibels is the peak level of the 5-gross-ton boat."
+        },
+        "C": {
+          "recipe": "OUTS: a value not in the table",
+          "why_wrong": "No boat in the table reached a peak level of about 140 decibels; the highest value shown is 137.6 decibels."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.44",
+        "1.37"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "Amron, Hidayat, Meinita, Trenggono 2021, Heliyon, Underwater noise of traditional fishing boats in Cilacap waters, Indonesia: traditional fishing boats the main contributor to noise pollution in Cilacap waters; 53 boats of three types (3, 5 and 10 GT) passing the lane of Cilacap Fishing Port on September 6-8, 2019, recorded with a calibrated omnidirectional hydrophone; Table 1: 3 GT gasoline outboard 137.6 dB re 1 uPa, 1,100 Hz; 5 GT diesel inboard 131.2 dB, 1,886 Hz; 10 GT diesel inboard 134.2 dB, 1,632 Hz",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8606347/"
+        }
+      ],
+      "notes": "Easy P1 lookup with value-only options (two other rows' values and one value outside the table). Peak levels are received levels in dB re 1 micropascal; 'decibels' as CB would print it. First author is listed under the single name Amron (Indonesian mononym, printed 'Amron Amron' in the author list), so the passage uses 'Amron and colleagues'. Technology / acoustics, Indonesia. Duplicate checks: underwater noise, boat noise, fishing boat, Cilacap, hydrophone: boat-noise items concern effects on fish and whales, not the noise of boat types.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w11b5_18",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim that a method works (one-step operationalization with the needed comparison)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In 2002, forests of sugar kelp disappeared from much of Norway’s southern coast, leaving the seafloor covered by a carpet of short algae called turf. Most methods of restoring kelp forests are costly and require divers. Stein Fredriksen and colleagues tested “green gravel”: small rocks seeded with kelp in a laboratory and kept there until the young kelp were a few centimeters long. The researchers claim that green gravel can simply be dropped into the sea from the surface, without divers, and still produce kelp that grows on the seafloor.",
+      "stem": "Which finding, if true, would most directly support the researchers’ claim?",
+      "options": [
+        "Kelp seeded on gravel in the laboratory reached a length of a few centimeters in about two and a half months.",
+        "Kelp on green gravel grew longer at a depth of 3 meters than at a depth of 7 meters.",
+        "Kelp on green gravel dropped from the surface survived and grew over several months about as well as kelp on gravel placed by divers.",
+        "Much of the green gravel dropped from the surface rolled off the reef into deeper water, where the young kelp attached to it died within a few weeks."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers claim that green gravel can be “dropped into the sea from the surface, without divers,” and still produce kelp that grows on the seafloor. Choice C supports this claim: kelp on gravel dropped from the surface survived and grew about as well as kelp on gravel placed carefully by divers.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: the laboratory stage, not the field claim",
+          "why_wrong": "It describes how fast kelp grew in the laboratory before the gravel was put into the sea, not whether dropped gravel produces kelp on the seafloor."
+        },
+        "B": {
+          "recipe": "OFF: a different comparison (depth)",
+          "why_wrong": "Comparing growth at two depths says nothing about whether gravel dropped from the surface does as well as gravel placed by divers."
+        },
+        "D": {
+          "recipe": "OPP: would weaken the claim",
+          "why_wrong": "If dropped gravel rolled away and its kelp died, dropping it from the surface would not work, which would weaken the claim."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.5",
+        "1.41"
+      ],
+      "word_count": 90,
+      "sources": [
+        {
+          "what": "Fredriksen, Filbee-Dexter, Norderhaug, Steen, Bodvin, Coleman, Moy, Wernberg 2020, Scientific Reports, Green gravel: a novel restoration tool to combat kelp forest decline: sugar kelp (Saccharina latissima) forests disappeared along the southern coast of Norway in 2002, seafloor now covered by turf algae; restoration has been expensive; small rocks seeded with kelp in the laboratory, reared until 2-3 cm (out-planted after about 2.5 months); out-planted kelp had high survival and growth over 9 months, even when dropped from the surface; no scuba diving needed; kelp dropped from the surface grew at similar rates to kelp placed by divers at the same depth (7 m); kelp reached 54 cm at 3 m vs 20-35 cm at 7 m",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7055217/"
+        }
+      ],
+      "notes": "Easy T1: the key names the observable outcome the claim predicts with the needed comparison (dropped vs diver-placed); wrong options are two off-target true details (laboratory growth, depth) and the opposite outcome. The key matches the paper's finding. First name from the author list. Life science / marine restoration, Norway. Duplicate checks: kelp (35 hits read: none on restoration or seeded gravel), green gravel, turf algae, Fredriksen, Wernberg: none; the only sugar kelp hit is an RS item on a kelp farm's effects, another premise.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w11b5_19",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: the row that is the maximum in both columns",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Cyclists in Delhi, India, ride among cars, trucks, and buses with no protection from the vehicles’ noise or exhaust. Philippe Apparicio and colleagues had cyclists carry sensors over 1,229 kilometers of Delhi’s roads and then estimated how much more noise and nitrogen dioxide, a pollutant closely tied to vehicle traffic, a cyclist meets on each type of road compared with a residential street. The increase was greatest on ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "trunk roads and motorways, for both noise and nitrogen dioxide.",
+        "primary roads, for both noise and nitrogen dioxide.",
+        "trunk roads and motorways for noise but primary roads for nitrogen dioxide.",
+        "tertiary roads, for both noise and nitrogen dioxide."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Estimated Increase in Cyclists’ Exposure Compared with Residential Streets in Delhi",
+        "columns": [
+          "Road type",
+          "Increase in noise (decibels)",
+          "Increase in nitrogen dioxide (micrograms per cubic meter)"
+        ],
+        "rows": [
+          [
+            "Trunk road or motorway",
+            "4.1",
+            "56.3"
+          ],
+          [
+            "Primary road",
+            "3.4",
+            "47.2"
+          ],
+          [
+            "Secondary road",
+            "2.4",
+            "36.8"
+          ],
+          [
+            "Tertiary road",
+            "1.5",
+            "28.6"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table shows that trunk roads and motorways had the largest increase in noise (4.1 decibels) and the largest increase in nitrogen dioxide (56.3 micrograms per cubic meter). Choice A completes the statement correctly.",
+      "distractors": {
+        "B": {
+          "recipe": "WGRP: second-highest row",
+          "why_wrong": "Primary roads had the second-largest increases (3.4 decibels and 47.2 micrograms per cubic meter), not the largest."
+        },
+        "C": {
+          "recipe": "half wrong: right for noise, wrong for nitrogen dioxide",
+          "why_wrong": "Trunk roads and motorways did have the largest increase in noise, but they also had the largest increase in nitrogen dioxide (56.3 vs. 47.2 for primary roads)."
+        },
+        "D": {
+          "recipe": "wrong extreme (the minimum)",
+          "why_wrong": "Tertiary roads had the smallest increases of the road types shown."
+        }
+      },
+      "models": [
+        "1.23",
+        "1.34",
+        "1.9"
+      ],
+      "word_count": 69,
+      "sources": [
+        {
+          "what": "Apparicio, Gelb, Jarry, Lesage-Mann 2021, International Journal of Health Geographics, Cycling in one of the most polluted cities in the world: Exposure to noise and air pollution and potential adverse health impacts in Delhi: cyclists cycle among motor vehicles without protection; primary data collected on 1,229 km of roads; Aeroqual NO2 monitor on the cyclist's shoulder and noise dosimeter; NO2 most closely related to vehicles; Table 2 Bayesian model estimates relative to residential streets: trunk or motorway +4.09 dB(A), +56.31 ug/m3; primary +3.35, +47.21; secondary +2.42, +36.77; tertiary +1.49, +28.64",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8086121/"
+        }
+      ],
+      "notes": "Easy P2: the row that is the maximum in both columns (as in 1.23, min in both columns), with a half-right option. Values rounded to one decimal from Table 2 (model estimates relative to residential streets; unclassified or service roads left out). The paper notes that trunks and motorways were rarely cycled (90 minutes in all); the item reports only the model's estimates. First name from the author list. Environment / urban health, India. Duplicate checks: Delhi (22 hits, none on cycling or air pollution), Apparicio, nitrogen dioxide cyclists: none.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w11b5_20",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an interview supports a two-part conclusion (a practice has vanished but is still remembered)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The Aegadian Islands, west of Sicily, were once known for their tuna fisheries and fruit orchards, but tourism now supports the local economy. Between 2016 and 2018, Alfonso La Rosa and colleagues interviewed 48 residents of the islands about how wild and cultivated plants have been used for food, medicine, farming, and fishing. The researchers concluded that many of these traditional uses have disappeared from daily life but are still remembered by the oldest residents.",
+      "stem": "Which quotation from the interviews would best support La Rosa and colleagues’ conclusion?",
+      "options": [
+        "“Most families on Favignana now earn their living from the summer visitors who come to the island.”",
+        "“When I was young, we twisted the fibers of agave leaves into ropes for the fishing boats. Nobody makes those ropes anymore, but I still remember every step of the work.”",
+        "“We still burn lentisk wood in our bread ovens, and every year we send some of it across to the other islands for the same purpose.”",
+        "“Some old fruit trees still grow inside the stone quarries on Favignana, where the high walls shelter them from the wind.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The conclusion has two parts: many traditional plant uses have disappeared from daily life, and the oldest residents still remember them. In choice B, an older resident says, “Nobody makes those ropes anymore,” showing that a use of agave has disappeared, but adds, “I still remember every step of the work,” showing that the knowledge survives in memory.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: economic change without plant uses",
+          "why_wrong": "It describes how islanders earn a living today but says nothing about traditional uses of plants or about anyone remembering them."
+        },
+        "C": {
+          "recipe": "opposite: a use that continues",
+          "why_wrong": "Lentisk is still burned in bread ovens, so this use has not disappeared from daily life."
+        },
+        "D": {
+          "recipe": "off-target: surviving trees, no lost use and no memory",
+          "why_wrong": "It describes surviving fruit trees and the shelter the quarries give them; it says neither that a traditional use has disappeared nor that older residents remember one."
+        }
+      },
+      "models": [
+        "1.13",
+        "1.15",
+        "1.20"
+      ],
+      "word_count": 75,
+      "sources": [
+        {
+          "what": "La Rosa, Cornara, Saitta, Salam, Grammatico, Caputo, La Mantia, Quave 2021, Journal of Ethnobiology and Ethnomedicine, Ethnobotany of the Aegadian Islands: safeguarding biocultural refugia in the Mediterranean: islands west of Trapani, Sicily; once tuna fisheries and fruit orchards, economy now based on tourism, many traditional agricultural and maritime practices abandoned; 48 in-depth interviews, May 2016 to July 2017 and October 2018, on Levanzo, Favignana and Marettimo; uses of plants for health, food, maritime and agricultural purposes; agave cordage for maritime applications; lentisk (Pistacia lentiscus) firewood for baking bread, traded between islands; mulberry trees still present but memory of the local dialect names lost; traditions disappeared from daily practice remain in the memories of the eldest",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8320050/"
+        }
+      ],
+      "notes": "Easy T3: the key states both halves of the conclusion in plain words; wrong options are an off-target remark (tourism), a use that continues (lentisk firewood) and an off-target remark on fruit trees surviving in the Favignana quarries; none supports either half of the two-part conclusion (the earlier tourism and mulberry-names drafts could each be read as half-support and were replaced). The quarry orchards are on the page (orchards cultivated inside limestone quarries that shelter them from wind; plants remaining there today). All quotations are invented, unattributed resident remarks; every fact in them is on the cited page, checked clause by clause and written in my own words; web phrase search was unavailable (Brave rate-limited, DuckDuckGo no parsable results), so 6-word runs were checked by script against the page and every bank, official and pending-wave file (none shared). First name from the author list. Anthropology / ethnobotany, Italy. Duplicate checks: Aegadian, Favignana, Marettimo, Levanzo, tonnara, Trapani, La Rosa, Quave: no hits; agave hits concern other premises (bats, bulbils, pulque, sisal fibers in another study).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "note": "Invented resident quotations checked clause by clause against PMC8320050 (tourism economy, agave cordage for boats, lentisk firewood for bread traded between islands, orchards sheltered in Favignana quarries, traditions remembered by the eldest); no 6-word run shared; phrase searches ('twisted the fibers of agave leaves into ropes', 'burn lentisk wood in our bread ovens') found no published match."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.easy.w11b5_21",
+      "template": "Q1_P4_trend",
+      "subtype": "Data completion: change over three periods (a rise, then a fall)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The Sea of Galilee, a freshwater lake in northern Israel, lies more than 200 meters below sea level, and its surface has risen and fallen over the centuries. Using the elevations of ancient harbor structures and other remains at two sites on its shores, Matthieu Giaime and Michal Artzy estimated the lake’s level in different periods of the past. According to their estimates, the lake ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "fell steadily from the Iron Age II through the Crusader period, without rising in any period in between.",
+        "rose between the Late Hellenistic–Early Roman period and the Byzantine period.",
+        "stayed at about the same level from the Iron Age II to the Crusader period.",
+        "rose from the Iron Age II to the Late Hellenistic–Early Roman period and then fell."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Estimated Level of the Sea of Galilee in Three Periods",
+        "columns": [
+          "Period",
+          "Estimated level (meters below sea level)"
+        ],
+        "rows": [
+          [
+            "Iron Age II (10th–9th centuries BCE)",
+            "210–212"
+          ],
+          [
+            "Late Hellenistic–Early Roman period",
+            "208–209"
+          ],
+          [
+            "Byzantine to Crusader periods (5th–12th centuries CE)",
+            "more than 213"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "In the table, the lake’s surface was about 210 to 212 meters below sea level in the Iron Age II, higher (208 to 209 meters below sea level) in the Late Hellenistic–Early Roman period, and lower again (more than 213 meters below sea level) from the Byzantine to the Crusader periods. Choice D describes this rise and fall.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong direction for the first change",
+          "why_wrong": "The level did not fall steadily: it rose from the Iron Age II to the Late Hellenistic–Early Roman period before falling."
+        },
+        "B": {
+          "recipe": "reversed direction",
+          "why_wrong": "Between the Late Hellenistic–Early Roman period and the Byzantine period the lake fell, from 208–209 to more than 213 meters below sea level."
+        },
+        "C": {
+          "recipe": "sameness offered for change",
+          "why_wrong": "The estimates differ by several meters from one period to the next, so the level did not stay about the same."
+        }
+      },
+      "models": [
+        "1.6",
+        "1.10"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Giaime, Artzy 2022, Scientific Reports, Using archaeological data for the understanding of Late-Holocene Sea of Galilee's level fluctuations: new data from Kursi Beach (eastern shore) compared with Magdala (western shore); harbor structures and other indicators; water level around -212 to -210 m msl in the Iron Age II (10th-9th centuries BCE); rose to -208/-209 m msl in the Late Hellenistic/Early Roman period; remained low (<-213/-214 m msl) from the Byzantine to the Crusader period (5th to 12th centuries CE)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9192592/"
+        }
+      ],
+      "notes": "Easy P4: three periods, one rise then one fall; wrong options are a wrong direction, a reversed direction and sameness. Values from the abstract, written as meters below sea level (positive numbers), so a smaller number is a higher lake; the Byzantine-to-Crusader value is the paper's '<-213/-214 m msl' as 'more than 213'. Names from the author list. Earth science / archaeology, Israel. Duplicate checks: Sea of Galilee (one CID item on Ohalo II plant gathering, another premise), Kinneret, Kursi, Magdala, Giaime: none.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "Idea check: live Inferences w3b3_08 uses Roman fish-tank walkways as sea-level indicators; this item's premise is the trend of a lake's level, read from a table, so it stays."
+      }
+    }
+  ],
+  "done": true
+}

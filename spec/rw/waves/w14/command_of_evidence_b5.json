@@ -1,0 +1,1766 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w14b5",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports a claim"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one)"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w14b5_01",
+      "template": "T1_single",
+      "tier": "hard",
+      "band_target": 7,
+      "subtype": "Hypothetical finding supports a claim that a warm-water kelp's spread will lower carbon storage although it exports more carbon; the key supplies the missing premise (its detached tissue breaks down faster); TRAP affects both species, GEN restates the spread, OPP longer detrital photosynthesis",
+      "passage": "Kelp forests may help slow the buildup of atmospheric carbon: fragments of kelp that break loose drift away from the forest, and some of the carbon they contain can eventually be stored in seafloor sediments or the deep ocean. In the northeast Atlantic, warming waters are allowing the warm-temperate kelp Laminaria ochroleuca to spread into forests long dominated by cold-temperate relatives such as L. hyperborea. Luka Seamus Wright and colleagues found that each L. ochroleuca plant releases as much as 71% more carbon than its cold-temperate relatives do. The researchers nevertheless contend that this shift in the forests’ makeup could reduce the amount of carbon that the forests ultimately store.",
+      "stem": "Which finding from Wright and colleagues’ research, if true, would most directly support the researchers’ claim about the forests’ makeup?",
+      "options": [
+        "Detached pieces of both L. ochroleuca and L. hyperborea broke down more quickly when they lay on sandy seafloor than when they lay on rocky seafloor.",
+        "Surveys showed that L. ochroleuca now makes up a larger share of the kelp in many northeast Atlantic forests than it did several decades ago.",
+        "Detached pieces of L. ochroleuca decomposed considerably faster than detached pieces of L. hyperborea did under the same conditions.",
+        "Detached pieces of L. ochroleuca continued to photosynthesize, and thus to take up carbon, for longer than detached pieces of L. hyperborea did."
+      ],
+      "answer_letter": "C",
+      "explanation": "The text says that only “some of the carbon” in drifting kelp “can eventually be stored,” so what counts is how much carbon survives the trip, not just how much leaves the forest. If L. ochroleuca tissue breaks down much faster, far less of its carbon remains to be stored, which could outweigh its larger export and explains why the shift “could reduce the amount of carbon that the forests ultimately store.” Choice C supplies that missing link.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: a factor that affects both species alike",
+          "why_wrong": "A seafloor effect shared by both kelps says nothing about whether replacing one kelp with the other changes how much carbon is stored."
+        },
+        "B": {
+          "recipe": "GEN: restates the shift the argument takes for granted",
+          "why_wrong": "This only confirms that L. ochroleuca is spreading, which the text already states; it does not show that the spread lowers carbon storage, especially since the text says this kelp exports more carbon."
+        },
+        "D": {
+          "recipe": "OPP: a trait that would raise storage",
+          "why_wrong": "Detached tissue that keeps taking up carbon for longer would hold more carbon on its way to storage, which points away from the researchers’ argument."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.39",
+        "3.45"
+      ],
+      "band7_moves": [
+        "key supplies an unstated premise (faster decomposition outweighs larger export)",
+        "TRAP that affects both species equally",
+        "OPP that would raise storage",
+        "stem names the study and the claim (19 words)",
+        "passage over 100 words with the export figure set against the claim"
+      ],
+      "sources": [
+        {
+          "what": "Wright, Pessarrodona, Foggo 2022, Global Change Biology: poleward range shifts of cold-temperate Laminaria digitata and L. hyperborea and warm-temperate L. ochroleuca in the NE Atlantic; warm-temperate kelp exports up to 71% more carbon per plant but decomposes up to 155% faster; detrital photosynthesis of L. ochroleuca overwhelmed after 20 days; prevalence of L. ochroleuca may reduce carbon sequestration potential; export to sediments and the deep sea discussed",
+          "url": "https://europepmc.org/article/PMC/PMC9545355"
+        }
+      ],
+      "notes": "Earth and life science (marine carbon). Band-7 checks: passage over 100 words; 19-word stem naming the study; the key adds the decomposition premise the passage never states; A is a TRAP (both species), B restates context, D is OPP. Key is the study's real result. Dup checks: ochroleuca, hyperborea, Laminaria, Pessarrodona, kelp detritus, blue carbon, carbon sequestration (live kelp items concern sea otters, urchins, sharks, green gravel, a kelp farm, an uplift genome; none on kelp composition and carbon).",
+      "word_count": 110,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Key supplies the unstated premise (detritus decay outweighs larger export); A is a TRAP affecting both species, D an OPP on the same detritus dimension, 19-word named stem, 110-word passage; three steps."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w14b5_02",
+      "template": "T1_single",
+      "tier": "hard",
+      "band_target": 7,
+      "subtype": "Hypothetical finding supports a moderation claim (gender shapes the link between cooking frequency and medicinal plant knowledge); key is a difference of differences; TRAP gender main effect, TRAP pooled comparison confounded with gender, OPP the original hypothesis",
+      "passage": "In Marrakech, Morocco, cooking and household healing have traditionally been gendered responsibilities carried out mainly by women, and many plants found in Marrakshi kitchens serve simultaneously as ingredients and as remedies. Irene Teixidor-Toneu and colleagues spoke with 57 residents of the city, 30 women and 27 men, asking each participant to list the culinary and medicinal plants they knew and to estimate how frequently they cooked. Although the researchers had predicted that people who cook more frequently would know more plants regardless of gender, they concluded instead that gender shapes the relationship between how often a person cooks and how extensive that person’s knowledge of medicinal plants is.",
+      "stem": "Which finding from Teixidor-Toneu and colleagues’ interviews, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Women who cooked most often listed more medicinal plants than other women did, whereas men who cooked most often listed slightly fewer than other men did.",
+        "The women listed about three times as many medicinal plants as the men did, although the two groups listed similar numbers of culinary plants.",
+        "Women and men who cooked daily both listed more medicinal plants than did participants of their own gender who cooked only a few times a week.",
+        "The participants who cooked most often, nearly all of whom were women, listed more medicinal plants than did the participants who cooked least often."
+      ],
+      "answer_letter": "A",
+      "explanation": "To show that gender “shapes the relationship between how often a person cooks and how extensive that person’s knowledge of medicinal plants is,” the link between cooking and knowledge has to run differently for women and for men. Choice A shows exactly that: more cooking goes with more medicinal plants for women but with slightly fewer for men.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: a gender difference with no cooking comparison",
+          "why_wrong": "Women knowing more medicinal plants overall does not show that the link between cooking frequency and knowledge differs by gender; cooking frequency is never compared."
+        },
+        "C": {
+          "recipe": "OPP: the prediction the researchers abandoned",
+          "why_wrong": "If more cooking went with more knowledge in both genders, the relationship would be the same for everyone, which is what the researchers had predicted, not what they concluded."
+        },
+        "D": {
+          "recipe": "TRAP: a pooled comparison that confounds gender with cooking",
+          "why_wrong": "Because the frequent cooks were nearly all women, this result could reflect gender alone or cooking alone; it cannot show that the effect of cooking differs between women and men."
+        }
+      },
+      "models": [
+        "3.39",
+        "3.42",
+        "3.41"
+      ],
+      "band7_moves": [
+        "moderation claim needing a difference of differences (as in the Sevilla and Townsend model)",
+        "two TRAP distractors (main effect only; comparison confounded with gender)",
+        "OPP is the researchers' own original prediction",
+        "stem names the study (15 words)",
+        "passage over 100 words"
+      ],
+      "sources": [
+        {
+          "what": "Teixidor-Toneu, Elgadi, Zine, Manzanilla, Ouhammou, D'Ambrosio 2021, Foods 10:2332: 30 women and 27 men interviewed in Marrakech; food and medicinal plant knowledge and cooking frequency; hypothesis that cooking more raises knowledge in both men and women; women have three-fold greater medicinal plant knowledge, no clear gender difference in food plants; women's knowledge increases with cooking frequency whereas men's decreases slightly; cooking and healing heavily gendered",
+          "url": "https://europepmc.org/article/PMC/PMC8535590"
+        }
+      ],
+      "notes": "Social science (ethnobotany, gender). Key and B are the study's real results; C was the prediction. Dup checks: Marrakech, Marrakesh, Teixidor, medicinal plant, plant knowledge, ethnobotan (live items concern Mbendjele town-born, Chacobo, Fiji infants, Naxi wild plants, herbals; none on gender and cooking).",
+      "word_count": 108,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Moderation claim needs a difference of differences; C is the original hypothesis in the key's gender-split frame and D a pooled comparison confounded with gender (TRAP), B a main effect; matches 3.42."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w14b5_03",
+      "template": "T1_compete",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "Weaken: which finding undercuts the sonar-directionality explanation of why small bats call at higher frequencies; key holds body mass constant; TRAP size pattern that fits both, OPP the directionality prediction, OFF an irrelevant body measure",
+      "passage": "Among bats in the family Vespertilionidae, lighter species generally emit echolocation calls of higher frequency than heavier species do, a pattern that one hypothesis attributes to anatomy: smaller bats possess smaller larynges, which constrain them to high-frequency calls. A second hypothesis appeals to the physics of sonar: a sonar beam becomes narrower as either the emitter (here, the bat’s open mouth, or gape) or the call frequency increases, so small bats, whose gapes are small, would need higher frequencies to keep their beams narrow while hunting in open air. Jeneni Thiagavel, Sharlene E. Santana, and John M. Ratcliffe compiled body mass, gape, and call data for 86 vespertilionid species to evaluate the two hypotheses.",
+      "stem": "Which finding, if true, would most directly weaken the second hypothesis?",
+      "options": [
+        "Species with lower body masses generally had both smaller gapes and higher-frequency calls than species with greater body masses had.",
+        "Among species of similar body mass, those with narrower gapes generally emitted higher-frequency calls than those with wider gapes did.",
+        "Heavier species generally had longer forearms, a measure related to wing size, than lighter species did.",
+        "Among species of similar body mass, differences in gape size were unrelated to differences in call frequency."
+      ],
+      "answer_letter": "D",
+      "explanation": "The second hypothesis says that small bats call at higher frequencies because their gapes are small, so gape itself should predict frequency. Because gape and body mass rise together, the test has to hold mass steady. Choice D does: among bats of similar mass, gape makes no difference to call frequency, which leaves the pattern to be explained by body size, as the first hypothesis holds.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: a pattern both hypotheses predict",
+          "why_wrong": "Small bats having small gapes and high-frequency calls is expected under either hypothesis, since small bats also have small larynges; it cannot weaken the second hypothesis."
+        },
+        "B": {
+          "recipe": "OPP: the second hypothesis’s own prediction",
+          "why_wrong": "If narrower gapes went with higher frequencies even among bats of the same mass, gape would matter apart from size, which supports the second hypothesis rather than weakening it."
+        },
+        "C": {
+          "recipe": "OFF: a body measure unrelated to either account",
+          "why_wrong": "Forearm length says nothing about whether call frequency depends on gape or on the larynx."
+        }
+      },
+      "models": [
+        "3.48",
+        "3.15",
+        "3.9"
+      ],
+      "sources": [
+        {
+          "what": "Thiagavel, Santana, Ratcliffe 2017, Scientific Reports 7:207: two hypotheses for the negative mass-frequency relationship in vespertilionid bats, (i) mass-signal frequency allometry (lighter bats with smaller larynges constrained to higher frequencies) and (ii) emitter-limited signal directionality (small bats use higher frequencies in open space to achieve narrow beams, as directionality increases with maximum gape and frequency); 86 species with mass and gape data; controlling for mass, no support for the directionality hypothesis",
+          "url": "https://europepmc.org/article/PMC/PMC5429766"
+        }
+      ],
+      "notes": "Life science (bat echolocation). Key is the study's real result. Dup checks: Thiagavel, gape, peak frequency, echolocation (a live INF item on Mehely's horseshoe bat concerns frequency as an honest signal in mate choice, a different premise; no item tests the larynx vs gape accounts).",
+      "word_count": 114,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w14b5_04",
+      "template": "Q2_P8_multipart",
+      "tier": "hard",
+      "band_target": 7,
+      "subtype": "Interaction claim (hatchling size differs by mother's foraging strategy only in the warmest sand); key compares the between-group gap across conditions; INACC clutch-size compound, IRREL temperature effect within groups, PART one group across conditions",
+      "passage": "Female loggerhead sea turtles nesting on Yakushima Island, Japan, follow one of two foraging strategies: some feed on plankton in the open ocean, while others, which grow considerably larger, feed on bottom-dwelling animals in coastal waters. To determine whether a mother’s strategy affects her offspring, Hideo Hatase and colleagues incubated eggs from both groups in a common area of sand, sampling clutches laid at a different point in the nesting season in each of three years, so that the eggs developed at different sand temperatures. Hatase and colleagues concluded that hatchlings from the two groups differed in size only under the warmest conditions.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "table": {
+        "title": "Clutch Size and Hatchling Body Mass of Loggerhead Turtles at Yakushima Island, by Mother’s Foraging Strategy",
+        "columns": [
+          "Year",
+          "Mean sand temperature during incubation (°C)",
+          "Eggs per clutch, open-ocean mothers",
+          "Eggs per clutch, coastal mothers",
+          "Hatchling body mass, open-ocean mothers (g)",
+          "Hatchling body mass, coastal mothers (g)"
+        ],
+        "rows": [
+          [
+            "2014",
+            "26.8",
+            "100.4",
+            "123.6",
+            "15.3",
+            "15.6"
+          ],
+          [
+            "2015",
+            "29.0",
+            "99.6",
+            "124.6",
+            "16.4",
+            "16.9"
+          ],
+          [
+            "2016",
+            "30.9",
+            "94.0",
+            "118.4",
+            "15.0",
+            "17.1"
+          ]
+        ],
+        "note": null
+      },
+      "options": [
+        "Coastal mothers laid more eggs per clutch than open-ocean mothers did in every year, and the difference between the two groups was greatest in 2016, when the sand was warmest.",
+        "Hatchlings of both groups were heavier in 2015 than in 2014, but hatchlings of open-ocean mothers were lighter in 2016, when the sand was warmest, than they had been in 2015.",
+        "Hatchlings of coastal mothers averaged 17.1 grams in 2016, when the sand was warmest, more than the hatchlings of coastal mothers weighed in either of the two cooler years.",
+        "In 2014 and 2015 the groups’ hatchlings differed in mass by half a gram or less, but in 2016, the warmest year, coastal mothers’ hatchlings were about 2 grams heavier."
+      ],
+      "answer_letter": "D",
+      "explanation": "The conclusion is about an interaction: the hatchlings of the two groups “differed in size only under the warmest conditions.” Choice D compares the gap between the groups in each year: 0.3 grams in 2014 (15.6 against 15.3) and 0.5 grams in 2015 (16.9 against 16.4), but 2.1 grams in 2016 (17.1 against 15.0), the year with the warmest sand.",
+      "distractors": {
+        "A": {
+          "recipe": "INACC compound on the wrong measure",
+          "why_wrong": "Coastal mothers did lay more eggs every year, but the gap was largest in 2015 (25.0 eggs), not 2016 (24.4), and clutch size is not hatchling size."
+        },
+        "B": {
+          "recipe": "IRREL: accurate changes within groups across years",
+          "why_wrong": "These changes are accurate, but they compare each group with itself across years; the conclusion is about whether the two groups differed from each other."
+        },
+        "C": {
+          "recipe": "PART: one group across conditions",
+          "why_wrong": "This is accurate, but it never compares coastal mothers’ hatchlings with open-ocean mothers’ hatchlings, so it cannot show when the two groups differed."
+        }
+      },
+      "models": [
+        "3.26",
+        "3.18",
+        "3.43"
+      ],
+      "band7_moves": [
+        "interaction claim needing a difference of differences across conditions (as in 3.26)",
+        "distractors are accurate readings of the wrong cells or comparisons in the key's frame",
+        "one distractor is a compound with one false clause",
+        "passage over 100 words"
+      ],
+      "sources": [
+        {
+          "what": "Hatase, Omuta, Itou, Komatsu 2018, Ecology and Evolution 8 (PMC5869213): oceanic planktivores (small) vs neritic benthivores (large) loggerheads at Yakushima Island; eggs incubated in a common open sand area; samples from different periods of the nesting season in 2014 to 2016, the warmest period in 2016; Table 1: clutch size oceanic/neritic 100.4/123.6 (2014), 99.6/124.6 (2015), 94.0/118.4 (2016); mean sand temperature 26.8/26.8, 29.1/29.0, 30.9/30.9 C; hatchling body mass 15.3/15.6, 16.4/16.9, 15.0/17.1 g; no significant hatchling differences except during the warmest period",
+          "url": "https://europepmc.org/article/PMC/PMC5869213"
+        }
+      ],
+      "notes": "Life science (sea turtles). Real data (Table 1; 2015 sand temperature shown as 29.0, the neritic value, the oceanic value being 29.1). Dup checks: loggerhead (items on natal magnetic homing, Columbus crabs, sand moisture and sex, archaeological bones), Yakushima (a Jomon Sugi cedar item), Hatase, foraging dichotomy: none on maternal foraging and hatchling size.",
+      "word_count": 103,
+      "figure": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 20,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Interaction across three years; all wrong options are accurate or near-accurate readings of other cells in the key's frame (clutch compound with a false 'greatest in 2016', within-group change, one group only); four reads and two differences per year."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w14b5_05",
+      "template": "T2_lit_quote",
+      "tier": "hard",
+      "band_target": 7,
+      "subtype": "Literary quotation illustrates an ambivalence (horror at the conqueror's cruelty alongside continued devotion); wrong options are the same speaker in nearby states: horror and grief only, a detached moral on fortune, self-reproach",
+      "passage": "Tamburlaine the Great is a circa 1587 play by Christopher Marlowe. Zenocrate, daughter of the Egyptian sultan, has fallen in love with Tamburlaine, the conquering warlord who captured her early in the play. When his army devastates Damascus, whose people are her father’s subjects, Zenocrate’s anguished response suggests that her horror at Tamburlaine’s brutality has not extinguished her devotion to him, as when she says, ______",
+      "stem": "Which choice most effectively uses a quotation from Tamburlaine the Great to illustrate the claim?",
+      "options": [
+        "“Wretched Zenocrate! that liv’st to see / Damascus’ walls dy’d with Egyptians’ blood, / Thy father’s subjects and thy countrymen; / The streets strow’d with dissever’d joints of men”",
+        "“Pardon my love! O, pardon his contempt / Of earthly fortune and respect of pity; / And let not conquest, ruthlessly pursu’d, / Be equally against his life incens’d”",
+        "“My father and my first-betrothed love / Must fight against my life and present love; / Wherein the change I use condemns my faith, / And makes my deeds infamous through the world”",
+        "“And pardon me that was not mov’d with ruth / To see them live so long in misery!”"
+      ],
+      "answer_letter": "B",
+      "explanation": "The claim has two parts: horror at Tamburlaine’s cruelty and continued devotion to him. In choice B, Zenocrate still calls Tamburlaine “my love” and begs that his life be spared, yet she names his “contempt” of “respect of pity” and his conquest “ruthlessly pursu’d,” so her devotion survives her dismay at his ruthlessness.",
+      "distractors": {
+        "A": {
+          "recipe": "HALF: horror without devotion",
+          "why_wrong": "Zenocrate laments the bloodshed among her father’s subjects, but she says nothing here about her feelings for Tamburlaine."
+        },
+        "C": {
+          "recipe": "nearby emotion: devotion torn by divided loyalty, with no horror at his cruelty",
+          "why_wrong": "Zenocrate calls Tamburlaine her “present love,” but her anguish here comes from her father and her first suitor going to war against him and from the shame of her own change of loyalty; she says nothing about Tamburlaine’s brutality."
+        },
+        "D": {
+          "recipe": "nearby emotion: self-reproach",
+          "why_wrong": "Zenocrate blames herself for having felt too little pity; the quotation concerns her own conduct, not her view of Tamburlaine."
+        }
+      },
+      "models": [
+        "3.37",
+        "3.11",
+        "3.17"
+      ],
+      "band7_moves": [
+        "pre-1929 verse drama with hard language",
+        "claim uses an indirect two-part stance (horror has not ended devotion)",
+        "distractors are the same speaker in nearby states: horror without devotion, devotion torn by divided loyalty, self-reproach"
+      ],
+      "sources": [
+        {
+          "what": "Christopher Marlowe, Tamburlaine the Great, Part 1, Act 5 (Project Gutenberg ebook 1094): Zenocrate's speeches after Damascus is sacked and Bajazeth and Zabina die; quotations copied from the text (footnote numbers removed, apostrophes and double spaces normalized)",
+          "url": "https://www.gutenberg.org/cache/epub/1094/pg1094.txt"
+        }
+      ],
+      "notes": "Literature (Elizabethan drama). Every quotation is copied verbatim from the Gutenberg text, cut at line boundaries; slashes mark line breaks as in official 3.37. Date: Part 1 was written about 1587 and printed in 1590. Dup checks: Tamburlaine, Zenocrate, Marlowe (only Edward the Second and Faustus-related items; no Tamburlaine item); no official item uses the play.",
+      "word_count": 66,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "replaced distractor C (a detached moral on fortune, killed at once because only B mentioned Tamburlaine) with Zenocrate's later lines on her father and first suitor fighting her 'present love' (devotion without horror at his cruelty), so two options now show devotion; verbatim from Gutenberg 1094"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "After the fix: pre-1929 verse drama, indirect two-part stance, two options show devotion and one shows horror, so the key needs both halves read in hard Elizabethan syntax; matches 3.37."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w14b5_06",
+      "template": "T3_person_quote",
+      "tier": "hard",
+      "band_target": 7,
+      "subtype": "Which critic's quotation challenges an underlined claim (the outward-turned eyes record sitters' real condition); key gives the counterevidence; OPP sides with the realism view, TRAP about how visible the turn is, OFF about painters' own eyes",
+      "passage": "Agnolo di Cosimo, known as Bronzino (1503–1572), became court painter to the Medici family in Florence and was celebrated for portraits of meticulous, almost clinical precision. Examining his work, plastic surgeon Davide Lazzeri and colleagues identified eleven portraits, several depicting Duke Cosimo I de’ Medici, in which one of the sitter’s eyes deviates outward, a condition known as strabismus. Given Bronzino’s reputation for realism, one might suppose that he was faithfully reproducing what he observed. <u>On this view, the wandering eyes record a real condition of the people Bronzino painted.</u>",
+      "stem": "Which quotation from an art historian most directly challenges the underlined claim?",
+      "options": [
+        "“Bronzino rendered the cold, often haughty expressions of his noble sitters with such exactness that it is difficult to believe he would let a misaligned eye slip into a portrait by accident. Whatever appears on his panels, we may be confident, he observed in the faces before him.”",
+        "“Strabismus is common, and painters who had it, among them Dürer and Rembrandt, made no attempt to hide their own deviating eyes in their self-portraits. Nothing in Bronzino’s self-portraits, poems, or biographies, however, suggests that he had the condition himself.”",
+        "“In many of these portraits the outward turn of the eye is so slight that a viewer could easily miss it, and in one, the shadow over the left side of a young man’s face makes it hard to say whether his eye turns outward at all.”",
+        "“Not one of the identifiable sitters, Cosimo I and Eleonora of Toledo among them, is known to have had such a condition. What is more, Bronzino painted some of these same people in other portraits with both eyes looking straight ahead.”"
+      ],
+      "answer_letter": "D",
+      "explanation": "The underlined claim says the wandering eyes “record a real condition of the people Bronzino painted.” Choice D gives evidence against that: the identifiable sitters, including Cosimo I and Eleonora of Toledo, are not known to have had the condition, and Bronzino painted some of them in other portraits “with both eyes looking straight ahead.” If the same person appears both ways, the turned eye cannot simply be a record of that person’s eyes.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: sides with the view in the underlined claim",
+          "why_wrong": "This argues that whatever Bronzino painted he observed, which supports the underlined claim rather than challenging it."
+        },
+        "B": {
+          "recipe": "OFF: the painter’s own eyes",
+          "why_wrong": "This rules out the idea that Bronzino’s own vision shaped his portraits, but it says nothing about whether his sitters’ eyes really turned outward."
+        },
+        "C": {
+          "recipe": "TRAP: how visible the turn is, which fits either view",
+          "why_wrong": "A slight or shadowed deviation could be either a faithful record of a mild condition or an invented detail, so this neither supports nor challenges the claim."
+        }
+      },
+      "models": [
+        "3.21",
+        "3.33",
+        "3.3"
+      ],
+      "band7_moves": [
+        "stem asks which quotation challenges an underlined claim (as in 3.21)",
+        "quotations of 40 to 55 words that argue",
+        "OPP that sides with the view the claim states, TRAP consistent with both views",
+        "key supplies counterevidence (same sitter painted both ways) not stated in the passage"
+      ],
+      "sources": [
+        {
+          "what": "Lazzeri, Cianchini, Nicoli, Casini et al. 2018, Acta Biomedica 89(4): 564-568: eleven Bronzino portraits with deviating eyes (several of Cosimo I de' Medici; Eleonora di Toledo; Lodovico Capponi); Bronzino court painter of the Medici, known for realism and detail; identified sitters (Cosimo I, Capponi, Eleonora) not affected by ocular deviation; Bronzino depicted the same sitter in different portraits with or without squinting eyes; no comment on his own squint in his portraits, self-portraits, poems or biographies; Rembrandt, Guercino, Durer and Degas depicted their own squints in self-portraits; in Figure 2a the left side of the face is in shadow; in almost all sitters the squint was slight; the noblemen's cold, often arrogant expressions",
+          "url": "https://europepmc.org/article/PMC/PMC6502094"
+        }
+      ],
+      "notes": "Humanities (Renaissance portraiture). Quotations are invented and unattributed (an unnamed art historian); every fact in them is on the cited page and was checked clause by clause. Dup checks: Bronzino, strabismus (one CTC item on El Greco's own possible eye condition, a different premise), squint, Pontormo, Eleonora, Cosimo (a Vasari Corridor item). Reviewer phrase-searched distinctive phrases from the invented quotations (WebSearch, exact-phrase queries): no published match.",
+      "word_count": 90,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "key D no longer opens by announcing that the wandering eye cannot record the sitters' eyes (it echoed and negated the underlined claim); it now gives only the counterevidence, facts as on the Lazzeri page"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "After the fix: challenge-the-underlined stem as in 3.21, 40 to 50 word arguing quotations, OPP (A), TRAP on visibility (C), a rival-explanation option (B); key gives counterevidence the passage does not state and no longer names its own conclusion."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.hard.w14b5_07",
+      "template": "Q2_P5_control",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "Users vs non-users with two outcome measures, only one of which bears on the conclusion (dietary diversity); IRREL and CONTRA readings of the other measure, PART one group only",
+      "passage": "In rural Mozambique, inadequate storage means that a considerable portion of each harvest can deteriorate before it is consumed. In 2020, solar dryers, which use the sun’s heat to dry and preserve produce, were installed in half of the communities in two administrative posts, Lioma and Mepuagiua. Custodio Matavel and colleagues later surveyed households that had used the dryers and households that had not, assessing both women’s dietary diversity (how many food groups women in the household had recently eaten) and the number of months in the past year in which the household had enough food. The researchers concluded that using the dryers was associated with more varied diets.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "table": {
+        "title": "Food Security Measures for Surveyed Households in Rural Mozambique",
+        "columns": [
+          "Measure and category",
+          "Households not using solar dryers (%)",
+          "Households using solar dryers (%)"
+        ],
+        "rows": [
+          [
+            "Women’s dietary diversity: high",
+            "7",
+            "59"
+          ],
+          [
+            "Women’s dietary diversity: lowest",
+            "71",
+            "0"
+          ],
+          [
+            "Months with enough food: least food insecure",
+            "6",
+            "2"
+          ],
+          [
+            "Months with enough food: most food insecure",
+            "66",
+            "40"
+          ]
+        ],
+        "note": null
+      },
+      "options": [
+        "Among households that used solar dryers, 40% fell into the category of greatest food insecurity for months with enough food, compared with 66% of non-user households.",
+        "A larger share of non-user households than of user households fell into the category of least food insecurity for months with enough food (6% versus 2%).",
+        "Women’s dietary diversity was high in 59% of households that used solar dryers but in only 7% of households that did not, and no user households were in the lowest category.",
+        "More than half of the households that used solar dryers had high dietary diversity among women, a larger share than in any other category shown for those households."
+      ],
+      "answer_letter": "C",
+      "explanation": "The conclusion concerns “more varied diets,” which the table measures as women’s dietary diversity. Choice C compares users with non-users on that measure: 59% of user households had high diversity against 7% of non-user households, and 0% of users, against 71% of non-users, were in the lowest category.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: the right comparison on the wrong measure",
+          "why_wrong": "The figures are accurate, but months with enough food measure how steadily a household had food, not how varied its diet was."
+        },
+        "B": {
+          "recipe": "CONTRA on the wrong measure",
+          "why_wrong": "This is accurate (6% against 2%), but it concerns months with enough food rather than diet variety, and it points toward non-users doing better."
+        },
+        "D": {
+          "recipe": "PART: one group with no comparison",
+          "why_wrong": "The 59% figure is accurate, but without the non-users’ figure it cannot show that dryer use went with more varied diets."
+        }
+      },
+      "models": [
+        "3.43",
+        "3.5",
+        "3.1"
+      ],
+      "sources": [
+        {
+          "what": "Matavel, Kachele, Steinke, Rybak, Hoffmann, Salavessa, Sieber, Muller 2022, Scientific Reports 12: Effect of passive solar drying on food security in rural Mozambique; dryers allocated to 50% of communities in Lioma and Mepuagiua administrative posts, built August-September 2020; inadequate post-harvest treatment leads to storage losses; Table 1 prevalence for non-users/users: WDDS high 7/59, lowest 71/0; MAHFP least food insecure 6/2, most food insecure 66/40; solar drying positively affects WDDS",
+          "url": "https://europepmc.org/article/PMC/PMC9561633"
+        }
+      ],
+      "notes": "Social science (food security). Real data (Table 1; categories chosen from two of the four measures). Dup checks: solar dryer (a Tanzanian fruit-drying temperature lookup, a different premise), dietary diversity, Matavel, Lioma, Mepuagiua.",
+      "word_count": 109,
+      "figure": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w14b5_08",
+      "template": "Q1_P5_control",
+      "tier": "hard",
+      "band_target": 7,
+      "subtype": "Data completion: a result contrary to the stated expectation (UV exposure did not weaken bamboo); the key compares exposed with unexposed samples of each type; IRREL a treatment comparison, TRAP an accurate decline that fits the expectation, INACC a steady decline",
+      "passage": "Bamboo is increasingly used in construction, but ultraviolet (UV) light is widely regarded as a threat to its durability, since UV radiation breaks down lignin, one of the plant’s structural components. Silvia Greco and colleagues exposed bamboo samples to accelerated UV aging for up to 360 hours and then measured each sample’s bending strength, the stress it could withstand before breaking when bent. Half of the samples were left natural, and half had first been treated with a traditional Japanese flame treatment used to stabilize bamboo. Although the team detected lignin breakdown in the exposed natural samples, they found, contrary to what might be expected, that ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "table": {
+        "title": "Average Bending Strength of Bamboo Samples after Exposure to UV Light",
+        "columns": [
+          "Hours of UV exposure",
+          "Natural samples (megapascals)",
+          "Flame-treated samples (megapascals)"
+        ],
+        "rows": [
+          [
+            "0",
+            "113.3",
+            "130.5"
+          ],
+          [
+            "24",
+            "119.8",
+            "137.6"
+          ],
+          [
+            "96",
+            "149.7",
+            "146.2"
+          ],
+          [
+            "192",
+            "137.7",
+            "160.0"
+          ],
+          [
+            "360",
+            "122.2",
+            "141.7"
+          ]
+        ],
+        "note": null
+      },
+      "options": [
+        "at every exposure time except 96 hours, the flame-treated samples had a higher average bending strength than the natural samples exposed for the same length of time did.",
+        "the natural samples had a greater average bending strength after 96 hours of exposure than they did after 360 hours of exposure, the longest period tested.",
+        "both the natural and the flame-treated samples exposed for 360 hours had a higher average bending strength than unexposed samples of the same type did.",
+        "the average bending strength of the natural samples declined steadily as the number of hours of exposure increased, while that of the flame-treated samples stayed about the same."
+      ],
+      "answer_letter": "C",
+      "explanation": "Because UV radiation breaks down lignin, one would expect longer exposure to weaken the bamboo. The surprise is that it did not: after 360 hours, natural samples averaged 122.2 megapascals against 113.3 for unexposed natural samples, and flame-treated samples averaged 141.7 against 130.5 for unexposed flame-treated samples. Choice C reports exactly this comparison of exposed with unexposed samples of each type.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: an accurate treatment comparison",
+          "why_wrong": "The comparison is accurate, but it concerns the flame treatment, not whether UV exposure weakened the bamboo, so it is not contrary to the expectation the text describes."
+        },
+        "B": {
+          "recipe": "TRAP: an accurate decline that fits the expectation",
+          "why_wrong": "The natural samples did weaken between 96 hours (149.7) and 360 hours (122.2), but a decline with longer exposure is what one would expect from UV damage, not a result contrary to it."
+        },
+        "D": {
+          "recipe": "INACC: a steady decline that the table does not show",
+          "why_wrong": "The natural samples’ strength rose from 113.3 to 149.7 before falling to 122.2, so it did not decline steadily, and a decline would match the expectation anyway."
+        }
+      },
+      "models": [
+        "3.38",
+        "3.4",
+        "3.46"
+      ],
+      "band7_moves": [
+        "surprise relative to a stated expectation (as in 3.38)",
+        "key needs the right comparison (exposed vs unexposed within each type) chosen from several accurate ones",
+        "compound options of about 25 to 30 words",
+        "TRAP that is accurate but consistent with the expectation"
+      ],
+      "sources": [
+        {
+          "what": "Greco, Manzi, Molari, Saccani, Ulian, Valdre, Materials 16:285: Phyllostachys viridiglaucescens samples, accelerated UV ageing 6 to 360 h, four-point bending; half natural, half treated with the Abura-Nuki traditional Japanese flame (thermal) treatment used to stabilize bamboo; average bending strength natural/treated: 0 h 113.26/130.48, 24 h 119.75/137.62, 96 h 149.72/146.18, 192 h 137.69/159.95, 360 h 122.20/141.74 MPa; progressive lignin degradation in virgin samples; bending behaviour not compromised by UV up to 360 h",
+          "url": "https://europepmc.org/article/PMC/PMC9822474"
+        }
+      ],
+      "notes": "Technology and materials. Real data (Table 1, external wall part, rounded to one decimal; 6, 12 and 48 h rows left out). Dup checks: bamboo UV, lignin, abura-nuki, flame treatment, Phyllostachys, Greco: no item on bamboo weathering.",
+      "word_count": 107,
+      "figure": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 12,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Surprise relative to the stated expectation as in 3.38; the key needs the exposed-vs-unexposed comparison within each type, chosen from accurate treatment and time comparisons (A, B), compound options of 20 to 30 words."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w14b5_09",
+      "template": "Q2_P8_quantifier",
+      "tier": "hard",
+      "band_target": 7,
+      "subtype": "Quantified claim (in both years, bare-soil crops used far more than available and dense crops far less); proxy is use relative to availability; PART one year only, WDIR proxy read the wrong way, IRREL grassland change",
+      "passage": "Common gulls (Larus canus) from the largest colony of the species on Germany’s southwestern Baltic coast often feed on farmland. Stefan Garthe and colleagues GPS-tagged gulls during the incubation periods of 2016 and 2017, identified the habitat at each site where a bird fed, and compared each habitat’s share of feeding sites with its share of all sites available to the birds; a habitat used in greater proportion than its availability indicates a preference. The researchers concluded that in both years the gulls preferred fields where crops provided little or no cover, such as corn and sugar beet fields, over fields with dense crops, such as wheat and rape.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "table": {
+        "title": "Share of Available Sites and of Common Gull Feeding Sites in Selected Habitats",
+        "columns": [
+          "Habitat",
+          "2016: available sites (%)",
+          "2016: feeding sites (%)",
+          "2017: available sites (%)",
+          "2017: feeding sites (%)"
+        ],
+        "rows": [
+          [
+            "Corn",
+            "13.9",
+            "64.9",
+            "14.5",
+            "55.3"
+          ],
+          [
+            "Sugar beet",
+            "0.4",
+            "7.2",
+            "0.8",
+            "11.8"
+          ],
+          [
+            "Wheat",
+            "27.0",
+            "4.1",
+            "33.1",
+            "0"
+          ],
+          [
+            "Rape",
+            "20.0",
+            "0",
+            "16.4",
+            "0"
+          ],
+          [
+            "Grassland",
+            "17.4",
+            "17.5",
+            "13.9",
+            "23.7"
+          ]
+        ],
+        "note": null
+      },
+      "options": [
+        "In each year, corn and sugar beet fields made up under a sixth of available sites but over three-fifths of feeding sites, while wheat and rape fields made up nearly half of available sites but almost no feeding sites.",
+        "In 2016, corn fields made up 13.9% of available sites but 64.9% of feeding sites, whereas wheat fields made up 27.0% of available sites but only 4.1% of feeding sites.",
+        "In both years, wheat fields made up a larger share of available sites than any other habitat did, which indicates that the gulls preferred to feed in wheat fields.",
+        "Grassland made up a larger share of feeding sites in 2017 than in 2016, even though its share of available sites was smaller in 2017 than in 2016."
+      ],
+      "answer_letter": "A",
+      "explanation": "A habitat used in greater proportion than its availability is preferred. Choice A applies this to both crop groups in both years: corn and sugar beet together were 14.3% of available sites but 72.1% of feeding sites in 2016 (15.3% and 67.1% in 2017), while wheat and rape together were 47.0% of available sites but 4.1% of feeding sites in 2016 (49.5% and 0% in 2017). The low-cover crops were used far beyond their availability and the dense crops far below it, in both years, as the conclusion states.",
+      "distractors": {
+        "B": {
+          "recipe": "PART: one year only",
+          "why_wrong": "The figures are accurate, but they cover only 2016, while the conclusion is about both years."
+        },
+        "C": {
+          "recipe": "WDIR: availability read as preference",
+          "why_wrong": "Wheat was the most available habitat, but the gulls fed there far less often than its availability would predict (4.1% and 0% of feeding sites), which is avoidance, not preference."
+        },
+        "D": {
+          "recipe": "IRREL: an accurate change in a habitat the conclusion does not concern",
+          "why_wrong": "The grassland figures are accurate, but grassland is neither one of the low-cover crops nor one of the dense crops the conclusion compares."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.20",
+        "3.23"
+      ],
+      "band7_moves": [
+        "quantifier over two years and two habitat groups (as in 3.24)",
+        "passage states the relation (use above availability means preference) needed to read the table",
+        "WDIR distractor applies that relation the wrong way",
+        "PART distractor accurate for one year only"
+      ],
+      "sources": [
+        {
+          "what": "Garthe, Schwemmer, Kubetzki, Heinze 2022, Ecology and Evolution 12: e9551: GPS-tracked common gulls from the largest breeding colony in the southwestern Baltic Sea (Bay of Wismar), incubation periods 2016 (n = 9) and 2017 (n = 13); Table 3 availability vs feeding sites (%): corn 13.9/64.9 and 14.5/55.3; sugar beet 0.4/7.2 and 0.8/11.8; wheat 27.0/4.1 and 33.1/0; rape 20.0/0 and 16.4/0; grassland 17.4/17.5 and 13.9/23.7; fields with little or no crop cover preferred over high crop cover",
+          "url": "https://europepmc.org/article/PMC/PMC9682205"
+        }
+      ],
+      "notes": "Life science (seabird foraging on farmland). Real data (Table 3, five of the habitats). Dup checks: common gull, Larus canus, Wismar, Garthe: none; other gull items concern kelp gulls and herring gulls.",
+      "word_count": 109,
+      "figure": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 22,
+        "fixes": [
+          "key A rewritten from a restatement of the passage's preference rule into group sums per year (under a sixth vs over three-fifths; nearly half vs almost none), all checked against Table 3; explanation gives the sums"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "After the fix: proxy stated in the passage, key needs group sums in each year against the claim's two-group quantifier; WDIR (C), PART one year (B) and IRREL (D) are accurate readings; matches the band-7 quantifier recipe (3.24)."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.hard.w14b5_10",
+      "template": "Q2_P4_trend",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "Trend with a fluctuation (more frequent but not steady) in two states; key gives both endpoints and the dip; IRREL totals, TRAP partial final year, IRREL unconfirmed sightings",
+      "passage": "In 2008, a cougar (Puma concolor) was confirmed in Michigan or Wisconsin for the first time in many decades, and biologists believe that the animals reaching the region are young males dispersing from western populations. Shawn T. O’Neil, Kasey C. Rahn, and Joseph K. Bump compiled the cougar records that the two states’ natural resources departments had confirmed through tracks, photographs, DNA, or direct observation from January 2008 through May 2013. Reviewing these records, a student concludes that confirmations became more frequent in both states between 2008 and 2012, although the increase was not steady.",
+      "stem": "Which choice best describes data from the table that support the student’s conclusion?",
+      "table": {
+        "title": "Cougar Records in Michigan and Wisconsin, 2008–2013",
+        "columns": [
+          "Year",
+          "Confirmed in Michigan",
+          "Confirmed in Wisconsin",
+          "Probable but unconfirmed sightings in Wisconsin"
+        ],
+        "rows": [
+          [
+            "2008",
+            "3",
+            "3",
+            "6"
+          ],
+          [
+            "2009",
+            "3",
+            "8",
+            "4"
+          ],
+          [
+            "2010",
+            "1",
+            "6",
+            "5"
+          ],
+          [
+            "2011",
+            "7",
+            "7",
+            "1"
+          ],
+          [
+            "2012",
+            "6",
+            "13",
+            "9"
+          ],
+          [
+            "2013",
+            "0",
+            "1",
+            "no data"
+          ],
+          [
+            "Total",
+            "20",
+            "38",
+            "25"
+          ]
+        ],
+        "note": "2013 figures cover January through May only."
+      },
+      "options": [
+        "Wisconsin recorded more confirmed cougars than Michigan did over the period as a whole, with 38 confirmations in Wisconsin and 20 in Michigan.",
+        "In both states, the number of confirmations recorded in 2013 was lower than in any earlier year, suggesting that cougars had begun to leave the region.",
+        "Confirmations rose from 3 in 2008 to 6 in 2012 in Michigan and from 3 to 13 in Wisconsin, yet each state recorded fewer confirmations in 2010 than in 2009.",
+        "Probable but unconfirmed sightings in Wisconsin fell from 6 in 2008 to 1 in 2011 and then rose to 9 in 2012, the highest number for any year shown."
+      ],
+      "answer_letter": "C",
+      "explanation": "The conclusion has two parts: confirmations became more frequent in both states from 2008 to 2012, and the increase was not steady. Choice C covers both: Michigan rose from 3 to 6 and Wisconsin from 3 to 13, but both dipped in 2010 (Michigan from 3 to 1, Wisconsin from 8 to 6).",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: totals instead of change over time",
+          "why_wrong": "The totals are accurate, but they compare the two states rather than showing how confirmations changed from year to year."
+        },
+        "B": {
+          "recipe": "TRAP: a partial year read as a decline",
+          "why_wrong": "The 2013 figures cover only January through May, so they cannot be compared with full years, and the conclusion concerns 2008 to 2012."
+        },
+        "D": {
+          "recipe": "IRREL: an accurate trend in a different measure",
+          "why_wrong": "The figures are accurate, but the conclusion concerns confirmed records, not probable sightings that were never confirmed."
+        }
+      },
+      "models": [
+        "3.13",
+        "3.40",
+        "2.12"
+      ],
+      "sources": [
+        {
+          "what": "O'Neil, Rahn, Bump 2014, PLoS One 9(11): e112565: cougar range expanding into the Midwest; first cougar confirmed in these states since the 1900s in 2008; confirmed occurrences believed to be young dispersing males from western populations; Table 3 confirmations by year 1 January 2008 to 1 June 2013, Michigan 3, 3, 1, 7, 6, 0 and Wisconsin 3, 8, 6, 7, 13, 1, probable sightings 6, 4, 5, 1, 9, NA; totals 20, 38, 25; methods tracks, photo, DNA, observed",
+          "url": "https://europepmc.org/article/PMC/PMC4229215"
+        }
+      ],
+      "notes": "Life science (carnivore recolonization). Real data (Table 3). 'For the first time in many decades' rests on the paper's 'first cougar confirmed in these states since the 1900s'. Dup checks: cougar (a wildlife crossing table and a naturalist's tracking), mountain lion (an official item on daily distances), puma items on other premises.",
+      "word_count": 92,
+      "figure": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 20,
+        "fixes": [
+          "'not steady' is the item's reading of Table 3, not the paper's words: the conclusion is now a student's, stem changed to the student's conclusion; the probable-sightings column is labelled Wisconsin (the source says those were Wisconsin reports) and option D follows"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w14b5_11",
+      "template": "T2_lit_quote",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Two-part claim (doubts about the husband outweighed by dread of aging alone); HALF doubts only, wrong subject (the husband's view), keyword lure (her confusion and illusion)",
+      "passage": "“Eros Turannos” is a poem by Edwin Arlington Robinson, published in his 1916 collection The Man Against the Sky. The poem portrays a woman in a coastal town who remains bound to a man she distrusts. In the poem, Robinson suggests that the woman tolerates the relationship despite her misgivings because she dreads the prospect of aging without him: ______",
+      "stem": "Which quotation from “Eros Turannos” most effectively illustrates the claim?",
+      "options": [
+        "“She fears him, and will always ask / What fated her to choose him; / She meets in his engaging mask / All reasons to refuse him;”",
+        "“A sense of ocean and old trees / Envelops and allures him; / Tradition, touching all he sees, / Beguiles and reassures him;”",
+        "“But what she meets and what she fears / Are less than are the downward years, / Drawn slowly to the foamless weirs / Of age, were she to lose him.”",
+        "“The falling leaf inaugurates / The reign of her confusion; / The pounding wave reverberates / The dirge of her illusion;”"
+      ],
+      "answer_letter": "C",
+      "explanation": "Two things must be shown: the woman has misgivings about the man, and she stays because she dreads growing old without him. In choice C, “what she meets and what she fears” in him counts for less than “the downward years ... Of age, were she to lose him,” so both her doubts and her dread of aging alone appear.",
+      "distractors": {
+        "A": {
+          "recipe": "HALF: misgivings only",
+          "why_wrong": "These lines show her fear and doubt of the man but give no reason for staying with him."
+        },
+        "B": {
+          "recipe": "wrong subject: the man",
+          "why_wrong": "These lines describe what attracts and reassures the man, not the woman’s reasons for staying."
+        },
+        "D": {
+          "recipe": "keyword lure: her confusion",
+          "why_wrong": "The lines mention her “confusion” and “illusion,” but they do not show either her doubts about the man or a fear of growing old without him."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.11",
+        "2.35"
+      ],
+      "sources": [
+        {
+          "what": "Edwin Arlington Robinson, Eros Turannos, in The Man Against the Sky (1916), Wikisource transcription of the 1916 edition; first published in Poetry; quotations copied verbatim",
+          "url": "https://en.wikisource.org/wiki/The_man_against_the_sky;_a_book_of_poems/Eros_Turannos"
+        }
+      ],
+      "notes": "Literature (poetry). Robinson's Mr. Flood's Party and an 1897 poem appear in live items; this poem and collection appear nowhere in the bank or the official items. Quotations end at the semicolon or period that closes each half-stanza.",
+      "word_count": 60,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w14b5_12",
+      "template": "T1_single",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Hypothetical finding supports a suggestion about an artifact's function (stone microliths as arrowheads); OPP a cutting-tool trace, OFF the raw material's origin, GEN contemporaneity with copper arrowheads",
+      "passage": "Saruq al-Hadid, an archaeological site in the inland desert of Dubai near the Rub’ al-Khali, has yielded stone tools dating from about 1750 to 1300 BCE, a period when metal production was also under way in the region. Among these tools are microliths: small chert flakes deliberately shaped into geometric forms by blunting, or “backing,” one of their edges. Analyzing the assemblage, Mark W. Moore and colleagues suggest that the microliths may have been manufactured as arrowheads, even though copper-based arrowheads were also in use at the time.",
+      "stem": "Which finding, if true, would most directly support the researchers’ suggestion?",
+      "options": [
+        "The chert from which the microliths were made came from small cobbles that people carried to the site from somewhere else.",
+        "Many of the microliths have traces of plant fibers along their sharp edges like those left when stone blades are used to cut reeds.",
+        "The microliths were found in the same layers of the site as fragments of copper arrowheads.",
+        "Many of the microliths have tiny fractures at their tips like those that form when a stone point strikes a target at high speed."
+      ],
+      "answer_letter": "D",
+      "explanation": "The researchers suggest that the microliths “may have been manufactured as arrowheads.” Fractures at the tips of the kind produced when a point hits a target at high speed would show that the microliths were shot, as arrowheads are, so choice D supports the suggestion.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: raw material, not function",
+          "why_wrong": "Where the chert came from says nothing about what the finished microliths were used for."
+        },
+        "B": {
+          "recipe": "OPP: evidence of a different use",
+          "why_wrong": "Wear from cutting reeds would suggest the microliths were knives or sickle blades rather than arrowheads, which points away from the suggestion."
+        },
+        "C": {
+          "recipe": "GEN: restates that copper arrowheads were in use",
+          "why_wrong": "Finding the two together only confirms that they were used in the same period, which the text already says; it does not show that the microliths themselves were arrowheads."
+        }
+      },
+      "models": [
+        "2.33",
+        "2.21",
+        "1.5"
+      ],
+      "sources": [
+        {
+          "what": "Moore, Weeks, Cable, Al-Ali, Boraik, Zein 2022, PLoS One 17(7): e0270513: Saruq al-Hadid, Dubai, edge of the Rub' al-Khali; stone technology with backed microliths, Wadi Suq and Late Bronze Age (ca. 1750-1300 BCE), contemporary with metal production in the region; small chert cobbles imported to the site; some flakes backed into geometric microliths; microliths may have been made as stone armatures for arrows despite contemporary use of copper-based arrowheads",
+          "url": "https://europepmc.org/article/PMC/PMC9278746"
+        }
+      ],
+      "notes": "Archaeology. The key is a hypothetical finding (impact fractures), not a reported result. Dup checks: Saruq, microlith, arrowhead (live hits: Pfahlbau arrowheads, a submerged wall, an obsidian tool kit claim withdrawn), Wadi Suq, Rub' al-Khali.",
+      "word_count": 88,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w14b5_13",
+      "template": "T1_single",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Hypothetical finding supports a claim that a surface layer is a deliberate ancient treatment rather than burial corrosion; key localizes the layer to the head; OPP iron-rich burial soil, OFF alloy tin content, GEN other figure types",
+      "passage": "Between about the eighteenth and eighth centuries BCE, artisans of the Nuragic civilization on the Mediterranean island of Sardinia cast small copper-alloy figures known as bronzetti, which depict warriors, priests, and offerers. Using X-ray fluorescence, Antonio Brunetti and colleagues analyzed two statuettes of offerers, one held by a museum in Rome and the other by a museum in Turin, and detected a thick iron-based layer on both figures. The researchers suggest that this layer is not ordinary corrosion from the burial environment but the remains of an ancient surface treatment meant to alter the figures’ color.",
+      "stem": "Which finding, if true, would most directly support the researchers’ suggestion?",
+      "options": [
+        "The soil at sites where Nuragic bronzetti have been excavated typically contains high concentrations of iron.",
+        "On both statuettes, the iron-based layer covers the head but is absent from the rest of the figure.",
+        "The copper alloys of the two statuettes contain similar proportions of tin.",
+        "Other Nuragic bronzetti depict warriors and priests rather than offerers."
+      ],
+      "answer_letter": "B",
+      "explanation": "Corrosion from iron-rich surroundings would be expected to affect the whole buried figure. If the iron layer appears only on the heads, as choice B says, it is better explained by an ancient treatment applied to one part of each figure, which supports the researchers’ suggestion that the layer is “the remains of an ancient surface treatment.”",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: supports the burial-corrosion explanation",
+          "why_wrong": "Iron-rich soil would make it more likely that the iron came from the burial environment, the explanation the researchers reject."
+        },
+        "C": {
+          "recipe": "OFF: a property of the alloy",
+          "why_wrong": "The tin content of the copper alloy says nothing about where the iron-based layer came from."
+        },
+        "D": {
+          "recipe": "GEN: restates the range of figure types",
+          "why_wrong": "The text already says bronzetti depict warriors, priests, and offerers; this has no bearing on the iron layer."
+        }
+      },
+      "models": [
+        "2.33",
+        "2.21",
+        "2.1"
+      ],
+      "sources": [
+        {
+          "what": "Brunetti, Porcaro, Lins, di Gennaro, Anzalone, Mineo, Depalmas 2022, Materials 15:4174: Nuragic civilization, Sardinia, XVIII-VIII century BC; bronzetti depicting warriors, priests and offerers; two offerer statuettes from the Pigorini Museum (Rome) and Musei Reali (Turin) analysed by XRF; both heads covered with a thick iron-based layer though the artifacts are copper alloy, body bronze only; covering exclusively the head precludes interaction with an Fe-rich environment; hypothesis of an ancient superficial treatment for a chromatic effect",
+          "url": "https://europepmc.org/article/PMC/PMC9227995"
+        }
+      ],
+      "notes": "Archaeology and materials science. Key is the study's real observation, kept out of the passage (which says only 'on both figures'). Dup checks: Nuragic, bronzetti, Brunetti (0 hits); Sardinia hits concern other subjects.",
+      "word_count": 96,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w14b5_14",
+      "template": "Q1_P3_pairwise",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Data completion: two comparisons between two regions; WDIR on either comparison, IRREL third column with an unsupported causal link",
+      "passage": "In 2020, a COVID-19 lockdown in Uganda disrupted the country’s livestock markets, and John Ilukor and colleagues subsequently surveyed cattle traders in two sub-regions: Teso, where many traders also cultivate crops, and Karamoja, where herding is the principal livelihood. The researchers found that the lockdown affected the two groups of traders differently. In comparison with Teso traders, Karamoja traders ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "table": {
+        "title": "Change in Average Number of Cattle Sold per Trader per Month in Two Sub-regions of Uganda, 2020",
+        "columns": [
+          "Sub-region",
+          "Decline during lockdown",
+          "Increase after lockdown eased",
+          "Traders using telephones for market information (%)"
+        ],
+        "rows": [
+          [
+            "Teso",
+            "3.02",
+            "2.7",
+            "43"
+          ],
+          [
+            "Karamoja",
+            "4.28",
+            "3.8",
+            "0"
+          ]
+        ],
+        "note": null
+      },
+      "options": [
+        "experienced a smaller decline in cattle sales during the lockdown but a larger increase in sales after the lockdown eased.",
+        "experienced a larger decline in cattle sales during the lockdown and also a larger increase in sales after the lockdown eased.",
+        "experienced a larger decline in cattle sales during the lockdown but a smaller increase in sales after the lockdown eased.",
+        "were less likely to use telephones for market information, which is why their cattle sales declined less than Teso traders’ sales did during the lockdown."
+      ],
+      "answer_letter": "B",
+      "explanation": "Traders in Karamoja sold an average of 4.28 fewer cattle per month during the lockdown, against 3.02 fewer in Teso, and their sales then rose by 3.8 cattle per month after the lockdown eased, against 2.7 in Teso. So they had both a larger decline and a larger increase.",
+      "distractors": {
+        "A": {
+          "recipe": "WDIR: first comparison reversed",
+          "why_wrong": "Karamoja’s decline (4.28) was larger than Teso’s (3.02), not smaller."
+        },
+        "C": {
+          "recipe": "WDIR: second comparison reversed",
+          "why_wrong": "Karamoja’s increase after the lockdown eased (3.8) was larger than Teso’s (2.7), not smaller."
+        },
+        "D": {
+          "recipe": "IRREL plus INACC: an unsupported cause and a wrong reading",
+          "why_wrong": "Karamoja traders did use telephones less, but their sales declined more, not less, and the table does not show that telephone use caused either change."
+        }
+      },
+      "models": [
+        "2.28",
+        "2.32",
+        "2.27"
+      ],
+      "sources": [
+        {
+          "what": "Ilukor, Joyce, Okiror 2022, Pastoralism 12: impacts of COVID-19 on cattle traders in Karamoja (pastoral) and Teso (agro-pastoral), Uganda, 2020 lockdown; decline in cattle sold per trader per month 3.02 Teso vs 4.28 Karamoja; increase after easing 2.7 vs 3.8; telephones as source of market information 43% vs 0%; recovery higher in Karamoja because Teso traders diversified",
+          "url": "https://europepmc.org/article/PMC/PMC9008390"
+        }
+      ],
+      "notes": "Economics (pastoral livelihoods). Real data (Tables 2 to 4). 'Many traders also farm crops' rests on the agro-pastoral label and the crop-cultivation coping strategy reported. Dup checks: cattle trader, Karamoja, Teso (only names like Tesoro), Ilukor, livestock market (Kyrgyz market items, unrelated).",
+      "word_count": 60,
+      "figure": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w14b5_15",
+      "template": "Q1_P5_control",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Data completion: two conditions against a no-reflector control on one measure; HALF one reflector only, INACC values swapped, PART one condition with no comparison",
+      "passage": "A box-type solar cooker traps sunlight inside an insulated box with a glass lid, and many designs add flat reflectors that direct extra sunlight into the box. Hailemariam M. Wassie and colleagues built a box cooker and tested it with no reflectors, with reflectors made of aluminum foil, and with reflectors made of mirror glass. Both kinds of reflectors improved the cooker’s performance compared with using no reflectors, but the mirror glass reflectors made a far larger difference: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "table": {
+        "title": "Performance of a Box-Type Solar Cooker with Three Reflector Options",
+        "columns": [
+          "Reflectors",
+          "Highest temperature reached, empty cooker (°C)",
+          "Thermal efficiency while heating water (%)"
+        ],
+        "rows": [
+          [
+            "None",
+            "91.0",
+            "16.8"
+          ],
+          [
+            "Aluminum foil",
+            "112.4",
+            "23.5"
+          ],
+          [
+            "Mirror glass",
+            "161.3",
+            "39.4"
+          ]
+        ],
+        "note": null
+      },
+      "options": [
+        "without reflectors the cooker reached 91.0°C, whereas with aluminum foil reflectors it reached 112.4°C.",
+        "mirror glass reflectors raised thermal efficiency from 16.8% to 39.4%, while aluminum foil reflectors raised it only to 23.5%.",
+        "the cooker’s highest temperature rose by about 21 degrees with mirror glass reflectors but by about 70 degrees with aluminum foil reflectors.",
+        "with mirror glass reflectors, the cooker reached 161.3°C, a temperature well above the boiling point of water."
+      ],
+      "answer_letter": "B",
+      "explanation": "The statement says the mirror glass reflectors “made a far larger difference” than the aluminum foil ones, compared with no reflectors. Choice B gives both changes from the no-reflector efficiency of 16.8%: up to 39.4% with mirror glass but only to 23.5% with aluminum foil.",
+      "distractors": {
+        "A": {
+          "recipe": "HALF: the foil comparison only",
+          "why_wrong": "These values are accurate, but they show only the improvement from aluminum foil and say nothing about the mirror glass reflectors."
+        },
+        "C": {
+          "recipe": "INACC: the two changes swapped",
+          "why_wrong": "The temperature rose by about 21 degrees with aluminum foil (91.0 to 112.4) and by about 70 degrees with mirror glass (91.0 to 161.3), not the reverse."
+        },
+        "D": {
+          "recipe": "PART: one condition with no comparison",
+          "why_wrong": "The value is accurate, but it compares the mirror glass result with neither the no-reflector cooker nor the foil reflectors, so it cannot show which made the larger difference."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.14",
+        "2.19"
+      ],
+      "sources": [
+        {
+          "what": "Wassie, Getie, Alem, Kotu, Salehdress 2022, Heliyon 8: e12324: box-type solar cooker tested with no reflector, aluminum foil reflectors and mirror glass reflectors; no-load maximum temperature 91 / 112.4 / 161.3 °C; load test (water) thermal efficiency 16.8 / 23.5 / 39.4 %; mirror glass reflector gave the largest improvement",
+          "url": "https://europepmc.org/article/PMC/PMC9792741"
+        }
+      ],
+      "notes": "Engineering. Real data (Tables 4 and 5 of the paper). Dup checks: solar cooker (an RS item on box vs parabolic cookers' drawbacks, a different premise), reflector, Wassie.",
+      "word_count": 79,
+      "figure": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.medium.w14b5_16",
+      "template": "Q2_P8_multipart",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Two-part conclusion (much more carbon stored and no yield loss under diverse shade); HALF carbon only, HALF yield only, IRREL canopy plus a reading that points to lower yield",
+      "passage": "In Southeast Asia, cacao is often first planted beneath shade trees, but many farmers later remove the trees, expecting that competition with them for light and nutrients would reduce cacao harvests. Yasmin Abou Rajab and colleagues compared nine cacao stands in Sulawesi, Indonesia: three grown without shade trees, three shaded by a single tree species (Gliricidia sepium), and three shaded by several tree species. The researchers concluded that growing cacao under diverse shade trees allows a plantation to store far more carbon without lowering its cacao yield.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "table": {
+        "title": "Canopy Cover, Carbon Stored in Trees, and Cacao Bean Yield in Three Types of Cacao Stands",
+        "columns": [
+          "Type of stand",
+          "Canopy cover (%)",
+          "Carbon stored in trees (megagrams per hectare)",
+          "Cacao bean yield (megagrams per hectare per year)"
+        ],
+        "rows": [
+          [
+            "No shade trees",
+            "50.0",
+            "10.6",
+            "2.1"
+          ],
+          [
+            "Shaded by Gliricidia sepium",
+            "60.0",
+            "18.4",
+            "2.1"
+          ],
+          [
+            "Shaded by several tree species",
+            "93.3",
+            "57.4",
+            "2.0"
+          ]
+        ],
+        "note": null
+      },
+      "options": [
+        "Stands shaded by several tree species stored about 57 megagrams of carbon per hectare, more than three times as much as stands shaded by Gliricidia sepium stored.",
+        "Stands shaded by several tree species stored more than five times as much carbon as stands without shade trees did, yet their cacao bean yield was nearly the same.",
+        "Cacao bean yield was about 2 megagrams per hectare per year in each of the three types of stands, whether or not the stands had shade trees.",
+        "Canopy cover was greater in stands shaded by several tree species than in stands without shade trees, and cacao yield in those shaded stands was the lowest of the three types."
+      ],
+      "answer_letter": "B",
+      "explanation": "The conclusion has two parts: diverse shade lets a plantation “store far more carbon” and it does so “without lowering its cacao yield.” Choice B covers both: stands shaded by several species stored 57.4 megagrams of carbon per hectare against 10.6 for unshaded stands (more than five times as much), while their yield, 2.0, was nearly the same as the unshaded stands’ 2.1.",
+      "distractors": {
+        "A": {
+          "recipe": "HALF: carbon only",
+          "why_wrong": "The figures are accurate (57.4 is more than three times 18.4), but the choice says nothing about yield, so it cannot show that the extra carbon comes without a loss in harvest."
+        },
+        "C": {
+          "recipe": "HALF: yield only",
+          "why_wrong": "The yields are accurate, but the choice says nothing about carbon storage, the other half of the conclusion."
+        },
+        "D": {
+          "recipe": "IRREL plus CONTRA: canopy cover and the lowest yield",
+          "why_wrong": "Canopy cover is not part of the conclusion, and stressing that these stands had the lowest yield points toward a yield loss rather than supporting the claim that yield was not lowered."
+        }
+      },
+      "models": [
+        "2.42",
+        "2.8",
+        "3.18"
+      ],
+      "sources": [
+        {
+          "what": "Abou Rajab, Leuschner, Barus, Tjoa, Hertel 2016, PLoS One 11(2): e0149949: three cacao systems (non-shaded monoculture, cacao with Gliricidia sepium, cacao with several shade tree species), three stands each, Kulawi valley, Sulawesi; Southeast Asian plantations established under shade and later converted to monocultures to avoid competition; canopy cover 50.0, 60.0, 93.3%; total carbon stock (all trees) 10.6, 18.4, 57.4 Mg/ha; cacao bean yield 2.1, 2.1, 2.0 Mg/ha/yr; title: high carbon storage without yield losses",
+          "url": "https://europepmc.org/article/PMC/PMC4771168"
+        }
+      ],
+      "notes": "Agricultural ecology. Real data (Tables 2 to 4 of the paper; carbon is the 'All' total for above- and belowground tree carbon). Dup checks: cacao, cocoa, Sulawesi, Gliricidia, Abou Rajab, Leuschner, agroforest (live items: Yunnan coffee shade-tree scores, Tigray agroforestry diversity, birds and bats on Sulawesi cacao; none compares shade systems' carbon and yield).",
+      "word_count": 87,
+      "figure": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.medium.w14b5_17",
+      "template": "Q2_P5_control",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Treatment vs control on two outcomes (more outreach, no more connections); HALF one outcome only, IRREL another treatment, INACC overstated effect",
+      "passage": "Mentors can help entrepreneurs succeed, but many entrepreneurs hesitate to approach them. On an online platform that matches entrepreneurs with potential mentors, Saurabh A. Lall, Li-Wei Chen, and Dyana P. Mason randomly assigned 3,022 new users to a control group or to one of three interventions: a video showing a successful mentoring relationship, a chatbot that simulated a connection with a mentor, or a chatbot offering general tips for using the platform. The researchers concluded that the video made users more inclined to contact a mentor but not more likely to form a connection with one.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "table": {
+        "title": "Outcomes for New Users of an Online Mentoring Platform, by Group",
+        "columns": [
+          "Group",
+          "Users who started a conversation with a mentor (%)",
+          "Users who formed a connection with a mentor (%)"
+        ],
+        "rows": [
+          [
+            "Control",
+            "37",
+            "14"
+          ],
+          [
+            "Video",
+            "41",
+            "15"
+          ],
+          [
+            "Simulated connection",
+            "40",
+            "15"
+          ],
+          [
+            "General tips",
+            "37",
+            "12"
+          ]
+        ],
+        "note": null
+      },
+      "options": [
+        "Video users started conversations with mentors more often than control users did (41% versus 37%) but formed connections at almost the same rate (15% versus 14%).",
+        "Users who saw the video started conversations with mentors at a higher rate than users in any of the other three groups did, including the control group.",
+        "Users who received general tips about the platform formed connections with mentors at a lower rate than users in the control group did (12% versus 14%).",
+        "Users who saw the video formed connections with mentors at more than twice the rate at which users in the control group formed them."
+      ],
+      "answer_letter": "A",
+      "explanation": "Both halves of the conclusion matter: the video made users “more inclined to contact a mentor” but “not more likely to form a connection.” Choice A covers both: 41% of video users started a conversation against 37% of the control group, while connections were nearly equal (15% against 14%).",
+      "distractors": {
+        "B": {
+          "recipe": "HALF: outreach only",
+          "why_wrong": "This is accurate (41% is the highest), but it says nothing about connections, the second part of the conclusion."
+        },
+        "C": {
+          "recipe": "IRREL: a different intervention",
+          "why_wrong": "The tips chatbot is not the intervention the conclusion is about, so its lower connection rate does not bear on the video."
+        },
+        "D": {
+          "recipe": "INACC: overstated difference",
+          "why_wrong": "Video users formed connections at 15%, barely above the control group’s 14%, not at twice the rate."
+        }
+      },
+      "models": [
+        "2.3",
+        "2.25",
+        "1.22"
+      ],
+      "sources": [
+        {
+          "what": "Lall, Chen, Mason 2022, Small Business Economics: field experiment on an online platform that connects entrepreneurs to potential mentors; N = 3,022; control, vicarious learning (video of a successful mentor-mentee relationship), enactive mastery (chatbot simulating a connection), verbal persuasion (chatbot with resources and general tips); group means initiating conversation .37/.41/.40/.37, having connection .14/.15/.15/.12; video increases reaching out but not making a connection",
+          "url": "https://europepmc.org/article/PMC/PMC9595085"
+        }
+      ],
+      "notes": "Economics (entrepreneurship). Real data (Table 2 group means, shown as percentages). Dup checks: mentor, mentoring platform, Lall, chatbot: no item on mentoring outreach.",
+      "word_count": 96,
+      "figure": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w14b5_18",
+      "template": "Q1_P1_lookup",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "Data completion: lookup of one cell in a named row; wrong options are the same column's other rows, another column of the same row and the starting number",
+      "passage": "Insects that feed on common reed (Phragmites australis) are being considered for release in North America to control introduced lineages of the plant that have spread there. To see how a native insect fares on the plant, Adam M. Lambert, Lisa A. Tewksbury, and Richard A. Casagrande reared larvae of the native skipper butterfly Poanes viator on leaves of native or introduced common reed or of wild rice, another plant the butterfly eats. Of the 13 larvae reared on wild rice, the number that became adult butterflies was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "table": {
+        "title": "Survival of Poanes viator Larvae Reared on Three Food Plants",
+        "columns": [
+          "Food plant",
+          "Larvae at start",
+          "Larvae that died before pupating",
+          "Larvae that became adults"
+        ],
+        "rows": [
+          [
+            "Native common reed",
+            "36",
+            "21",
+            "4"
+          ],
+          [
+            "Introduced common reed",
+            "22",
+            "15",
+            "0"
+          ],
+          [
+            "Wild rice",
+            "13",
+            "9",
+            "3"
+          ]
+        ],
+        "note": null
+      },
+      "options": [
+        "3.",
+        "4.",
+        "9.",
+        "13."
+      ],
+      "answer_letter": "A",
+      "explanation": "The table’s row for wild rice shows that 3 of the 13 larvae reared on that plant “became adults.”",
+      "distractors": {
+        "B": {
+          "recipe": "wrong row",
+          "why_wrong": "Four larvae became adults on native common reed, not on wild rice."
+        },
+        "C": {
+          "recipe": "wrong column, same row",
+          "why_wrong": "Nine is the number of wild rice larvae that died before pupating, not the number that became adults."
+        },
+        "D": {
+          "recipe": "number taken from the passage",
+          "why_wrong": "Thirteen is the number of larvae reared on wild rice at the start, not the number that became adults."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.38",
+        "1.44"
+      ],
+      "sources": [
+        {
+          "what": "Lambert, Tewksbury, Casagrande 2021, Insects 12:1102: Poanes viator larvae fed native P. australis haplotypes (E ME 11, E NY 12, AB RI 13 larvae; died 7, 5, 9; eclosed 0, 2, 2), introduced haplotype M (RI 11, NY 11; died 7, 8; none pupated) or Zizania aquatica (13; died 9; 3 eclosed); specialist Lepidoptera being considered as biological control agents for invasive common reed in North America",
+          "url": "https://europepmc.org/article/PMC/PMC8703279"
+        }
+      ],
+      "notes": "Life science (insects and an invasive plant). Real data (Table 2); the three native and two introduced haplotypes are summed, as the paper's own 'Native plants' and 'Introduced plants' rows do (minus wild rice). Larvae that entered diapause were neither counted as dying nor as adults, so rows do not sum to the start count. Dup checks: Poanes, Zizania, common reed, Phragmites (one INF item on Han Great Wall reed fascines), skipper (other species).",
+      "word_count": 89,
+      "figure": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w14b5_19",
+      "template": "T1_single",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "Hypothetical finding supports a suggestion that a small animal can take over seed dispersal; OFF timing of visits, OFF resting behavior, OPP seeds dropped under the parent tree",
+      "passage": "In the forests of French Guiana, large fruit-eating animals such as spider monkeys disperse the big seeds of nutmeg trees (Virola kwatae), but populations of such animals are declining under human pressure. Using camera traps placed high in the crowns of fruiting nutmeg trees, Marie Séguigne and colleagues found that the kinkajou, a small nocturnal relative of the raccoon, visited the trees frequently. The researchers suggest that kinkajous may partly take over the role of larger animals in dispersing the trees’ seeds.",
+      "stem": "Which finding, if true, would most directly support the researchers’ suggestion?",
+      "options": [
+        "Kinkajous swallowed nutmeg seeds as wide as those spider monkeys disperse and later deposited them intact far from the trees.",
+        "Kinkajous were recorded visiting the nutmeg trees mostly at night, whereas toucans were recorded visiting the trees mostly during the day.",
+        "Kinkajous often rested in the crowns of the nutmeg trees for several minutes before moving on to neighboring trees.",
+        "Kinkajous ate the fleshy coverings of the nutmeg seeds and then dropped the seeds directly beneath the trees."
+      ],
+      "answer_letter": "A",
+      "explanation": "To “take over the role of larger animals in dispersing the trees’ seeds,” kinkajous would have to move seeds as large as the ones those animals carry away from the trees. Choice A shows exactly that.",
+      "distractors": {
+        "B": {
+          "recipe": "OFF: when animals visit",
+          "why_wrong": "The timing of visits says nothing about whether kinkajous disperse the seeds."
+        },
+        "C": {
+          "recipe": "OFF: resting behavior",
+          "why_wrong": "Resting in the trees does not show that kinkajous move seeds away from them."
+        },
+        "D": {
+          "recipe": "OPP: no dispersal",
+          "why_wrong": "Seeds dropped right beneath the parent tree have not been dispersed, so this would weaken the suggestion."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.5",
+        "1.8"
+      ],
+      "sources": [
+        {
+          "what": "Seguigne, Coutant, Bouton, Picart, Guilbert, Forget 2022, Scientific Reports 12: arboreal camera traps in the canopy of fruiting nutmeg trees (Virola kwatae) in French Guiana reveal the high frequency of the nocturnal kinkajou (Potos flavus, Procyonidae); declining populations of larger frugivores under anthropogenic pressure; overlap in seed sizes dispersed suggests the small kinkajou may compensate for the loss of large frugivorous vertebrates; black spider monkeys among the frugivores",
+          "url": "https://europepmc.org/article/PMC/PMC9079064"
+        }
+      ],
+      "notes": "Life science (seed dispersal). The key is a hypothetical finding. Dup checks: kinkajou (an RS item on its classification and a camera-trap count table in Panama, different premises), Virola, nutmeg (a Banda Islands item), Seguigne.",
+      "word_count": 82,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w14b5_20",
+      "template": "Q1_P2_extreme",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "Data completion: the maximum in one column (most insecticide reaching the pad); value-like options are the other rows, including the minimum",
+      "passage": "In Thailand, many farmers who spray insecticides cover their faces with inexpensive items rather than with certified respirators. To test how well such coverings protect the wearer, Ratana Sapbamrer and colleagues placed each covering on a mannequin, exposed it to an insecticide in a closed chamber, and measured how much insecticide reached a pad beneath the covering. Of the four coverings listed, the covering that let the most insecticide reach the pad was the ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "table": {
+        "title": "Average Amount of the Insecticide Chlorpyrifos Reaching a Pad beneath Four Face Coverings",
+        "columns": [
+          "Face covering",
+          "Chlorpyrifos in pad (milligrams per milliliter)"
+        ],
+        "rows": [
+          [
+            "Surgical mask",
+            "0.261"
+          ],
+          [
+            "Sun hat",
+            "0.136"
+          ],
+          [
+            "Bandana",
+            "0.100"
+          ],
+          [
+            "Half facepiece respirator",
+            "0.012"
+          ]
+        ],
+        "note": null
+      },
+      "options": [
+        "sun hat.",
+        "bandana.",
+        "half facepiece respirator.",
+        "surgical mask."
+      ],
+      "answer_letter": "D",
+      "explanation": "The statement asks for the covering “that let the most insecticide reach the pad.” The table shows the highest amount, 0.261 milligrams per milliliter, for the surgical mask.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row (second highest)",
+          "why_wrong": "The sun hat let 0.136 milligrams per milliliter through, less than the surgical mask’s 0.261."
+        },
+        "B": {
+          "recipe": "wrong row",
+          "why_wrong": "The bandana let only about 0.100 milligrams per milliliter through, less than the surgical mask."
+        },
+        "C": {
+          "recipe": "wrong extreme (the minimum)",
+          "why_wrong": "The half facepiece respirator let the least insecticide through, 0.012 milligrams per milliliter, not the most."
+        }
+      },
+      "models": [
+        "1.21",
+        "1.9",
+        "1.23"
+      ],
+      "sources": [
+        {
+          "what": "Sapbamrer, Hongsibsong, Naksata, Naksata 2021, Int J Environ Res Public Health 18:2624: Thai farmers wear commercial RPE from rural markets; RPE tested on a mannequin in a closed chamber, insecticide measured in the pad; mean chlorpyrifos in pad: no mask 0.581, surgical mask 0.261, sun hat 0.136, bandana 0.0997, half facepiece respirator 0.012 mg/mL; surgical mask the least efficient filter",
+          "url": "https://europepmc.org/article/PMC/PMC7967504"
+        }
+      ],
+      "notes": "Technology and health. Real data from the paper's table of pad concentrations (bandana 0.0997 rounded to 0.100). Dup checks: respirator, surgical mask, bandana, pesticide, filtration (a live item on volcanic-ash respiratory protection concerns motivation, not filtration).",
+      "word_count": 75,
+      "figure": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w14b5_21",
+      "template": "T3_person_quote",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "Participant quotation illustrates a claim (selling indigenous crops helps households secure food); OFF seed saving, OFF a good harvest, LURE the market without the food-security link",
+      "passage": "Indigenous crops such as Bambara groundnut, cowpea, and amadumbe (a starchy root) are grown by many smallholder farmers in South Africa’s Limpopo and Mpumalanga provinces, but these crops are still uncommon in local markets. Nonkululeko T. B. Zondi and colleagues analyzed survey responses from 209 indigenous crop farmers in the two provinces, which recorded how often their households had struggled to obtain food and whether they sold their crops. The researchers claim that selling indigenous crops at markets can help farming households obtain enough food.",
+      "stem": "Which quotation from a surveyed farmer would best illustrate the researchers’ claim?",
+      "options": [
+        "“We grow Bambara groundnuts the way my grandmother did, saving the best seeds from each harvest to plant the following year.”",
+        "“My cowpeas did well this year even though the rains came late, so I was very pleased with the harvest.”",
+        "“When I sell amadumbe and pumpkins at the market, the money lets us buy food in the months when our own stores run out.”",
+        "“Many shoppers at the market have never tasted Bambara groundnuts, so I bring some cooked ones for them to try.”"
+      ],
+      "answer_letter": "C",
+      "explanation": "The claim links selling indigenous crops at markets with households obtaining enough food. In choice C, the farmer sells amadumbe and pumpkins and uses the money to buy food when the household’s stores run out.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: farming tradition",
+          "why_wrong": "Saving seeds concerns how the crop is grown, not selling it or obtaining food."
+        },
+        "B": {
+          "recipe": "OFF: a good harvest",
+          "why_wrong": "A good harvest is not the same as selling crops at a market, and the farmer does not mention having enough food."
+        },
+        "D": {
+          "recipe": "LURE: mentions the market",
+          "why_wrong": "The farmer talks about introducing shoppers to the crop but says nothing about how selling it affects the household’s food."
+        }
+      },
+      "models": [
+        "1.13",
+        "1.26",
+        "1.32"
+      ],
+      "sources": [
+        {
+          "what": "Zondi, Ngidi, Ojo, Hlatshwayo 2022, Sustainability 14:15194: impact of market participation of indigenous crops on household food security of smallholder farmers in Limpopo and Mpumalanga; 209 indigenous crop producers sampled; crops include amadumbe, Bambara groundnut, cowpea, sorghum, millet; produce far more limited in the market; enhanced marketing of indigenous crops may improve food security",
+          "url": "https://europepmc.org/article/PMC/PMC7617196"
+        }
+      ],
+      "notes": "Social science (agriculture, food security). Quotations are invented participant statements, as in official T3 easy items; they state no facts about the study beyond the page. Dup checks: indigenous crop, Zondi, amadumbe, Bambara groundnut, Mpumalanga (a Limpopo edible-insects survey is a different premise). Reviewer phrase-searched distinctive phrases from the invented quotations (WebSearch, exact-phrase queries): no published match.",
+      "word_count": 81,
+      "table": null,
+      "figure": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "the study analysed survey data from a larger baseline assessment, so 'surveyed ... asking' became 'analyzed survey responses ... which recorded'; key C sold 'amadumbe and cowpeas' but the paper reports cowpeas were not sold at market, so it now sells amadumbe and pumpkins (both sold in the paper's market table)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.easy.w14b5_22",
+      "template": "Q1_P3_pairwise",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "Data completion: two pairwise comparisons at once, full 2x2 factorial option set (as in 1.3)",
+      "passage": "Dhartiben B. Kapadiya and colleagues at Anand Agricultural University in Gujarat, India, analyzed milk from goats of the Surti breed and compared it with cow milk and buffalo milk. They measured several components of each type of milk, including its fat content and its level of the mineral magnesium. Measured against the cow milk, the Surti goat milk contained ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "table": {
+        "title": "Fat and Magnesium Content of Three Types of Milk",
+        "columns": [
+          "Type of milk",
+          "Fat (%)",
+          "Magnesium (milligrams per 100 milliliters)"
+        ],
+        "rows": [
+          [
+            "Surti goat",
+            "3.84",
+            "19.94"
+          ],
+          [
+            "Cow",
+            "4.88",
+            "12.65"
+          ],
+          [
+            "Buffalo",
+            "8.30",
+            "18.29"
+          ]
+        ],
+        "note": null
+      },
+      "options": [
+        "less fat and more magnesium.",
+        "less fat and less magnesium.",
+        "more fat and more magnesium.",
+        "more fat and less magnesium."
+      ],
+      "answer_letter": "A",
+      "explanation": "The Surti goat milk had 3.84% fat, less than the cow milk’s 4.88%, and 19.94 milligrams of magnesium per 100 milliliters, more than the cow milk’s 12.65. So it had less fat and more magnesium.",
+      "distractors": {
+        "B": {
+          "recipe": "reversed second comparison",
+          "why_wrong": "The goat milk had less fat, but it had more magnesium than the cow milk (19.94 against 12.65), not less."
+        },
+        "C": {
+          "recipe": "reversed first comparison",
+          "why_wrong": "The goat milk had more magnesium, but it had less fat than the cow milk (3.84% against 4.88%), not more."
+        },
+        "D": {
+          "recipe": "both comparisons reversed",
+          "why_wrong": "The goat milk had less fat and more magnesium than the cow milk, the opposite of both parts of this choice."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.4",
+        "1.27"
+      ],
+      "sources": [
+        {
+          "what": "Kapadiya, Prajapati, Jain, Mehta, Darji, Aparnathi 2016, Veterinary World 9(7): 710-716: Surti goat milk compared with cow and buffalo milk, samples collected at the Reproductive Biology Research Unit, Anand Agricultural University; fat goat 3.84, cow 4.88, buffalo 8.30%; magnesium 19.94, 12.65, 18.29 mg/100 ml",
+          "url": "https://europepmc.org/article/PMC/PMC4983121"
+        }
+      ],
+      "notes": "Food science. Real data (Tables 1 and 3). Dup checks: goat milk, buffalo milk, Surti (only opera surtitles), Kapadiya: none.",
+      "word_count": 60,
+      "figure": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

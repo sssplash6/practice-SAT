@@ -1,0 +1,1218 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w12b2",
+  "domain": "Craft and Structure",
+  "done": true,
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_framework_critique",
+        "name": "Respond: critique of the target's framework or standard"
+      },
+      {
+        "code": "S1_alt_explanation",
+        "name": "Respond: the behavior might be explained without the target's interpretation"
+      },
+      {
+        "code": "S2_joint_inference",
+        "name": "Agree: joint inference from two compatible studies"
+      },
+      {
+        "code": "S4_relate",
+        "name": "Relationship: function of each text"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      },
+      {
+        "code": "S3_difference",
+        "name": "Difference: how the two authors view an object, compared on one axis"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w12b2_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "stem": "Based on the texts, how would Hansson, Morales, and van Oosterhout (Text 2) most likely respond to the proposal in the underlined sentence in Text 1?",
+      "options": [
+        "By agreeing that moving tortoises short distances does little to improve their survival but arguing that region of origin should still guide the choice of animals",
+        "By accepting that heterozygosity predicted which tortoises survived but cautioning that relying on it alone may not serve the longer-term goal of translocation",
+        "By granting that harmful mutations can lower a tortoise’s chances of survival but contending that the study measured heterozygosity too imprecisely to be useful",
+        "By conceding that the proposal would make translocations easier to plan but objecting that two decades is too short a period over which to judge survival"
+      ],
+      "answer_letter": "B",
+      "explanation": "Text 1’s underlined sentence proposes heterozygosity “as a straightforward criterion for selecting individuals to translocate.” The authors of Text 2 accept the finding behind it: they credit the study with “demonstrating that more heterozygous individuals survived relocation better.” But they warn that “a decision rule based exclusively on heterozygosity could misguide programs intended to establish populations that remain viable.” So they would grant the link to survival while cautioning that the rule, used alone, may not serve that longer-term aim.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (concession from Text 1, invented rebuttal)",
+          "why_wrong": "Text 1 reports that distance and region of origin did not predict survival, and Text 2 never argues that region of origin should guide the choice; its concern is genetic load."
+        },
+        "C": {
+          "recipe": "D7 half right (twisted concession, invented rebuttal)",
+          "why_wrong": "Text 2 mentions harmful mutations as genetic load to be assessed, not as a cause of the tortoises’ deaths, and it never questions how heterozygosity was measured; it accepts the study’s result."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The “two decades” come from Text 1’s account of the study, and Text 2 raises no objection to the length of the study; its objection concerns what a heterozygosity rule leaves out."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "sources": [
+        {
+          "what": "Scott, Allison, Field, Averill-Murray, Shaffer 2020, Science 370: 1086, Individual heterozygosity predicts translocation success in threatened desert tortoises (abstract): standard practice moves animals from the closest populations; genomic data for 166 translocated desert tortoises (Gopherus agassizii) that survived or died over two decades; heterozygosity predicted survival, translocation distance and geographic unit of origin did not; heterozygosity a simple indicator",
+          "url": "https://europepmc.org/article/MED/33243888"
+        },
+        {
+          "what": "Hansson, Morales, van Oosterhout 2021, Science, Comment (abstract): the study demonstrates heterozygote superiority among translocated tortoises; the recommended heterozygosity decision rule risks taking conservation genomics backward and could misguide management aimed at establishing viable populations; it can be improved by also assessing genetic load",
+          "url": "https://europepmc.org/article/MED/34083458"
+        }
+      ],
+      "notes": "Area: natural science (conservation genetics), Mojave Desert. Concession: heterozygosity predicted survival (the comment’s own words, heterozygote superiority demonstrated); rebuttal: the rule alone could misguide efforts to found viable populations, add genetic load. The gloss of genetic load is the standard definition; the passage does not claim that heterozygous animals carry more load (the abstract does not say so). Hedrick’s separate comment (unknown origin, allelic dropout) is not used; C borrows a measurement worry that belongs to that other comment, so it is wrong for these speakers. Duplicate scan (Python regex over satbank/rw, cb_api, all spec/rw/waves, claims.txt, round1/round2; all hits read): tortoise, heterozygosity, translocat, genetic load: tortoise items concern Aldabra hunting, Galapagos seeds, bladders, gopher tortoise seeds; no translocation-genetics item.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nPrograms that move animals to new sites have usually drawn them from the nearest available population, on the assumption that neighboring individuals are best adapted to the release site. Peter Scott and colleagues tested that habit using genomic data from 166 desert tortoises relocated within the Mojave Desert over two decades. Neither translocation distance nor geographic origin predicted survival; individual heterozygosity, the genetic variation within an animal’s own genome, did. <u>The researchers therefore recommended heterozygosity as a straightforward criterion for selecting individuals to translocate.</u>\n\nText 2\n\nBengt Hansson, Hernán Morales, and Cock van Oosterhout credit the tortoise study with demonstrating that more heterozygous individuals survived relocation better. They caution, however, that a decision rule based exclusively on heterozygosity could misguide programs intended to establish populations that remain viable. Such a rule, they contend, should be supplemented by an assessment of genetic load: the deleterious mutations that individuals carry and can transmit to subsequent generations.",
+      "word_count": 156,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). Every option is a two-part concede-rebut; A and D concede true or plausible points (distance did not predict survival) and fail on the rebuttal, and the key paraphrases \"exclusively\" and \"viable\" away from Text 2."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w12b2_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "stem": "Based on the texts, how would Malotki (Text 2) most likely respond to the conclusion in the underlined portion of Text 1?",
+      "options": [
+        "By agreeing that Hopi verbs mark only future time but arguing that the language has few words for describing events in the past",
+        "By acknowledging that the suffix -ni has some uses that are not related to time but insisting that Hopi verbs do distinguish past from present",
+        "By conceding that Hopi has no terms for units of time such as days but maintaining that its grammar expresses time through the suffix -ni",
+        "By accepting that Hopi verbs do not separate past from present but denying that the language therefore lacks ways of referring to time"
+      ],
+      "answer_letter": "D",
+      "explanation": "Whorf observed that “Hopi verbs are not marked for past and present as English verbs are” and concluded that Hopi has “no words or grammatical forms referring directly to what English speakers call time.” Malotki grants the observation: Hopi grammar “does not distinguish past from present.” But he rejects the conclusion, documenting “hundreds of Hopi words and grammatical constructions expressing temporal relations.” So he would accept the point about tense while denying that Hopi lacks ways to refer to time.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (true concession, unsupported rebuttal)",
+          "why_wrong": "Text 2 does say that the suffix -ni marks only the future, but it never suggests that Hopi has few words for past events; it documents “hundreds of Hopi words and grammatical constructions expressing temporal relations.”"
+        },
+        "B": {
+          "recipe": "D2 wrong side (rebuttal contradicts Text 2)",
+          "why_wrong": "Text 2 says Hopi grammar “does not distinguish past from present,” so Malotki would not insist that Hopi verbs distinguish them; nor does Text 2 discuss nontemporal uses of -ni."
+        },
+        "C": {
+          "recipe": "D7 half right (wrong concession, partly right rebuttal)",
+          "why_wrong": "Text 2 cites Hopi “terms for counting the days of a ceremony,” such as payistala, so Malotki would not concede that Hopi lacks terms for days; his case rests on hundreds of words and forms, not on -ni alone."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "sources": [
+        {
+          "what": "Hopi time controversy (Wikipedia, fetched): Whorf argued Hopi has “no words, grammatical forms, construction or expressions that refer directly to what we call ‘time’”; Malotki’s Hopi Time (1983), about 600 pages, gives hundreds of examples of Hopi words and grammatical forms referring to temporal relations; Hopi counts days in ceremonial contexts (payistala, the third day of a ceremony); -ni marks future, no past or present marker, so a future/non-future system",
+          "url": "https://en.wikipedia.org/wiki/Hopi_time_controversy"
+        }
+      ],
+      "notes": "Area: social science (linguistics, linguistic relativity), Hopi. Whorf’s words are paraphrased, not quoted. Text 2 keeps to Malotki’s own analysis (future vs non-future); the later dispute over whether -ni is tense or mood (Comrie) is left out, so B’s clause on nontemporal uses is unsupported by Text 2 and its rebuttal contradicts it. Duplicate scan: Whorf, Malotki, Sapir, linguistic relativity, Hopi language/time: no hits; Hopi hits are potters, weavers, a basket maker and Kenneth Hale.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nIn writings from the 1930s, linguist Benjamin Lee Whorf proposed that the grammatical structure of a language shapes its speakers’ understanding of the world. His most influential example was Hopi, spoken in present-day northeastern Arizona. Observing that Hopi verbs are not marked for past and present as English verbs are, <u>Whorf concluded that Hopi has no words or grammatical forms referring directly to what English speakers call time</u>.\n\nText 2\n\nLinguist Ekkehart Malotki’s Hopi Time (1983), a book-length study, accepts that Hopi grammar does not distinguish past from present: its single tense marker, the suffix -ni, separates the future from everything else. Malotki nevertheless documents hundreds of Hopi words and grammatical constructions expressing temporal relations, including terms for counting the days of a ceremony, such as payistala, “the third day.”",
+      "word_count": 135,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "passage: \"a study of nearly 600 pages\" changed to \"a book-length study\" (the source gives 600 pages, the book itself runs longer)",
+          "hardened A: true first half (-ni marks only the future) with an unsupported second half, replacing a choice wrong on both halves"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). C now has a true rebuttal (-ni marks time) on a false concession and A a true concession (-ni marks only the future) on an unsupported rebuttal; the key needs the concede-then-deny structure. Subject is known to linguistics students but not from school, and background would not give the key."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w12b2_03",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "stem": "Based on the texts, how would DeSilva (Text 2) most likely respond to the conclusion presented in the underlined portion of Text 1?",
+      "options": [
+        "By contending that the conclusion relies on an adult benchmark that is too high and that J1’s brain was likely close to its final size",
+        "By agreeing that J1’s brain was still growing but questioning whether the dental evidence places the child’s age at death as late as 7.7 years",
+        "By noting that most of J1’s skeleton had matured at the pace expected for a modern human child, which suggests that its brain did so as well",
+        "By suggesting that the conclusion may hold for J1 but that a single skeleton cannot show how quickly Neanderthal brains developed in general"
+      ],
+      "answer_letter": "A",
+      "explanation": "Text 1 concludes that the child’s brain “probably had substantial growth remaining” because J1’s volume was “only 87.5 percent of their adult reference value.” DeSilva argues that this figure “depends on an overestimate of adult Neanderthal brain size,” and from a larger fossil sample he concluded that the child’s brain “was unlikely to have grown appreciably larger.” So he would say the adult benchmark is too high and the brain was probably close to full size.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (wrong concession, invented rebuttal)",
+          "why_wrong": "DeSilva does not agree that J1’s brain was still growing, and Text 2 never questions the age of 7.7 years; it disputes the adult brain size used for comparison."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The modern human pace of the skeleton is Text 1’s finding, and DeSilva’s case rests on a larger sample of Neanderthal fossils, not on the rest of J1’s skeleton."
+        },
+        "D": {
+          "recipe": "D9 generic limit (sample size)",
+          "why_wrong": "DeSilva does not grant that the conclusion holds for J1; he argues that J1’s own brain was unlikely to grow appreciably larger. Text 2 says nothing about generalizing from one skeleton."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "sources": [
+        {
+          "what": "Rosas et al. 2017, Science 357: 1282, The growth pattern of Neandertals, reconstructed from a juvenile skeleton from El Sidrón (Spain) (abstract): previous dental studies inferred accelerated growth; juvenile J1, age at death 7.7 years from dental histology; most elements within modern human range; endocranial features suggest brain growth not completed",
+          "url": "https://europepmc.org/article/MED/28935804"
+        },
+        {
+          "what": "DeSilva 2018, Science, Comment (abstract): Rosas et al. calculate J1 reached only 87.5% of adult brain size; based on an overestimation of Neandertal brain size; pairwise comparisons with a larger sample of Neandertal fossils make it unlikely J1’s brain would have grown appreciably larger",
+          "url": "https://europepmc.org/article/MED/29590012"
+        },
+        {
+          "what": "Rosas et al. 2018, Response to Comment (abstract): endocranial volume likely less than 90% of adult size",
+          "url": "https://europepmc.org/article/MED/29590013"
+        }
+      ],
+      "notes": "Area: natural science (paleoanthropology), Asturias, Spain. The team’s reply sentence keeps Text 2 at the dispute’s real state without changing what DeSilva argues; the stem asks about DeSilva only. Duplicate scan: El Sidr, Rosas, DeSilva, Neandert.{0,40}brain, endocranial: no item on this fossil; other Neanderthal items concern art, diet, Chatelperronian, Teixoneres.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nAnalyses of Neanderthal teeth had suggested that Neanderthals matured faster than modern humans. To evaluate that idea, Antonio Rosas and colleagues examined El Sidrón J1, a partial skeleton of a Neanderthal child from northern Spain whose age at death they estimated from dental tissue at 7.7 years. Most of the skeleton had developed as a modern human child’s would have, but J1’s endocranial volume, an indicator of brain size, was only 87.5 percent of their adult reference value, so <u>the child’s brain probably had substantial growth remaining</u>.\n\nText 2\n\nPaleoanthropologist Jeremy DeSilva contends that the 87.5 percent figure depends on an overestimate of adult Neanderthal brain size. Comparing J1 with a larger sample of Neanderthal fossils, he concluded that the child’s brain was unlikely to have grown appreciably larger. The original team responded that J1’s brain was probably still below 90 percent of adult size.",
+      "word_count": 147,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "C lengthened slightly so the key is not tied for longest option"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). Each wrong option uses a Text 1 fact (7.7 years, modern skeletal pace, one skeleton); the key restates the benchmark objection in new words and adds its consequence."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w12b2_04",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the situation described in Text 1?",
+      "options": [
+        "By pointing out that signed vases are more useful to historians than unsigned ones because signatures reveal how Athenian workshops were organized",
+        "By arguing that the subject and overall design of a vase identify its painter more reliably than a signature does",
+        "By suggesting that an artist’s unconscious habits can connect unsigned works to a single painter even when that painter’s name is lost",
+        "By recommending that historians rely mainly on signed vases, since attributions of unsigned ones depend on a method devised for another art"
+      ],
+      "answer_letter": "C",
+      "explanation": "Text 1 says that, faced with unsigned pottery, historians have “no obvious means of determining where one painter’s production ends and another’s begins.” Text 2 describes Beazley adapting Morelli’s attention to “trifling details, such as the folds of an ear, that an artist renders out of habit,” which let him distinguish “the work of individual hands” and name anonymous artists such as the Berlin Painter. So the author of Text 2 would answer that such habits can link unsigned works to one painter even without a name.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says signatures reveal how workshops were organized, and Text 2’s point is that unsigned vases can be attributed, not that signed ones are more useful."
+        },
+        "B": {
+          "recipe": "D2 reversal of the method",
+          "why_wrong": "Morelli’s method, as Text 2 describes it, looks past a work’s subject and design to “trifling details” drawn out of habit, so subject and overall design are not what Beazley relied on."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 does say the method came from the study of Italian pictures, but it presents Beazley’s use of it as a way to attribute unsigned vases, not as a reason to set them aside."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7"
+      ],
+      "sources": [
+        {
+          "what": "John Beazley (Wikipedia, fetched): adapted the method of Giovanni Morelli to attribute the hands of specific artists even where no signed piece offered a name, e.g. the Berlin Painter, whose production he first distinguished; Oxford professor",
+          "url": "https://en.wikipedia.org/wiki/John_Beazley"
+        },
+        {
+          "what": "Giovanni Morelli (Wikipedia, fetched): attribution by trifling details such as the folds of an ear, habitual shorthand; the Morellian technique was extended to Attic vase-painters by J. D. Beazley",
+          "url": "https://en.wikipedia.org/wiki/Giovanni_Morelli"
+        },
+        {
+          "what": "Berlin Painter (Wikipedia, fetched): named by Beazley in 1911 after a lidded amphora in the Antikensammlung Berlin; no painter signatures on any of his attributed works",
+          "url": "https://en.wikipedia.org/wiki/Berlin_Painter"
+        }
+      ],
+      "notes": "Area: arts (art history, Greek vase painting). Text 1 is the author’s problem statement; its claim that some of the most skilled painters never signed rests on the Berlin Painter (400+ attributed works, none signed). The stem says situation, not problem, so the label does not announce a solution key. Duplicate scan: Beazley, Morelli, vase painter, Berlin Painter, red-figure, Attic vase: no attribution item; the Great Isaiah Scroll handwriting item is a different object and method (AI, two scribes).",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nMany of the painted vases surviving from ancient Athens bear no signature, and some of the most accomplished painters apparently never signed their work at all. For historians trying to reconstruct the careers of individual artists and the workshops in which they trained, this absence is a serious obstacle: confronted with a mass of unsigned pottery, they have no obvious means of determining where one painter’s production ends and another’s begins.\n\nText 2\n\nEarly in the twentieth century, Oxford scholar John Beazley adapted the approach of art critic Giovanni Morelli, who had attributed Italian paintings by studying trifling details, such as the folds of an ear, that an artist renders out of habit. Applying this technique to Athenian vases, Beazley distinguished the work of individual hands and assigned anonymous artists conventional names, among them the Berlin Painter, identified in 1911 and named for an amphora in Berlin.",
+      "word_count": 149,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). Text 1 states the problem only as a situation; B offers a rival method (subject and design) that the Morellian trifling-details logic rules out, and the key paraphrases trifling habitual details as unconscious habits."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.hard.w12b2_05",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "stem": "Based on the texts, how would Kasfir (Text 2) most likely respond to the approach described in Text 1?",
+      "options": [
+        "By challenging the idea that the peoples whose names label the objects were ever as separate and unchanging as the approach requires",
+        "By agreeing that each people had a single style of its own but objecting that catalogues have often assigned objects to the wrong people",
+        "By recommending that carvings that fit no group’s style be removed from catalogues until the carvers who made them can be identified",
+        "By arguing that masks moved between neighboring peoples more often than other sculpture did and so should be classified separately"
+      ],
+      "answer_letter": "A",
+      "explanation": "Text 1 describes catalogues that credit each ethnic group with “a single, recognizable style.” Kasfir questions the assumption behind this, “that ethnic units are as fixed as style labels imply,” pointing to evidence of “considerable contact among peoples before colonial rule” and calling the classification “convenient but unrealistic.” She also says it “freezes each artistic tradition at a single moment.” So she would challenge the idea that the labeled peoples were separate and unchanging.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (concedes the very premise she rejects)",
+          "why_wrong": "Kasfir does not grant that each people had a single style; she calls classification by tribal style “unrealistic.” Text 2 never complains about objects assigned to the wrong group."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 makes no recommendation about removing carvings from catalogues, and its argument would, if anything, make the unclassifiable carvings less of an exception."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions masking associations spread across broad areas only as evidence of contact between peoples; it does not compare how often masks and other sculpture moved or propose a separate classification."
+        }
+      },
+      "models": [
+        "3.14",
+        "1.7"
+      ],
+      "sources": [
+        {
+          "what": "Kasfir 1984, One Tribe, One Style? Paradigms in the Historiography of African Art, History in Africa 11 (Cambridge Core page, fetched): tribal style combined with culture areas into a convenient, if unreal, system of style classification; Southall’s Illusion of Tribe questions whether ethnic units are as fixed as style labels assume; early colonial reports of cults and mask associations spanning broad areas suggest considerable precolonial contact; the ethnographic present normalizes an art tradition to a single eve-of-contact picture",
+          "url": "https://www.cambridge.org/core/product/identifier/S0361541300008160/type/journal_article"
+        }
+      ],
+      "notes": "Area: arts (African art history, historiography). Text 1 is an unattributed description of the catalogue practice Kasfir critiques; Dan, Baule and Idoma are standard catalogue labels (Idoma masquerades appear in her essay). Text 2 keeps to the points on the fetched page and paraphrases her “convenient, if unreal” without quoting. Duplicate scan: Kasfir, one tribe, tribal style, ethnic style, ethnographic present, Bravmann: no hits; Idoma, Baule and Dan hits read, none on classification.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nThroughout most of the twentieth century, museum catalogues classified African sculpture by ethnic group. A mask was labeled Dan, Baule, or Idoma, and each group was credited with a single, recognizable style. Under this approach, the scholar’s main task was to match an object with the people whose style it showed, while a carving conforming to no group’s style was dismissed as an exception.\n\nText 2\n\nIn a 1984 essay, art historian Sidney Littlefield Kasfir questioned the assumption underlying this practice: that ethnic units are as fixed as style labels imply. Early colonial reports of cults and masking associations spread over broad areas of eastern Nigeria, she observed, suggest considerable contact among peoples before colonial rule. Classification by tribal style is, in her view, convenient but unrealistic, and it freezes each artistic tradition at a single moment, as though it had never changed.",
+      "word_count": 141,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "passage: narrowed the colonial-reports evidence to eastern Nigeria and \"indicate\" to \"suggest\", as Kasfir's note 32 says (she adds that travel was also restricted)",
+          "explanation and B why_wrong misquoted \"unreal\"; now quote the passage word \"unrealistic\""
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). B concedes the very premise she rejects; D twists the masking-association evidence into a classification proposal; the key turns her two points (contact, frozen tradition) into one general challenge."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_alt_explanation.hard.w12b2_06",
+      "template": "S1_alt_explanation",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "stem": "Based on the texts, how would Hergarten, Wulf, and Kenkmann (Text 2) most likely respond to the conclusion in the underlined portion of Text 1?",
+      "options": [
+        "That conclusion is likely correct about Earth, but the lunar record suggests that erosion removes craters on the Moon faster than the team assumed.",
+        "That conclusion overlooks evidence that impacts were actually more frequent from 300 to 650 million years ago than they have been since.",
+        "That conclusion may be sound, but it rests on lunar craters too small to reveal how often large asteroids struck Earth during that period.",
+        "That conclusion may not be justified, since the pattern behind it could have arisen even if the rate of impacts had never changed."
+      ],
+      "answer_letter": "D",
+      "explanation": "Text 1’s team concludes that Earth’s shortage of older craters “reflects fewer impacts, not erosion.” Hergarten, Wulf, and Kenkmann argue that on Earth “the apparent increase in impacts can be explained by erosion after all” and that the lunar increase “may be an artifact” of how crater ages were calibrated, so that “neither record necessarily indicates that impacts became more frequent.” They would therefore say the pattern could exist without any change in the impact rate.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (wrong concession, misplaced mechanism)",
+          "why_wrong": "Text 2 rejects the conclusion about Earth, where it says erosion explains the pattern; its doubt about the Moon concerns how crater ages were calibrated, not erosion."
+        },
+        "B": {
+          "recipe": "D2 wrong side (reversal)",
+          "why_wrong": "Text 2 does not claim impacts were more frequent in the earlier interval; it argues that the records need not show any change in the impact rate."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says the team dated “large lunar craters,” and Text 2 objects to the calibration of lunar ages, not to the size of the craters studied."
+        }
+      },
+      "models": [
+        "3.12"
+      ],
+      "sources": [
+        {
+          "what": "Mazrouei, Ghent, Bottke, Parker, Gernon 2019, Science 363: 253, Earth and Moon impact flux increased at the end of the Paleozoic (abstract): terrestrial record commonly assumed biased by erosion; same projectile population strikes Earth and Moon; lunar craters >10 km and <1 billion years dated; impact rate increased by a factor of 2.6 about 290 million years ago; deficit of large terrestrial craters 300 to 650 million years ago from lower impact flux, not preservation bias",
+          "url": "https://europepmc.org/article/MED/30655437"
+        },
+        {
+          "what": "Hergarten, Wulf, Kenkmann 2019, Science, Comment (abstract): the apparent increase on Earth can be explained by erosion; on the Moon it may be an artifact of the calibration method",
+          "url": "https://europepmc.org/article/MED/31320510"
+        }
+      ],
+      "notes": "Area: natural science (planetary geology). Alternative-explanation build of 3.12: the pattern might be explained without the target’s interpretation; It/That statement shell as in 3.12 and 3.5. Text 2’s last sentence restates the comment’s two points together. Duplicate scan: Mazrouei, Hergarten, impact flux/rate, crater age/record: hits are a small-crater table, Venus resurfacing and the Giordano Bruno crater; none on the impact-rate change.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nGeologists have commonly assumed that Earth’s impact crater record is biased because erosion eliminates older craters. Sara Mazrouei and colleagues tested that assumption against the Moon, which is struck by the same population of asteroids, by dating large lunar craters younger than one billion years. By their estimate, impacts grew 2.6 times as frequent about 290 million years ago, and because Earth’s craters show a similar pattern, they concluded that <u>Earth’s scarcity of craters from 300 to 650 million years ago reflects fewer impacts, not erosion</u>.\n\nText 2\n\nStefan Hergarten, Gerwin Wulf, and Thomas Kenkmann reexamined both crater records. On Earth, they argue, the apparent increase in impacts can be explained by erosion after all, while the lunar increase may be an artifact of the method used to calibrate the ages of the Moon’s craters. Consequently, neither record necessarily indicates that impacts became more frequent.",
+      "word_count": 147,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). A and C each concede part and add a plausible lunar objection; the key needs the step from \"explained by erosion\" and \"artifact of calibration\" to \"the pattern could arise with no change in rate\"."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_joint_inference.hard.w12b2_07",
+      "template": "S2_joint_inference",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "stem": "Based on the texts, if Toelstede and colleagues (Text 1) and Ohsu and colleagues (Text 2) were aware of the findings of both experiments, they would most likely agree with which statement?",
+      "options": [
+        "The alpha-glutamyl dipeptides in the Gouda probably activate the calcium-sensing receptor more weakly than salt does.",
+        "The fuller taste of the 44-week Gouda likely depends at least in part on compounds that act on the calcium-sensing receptor.",
+        "The Gouda ripened for 4 weeks contained no gamma-glutamyl dipeptides, which is why tasters found it lacking in kokumi.",
+        "The dipeptides in matured Gouda give it a distinctive flavor of their own that tasters can detect even when no other tastes are present."
+      ],
+      "answer_letter": "B",
+      "explanation": "Text 1 traces the kokumi of the 44-week Gouda to “several gamma-glutamyl dipeptides.” Text 2 shows that “numerous gamma-glutamyl peptides activate the calcium-sensing receptor (CaSR)” and that blocking CaSR “significantly suppressed the kokumi sensation.” Put together, the findings suggest that the older cheese’s fuller taste likely depends, at least partly, on its peptides acting on CaSR, a conclusion neither text states on its own.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says the alpha-glutamyl dipeptides had no kokumi effect, but neither text compares them with salt or says how strongly, if at all, they act on CaSR."
+        },
+        "C": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 1 says only that tasters found the older cheese far richer in kokumi; it never says the young cheese had none of these dipeptides."
+        },
+        "D": {
+          "recipe": "D4 contradicted by one text",
+          "why_wrong": "Text 2 says kokumi substances are “tasteless on their own” and work by enhancing other tastes, so Ohsu and colleagues would reject this."
+        }
+      },
+      "models": [
+        "3.4"
+      ],
+      "sources": [
+        {
+          "what": "Toelstede, Dunkel, Hofmann 2009, J Agric Food Chem 57: 1440, A series of kokumi peptides impart the long-lasting mouthfulness of matured Gouda cheese (abstract): 44-week Gouda much more pronounced mouthfulness and long-lasting taste than 4-week Gouda; gamma-L-glutamyl dipeptides identified as key kokumi molecules, alpha-glutamyl peptides not active",
+          "url": "https://europepmc.org/article/MED/19170504"
+        },
+        {
+          "what": "Ohsu et al. 2010, J Biol Chem 285: 1016, Involvement of the calcium-sensing receptor in human taste perception (abstract): CaSR agonists enhance sweet, salty, umami tastes though tasteless themselves (kokumi); CaSR a close relative of T1R1-T1R3; many gamma-glutamyl peptides are CaSR agonists and elicit kokumi; CaSR antagonist NPS-2143 significantly suppresses kokumi",
+          "url": "https://europepmc.org/article/MED/19892707"
+        }
+      ],
+      "notes": "Area: natural science (food chemistry, taste). Joint-inference build of 3.4: the 2009 study predates the receptor finding, so the inference (Gouda’s gamma-glutamyl dipeptides likely act through CaSR) is stated in neither text; the key hedges (likely, at least in part) because Text 2 says many, not all, gamma-glutamyl peptides are CaSR agonists. Names from Crossref. Duplicate scan: kokumi, Gouda, calcium-sensing, glutamyl: no hits; umami hits are bird sweet-taste receptor items.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nMatured cheeses are prized for kokumi, a Japanese term for a fullness and lingering complexity of taste. In 2009, food chemists Simone Toelstede, Andreas Dunkel, and Thomas Hofmann found that tasters perceived a Gouda matured for 44 weeks as considerably richer in this quality than one ripened for 4 weeks, describing the older cheese’s taste as mouth-filling and long-lasting. Separating compounds from the older cheese, the researchers attributed the effect to several gamma-glutamyl dipeptides; closely related alpha-glutamyl dipeptides proved inactive.\n\nText 2\n\nSubstances producing kokumi are tasteless on their own, yet they intensify sweet, salty, and umami tastes. In 2010, Takeaki Ohsu and colleagues demonstrated that numerous gamma-glutamyl peptides activate the calcium-sensing receptor (CaSR), a protein closely related to the receptors for sweet and umami tastes, and that these peptides elicit kokumi in human tasters. Other CaSR activators, including calcium ions, produced the same effect, and a compound that blocks CaSR significantly suppressed the kokumi sensation.",
+      "word_count": 158,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). Joint inference in two steps (Gouda gamma-glutamyl dipeptides + gamma-glutamyl peptides act on CaSR); A, C and D each stretch one text (alpha peptides, 4-week cheese, own taste) and D is contradicted only by a Text 2 general statement."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S4_relate.hard.w12b2_08",
+      "template": "S4_relate",
+      "subtype": "Relationship",
+      "tier": "hard",
+      "band_target": 6,
+      "stem": "Which choice best describes how Text 1 and Text 2 relate to each other?",
+      "options": [
+        "Text 1 presents a study of nest predation along with a rival team’s alternative account of its results, whereas Text 2 offers evidence that favors that alternative.",
+        "Text 1 argues that climate change has altered nest predation in the Arctic, whereas Text 2 attributes the same change in predation to a different environmental cause.",
+        "Text 1 reports a study’s finding of a widespread change in nest predation and an explanation for it, whereas Text 2 questions whether the data show that change.",
+        "Text 1 describes a method for estimating rates of nest predation, whereas Text 2 explains why that method works better for some regions than for others."
+      ],
+      "answer_letter": "C",
+      "explanation": "Text 1 reports Kubelka and colleagues’ finding that nest predation “had increased globally” and reversed its old pattern in the Arctic, and it gives their explanation: “climate-induced changes in predator-prey relationships.” Text 2 does not offer another cause; it argues that the analysis was “confounded by study site” and that the key Arctic effect was “weak, uncertain, and statistically nonsignificant.” So Text 2 questions whether the data show the reported change at all.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 misassigned function",
+          "why_wrong": "Text 1 gives only Kubelka and colleagues’ own explanation, not a rival team’s account, and Text 2 questions the data rather than favoring another explanation."
+        },
+        "B": {
+          "recipe": "D3 misassigned function (rival cause)",
+          "why_wrong": "Text 2 proposes no environmental cause; it doubts that a change in Arctic predation has been shown."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text describes a method for estimating predation rates, and Text 2 does not compare how well a method works in different regions."
+        }
+      },
+      "models": [
+        "3.11"
+      ],
+      "sources": [
+        {
+          "what": "Kubelka et al. 2018, Science 362: 680, Global pattern of nest predation is disrupted by climate change in shorebirds (abstract): 38,191 nests from 237 populations; worldwide increase in nest predation over 70 years; historical latitudinal gradient (highest in tropics) reversed in the Northern Hemisphere, most notably the Arctic; consistent with climate-induced shifts in predator-prey relationships",
+          "url": "https://europepmc.org/article/MED/30409881"
+        },
+        {
+          "what": "Bulla et al. 2019, Science, Comment (abstract): methodological problems; no solid statistical support for the claims",
+          "url": "https://europepmc.org/article/MED/31196986"
+        },
+        {
+          "what": "Bulla, Valcu, Kempenaers 2021 bioRxiv, Still no evidence for disruption of global patterns of nest predation in shorebirds (summary): findings confounded by study site, pseudo-replication; Arctic-by-time interaction weak, uncertain and statistically non-significant; general increase at best a weak and uncertain trend",
+          "url": "https://doi.org/10.1101/2021.02.17.431576"
+        },
+        {
+          "what": "Sládeček et al. 2021 preprint (abstract): predation is the most common cause of nest failure in birds",
+          "url": "https://doi.org/10.22541/au.162218472.26998411/v1"
+        }
+      ],
+      "notes": "Area: natural science (ornithology, ecology). S4 function options as in 3.11, but here Text 2 doubts the finding itself rather than the explanation, so the close wrong options (A, B) give Text 2 a rival explanation it never offers. Kubelka’s team replied and stood by its results; Text 2 reports only Bulla’s side, as the stem requires no verdict. Duplicate scan: shorebird, nest predation, Kubelka, Bulla: shorebird hits are wrybill, phalaropes, moss diaspores, rats, sandpipers; nest-predation hits are quail-egg experiments and weaver egg tossing.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nPredation is the most common cause of nest failure in birds. Compiling records of 38,191 shorebird nests from 237 populations, Vojtěch Kubelka and colleagues reported in 2018 that nest predation had increased globally over the preceding 70 years. Predation rates had historically been highest in the tropics, but in the Northern Hemisphere this latitudinal pattern had reversed, most strongly in the Arctic, a shift the researchers attributed to climate-induced changes in predator-prey relationships.\n\nText 2\n\nMartin Bulla and colleagues scrutinized the analysis and concluded that its central claims lack statistical support. The findings, they argue, are confounded by study site: repeated observations from identical locations were treated as independent, which exaggerated the apparent certainty of the results. The decisive test, whether predation changed differently in the Arctic than elsewhere, produced a weak, uncertain, and statistically nonsignificant effect.",
+      "word_count": 139,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). A and B give Text 2 a rival explanation it never offers, close to the model 3.11 pattern; the key requires seeing that Text 2 doubts the finding itself, not its cause."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w12b2_09",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "Scholars in India had worked with the sequence centuries before Liber Abaci was written.",
+        "Leonardo of Pisa probably learned about the sequence by reading Gopala’s writings on poetry.",
+        "The sequence was first identified by Édouard Lucas, who later named it after Leonardo of Pisa.",
+        "The patterns counted by Virahanka do not match the sequence that Leonardo of Pisa used."
+      ],
+      "answer_letter": "A",
+      "explanation": "Text 1 says Fibonacci “is frequently credited as the first person to identify the sequence,” which he used in 1202. Text 2 reports that “Around 700 CE” Virahanka counted syllable patterns whose answers “form the series 1, 2, 3, 5, 8,” and that Gopala and Hemachandra wrote about it around 1135 and 1150. So the author of Text 2 would say that scholars in India knew the sequence long before 1202.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says how Leonardo of Pisa learned of the sequence or that he read Gopala."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says Lucas gave the sequence its name in the 1800s, not that he identified it first; Text 2 shows it was known centuries earlier."
+        },
+        "D": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Virahanka’s counts are 1, 2, 3, 5, 8, the same series of sums described in Text 1, so the author of Text 2 would not deny the match."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10"
+      ],
+      "sources": [
+        {
+          "what": "Fibonacci sequence (Wikipedia, fetched), History: Pingala on long and short syllables; Virahanka (c. 700 AD) gave the clearest early exposition, his work surviving in a quotation by Gopala (c. 1135); Hemachandra (c. 1150) stated that the sum of the last and the one before the last gives the next; patterns of long (2-unit) and short (1-unit) syllables of total duration m number F(m+1); Liber Abaci (1202) rabbit population; name first used by Édouard Lucas; Fibonacci introduced the sequence to Western European mathematics",
+          "url": "https://en.wikipedia.org/wiki/Fibonacci_sequence"
+        }
+      ],
+      "notes": "Area: history (history of mathematics, Indian prosody). Counterexample to a first claim, statement shell as in 2.4. Hemachandra wrote on Prakrit as well as Sanskrit metres; the passage says Sanskrit poets only for the syllable system and keeps Hemachandra’s language unstated. Duplicate scan: Fibonacci, Virahanka, Hemachandra, Pingala, Liber Abaci: a live Boundaries item uses Pingala’s binary enumeration of metres and a sunflower Fibonacci-parastichy item; neither concerns who first described the sequence.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nIn the sequence 1, 1, 2, 3, 5, 8, 13, and so on, every term is obtained by adding the two terms before it. The sequence is named for Leonardo of Pisa, the mathematician known as Fibonacci, who employed it in his 1202 treatise Liber Abaci to solve a puzzle about the multiplication of breeding rabbits. The mathematician Édouard Lucas attached Fibonacci’s name to it in the 1800s, and <u>Fibonacci is frequently credited as the first person to identify the sequence</u>.\n\nText 2\n\nSanskrit poetry distinguished two kinds of syllables, short and long, a long syllable lasting twice as long as a short one. Around 700 CE, the Indian scholar Virahanka calculated how many arrangements of such syllables can fill a line of a given total duration; the answers form the series 1, 2, 3, 5, 8, and so on. Virahanka’s writings survive through a quotation by Gopala around 1135, and Hemachandra formulated the adding rule around 1150.",
+      "word_count": 159,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Text 2 never said India, though key A did; added \"Indian scholar Virahanka\"",
+          "key A shortened so it is not the longest option"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w12b2_10",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "stem": "Based on the texts, how would Taylor (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that bag bans have raised the total amount of plastic that households use",
+        "By noting that bans on carryout bags are effective only when they are adopted statewide",
+        "By suggesting that paper bags, rather than trash bags, replaced most of the bags shoppers reused",
+        "By pointing out that new purchases of other plastic bags offset part of the reduction the bans achieved"
+      ],
+      "answer_letter": "D",
+      "explanation": "Text 1’s supporters treat the 40 million pounds of removed carryout bags as proof that bans reduce household plastic. Taylor found that residents began buying trash bags instead, adding “about 12 million pounds of plastic annually, roughly 30 percent of the plastic the bans had eliminated.” So she would point out that the reduction was real but smaller than the carryout-bag figure suggests.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Taylor’s trash bags offset about 30 percent of the plastic removed, not more than all of it, so total plastic still fell."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 1 mentions the statewide ban only as a later event; Text 2 says nothing about statewide bans working better than local ones."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on (substitute swapped)",
+          "why_wrong": "Text 2 discusses only trash bags as the replacement; paper bags are never mentioned."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9"
+      ],
+      "sources": [
+        {
+          "what": "Rebecca Taylor, The Conversation 2019, Plastic bag bans can backfire if consumers just use other plastics instead (fetched), on her study Bag leakage, J Environ Econ Manage 2019 (doi 10.1016/j.jeem.2019.01.001): 139 California cities and counties adopted bans 2007-2015, statewide ban November 2016; carryout bag use fell by 40 million pounds a year; trash bag sales rose by 12 million pounds a year, about 30 percent of the plastic eliminated; small (4-gallon) bags up 120 percent, medium (8-gallon) 64 percent; 12 to 22 percent of carryout bags had been reused as trash bags",
+          "url": "https://theconversation.com/plastic-bag-bans-can-backfire-if-consumers-just-use-other-plastics-instead-110571"
+        }
+      ],
+      "notes": "Area: social science (environmental economics), California. Limit-degree build (2.8): the bans work, but less than the carryout figure implies. Text 2 says many shoppers reused bags; Taylor estimates 12 to 22 percent of carryout bags were reused as trash bags, so many is kept vague. Duplicate scan: carryout, bag ban, plastic bag, trash bag, Taylor: plastic bag hits are a bee nest-material item and an art item; no bag-policy item.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nBetween 2007 and 2015, 139 California cities and counties prohibited thin plastic carryout bags at retail checkouts, and a statewide prohibition followed in 2016. Collectively, the local ordinances eliminated approximately 40 million pounds of plastic carryout bags annually. <u>To supporters, such figures demonstrate that bag bans are a simple and effective strategy for reducing the plastic that households discard.</u>\n\nText 2\n\nEconomist Rebecca Taylor found that many consumers had previously reused carryout bags as wastebasket liners. Once the free bags disappeared, residents of jurisdictions with bans began purchasing trash bags instead: sales of small 4-gallon bags increased by 120 percent and sales of medium 8-gallon bags by 64 percent. These additional trash bags represented about 12 million pounds of plastic annually, roughly 30 percent of the plastic the bans had eliminated.",
+      "word_count": 133,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "C trimmed slightly (balance of key-longest rate)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w12b2_11",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "stem": "Based on the texts, how would Allgeier and Cline (Text 2) most likely respond to the conclusion presented in the underlined sentence in Text 1?",
+      "options": [
+        "By arguing that cryptobenthic fishes matter to reefs mainly as prey for larger fishes rather than as a source of fish production",
+        "By suggesting that these fishes probably play a far smaller part in reef fish production than the team estimated",
+        "By pointing out that the team collected its field data on too few reefs to support a conclusion about coral reefs in general",
+        "By noting that the puzzle of how reefs support so many fish was already solved by studies of nutrients from the open ocean"
+      ],
+      "answer_letter": "B",
+      "explanation": "Text 1’s team estimated that cryptobenthic fishes supply “about a fifth of reef fish production” and called them a possible “cornerstone” of reef function. Rerunning the same model, Allgeier and Cline found that these fishes “account for less than 4 percent of reef fish production,” which “calls into doubt how substantially these species contribute.” So they would say the fishes probably matter far less than the team estimated, though they do not say the fishes contribute nothing.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 mentions the fish biomass eaten on reefs, but Allgeier and Cline do not argue that the fishes matter mainly as prey; they lower the estimate of the fishes’ contribution."
+        },
+        "C": {
+          "recipe": "D6 right verdict, wrong reason",
+          "why_wrong": "Allgeier and Cline used “identical data” and blame “the simulation’s design,” not the number of reefs sampled."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says the puzzle has been solved, and Text 2 says nothing about nutrients from the open ocean."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9"
+      ],
+      "sources": [
+        {
+          "what": "Brandl et al. 2019, Science 364: 1189, Demographic dynamics of the smallest marine vertebrates fuel coral reef ecosystem functioning (abstract): how reefs survive as oases in low-productivity oceans has puzzled scientists; meta-analysis, field data and population modeling; cryptobenthic reef fishes, rapid growth and extreme mortality, almost 60% of consumed reef fish biomass; may be a cornerstone of ecosystem functioning",
+          "url": "https://europepmc.org/article/MED/31123105"
+        },
+        {
+          "what": "Allgeier, Cline 2019, Science, Comment (abstract): Brandl et al. report about 60% of consumed fish biomass and about 20% of production; results are artifacts of their simulation; using their data and model, cryptobenthic species contribute less than 4% to fish production, calling into question their contribution to reef productivity",
+          "url": "https://europepmc.org/article/MED/31857452"
+        }
+      ],
+      "notes": "Area: natural science (reef ecology). Limit-degree build: Text 2 shrinks the contribution (under 4 percent) rather than denying it. Brandl’s team replied (contributions to consumed biomass remain 20 to 70 percent); Text 2 reports only the comment. Names from Crossref. Duplicate scan: cryptobenthic, Brandl, Allgeier, goby/gobies, reef productivity: no cryptobenthic item; goby hits concern other questions.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nHow coral reefs sustain such abundant fish populations in nutrient-poor oceans has long puzzled scientists. Simon Brandl and colleagues investigated cryptobenthic fishes, diminutive bottom-dwelling species that conceal themselves among corals and are easily overlooked. Integrating field data with a population model, the researchers estimated that these fishes, which grow rapidly and suffer extreme mortality, generate about a fifth of reef fish production and almost 60 percent of the fish biomass consumed on reefs. <u>The small fishes, they concluded, may constitute a cornerstone of reef ecosystem functioning.</u>\n\nText 2\n\nEcologists Jacob Allgeier and Timothy Cline reran the team’s model using identical data. The high estimates, they argue, are artifacts of the simulation’s design. In their analysis, cryptobenthic fishes account for less than 4 percent of reef fish production, which calls into doubt how substantially these species contribute to the productivity of coral reefs.",
+      "word_count": 144,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w12b2_12",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "stem": "Based on the texts, what would the author of Text 1 most likely say about the findings described in Text 2?",
+      "options": [
+        "They show that the benefits of species richness seen in grasslands fade once trees have had several years to grow.",
+        "They suggest that commercially grown trees store more carbon than mixed plots do because those trees grow unusually fast.",
+        "They provide the kind of large-scale evidence needed to show that a pattern established in grasslands applies to forests.",
+        "They are hard to interpret, because the plots contained far more trees than a test of forest diversity would require."
+      ],
+      "answer_letter": "C",
+      "explanation": "Text 1 says grassland experiments show that “species loss diminishes ecosystem functioning,” but that testing this in forests would require “planting enormous numbers of trees across extensive areas and waiting years.” Text 2 describes just such a test: more than 150,000 trees, eight years, and 16-species plots storing “more than twice as much carbon as the average single-species plot.” So the author of Text 1 would see these findings as extending the grassland pattern to forests.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "After eight years the most diverse plots stored more than twice as much carbon as the average single-species plot, so the benefit did not fade."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the 16-species plots stored about as much carbon as single-species plots of two commercially grown trees, not less, and gives no reason about growth rates."
+        },
+        "D": {
+          "recipe": "D6 inverted reason",
+          "why_wrong": "Text 1 says a convincing forest test would require many trees over large areas, so the size of the experiment is what the author would welcome."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6"
+      ],
+      "sources": [
+        {
+          "what": "Huang et al. 2018, Science 362: 80, Impacts of species richness on productivity in a large-scale subtropical forest experiment (abstract): grassland biodiversity experiments show species loss reduces ecosystem functioning; testing forests, the main contributors to terrestrial primary productivity, requires large-scale experiments; more than 150,000 trees in plots of 1 to 16 species; after 8 years 16-species mixtures had over twice the carbon of average monocultures and similar amounts as two commercial monocultures; results encourage multispecies afforestation to restore biodiversity and mitigate climate change",
+          "url": "https://europepmc.org/article/MED/30287660"
+        }
+      ],
+      "notes": "Area: natural science (forest ecology, biodiversity experiments), Jiangxi, China (province not named). Case-fits-frame with Text 1 speaking (2.2 It shell): Text 1 states the grassland result and the missing forest test; Text 2 is the test. B keeps the true detail (two commercial plantations) but twists matched into exceeded. Duplicate scan: BEF-China, monoculture, species richness and productivity, tree diversity: monoculture hits are rice, maize and coffee agroforestry tables; a grassland drought-resistance item has a different premise.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nFor decades, ecologists have sown grassland plots with varying numbers of plant species and measured each plot’s productivity. These experiments have consistently demonstrated that species loss diminishes ecosystem functioning. Whether this relationship also holds for forests, which account for most terrestrial plant growth, has been considerably harder to establish, since a convincing test would require planting enormous numbers of trees across extensive areas and waiting years for them to mature.\n\nText 2\n\nIn subtropical China, Yuanyuan Huang and colleagues set out over 150,000 trees in plots, each holding between 1 and 16 species. After eight years, the 16-species plots had accumulated more than twice as much carbon as the average single-species plot and about as much as single-species plots of two commercially grown trees. The researchers argue that their results support multispecies planting to restore forests and mitigate climate change.",
+      "word_count": 139,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "passage misread the abstract (\"roughly equivalent to two plantations\"); now \"about as much as single-species plots of two commercially grown trees\", as Huang et al. state; B and its why_wrong follow",
+          "D trimmed slightly (balance of key-longest rate)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w12b2_13",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "stem": "Based on the texts, the early critics discussed in Text 1 and Caldwell (Text 2) would most likely agree with which statement?",
+      "options": [
+        "Dom Casmurro can be fruitfully read alongside Shakespeare’s Othello.",
+        "Capitu was unfaithful to Bento with his closest friend, Escobar.",
+        "Bento’s account of his own marriage cannot be fully trusted.",
+        "Dom Casmurro was more widely read in Brazil than Othello was."
+      ],
+      "answer_letter": "A",
+      "explanation": "The early critics took Bento at his word, but one called the book “our Othello.” Caldwell rejected their reading, yet her own book is titled The Brazilian Othello of Machado de Assis, and she calls Bento the “Iago of himself.” Though they disagree about Capitu’s guilt, both read the novel alongside Shakespeare’s Othello.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one side only (Text 1’s critics)",
+          "why_wrong": "The early critics treated the affair “as an established fact of the narrative,” but Caldwell argued that Capitu “never betrayed her husband.”"
+        },
+        "C": {
+          "recipe": "D4 one side only (Text 2)",
+          "why_wrong": "Caldwell distrusts Bento, but the early critics “largely accepted Bento’s account.”"
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text compares how widely the two works were read in Brazil."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3"
+      ],
+      "sources": [
+        {
+          "what": "Dom Casmurro (Wikipedia, fetched): 1899 novel by Machado de Assis; narrator Bento Santiago, lawyer in Rio de Janeiro, suspects his wife Capitu and his friend Escobar; critics of the time largely accepted the narrator’s version, Medeiros e Albuquerque called it “our Othello,” Graça Aranha wrote as if the affair were established; Helen Caldwell’s The Brazilian Othello of Machado de Assis (1960) argued Capitu did not betray Bentinho and read the narrator as unreliable and self-deceiving, the “Iago of himself”; Othello the main intertext",
+          "url": "https://en.wikipedia.org/wiki/Dom_Casmurro"
+        }
+      ],
+      "notes": "Area: literature (literary criticism, Brazilian novel). Shared premise beneath the dispute over Capitu’s guilt: both sides read the novel through Othello (the early critic’s phrase, Caldwell’s title and her Iago comparison). The last sentence of Text 2 is a general statement of the book’s influence, kept modest. Duplicate scan: Casmurro, Capitu, Machado de Assis, Caldwell, Othello: Machado items are Bras Cubas (withdrawn, round 1) and The Attendant’s Confession; a round-1 Boundaries list names Dom Casmurro among his novels but has no premise about it.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nMachado de Assis’s 1899 novel Dom Casmurro is narrated by Bento Santiago, a Rio de Janeiro lawyer who reflects on his marriage to Capitu and his conviction that she betrayed him with his closest friend, Escobar. For decades, critics largely accepted Bento’s account. One early reviewer described the book as “our Othello,” and others discussed the affair as an established fact of the narrative.\n\nText 2\n\nIn The Brazilian Othello of Machado de Assis (1960), Helen Caldwell argued that Capitu never betrayed her husband and that the novel’s genuine subject is its narrator’s jealousy. Bento, she wrote, is the “Iago of himself”: like the manipulative character in Shakespeare’s tragedy who poisons Othello’s trust in his wife, Bento cultivates his own suspicions until he can no longer perceive Capitu clearly. Caldwell’s interpretation has since been widely debated.",
+      "word_count": 138,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "lengthened B and C so the key is only modestly the longest option (it was 22 percent longer than the others)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w12b2_14",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "stem": "Based on the texts, Hershkovitz’s team (Text 1) and Marom and Rak (Text 2) would most likely agree with which statement?",
+      "options": [
+        "The Nesher Ramla fossils come from a population that was ancestral to the Neanderthals.",
+        "The lower jaw from Nesher Ramla lacks the features that typically identify a Neanderthal.",
+        "The Nesher Ramla fossils are too fragmentary for scientists to tell which group they belong to.",
+        "The people of Nesher Ramla were closely connected to the Neanderthals."
+      ],
+      "answer_letter": "D",
+      "explanation": "Hershkovitz’s team argues that the Nesher Ramla people were “a source population for the Neanderthals,” while Marom and Rak argue that they “were simply Neanderthals themselves.” The two sides disagree about whether the fossils represent a new population, but both place the Nesher Ramla people in a close relationship with the Neanderthals.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one side only (Text 1)",
+          "why_wrong": "This is Hershkovitz’s team’s view; Marom and Rak say there is “proposing a new population is unnecessary” because the fossils were Neanderthals."
+        },
+        "B": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Marom and Rak say the fossils clearly display the features that identify a Neanderthal mandible, so they would reject this."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Both sides draw firm conclusions from the fossils; neither says they are too fragmentary to classify."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3"
+      ],
+      "sources": [
+        {
+          "what": "Marom, Rak 2021, Science, Comment on A Middle Pleistocene Homo from Nesher Ramla, Israel (abstract): Hershkovitz et al. conclude the Nesher Ramla fossils represent a distinctive Homo paleodeme that played a role as a source population for Neanderthals; the highly diagnostic features of the Neanderthal mandible, clearly displayed by the NR fossils, are largely overlooked; the NR fossils represent simply a Neanderthal",
+          "url": "https://europepmc.org/article/MED/34855484"
+        },
+        {
+          "what": "May, Sarig, ... Hershkovitz 2021, Response to Comment (abstract): Marom and Rak claim on the basis of mandibular features that the NR Homo is a Neanderthal",
+          "url": "https://europepmc.org/article/MED/34855476"
+        }
+      ],
+      "notes": "Area: natural science (paleoanthropology), Israel. Shared premise beneath a classification dispute (2.1 pattern: same conclusion from different readings). Names from Crossref (Assaf Marom, Yoel Rak, Israel Hershkovitz). The Neanderthal range in Text 1 (Europe and western Asia) is general background. Duplicate scan: Nesher Ramla, Hershkovitz, Marom, Misliya: no hits; Neanderthal hits concern growth (this batch’s item 03 is a different fossil and question), art, diet and tools.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nIn a 2021 study, anthropologist Israel Hershkovitz and colleagues described Middle Pleistocene human fossils, including a lower jaw, recovered at Nesher Ramla, a site in Israel. The fossils, they argued, belong to no previously recognized group. Instead, they represent a distinct local population of Homo that functioned as a source population for the Neanderthals, who subsequently inhabited Europe and western Asia.\n\nText 2\n\nAnthropologists Assaf Marom and Yoel Rak contend that the Nesher Ramla researchers overlooked what the lower jaw plainly reveals. The anatomical features that most reliably diagnose a Neanderthal mandible are clearly displayed by the fossils, they argue, so proposing a new population is unnecessary. According to their analysis, the individuals from Nesher Ramla were simply Neanderthals themselves. Hershkovitz’s team has rejected this reading as overly simple.",
+      "word_count": 131,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w12b2_15",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "stem": "Based on the texts, how would Zani and colleagues (Text 2) most likely respond to the projections described in Text 1?",
+      "options": [
+        "By arguing that day length, rather than temperature, is the autumn condition that mainly determines when leaves fall",
+        "By pointing out that conditions earlier in the year, and not only those in autumn, affect when trees’ leaves senesce",
+        "By suggesting that rising carbon dioxide levels will keep leaves on trees into winter by boosting photosynthesis",
+        "By noting that the timing of leaf senescence has become impossible to forecast now that autumns are growing warmer"
+      ],
+      "answer_letter": "B",
+      "explanation": "Text 1 says projections “have concentrated largely on autumn conditions themselves.” Zani and colleagues found that greater productivity “in spring and summer” makes leaves “senesce earlier in autumn,” and that accounting for it changed the predictions. So they would point out that the projections leave out a second influence: conditions earlier in the growing season.",
+      "distractors": {
+        "A": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "Text 2 does not compare day length with temperature; it adds spring and summer productivity as an influence on timing."
+        },
+        "C": {
+          "recipe": "D2 wrong side (reversal)",
+          "why_wrong": "Text 2 says higher carbon dioxide, by raising productivity, makes leaves senesce earlier, not later."
+        },
+        "D": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 reports that accounting for productivity improved predictions by 27 to 42 percent, so forecasting has become more accurate, not impossible."
+        }
+      },
+      "models": [
+        "2.7"
+      ],
+      "sources": [
+        {
+          "what": "Zani, Crowther, Mo, Renner, Zohner 2020, Science 370: 1066, Increased growing-season productivity drives earlier autumn leaf senescence in temperate trees (abstract): experiments and long-term observations; increases in spring and summer productivity due to elevated carbon dioxide, temperature, or light levels drive earlier senescence; accounting for this improved prediction accuracy by 27 to 42% and reversed future predictions from a previously expected 2- to 3-week delay over the rest of the century to an advance of 3 to 6 days",
+          "url": "https://europepmc.org/article/MED/33243884"
+        }
+      ],
+      "notes": "Area: natural science (plant ecology, phenology). Second-factor build (1.15, 2.7): autumn conditions are not the only influence. Text 1 is an unattributed description of the earlier forecasts, whose 2- to 3-week delay comes from the abstract. Norby’s comment (FACE experiments) is not used. Names from Crossref. Duplicate scan: senescence, autumn leaf, leaf fall, Zani, Zohner: hits are Ginkgo whole-plant senescence and a beech second-flush item; a withdrawn autumn-pigment draft concerned leaf colour chemistry.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nEach autumn, the leaves of deciduous trees lose their chlorophyll and fall, terminating the growing season. Projections of how climate change will affect this timing have concentrated largely on autumn conditions themselves: as autumns become warmer, leaves should remain on trees longer. Models constructed on that reasoning predicted that by the end of this century, autumn leaf senescence would occur two to three weeks later than it does today.\n\nText 2\n\nCombining experiments with long-term observations, Deborah Zani and colleagues found that when trees are more productive in spring and summer, whether because of elevated carbon dioxide, higher temperatures, or additional light, their leaves senesce earlier in autumn. Incorporating this effect made predictions 27 to 42 percent more accurate and reversed the projection: leaf senescence should now be expected to advance by three to six days by century’s end.",
+      "word_count": 141,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w12b2_16",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "band_target": null,
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Goats were the first animals to eat coffee berries.",
+        "The story of Kaldi was first recorded in Yemen in the 1400s.",
+        "The early history of coffee is linked to Ethiopia.",
+        "Coffee drinking spread from Yemen to Ethiopia."
+      ],
+      "answer_letter": "C",
+      "explanation": "Text 1’s legend places coffee’s discovery with “a goat herder in Ethiopia.” Text 2 doubts the legend but notes that an early Sufi leader in Yemen “imported goods from Ethiopia, where the coffee plant grows wild.” So both authors link coffee’s early history to Ethiopia.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 1 says Kaldi’s goats ate the berries, but neither text claims they were the first animals to do so, and Text 2 doubts the story."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the story first appears in writing in 1671; the 1400s is the date of the earliest coffee drinking in Yemen."
+        },
+        "D": {
+          "recipe": "D2 wrong direction",
+          "why_wrong": "Text 2 says coffee grows wild in Ethiopia and that goods went from Ethiopia to Yemen, not that coffee drinking spread from Yemen to Ethiopia."
+        }
+      },
+      "models": [
+        "1.2",
+        "1.5",
+        "1.6",
+        "1.12",
+        "1.13"
+      ],
+      "sources": [
+        {
+          "what": "History of coffee (Wikipedia, fetched): Kaldi, a goatherder whose flock became energized after eating the berries; the legend does not appear before 1671 (Antoine Faustus Nairon), so likely apocryphal, and the name Kaldi appears to be a twentieth-century addition; by the late 15th century coffee drinking was well established among Sufi communities in Yemen; first definite reference ties a Sufi imam to trade with Ethiopia; wild coffee plants originated in Ethiopia",
+          "url": "https://en.wikipedia.org/wiki/History_of_coffee"
+        }
+      ],
+      "notes": "Area: history (food history), Ethiopia and Yemen. Easy shared-premise build (1.5, 1.6): one text tells a legend, the other doubts it, both tie coffee to Ethiopia. The legend’s place varies (Ethiopian or Arab herder); Text 1 gives the common Ethiopian version and calls it a legend. Duplicate scan: Kaldi, coffee with Yemen or Sufi, coffee origin: hits are Ceylon coffee rust and coffee agroforestry; no coffee-origin item.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nAccording to a popular legend, coffee was discovered by Kaldi, a goat herder in Ethiopia. Kaldi noticed that his goats became remarkably energetic after eating the red berries of a particular shrub. He sampled the berries himself and felt invigorated. News of the plant eventually reached a nearby monastery, where monks prepared a beverage from the berries that kept them alert during long nights of prayer.\n\nText 2\n\nThe tale of Kaldi is charming, but it is probably apocryphal. The story does not appear in writing until 1671, and the herder acquired the name Kaldi only much later. The earliest reliable evidence of coffee drinking comes from the 1400s, when Sufi communities in Yemen consumed it. One early Sufi leader there is known to have imported goods from Ethiopia, where the coffee plant grows wild.",
+      "word_count": 133,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "passage overstated the source (Sufi communities \"obtained their coffee through trade with Ethiopia\"); the page says one Sufi imam imported goods from Ethiopia, so the sentence now says that",
+          "key shortened from 67 to 50 characters (was 29 percent longer than the others); explanation and D why_wrong follow"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.easy.w12b2_17",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "band_target": null,
+      "stem": "Based on the texts, how would Gold, Bourdon, and Norell (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "The dodo’s brain size gives no reason to think the bird was less intelligent than its relatives.",
+        "The dodo relied on its strong sense of smell mainly to avoid the sailors who came to hunt it.",
+        "Dodos were more closely related to pigeons than earlier scientists had believed.",
+        "The dodo would have survived far longer if it had been able to fly away from the sailors."
+      ],
+      "answer_letter": "A",
+      "explanation": "Text 1 says many people assume “the dodo was not particularly intelligent.” Gold, Bourdon, and Norell found that, “relative to its body size, the dodo’s brain was comparable to those of its closest relatives, pigeons.” Their findings therefore give no reason to accept to the idea that the dodo was unusually dim.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says the dodo had large olfactory bulbs, but neither text says it used smell to avoid sailors."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 calls pigeons the dodo’s closest relatives, but it says nothing about what earlier scientists believed about that relationship."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses whether flight would have saved the dodo."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.3",
+        "1.16"
+      ],
+      "sources": [
+        {
+          "what": "Gold, Bourdon, Norell 2016, Zool J Linn Soc 177: 950, The first endocast of the extinct dodo (Raphus cucullatus) and an anatomical comparison amongst close relatives (Aves, Columbiformes) (journal page, fetched): virtual endocast compared with eight close relatives; regression of endocranial volume on body size puts the dodo on par with other pigeons; enlarged olfactory bulbs a shared characteristic of the Raphinae",
+          "url": "https://academic.oup.com/zoolinnean/article/177/4/950/3079481"
+        }
+      ],
+      "notes": "Area: natural science (paleontology, birds), Mauritius. Easy refute build (1.3): the key states the target is not supported, not that the dodo was clever. Background facts (Mauritius, flightless, extinct in the 1600s, name as an insult) are general knowledge. Names from Crossref (Maria Eugenia Leone Gold, who publishes as Eugenia Gold). Duplicate scan: dodo, Raphus, endocast, olfactory bulb: dodo hits are the Samoan tooth-billed pigeon (little dodo) and Dodonaea seeds; no dodo-brain item.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nThe dodo, a large flightless bird that lived nowhere but Mauritius, became extinct in the 1600s, less than a century after sailors began visiting the island. Because the birds were easily captured, the dodo acquired a reputation for foolishness, and its name still serves as an insult. <u>Many people assume that the dodo was not particularly intelligent.</u>\n\nText 2\n\nResearchers Eugenia Gold, Estelle Bourdon, and Mark Norell scanned a dodo skull to produce the first model of its interior, revealing the size and shape of the bird’s brain. They found that, relative to its body size, the dodo’s brain was comparable to those of its closest relatives, pigeons. The dodo also possessed enlarged olfactory bulbs, brain structures associated with the sense of smell.",
+      "word_count": 125,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "over-long key (109 characters against 80 to 82, 36 percent longer): key shortened, B and D lengthened (now 96 against 80 to 93); same meanings"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S3_difference.easy.w12b2_18",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "easy",
+      "band_target": null,
+      "stem": "Which choice best describes a difference in how the author of Text 1 and the author of Text 2 view the release of genetically engineered mosquitoes?",
+      "options": [
+        "The author of Text 1 thinks the mosquitoes work by biting fewer people, whereas the author of Text 2 thinks they work by blocking mating.",
+        "The author of Text 1 presents the releases as promising, whereas the author of Text 2 is more cautious about how well they will work.",
+        "The author of Text 1 worries about insecticide resistance, whereas the author of Text 2 worries mainly about the cost of the boxes.",
+        "The author of Text 1 wants the releases limited to a few trial sites, whereas the author of Text 2 wants them used everywhere."
+      ],
+      "answer_letter": "B",
+      "explanation": "Text 1 calls the releases “a promising alternative” that shrinks the mosquito population “without chemical spraying.” Text 2 says “it is premature to call it a solution” and that the releases “should still be regarded as experimental.” So the author of Text 1 is optimistic, while the author of Text 2 is more cautious.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says the males’ gene kills female offspring, and Text 2 does not describe how the method works at all; neither says the mosquitoes work by biting fewer people."
+        },
+        "C": {
+          "recipe": "D7 half right",
+          "why_wrong": "Text 1 does mention insecticide resistance, but Text 2 never mentions the cost of the boxes; its concern is whether the method works on a large scale."
+        },
+        "D": {
+          "recipe": "D2 sides swapped",
+          "why_wrong": "It is the author of Text 2 who wants the releases treated as experiments; the author of Text 1 does not call for limits, and Text 2 does not call for wide use."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.9",
+        "1.14"
+      ],
+      "sources": [
+        {
+          "what": "Pruszynski et al. 2026, J Am Mosq Control Assoc (abstract): Oxitec release boxes suppress Aedes aegypti, responsible for recent dengue outbreaks in the Florida Keys; each box rears and releases genetically engineered males carrying a gene preventing female survival",
+          "url": "https://europepmc.org/article/MED/40907978"
+        },
+        {
+          "what": "Spinner et al. 2022, Front Bioeng Biotechnol (abstract, Oxitec authors): for more than 60 years mating-based mosquito control has largely failed to produce solutions both effective and scalable; high suppression in trials has yet to fully translate into broad and effective Aedes aegypti control; chemical approaches face insecticide resistance; the new strain causes complete female lethality in early larval development",
+          "url": "https://europepmc.org/article/MED/36394032"
+        }
+      ],
+      "notes": "Area: natural science and public health (vector control), Florida Keys. Easy difference build (1.14): optimism vs caution. Text 2’s historical point comes from the developers’ own paper, which presents its new strain as the remedy; Text 2 does not claim the new strain has failed, only that broad success is not yet shown. The company is not named. Duplicate scan: Oxitec, genetically modified/engineered mosquito, Aedes: Aedes hits are human-preference evolution and skin-acid attraction; no release item.",
+      "table": null,
+      "figure": null,
+      "passage": "Text 1\n\nAedes aegypti mosquitoes transmit dengue, and in many regions these insects have developed resistance to common insecticides. In the Florida Keys, a promising alternative is being deployed: boxes that release genetically engineered male mosquitoes. Males do not bite, and these males carry a gene that kills their female offspring early in development. As they mate with wild females, fewer biting females survive, reducing the population without chemical spraying.\n\nText 2\n\nReleasing engineered male mosquitoes is an intriguing strategy, but it is premature to call it a solution. Even the scientists developing such mosquitoes acknowledge that for more than 60 years, mating-based methods of mosquito control have rarely proved both effective and practical at large scale. Impressive results in trials have not yet translated into widespread control of Aedes aegypti, so these releases should still be regarded as experimental.",
+      "word_count": 140,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "key trimmed so it is not the longest option"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    }
+  ]
+}

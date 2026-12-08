@@ -1,0 +1,1674 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w14b6",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one)"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w14b6_01",
+      "template": "T1_single",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "Hypothetical finding supports a two-part demographic conclusion (a surplus of men delays men’s marriages but does not cut the share who ever marry); key gives both timing and lifetime share; TRAP single-moment count the passage rules out, SUBJ the women’s side, OPP more lifelong bachelors",
+      "passage": "When one sex greatly outnumbers the other, studies disagree about the effect on the more numerous sex: some link a surplus of men to more lifelong bachelors, others find no such link. Andreas Filser and Kai Willführ note that many such studies used observations from a single moment or a short span of years, which cannot distinguish effects on the timing of marriage from effects on its overall likelihood. Drawing on reconstructed family records from the St. Lawrence Valley, a French colony where immigration had brought far more men than women, the researchers examined marriages from 1680 to 1750. They concluded that when women were scarce, men married later, but the proportion of men who eventually married was not substantially reduced.",
+      "stem": "Which finding from Filser and Willführ’s study, if true, would most directly support their conclusion?",
+      "options": [
+        "Women in parishes where men greatly outnumbered women tended to marry at considerably younger ages than did women in parishes where the numbers of men and women were more nearly equal.",
+        "A count of the colony’s adults taken in a single year found that a much larger share of the men than of the women were unmarried at that time.",
+        "Men in parishes with a large surplus of men typically married several years later than men in more balanced parishes, yet by age 50 a similar proportion of each group had married.",
+        "The share of men who remained single for their entire lives was highest in the parishes where men most outnumbered women."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that when women were scarce, “men married later, but the proportion of men who eventually married was not substantially reduced.” Choice C supplies both parts: men facing a surplus of other men married later, yet by age 50 about as many of them had married as men elsewhere. Because the finding follows men through most of their lives, it separates “the timing of marriage” from “its overall likelihood,” which the text says observations “from a single moment or a short span of years” cannot do.",
+      "distractors": {
+        "A": {
+          "recipe": "SUBJ: right comparison, wrong sex",
+          "why_wrong": "This describes how the shortage affected women’s marriages; the conclusion is about when and whether men married, which this finding does not address."
+        },
+        "B": {
+          "recipe": "TRAP: a single-moment count that fits both possibilities",
+          "why_wrong": "The text says observations “from a single moment or a short span of years” cannot separate delayed marriage from no marriage; many unmarried men in one year fits either, so it cannot support the conclusion."
+        },
+        "D": {
+          "recipe": "OPP: more lifelong bachelors where men were most numerous",
+          "why_wrong": "If more men stayed single for life where women were scarcest, the shortage would have reduced the share of men who ever married, which contradicts the conclusion."
+        }
+      },
+      "models": [
+        "3.31",
+        "3.39",
+        "3.42"
+      ],
+      "sources": [
+        {
+          "what": "Filser and Willführ 2022, PLoS ONE 17(6): e0268039, Sex ratios and union formation in the historical population of the St. Lawrence Valley (abstract and full text): literature contradictory on how male-skewed sex ratios affect male marriage; cross-sectional data or limited observation periods cannot distinguish effects on timing from effects on overall likelihood; family reconstitution data (RPQA, PRDH) for the French colony of the St. Lawrence Valley, 1680 to 1750; male skew from sex-selective immigration; parish and regional level; men marry later when sex ratios are more male-skewed, no substantial reduction in men’s overall likelihood of marriage; women marry earlier",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0268039"
+        }
+      ],
+      "notes": "Band 6. Social science (historical demography, colonial Canada). The deciding fact (single-moment data cannot separate timing from likelihood) sits in sentence 2, far from the claim; B is the TRAP built on it, A is true in the paper but about women (SUBJ), D is OPP. No option supports only one half of the two-part conclusion: A concerns women, B fits both, D contradicts. Parish-level comparison and age 50 are hypothetical specifics in an if-true finding. Duplicate scan (Filser, St. Lawrence Valley, sex ratio, New France, family reconstitution): sex-ratio hits concern animals and other studies; no match.",
+      "word_count": 121,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "passage: “a few years” became “a short span of years” (the paper: cross-sectional data or intervals of about 10 years)",
+          "conclusion softened from causal “a shortage of women postponed men’s marriages” to the paper’s association (“men marry later when sex ratios are more male-skewed”); explanation quotes updated"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w14b6_02",
+      "template": "T1_single",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "Hypothetical finding supports a claim that a costly-looking practice (sending a son to a monastery) benefits parents reproductively; key compares grandchildren with family size held equal; TRAP family-size confound, OPP no gain for the monk’s brothers, OFF who made the decision",
+      "passage": "In an agropastoral Tibetan Buddhist population in western China, parents have sometimes chosen one of their sons to become a monk, a role that requires lifelong celibacy. Families give various reasons for the choice, from earning religious merit to keeping land or herds from being divided among heirs. Because a monk fathers no children, the custom might seem to work against his parents’ evolutionary interest in leaving as many descendants as possible. After gathering demographic data on families in the region, however, Alberto Micheletti, Ruth Mace, and colleagues concluded that the custom may actually leave parents better off in this respect, since the loss of one son’s offspring can be outweighed by gains elsewhere in the family.",
+      "stem": "Which finding from Micheletti, Mace, and colleagues’ study, if true, would most directly support their conclusion?",
+      "options": [
+        "Grandparents with a son in the monastery had more grandchildren, on average, than did grandparents who had the same number of sons but no monk among them.",
+        "Families that placed a son in the monastery tended to have more sons in total than families that did not, which gave those families more sons who could marry and have children.",
+        "Men whose brother had entered the monastery fathered no more children, on average, than did men who had no brother in the monastery.",
+        "Most monks in the population had been sent to the monastery as boys by their parents rather than having chosen to enter it as adults."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that sending a son to the monastery “may actually leave parents better off” in terms of descendants, because the loss of the monk’s offspring “can be outweighed by gains elsewhere in the family.” Choice A shows exactly that outcome: comparing grandparents with the same number of sons, those with a monk son ended up with more grandchildren, so the custom did not cost them descendants overall.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: family size, a confound",
+          "why_wrong": "Having more sons in total would give a family more grandchildren whether or not one son became a monk, so this finding does not show that the custom itself leaves parents better off."
+        },
+        "C": {
+          "recipe": "OPP: no gain elsewhere in the family",
+          "why_wrong": "If a monk’s brothers had no more children than other men, nothing would make up for the monk’s missing offspring, which points against the conclusion."
+        },
+        "D": {
+          "recipe": "OFF: who made the decision, not its outcome",
+          "why_wrong": "Knowing that parents usually chose which son became a monk says nothing about whether the choice left them with more or fewer descendants."
+        }
+      },
+      "models": [
+        "3.25",
+        "3.45",
+        "3.39"
+      ],
+      "sources": [
+        {
+          "what": "Micheletti, Ge, Zhou, Chen, Zhang, Du, Mace 2022, Proceedings of the Royal Society B 289: 20220965, Religious celibacy brings inclusive fitness benefits (abstract): sociodemographic data from an agropastoralist Buddhist population in western China where parents sometimes sent a son to the monastery; religious celibacy often deemed maladaptive; men with a monk brother father more children and grandparents with a monk son have more grandchildren, suggesting the practice is adaptive; a minority of sons being celibate can be favoured if it increases brothers' reproductive success, only under parental control; full text: stated motives include gaining religious merit and preserving land holdings or livestock herds undivided; Tibetan populations",
+          "url": "https://royalsocietypublishing.org/doi/10.1098/rspb.2022.0965"
+        }
+      ],
+      "notes": "Band 6. Social science (anthropology and demography, Tibetan Buddhist community in China). Claim softened to “may” (the source says “suggesting that the practice is adaptive”). The key adds the comparison with family size held equal, which B (the confound) lacks; the paper's own brother finding is not offered as a wrong option, to avoid a second partly supporting choice. D echoes the paper's parental-control condition but bears on who decides, not on the outcome. Duplicate scan (celibacy, Micheletti, Mace, monk, monastery, Amdo): only an unrelated Brazilian novel on clerical celibacy and a Ge and Mace Inferences item on another question; no match.",
+      "word_count": 117,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "checked against Europe PMC full text (PMC9233928): monk sons, grandchildren result, stated motives (merit, land or herds undivided)"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w14b6_03",
+      "template": "T1_compete",
+      "tier": "hard",
+      "band_target": 7,
+      "subtype": "Hypothetical finding supports one of two explanations for delays in the Bantu expansion (unfamiliar habitat vs rainforest as hard terrain for anyone); key is the comparison group that splits them (established rainforest populations moving within rainforest); TRAP savanna-to-rainforest delay fits both, TRAP corridor origin fits both, OPP delays in dense forest for all",
+      "passage": "Beginning roughly 5,000 years ago, populations speaking early Bantu languages dispersed from West Central Africa, eventually bringing a way of life increasingly dependent on agriculture to much of central, eastern, and southern Africa. Their migrations traversed both open savanna and dense rainforest, and their advance into some regions was considerably delayed. One possible explanation is that rainforest is inherently difficult terrain for any population to cross and settle. Analyzing a dated phylogeny, or family tree, of about 400 Bantu languages, Rebecca Grollemund and colleagues contend, however, that the delays occurred when migrants entered a habitat unlike the one to which they were accustomed.",
+      "stem": "Which finding from Grollemund and colleagues’ analysis, if true, would most directly support their argument over the other explanation?",
+      "options": [
+        "Populations that moved from savanna into rainforest took considerably longer to occupy new territory than populations that moved from one savanna area to another did.",
+        "The savanna areas through which many populations traveled had opened up within the rainforest as the region’s climate became drier.",
+        "The longest delays occurred in the densest parts of the rainforest, regardless of whether the populations entering those areas had come from savanna or from other parts of the rainforest.",
+        "Once some populations had settled in the rainforest, their descendants spread into neighboring rainforest areas about as quickly as savanna populations spread between savanna areas."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Both explanations predict a delay when savanna peoples enter rainforest, so the deciding finding has to involve a population already used to rainforest. If such populations moved on through rainforest without delay, as choice D says, then rainforest is not difficult terrain for “any population”; what slowed migrants was entering “a habitat unlike the one to which they were accustomed.” Choice D therefore supports the researchers’ argument over the other explanation.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: a delay that both explanations predict",
+          "why_wrong": "Savanna populations entering rainforest are both crossing difficult terrain and entering unfamiliar habitat, so a delay here fits either explanation and cannot favor the researchers’ argument."
+        },
+        "B": {
+          "recipe": "TRAP: an origin of the route that fits both views",
+          "why_wrong": "How the savanna areas formed says nothing about why movement into rainforest was slow; both explanations are consistent with migrants traveling through open savanna."
+        },
+        "C": {
+          "recipe": "OPP: delays tied to the forest itself",
+          "why_wrong": "Delays in dense forest no matter where the migrants came from point to the terrain itself, which supports the other explanation rather than the researchers’ argument."
+        }
+      },
+      "models": [
+        "3.9",
+        "2.9",
+        "3.15"
+      ],
+      "band7_moves": [
+        "key supplies the comparison group the passage only implies (populations already used to rainforest)",
+        "TRAP consistent with both explanations (savanna-to-rainforest delay)",
+        "second TRAP: a true-sounding property of the route that cannot split the views",
+        "OPP for the rival",
+        "stem names the study, 18 words"
+      ],
+      "sources": [
+        {
+          "what": "Grollemund, Branford, Bostoen, Meade, Venditti, Pagel 2015, PNAS 112(43): 13296-13301, Bantu expansion shows that habitat alters the route and pace of human dispersals (abstract): Bantu expansion out of West Central Africa beginning about 5,000 years ago spread a way of life in which farming played an increasingly important role; dated phylogeny of about 400 Bantu languages; populations followed savannah corridors, rainforest repeatedly imposed temporal barriers; moving from savannah into rainforest slowed migration, delaying occupation by on average 300 years compared with movements within savannah or within rainforest by established rainforest populations; unfamiliar habitats alter route and pace",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.1503793112"
+        }
+      ],
+      "notes": "Band 7. Social science and history (linguistic phylogenetics, African prehistory). The rival (rainforest hard for anyone) is framed as an unattributed possible explanation, not as a named scholar's view. Discrimination check: rainforest-itself view predicts established rainforest populations also slowed (fails D, fits C); unfamiliar-habitat view predicts they were not slowed (fits D); both predict A; B bears on neither. Duplicate scan (Bantu expansion, Grollemund, savanna corridor, rainforest dispersal, Pagel): Bantu hits concern Zulu noun classes, Swahili, Maputo Portuguese, Kiitharaka and a vocabulary-reconstruction TSP item; Pagel appears only for word-replacement rates; no match.",
+      "word_count": 103,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "checked against the PNAS abstract via Europe PMC (PMC4629331): savanna-to-rainforest delay vs moves within savanna or within rainforest by established rainforest populations"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "T1_compete built as the band-7 recipe: 103-word passage, 18-word stem naming the study, key supplies the comparison group the passage only implies (established rainforest populations); discrimination check passes (rainforest-itself view predicts C, unfamiliar-habitat view predicts D, both predict A); A is a strong TRAP that restates the paper’s real headline result, B an irrelevant property of the route, C the rival’s OPP; key does not echo the passage."
+      },
+      "safety": {
+        "agreed": false,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w14b6_04",
+      "template": "Q2_P8_multipart",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "Data description: two-part conclusion (maize steadily gains on fish; land animals minor throughout); key covers every century-to-century change plus the land-animal ceiling; HALF endpoints only, HALF land animals only, INACC two misread thresholds",
+      "passage": "In the centuries before and just after the arrival of Europeans, the ancestral Wendat people of what is now southern Ontario, Canada, cultivated maize, fished the region’s lakes and rivers, and hunted deer and other terrestrial, or land, animals, whose bones are found at their village sites. Robert Feranec and John Hart used previously published isotopic measurements of teeth recovered from ancestral Wendat burials to estimate the share of the diet supplied by each type of food, century by century. They concluded that maize steadily gained ground on fish from the 1300s through the 1600s and that land animals contributed less to the diet than researchers had typically inferred from such zooarchaeological evidence.",
+      "stem": "Which choice best describes data from the table that support Feranec and Hart’s conclusion?",
+      "options": [
+        "From the 1300s to the 1600s, the estimated share of the diet supplied by maize rose from 47.9% to 58.1%, while the share supplied by fish fell from 51.7% to 36.8%.",
+        "The estimated share of maize grew and the share of fish shrank from each century to the next, while land animals never accounted for more than about 5% of the diet in any century.",
+        "Land animals accounted for less than 2% of the estimated diet in every century, and maize supplied over half of the estimated diet in every century from the 1300s through the 1600s.",
+        "In each century, fish and maize together accounted for more than 90% of the estimated diet, and fish made up a considerably larger share of the diet than land animals did."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Estimated Share of Ancestral Wendat Diets Supplied by Three Food Sources",
+        "columns": [
+          "Century",
+          "Fish (%)",
+          "Maize (%)",
+          "Land animals (%)"
+        ],
+        "rows": [
+          [
+            "1300s",
+            "51.7",
+            "47.9",
+            "0.5"
+          ],
+          [
+            "1400s",
+            "48.2",
+            "50.8",
+            "1.0"
+          ],
+          [
+            "1500s",
+            "42.4",
+            "56.4",
+            "1.2"
+          ],
+          [
+            "1600s",
+            "36.8",
+            "58.1",
+            "5.1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion has two parts: maize “steadily gained ground on fish” from the 1300s through the 1600s, and land animals “contributed less to the diet” than researchers had inferred from the bones at village sites. Choice B covers both: in the table, maize rises (47.9, 50.8, 56.4, 58.1) and fish falls (51.7, 48.2, 42.4, 36.8) at every step, and land animals never exceed 5.1%.",
+      "distractors": {
+        "A": {
+          "recipe": "HALF: endpoints of the trend only",
+          "why_wrong": "These values are accurate, but comparing only the first and last centuries does not show that maize gained “steadily,” and the choice says nothing about land animals, the conclusion’s second part."
+        },
+        "C": {
+          "recipe": "INACC: two thresholds the table does not meet",
+          "why_wrong": "Land animals supplied 5.1% in the 1600s, not less than 2%, and maize supplied 47.9%, less than half, in the 1300s."
+        },
+        "D": {
+          "recipe": "HALF: land animals only",
+          "why_wrong": "This is accurate and bears on the small role of land animals, but it says nothing about maize gaining ground on fish over time."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.16",
+        "2.42"
+      ],
+      "sources": [
+        {
+          "what": "Feranec and Hart 2019, Scientific Reports 9: 16658, Fish and maize: Bayesian mixing models of fourteenth- through seventeenth-century AD ancestral Wendat diets, Ontario, Canada (abstract and full text): previously published δ13C and δ15N values on ancestral Wendat bone and tooth collagen and tooth enamel; high proportions of maize, much higher proportions of fish than previously recognized; terrestrial animals contributed less than typically interpreted from zooarchaeological records; proportion of maize increases while proportion of fish decreases over time; deer sometimes considered important, deer bone in faunal assemblages; Table 1 three-source model, dentine collagen means: fish 0.517, 0.482, 0.424, 0.368; maize 0.479, 0.508, 0.564, 0.581; other terrestrial 0.005, 0.010, 0.012, 0.051 (fourteenth to seventeenth century)",
+          "url": "https://www.nature.com/articles/s41598-019-53076-7"
+        }
+      ],
+      "notes": "Band 6. Social science and history (archaeology of the Indigenous Great Lakes). Real values from Table 1 (dentine collagen model, means as percentages); the table labels it only as an estimate from teeth, as the passage does. Half-match distractors follow official 3.18 (one part of a multi-part conclusion each), plus one false reading. First names Robert (S.) Feranec and John (P.) Hart, New York State Museum. Duplicate scan (Wendat, Huron, Feranec, mixing model, maize with fish): a CID item on Andean camelid diets with little fish is a different people and premise; no match.",
+      "word_count": 113,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 14,
+        "fixes": [
+          "passage no longer says land-animal bones are “abundant” at village sites (the paper: deer bone frequently does not make up high percentages of faunal assemblages)",
+          "“substantially less ... than many researchers assumed” narrowed to the abstract’s “less ... than is typically interpreted based on zooarchaeological records”; all 12 table values confirmed against Table 1 (dentine collagen model)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w14b6_05",
+      "template": "T2_lit_quote",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "Literary quotation (verse drama): a character recasts envy of a richer neighbor as indignation on behalf of hardworking people like himself; HALF open envy without the grievance, LURE modest means with no envy, OFF complacency about safety",
+      "passage": "The Dance to Death is an 1882 verse tragedy by Emma Lazarus. The play is set in 1349 in the German city of Nordhausen, where two Jewish residents, Baruch and Naphtali, observe their neighbors proceeding to the synagogue. In the opening scene, Baruch characterizes his envy of a prosperous neighbor as indignation on behalf of industrious, honest people like himself: ______",
+      "stem": "Which quotation from The Dance to Death most effectively illustrates the claim?",
+      "options": [
+        "“I hear / His last loan to the Syndic will result / In quadrupling his wealth. Good Lord! what luck / Blesses some folk, while good men stint and sweat / And scrape, to merely fill the household larder.”",
+        "“I’d barter my whole fortune, / And yours to boot, that’s thrice the bulk of mine, / For half the bonds he holds in Frederick’s name.”",
+        "“See how our years weigh, cousin. / Who’d judge me with this paunch a temperate man, / A man of modest means, a man withal / Scarce overpast his prime?”",
+        "“But truly are we blessed in Nordhausen. / Such terrors seem remote as Egypt’s plagues. / I warrant you our Landgrave dare not harry / Such creditors as we.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "In choice A, Baruch hears that a neighbor’s loan will quadruple “his wealth” and exclaims at the luck that “Blesses some folk, while good men stint and sweat / And scrape” just to fill the larder. He resents the other man’s good fortune (envy) but frames it as unfair to “good men” who work hard (“stint and sweat”), a group in which he counts himself, so the lines capture both his envy and the way he justifies it.",
+      "distractors": {
+        "B": {
+          "recipe": "HALF: open envy without any grievance about fairness",
+          "why_wrong": "Baruch plainly covets another man’s bonds here, but he says nothing about honest or hardworking people being treated unfairly; he simply admits he would trade fortunes."
+        },
+        "C": {
+          "recipe": "LURE: “modest means” with no envy",
+          "why_wrong": "Baruch jokes about his age and his paunch and calls himself “A man of modest means,” but he is not reacting to anyone else’s wealth, so there is no envy to recast."
+        },
+        "D": {
+          "recipe": "OFF: complacency about the town’s safety",
+          "why_wrong": "Baruch expresses confidence that the Jews of Nordhausen are safe because the Landgrave depends on them as creditors; this concerns security, not envy of a neighbor."
+        }
+      },
+      "models": [
+        "3.11",
+        "3.17",
+        "2.26"
+      ],
+      "sources": [
+        {
+          "what": "Emma Lazarus, The Dance to Death: A Historical Tragedy in Five Acts, in The Poems of Emma Lazarus, Volume 2 (1889), Project Gutenberg eBook 3473; first published in Songs of a Semite (1882); Act I, Scene I, Nordhausen, 1349, Baruch and Naphtali outside the synagogue; all four quotations copied from Baruch's lines in this scene",
+          "url": "https://www.gutenberg.org/ebooks/3473"
+        }
+      ],
+      "notes": "Literature (verse drama, United States, 1882). All four quotations are Baruch's, from Act I, Scene I, copied exactly from the Gutenberg text (line breaks shown with slashes, curly quotes, the source's double spaces after periods reduced to one). B and C each match one surface element of the claim (envy; modest means), which is the official half-match pattern for literary claims, and each plainly fails the other part. Duplicate scan: no Dance to Death item in any skill; the only Lazarus item is a TSP item on the sonnet “Echoes”; one Lazarus item per batch.",
+      "word_count": 61,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "all four quotations verified verbatim against Gutenberg 3473, Act I Scene I, all spoken by Baruch"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w14b6_06",
+      "template": "T3_person_quote",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "Quotation from a historian supports a student's claim that an episode lived on in local memory (against a view of it as short-lived); key gives commemoration generations later; TRAP lasting hardship, TRAP lasting change in settlement, OFF coastal defense after the order ended",
+      "passage": "In 1661 the Qing dynasty ordered the evacuation of much of China’s southeastern coast, hoping to cut off supplies to Ming loyalists based on Taiwan, and troops forced the inhabitants of coastal districts to move inland. In Xin’an County, which corresponded roughly to present-day Shenzhen and Hong Kong, about 16,000 people were uprooted before the order was rescinded in 1669 at the urging of two provincial officials, Zhou Youde and Wang Lairen. Since the evacuation of Xin’an lasted less than a decade, it is sometimes treated as a brief emergency measure. Nevertheless, a student contends that the episode remained alive in local memory for generations.",
+      "stem": "Which quotation from a work by a historian would be the most effective evidence for the student to include in support of this claim?",
+      "options": [
+        "“Once the order was withdrawn, officials did not simply leave the coast open again: they reinforced its defenses, placing twenty-one fortified mounds, each with its own detachment of soldiers, along the edge of Xin’an County, several of them on land that is now part of Hong Kong.”",
+        "“Returning was no guarantee of recovery. Of the many thousands who had been driven out, a mere 1,648 are said to have come back, and destructive typhoons in 1669 and again in 1671 wrecked many of the houses these returnees had just rebuilt.”",
+        "“The clans of the district did not let the episode fade. In 1685 the Tang clan put up a study hall honoring Zhou and Wang, the two officials who had pressed for the order’s repeal, and late in the nineteenth century pedlars were still selling images of the two men.”",
+        "“The evacuation left the population of the district permanently altered. Hakka-speaking settlers, assisted by the government, moved into the emptied land after the order was lifted, while the returning clans enlarged their ancestral halls and founded new market towns.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The student claims that the evacuation “remained alive in local memory for generations.” Choice C shows exactly that: clans honored the two officials who had ended the order with a study hall built in 1685, and images of the men were still being sold late in the nineteenth century, about two centuries after the evacuation.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: what officials did after the order ended",
+          "why_wrong": "Building forts along the county border describes the government’s defenses, not how local people remembered the evacuation."
+        },
+        "B": {
+          "recipe": "TRAP: lasting hardship, not lasting memory",
+          "why_wrong": "This shows that the evacuation’s harm continued for some years after 1669, but it says nothing about people recalling the episode for generations."
+        },
+        "D": {
+          "recipe": "TRAP: a lasting change in settlement, not memory",
+          "why_wrong": "A permanently changed population shows a long-term effect of the evacuation, but not that the people of the district kept remembering it; enlarging halls and founding towns is not commemoration."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.33",
+        "3.32"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Great Clearance: edicts from 1661 requiring evacuation of the coastal areas (Guangdong, Fujian and others) to fight the Taiwan-based anti-Qing Ming loyalist movement, denying aid and supplies to Koxinga; Xin'an County (roughly modern Shenzhen and Hong Kong), enforcement 1661 by troops, about 16,000 persons driven inland; ban lifted 1669 after a request by Zhou Youde and Wang Lairen; only 1,648 said to have returned; typhoons of 1669 and 1671 destroyed new houses; twenty-one fortified mounds manned by army units along the Xin'an border, at least five in present-day Hong Kong; temples to the two officials; Chou Wong Yi Kung Study Hall erected 1685 by the Tang Clan in honour of Zhou Youde and Wang Lairen; images of the two men sold by pedlars at the end of the 19th century; Hakka communities arrived after the order was rescinded, assisted by the government; Punti clans returned, expanded ancestral halls, set up market towns",
+          "url": "https://en.wikipedia.org/wiki/Great_Clearance"
+        }
+      ],
+      "notes": "Band 6. History (Qing China, Hong Kong). The quotations are invented and unattributed (“a historian”); every fact in them was checked clause by clause against the Wikipedia page and paraphrased in new words. The 1669 date and the sixteen-thousand figure in the passage are the page's; “less than a decade” refers to Xin'an's 1661 to 1669 evacuation (the page notes a later 1679 edict elsewhere, left out). Distractor B and D are reconciliations that show lasting effects but not memory; A concerns the state. Duplicate scan (Great Clearance, Koxinga, Zheng Chenggong, Xin'an, Zhou Youde, Tang clan, Kam Tin, Punti): no match; a live Inferences item on the Ming sea ban (haijin) concerns trade and smuggling, a different policy and premise.",
+      "word_count": 105,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [],
+        "status": "pass",
+        "note": "every clause of the four invented quotations checked against the Great Clearance page; distinctive phrase searched with no published match"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.hard.w14b6_07",
+      "template": "Q2_P5_control",
+      "tier": "hard",
+      "band_target": 7,
+      "subtype": "Data description: treatment (early-English schooling) vs control (mainstream) with a design wrinkle (a pre-treatment age group and a third, bilingual group); key is the right pair at the right age; TRAP pre-treatment comparison, IRREL the bilingual group, INACC a rise that did not happen",
+      "passage": "In the Netherlands, some primary schools offer “early-English” programs, in which English instruction begins when pupils enter school at age four; in mainstream schools, instruction begins at age nine or ten. Claire Goriot and colleagues tested Dutch pupils from both kinds of schools, along with bilingual children who had a native-English-speaking parent, on their ability to discriminate English sounds that are perceptually confusable for Dutch speakers, such as the vowels heard in “bed” and “bad.” Children in three age groups took part: 4–5 (the start of primary school), 8–9, and 11–12 (the end of primary school). The researchers concluded that early-English education, as currently implemented, does not improve pupils’ perception of such sounds.",
+      "stem": "Which choice best describes data from the table that support Goriot and colleagues’ conclusion?",
+      "options": [
+        "Among 4- and 5-year-olds, the early-English pupils distinguished the vowels correctly on 53% of trials, a lower percentage than the 57% achieved by the mainstream pupils of the same age.",
+        "Among 11- and 12-year-olds, the early-English pupils distinguished the vowels correctly on 47% of trials, a lower percentage than the 51% achieved by the mainstream pupils of the same age.",
+        "In each of the three age groups, the bilingual children distinguished the vowels correctly on a considerably higher percentage of trials than did either the early-English pupils or the mainstream pupils of the same age.",
+        "The percentage of trials on which early-English pupils distinguished the vowels correctly rose from 53% at ages 4–5 to more than 60% at ages 11–12, while the mainstream pupils’ percentage fell slightly."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Percentage of Trials on Which Children Correctly Distinguished the Vowels Heard in “Bed” and “Bad”",
+        "columns": [
+          "Group",
+          "Ages 4–5",
+          "Ages 8–9",
+          "Ages 11–12"
+        ],
+        "rows": [
+          [
+            "Mainstream pupils",
+            "57",
+            "52",
+            "51"
+          ],
+          [
+            "Early-English pupils",
+            "53",
+            "55",
+            "47"
+          ],
+          [
+            "Bilingual children",
+            "68",
+            "71",
+            "81"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "To show that early-English education “does not improve pupils’ perception of such sounds,” the data must compare early-English pupils with mainstream pupils at an age when the early-English pupils have had years of extra instruction. By ages 11–12, early-English pupils had been taking English lessons since age four, while mainstream pupils had started only at nine or ten, yet the early-English pupils scored 47%, no better than the mainstream pupils’ 51%. Choice B describes exactly that comparison.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: accurate comparison before the treatment could act",
+          "why_wrong": "The 4- and 5-year-olds were tested at “the start of primary school,” before early-English pupils had received much instruction, so their scores cannot show whether the lessons help."
+        },
+        "C": {
+          "recipe": "IRREL: accurate data for the wrong group",
+          "why_wrong": "The table does show this, but bilingual children differ by having a native-English-speaking parent, not by the school program; the comparison says nothing about whether early-English education improves perception."
+        },
+        "D": {
+          "recipe": "INACC: a rise the table does not show",
+          "why_wrong": "The early-English pupils’ percentage went from 53% to 55% and then fell to 47% at ages 11–12; it never rose above 60%."
+        }
+      },
+      "models": [
+        "3.43",
+        "3.1",
+        "3.5"
+      ],
+      "band7_moves": [
+        "design wrinkle: a pre-treatment age group (TRAP A) and a third group with home exposure (IRREL C)",
+        "passage criterion needed to read the table: when each program’s lessons begin",
+        "key is the right pair (early-English vs mainstream) at the right age",
+        "three operations: rule out ages 4–5 from the passage, choose the control row over the bilingual row, read the 11–12 cells"
+      ],
+      "sources": [
+        {
+          "what": "Goriot, McQueen, Unsworth, van Hout, Broersma 2020, PLoS ONE 15(3): e0229902, Perception of English phonetic contrasts by Dutch children: How bilingual are early-English learners? (abstract and Table 1, full text): early-English programme from age four vs mainstream with English from age 11 in the abstract (methods: English lessons from grade six or seven, age nine or ten); English-Dutch early bilinguals with at least one native-English parent; 4-5-year-olds (start of primary school), 8-9, 11-12 (end of primary school); /ɛ/-/æ/ contrast (very difficult); Table 1 proportion correct /ɛ/-/æ/: mainstream .57, .52, .51; early-English .53, .55, .47; bilingual .68, .71, .81; bilinguals outperformed both groups on all contrasts except /b/-/s/; early-English pupils did not outperform mainstream pupils on any contrast; early-English education as currently implemented is not beneficial for perception of non-native contrasts",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0229902"
+        }
+      ],
+      "notes": "Band 7. Social science (education and linguistics, Netherlands). Real values from Table 1 (/ɛ/-/æ/ row, proportions shown as percentages); the bed/bad words illustrate the vowel pair (the task used non-words with these vowels). Mainstream start age taken from the methods (grade six or seven, age nine or ten), not the abstract's “11”. The 8–9 column is shown but used by no option (early-English 55 vs mainstream 52, a gap a reader could take either way). Duplicate scan (Goriot, early-English, phonetic contrast, Dutch pupils, Broersma): a CID item on Chinese-adoptee children by Zhou, Broersma and Cutler is a different study and premise; no match.",
+      "word_count": 113,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [
+          "hardened: A and B no longer carry their own rationale (“who had only just started primary school”; “by which age early-English pupils had studied English ... for far more years”); both now share one frame, so the solver must apply the passage’s start ages to rule out ages 4-5",
+          "all 9 table values confirmed against Table 1 (/ɛ/-/æ/ row)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "After hardening: 113-word passage, design wrinkle as in official 3.43 (a pre-instruction age group as TRAP A and a home-exposure bilingual group as IRREL C), and A and B now share the key’s frame with no built-in rationale, so the solver must apply the passage criterion (when each program’s lessons begin) to choose the 11-12 pair; three operations (rule out ages 4-5, choose the control row over the bilingual row, read two cells). Before the fix it read band 6, because the options stated their own rationale."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w14b6_08",
+      "template": "Q1_P5_control",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "Data completion: condition vs control task; the blank must rule out a general-advantage explanation, so the key compares the two groups on the control task; PART restates the main effect, IRREL compares tasks within groups, WDIR reverses the control-task comparison",
+      "passage": "Some of the earliest known engravings are abstract patterns of lines from the Lower and Middle Paleolithic, and archaeologists must often decide whether such marks were made deliberately or produced by natural processes such as erosion. Mathilde Salagnon, Emmanuel Mellet, and colleagues showed 16 expert archaeologists and 15 nonexperts images of 21 human-made and 21 natural marks. For each image, participants judged whether the marks were made intentionally by a human; in a control task using the same images, they judged only whether the object bearing the marks was positioned with its longest axis vertical. The experts’ superior accuracy in judging the marks’ origin reflected their specialized knowledge rather than a general advantage on such tasks, since ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "the experts judged the origin of the marks correctly on 81.3% of the images, whereas the nonexperts did so on only 61.3% of the images.",
+        "both the experts and the nonexperts gave a higher percentage of correct responses when judging the objects’ orientation than they did when judging the marks’ origin.",
+        "the nonexperts gave a higher percentage of correct responses than the experts did when judging whether the objects’ longest axes were vertical.",
+        "the experts and the nonexperts gave nearly the same percentage of correct responses (88.1% and 86.7%, respectively) when judging only the objects’ orientation."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Correct Responses on Two Judgment Tasks",
+        "columns": [
+          "Group",
+          "Origin of marks (% correct)",
+          "Orientation of object (% correct)"
+        ],
+        "rows": [
+          [
+            "Expert archaeologists",
+            "81.3",
+            "88.1"
+          ],
+          [
+            "Nonexperts",
+            "61.3",
+            "86.7"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "To show that the experts’ edge reflected “their specialized knowledge rather than a general advantage on such tasks,” the two groups must be compared on the control task, which uses the same images but needs no archaeological knowledge. The table shows that on that task the experts (88.1%) and nonexperts (86.7%) did almost equally well, so choice D completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "PART: restates the advantage to be explained",
+          "why_wrong": "These values are accurate, but they only show that the experts were more accurate at judging origin, which the statement already assumes; they do not rule out a general advantage."
+        },
+        "B": {
+          "recipe": "IRREL: a comparison across tasks within each group",
+          "why_wrong": "This is accurate (88.1 vs 81.3 and 86.7 vs 61.3), but comparing tasks within each group does not show whether the experts would also outperform nonexperts on a task requiring no expertise."
+        },
+        "C": {
+          "recipe": "WDIR: the control-task comparison reversed",
+          "why_wrong": "The nonexperts gave 86.7% correct responses on the orientation task, slightly fewer than the experts’ 88.1%, not more."
+        }
+      },
+      "models": [
+        "3.38",
+        "3.46",
+        "2.19"
+      ],
+      "sources": [
+        {
+          "what": "Salagnon, Cremona, Joliot, d'Errico, Mellet 2022, PLoS ONE 17(8): e0271732, Neural correlates of perceiving and interpreting engraved prehistoric patterns as human production: Effect of archaeological expertise (abstract and full text): engraved abstract patterns from the Middle and Lower Palaeolithic; marks intentionally made by humans or due to natural processes (erosion, root etching); 16 Experts and 15 Controls; 21 human-made and 21 natural marks; Attribution condition (is the mark intentionally made by a human being?) and Orientation control condition (is the longest axis of the medium vertical?) using the same images and requiring no archaeological knowledge; Attribution correct 81.3% experts vs 61.3% controls; Orientation 88.1% vs 86.7%, no difference; expertise effect present in Attribution but not Orientation",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0271732"
+        }
+      ],
+      "notes": "Band 6. Social science (archaeology and cognitive science). Real behavioral values from the Results; the passage leaves out the study's brain-imaging part. The control task is described in the passage, and the student must see that only a between-group comparison on it rules out a general advantage. Duplicate scan (Salagnon, Mellet, root etching, human-made vs natural marks): d'Errico appears in other items on other finds (Blombos, Border Cave, Neanderthal holes); no item on experts judging marks.",
+      "word_count": 118,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "note": "values 81.3/61.3 and 88.1/86.7 confirmed in the Results"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w14b6_09",
+      "template": "Q2_P8_quantifier",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "Data description: quantified claim (each Slavic language is mistaken for Russian more often than Russian is mistaken for it); key states the comparison for every row; PART the extreme row only, IRREL a ranking across rows, INACC near-miss thresholds",
+      "passage": "In the Great Language Game, an online game created by Lars Yencken, players listened to a short recording of speech and guessed, from two or more choices, which language they had heard. Analyzing roughly 15 million guesses involving 78 languages, Hedvig Skirgård, Seán Roberts, and Yencken found that players tended to confuse languages that linguists consider structurally or historically similar. These confusions were not necessarily symmetrical, however. The researchers suggest that players treat Russian as the most typical Slavic language, or simply the most familiar one, since every other Slavic language in their analysis was mistaken for Russian more readily than Russian was mistaken for it.",
+      "stem": "Which choice best describes data from the table that support the researchers’ suggestion?",
+      "options": [
+        "Macedonian was mistaken for Russian on 35.5% of guesses, whereas Russian was mistaken for Macedonian on only 10.2%, the widest such gap for any language in the table.",
+        "Ukrainian was mistaken for Russian on a greater percentage of guesses than any of the other languages in the table was, and Croatian was mistaken for Russian on the smallest percentage.",
+        "For each language in the table, the percentage of guesses in which that language was mistaken for Russian was greater than the percentage in which Russian was mistaken for that language.",
+        "Each language in the table was mistaken for Russian on more than 30% of guesses, while Russian was mistaken for each of those languages on less than 20% of the guesses."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Confusions Between Russian and Five Other Slavic Languages in the Great Language Game",
+        "columns": [
+          "Language",
+          "Language mistaken for Russian (% of guesses)",
+          "Russian mistaken for language (% of guesses)"
+        ],
+        "rows": [
+          [
+            "Ukrainian",
+            "40.5",
+            "25.4"
+          ],
+          [
+            "Croatian",
+            "20.0",
+            "12.1"
+          ],
+          [
+            "Polish",
+            "31.7",
+            "17.3"
+          ],
+          [
+            "Czech",
+            "32.2",
+            "15.6"
+          ],
+          [
+            "Macedonian",
+            "35.5",
+            "10.2"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The suggestion rests on a claim about “every other Slavic language”: each was mistaken for Russian more readily than Russian was mistaken for it. Choice C states that comparison for every row of the table, and the data bear it out: 40.5 > 25.4, 20.0 > 12.1, 31.7 > 17.3, 32.2 > 15.6, and 35.5 > 10.2.",
+      "distractors": {
+        "A": {
+          "recipe": "PART: the single most extreme row",
+          "why_wrong": "This is accurate for Macedonian, but one language cannot show that the pattern holds for every Slavic language in the analysis."
+        },
+        "B": {
+          "recipe": "IRREL: a ranking across languages",
+          "why_wrong": "This is accurate, but it compares how often different languages were mistaken for Russian; it never compares those percentages with how often Russian was mistaken for each language."
+        },
+        "D": {
+          "recipe": "INACC: near-miss thresholds",
+          "why_wrong": "Croatian was mistaken for Russian on only 20.0% of guesses, not more than 30%, and Russian was mistaken for Ukrainian on 25.4%, not less than 20%."
+        }
+      },
+      "models": [
+        "3.20",
+        "3.24",
+        "3.23"
+      ],
+      "sources": [
+        {
+          "what": "Skirgård, Roberts, Yencken 2017, PLoS ONE 12(4): e0165934, Why are some languages confused for others? Investigating data from the Great Language Game (abstract and full text): online game created by Lars Yencken; players hear a speech sample and make a forced-choice guess from 2 or more alternatives; 15 million guesses, 400 recordings, 78 languages; more similar languages confused more; asymmetries of confusion; Table 2: a given Slavic language is more likely to be confused for Russian than Russian for it, Russian seen as the prototypical or at least best-known Slavic language; Ukrainian 40.5% / 25.4%, Croatian 20.0 / 12.1, Polish 31.7 / 17.3, Czech 32.2 / 15.6, Macedonian 35.5 / 10.2 (five of the table's ten languages)",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0165934"
+        }
+      ],
+      "notes": "Band 6. Social science (linguistics and perception). Real values from Table 2, five of its ten rows (the other five follow the same pattern, so the passage's “every other Slavic language” stays true). Duplicate scan (Great Language Game, Yencken, Skirgård, Slavic, language identification): Slavic hits concern Glagolitic, Kashubian and other topics; no match.",
+      "word_count": 106,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 13,
+        "fixes": [],
+        "status": "pass",
+        "note": "five rows confirmed against Table 2 image; all ten Slavic rows in the paper keep the pattern"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w14b6_10",
+      "template": "T2_lit_quote",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Literary quotation (translated novel): two-part claim (a character’s dream is earnest but vague); HALF earnest only, LURE a definite-sounding plan, LURE same keyword (treasure) about another character",
+      "passage": "Ashes is a 1904 novel by Grazia Deledda, translated from the Italian by Katharine Wylde in 1908. Early in the novel, Anania, an agricultural laborer in rural Sardinia, repeatedly assures Olì, the young woman he is courting, that he will discover treasure concealed among ancient stone ruins on a nearby hill. Deledda portrays Anania’s fantasy of sudden wealth as earnest but vague: ______",
+      "stem": "Which quotation from Ashes most effectively illustrates the claim?",
+      "options": [
+        "“‘If it isn’t here, then it’s there, and I intend to find it,’ he said to Olì.”",
+        "“He spoke seriously, his eyes shining with golden dreams. But he could not have told what exactly he intended to do with the treasure when he had found it.”",
+        "“‘Then I will leave this place. If you will come with me, I’ll take you to the continent. Oh, I know all about the continent!’”",
+        "“Olì protested; wept. She had no great faith in the treasure, but she let the love-making continue.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Anania’s fantasy is earnest, and it is vague. In choice B he speaks “seriously,” with “his eyes shining with golden dreams,” which shows he is earnest, yet he “could not have told what exactly he intended to do with the treasure,” which shows the dream is vague.",
+      "distractors": {
+        "A": {
+          "recipe": "HALF: earnest only",
+          "why_wrong": "Anania’s determination shows that he takes the search seriously, but nothing in the line suggests that his idea of the future is vague."
+        },
+        "C": {
+          "recipe": "LURE: a definite-sounding plan",
+          "why_wrong": "Here Anania names a plan, leaving with Olì for the continent, so the quotation suggests a specific aim rather than a vague one, and it does not mention the treasure."
+        },
+        "D": {
+          "recipe": "LURE: same keyword, wrong character",
+          "why_wrong": "This quotation mentions the treasure, but it describes Olì’s doubts about it, not the nature of Anania’s own dream."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.36",
+        "2.10"
+      ],
+      "sources": [
+        {
+          "what": "Grazia Deledda, Ashes (Cenere): A Sardinian Story, translated by Katharine Wylde (London and New York: John Lane, 1908), Project Gutenberg eBook 63962, Part I, Chapter I: Anania, a farm-labourer, courts Olì, says a treasure is hidden among the stones of the ruined nuraghe on the hill; all four quotations copied from this chapter. Italian original Cenere published 1904",
+          "url": "https://www.gutenberg.org/ebooks/63962"
+        }
+      ],
+      "notes": "Literature (Italian novel in translation, Sardinia). Quotations copied exactly (the source's italics for nuraghe and its accents on Olì kept as in the text). The passage calls the nuraghe “ancient ruins on a hill” (the text: “the ruined nuraghe on the hill”). Each wrong option fails one part of the two-part claim, the official literary pattern. Duplicate scan: no Ashes or Cenere item; the two live Deledda items use After the Divorce and The Mother (CID); one Deledda item in this batch.",
+      "word_count": 63,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "quotations verified verbatim against Gutenberg 63962"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w14b6_11",
+      "template": "T2_lit_quote",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Literary quotation (translated story): ironic two-part claim (lavish praise of a character undercut by a trivial detail); HALF trivial detail without praise, HALF praise without the deflating detail, OFF biographical fact",
+      "passage": "“How the Two Ivans Quarrelled” is a short story by Nikolai Gogol published in his 1835 collection Mirgorod. The story opens with its narrator describing Ivan Ivanovitch, a landowner in the small Ukrainian town of Mirgorod. Throughout this description, the narrator follows lavish praise of Ivan Ivanovitch with a detail so trivial that the praise seems absurd: ______",
+      "stem": "Which quotation from a translation of “How the Two Ivans Quarrelled” most effectively illustrates the claim?",
+      "options": [
+        "“Ivan Ivanovitch is very fond of receiving presents. They please him greatly.”",
+        "“And when Father Peter, the Protopope who lives at Koliberdas, invites a few guests, he always says that he knows of no one who so well fulfils all his Christian duties and understands so well how to live as Ivan Ivanovitch.”",
+        "“More than ten years have already passed since he became a widower. He never had any children.”",
+        "“A very fine man, Ivan Ivanovitch! He is very fond of melons: they are his favourite food.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "In choice D, the narrator exclaims, “A very fine man, Ivan Ivanovitch!” and then, as if offering proof, reports only, “He is very fond of melons.” The grand praise followed by so trivial a detail makes the praise seem absurd, as the claim says.",
+      "distractors": {
+        "A": {
+          "recipe": "HALF: a trivial detail with no lavish praise",
+          "why_wrong": "Liking presents is a small and somewhat unflattering detail, but the quotation contains no lavish praise for it to undercut."
+        },
+        "B": {
+          "recipe": "HALF: lavish praise with no deflating detail",
+          "why_wrong": "Father Peter’s praise of Ivan Ivanovitch is lavish, but nothing trivial follows it within the quotation to make it seem absurd."
+        },
+        "C": {
+          "recipe": "OFF: a plain biographical fact",
+          "why_wrong": "That Ivan Ivanovitch is a childless widower is neither praise nor a trivial detail that makes praise seem absurd."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.13",
+        "2.35"
+      ],
+      "sources": [
+        {
+          "what": "Nikolai Gogol, Taras Bulba and Other Tales (introduction by John Cournos), Project Gutenberg eBook 1197, How the Two Ivans Quarrelled, Chapter I, Ivan Ivanovitch and Ivan Nikiforovitch: Ivan Ivanovitch's house in Mirgorod; all four quotations copied from this chapter",
+          "url": "https://www.gutenberg.org/ebooks/1197"
+        },
+        {
+          "what": "Wikipedia, The Tale of How Ivan Ivanovich Quarreled with Ivan Nikiforovich: the final tale in Gogol's Mirgorod collection (1835)",
+          "url": "https://en.wikipedia.org/wiki/The_Tale_of_How_Ivan_Ivanovich_Quarreled_with_Ivan_Nikiforovich"
+        }
+      ],
+      "notes": "Literature (Russian story in translation, Ukraine). The translator of this English version is not named on the Gutenberg page, so the stem says “from a translation of” (as official 2.36 does) and the source line names no translator. Quotations copied exactly. The text also has a near-duplicate of the key (“A very fine man, Ivan Ivanovitch! The commissioner of Poltava knows him too.”), deliberately not offered. Duplicate scan (Gogol, Two Ivans, Ivan Ivanovich, Ivan Nikiforovich, Mirgorod): the only Gogol item is a TSP item on Dead Souls; one Gogol item in this batch.",
+      "word_count": 58,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "quotations verified verbatim against Gutenberg 1197"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w14b6_12",
+      "template": "T1_single",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Hypothetical finding supports a causal claim (tracing the strokes deepens appreciation of calligraphy); key compares the two viewing conditions on appreciation; SUBJ viewers' experience instead of the instruction, OFF viewing time, OPP less inspiration",
+      "passage": "Japanese calligraphy is admired partly for the visible traces left by the brush, which allow a viewer, in principle, to reconstruct the order and direction in which each stroke was made. Kazuki Matsumoto and Takeshi Okada wondered whether attending to this process changes how people respond to calligraphy. In online experiments, they instructed some participants to trace the lines of calligraphic works with their eyes, following the path the brush would have taken, while telling others to think about whatever they liked as they viewed the same works. The researchers hypothesized that this tracing method would deepen viewers’ appreciation of calligraphy.",
+      "stem": "Which finding, if true, would most directly support Matsumoto and Okada’s hypothesis?",
+      "options": [
+        "Participants who used the tracing method reported feeling more admiration for the works, and more inspired by them, than did participants who viewed the works freely.",
+        "Participants who often visit calligraphy exhibitions expressed more admiration for the works than did participants who rarely visit them, however they had been told to view the works.",
+        "Participants who used the tracing method needed more time, on average, to finish viewing each work than did participants who viewed the works freely.",
+        "Participants who used the tracing method rated the works as less inspiring than did participants who were told to think about whatever they liked."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The hypothesis is that the tracing method “would deepen viewers’ appreciation of calligraphy.” Choice A shows that participants who traced the strokes felt more admiration and inspiration than those who viewed the same works freely, which is exactly the difference the hypothesis predicts.",
+      "distractors": {
+        "B": {
+          "recipe": "SUBJ: viewers' experience, not the viewing method",
+          "why_wrong": "This compares frequent and infrequent exhibition visitors, not participants who did and did not use the tracing method, so it says nothing about the method’s effect."
+        },
+        "C": {
+          "recipe": "OFF: time spent, not appreciation",
+          "why_wrong": "Taking longer to view each work does not show that the viewers appreciated the works more."
+        },
+        "D": {
+          "recipe": "OPP: tracing lowers appreciation",
+          "why_wrong": "If tracing made the works seem less inspiring, the method would weaken appreciation, the opposite of what the researchers hypothesized."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.21",
+        "2.38"
+      ],
+      "sources": [
+        {
+          "what": "Matsumoto and Okada 2021, Frontiers in Human Neuroscience 15: 654610, Imagining How Lines Were Drawn: The Appreciation of Calligraphy and the Facilitative Factor Based on the Viewer's Rating and Heart Rate (abstract and full text): two web-based experiments; some participants instructed to view calligraphy by tracing it with their eyes (the tracing method), others told to feel free to think and imagine whatever they wanted; Study 1 (N = 103) tracing method elicits stronger admiration, inspiration and empathy; focus on Japanese calligraphy; recognizing the writing process of calligraphy",
+          "url": "https://www.frontiersin.org/articles/10.3389/fnhum.2021.654610/full"
+        }
+      ],
+      "notes": "Humanities and psychology (aesthetics of Japanese calligraphy). The key's admiration and inspiration match the paper's Study 1 result. Duplicate scan (Matsumoto, Okada, calligraphy tracing, writing process): calligraphy hits concern calligraphy-trained artists, typefaces and scripts; no item on how viewers appreciate calligraphy.",
+      "word_count": 101,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Study 1 result (admiration, inspiration) confirmed in the abstract"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w14b6_13",
+      "template": "T1_single",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Hypothetical finding supports a hypothesis that a busy working memory weakens aesthetic experiences; key links reported load to savoring; OFF field of study, OFF kind of art, OPP no relation",
+      "passage": "Some psychologists propose that an aesthetic experience, such as being moved by a song or a sunset, requires concentrating working memory (the limited mental capacity used to hold and manipulate information) on what is being experienced. If so, people whose working memory is already occupied should have weaker aesthetic experiences. To test this idea outside the laboratory, Rosalie Weigand and Thomas Jacobsen asked 115 university students to complete brief questionnaires every day for two weeks, reporting any aesthetic experiences and how much mental effort they were devoting to other things at the time. They hypothesized that the students would savor aesthetic experiences less when their working memory was heavily loaded.",
+      "stem": "Which finding, if true, would most directly support Weigand and Jacobsen’s hypothesis?",
+      "options": [
+        "Students majoring in the arts reported aesthetic experiences more often, on average, than students majoring in other subjects did.",
+        "Students reported aesthetic experiences in response to music more often than in response to paintings, buildings, or landscapes.",
+        "When students reported a heavy load on their working memory, they also reported enjoying their aesthetic experiences less fully than when the load was light.",
+        "How intensely students savored their aesthetic experiences was unrelated to how much mental effort they were devoting to other tasks and concerns at the time."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The hypothesis is that students “would savor aesthetic experiences less when their working memory was heavily loaded.” Choice C reports exactly that link: when the students’ working memory was heavily loaded, they enjoyed their aesthetic experiences less fully than when it was lightly loaded.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: field of study, not working memory load",
+          "why_wrong": "A difference between arts majors and other students says nothing about how a busy working memory affects aesthetic experiences."
+        },
+        "B": {
+          "recipe": "OFF: kind of stimulus",
+          "why_wrong": "Which kinds of things produced aesthetic experiences is unrelated to whether those experiences were weaker when working memory was occupied."
+        },
+        "D": {
+          "recipe": "OPP: no relation",
+          "why_wrong": "If savoring did not depend on how occupied the students’ minds were, the hypothesis would be weakened, not supported."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.43",
+        "2.7"
+      ],
+      "sources": [
+        {
+          "what": "Weigand and Jacobsen 2021, PLoS ONE 16(3): e0248529, Beauty and the busy mind: Occupied working memory resources impair aesthetic experiences in everyday life (abstract and full text): aesthetic mode of processing entails concentrating working memory resources on the aesthetic stimulus; working memory a limited-capacity system; two-week experience sampling study of 115 undergraduate students with daily questionnaires, 15,047 reports; current working memory load and savoring of aesthetic experiences; higher working memory load associated with fewer aesthetic experiences and reduced savoring",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0248529"
+        }
+      ],
+      "notes": "Social science (psychology of aesthetics, Germany). The paper's complicating result (demanding second tasks enhanced savoring) is left out of the passage and no option touches second tasks, so no option rests on it. Duplicate scan (Weigand, Jacobsen, working memory with aesthetic or beauty, savoring): no match.",
+      "word_count": 110,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "115 students, two weeks, load and savoring confirmed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w14b6_14",
+      "template": "Q1_P3_pairwise",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Data completion: two pairwise comparisons that together show variation in the size of a gap; SAME a shared direction offered as variation, INACC values swapped between columns, WDIR the two languages swapped",
+      "passage": "Psycholinguists use the term “age of acquisition” to describe how old children usually are when they learn a particular word. Magdalena Łuniewska and colleagues asked adult speakers of seven languages to estimate the acquisition age of each of 299 common words. Comparing, in each language, the 30 words rated as acquired earliest with the 30 rated as acquired latest, the researchers found that late-acquired words were generally longer, measured in phonemes (individual speech sounds). Yet the gap in length differed markedly across languages: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "in both American English and Czech, the latest-learned words contained more phonemes, on average, than the earliest-learned words did.",
+        "in Persian, the latest-learned words had more than double the average number of phonemes of the earliest-learned words, whereas in Malay they had only about 1.3 phonemes more.",
+        "in Scottish Gaelic, the earliest-learned words averaged 7.27 phonemes, while the latest-learned words averaged only 4.35 phonemes.",
+        "in Malay, the latest-learned words had more than double the average number of phonemes of the earliest-learned words, whereas in Persian they had only about 1.3 phonemes more on average."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Average Length of Earliest- and Latest-Learned Words in Five Languages",
+        "columns": [
+          "Language",
+          "30 earliest-learned words (phonemes)",
+          "30 latest-learned words (phonemes)"
+        ],
+        "rows": [
+          [
+            "American English",
+            "3.29",
+            "5.97"
+          ],
+          [
+            "Czech",
+            "4.26",
+            "6.61"
+          ],
+          [
+            "Scottish Gaelic",
+            "4.35",
+            "7.27"
+          ],
+          [
+            "Malay",
+            "5.45",
+            "6.74"
+          ],
+          [
+            "Persian",
+            "5.03",
+            "11.40"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "To show that the difference “differed markedly across languages,” the choice must contrast a language with a large gap and one with a small gap. In Persian, the latest-learned words averaged 11.40 phonemes against 5.03 for the earliest (more than twice as many), while in Malay the figures were 6.74 and 5.45, a difference of only about 1.3 phonemes.",
+      "distractors": {
+        "A": {
+          "recipe": "SAME: a shared direction offered as variation",
+          "why_wrong": "This is accurate, but it shows that the late-learned words were longer in both languages, not that the size of the difference varied."
+        },
+        "C": {
+          "recipe": "INACC: values swapped between columns",
+          "why_wrong": "In Scottish Gaelic the earliest-learned words averaged 4.35 phonemes and the latest-learned words 7.27, not the reverse."
+        },
+        "D": {
+          "recipe": "WDIR: the two languages swapped",
+          "why_wrong": "The large gap belongs to Persian (5.03 vs 11.40) and the small one to Malay (5.45 vs 6.74), not the other way around."
+        }
+      },
+      "models": [
+        "2.24",
+        "2.28",
+        "2.32"
+      ],
+      "sources": [
+        {
+          "what": "Łuniewska, Wodniecka, Miller, Smolík, Butcher, Chondrogianni and others 2019, PLoS ONE 14(8): e0220611, Age of acquisition of 299 words in seven languages: American English, Czech, Gaelic, Lebanese Arabic, Malay, Persian and Western Armenian (abstract and full text): subjective AoA ratings by adult participants; earliest and latest 30 words in each language compared; Table 4 length in phonemes, earliest vs latest: American English 3.29 vs 5.97, Czech 4.26 vs 6.61, Gaelic 4.35 vs 7.27, Malay 5.45 vs 6.74, Persian 5.03 vs 11.40; latest words longer in all languages except Lebanese Arabic (significance)",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0220611"
+        }
+      ],
+      "notes": "Social science (linguistics and child language). Real means from Table 4 (five of seven languages; Lebanese Arabic, where the difference was not significant, and Western Armenian left out). “Up to 37 words if tied” simplified to 30. Duplicate scan (age of acquisition, AoA, word length, Łuniewska): live WiC items on AoA concern borrowing and language change; no item on word length by AoA.",
+      "word_count": 84,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 12,
+        "fixes": [],
+        "status": "pass",
+        "note": "ten values confirmed against Table 4 image"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w14b6_15",
+      "template": "Q1_P5_control",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Data completion: three viewing conditions with before and after tests; key gives the gain in the right measure for the treatment against both other groups; IRREL wrong measure, IRREL a starting level, INACC a fall that did not happen",
+      "passage": "Many people learning English as a foreign language watch English-language television with subtitles. To test whether this habit sharpens listening skills, Joan Birulés-Muntané and Salvador Soto-Faraco had Spanish students of English watch the first episode of the British drama Downton Abbey with English subtitles, Spanish subtitles, or no subtitles, and gave them listening and vocabulary tests before and after viewing. Watching with English subtitles appeared to help listening the most: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "the average listening score of students who watched with English subtitles rose by about 4 points, while those of the other two groups rose by less than 2 points or not at all.",
+        "the average vocabulary score of students who watched with no subtitles rose by 1.3 points, more than the vocabulary score of either subtitled group did.",
+        "students who watched with Spanish subtitles had the highest average listening score before viewing, 12.20 points, of the three groups.",
+        "the average listening score of students who watched with Spanish subtitles fell after viewing, while that of students who watched with English subtitles rose."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Average Test Scores Before and After Watching the Episode",
+        "columns": [
+          "Subtitles",
+          "Listening, before",
+          "Listening, after",
+          "Vocabulary, before",
+          "Vocabulary, after"
+        ],
+        "rows": [
+          [
+            "English",
+            "10.40",
+            "14.45",
+            "9.30",
+            "10.20"
+          ],
+          [
+            "Spanish",
+            "12.20",
+            "12.20",
+            "10.30",
+            "9.55"
+          ],
+          [
+            "None",
+            "9.95",
+            "11.65",
+            "9.95",
+            "11.25"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement says that English subtitles “appeared to help listening the most,” so the data must compare listening gains across all three groups. Listening scores rose from 10.40 to 14.45 (about 4 points) with English subtitles, but only from 9.95 to 11.65 (1.70 points) with no subtitles and not at all (12.20 both times) with Spanish subtitles.",
+      "distractors": {
+        "B": {
+          "recipe": "IRREL: the wrong test",
+          "why_wrong": "This is accurate, but it concerns vocabulary rather than listening, and it describes the group with no subtitles."
+        },
+        "C": {
+          "recipe": "IRREL: a starting level, not a change",
+          "why_wrong": "This is accurate, but a score before viewing cannot show which way of watching helped listening."
+        },
+        "D": {
+          "recipe": "INACC: a fall that did not happen",
+          "why_wrong": "The Spanish-subtitle group’s listening score was 12.20 both before and after viewing; it did not fall."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.19",
+        "2.14"
+      ],
+      "sources": [
+        {
+          "what": "Birulés-Muntané and Soto-Faraco 2016, PLoS ONE 11(6): e0158409, Watching Subtitled Films Can Help Learning Foreign Languages (abstract and full text): intermediate Spanish students of English as a foreign language; first episode of the 2010 British series Downton Abbey with English, Spanish or no subtitles (N = 20 each); listening and vocabulary tests before and after viewing; listening improved significantly more after English subtitles; Table 1 averages: listening none 9.95 to 11.65, English 10.40 to 14.45, Spanish 12.20 to 12.20; vocabulary none 9.95 to 11.25, English 9.30 to 10.20, Spanish 10.30 to 9.55",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0158409"
+        }
+      ],
+      "notes": "Social science (language learning, Spain). Real averages from Table 1 (standard deviations and percentages left out). First name Joan confirmed on the Universitat Pompeu Fabra repository record. Duplicate scan (subtitles, Downton Abbey, Soto-Faraco, Birulés-Muntané): subtitle hits concern composers' and novelists' subtitles; no match.",
+      "word_count": 71,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 14,
+        "fixes": [],
+        "status": "pass",
+        "note": "twelve values confirmed against Table 1 image"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.medium.w14b6_16",
+      "template": "T1_compete",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "Hypothetical finding supports one of two explanations of language divergence (geographic isolation vs conflict and identity marking); key ties faster divergence to distance between islands; OPP divergence with warfare, OFF community size, OFF number of speakers",
+      "passage": "Linguists disagree about why some regions are home to extraordinary numbers of languages. One view holds that languages diverge mainly when communities are separated from one another, so that their vocabularies gradually drift apart; another holds that divergence is driven by conflict between neighboring groups, which may use distinctive speech to mark their identity. Cecilia Padilla-Iglesias and colleagues compared rates at which words were gained and lost in 50 Austronesian languages, a family spread across many islands of the Pacific and Indian Oceans, and concluded that geographic isolation was the stronger driver of divergence.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Languages of groups that frequently waged war on their neighbors gained and lost words faster than closely related languages of more peaceful groups did over the same period.",
+        "Languages spoken by large communities gained new words faster than closely related languages spoken by small communities did.",
+        "The 50 languages varied widely in their numbers of speakers, from a few hundred people to several million people.",
+        "Closely related languages spoken on islands far apart from each other had lost words much faster than closely related languages spoken on islands near each other."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that “geographic isolation was the stronger driver of divergence.” Choice D shows that related languages separated by greater distances lost words faster, so their vocabularies drifted apart more quickly, which is what the isolation view predicts.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the rival’s prediction",
+          "why_wrong": "Faster word change among warring groups would support the view that conflict between neighbors drives divergence, the explanation the researchers rejected."
+        },
+        "B": {
+          "recipe": "OFF: community size, a third factor",
+          "why_wrong": "A link between community size and the creation of new words bears on neither isolation nor conflict, so it cannot show which one drives divergence."
+        },
+        "C": {
+          "recipe": "OFF: a fact about the sample",
+          "why_wrong": "How many people speak each language says nothing about why the languages diverged."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.30",
+        "3.8"
+      ],
+      "sources": [
+        {
+          "what": "Padilla-Iglesias, Gjesfjeld, Vinicius 2020, PLoS ONE 15(12): e0243171, Geographical and social isolation drive the evolution of Austronesian languages (abstract): studies disagree on whether geographical isolation and reduced exchange or warfare among neighbouring groups and language as a marker of group identity drive linguistic divergence; 50 Austronesian languages; rates of word gain, loss and lexical turnover; sister-pairs approach; larger communities create new words faster; warfare hinders differentiation; geographical isolation a strong driver of lexical evolution through faster word loss; dispersal across relatively isolated islands",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0243171"
+        }
+      ],
+      "notes": "Social science (linguistics, Austronesian languages). Both views are unattributed, as the abstract frames them. B is true in the paper (community size) but bears on neither view. Duplicate scan (Padilla-Iglesias, Austronesian, word gain or loss, lexical turnover): Austronesian hits concern migration, crops, Madagascar and a moribund language; no item on what drives divergence.",
+      "word_count": 94,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "abstract: isolation a strong driver via word loss, warfare hinders differentiation"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w14b6_17",
+      "template": "Q1_P1_lookup",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "Data completion: lookup of one named row; value-only options from the other rows (wrong group)",
+      "passage": "Rusyn is an East Slavic language written in the Cyrillic alphabet. Most of its speakers live in Carpathian Ruthenia, a mountainous region of central and eastern Europe, but a sizable community in the Vojvodina province of Serbia speaks a distinct variety called Pannonian Rusyn. Consulting national census figures, a student compiled the number of Rusyn speakers in several countries. According to the census figures, Ukraine had 6,725 Rusyn speakers in 2001, while in 2002 Serbia had ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "38,679.",
+        "15,626.",
+        "2,337.",
+        "1,113."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Rusyn Speakers in Five Countries, According to National Censuses",
+        "columns": [
+          "Country",
+          "Census year",
+          "Number of Rusyn speakers"
+        ],
+        "rows": [
+          [
+            "Slovakia",
+            "2021",
+            "38,679"
+          ],
+          [
+            "Serbia",
+            "2002",
+            "15,626"
+          ],
+          [
+            "Ukraine",
+            "2001",
+            "6,725"
+          ],
+          [
+            "Croatia",
+            "2001",
+            "2,337"
+          ],
+          [
+            "Hungary",
+            "2001",
+            "1,113"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement needs the number of Rusyn speakers in Serbia. According to the table, Serbia had 15,626 Rusyn speakers.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row (Slovakia)",
+          "why_wrong": "38,679 is the number of Rusyn speakers in Slovakia, not Serbia."
+        },
+        "C": {
+          "recipe": "wrong row (Croatia)",
+          "why_wrong": "2,337 is the number of Rusyn speakers in Croatia, not Serbia."
+        },
+        "D": {
+          "recipe": "wrong row (Hungary)",
+          "why_wrong": "1,113 is the number of Rusyn speakers in Hungary, not Serbia."
+        }
+      },
+      "models": [
+        "1.44",
+        "1.37",
+        "1.43"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Rusyn language: East Slavic language spoken by Rusyns in parts of Central and Eastern Europe, written in Cyrillic; majority of speakers live in Carpathian Ruthenia; Pannonian Rusyn spoken in Vojvodina, Serbia; infobox native speakers (censuses cited 2001 to 2013): Slovakia 38,679, Serbia 15,626, Poland 10,000, Ukraine 6,725 (2001 census), Croatia 2,337, Hungary 1,113, Czech Republic 777",
+          "url": "https://en.wikipedia.org/wiki/Rusyn_language"
+        }
+      ],
+      "notes": "Social science (languages of central Europe). Real figures from the page's infobox; Poland (an approximate 10,000, not a census count) and the Czech Republic left out; census years differ by country (2001 to 2013), so the table names no year. Duplicate scan (Rusyn, Ruthenia, Pannonian, Lemko): no match.",
+      "word_count": 77,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "added a Census year column (Slovakia 2021, Serbia 2002, Ukraine 2001, Croatia 2001, Hungary 2001, from the infobox references) and the years to the blank sentence, so figures from different censuses no longer read as one count; values confirmed on the page",
+          "table title capitalised “According to”"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w14b6_18",
+      "template": "Q1_P1_lookup",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "Data completion: lookup of one cell in a two-measure table; options from the wrong column, wrong rows",
+      "passage": "Brazil’s population includes the descendants of immigrants from Europe, Asia, and elsewhere. Economist Leonardo Monasterio used historical records, such as registers of immigrants arriving in São Paulo, to classify Brazilian surnames by ancestry, and then applied his method to the surnames of more than 46 million workers. A student reviewing his results noted that 7.2% of the workers had a last name of Italian origin, while ______ had a last name of German origin.",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "20.5%",
+        "0.8%",
+        "3.2%",
+        "88.1%"
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Ancestry of Surnames in Brazil",
+        "columns": [
+          "Ancestry",
+          "Share of distinct surnames",
+          "Share of workers"
+        ],
+        "rows": [
+          [
+            "Iberian",
+            "27.4%",
+            "88.1%"
+          ],
+          [
+            "Italian",
+            "32.4%",
+            "7.2%"
+          ],
+          [
+            "German",
+            "20.5%",
+            "3.2%"
+          ],
+          [
+            "Eastern European",
+            "13.1%",
+            "0.8%"
+          ],
+          [
+            "Japanese",
+            "6.6%",
+            "0.7%"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement compares shares of workers, citing the Italian figure of 7.2% from the “Share of workers” column. In that column, the share of workers with a last name of German origin is 3.2%.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong column (share of distinct surnames)",
+          "why_wrong": "20.5% is the German share of distinct surnames, not the share of workers with a German last name."
+        },
+        "B": {
+          "recipe": "wrong row (Eastern European)",
+          "why_wrong": "0.8% is the share of workers with a last name of Eastern European origin."
+        },
+        "D": {
+          "recipe": "wrong row (Iberian)",
+          "why_wrong": "88.1% is the share of workers with a last name of Iberian origin."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.38",
+        "1.24"
+      ],
+      "sources": [
+        {
+          "what": "Monasterio 2017, PLoS ONE 12(5): e0176890, Surnames and ancestry in Brazil (abstract and full text): Leonardo Monasterio, Institute for Applied Economic Research; method classifying the ancestry of Brazilian surnames from historical sources including the registers of the Immigration Museum in São Paulo; applied to more than 46 million workers; categories Iberian, Italian, Japanese, German, East European; Table 5 by last or unique surname: % of unique surnames Iberian 27.4, Italian 32.4, German 20.5, Eastern Europe 13.1, Japanese 6.6; % of individuals 88.1, 7.2, 3.2, 0.8, 0.7",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176890"
+        }
+      ],
+      "notes": "Social science (history of immigration and economics, Brazil). Real values from Table 5 (the individuals' counts column left out). The two-column table makes the easy lookup turn on choosing the right column, as in official 1.38. Duplicate scan (Monasterio, surname ancestry, Brazilian surnames): one Transitions item on English and Scottish surnames, a different premise; no match.",
+      "word_count": 74,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass",
+        "note": "ten values confirmed against Table 5 image"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w14b6_19",
+      "template": "T1_single",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "Hypothetical finding supports a heritability claim; key is the identical-versus-fraternal twin comparison the passage glosses; OFF sex difference, OFF kind of stimulus, OPP shared home explains similarity",
+      "passage": "Aesthetic chills, the shivers or goosebumps some people feel when deeply moved by music, art, or nature, occur across many cultures. But people differ greatly in how often they experience them. Identical twins share nearly all of their genes, whereas fraternal twins share only about half. Using survey responses from more than 14,000 twins in the Netherlands, Giacomo Bignardi and colleagues concluded that the tendency to feel aesthetic chills is partly heritable, or influenced by genes.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Pairs of identical twins were more similar to each other in how often they felt aesthetic chills than pairs of fraternal twins were.",
+        "Women in the study reported feeling aesthetic chills more often than men in the study did.",
+        "Most participants who felt aesthetic chills reported feeling them while listening to music.",
+        "Twins raised in the same home were equally similar in how often they felt aesthetic chills, whether they were identical twins or fraternal twins."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "If genes influence the tendency to feel chills, twins who share more genes should be more alike. The text says that identical twins share “nearly all of their genes” and fraternal twins “only about half,” so identical twins being more similar, as choice A says, would support the conclusion.",
+      "distractors": {
+        "B": {
+          "recipe": "OFF: a sex difference",
+          "why_wrong": "A difference between women and men does not show whether genes, rather than upbringing or culture, shape the tendency to feel chills."
+        },
+        "C": {
+          "recipe": "OFF: what triggers chills",
+          "why_wrong": "Knowing that music triggers chills most often says nothing about whether the tendency to feel them is inherited."
+        },
+        "D": {
+          "recipe": "OPP: no genetic effect",
+          "why_wrong": "If sharing more genes did not make twins more alike, the shared home rather than genes would explain their similarity, which weakens the conclusion."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.35",
+        "1.41"
+      ],
+      "sources": [
+        {
+          "what": "Bignardi, Chamberlain, Kevenaar, Tamimy, Boomsma 2022, Scientific Reports 12: 3247, On the etiology of aesthetic chills: a behavioral genetic study (abstract): aesthetic chills experienced across cultures; individuals vary widely in propensity; data from 14,127 twins (8,995 pairs), Netherlands Twin Register; heritability estimated at 0.36; females more prone than males; propensity not shaped by nurture alone but reflects genetic propensities",
+          "url": "https://www.nature.com/articles/s41598-022-07161-z"
+        }
+      ],
+      "notes": "Social science (behavioral genetics and aesthetics, Netherlands). The twin-design gloss in sentence 2 is general background, so the easy key is one step. B is true in the paper but off-target. Duplicate scan (aesthetic chills, Bignardi, Boomsma, twins, heritable): a live Boundaries item on chills and personality and other twin or heritability items concern other premises; no match.",
+      "word_count": 76,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "14,127 twins, heritability 0.36 confirmed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w14b6_20",
+      "template": "Q1_P2_extreme",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "Data completion: maximum in one named column; name-only options (the other rows, including the maximum of a different column order)",
+      "passage": "The Northern Way of the Camino de Santiago, a pilgrimage route, runs along Spain’s northern coast through four autonomous communities: the Basque Country, Cantabria, Asturias, and Galicia. In many towns along the route, people play skittles, a traditional game in which players knock down wooden pins with a ball. José E. Rodríguez-Fernández and colleagues surveyed an informant in each of the route’s 89 municipalities about skittles there. According to their data, the community with the most skittles alleys along the route was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Asturias.",
+        "the Basque Country.",
+        "Galicia.",
+        "Cantabria."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Skittles along the Northern Way of the Camino de Santiago",
+        "columns": [
+          "Autonomous community",
+          "Municipalities on the route",
+          "Skittles alleys",
+          "Federated skittles clubs"
+        ],
+        "rows": [
+          [
+            "Basque Country",
+            "29",
+            "33",
+            "26"
+          ],
+          [
+            "Cantabria",
+            "25",
+            "177",
+            "92"
+          ],
+          [
+            "Asturias",
+            "21",
+            "67",
+            "41"
+          ],
+          [
+            "Galicia",
+            "14",
+            "14",
+            "3"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement asks which community had the most skittles alleys. In the “Skittles alleys” column, Cantabria has 177, more than Asturias (67), the Basque Country (33), or Galicia (14).",
+      "distractors": {
+        "A": {
+          "recipe": "second highest",
+          "why_wrong": "Asturias had 67 skittles alleys, fewer than Cantabria’s 177."
+        },
+        "B": {
+          "recipe": "maximum of a different column",
+          "why_wrong": "The Basque Country had the most municipalities on the route (29) but only 33 skittles alleys."
+        },
+        "C": {
+          "recipe": "minimum, not maximum",
+          "why_wrong": "Galicia had the fewest skittles alleys, 14."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.21",
+        "1.23"
+      ],
+      "sources": [
+        {
+          "what": "Rodríguez-Fernández, Lorenzo-Moledo, García-Álvarez, Míguez-Salina 2020, Frontiers in Psychology 11: 588223, The Game of Skittles on the Northern Route of the Camino de Santiago (abstract and full text): one informant for each of the 89 municipalities on the Northern Way; Basque Country, Cantabria, Asturias, Galicia; 291 skittles alleys, 60.82% in Cantabria, 23.02% Asturias, 11.34% Basque Country, 4.81% Galicia (177, 67, 33, 14); federated clubs 92 Cantabria, 41 Asturias, 26 Basque Country, 3 Galicia; municipalities with alleys: Cantabria 24 of 25, Asturias 15 of 21, Basque Country 13 of 29, Galicia 5 of 14",
+          "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2020.588223/full"
+        }
+      ],
+      "notes": "Social science and culture (traditional games, northern Spain). Alley counts computed from the paper's percentages of 291 (each rounds to a whole number: 176.99, 66.99, 33.00, 14.00); clubs and municipality counts as stated in the text (Galicia's 14 municipalities from the alleys paragraph; another paragraph says 11, so the table follows the larger count, which keeps 89 in total). The game's description (pins knocked down with a ball) is general. Duplicate scan (skittles, ninepins, bolos, Camino): Camino hits are unrelated; no match.",
+      "word_count": 83,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [],
+        "status": "pass",
+        "note": "alley counts (291 x shares) and club and municipality counts confirmed in the full text"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.easy.w14b6_21",
+      "template": "T2_lit_quote",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "Literary quotation (short story): single-trait claim (a character cares more about gardens than about the people around him); LURE another character's lack of interest, LURE gardening detail about his clothes, HALF indifference with no garden",
+      "passage": "“Gardener Jim” is a short story by Alice Brown published in her 1910 collection Country Neighbors. In the story, Mrs. Marshall calls Jim, an elderly man who tends his neighbors’ gardens without pay, over to her gate to ask him about a quarrel between two sisters from decades earlier. Brown suggests that Jim is considerably more interested in gardens than in the people around him: ______",
+      "stem": "Which quotation from “Gardener Jim” most effectively illustrates the claim?",
+      "options": [
+        "“Mrs. Marshall, the large lady at the gate, splendidly starched in her afternoon calico, regarded him without personal interest.”",
+        "“His blue overalls and jumper were threadbare under the soft brown they had achieved through his strenuous kneeling and the general intimacy of weeds and sod.”",
+        "“Jim’s eyes traveled past her to the garden in the rear of the house, where yellow flower-de-luce was beginning to blow.”",
+        "“Jim answered without hesitation or interest: ‘’Twas about a man. They both on ’em set by one man, an’ he led ’em on.’”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "While Mrs. Marshall is speaking to him, Jim’s eyes travel “past her to the garden,” where flowers are beginning to bloom. Looking beyond the person addressing him to the plants shows that the garden interests him more than she does, so choice C illustrates the claim.",
+      "distractors": {
+        "A": {
+          "recipe": "LURE: the other character’s lack of interest",
+          "why_wrong": "This describes Mrs. Marshall’s lack of interest in Jim, not Jim’s greater interest in gardens than in people."
+        },
+        "B": {
+          "recipe": "LURE: a gardening detail about his clothes",
+          "why_wrong": "Jim’s worn work clothes show that he spends time kneeling in gardens, but they do not show that he cares more about gardens than about people."
+        },
+        "D": {
+          "recipe": "HALF: indifference with no garden",
+          "why_wrong": "Jim answers “without hesitation or interest,” but nothing here shows his interest in gardens, so the quotation does not illustrate the comparison the claim makes."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.16",
+        "1.39"
+      ],
+      "sources": [
+        {
+          "what": "Alice Brown, Country Neighbors (Boston and New York: Houghton Mifflin, 1910), Project Gutenberg eBook 24540, story Gardener Jim: Mrs. Marshall calls to Jim at her gate and asks about the Miller twins' quarrel; all four quotations copied from the story's opening",
+          "url": "https://www.gutenberg.org/ebooks/24540"
+        }
+      ],
+      "notes": "Literature (American short story, New England). The source line names the 1910 collection rather than a story date, since the story may have appeared in a magazine first. Quotations copied exactly (the dialect apostrophes kept; the source's double quotation marks inside the narration become single marks inside the option's quotation, CB style). Duplicate scan: the live Alice Brown items use Tiverton Tales and Meadow-Grass stories; no Country Neighbors or Gardener Jim item; one Alice Brown item in this batch.",
+      "word_count": 66,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "passage: “interrupts” became “calls ... over to her gate” (she hails him as he passes) and “voluntarily” became “without pay” (the story: “without money an’ without price”)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.easy.w14b6_22",
+      "template": "Q1_P3_pairwise",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "Data completion: one pairwise comparison in a named year; factorial-style options (swapped values, wrong year, misattached columns)",
+      "passage": "Aranese, a standardized variety of the Occitan language, is spoken in the Val d’Aran, a mountain valley in northwestern Catalonia, Spain, near the French border. In 2010 the Parliament of Catalonia declared it an official language of the region. Periodic surveys ask the valley’s residents whether they can understand, speak, read, and write Aranese. Although people typically learn to speak a language before learning to read it, in 2018 more residents could read Aranese than could speak it: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "6,234 residents could read Aranese, while 5,087 could speak it.",
+        "5,087 residents could read Aranese, while 6,234 could speak it.",
+        "5,020 residents could read Aranese, while 4,710 could speak it.",
+        "7,060 residents could read Aranese, while 3,880 could speak it."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Residents of the Val d’Aran Who Can Use Aranese",
+        "columns": [
+          "Year",
+          "Can understand",
+          "Can speak",
+          "Can read",
+          "Can write"
+        ],
+        "rows": [
+          [
+            "1996",
+            "6,295",
+            "4,534",
+            "4,145",
+            "1,746"
+          ],
+          [
+            "2008",
+            "6,600",
+            "4,800",
+            "5,000",
+            "2,900"
+          ],
+          [
+            "2013",
+            "6,840",
+            "4,710",
+            "5,020",
+            "2,950"
+          ],
+          [
+            "2018",
+            "7,060",
+            "5,087",
+            "6,234",
+            "3,880"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement is about 2018. In that row, 6,234 residents could read Aranese and 5,087 could speak it, so more could read it than speak it, as choice A says.",
+      "distractors": {
+        "B": {
+          "recipe": "values swapped between columns",
+          "why_wrong": "In 2018, 6,234 is the number who could read Aranese and 5,087 the number who could speak it, not the reverse."
+        },
+        "C": {
+          "recipe": "wrong row (2013)",
+          "why_wrong": "5,020 and 4,710 are the 2013 figures for reading and speaking, not the 2018 figures."
+        },
+        "D": {
+          "recipe": "values from the wrong columns",
+          "why_wrong": "In 2018, 7,060 is the number who could understand Aranese and 3,880 the number who could write it."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.7",
+        "1.27"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Aranese dialect: standardized form of the Pyrenean Gascon variety of Occitan spoken in the Val d'Aran, northwestern Catalonia, near the Spanish-French border; declared third official language in Catalonia by the Parliament of Catalonia in 2010; table Knowledge of Aranese in Val d'Aran (IDESCAT census and Generalitat surveys): 1996 understand 6,295, speak 4,534, read 4,145, write 1,746; 2008 6,600, 4,800, 5,000, 2,900; 2013 6,840, 4,710, 5,020, 2,950; 2018 7,060, 5,087, 6,234, 3,880",
+          "url": "https://en.wikipedia.org/wiki/Aranese_dialect"
+        }
+      ],
+      "notes": "Social science (minority languages, Catalonia). Real counts from the page's table (the 2001 row and the percentages left out). Duplicate scan (Aranese, Val d'Aran, Occitan, Gascon): no match.",
+      "word_count": 79,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [],
+        "status": "pass",
+        "note": "sixteen values confirmed against the page table (2001 column omitted)"
+      }
+    }
+  ],
+  "done": true
+}

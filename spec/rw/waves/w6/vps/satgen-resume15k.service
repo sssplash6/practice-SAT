@@ -1,0 +1,7 @@
+[Unit]
+Description=Resume the R&W run and finish it at 15,000 questions
+After=herdr-server.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/satbank/spec/rw/waves/w6/vps/satgen_resume15k.py

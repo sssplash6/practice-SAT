@@ -1,0 +1,1108 @@
+{
+  "skill": "Rhetorical Synthesis",
+  "slug": "rhetorical_synthesis",
+  "part": "w10b4",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "EXPL",
+        "name": "Explain (cause, origin, advantage, mechanism, definition, significance)"
+      },
+      {
+        "code": "GEN",
+        "name": "Generalization, with or without support"
+      },
+      {
+        "code": "AUD_FAM",
+        "name": "Present or describe to an already familiar audience"
+      },
+      {
+        "code": "DESC",
+        "name": "Describe"
+      },
+      {
+        "code": "DIFF",
+        "name": "Difference"
+      },
+      {
+        "code": "AUD_NEW",
+        "name": "Introduce or describe to an unfamiliar or new audience"
+      },
+      {
+        "code": "EMPH",
+        "name": "Emphasize one attribute"
+      },
+      {
+        "code": "RANK",
+        "name": "Order or relative degree"
+      },
+      {
+        "code": "EXAMPLE",
+        "name": "Example, or explanation plus example"
+      },
+      {
+        "code": "STUDY",
+        "name": "Research study (aim, method, results)"
+      },
+      {
+        "code": "SIM",
+        "name": "Similarity"
+      },
+      {
+        "code": "SPEC",
+        "name": "Specify or identify a single fact"
+      },
+      {
+        "code": "QUOTE",
+        "name": "Quotation"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "rhetorical_synthesis.EXPL.hard.w10b4_01",
+      "template": "EXPL",
+      "subtype": "Explain a cause (why cracks spread)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "While researching a topic, a student has taken the following notes:\n• Liberty ships were cargo vessels mass-produced by American shipyards during World War II.\n• Earlier cargo vessels had hulls assembled from riveted steel plates, but Liberty ships were constructed mainly by welding.\n• Numerous Liberty ships developed serious hull fractures, and a few broke in half without warning.\n• Metallurgist Constance Tipper demonstrated that the fractures did not originate in the welds; instead, the ships’ steel became brittle below a critical temperature.\n• A fracture in a riveted hull terminates at the edge of its plate, but fractures in the welded Liberty ships could propagate across joints.",
+      "stem": "The student wants to explain why a fracture that formed in a Liberty ship’s hull could spread so widely. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Below a critical temperature, the steel used in Liberty ships became brittle, which is why so many of the ships developed serious fractures in the first place.",
+        "Liberty ships, cargo vessels mass-produced by American shipyards during World War II, were built mainly by welding rather than from riveted plates like earlier cargo vessels.",
+        "In the Liberty ships’ welded hulls, cracks could spread across joints instead of stopping, as in a riveted hull, at the edge of the plate where they began.",
+        "Because welding made the Liberty ships’ steel brittle, fractures that began in the welds could spread across the joints of the ships’ hulls."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal asks why a fracture could spread widely, so the answer must connect the welded hulls to the spreading. The notes say that “a fracture in a riveted hull terminates at the edge of its plate, but fractures in the welded Liberty ships could propagate across joints.” Choice C states this link: the welds let cracks cross from plate to plate instead of stopping at a plate’s edge.",
+      "distractors": {
+        "A": {
+          "recipe": "PART (reason for a neighbouring question: why cracks formed)",
+          "why_wrong": "It is accurate, but brittle steel explains why the fractures formed “in the first place,” not why a fracture, once formed, could spread across the hull; the spreading depends on the welded joints."
+        },
+        "B": {
+          "recipe": "OG (what the thing is)",
+          "why_wrong": "It describes how Liberty ships were built but never says what the welding meant for fractures, so it does not explain the spreading."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: wrong cause)",
+          "why_wrong": "Tipper demonstrated that “the fractures did not originate in the welds” and that the steel became brittle “below a critical temperature,” not because of welding."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.17",
+        "d4b07ce6"
+      ],
+      "word_count": 109,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages. Reviewer replacement (the marine reservoir effect draft repeated the live RS EXPL w2b2_01, freshwater mussel shells dated too old by old limestone carbon). Subject: history of technology (Liberty ship hull cracks, Constance Tipper). Facts checked on Wikipedia, Constance Tipper and Liberty ship (fetched 2026-11-09): Liberty ships built in the US 1941 to 1945, the first all-welded prefabricated cargo ships (the Liberty ship page: welding substituted for much riveting, so “mainly by welding”); nearly 1,500 significant brittle fractures, a few Liberty ships broke in half; Tipper (Cambridge) showed the fractures did not start in the welds but came from steel that changed from ductile to brittle below a critical temperature; cracks would not propagate beyond the edges of riveted plates but spread across the welded joints. Band 6 moves: a why-goal on the spreading, not the cracking, so the brittle-steel PART answers a neighbouring question; one goal-shaped FALSE (welding as the cause of brittleness, against Tipper); one OG. Duplicate check (review scan.py over satbank/rw, material/rw cb_api and transcripts, w1 to w11 wave files, claims.txt, round1 and round2; zero hits cross-checked with command grep): Liberty ship, Tipper, rivet, weld (only sculptors, rail welding and James Weldon Johnson), hull crack, broke in half: no item on this premise. The w9 tin-pest Transitions item (tin turns brittle below 13°C) is a different subject and mechanism.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "replaced the item: the marine reservoir effect (upwelled old water makes marine shells date too old) repeated the premise of the live RS EXPL hard w2b2_01 (freshwater mussel shells dated too old by limestone carbon); new subject Liberty ship hull fractures and Constance Tipper, facts from Wikipedia Constance Tipper and Liberty ship (fetched 2026-11-09), claimed in claims.txt, old claim withdrawn",
+          "new item written by the reviewer, so the blind answer recorded is for the replaced draft (agreed with its key C)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6, a fair band 6: the why-goal targets the spreading, so the true brittle-steel option answers a neighbouring question and must be rejected on the goal, and the goal-shaped FALSE (welding made the steel brittle) needs bullet 4; but two distractors are true off-goal statements and the key follows one bullet, the band-6 shape, not band 7."
+        }
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.GEN.hard.w10b4_02",
+      "template": "GEN",
+      "subtype": "Make and support a generalization (two cases)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "While researching a topic, a student has taken the following notes:\n• In aitys, a Kazakh tradition of competitive improvisation, two poets called akyns perform before an audience.\n• Seated side by side, the akyns alternate, answering each other in rhymed verse while accompanying themselves on a lute called the dombra.\n• Turkish atışma similarly features two poets responding to each other in improvised verse.\n• Atışma performers accompany themselves on a lute called the bağlama.",
+      "stem": "The student wants to make and support a generalization about contests of improvised verse. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Contests in which two poets exchange improvised verses while playing a lute occur in more than one culture, as Kazakh aitys and Turkish atışma demonstrate.",
+        "In Kazakh aitys, two akyns seated side by side alternate, answering each other in rhymed verse while playing the dombra.",
+        "Whereas Kazakh akyns accompany themselves on the dombra during aitys, the Turkish poets who perform atışma play the bağlama instead.",
+        "Contests of improvised verse originated among the Kazakhs and later spread to Turkey, where performers began accompanying themselves on the bağlama rather than the dombra."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal has two parts: a general claim and support for it. The notes describe two traditions in which two poets answer each other in improvised verse: aitys, whose akyns accompany themselves “on a lute called the dombra,” and atışma, whose performers play “a lute called the bağlama.” Choice A makes a claim about such contests in general (they occur in more than one culture) and supports it with both cases.",
+      "distractors": {
+        "B": {
+          "recipe": "PART (one case, no generalization)",
+          "why_wrong": "It describes how aitys is performed but makes no broader claim and never mentions atışma."
+        },
+        "C": {
+          "recipe": "OG (contrast of the two cases)",
+          "why_wrong": "It contrasts the instruments used in the two traditions; pointing out a difference does not make a generalization about such contests."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: unsupported history)",
+          "why_wrong": "It sounds like a broad claim supported by both cases, but the notes never say that these contests originated among the Kazakhs or spread to Turkey, or that Turkish performers once played the dombra."
+        }
+      },
+      "models": [
+        "3.11",
+        "3.20",
+        "b0620764"
+      ],
+      "word_count": 76,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: arts and culture (oral poetry: Kazakh aitys and Turkish atışma). Facts checked on the fetched page (Wikipedia, Aitysh, wikitext fetched 2026-11-09): improvised singing and oratory between two akyns; each akyn sits next to the other, taking turns strumming a folk instrument and responding with rhymed improvised verses (dombra in Kazakh tradition, bağlama in Turkish); the bağlama-accompanied Anatolian variant is called atışma; those who improvised in witty and inventive ways won the most praise from the audience (the praise and UNESCO bullets were cut for length). ‘Lute’ for dombra and bağlama is standard description. Band 6 moves (make-and-support shape): one example-only PART, one contrast OG, one goal-shaped FALSE that dresses an unsupported origin story as a generalization; the key’s claim is derived (“found in more than one culture”). Duplicate check (scan.py, all corpora, every hit read): aitys, aitysh, akyn, atışma, bağlama, Meykhana: 0 hits; dombra hits are other items (instrument descriptions), none on verse contests.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6: make-and-support GEN with an example-only PART, a contrast, and a goal-shaped FALSE origin story; the key’s claim is derived (“more than one culture”) but does not climb a level, so band 6, not 7."
+        }
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_FAM.hard.w10b4_03",
+      "template": "AUD_FAM",
+      "subtype": "Present a discovery to an audience familiar with the term",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "While researching a topic, a student has taken the following notes:\n• Stromatolites are layered structures built up over time by communities of microbes.\n• Fossil stromatolites are among the oldest evidence of life on Earth.\n• Lake Untersee, in the Queen Maud Land region of Antarctica, is permanently covered by ice that averages about 3 meters thick in summer.\n• In 2008, scientific divers Dale Andersen and Ian Hawes found cone-shaped stromatolites growing in the lake.\n• They are the largest living stromatolites known.\n• These living structures resemble some of the oldest fossil stromatolites ever found.",
+      "stem": "The student wants to present Andersen and Hawes’s discovery to an audience already familiar with stromatolites. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In 2008, Dale Andersen and Ian Hawes found stromatolites—layered structures built up over time by communities of microbes—growing in Antarctica’s Lake Untersee.",
+        "Stromatolites, layered structures built by communities of microbes, are among the oldest evidence of life on Earth, and some fossil examples resemble those in Lake Untersee.",
+        "Divers Dale Andersen and Ian Hawes found that the stromatolites growing in Antarctica’s Lake Untersee are the oldest fossil stromatolites known.",
+        "Diving beneath the ice of Antarctica’s Lake Untersee in 2008, Dale Andersen and Ian Hawes found cone-shaped stromatolites, the largest living ones known."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "An audience already familiar with stromatolites does not need the term explained; it needs the discovery. The notes say that in 2008 Andersen and Hawes “found cone-shaped stromatolites growing in the lake” and that “They are the largest living stromatolites known.” Choice D presents who found them, where, when, and what was notable, without defining stromatolites.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (re-explains the known term)",
+          "why_wrong": "It presents the discovery but stops to define stromatolites, which this audience already knows."
+        },
+        "B": {
+          "recipe": "AUD and OG (background, no discovery)",
+          "why_wrong": "It defines stromatolites and gives their place in the fossil record but never says who found what in Lake Untersee."
+        },
+        "C": {
+          "recipe": "FALSE (goal-shaped: living called fossil)",
+          "why_wrong": "It presents the discovery but misstates it: the notes say the Lake Untersee stromatolites are living and only “resemble some of the oldest fossil stromatolites,” and that they are the largest living ones, not the oldest fossils."
+        }
+      },
+      "models": [
+        "3.7",
+        "2.1",
+        "39ccb463"
+      ],
+      "word_count": 98,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science (microbiology and limnology: living stromatolites in Lake Untersee, Antarctica). Facts checked on the fetched page (Wikipedia, Lake Untersee, fetched 2026-11-09): lake in the Gruber Mountains of central Queen Maud Land, East Antarctica; permanently covered with ice 2 to 6 m thick; in 2008 Dale Andersen and Ian Hawes, the expedition’s two scientific divers, discovered conical stromatolites growing in the lake, the largest living ones known to date; these communities are an analog to some of the oldest fossil stromatolites found. The definition and fossil-record bullets are standard background. AUD_FAM has no band-7 official item, so written as a strong band 6 (band7/rhetorical_synthesis.md): one AUD option that is otherwise complete (the 2.1 D test), one AUD-plus-OG, and one goal-shaped FALSE that skips the definition but turns living into fossil. Duplicate check (scan.py, all corpora, every hit read): Untersee, Queen Maud Land (only a Bouvet Island distance item), stromatolite (only the Isua fossil dispute in cross_text_connections): no repeat.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "ice thickness “2 to 6 meters” is not on the fetched Lake Untersee page; changed to ice that averages about 3 meters thick in summer (as the page says)",
+          "“growing on the lake’s floor” narrowed to “growing in the lake” (the page’s wording) in the notes, option C and the explanation"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "AUD_FAM has no band-7 official item, so it cannot be band 7; a strong band 6: one otherwise complete option fails only by defining the term, and the FALSE option turns living stromatolites into the oldest fossils."
+        }
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DESC.hard.w10b4_04",
+      "template": "DESC",
+      "subtype": "Describe a process (labelled steps)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "While researching a topic, a student has taken the following notes:\n• In the 1840s, several railways in Britain and Ireland experimented with atmospheric propulsion, which powered trains using air pressure instead of locomotives.\n• Step 1: Stationary steam engines positioned beside the track extracted air from a pipe installed between the rails.\n• Step 2: A piston inside the pipe was connected to the train’s leading carriage by an arm extending through a slot in the pipe’s upper surface.\n• Step 3: Atmospheric pressure behind the piston then propelled it, and the attached train, forward.\n• Step 4: Behind the passing arm, a leather flap resealed the slot.",
+      "stem": "The student wants to describe how these atmospheric railways moved trains. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Engines beside the track pumped air into a pipe between the rails, and the pressure of this added air pushed a piston connected to the train’s leading carriage forward.",
+        "Engines beside the track evacuated a pipe laid between the rails, and atmospheric pressure then drove a piston in the pipe, along with the carriage connected to it, forward.",
+        "Engines beside the track pumped air out of a pipe between the rails, and atmospheric pressure then pushed the train’s leading carriage, which pulled the attached piston through the pipe.",
+        "Engines beside the track emptied a pipe of air, and a leather flap then resealed the pipe’s slot, pushing the piston and the train forward."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "To describe how the trains moved, a sentence must follow the steps: engines beside the track “extracted air from a pipe,” “Atmospheric pressure behind the piston then propelled it, and the attached train, forward,” and the piston was “connected to the train’s leading carriage by an arm.” Choice B gives these steps in order, with each part doing what the notes say it does.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (goal-shaped: reversed step)",
+          "why_wrong": "It has the engines pumping air into the pipe; according to Step 1 they “extracted air from a pipe,” and the push came from the atmospheric pressure behind the piston."
+        },
+        "C": {
+          "recipe": "FALSE (goal-shaped: agent swapped between piston and carriage)",
+          "why_wrong": "It has atmospheric pressure push the carriage, which then pulls the piston; in Step 3 the pressure behind the piston “propelled it, and the attached train, forward,” so the piston pulls the train, not the reverse."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: wrong agent)",
+          "why_wrong": "It makes the leather flap push the piston, but in the notes the flap only reseals the slot “Behind the passing arm”; the push comes from “Atmospheric pressure behind the piston.”"
+        }
+      },
+      "models": [
+        "3.24",
+        "2.4"
+      ],
+      "word_count": 109,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: history of technology (atmospheric railways of the 1840s, the Samuda and Clegg slotted-pipe system used at Dalkey, on the London and Croydon and on the South Devon). Facts checked on the fetched page (Wikipedia, Atmospheric railway, fetched 2026-11-09): differential air pressure powers the vehicle, avoiding mobile power equipment; continuous pipe laid between the rails exhausted by air pumps worked by stationary steam engines fixed by the roadside; piston carriage with a piston in the tube, held by a bracket passing through the slot; slot covered by a leather valve that the piston carriage opened and then closed; lines at Dalkey (1843), London and Croydon (1846) and South Devon (1847). Band 7 moves (the b07a7634 shape): four labelled steps; all three wrong options do the goal’s job and each misstates one step (direction of pumping, location of engine and flap, the agent of the push); the key paraphrases (“emptied a pipe of air,” “drove”). Duplicate check (scan.py, all corpora, every hit read): atmospheric railway, South Devon, Samuda, Dalkey: 0 hits; Brunel hits are his father’s tunnelling shield and the Great Eastern, different subjects.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "option C (engines carried on the train) was killed by the word “Stationary” in Step 1; rewritten as a goal-shaped agent swap (pressure pushes the carriage, which pulls the piston)",
+          "option D paraphrased (“emptied a pipe of air”) and the key lengthened slightly so the key is no longer the only paraphrase or the shortest option",
+          "note bullets reworded toward band-7 register (rare-word share 23%, 5.24 characters per word); explanation and rationales re-quoted"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Matches b07a7634: four labelled steps and three goal-shaped FALSE distractors that each do the describing job and misstate one step or agent (pumping direction, pressure acting on the carriage rather than the piston, the flap as the pusher), so a goal-only solver keeps all four; the key is paraphrased (“evacuated,” “drove”) and is not the longest; notes at 23% rare words and 5.24 characters per word. Each wrong option is still traceable to one step, as in the official item, so this is a fair, not an extreme, band 7."
+        }
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w10b4_05",
+      "template": "DIFF",
+      "subtype": "Difference on a named attribute (mask material)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Vejigantes are masked characters featured in festivals in Puerto Rico.\n• Their name combines vejiga (bladder) and gigante (giant), recalling a custom of inflating and painting cow bladders.\n• In the town of Loíza, vejigantes appear during the Feast of St. James in July.\n• Loíza’s vejigante masks are carved from coconut shells and fitted with bamboo teeth.\n• In the city of Ponce, vejigantes appear during the annual Carnival.\n• Ponce’s vejigante masks are constructed from papier-mâché and typically display numerous horns.",
+      "stem": "The student wants to emphasize a difference between the vejigante masks of Loíza and those of Ponce. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "While vejigante masks in Loíza are carved from coconut shells, those in Ponce are constructed from papier-mâché.",
+        "In Loíza, vejigantes appear during the Feast of St. James, whereas in Ponce they appear during the annual Carnival.",
+        "Ponce’s vejigante masks are constructed from papier-mâché and typically display numerous horns.",
+        "The masks worn by vejigantes in Loíza are not made in the same way as the ones worn in Ponce."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is a difference between the two towns’ masks. The notes say Loíza’s masks “are carved from coconut shells” and Ponce’s “are constructed from papier-mâché.” Choice A sets these two materials side by side with “While.”",
+      "distractors": {
+        "B": {
+          "recipe": "REL (wrong attribute: when the characters appear)",
+          "why_wrong": "It contrasts the festivals at which vejigantes appear in the two places, not the masks themselves."
+        },
+        "C": {
+          "recipe": "PART (one town only)",
+          "why_wrong": "It describes only Ponce’s masks, so nothing is contrasted with Loíza’s."
+        },
+        "D": {
+          "recipe": "VAGUE (says they differ without saying how)",
+          "why_wrong": "It states that the masks are made differently but never says what either town’s masks are made of."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.11",
+        "2.19"
+      ],
+      "word_count": 95,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: arts and culture (vejigante masks of Puerto Rico). Facts checked on the fetched page (Wikipedia, Vejigante, fetched 2026-11-09): folkloric festival character; name from vejiga (bladder) and gigante (giant) after the custom of blowing up and painting cow bladders; in Loíza the figures appear in the processions of the Feast of St. James (25 July and following days) with masks made from coconut, eyes and mouth carved and bamboo teeth added; Ponce masks papier-mâché, usually with many horns, at the Ponce Carnival. Duplicate check (scan.py, all corpora, every hit read): vejigante 0 hits; Loíza hits are a Julia de Burgos poem and a Daniel Lind-Ramos profile (a sculptor, not masks); Ponce hits unrelated. Option set compared with 2.10, 2.11, 2.19: no shared options.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "“festivals throughout Puerto Rico” narrowed to “festivals in Puerto Rico” (the page says Puerto Rican festivals, especially in Loíza and Ponce)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w10b4_06",
+      "template": "DIFF",
+      "subtype": "Difference on a named attribute (setting)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Sattriya and Bihu are dance traditions of the Indian state of Assam.\n• Sattriya developed in the 1500s in sattras, Hindu monasteries where monks performed it in devotional dance-dramas.\n• In 2000, Sattriya was recognized as one of India’s classical dances.\n• Bihu is a folk dance in which young men and women dance in groups.\n• Farming communities traditionally performed it outdoors, in fields and groves or on riverbanks.",
+      "stem": "The student wants to contrast the settings in which Sattriya and Bihu were traditionally performed. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "While Sattriya was traditionally performed by monks, Bihu was performed by groups of young men and women.",
+        "Both Sattriya and Bihu come from Assam, but only Sattriya has been recognized as one of India’s classical dances.",
+        "Farming communities traditionally performed Bihu outdoors, in fields and groves or on riverbanks.",
+        "Sattriya was traditionally performed in Hindu monasteries, whereas Bihu was danced outdoors in fields, groves, and riverside settings."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to contrast where the two dances were traditionally performed. The notes say Sattriya developed “in sattras, Hindu monasteries,” while Bihu was performed “outdoors, in fields and groves or on riverbanks.” Choice D contrasts these two settings.",
+      "distractors": {
+        "A": {
+          "recipe": "REL (wrong attribute: who performed)",
+          "why_wrong": "It contrasts the performers of the two dances, not the places where they were performed."
+        },
+        "B": {
+          "recipe": "OG (contrast in official status)",
+          "why_wrong": "It points out that only Sattriya is recognized as a classical dance, which says nothing about where either dance was performed."
+        },
+        "C": {
+          "recipe": "PART (one dance only)",
+          "why_wrong": "It gives Bihu’s setting but not Sattriya’s, so no contrast is drawn."
+        }
+      },
+      "models": [
+        "2.17",
+        "2.32",
+        "3.14"
+      ],
+      "word_count": 82,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: arts (dance of Assam: Sattriya and Bihu). Facts checked on fetched pages (Wikipedia, Sattriya and Bihu dance, wikitext fetched 2026-11-09): Sattriya grew from the 16th century in Hindu monasteries called sattras, developed and practiced by monks as dance-dramas, recognized by the Sangeet Natak Akademi in 2000 as one of India’s classical dances; Bihu is an indigenous folk dance of Assam performed in groups by young men and women, traditionally performed outdoors by farming communities in fields, groves, forests or on riverbanks, named for the Bohag (Rangali) Bihu festival that marks the Assamese New Year in mid-April. Duplicate check (scan.py, all corpora, every hit read): Sattriya, Bihu, Sankardev, Assam dance: 0 hits on these dances.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "Bihu bullet reworded away from the page sentence"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w10b4_07",
+      "template": "AUD_NEW",
+      "subtype": "Describe an achievement to an audience unfamiliar with the person",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Te Puea Hērangi (1883–1952) was a Māori leader from the Waikato region of New Zealand.\n• A granddaughter of Tāwhiao, the second Māori king, she became a leader of the Kīngitanga, or Māori King movement.\n• After the 1918 influenza epidemic, she took in about 100 orphaned children and placed them with surviving families.\n• Seeking a better home for them, in 1921 she began moving her people to Ngāruawāhia to build a new marae, or communal meeting place, called Tūrangawaewae.\n• Newspapers often called her “Princess Te Puea,” a title she never used herself.",
+      "stem": "The student wants to describe the founding of Tūrangawaewae to an audience unfamiliar with Te Puea Hērangi. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Seeking a better home for the roughly 100 orphans she had taken in after the 1918 influenza epidemic, Te Puea began building Tūrangawaewae in 1921.",
+        "In 1921, Māori leader Te Puea Hērangi, seeking a better home for about 100 orphans she had taken in after the 1918 influenza epidemic, began building a marae called Tūrangawaewae.",
+        "A granddaughter of the Māori king Tāwhiao, Te Puea Hērangi was often called “Princess Te Puea” in newspapers, though she never used that title herself.",
+        "Tūrangawaewae, a marae at Ngāruawāhia, was begun in 1921 by Te Puea, who was seeking a better home for the roughly 100 orphans she had taken in after the 1918 influenza epidemic."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "An audience that does not know Te Puea Hērangi needs to learn who she was as well as how Tūrangawaewae was founded. Choice B identifies her as a “Māori leader” and explains that, “seeking a better home” for the orphans she had taken in after the 1918 epidemic, she began building the marae in 1921.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (no identifying context)",
+          "why_wrong": "It describes the founding but refers to “Te Puea” without saying who she was, which this audience would need."
+        },
+        "C": {
+          "recipe": "OG (background on the person)",
+          "why_wrong": "It identifies her family and a title newspapers used but says nothing about Tūrangawaewae."
+        },
+        "D": {
+          "recipe": "AUD (no identifying context)",
+          "why_wrong": "Like choice A, it mentions “Te Puea” without saying who she was, so an audience unfamiliar with her would not know whose work it describes."
+        }
+      },
+      "models": [
+        "2.36",
+        "2.34",
+        "2.8"
+      ],
+      "word_count": 107,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: history (Te Puea Hērangi, Waikato, Kīngitanga). Facts checked on two fetched pages: the Dictionary of New Zealand Biography entry by Ann Parsonson, “Herangi, Te Kirihaehae Te Puea,” Te Ara (teara.govt.nz/en/biographies/3h17, live site blocked, read through the Wayback Machine snapshot of 2011-03-10), and Wikipedia, Te Puea Hērangi (fetched 2026-11-09). Te Ara: 1883 to 1952, Waikato, Kingitanga leader; mother Tiahuia a daughter of Tawhiao, the second Maori King; after the influenza epidemic of late 1918 she gathered up 100 orphaned children and placed them in the care of the remaining families, needed a better home for them, and by 1921 began moving the people from Mangatawhiri to build a new marae, Turangawaewae, at Ngaruawahia; “Princess” was a title bestowed by Pakeha “which she never used herself.” Reviewer narrowed the notes to these points: the elderly people, “founding members” and “a title she disliked” rested on Wikipedia alone and were dropped. Naming protocol: neither page records a request to avoid her name; she is named in national memorials (Te Puea Memorial Marae) and both biographies. Duplicate check (scan.py, all corpora, every hit read): Te Puea, Hērangi, Tūrangawaewae, Ngāruawāhia, Kīngitanga, Tāwhiao, influenza plus orphans: 0 hits.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "found a second source, the Dictionary of New Zealand Biography entry on Te Ara (via the Wayback Machine snapshot of 2011, the live site blocks fetches); narrowed the notes to what Te Ara confirms: dropped the elderly people and “founding members” (Wikipedia only), “a title she disliked” changed to “a title she never used herself” (Te Ara), founding restated as moving her people in 1921 to build a new marae as a better home for the orphans",
+          "options and explanation rewritten to match; no naming request on either page"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w10b4_08",
+      "template": "AUD_NEW",
+      "subtype": "Introduce a tradition to a new audience",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Nanyin is a musical tradition of the Minnan people of southern Fujian Province, China.\n• It is also performed by Minnan communities overseas, especially in Southeast Asia.\n• Its slow, simple melodies are often described as elegant.\n• It features instruments such as the dongxiao, a bamboo flute, and the pipa, a lute with a bent neck that is held horizontally.\n• In 2009, nanyin received recognition from UNESCO as an element of intangible heritage.",
+      "stem": "The student wants to introduce nanyin to an audience unfamiliar with it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Played on instruments such as the dongxiao and the pipa, nanyin is known for melodies that are slow, simple, and elegant.",
+        "In 2009, nanyin received recognition from UNESCO as an element of intangible heritage.",
+        "Nanyin, a musical tradition of the Minnan people of southern China, is known for slow, elegant melodies played on a bamboo flute and a lute.",
+        "Minnan communities overseas, especially in Southeast Asia, also perform nanyin."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "An audience unfamiliar with nanyin first needs to know what it is. Choice C identifies it as a musical tradition of the Minnan people of southern China and then describes its “slow, elegant melodies” and its instruments in terms a newcomer can follow (“a bamboo flute,” “a lute”).",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (assumes the terms are known)",
+          "why_wrong": "It describes nanyin’s melodies but uses the names dongxiao and pipa without explaining them and never says what nanyin is or where it comes from."
+        },
+        "B": {
+          "recipe": "OG (recognition, not an introduction)",
+          "why_wrong": "It reports a UNESCO listing but does not tell the audience what kind of tradition nanyin is."
+        },
+        "D": {
+          "recipe": "OG (where else it is performed)",
+          "why_wrong": "It says who else performs nanyin without explaining what nanyin is."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.43",
+        "1.12"
+      ],
+      "word_count": 87,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: arts (nanyin, or nanguan, music of the Minnan people). Facts checked on the fetched page (UNESCO Intangible Cultural Heritage, Nanyin, element 00199, inscribed 2009, fetched 2026-11-09): a musical performing art central to the Minnan people of southern Fujian and to Minnan populations overseas, the sound of the motherland throughout South-East Asia; slow, simple and elegant melodies; distinctive instruments including the bamboo flute dongxiao and the crooked-neck lute pipa played horizontally. Duplicate check (scan.py, all corpora, every hit read): nanyin, nanguan, Minnan, dongxiao: 0 hits; pipa hits are other subjects.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "melody bullet reworded away from the UNESCO sentence; explanation re-quoted"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.medium.w10b4_09",
+      "template": "EMPH",
+      "subtype": "Emphasize duration",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The shingleback (Tiliqua rugosa) is a slow-moving, heavily armored skink inhabiting dry regions of southern and western Australia.\n• The species was first described scientifically in 1825.\n• Its short, stumpy tail, which stores fat, resembles its head.\n• Unlike most other lizards, shinglebacks are typically monogamous.\n• Each year between September and November, partners reunite before the breeding season.\n• Some pairs have reunited annually for as long as 20 years.",
+      "stem": "The student wants to emphasize how long shingleback pairs can stay together. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The shingleback’s short, stumpy tail, which stores fat, resembles its head.",
+        "Unlike most other lizards, the shingleback, an Australian skink, is typically monogamous.",
+        "Shingleback partners reunite each year between September and November, before the breeding season begins.",
+        "Some shingleback pairs reunite year after year for as long as two decades."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to stress how long pairs last. The notes say “Some pairs have reunited annually for as long as 20 years.” Choice D emphasizes this span: pairs reunite “year after year for as long as two decades.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (physical feature)",
+          "why_wrong": "It describes the lizard’s tail, which has nothing to do with how long pairs stay together."
+        },
+        "B": {
+          "recipe": "PART (pairing, not its length)",
+          "why_wrong": "It says shinglebacks tend to be monogamous but not how long a pair can last."
+        },
+        "C": {
+          "recipe": "OG (timing of reunions)",
+          "why_wrong": "It gives the months when pairs reunite, not how many years a pair can stay together."
+        }
+      },
+      "models": [
+        "2.40",
+        "2.6",
+        "2.33"
+      ],
+      "word_count": 84,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science (zoology: pair bonds in the shingleback skink). Facts checked on the fetched page (Wikipedia, Tiliqua rugosa, fetched 2026-11-09): short-tailed, slow-moving, heavily armoured skink of arid to semiarid regions of southern and western Australia; stumpy tail resembles the head and stores fat; unlike most other lizards tends to be monogamous; pairs reunite September to November before the breeding season; pairs known to return to each other every year for up to 20 years; first described by John Edward Gray in 1825 (as Trachydosaurus rugosus). Duplicate check (scan.py, all corpora, every hit read): shingleback, Tiliqua, sleepy lizard, bobtail: 0 hits on this species; monogamy hits are birds, dik-diks, rabbitfish and a cardinalfish, none a lizard or a duration-of-pairing item.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXPL.medium.w10b4_10",
+      "template": "EXPL",
+      "subtype": "Explain how (how something was possible)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Giovanni Dondi (about 1330–1388) was a physician and astronomer in Padua.\n• From 1348 to 1364, he built the astrarium, an astronomical clock displaying the positions of the Sun, Moon, and planets.\n• He later presented it to Gian Galeazzo Visconti, who installed it in his castle library in Pavia.\n• It was still in Pavia in 1485, but what became of it after that is unknown.\n• Dondi’s manuscript on the clock describes its design and construction in detail, enough for modern clockmakers to build reconstructions.",
+      "stem": "The student wants to explain how modern clockmakers have been able to reconstruct Dondi’s astrarium. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Though the original is lost, Dondi’s detailed account of the astrarium’s design and construction has let modern clockmakers rebuild it.",
+        "Dondi’s astrarium was still in a castle library in Pavia in 1485, but what became of it after that is unknown.",
+        "Built by Dondi between 1348 and 1364, the astrarium displayed the positions of the Sun, the Moon, and the planets.",
+        "Modern clockmakers have built reconstructions of the astrarium, which Dondi presented to Gian Galeazzo Visconti for his castle library in Pavia."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal asks how the reconstructions were possible. The notes say Dondi’s manuscript “describes its design and construction in detail, enough for modern clockmakers to build reconstructions.” Choice A gives this reason and links it to the rebuilding of the lost clock.",
+      "distractors": {
+        "B": {
+          "recipe": "OG (history of the original)",
+          "why_wrong": "It traces what happened to the original clock but says nothing about how anyone could rebuild it."
+        },
+        "C": {
+          "recipe": "OG (what the clock did)",
+          "why_wrong": "It describes when the astrarium was built and what it showed, not how it has been reconstructed."
+        },
+        "D": {
+          "recipe": "PART (result without the means)",
+          "why_wrong": "It says that reconstructions exist but not what made them possible."
+        }
+      },
+      "models": [
+        "2.15",
+        "2.31",
+        "2.7"
+      ],
+      "word_count": 99,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: history of science and technology (Giovanni Dondi dall’Orologio’s astrarium). Facts checked on the fetched page (Wikipedia, Giovanni Dondi dall’Orologio, fetched 2026-11-09): physician, astronomer and engineer in Padua, about 1330 to 1388; worked on the astrarium from 1348 until 1364; astronomical clock and planetarium with indicators for the Sun, Moon and planets; in 1381 presented to Gian Galeazzo Visconti, installed in the library of his castle in Pavia, there until at least 1485, final fate unknown; Dondi described the design and construction in detail, and his manuscripts provided enough for modern clockmakers to build reconstructions. ‘Nobleman’ used because Visconti became Duke of Milan only later. Duplicate check (scan.py, all corpora, every hit read): Dondi, astrarium, Visconti: 0 hits; Su Song’s clock tower (FSS) is a different subject and premise.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "bullet 4 and option B reworded away from the page sentence (“subsequent fate is unknown”)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXPL.medium.w10b4_11",
+      "template": "EXPL",
+      "subtype": "Explain why (reason for timing)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Men in the southern part of Pentecost Island, in Vanuatu, take part in a ritual called land diving.\n• Participants leap from wooden towers 20 to 30 meters high with vines fastened around their ankles.\n• Constructing each tower from freshly cut timber requires several weeks.\n• Land diving is performed exclusively in April, May, or June.\n• Those months fall within the dry season, which is ideal for tower construction, and the vines are most elastic then.",
+      "stem": "The student wants to explain why land diving is performed only in April, May, or June. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Constructed from freshly cut timber, each land-diving tower stands 20 to 30 meters high and requires several weeks to complete.",
+        "Land diving is limited to April, May, and June because those dry-season months suit tower construction and the vines are most elastic then.",
+        "Land diving, a ritual held only during the months of April, May, or June, is performed by men in the southern part of Pentecost Island, in Vanuatu.",
+        "Land divers on Pentecost Island leap from wooden towers 20 to 30 meters high with vines fastened around their ankles."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal asks why land diving happens only in those months. The notes explain that “Those months fall within the dry season, which is ideal for tower construction, and the vines are most elastic then.” Choice B states the months and links them to both reasons with “because.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (describes the towers)",
+          "why_wrong": "It describes the towers’ height and construction but gives no reason for the timing of the ritual."
+        },
+        "C": {
+          "recipe": "OG (when and where, not why)",
+          "why_wrong": "It names the months and the place but does not explain why the ritual is held then."
+        },
+        "D": {
+          "recipe": "OG (what the ritual involves)",
+          "why_wrong": "It describes the dive itself but gives no reason that the ritual is held only in April, May, or June."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.13",
+        "2.7"
+      ],
+      "word_count": 90,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: social science and culture (land diving, gol or nanggol, Pentecost Island, Vanuatu). Facts checked on the fetched page (Wikipedia, Land diving, fetched 2026-11-09): performed by men of southern Pentecost Island; towers about 20 to 30 m high, two vines wrapped around the ankles; held annually in April, May or June, linked to the yam harvest; tower construction is best done in the dry season and the lianas have the best elasticity then; towers take two to five weeks to build from freshly cut wood; vines must be supple and elastic to be safe. Option D is true (the page says the vines need to be elastic to be safe) but makes no link to the months. Duplicate check (scan.py, all corpora, every hit read): land diving, naghol, nanggol, Pentecost, bungee: 0 hits on this ritual; Vanuatu hits are tourism tables and sand drawing.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "option D (vines “must be elastic for the dive to be safe”) used a fact absent from the notes; replaced with an off-goal notes fact",
+          "opening bullet and option C reworded away from the page sentence; “each year” dropped from C (not in the notes)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.RANK.medium.w10b4_12",
+      "template": "RANK",
+      "subtype": "Relative degree (rate of spin)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A pulsar is a rapidly rotating neutron star that sends out beams of radiation.\n• Millisecond pulsars are pulsars that complete one rotation in less than about 10 milliseconds.\n• PSR B1937+21, the first millisecond pulsar to be discovered, was found in 1982.\n• It spins about 641 times per second.\n• PSR J1748−2446ad, discovered in 2004, spins about 716 times per second.\n• No known pulsar spins faster.",
+      "stem": "The student wants to emphasize how fast PSR J1748−2446ad spins relative to PSR B1937+21. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "PSR B1937+21 spins about 641 times per second, and PSR J1748−2446ad, discovered in 2004, spins about 716 times per second.",
+        "PSR B1937+21 was discovered in 1982, more than two decades before PSR J1748−2446ad was found.",
+        "PSR J1748−2446ad spins about 75 more times per second than PSR B1937+21, the first millisecond pulsar found.",
+        "Spinning about 716 times per second, PSR J1748−2446ad rotates nearly twice as fast as PSR B1937+21."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to stress how fast one pulsar spins compared with the other. The notes give 716 rotations per second for PSR J1748−2446ad and 641 for PSR B1937+21. Choice C states the comparison directly: the newer pulsar spins about 75 more times per second (716 − 641 = 75).",
+      "distractors": {
+        "A": {
+          "recipe": "LIST (both values, no comparison)",
+          "why_wrong": "It places the two rates side by side but never says how one compares with the other."
+        },
+        "B": {
+          "recipe": "REL (wrong dimension: order of discovery)",
+          "why_wrong": "It compares when the two pulsars were found, not how fast they spin."
+        },
+        "D": {
+          "recipe": "FALSE (overstated ratio)",
+          "why_wrong": "It makes the right kind of comparison, but 716 rotations per second is not nearly twice 641; the difference is only about 75."
+        }
+      },
+      "models": [
+        "2.37",
+        "2.44",
+        "1.17"
+      ],
+      "word_count": 81,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science (astronomy: millisecond pulsars). Facts checked on the fetched page (Wikipedia, Millisecond pulsar, fetched 2026-11-09): rotational period less than about 10 ms; PSR B1937+21, the first millisecond pulsar, discovered in 1982, spins roughly 641 times per second; PSR J1748−2446ad, discovered in 2004, the fastest-spinning pulsar known, 716 times per second; pulsar as a rotating neutron star emitting beams (standard). Arithmetic checked: 716 − 641 = 75; 2 × 641 = 1,282. Duplicate check (scan.py, all corpora, every hit read): J1748, B1937, millisecond pulsar, Terzan: 0 hits; the exoplanet item 3.20 names the pulsar PSR B1257+12 only as a star’s designation, a different subject.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "“It is the fastest-spinning pulsar known” reworded (“No known pulsar spins faster”)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXAMPLE.medium.w10b4_13",
+      "template": "EXAMPLE",
+      "subtype": "Explanation and example",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Sailboats change direction using different maneuvers.\n• Many boats tack, turning the bow, or front, through the wind.\n• Others shunt: the stern, or back, becomes the bow, and the vessel reverses direction.\n• The drua is a double-hulled sailing canoe that originated in the southwestern Pacific islands.\n• Druas shunt rather than tack, and their two hulls differ in size.\n• Druas could measure up to 30 meters in length and transport more than 200 people.",
+      "stem": "The student wants to provide an explanation and an example of shunting. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Some boats change direction by shunting, making the stern the new bow, as does the drua, a double-hulled sailing canoe from the southwestern Pacific.",
+        "The drua, a double-hulled sailing canoe from the southwestern Pacific, could carry more than 200 people.",
+        "Whereas a boat that tacks turns its bow through the wind, a boat that shunts makes its stern the new bow.",
+        "The drua, a double-hulled sailing canoe, changes direction by tacking, turning its bow through the wind."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal has two parts: what shunting is and an example of it. Choice A explains that in shunting “the stern, or back, becomes the bow” and offers the drua, “a double-hulled sailing canoe that originated in the southwestern Pacific islands,” as a boat that shunts.",
+      "distractors": {
+        "B": {
+          "recipe": "PART (example without the explanation)",
+          "why_wrong": "It describes the drua’s size but never says what shunting is or that the drua shunts."
+        },
+        "C": {
+          "recipe": "PART (explanation without an example)",
+          "why_wrong": "It explains shunting by contrast with tacking but names no boat that shunts."
+        },
+        "D": {
+          "recipe": "FALSE (wrong method for the example)",
+          "why_wrong": "It names the drua but says it tacks; the notes say “Druas shunt rather than tack.”"
+        }
+      },
+      "models": [
+        "2.16",
+        "3.4",
+        "1.19"
+      ],
+      "word_count": 89,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: history of technology and seafaring (the drua, Fijian double-hulled canoe, waqa tabu). Facts checked on the fetched page (Wikipedia, Drua, fetched 2026-11-09): double-hull sailing boat that originated in the south-western Pacific islands; druas do not tack but shunt (stern becomes the bow and vice versa); both ends of each hull identical; hulls of different sizes; up to 30 m long, could carry more than 200 people. Tacking as turning the bow through the wind is standard sailing usage. Duplicate check (scan.py, all corpora, every hit read): drua, camakau, shunt, waqa: 0 hits; outrigger and double-hull hits are Hawaiian and Micronesian voyaging items on navigation, not shunting.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.STUDY.medium.w10b4_14",
+      "template": "STUDY",
+      "subtype": "Aim and methodology",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Breakthrough Listen, an astronomy project launched in January 2016, was planned to last a decade.\n• Its objective was to detect signs of civilizations beyond Earth.\n• Its targets included approximately one million nearby stars and the centers of 100 galaxies, which radio telescopes in West Virginia and Australia searched for radio signals.\n• A telescope in California searched for laser transmissions.\n• All of the project’s data were made publicly available.",
+      "stem": "The student wants to present the aim and methodology of Breakthrough Listen. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Breakthrough Listen, an astronomy project that began in 2016, made all of its data publicly available.",
+        "Launched in 2016 and planned to last a decade, Breakthrough Listen aimed to detect signs of civilizations beyond Earth.",
+        "Breakthrough Listen used radio telescopes in West Virginia and Australia, along with a telescope in California, to search the sky for transmissions of two kinds.",
+        "Seeking signs of civilizations beyond Earth, Breakthrough Listen searched approximately a million nearby stars and 100 galaxy centers for radio and laser signals."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal has two parts: the project’s aim and how it pursued that aim. Choice D gives the aim, to “detect signs of civilizations beyond Earth,” and the method: its targets included “approximately one million nearby stars and the centers of 100 galaxies,” which radio telescopes searched “for radio signals,” and another telescope “searched for laser transmissions.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (how the data were shared)",
+          "why_wrong": "It reports that the data were made public, which is neither the project’s aim nor its method."
+        },
+        "B": {
+          "recipe": "PART (aim only)",
+          "why_wrong": "It states the aim and the project’s dates but not how the search was done."
+        },
+        "C": {
+          "recipe": "PART (method only)",
+          "why_wrong": "It names the telescopes but leaves out what the project was trying to find, and even what the signals were."
+        }
+      },
+      "models": [
+        "2.21",
+        "2.2",
+        "2.5"
+      ],
+      "word_count": 84,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science (astronomy: the Breakthrough Listen search). Facts checked on the fetched page (Wikipedia, Breakthrough Listen, wikitext fetched 2026-11-09): project to search for intelligent extraterrestrial communications; began January 2016, expected to run 10 years; radio observations from the Green Bank Observatory (West Virginia) and Parkes Observatory (Australia), optical laser search with the Automated Planet Finder at Lick Observatory (California); targets one million nearby stars and the centres of 100 galaxies; all data public. No figures beyond the page. Duplicate check (scan.py, all corpora, every hit read): Breakthrough Listen, technosignature, extraterrestrial intelligence: 0 hits; Green Bank hits are a bank in a microcredit study; Parkes hits are a peryton item at the Parkes telescope (Inferences) and Alexander Parkes, different premises; SETI hits are surnames (Setiya, Ponseti).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "“monitored” approximately one million stars overstated the page (“targets included”); notes, option B and the explanation reworded, and the first bullet no longer near-copies the page"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.medium.w10b4_15",
+      "template": "SIM",
+      "subtype": "Similarity (shared trait of two events)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Inti Raymi was an Inca festival honoring Inti, the sun god.\n• It was celebrated at the June solstice, the Southern Hemisphere’s shortest day, and marked the beginning of the Inca new year.\n• Today a reenactment is staged annually on June 24 near Cusco, Peru.\n• Wiñoy Tripantu is a celebration of the Mapuche people of Chile and Argentina.\n• Observed on the June solstice, it commemorates the return of the sun.\n• It is commonly called the Mapuche New Year.",
+      "stem": "The student wants to emphasize a similarity between Inti Raymi and Wiñoy Tripantu. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Inti Raymi was celebrated in honor of the Inca sun god, while Wiñoy Tripantu is observed by the Mapuche people of Chile and Argentina.",
+        "Both Inti Raymi and Wiñoy Tripantu are associated with the June solstice and with the beginning of a new year.",
+        "A reenactment of Inti Raymi, an Inca festival honoring the sun god, is staged annually on June 24 near Cusco, Peru.",
+        "Wiñoy Tripantu, a celebration observed by the Mapuche people, commemorates the return of the sun."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to show what the two celebrations have in common. The notes say Inti Raymi “was celebrated at the June solstice” and “marked the beginning of the Inca new year,” and that Wiñoy Tripantu is “Observed on the June solstice” and “commonly called the Mapuche New Year.” Choice B names both and the trait they share.",
+      "distractors": {
+        "A": {
+          "recipe": "REL (sets the two apart)",
+          "why_wrong": "It gives a different fact about each celebration with “while,” presenting them as different rather than alike."
+        },
+        "C": {
+          "recipe": "PART (one celebration only)",
+          "why_wrong": "It is only about Inti Raymi and never mentions Wiñoy Tripantu."
+        },
+        "D": {
+          "recipe": "PART (one celebration only)",
+          "why_wrong": "It describes Wiñoy Tripantu alone, so no similarity is shown."
+        }
+      },
+      "models": [
+        "2.24",
+        "2.30",
+        "1.10"
+      ],
+      "word_count": 94,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: social science and culture (solstice new-year celebrations of the Andes: Inca Inti Raymi, Mapuche Wiñoy Tripantu). Facts checked on fetched pages (Wikipedia, Inti Raymi and We Tripantu, wikitext fetched 2026-11-09): Inti Raymi a religious ceremony of the Inca Empire honouring Inti, celebration of the winter solstice (June, south of the equator) and the Inca New Year; annual reenactment since 1944 at Sacsayhuamán, near Cusco, on June 24; Wiñoy Tripantu the Mapuche celebration of the return of the sun, often called the Mapuche New Year, on the June solstice, the shortest day of the year in the Mapuche homeland (Chile and Argentina). Duplicate check (scan.py, all corpora, every hit read): Inti Raymi, Tripantu, Mapuche new year: 0 hits; Mapuche hits are other subjects (home-based weavers, medicinal plants, a poet, a brown dwarf named from a Mapuche word).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "key said both festivals “are celebrated at the June solstice,” but the notes put Inti Raymi in the past and its reenactment on June 24; key now says both are “associated with the June solstice and with the beginning of a new year”"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SPEC.medium.w10b4_16",
+      "template": "SPEC",
+      "subtype": "Specify a single fact (name origin)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The kipunji is a monkey inhabiting highland forests of Tanzania.\n• Scientists described it in 2003 and 2004, making it the first monkey species newly found in Africa since 1984.\n• Researchers initially classified it in the genus Lophocebus, a group of mangabeys.\n• Later genetic and anatomical studies showed that it is closer to baboons than to those mangabeys.\n• Scientists then placed it in a genus of its own, Rungwecebus, which takes its name from Mount Rungwe.",
+      "stem": "The student wants to specify the mountain that the kipunji’s genus is named after. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Researchers initially classified the kipunji in the genus Lophocebus, a group of mangabeys.",
+        "Genetic and anatomical studies showed that the kipunji is closer to baboons than to mangabeys.",
+        "The kipunji’s genus, Rungwecebus, takes its name from Mount Rungwe.",
+        "The kipunji, a monkey of Tanzania’s highland forests, was the first monkey species newly found in Africa since 1984."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal asks for one fact: the mountain the genus is named after. The notes say scientists placed it in “a genus of its own, Rungwecebus, which takes its name from Mount Rungwe.” Choice C names that mountain.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (the earlier genus)",
+          "why_wrong": "It gives the genus the kipunji was first placed in, which is not named after any mountain in the notes."
+        },
+        "B": {
+          "recipe": "OG (evidence for the new genus)",
+          "why_wrong": "It explains why the kipunji was moved but does not name the mountain."
+        },
+        "D": {
+          "recipe": "OG (habitat and significance)",
+          "why_wrong": "It says where the kipunji lives and why its discovery mattered, not what its genus is named after."
+        }
+      },
+      "models": [
+        "2.45",
+        "2.39",
+        "1.9"
+      ],
+      "word_count": 91,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science (primatology: the kipunji, Rungwecebus kipunji). Facts checked on the fetched page (Wikipedia, Kipunji, fetched 2026-11-09): Old World monkey of highland forests of Tanzania; described in 2003 and 2004, the first new African monkey species discovered since 1984; originally assigned to Lophocebus (a genus of mangabeys; the kipunji is also called the highland mangabey); genetic and morphological data showed it more closely related to Papio (baboons); assigned to a new genus, Rungwecebus, named after Mount Rungwe. Duplicate check (scan.py, all corpora, every hit read): kipunji, Rungwe, Rungwecebus, highland mangabey: 0 hits; the only mangabey hits are a pending sooty mangabey vocalization study (TSP, inferences), a different species and premise.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "three bullets and options B, C, D reworded away from the page sentences; “more closely related to baboons” kept as a comparison with the mangabeys (as the page says)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.QUOTE.medium.w10b4_17",
+      "template": "QUOTE",
+      "subtype": "Quotation that carries the goal",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Gilbert White (1720–1793), an English naturalist, made his home for most of his life in the village of Selborne.\n• His book The Natural History of Selborne (1789) is composed largely of letters.\n• In a 1777 letter, White argued that earthworms matter more to nature than their appearance suggests.\n• He wrote that earthworms, “though in appearance a small and despicable link in the chain of nature, yet, if lost, would make a lamentable chasm.”\n• He also noted that “gardeners and farmers express their detestation of worms.”",
+      "stem": "The student wants to use a quotation from White to emphasize the importance of earthworms. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "White wrote that earthworms, though they look like “a small and despicable link in the chain of nature,” “would make a lamentable chasm” if lost.",
+        "In a 1777 letter, White argued that earthworms matter more to nature than their appearance suggests.",
+        "White observed that “gardeners and farmers express their detestation of worms.”",
+        "In his 1777 letter, White described earthworms as looking like “a small and despicable link in the chain of nature.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal calls for a quotation that shows how much earthworms matter. Choice A quotes White’s claim that earthworms, if lost, “would make a lamentable chasm,” setting it against their humble appearance as “a small and despicable link in the chain of nature.”",
+      "distractors": {
+        "B": {
+          "recipe": "NOQ (paraphrase, no quotation)",
+          "why_wrong": "It states White’s view of earthworms’ importance in the student’s own words, but the goal requires a quotation."
+        },
+        "C": {
+          "recipe": "NOQ (a quotation doing another job)",
+          "why_wrong": "It quotes White, but the words describe how people dislike worms, not why worms are important."
+        },
+        "D": {
+          "recipe": "PART (half the quotation, wrong emphasis)",
+          "why_wrong": "It quotes only the part of the sentence about how small and lowly earthworms seem, leaving out the words that show their importance."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.29",
+        "e8494245"
+      ],
+      "word_count": 101,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: literature and science history (Gilbert White, The Natural History of Selborne). Quotations copied exactly from Letter XXXV to the Hon. Daines Barrington, Selborne, May 20, 1777 (Project Gutenberg ebook 1408, The Natural History of Selborne, fetched 2026-11-09): “Earth-worms, though in appearance a small and despicable link in the chain of nature, yet, if lost, would make a lamentable chasm.” and “Gardeners and farmers express their detestation of worms” (capital lowered inside the student’s sentence). Life facts from Wikipedia, Gilbert White (fetched 2026-11-09): 1720 to 1793, parson-naturalist, lived at Selborne in Hampshire; the book is built largely from his letters to Thomas Pennant and Daines Barrington. Duplicate check (scan.py, all corpora, every hit read): Gilbert White, Selborne, Barrington: 0 hits; earthworm items are about soil science studies, worm grunting, a giant earthworm and invasive earthworms, none on White or a quotation.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "both quotations confirmed word for word against Letter XXXV to Daines Barrington, Selborne, May 20, 1777 (Project Gutenberg 1408); life dates and Selborne home confirmed on Wikipedia, Gilbert White"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SPEC.easy.w10b4_18",
+      "template": "SPEC",
+      "subtype": "Specify a single fact (material)",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Chundan vallams, known outside Kerala, India, as snake boats, are long wooden racing vessels.\n• They measure approximately 100 to 138 feet in length.\n• With an elevated stern and a long, tapering bow, they resemble a snake with its hood raised.\n• They are constructed from anjili, a wild jackfruit timber that resists decay in water.\n• Rowers paddle in rhythm to traditional boatmen’s songs.",
+      "stem": "The student wants to specify the timber used to construct chundan vallams. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Chundan vallams, the long wooden racing vessels of Kerala, measure approximately 100 to 138 feet in length.",
+        "With its elevated stern and long, tapering bow, a chundan vallam resembles a snake with its hood raised.",
+        "The rowers in a chundan vallam paddle in rhythm to traditional boatmen’s songs.",
+        "Chundan vallams are constructed from anjili, a wild jackfruit timber that resists decay in water."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal asks for one fact: the timber the boats are made of. The notes say “They are constructed from anjili, a wild jackfruit timber that resists decay in water.” Choice D gives this fact.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (length)",
+          "why_wrong": "It gives the boats’ length, not the timber they are made from."
+        },
+        "B": {
+          "recipe": "OG (shape)",
+          "why_wrong": "It describes the boats’ shape, not their timber."
+        },
+        "C": {
+          "recipe": "OG (how they are rowed)",
+          "why_wrong": "It describes the rowers, not what the boats are constructed from."
+        }
+      },
+      "models": [
+        "1.4",
+        "1.9",
+        "1.3"
+      ],
+      "word_count": 78,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: arts and culture (chundan vallam, the Kerala snake boat). Facts checked on the fetched page (Wikipedia, Chundan vallam, wikitext fetched 2026-11-09): known outside Kerala as snake boats, used in vallamkali boat races; 100 to 138 feet long; rear rising high and long tapering front, resembling a snake with its hood raised; built of anjili (Artocarpus hirsutus), a wild jackfruit timber that resists rot in water; paddlers row in rhythm to the vanchipattu (boatmen’s song). Duplicate check (scan.py, all corpora, every hit read): chundan, vallam, snake boat, anjili: 0 hits; the only Artocarpus hit is a Taiwanese breadfruit identity study (TSP), a different premise.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "shape and timber bullets near-copied the page; reworded in the notes and options A, B, D; explanation re-quoted"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DESC.easy.w10b4_19",
+      "template": "DESC",
+      "subtype": "Describe decoration",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Dymkovo toys are clay figurines of people and animals made in Dymkovo, a village near the Russian city of Kirov.\n• They have traditionally been produced by women.\n• After the figurines are shaped, dried, and fired, they are coated with chalk diluted in milk, which whitens them.\n• Artisans then paint them in vivid colors with circles, checks, and dots.\n• Finally, they are embellished with gold leaf.",
+      "stem": "The student wants to describe how Dymkovo toys are decorated. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Dymkovo toys, traditionally produced by women, are clay figurines of people and animals from a village near Kirov.",
+        "Dymkovo toys originate in the village of Dymkovo, near the Russian city of Kirov.",
+        "Whitened with chalk diluted in milk, Dymkovo toys are painted in vivid circles, checks, and dots and then embellished with gold leaf.",
+        "Dymkovo toys are known for their distinctive and colorful decoration."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to describe how the toys are decorated. The notes say they are “coated with chalk diluted in milk,” that artisans “paint them in vivid colors with circles, checks, and dots,” and that “they are embellished with gold leaf.” Choice C combines these details.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (who makes them and what they depict)",
+          "why_wrong": "It says who makes the toys and what they show, not how they are decorated."
+        },
+        "B": {
+          "recipe": "OG (place of origin)",
+          "why_wrong": "It tells where the toys come from, not how they are decorated."
+        },
+        "D": {
+          "recipe": "VAGUE (no specifics)",
+          "why_wrong": "It says the decoration is distinctive and colorful but gives none of the details that describe it."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.1",
+        "2.4"
+      ],
+      "word_count": 81,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: arts (Dymkovo toys, Russian folk craft). Facts checked on the fetched page (Wikipedia, Dymkovo toys, wikitext fetched 2026-11-09): moulded painted clay figures of people and animals, still made in the village of Dymkovo near Kirov (former Vyatka); traditionally made by women; after drying and firing in a furnace they are whitewashed with chalk diluted in milk, painted with tempera in 4 to 10 or more colours, and decorated with gold leaf; the bright painting is a geometric ornament of circles, checks and dots. Duplicate check (scan.py, all corpora, every hit read): Dymkovo, Kirov, Vyatka, Filimonovo: 0 hits; Khokhloma and Gzhel items absent or on other crafts.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.easy.w10b4_20",
+      "template": "DIFF",
+      "subtype": "Difference (two kinds of mushroom)",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Mushrooms are the spore-producing structures of certain fungi.\n• Most mushrooms have gills, thin bladelike ridges, on the underside of the cap.\n• Boletes are a group of mushrooms that includes the porcini.\n• Instead of gills, a bolete’s cap has a spongy underside covered with tiny pores.\n• Some boletes bruise blue.",
+      "stem": "The student wants to emphasize a difference between boletes and most other mushrooms. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Most mushrooms have gills, thin bladelike ridges, on the underside of the cap.",
+        "While most mushrooms have gills under the cap, boletes have a spongy surface covered with tiny pores there instead.",
+        "Boletes are a group of mushrooms that includes the porcini, and some of them bruise blue.",
+        "Both boletes and other mushrooms are the spore-producing structures of certain fungi."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is a difference between boletes and most other mushrooms. The notes say “Most mushrooms have gills, thin bladelike ridges, on the underside of the cap,” while a bolete’s cap “has a spongy underside covered with tiny pores.” Choice B contrasts the two with “While.”",
+      "distractors": {
+        "A": {
+          "recipe": "PART (one side only)",
+          "why_wrong": "It describes only the gills of most mushrooms and never mentions boletes."
+        },
+        "C": {
+          "recipe": "OG (facts about boletes alone)",
+          "why_wrong": "It gives two facts about boletes but compares them with nothing."
+        },
+        "D": {
+          "recipe": "REL (a similarity instead)",
+          "why_wrong": "It states what boletes and other mushrooms have in common, not how they differ."
+        }
+      },
+      "models": [
+        "1.2",
+        "1.13"
+      ],
+      "word_count": 65,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on fetched pages as noted. Subject: science (mycology: boletes and gilled mushrooms). Facts checked on the fetched page (Wikipedia, Bolete, wikitext fetched 2026-11-09): a bolete is a type of mushroom, or fungal fruiting body, identified by its cap, whose underside usually has a spongy surface with pores instead of the gills typical of mushrooms; the porcini, Boletus edulis, is a bolete; some, but not all, boletes bruise blue. Mushrooms as spore-producing fruiting bodies and gills as thin ridges are standard. Replaces a spring-versus-neap-tides draft (withdrawn in claims.txt): a live RS DIFF item, w3b5_05, already contrasts two kinds of tide. Duplicate check (scan.py, all corpora, every hit read): bolete, porcini, gilled, mushroom gills: 0 hits; the only Boletus hit is the old name of the winter polypore (Transitions), a different premise.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.easy.w10b4_21",
+      "template": "AUD_NEW",
+      "subtype": "Introduce a person to an unfamiliar audience",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Chika Kuroda (1884–1968) was a Japanese chemist.\n• Her research focused on natural pigments, the compounds responsible for the colors of plants and other organisms.\n• In 1916, she earned a bachelor of science degree, the first woman in Japan to do so.\n• She later studied carthamin, the pigment of the safflower plant.\n• Her extraction of a compound from onion skins led to a medication for high blood pressure.",
+      "stem": "The student wants to introduce Chika Kuroda to an audience unfamiliar with her. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Japanese chemist Chika Kuroda (1884–1968) focused her research on natural pigments, the compounds responsible for the colors of plants and other organisms.",
+        "In 1916, Kuroda became the first woman in Japan to earn a bachelor of science degree.",
+        "Kuroda studied carthamin, the pigment of the safflower plant.",
+        "Kuroda’s work extracting a compound from onion skins led to a drug that is used to treat high blood pressure."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "To introduce someone the audience does not know, a sentence should say who she was and what she is known for. Choice A identifies her as a “Japanese chemist” and gives the focus of her work: “natural pigments, the compounds responsible for the colors of plants and other organisms.”",
+      "distractors": {
+        "B": {
+          "recipe": "AUD (no identifying context)",
+          "why_wrong": "It gives one milestone and calls her only “Kuroda,” without saying that she was a chemist or what she studied."
+        },
+        "C": {
+          "recipe": "AUD (one detail, no identification)",
+          "why_wrong": "It names one pigment she studied but does not say who Kuroda was."
+        },
+        "D": {
+          "recipe": "OG (one result)",
+          "why_wrong": "It reports one result of her work without introducing her as a chemist or giving the focus of her research."
+        }
+      },
+      "models": [
+        "1.12",
+        "2.8"
+      ],
+      "word_count": 83,
+      "sources": [],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); real-subject facts checked on a fetched page. Reviewer replacement for the Nemours Jean-Baptiste konpa item, to cut the batch from four music items to two (aitys, nanyin) and add a science subject. Subject: science (chemistry: Chika Kuroda). Facts checked on Wikipedia, Chika Kuroda (fetched 2026-11-09): 24 March 1884 to 8 November 1968, Japanese chemist whose research focused on natural pigments; first woman in Japan to receive a Bachelor of Science (Tohoku Imperial University, 1916); commissioned by RIKEN in 1924 to research the structure of carthamin, the pigment of safflower; quercetin extracted from onion skin led to the antihypertensive drug Kerutin C. The gloss on pigments is standard. No naming request applies. Duplicate check (review scan.py, all corpora, every hit read): Chika Kuroda, carthamin, safflower, shikonin, quercetin: 0 hits (Kuroda hits are the painter Kuroda Seiki in an official WIC item); the only first-woman-in-Japan item is the Ogino Ginko RS RANK item, a physician and a different premise.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "replaced the Nemours Jean-Baptiste konpa item, one of four music items (aitys, nanyin, konpa), with a science subject: chemist Chika Kuroda, facts from Wikipedia, Chika Kuroda (fetched 2026-11-09), claimed in claims.txt, old claim withdrawn",
+          "new item written by the reviewer, so the blind answer recorded is for the replaced draft (agreed with its key A)"
+        ],
+        "status": "fixed"
+      }
+    }
+  ],
+  "done": true
+}

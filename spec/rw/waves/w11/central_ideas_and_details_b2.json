@@ -1,0 +1,1218 @@
+{
+  "skill": "Central Ideas and Details",
+  "slug": "central_ideas_and_details",
+  "part": "w11b2",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1",
+        "name": "Main idea, informational study report (incl. explainer and scholar-argument passages)"
+      },
+      {
+        "code": "T2",
+        "name": "Main idea, view then correction"
+      },
+      {
+        "code": "T3",
+        "name": "Main idea, profile"
+      },
+      {
+        "code": "T4_poem",
+        "name": "Main idea, poem"
+      },
+      {
+        "code": "T4_prose",
+        "name": "Main idea, literary prose"
+      },
+      {
+        "code": "T5",
+        "name": "Explicit detail"
+      },
+      {
+        "code": "T6",
+        "name": "Supported detail (one-step inference)"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "central_ideas_and_details.T6.hard.w11b2_01",
+      "template": "T6",
+      "subtype": "Supported detail",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In California’s fire-prone coast redwood forests, most trees, including redwoods and tanoaks, are resprouters: when a fire destroys a tree’s trunk, the tree can regenerate from tissues that survive underground. Sudden oak death, an introduced disease, has killed numerous trees in these forests, leaving considerable dead wood on the forest floor. Comparing monitoring plots surveyed before and after a wildfire, Allison Simler and colleagues found that the greater the accumulation of wood from diseased trees in a plot, the less likely its tanoaks were to survive underground, a pattern not observed in redwoods. Plots containing more such wood also burned more severely at the ground surface, and tanoak survival diminished as that severity increased.",
+      "stem": "Based on the text, what can most reasonably be inferred about the dead wood left by sudden oak death?",
+      "options": [
+        "It likely threatened redwoods as much as tanoaks, since both kinds of trees rely on tissues that survive underground to recover from fire.",
+        "It likely lowered tanoaks’ survival mainly by spreading the disease to trees that had not been infected before the fire.",
+        "It likely made the fire more damaging at ground level, which in turn reduced the number of tanoaks able to regrow.",
+        "It likely did little to change how severely the ground burned, even though tanoaks in plots with more of it were less likely to survive."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text links three things. Plots with a greater “accumulation of wood from diseased trees” also “burned more severely at the ground surface,” and “tanoak survival diminished as that severity increased.” Tanoaks regenerate from “tissues that survive underground,” so the dead wood most likely harmed them by making the fire more damaging at ground level. Choice C states this chain.",
+      "distractors": {
+        "A": {
+          "recipe": "contradicts the text (true second half)",
+          "why_wrong": "Both trees do regenerate from tissues underground, but the drop in survival with more dead wood was “a pattern not observed in redwoods.”"
+        },
+        "B": {
+          "recipe": "plausible but unsupported (wrong mechanism)",
+          "why_wrong": "The text links the dead wood to tanoak survival through how severely the ground burned; it says nothing about the disease spreading to new trees."
+        },
+        "D": {
+          "recipe": "contradicts the text (true second half)",
+          "why_wrong": "Tanoaks in plots with more dead wood were less likely to survive, but the text says those plots “also burned more severely at the ground surface.”"
+        }
+      },
+      "models": [
+        "3.5",
+        "3.18",
+        "3.19"
+      ],
+      "sources": [
+        {
+          "what": "Simler AB, Metz MR, Frangioso KM, Meentemeyer RK, Rizzo DM 2018, Novel disturbance interactions between fire and an emerging disease impact survival and growth of resprouting trees, Ecology 99(10): 2217-2229 (abstract via Europe PMC; author names via Crossref): fire-prone, resprouter-dominated coast redwood forests of California; sudden oak death (introduced disease) alters fuel profiles; pre- and post-fire data from a long-term monitoring network; increasing coarse woody surface fuels from SOD-killed hosts decreased the likelihood of belowground survival for resprouting tanoaks but not redwoods; tanoak belowground survival negatively related to substrate burn severity, which increased with volume of surface fuels from hosts, suggesting heat damage as a possible mechanism",
+          "url": "https://doi.org/10.1002/ecy.2493"
+        }
+      ],
+      "notes": "Review replacement (w11b2 review): the original subject, Pfaller and Gil 2016 Columbus crabs on loggerhead turtles and flotsam, shares its lead author and its turtle-and-plastic setting with pending cross_text_connections.S1_rival_hypothesis.medium.w11b2_14 (Pfaller et al. 2020, turtles and biofouled plastic) and sat among several turtle items. Natural science (forest ecology, fire and disease). Chain: dead wood -> more severe ground burning -> lower tanoak belowground survival, and tanoaks regrow from parts below ground, so the wood likely harmed tanoaks through ground-level fire damage (the paper's 'heat damage as a possible mechanism', hence 'likely'). Wrong options: A and D keep a true clause and fail on one stated fact (redwoods unaffected; severity rose with wood); B swaps in an unstated mechanism. Idea check (sudden oak death, ramorum, tanoak, resprout, Simler, Meentemeyer, Frangioso, burn severity, beetle-killed or dead trees as fuel) across satbank/rw, waves w4 and w6-w12, official items, claims, round1/round2: no hit on this study; resprout hits are a general resprouter-vs-seeder RS item and a CoE savanna-seedling item (Gignoux, Lamto), different premises.",
+      "word_count": 114,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced subject: Pfaller and Gil 2016 Columbus crabs shared lead author and turtle/plastic setting with pending CTC w11b2_14 and sat in a turtle cluster; new subject Simler et al. 2018 Ecology (sudden oak death fuels and tanoak resprouting), written to the same T6 hard build, key kept at C",
+          "wrong options built as T6 hard: A and D keep a true clause and fail on one stated fact, B offers an unstated mechanism; key paraphrases the two-step chain (dead wood -> ground burn severity -> tanoak survival)",
+          "own-words check by script against the abstract: no shared 6-word run"
+        ],
+        "status": "fixed",
+        "note": "blind solve (agreed) was on the original item; the item was replaced in review for duplicate reasons, rebuilt on the same template with the key at the same letter, and self-checked for a second defensible option (the new text was not blind-solved independently)"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Two linked steps the key never quotes: more dead wood went with more severe ground burning, and tanoak survival fell with severity, so the wood harmed tanoaks through ground-level fire damage. A and D each keep a true clause (both trees resprout; tanoaks with more wood died more) and fail on a later stated fact; B is a tempting alternative mechanism the text never offers. Template has no band-7 plan in CID: a solid band 6."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T6.hard.w11b2_02",
+      "template": "T6",
+      "subtype": "Supported detail",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Pelican spiders (family Archaeidae) survive today only in Madagascar, South Africa, and Australia, although every known fossil lineage of the family comes from the Northern Hemisphere. One extinct genus, Myrmecarchaea, had previously been documented only in Eocene amber from the Baltic region and from Oise, France. In 2021, Hannah Wood and colleagues described a molted Myrmecarchaea skin preserved in 50- to 52-million-year-old amber from Cambay, India, a landmass that had separated from Madagascar and was migrating northward toward Asia. Morphologically, the specimen most closely resembled a species from the Oise deposits, more than 6,000 kilometers away.",
+      "stem": "What does the text most strongly suggest about India 50 to 52 million years ago?",
+      "options": [
+        "Although it had once been joined to Madagascar, it likely shared some of its animal life with Europe rather than being cut off from northern landmasses.",
+        "Having split from Madagascar, it likely had pelican spiders more closely related to Madagascar’s living species than to those preserved in European amber.",
+        "It likely had pelican spiders, and it was probably where Myrmecarchaea first arose before the genus spread to France and the Baltic region.",
+        "It likely had pelican spiders of more kinds than northern Europe had at the time, since its forests lay closer to the southern lands where the family survives."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Myrmecarchaea had “previously been documented only in Eocene amber” from Europe, and the Indian skin “most closely resembled a species from the Oise deposits.” Finding a close relative of a European spider in India, even though India “had separated from Madagascar,” suggests that India’s animal life at the time had ties to Europe rather than being isolated from the north.",
+      "distractors": {
+        "B": {
+          "recipe": "contradicts the text",
+          "why_wrong": "India had separated from Madagascar, but the Cambay skin belongs to a genus known from Europe and most resembled the Oise species, not Madagascar’s living spiders."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (invented priority)",
+          "why_wrong": "The text gives no evidence about where Myrmecarchaea first arose; it reports only that the genus also occurred in India."
+        },
+        "D": {
+          "recipe": "invented comparison",
+          "why_wrong": "The text reports a single Indian specimen and never compares how many kinds of pelican spiders lived in India and in Europe."
+        }
+      },
+      "models": [
+        "3.19",
+        "3.5",
+        "2.19"
+      ],
+      "sources": [
+        {
+          "what": "Wood HM, Singh H, Grimaldi DA 2021, Another Laurasian connection in the Early Eocene of India: Myrmecarchaea spiders (Araneae, Archaeidae), ZooKeys 1071: 49-61 (PMC8613173 full text): first archaeid in Cambay amber, western India, dated 50-52 Ma; inclusion is an exuvium placed in Myrmecarchaea, most similar to M. antecessor from Oise amber, over 6000 km away; genus previously known from Baltic and Oise amber, both Eocene; extant archaeids only in Madagascar, South Africa and Australia, fossil lineages only from the Northern Hemisphere; India broke from Madagascar in the Late Cretaceous and travelled north to collide with Asia (hypothesized around 50 Ma); the find adds evidence of Eocene connections between the Baltic region, Oise and western India; no evidence that India was biotically isolated",
+          "url": "https://doi.org/10.3897/zookeys.1071.72515"
+        }
+      ],
+      "notes": "Natural science (paleontology, biogeography). Chain: the genus was known only from European amber + the Indian skin most resembled the French species, despite India's Madagascar origin, so India's fauna had European (Laurasian) ties, not isolation (the paper's conclusion; key hedged 'likely ... some'). Wrong options: a Madagascar affinity the resemblance rules out, an unsupported origin claim, an untested diversity comparison. Idea check (pelican spider, Archaeidae, Myrmecarchaea, Cambay, Oise amber, Hannah Wood, Grimaldi, Gondwana, India Eocene): no hits in satbank/rw, waves w1-w11 (w4 included), official items, claims, round1/round2.",
+      "word_count": 96,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "\"Hannah Wood, Hukam Singh, and David Grimaldi\" -> \"Hannah Wood and colleagues\": David Grimaldi is named in pending inferences.S3.medium.w9b3_16 (Vea and Grimaldi, scale insects in amber) and is coauthor of WIC w8b5_03"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key joins the genus's European record, the Indian specimen's resemblance to the Oise species and India's Madagascar origin into a fauna-connection claim worded away from the passage; B reverses the affinity, C (origin in India) and D (diversity) are tempting extrapolations that fail on missing evidence. A solid band 6."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T6.hard.w11b2_03",
+      "template": "T6",
+      "subtype": "Supported detail",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "When the orbital periods of neighboring planets form simple whole-number ratios, the planets are said to be locked in a resonance chain. This arrangement is so fragile that its survival indicates that no significant collision or scattering event has disturbed the system since the planets formed. Simple models of planet formation predict that the proportion of gas in such planets should change steadily with distance from their star. Yet in TOI-178, a star orbited by six known planets, five of which form a resonance chain, Adrien Leleu and colleagues found that the planets’ gas content fluctuates irregularly from one planet to the next, unlike that of comparable systems.",
+      "stem": "Based on the text, what can most reasonably be inferred about the irregular gas content of TOI-178’s planets?",
+      "options": [
+        "It likely shows that the planet outside the resonance chain formed well after the five planets that make up the chain did.",
+        "It likely arose after the planets formed, when scattering events pushed some of them into new orbits within the resonance chain.",
+        "It likely resembles the pattern found in other resonance chains, even though it departs from what simple models predict.",
+        "It likely cannot be explained by collisions or scattering events that occurred after the planets had formed."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says a surviving resonance chain “indicates that no significant collision or scattering event has disturbed the system since the planets formed.” TOI-178’s chain survives, so the planets’ irregular gas content most likely did not come from such later events; it must have another cause.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "One planet does lie outside the chain, but the text gives no information about when any planet formed."
+        },
+        "B": {
+          "recipe": "contradicts the text",
+          "why_wrong": "Scattering events can reshape a system, but the surviving chain shows that none significant occurred after the planets formed."
+        },
+        "C": {
+          "recipe": "contradicts the text (true second half)",
+          "why_wrong": "The pattern does depart from simple models, but the text says it is “unlike that of comparable systems.”"
+        }
+      },
+      "models": [
+        "3.5",
+        "3.18",
+        "3.10"
+      ],
+      "sources": [
+        {
+          "what": "Leleu A, Alibert Y, Hara NC, Hooton MJ, Wilson TG, et al. 2021, Six transiting planets and a chain of Laplace resonances in TOI-178, Astronomy and Astrophysics 649: A26 (arXiv 2101.09260 abstract): fragility of resonant configurations ensures no significant scattering or collisional event since the earliest formation phase; at least six planets, all but the innermost in a 2:4:6:9:12 Laplace resonance chain; amount of gas in the planets does not vary monotonically, contrary to simple formation and evolution models and unlike other known systems in a chain of Laplace resonances",
+          "url": "https://doi.org/10.1051/0004-6361/202039767"
+        },
+        {
+          "what": "ORCID record of Adrien Leleu, University of Geneva, listing 'Six transiting planets and a chain of Laplace resonances in TOI-178' (doi 10.1051/0004-6361/202039767): lead author's first name",
+          "url": "https://orcid.org/0000-0003-2051-7974"
+        }
+      ],
+      "notes": "Natural science (astronomy, exoplanets). Chain: a surviving resonance chain rules out later collisions or scattering + TOI-178's chain survives, so its irregular gas content was not produced by such later events. Lead author named in review: the paper prints 'A. Leleu' with the footnote 'CHEOPS Fellow' (arXiv source); ORCID 0000-0003-2051-7974 (Adrien Leleu, University of Geneva) lists this DOI. Wrong options: an untested formation-order claim, the later-scattering explanation the chain rules out, and a comparison the text reverses. Idea check (TOI-178, Leleu, CHEOPS, resonance chain, Laplace resonance): the only resonance hit is a CoE table of Gliese 876 periods (a different premise).",
+      "word_count": 108,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "\"an international team of astronomers\" -> \"Adrien Leleu and colleagues\" (first name confirmed: paper gives A. Leleu, CHEOPS Fellow; his ORCID record lists the paper)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Key needs sentence 2 (a surviving chain rules out later collisions or scattering) applied to TOI-178's irregular gas content; B is the very mechanism the chain excludes, A and C fail on one link each (no formation-order data; 'unlike comparable systems'). A solid band 6."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T1.hard.w11b2_04",
+      "template": "T1",
+      "subtype": "Main idea",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Nearshore fish aggregating devices (FADs) are floating structures anchored near the coast to concentrate open-ocean fish within reach of small boats. Policymakers in many developing countries favor them, but their contributions have rarely been measured. Monitoring four villages in Solomon Islands, Joelle Albert and colleagues found that FADs provided up to 45 percent of the catch, although catch rates at FADs were not consistently higher than those at other fishing grounds, and villages lacking diverse or productive grounds seemed to use the devices to better effect. Villagers credited FADs with improving household income and nutrition but also associated them with domestic conflict and diminished participation in community activities.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Nearshore FADs supplied a large share of the villages’ catch, a result showing that fishing at FADs was consistently more productive than fishing at the other grounds.",
+        "Nearshore FADs increased the fish available to the villages studied, but their advantages were uneven and were accompanied by drawbacks that villagers recognized.",
+        "Although policymakers favor nearshore FADs, villagers in Solomon Islands mainly regarded the devices as damaging to household and community life.",
+        "Villages lacking productive fishing grounds benefited most from nearshore FADs, so the researchers recommend installing the devices only near such villages."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text reports that FADs “provided up to 45 percent of the catch,” so they added to the fish supply. It then qualifies this: catch rates “were not consistently higher,” some villages used FADs better than others, and villagers linked FADs to “domestic conflict” and “diminished participation in community activities” as well as to better income and nutrition. Choice B joins the gain and these limits.",
+      "distractors": {
+        "A": {
+          "recipe": "contradicts the text (true first half)",
+          "why_wrong": "FADs did supply much of the catch, but the text says catch rates at FADs “were not consistently higher” than at other grounds."
+        },
+        "C": {
+          "recipe": "twisted detail (true first half)",
+          "why_wrong": "Policymakers do favor FADs, but villagers also credited them with better income and nutrition, so the text does not say villagers mainly saw them as damaging."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (true first half)",
+          "why_wrong": "Villages lacking diverse or productive grounds did seem to use FADs to better effect, but the text reports no recommendation to place FADs only near such villages."
+        }
+      },
+      "models": [
+        "3.12",
+        "3.9",
+        "3.11"
+      ],
+      "sources": [
+        {
+          "what": "Albert JA, Beare D, Schwarz A-M, Albert S, Warren R, Teri J, Siota F, Andrew NL 2014, The contribution of nearshore fish aggregating devices (FADs) to food security and livelihoods in Solomon Islands, PLoS One 9(12): e115386 (abstract and PMC4267842): FADs concentrate pelagic fish; nearshore FADs anchored close to the coast; popular among policy makers but little empirical analysis; four communities; FADs contributed up to 45% of the catch; FAD catch rates not consistently higher than other grounds; villages with limited access to diverse or productive grounds used FADs to better effect; villagers believed FADs increased household income and nutrition; FADs perceived to increase intra-household conflict and reduce participation in community activities",
+          "url": "https://doi.org/10.1371/journal.pone.0115386"
+        }
+      ],
+      "notes": "Social science (fisheries and rural livelihoods). Main idea spread across the passage: a gain (more fish) qualified by uneven benefits and social costs; the key paraphrases and carries the concession. Each wrong option keeps one true detail (large catch share, policymakers' favor, the villages that used FADs best) and fails on one link (productivity, villagers' overall view, an invented recommendation). Idea check (fish aggregating device, FAD, Joelle Albert, Solomon Islands fisheries, nearshore): no hits in satbank/rw, waves w1-w11 (w4 included), official items, claims, round1/round2.",
+      "word_count": 108,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "\"exploited the devices most effectively\" -> \"seemed to use the devices to better effect\" (abstract: \"seemingly utilized FADs to better effect\"); D why_wrong matched"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Main idea spread over the whole passage (gain qualified by uneven benefit and social costs), key paraphrased; each wrong option keeps a true detail (45 percent share, policymakers' favor, best-using villages) and fails on one link. A solid band 6."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T1.hard.w11b2_05",
+      "template": "T1",
+      "subtype": "Main idea",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Māori is spoken by only a minority of New Zealanders, and a definition test suggests that non-Māori-speakers know the meanings of just 70 to 80 Māori words on average, yet they encounter the language routinely in schools, greetings, and place-names. Linguist Yoonmi Oh and colleagues had such adults score their confidence that each of several hundred items was a genuine Māori word rather than an invented Māori-like nonword; participants consistently rated genuine words higher, even extremely infrequent ones. In a second experiment, these participants evaluated the well-formedness of various Māori-like nonwords, and their judgments closely matched those of fluent Māori speakers.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Although non-Māori-speakers know few Māori definitions, research suggests that practice at telling words from nonwords would help them learn many more meanings.",
+        "Research suggests that fluent Māori speakers and non-speakers evaluate Māori-like nonwords similarly because both groups draw on the meanings of words they know.",
+        "Non-Māori-speakers in New Zealand know more Māori word meanings than definition tests indicate, as shown by their skill at recognizing genuine Māori words.",
+        "Research suggests that adults who often hear a language they do not speak can absorb a sense of its words and sound patterns without learning what the words mean."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The participants know the meanings of “just 70 to 80 Māori words,” yet they “consistently rated genuine words higher” than nonwords and judged nonwords much as “fluent Māori speakers” did. Together these results suggest that regular exposure lets people absorb knowledge of a language’s words and sound patterns without knowing the words’ meanings.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (true first half)",
+          "why_wrong": "Non-Māori-speakers do know few definitions, but the text never tests whether practice with words and nonwords would teach them meanings."
+        },
+        "B": {
+          "recipe": "twisted detail (wrong mechanism)",
+          "why_wrong": "The two groups’ judgments did match closely, but non-Māori-speakers know very few meanings, so meanings cannot explain their success."
+        },
+        "C": {
+          "recipe": "twisted detail (true observation, wrong conclusion)",
+          "why_wrong": "They did recognize genuine words, but recognizing that an item is a word does not show knowing its meaning; the text gives no evidence that the definition test underestimated their knowledge of meanings."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.11",
+        "3.20"
+      ],
+      "sources": [
+        {
+          "what": "Oh Y, Todd S, Beckner C, Hay J, King J, Needle J 2020, Non-Māori-speaking New Zealanders have a Māori proto-lexicon, Scientific Reports 10: 22318 (abstract and PMC7749111 full text): most New Zealanders do not speak Māori but are exposed to it regularly (school songs and instructions, greetings, about half of place names Māori); multi-choice definition task suggests semantic knowledge of 70-80 words on average; Experiment 1 confidence ratings of Māori words vs Māori-like nonwords, 300 stimuli per participant, words rated higher; Experiment 2 well-formedness ratings of nonwords, non-speakers' phonotactic knowledge as good as fluent speakers'; proto-lexicon is knowledge of words without meanings; corresponding author Yoonmi Oh (yoonmioh@ajou.ac.kr); the word/nonword distinction is evident even for very low-frequency words",
+          "url": "https://doi.org/10.1038/s41598-020-78810-4"
+        }
+      ],
+      "notes": "Social science (linguistics, implicit learning). Main idea joins three parts: few known meanings, word recognition, native-like nonword judgments; key abstracts to 'adults who often hear a language' and hedges with 'Research suggests' as the abstract does ('We show'). Wrong options keep a true detail and fail on one link: an untested later benefit, a meaning-based mechanism the 70-80 figure rules out, recognition mistaken for meaning. 'Several hundred items' rounds the 300 stimuli per participant. Idea check (Maori proto-lexicon, implicit vocabulary, nonword, phonotactic, Yoonmi Oh, Jennifer Hay): Maori hits are other subjects (kohanga reo, haka, tukutuku, obsidian); no hit on this study in satbank/rw, waves w1-w11, official items, claims, round1/round2.",
+      "word_count": 101,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Key abstracts three findings to a general claim about ambient exposure; B (meaning-based mechanism) and C (more meanings than tests show) are close misreadings ruled out only by the 70-80-word figure and the word/nonword design; A is an untested benefit. A solid band 6."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T2.hard.w11b2_06",
+      "template": "T2",
+      "subtype": "Main idea",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "For centuries, scholars had a single account of how the Hyksos, a dynasty of Near Eastern origin, came to rule northern Egypt around 1640 BCE: that of the priest Manetho, who, writing roughly twelve centuries afterward, depicted them as invaders sweeping in from the northeast. Analyzing strontium isotopes in tooth enamel from 75 individuals buried at Tell el-Dab‘a, the Hyksos capital, Chris Stantis and colleagues determined that individuals raised outside the region were more numerous before the Hyksos period than during it. Non-local women also outnumbered non-local men. Neither pattern is what a conquering army would produce.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Although the Hyksos rulers had Near Eastern roots, isotope evidence suggests that they rose to power from within a population long shaped by migration rather than by invading Egypt.",
+        "Isotope evidence supports Manetho’s account of the Hyksos as invaders, since many of the people buried at the Hyksos capital had grown up outside the region.",
+        "Because Manetho wrote twelve centuries after the Hyksos came to power, his account of their rise cannot be tested, so the dynasty’s origins remain a matter of speculation.",
+        "Isotope evidence suggests that the Hyksos came to power after a wave of non-local families, in which women outnumbered men, settled in Egypt during the Hyksos period."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text gives Manetho’s account of the Hyksos as “invaders” and then the isotope results: newcomers were “more numerous before the Hyksos period than during it,” non-local women outnumbered non-local men, and “Neither pattern is what a conquering army would produce.” So, although the rulers had Near Eastern origins, the evidence points to a rise from within a long-mixed population, not an invasion.",
+      "distractors": {
+        "B": {
+          "recipe": "contradicts the text (true detail, reversed verdict)",
+          "why_wrong": "Many of the buried people did grow up elsewhere, but more of them came before the Hyksos period, and the text says that pattern is not what a conquering army would produce."
+        },
+        "C": {
+          "recipe": "contradicts the text (true first half)",
+          "why_wrong": "Manetho did write about twelve centuries later, but the isotope study tested his account, so the question is not left to speculation."
+        },
+        "D": {
+          "recipe": "twisted detail (wrong period)",
+          "why_wrong": "Non-local women did outnumber non-local men, but the text says individuals raised outside the region “were more numerous before the Hyksos period than during it,” so there was no such wave during that period."
+        }
+      },
+      "models": [
+        "3.4",
+        "3.21",
+        "3.6"
+      ],
+      "sources": [
+        {
+          "what": "Stantis C, Kharobi A, Maaranen N, Nowell GM, Bietak M, Prell S, Schutkowski H 2020, Who were the Hyksos? Challenging traditional narratives using strontium isotope (87Sr/86Sr) analysis of human remains from ancient Egypt, PLoS One 15(7): e0235414 (abstract and PMC7363063 full text): Hyksos ruled parts of Egypt c. 1638-1530 BCE (c. 1640-1530 in the introduction), Near Eastern origin; Manetho, about twelve centuries later, the only account for centuries, described an invading force sweeping in from the northeast; 75 individuals' tooth enamel from Tell el-Dab'a, the Hyksos capital; influx of non-locals in the pre-Hyksos period, more locally born during Hyksos rule; an influx during Hyksos rule or more non-local males would support invasion, but non-local females predominate (77%); results support an internal takeover rather than an invasion",
+          "url": "https://doi.org/10.1371/journal.pone.0235414"
+        }
+      ],
+      "notes": "History and archaeology (ancient Egypt, isotope analysis). View then correction: Manetho's invasion story, then isotope patterns the paper says do not fit an invasion. The key carries the concession (Near Eastern roots) and the paper's verdict, hedged ('suggests'). 'Neither pattern is what a conquering army would produce' paraphrases the paper's own reasoning (an influx during Hyksos rule or more male non-locals would support invasion). Idea check (Hyksos, Manetho, Avaris, Tell el-Dab'a, Stantis, strontium): Hyksos, Manetho and Tell el-Dab'a have no hits; strontium hits are other sites (Chaco, Egtved, Drawsko, Simris, Mleiha, Heath Wood, turquoise).",
+      "word_count": 97,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "hardened D (was \"dynasty established by women\", ruled out at a glance): now a families-migration reading that keeps the true sex ratio and fails on the period (non-locals more numerous before the Hyksos period)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "View-then-correction with the verdict carried by two isotope patterns; after review D keeps the true sex ratio and fails only on the period (non-locals more numerous before the Hyksos period), B reverses the verdict from a true detail, C claims the account cannot be tested. A solid band 6."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T4_poem.hard.w11b2_07",
+      "template": "T4_poem",
+      "subtype": "Main idea",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The following text is an untitled poem from Dollie Radford’s 1910 collection Poems.\n\nBecause I built my nest so high,\nMust I despair\nIf a fierce wind, with bitter cry,\nPasses the lower branches by,\nAnd mine makes bare?\n\nBecause I hung it, in my pride,\nSo near the skies,\nHigher than other nests abide,\nMust I lament if far and wide\nIt scattered lies?\n\nI shall but build, and build my best,\nTill, safety won,\nI hang aloft my new-made nest,\nHigh as of old, and see it rest\nAs near the sun.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "The speaker admits that pride led her to build higher than others and decides that her next nest should sit lower, where it will be safe.",
+        "The speaker denies that a loss suffered because she aimed high should discourage her, and she resolves to reach the same height again.",
+        "The speaker notes that the wind spared the lower nests of others, and she wonders why her own nest, alone among them, was chosen for ruin.",
+        "The speaker recalls building a nest near the sky and confesses that its great height has kept her apart from those whose nests are lower."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The nest stands for something the speaker has built “so high,” “in my pride.” A wind destroys it, but she asks “Must I despair” and “Must I lament,” questions that expect the answer no, and then says she will rebuild “High as of old” and “As near the sun.” So the speaker refuses to let a setback that came from aiming high discourage her, and she plans to aim just as high again.",
+      "distractors": {
+        "A": {
+          "recipe": "contradicts the text (true first half)",
+          "why_wrong": "She does say she built high “in my pride,” but she plans to hang the new nest “High as of old,” not lower."
+        },
+        "C": {
+          "recipe": "tonal misreading (true first half)",
+          "why_wrong": "The wind did pass “the lower branches by,” but the speaker never asks why she was singled out; her questions ask whether she must despair, and she answers by resolving to rebuild."
+        },
+        "D": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The nest was built near the sky, but the poem never mentions loneliness or separation from others."
+        }
+      },
+      "models": [
+        "3.14",
+        "3.17",
+        "2.13"
+      ],
+      "sources": [
+        {
+          "what": "Dollie Radford, Poems (London: Elkin Mathews, 1910), Songs XVIII, pp. 120-121, scan transcription on Wikisource (Page:Poems Radford.djvu/126-127; Index gives year 1910); text copied exactly, untitled in the book (Wikisource lists it by first line)",
+          "url": "https://en.wikisource.org/wiki/Poems_(Radford)/Because_I_Built_my_Nest_so_High"
+        }
+      ],
+      "notes": "Literature (poem, extended metaphor). Dollie Radford (1858-1920), English poet; author new to the bank (no Radford excerpt in satbank/rw, waves, official items, claims). Hard because the key must read the nest as an ambition and the questions as rhetorical (expecting no); wrong options each take one true detail (pride, the spared lower branches, the height) and turn it into a lower rebuild, a complaint, or loneliness. Indented short lines in the scan are given flush, as CB prints poems.",
+      "word_count": 94,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The poem works by extended metaphor and rhetorical questions expecting 'no'; the key must read both stanzas' questions as a refusal to despair and the last stanza as rebuilding as high, while A, C and D each turn one true image (pride, the spared lower branches, the height) into a wrong stance. A solid band 6."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T5.medium.w11b2_08",
+      "template": "T5",
+      "subtype": "Explicit detail",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Psychologist Bruno Laeng and colleagues filmed two professional singers singing pairs of notes that formed musical intervals ranging from a minor second to a major ninth. The researchers then swapped soundtracks among the videos, so that participants sometimes watched a singer’s face producing one interval while hearing a different one. When the face showed a smaller interval than the one heard, participants judged the heard interval to be smaller than they otherwise did; when the face showed a larger interval, they judged it to be larger. Participants’ scores on a questionnaire measuring musical sophistication did not predict how strongly they were affected.",
+      "stem": "According to the text, what happened when participants saw a singer’s face producing a larger interval than the one they heard?",
+      "options": [
+        "They judged the heard interval to be smaller than they otherwise did.",
+        "They noticed that the singer’s face did not match the sound.",
+        "They judged the heard interval to be larger than they otherwise did.",
+        "They were less affected if they had greater musical sophistication."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text states that “when the face showed a larger interval, they judged it to be larger.” So seeing a larger sung interval made the heard interval seem larger than it otherwise would.",
+      "distractors": {
+        "A": {
+          "recipe": "contradicts the text (the other condition)",
+          "why_wrong": "Participants judged the interval smaller only when the face showed a smaller interval."
+        },
+        "B": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text never says participants noticed the mismatch; it reports only how their judgments of interval size changed."
+        },
+        "D": {
+          "recipe": "contradicts the text",
+          "why_wrong": "Musical sophistication scores “did not predict how strongly they were affected.”"
+        }
+      },
+      "models": [
+        "2.16",
+        "2.23",
+        "2.3"
+      ],
+      "sources": [
+        {
+          "what": "Laeng B, Kuyateh S, Kelkar T 2021, Substituting facial movements in singers changes the sounds of musical intervals, Scientific Reports 11: 22442 (abstract and PMC8599708 full text): two professional singers; intervals tested from a minor 2nd to a major 9th; cross-dubbed videos; pairing video of a smaller sung interval with larger audio compressed rated intervals, the reverse stretched them; musical sophistication scores did not predict the effect; corresponding author Bruno Laeng (Department of Psychology, University of Oslo)",
+          "url": "https://doi.org/10.1038/s41598-021-01797-z"
+        }
+      ],
+      "notes": "Social science (psychology of music perception). Explicit detail in one clause; the stem names the larger-interval condition so the smaller-interval result is the twin trap. The famous McGurk effect is not mentioned (it was withdrawn as a subject in w4). Idea check (Laeng, Kuyateh, Kelkar, sung interval, musical interval, singer face): no hits in satbank/rw, waves w1-w11, official items, claims, round1/round2.",
+      "word_count": 102,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T5.medium.w11b2_09",
+      "template": "T5",
+      "subtype": "Explicit detail",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The following text is from Kathleen Carman’s 1915 short story “The Debt.” Sister Anne has lived in a convent for nearly fifty years.\n\n[Sister Anne] had been brought here as a young girl from the orphanage where she had passed her childhood; and since she had been one of those who are always willing to do what is asked of them, no matter how unpleasant or hard it may be, there had fallen to her share all the humblest and meanest of the household tasks, all the petty drudgeries which must be done and which no one wishes to do. Her place was always in the kitchen or the laundry. She would have liked to cook, but that had never been suggested. She had always been put to washing dishes.",
+      "stem": "According to the text, why have the humblest tasks in the convent fallen to Sister Anne?",
+      "options": [
+        "She asked to work in the kitchen and the laundry so that she could stay away from the other sisters.",
+        "She learned to do such work at the orphanage where she grew up, so the work seemed to suit her best.",
+        "She never managed to learn how to cook, so she was given the job of washing dishes instead.",
+        "She has always agreed to do whatever she is told to do, no matter how difficult or disagreeable."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that “since she had been one of those who are always willing to do what is asked of them, no matter how unpleasant or hard it may be, there had fallen to her share all the humblest and meanest of the household tasks.” Choice D restates this reason.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (invented motive)",
+          "why_wrong": "The text never says she asked for this work or wanted to avoid the other sisters."
+        },
+        "B": {
+          "recipe": "twisted detail (true detail, wrong reason)",
+          "why_wrong": "She did come from an orphanage, but the text does not say she learned such work there or that this is why she was given it."
+        },
+        "C": {
+          "recipe": "contradicts the text",
+          "why_wrong": "She “would have liked to cook, but that had never been suggested”; the text never says she could not learn."
+        }
+      },
+      "models": [
+        "2.10",
+        "1.6",
+        "1.17"
+      ],
+      "sources": [
+        {
+          "what": "Kathleen Carman (Mrs. L. N. Dodge), “The Debt,” in Atlantic Narratives: Modern Short Stories, Second Series (Atlantic Monthly Press, 1918; her first Atlantic contribution per the volume's notes); Project Gutenberg eBook #40718; excerpt copied exactly, opening pronoun replaced by [Sister Anne]; 'nearly half a century' in the preceding sentence of the story",
+          "url": "https://www.gutenberg.org/ebooks/40718"
+        },
+        {
+          "what": "Edward J. O'Brien, The Best Short Stories of 1915 and the Yearbook of the American Short Story, magazine index: 'CARMAN, KATHLEEN. *The Debt. Atl. Feb., '15.' (Project Gutenberg eBook #20303)",
+          "url": "https://www.gutenberg.org/ebooks/20303"
+        }
+      ],
+      "notes": "Literature (American short story, 1910s). Author new to the bank (no Kathleen Carman or Sister Anne hits). Explicit detail: the reason is stated in one clause; key paraphrases it. Wrong options: invented motive, a true orphanage detail given as the reason, and a misreading of her wish to cook.",
+      "word_count": 131,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "introduction dated: \"early twentieth-century\" -> \"1915\" (first printed in the Atlantic Monthly, February 1915, per O'Brien's 1915 yearbook index)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T1.medium.w11b2_10",
+      "template": "T1",
+      "subtype": "Main idea",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Malian drum ensemble music features synchronization so precise that it approaches the limits of human performance. Nori Jacoby, Rainer Polak, and Justin London analyzed 72 recordings of one piece played by four drum trios in which two drummers systematically alternated between the lead and accompanying parts. Synchronization accuracy depended primarily on the part being played, not on the individual drummer or the particular trio. Rather than all following one dominant player, as conventional accounts of musical leadership assume, the drummers adjusted to one another reciprocally, by amounts that differed with each part.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "In the Malian trios studied, timing precision depended on the part each drummer played, and the players adjusted to one another rather than following one leader.",
+        "The Malian trios kept together because whichever drummer played the lead part set a beat that the drummers on the accompanying parts simply followed.",
+        "In each Malian trio studied, the most skilled drummer kept the most precise time, whether that drummer was playing the lead part or an accompanying one.",
+        "Malian drum trios keep more precise time than ensembles from other musical traditions because their drummers often switch between parts."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text reports that accuracy “depended primarily on the part being played, not on the individual drummer,” and that the drummers “adjusted to one another reciprocally” rather than “all following one dominant player.” Choice A combines these two findings.",
+      "distractors": {
+        "B": {
+          "recipe": "contradicts the text (the rejected assumption)",
+          "why_wrong": "The text says the drummers adjusted to one another reciprocally, not that the others simply followed the lead."
+        },
+        "C": {
+          "recipe": "contradicts the text",
+          "why_wrong": "Accuracy depended primarily on the part played, “not on the individual drummer.”"
+        },
+        "D": {
+          "recipe": "invented comparison",
+          "why_wrong": "The text never compares Malian trios with other traditions; switching parts was part of the study design, not an explanation of precision."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.22",
+        "2.12"
+      ],
+      "sources": [
+        {
+          "what": "Jacoby N, Polak R, London J 2021, Extreme precision in rhythmic interaction is enabled by role-optimized sensorimotor coupling: analysis and modelling of West African drum ensemble music, Philosophical Transactions of the Royal Society B 376: 20200331 (abstract via Europe PMC; author names via Crossref): Malian drum ensemble music features synchronization accuracy near the limits of human performance; 72 recordings of the same piece by four trios in which two drummers switched roles (lead vs accompaniment); musical role, rather than individual or group differences, the main factor; bi-directional couplings asymmetrically distributed across roles; differs from notions of musical leadership relying on a single dominant personality or role",
+          "url": "https://doi.org/10.1098/rstb.2020.0331"
+        }
+      ],
+      "notes": "Arts (ethnomusicology, music cognition). Main idea joins two findings (role over individual; two-way adjustment, not one leader). The simulation result (near-optimal coupling) is left out. Idea check (Jacoby, Polak, Justin London, Malian drum, jembe, drum ensemble, synchronization): only unrelated hits (a zoologist Polak, Trinidad tassa drumming as a series item).",
+      "word_count": 94,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "\"is renowned for\" -> \"features\" (abstract: \"which features synchronization accuracy near the limits of human performance\")"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T1.medium.w11b2_11",
+      "template": "T1",
+      "subtype": "Main idea",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In Korea’s Chosŏn dynasty (1392–1910), whose elite written culture has usually been seen as dominated by men writing in literary Chinese, men who wrote about women’s handwriting in the vernacular Korean script never called it “calligraphy.” Ksenia Chizhova argues, however, that surviving examples of women’s intricate brushwork from the later Chosŏn period show it to have been a highly refined art that demanded meticulous training and carried recognized social importance. In her account, this women-centered tradition of vernacular writing came to enjoy prestige alongside the literary Chinese culture of men.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Women in the later Chosŏn period were trained to write in literary Chinese, which gave their handwriting the same prestige that men’s calligraphy held.",
+        "Men in the later Chosŏn period admired women’s handwriting in the vernacular script and praised it as the finest calligraphy of their time.",
+        "Although men did not call it calligraphy, women’s handwriting in the vernacular script became a prestigious, carefully taught art in the later Chosŏn period.",
+        "Chizhova argues that women’s handwriting in the vernacular script became noticeably less refined once men in the later Chosŏn period began to treat it as calligraphy."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says men “never called it ‘calligraphy,’” but Chizhova argues that women’s vernacular brushwork “demanded meticulous training,” “carried recognized social importance,” and “came to enjoy prestige.” Choice C joins the men’s silence and her conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "twisted detail",
+          "why_wrong": "Literary Chinese was the men’s writing culture; the women’s brushwork in the text was in the vernacular Korean script."
+        },
+        "B": {
+          "recipe": "contradicts the text",
+          "why_wrong": "Men never called women’s vernacular handwriting calligraphy, so they did not praise it as the finest calligraphy."
+        },
+        "D": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text says men never called it calligraphy and describes no decline in its refinement."
+        }
+      },
+      "models": [
+        "2.15",
+        "2.18",
+        "2.25"
+      ],
+      "sources": [
+        {
+          "what": "Chizhova K 2018, Bodies of Texts: Women Calligraphers and the Elite Vernacular Culture in Late Chosŏn Korea (1392-1910), The Journal of Asian Studies 77(1) (abstract via Crossref; author Ksenia Chizhova): men's references to women's writing in vernacular Korean script never term it calligraphy; articles of women's intricate brushwork reveal a highly aestheticized practice with recognized social importance and meticulous training; women-centered vernacular aesthetic canon assumed prestige alongside male culture in literary Chinese",
+          "url": "https://doi.org/10.1017/s002191181700095x"
+        }
+      ],
+      "notes": "Arts and humanities (Korean history, calligraphy, gender). Scholar-argument main idea: what men's writings left unsaid vs what the historian argues; key carries the concession. 'Articles of women's brushwork' rendered as surviving examples. Idea check (Choson, Joseon women, vernacular Korean, women calligraphers, Chizhova, hangul): hangul hits are a Ho Nansorhon authorship item; no hit on this subject.",
+      "word_count": 90,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "replaced the unsourced gloss \"a term associated with the male culture of writing in literary Chinese\" with the abstract's point that the culture \"is hitherto seen as dominated by a male-centered literary Chinese canon\"; dropped the unverified title \"Historian\""
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T3.medium.w11b2_12",
+      "template": "T3",
+      "subtype": "Main idea",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "After qualifying as a doctor in London in 1890, Lillias Hamilton practiced medicine in Calcutta and then in Afghanistan, where she served as the Amir’s personal physician and was the country’s sole Western doctor. When she came back to England six years later, she was unable to build a London practice, partly because of prejudice within the medical establishment, and she eventually became head of an agricultural college for women. Her experience reveals the obstacles that women physicians encountered in England even after qualification had become possible for them.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Hamilton gave up medicine after her years abroad because she had come to prefer teaching agriculture to women over practicing as a doctor.",
+        "Hamilton held an important medical post abroad, but at home she met obstacles that reflected prejudice against women doctors in England.",
+        "Hamilton became famous in England as the sole Western doctor in Afghanistan, which helped other women doctors find work there.",
+        "Hamilton trained many doctors in Calcutta and Afghanistan before she returned to England to found an agricultural college for women."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text describes Hamilton’s post as “the Amir’s personal physician” and then her failure to “build a London practice,” partly because of “prejudice within the medical establishment.” Its last sentence states the point of her story: women physicians in England still met obstacles after they could qualify. Choice B joins these parts.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (invented motive)",
+          "why_wrong": "The text says prejudice partly kept her from building a London practice; it never says she preferred teaching agriculture."
+        },
+        "C": {
+          "recipe": "invented reputation",
+          "why_wrong": "She was the sole Western doctor in Afghanistan, but the text never says she became famous or that her fame helped other women doctors."
+        },
+        "D": {
+          "recipe": "twisted detail",
+          "why_wrong": "She practiced in Calcutta and Afghanistan and later became head of a college; the text does not say she trained doctors or founded the college."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.9",
+        "2.5"
+      ],
+      "sources": [
+        {
+          "what": "Timmis C 2021, Lillias Hamilton: Personal physician to the Amir of Afghanistan, Journal of Medical Biography 29 (abstract via Europe PMC/PubMed 32437289): trained as a doctor in London, qualified 1890, practiced in Calcutta and later in Afghanistan as personal physician to the Amir and the only Western doctor; after six years abroad returned to England; owing partly to establishment prejudice unsuccessful in setting up a London practice; eventually Principal of a Women's Agricultural College; career illustrates medical practice abroad in the 1890s and difficulties of women doctors in England even after the route to qualification had been opened",
+          "url": "https://doi.org/10.1177/0967772020924520"
+        }
+      ],
+      "notes": "History (history of medicine, women in medicine). Profile: a career abroad, a setback at home, and the article's own generalization. Distractors: invented motive, invented reputation, twisted roles (trained doctors, founded the college). No 'first' claim made. Idea check (Lillias Hamilton, Amir of Afghanistan, women doctors 1890s, agricultural college): no hits in satbank/rw, waves w1-w11, official items, claims, round1/round2.",
+      "word_count": 89,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T4_prose.medium.w11b2_13",
+      "template": "T4_prose",
+      "subtype": "Main idea",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The following text is from Margaret Collier Graham’s short story “Em,” published in her 1895 collection Stories of the Foot-hills. Mrs. Wickersham has just assured her son, Benny, who is ill, that his doctor says he is doing well. Emmy is her daughter.\n\nMrs. Wickersham went back to the kitchen and resumed her dish-washing. Her daughter came out of the pantry where she had been putting away the cups. She was taller than her mother, and looked down at her with patronizing deference.\n\n“Do you think that new medicine’s helping Ben any?” she asked in an undertone.\n\n“Oh, I don’t know, Emmy,” the poor woman broke out desperately; “sometimes I think his cough’s a little looser, but he’s getting to have that same look about the eyes that your pa had that last winter”—Mrs. Wickersham left her work abruptly, and went and stood in the doorway with her back toward her daughter.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Mrs. Wickersham feels certain that Benny will recover, since his doctor has said that he is doing well.",
+        "Mrs. Wickersham grows annoyed when her daughter asks whether the new medicine is doing Benny any good.",
+        "Mrs. Wickersham believes the new medicine is working, since she has noticed that Benny’s cough is looser.",
+        "Mrs. Wickersham reassures her son, though she privately fears that he shows the same signs her husband showed in his last winter."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Mrs. Wickersham has just assured Benny that he is doing well. Alone with Emmy, though, she “broke out desperately” that Benny has “that same look about the eyes that your pa had that last winter,” and she turns away. So she reassures her son while privately fearing that his illness is like her husband’s.",
+      "distractors": {
+        "A": {
+          "recipe": "contradicts the text (takes the reassurance at face value)",
+          "why_wrong": "She did tell Benny the doctor says he is doing well, but to Emmy she admits “I don’t know” and fears the worst."
+        },
+        "B": {
+          "recipe": "tonal misreading",
+          "why_wrong": "Emmy’s question leads to grief, not annoyance: Mrs. Wickersham answers “desperately” and turns away to hide her feelings."
+        },
+        "C": {
+          "recipe": "twisted detail (true first half)",
+          "why_wrong": "She does say his cough sometimes seems “a little looser,” but she adds “but” and voices her fear; she does not believe the medicine is working."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.11",
+        "2.17"
+      ],
+      "sources": [
+        {
+          "what": "Margaret Collier Graham, Stories of the Foot-hills (Boston and New York: Houghton, Mifflin, 1895), story “Em,” section I; Project Gutenberg eBook #31687; excerpt copied exactly (straight quotes set as curly, double hyphen as em dash), trimmed at paragraph boundaries",
+          "url": "https://www.gutenberg.org/ebooks/31687"
+        }
+      ],
+      "notes": "Literature (American regional short story). Margaret Collier Graham (1850-1910), California writer; author new to the bank (no Collier Graham, Wickersham or Foot-hills hits). Main idea needs two scenes joined: brave words to Benny, private despair to Emmy; 'that last winter' read as the father's final illness. Wrong options: the reassurance taken literally, grief misread as annoyance, the five dollars made the main worry.",
+      "word_count": 152,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T2.medium.w11b2_14",
+      "template": "T2",
+      "subtype": "Main idea",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Studies have shown that people’s language helps shape how they remember the locations of objects, including whether they rely on their own left and right or on landmarks in their surroundings. Anthropologist Joshua Shapero asked whether experience of the landscape matters as well. He gave a nonverbal spatial memory task to 97 people, aged 8 to 77, from Quechua-speaking households in Peru’s Ancash region; they spoke Quechua, Spanish, or both and varied greatly in how much time they had spent in the surrounding landscape. Only that environmental experience was significantly related to a preference for landmark-based reference points.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "The study shows that Quechua speakers in Ancash remember where objects are more accurately than Spanish speakers in the same region do.",
+        "Research has found that people in Andean communities rarely use their own left and right when remembering the positions of objects.",
+        "Language has been shown to shape how people remember locations, but Shapero’s study suggests that experience of the environment can play a role as well.",
+        "Shapero’s study suggests that the task researchers have used to test spatial memory is unreliable when given to participants of very different ages."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text first notes that language “helps shape how they remember the locations of objects,” then reports that in Shapero’s study “Only that environmental experience was significantly related” to a preference for landmark-based reference points. The main idea is that experience of the environment, not just language, can influence how people remember locations.",
+      "distractors": {
+        "A": {
+          "recipe": "invented comparison",
+          "why_wrong": "The participants spoke Quechua, Spanish, or both, but the text never compares the accuracy of the two language groups; it reports that only environmental experience mattered."
+        },
+        "B": {
+          "recipe": "overstated",
+          "why_wrong": "The text says experience predicted a preference for landmark-based reference points, not that people in Andean communities rarely use left and right."
+        },
+        "D": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "Participants ranged from 8 to 77 years old, but the text raises no doubt about the task’s reliability."
+        }
+      },
+      "models": [
+        "2.7",
+        "2.8"
+      ],
+      "sources": [
+        {
+          "what": "Shapero JA 2017, Does Environmental Experience Shape Spatial Cognition? Frames of Reference Among Ancash Quechua Speakers (Peru), Cognitive Science 41(5) (abstract via Europe PMC; author Joshua Shapero, Department of Anthropology, University of Michigan): previous studies show language contributes to orienting by landmarks and shapes frames of reference for memory; role of environmental experience not investigated; nonverbal spatial memory task; 97 individuals from Ancash Quechua-speaking households, 8-77 years, speaking Quechua and/or Spanish, varying in experience of the surrounding landscape; environmental experience the only factor significantly related to preference for allocentric frames of reference",
+          "url": "https://doi.org/10.1111/cogs.12458"
+        }
+      ],
+      "notes": "Social science (cognitive anthropology). View then addition: language shapes spatial memory, then a study shows environmental experience matters too ('alongside language' in the abstract, so the key says 'as well', not 'instead'). Allocentric frames glossed as reference points in the surroundings; egocentric as one's own left and right. Idea check (allocentric, egocentric, frames of reference, Ancash, Shapero, Quechua spatial): no hits; related live item is an FSS sentence on Guugu Yimithirr cardinal directions (a different claim: language only).",
+      "word_count": 98,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T4_poem.medium.w11b2_15",
+      "template": "T4_poem",
+      "subtype": "Main idea",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The following text is from Lionel Johnson’s poem “To a Traveller,” dated 1889 and published in his 1895 collection Poems.\n\nThe mountains, and the lonely death at last\nUpon the lonely mountains: O strong friend!\nThe wandering over, and the labour passed,\nThou art indeed at rest:\nEarth gave thee of her best,\nThat labour and this end.\n\nEarth was thy mother, and her true son thou:\nEarth called thee to a knowledge of her ways,\nUpon the great hills, up the great streams: now\nUpon earth’s kindly breast\nThou art indeed at rest:\nThou, and thine arduous days.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "The speaker addresses a friend who died alone in the mountains and finds comfort in the thought that the earth the friend explored now gives him rest.",
+        "The speaker urges a friend to give up his dangerous journeys in the mountains before they cost him his life.",
+        "The speaker regrets that a friend chose to die far from home instead of returning to the people who loved him.",
+        "The speaker praises the beauty of the mountains and wishes that he, too, had been able to travel among them."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The poem speaks of “the lonely death at last / Upon the lonely mountains” and addresses the dead man as “O strong friend!” It twice says “Thou art indeed at rest” and calls Earth his “mother,” which “called thee to a knowledge of her ways.” The speaker mourns the friend but takes comfort that the earth he knew now holds him at rest.",
+      "distractors": {
+        "B": {
+          "recipe": "literal misreading (timing)",
+          "why_wrong": "The friend has already died (“the lonely death at last”); the speaker is not warning him about future journeys."
+        },
+        "C": {
+          "recipe": "tonal misreading",
+          "why_wrong": "The speaker never blames the friend or mentions people at home; he says Earth “gave thee of her best.”"
+        },
+        "D": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The mountains are where the friend traveled and died; the speaker never wishes he had traveled there himself."
+        }
+      },
+      "models": [
+        "2.13",
+        "3.17"
+      ],
+      "sources": [
+        {
+          "what": "Lionel Johnson, Poems (London: Elkin Mathews; Boston: Copeland and Day, 1895), “To a Traveller,” dated 1889 in the book; Project Gutenberg eBook #66520; first two of three stanzas copied exactly (indented lines given flush)",
+          "url": "https://www.gutenberg.org/ebooks/66520"
+        }
+      ],
+      "notes": "Literature (poem, elegy). Lionel Johnson (1867-1902), English poet of the 1890s; author new to the bank (no Lionel Johnson or 'To a Traveller' hits; the famous 'The Dark Angel' avoided). Excerpt is the first two stanzas, trimmed at a stanza boundary. Wrong options: the death misread as a future danger, grief misread as blame, the setting made the subject.",
+      "word_count": 99,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T5.easy.w11b2_16",
+      "template": "T5",
+      "subtype": "Explicit detail",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "As American forces fought in the jungles of the Pacific in World War II, the military was caught off guard by how quickly its materials and equipment broke down in the tropics. There the air was hot and humid, and it was full of fungal spores. Boyd Ruamcharoen has studied how American scientists and engineers made sense of this “tropical deterioration” of radios and other portable electronics and how they worked out ways to prevent it. He argues that this effort to protect equipment from the climate played an important part in the history of making electronics smaller.",
+      "stem": "According to the text, what caught the US military off guard in the Pacific during World War II?",
+      "options": [
+        "Its portable radios were too heavy for soldiers to carry through the jungle.",
+        "Its materials and equipment wore out quickly in the hot, humid climate.",
+        "Many of its soldiers became ill from breathing in fungal spores.",
+        "Its radio signals could not travel far through the thick jungle."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says the military “was caught off guard by how quickly its materials and equipment broke down in the tropics,” where the air was “hot and humid.” Choice B restates this.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text mentions radios and making electronics smaller, but it never says the radios were too heavy to carry."
+        },
+        "C": {
+          "recipe": "twisted detail",
+          "why_wrong": "The air was “full of fungal spores,” but the text links them to the deterioration of equipment, not to soldiers’ illness."
+        },
+        "D": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text says nothing about how far radio signals traveled; the problem it describes is equipment breaking down."
+        }
+      },
+      "models": [
+        "1.13",
+        "1.5",
+        "1.2"
+      ],
+      "sources": [
+        {
+          "what": "Ruamcharoen B 2024, Tropicalizing the Portable Radio: Electronics and the U.S. Military's Battle against Fungi in the Pacific War, Technology and Culture 65(2): 497-529 (abstract via Crossref): U.S. military embroiled in 'jungle warfare' across the Pacific in World War II, caught off guard by the rapid deterioration of materials and equipment in the tropics, where the air was hot, humid and teeming with fungal spores; how American scientists and engineers understood the 'tropical deterioration' of portable radios and electronics and developed techniques to counteract it; climate proofing important to the history of electronics miniaturization",
+          "url": "https://doi.org/10.1353/tech.2024.a926313"
+        }
+      ],
+      "notes": "Review replacement (w11b2 review): the original subject, the Arnavon Islands hawksbill rookery (Hamilton et al. 2015), shared Solomon Islands with item 04 and sat near several turtle items (pending CID w11b3_15 green and hawksbill tags, FSS w11b5_18 hawksbill nesting, CTC w11b2_14 turtles and plastic, live CID w3b2_19). History of technology (World War II, electronics). Easy explicit detail answered by the first sentence; key paraphrases it. Ruamcharoen given no job title (none on the fetched page). Idea check (Ruamcharoen, tropical deterioration, jungle warfare, fungi with radio, electronics, equipment or lenses, mildew or mold on equipment) across satbank/rw, waves w4 and w6-w12, official items, claims, round1/round2: only radiotrophic-fungi items (Dadachova), a different premise.",
+      "word_count": 98,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "replaced subject: Arnavon hawksbill rookery shared Solomon Islands with item 04 and sat among turtle items (pending CID w11b3_15 hawksbill tags, FSS w11b5_18, CTC w11b2_14); new subject Ruamcharoen 2024 Technology and Culture (tropical deterioration of US military electronics in World War II), key kept at B",
+          "own-words check by script: reworded one 6-word run shared with the abstract"
+        ],
+        "status": "fixed",
+        "note": "blind solve (agreed) was on the original item; the item was replaced in review for duplicate reasons, rebuilt on the same template with the key at the same letter, and self-checked for a second defensible option (the new text was not blind-solved independently)"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T5.easy.w11b2_17",
+      "template": "T5",
+      "subtype": "Explicit detail",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "After more than 100 ancient dugout canoes were uncovered in Newnans Lake, also known as Lake Pithlachocco, near Gainesville, Florida, researchers kept returning to one question: why would a single lake hold so many canoes? To investigate, researcher Julia Duggins examined ethnographic accounts of how people have traditionally used canoes. Her analysis suggests that people may have stored canoes at locations where major watersheds intersect. Travelers could leave canoes there and retrieve them later, making it easier to journey by water across the Florida peninsula.",
+      "stem": "According to the text, why might so many canoes have been found in Newnans Lake?",
+      "options": [
+        "The lake was once a workshop where people carved canoes to sell to travelers.",
+        "People abandoned their canoes there when the lake became too shallow for boats to cross.",
+        "Canoes were sunk in the lake on purpose to keep them from being stolen.",
+        "People may have stored canoes there, where major watersheds meet, for travel."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says Duggins’s analysis “suggests that people may have stored canoes at locations where major watersheds intersect,” so that travelers could leave them and retrieve them later. Choice D restates this reason.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text never says canoes were made or sold at the lake."
+        },
+        "B": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text says nothing about canoes being abandoned or the lake becoming shallow."
+        },
+        "C": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text never mentions sinking canoes or theft."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.2",
+        "1.19"
+      ],
+      "sources": [
+        {
+          "what": "Duggins JB 2019, Canoe Caching at Transit Points, in Iconography and Wetsite Archaeology of Florida's Watery Realms (University Press of Florida), chapter abstract via Crossref: discovery of over 100 ancient dugout canoes in Newnans Lake (Lake Pithlachocco) near Gainesville, Florida; question why so many canoes in one place; ethnographic data; canoes may have been kept at intersections between major watersheds, facilitating canoe travel throughout the Florida peninsula",
+          "url": "https://doi.org/10.5744/florida/9781683400783.003.0005"
+        }
+      ],
+      "notes": "Archaeology (Florida wetsite archaeology). Easy explicit detail answered by one sentence; distractors are plausible outside reasons, as in official easy items. Discovery date and canoe ages left out (not on the fetched page). Idea check (Newnans, Pithlachocco, dugout canoe, canoe caching, Duggins): dugout hits are Coober Pedy homes and southern Brazilian canoes (tree size), a different premise.",
+      "word_count": 85,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T5.easy.w11b2_18",
+      "template": "T5",
+      "subtype": "Explicit detail",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The following text is from Edith Wyatt’s early twentieth-century short story “In November.” A group of campers is expecting a visit from a relative, Mrs. Horick.\n\nThe adult campers had drawn lots to select [Mrs. Horick’s] victim for the afternoon. The lot had fallen to Jim Paine. But Jim took so unbridled a pleasure in displeasing Mrs. Horick that it was decided such a fate would be too cruel to her. The lots were drawn again. This time the lot fell to Alice Paine. But Mrs. Horick depressed Alice, sometimes for several hours after her departure. The lots were drawn again. This time the lot fell to Elsie Norris. With whoops, it was determined Elsie must remain. She would not care a fig what Mrs. Horick said or thought, would be entirely amiable with her, and, besides, had no shoes to walk to the station in.",
+      "stem": "According to the text, what is one reason Elsie Norris is chosen to stay at the camp?",
+      "options": [
+        "She enjoys annoying Mrs. Horick more than any of the other campers do.",
+        "She asked to stay behind because she wanted to meet Mrs. Horick.",
+        "She will remain friendly toward Mrs. Horick whatever Mrs. Horick says.",
+        "She is the only camper whom Mrs. Horick has not met on an earlier visit."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The campers decide Elsie must remain because “She would not care a fig what Mrs. Horick said or thought” and “would be entirely amiable with her.” In other words, she will stay friendly no matter what Mrs. Horick says.",
+      "distractors": {
+        "A": {
+          "recipe": "twisted detail (another character’s trait)",
+          "why_wrong": "It is Jim who “took so unbridled a pleasure in displeasing Mrs. Horick,” and that is why he was not chosen."
+        },
+        "B": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "Elsie was chosen by drawing lots and by the others’ decision; the text never says she asked to stay."
+        },
+        "D": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text says nothing about whether Mrs. Horick has met Elsie before."
+        }
+      },
+      "models": [
+        "1.6",
+        "1.17",
+        "1.2"
+      ],
+      "sources": [
+        {
+          "what": "Edith Wyatt, “In November,” in Atlantic Narratives: Modern Short Stories, Second Series (Atlantic Monthly Press, 1918); Project Gutenberg eBook #40718; excerpt copied exactly, 'her' replaced by [Mrs. Horick’s]; Mrs. Horick is called Elsie's relative earlier in the story",
+          "url": "https://www.gutenberg.org/ebooks/40718"
+        }
+      ],
+      "notes": "Literature (American short story, 1910s). Edith Wyatt (1873-1958), Chicago writer; author new to the bank (no Edith Wyatt or Horick hits). Explicit detail with a 'one reason' stem (the other reason, no dry shoes, is in no option). Wrong options: Jim's trait moved to Elsie, an invented request, an invented fact.",
+      "word_count": 146,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T1.easy.w11b2_19",
+      "template": "T1",
+      "subtype": "Main idea",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Astronomers often rely on historical records of phenomena that are difficult to predict, such as comets and novae, but such records are not always reliable. In the 1840s, astronomers anticipated that a great comet would appear in 1848, a prediction based on observations recorded in the Middle Ages. Christopher Carter found that they had used only the medieval records consistent with the theories they already held and had disregarded observations that challenged those theories. The predicted comet never appeared.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "The failed 1848 prediction shows the risk of using only those old records that agree with an existing theory.",
+        "Medieval observers recorded comets more carefully than nineteenth-century astronomers did.",
+        "Astronomers in the 1840s refused to use any records from the Middle Ages.",
+        "The great comet of 1848 appeared later than astronomers had predicted."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that astronomers “used only the medieval records consistent with the theories they already held,” and that “The predicted comet never appeared.” Together these show the danger of choosing only the records that agree with a theory.",
+      "distractors": {
+        "B": {
+          "recipe": "invented comparison",
+          "why_wrong": "The text never compares how carefully medieval observers and nineteenth-century astronomers recorded comets."
+        },
+        "C": {
+          "recipe": "contradicts the text",
+          "why_wrong": "The astronomers based their prediction on medieval records; they did not refuse to use them."
+        },
+        "D": {
+          "recipe": "contradicts the text",
+          "why_wrong": "The text says the predicted comet “never appeared.”"
+        }
+      },
+      "models": [
+        "1.10",
+        "1.8",
+        "1.11"
+      ],
+      "sources": [
+        {
+          "what": "Carter C 2017, “I Still Continue Convinced”: Expecting the Great Comet of 1848, Journal for the History of Astronomy 48(2) (abstract via Crossref): historical data on unpredictable phenomena such as novae, meteors and comets; reliability of these data and astronomers' willingness to accept them created difficulties; the expected comet of 1848 shows astronomers using only the medieval data that fit their preexisting theories and discarding observations that challenged their assumptions; the predicted comet failed to appear",
+          "url": "https://doi.org/10.1177/0021828617702714"
+        }
+      ],
+      "notes": "History of science (astronomy). Easy main idea in the study-report order: topic, case, finding, outcome; key generalizes the lesson. 'In the 1840s' is implied by the expected 1848 date. Idea check (comet of 1848, great comet, Christopher Carter, medieval records): comet hits are other subjects (Borisov, Kreutz, Tycho's 1577 comet, great comet nucleus sizes).",
+      "word_count": 80,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "dropped the unverified title \"Historian\" before Christopher Carter (the abstract gives no affiliation)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T4_prose.easy.w11b2_20",
+      "template": "T4_prose",
+      "subtype": "Main idea",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The following text is from Elizabeth Ashe’s 1914 short story “Blue Reefers.”\n\n‘The child will have to have a new dress if she’s to take part in the Christmas entertainment.’\n\nMy mother spoke very low, so as not to wake me, but I heard her. I had been too excited to fall asleep.\n\n‘Of course,’ said my father in his big voice that never could get down to a whisper.\n\n‘S-sh,’ warned my mother; and then added, ‘But we shouldn’t get it, George. You know what the last doctor’s bill amounted to.’\n\n‘Oh, let the little thing have it. It’s her first chance to show off.’\n\n‘S-sh,’ my mother warned again. After a moment I heard her say, ‘Well, perhaps it won’t cost so very much, and as you say it’s the first time.’",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "The narrator’s parents argue angrily about whether she should be allowed to take part in the entertainment.",
+        "The narrator overhears her parents, despite worries about money, come around to buying her a new dress for the entertainment.",
+        "The narrator pretends to be asleep so that she can secretly find out what Christmas present her parents are planning to give her.",
+        "The narrator’s father wants to save money, but her mother insists that the narrator must have a new dress."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The narrator, “too excited to fall asleep,” hears her mother worry about “the last doctor’s bill” and her father say “let the little thing have it.” Her mother then gives way: “perhaps it won’t cost so very much.” So the narrator overhears her parents, despite the cost, come around to getting her a new dress.",
+      "distractors": {
+        "A": {
+          "recipe": "twisted detail",
+          "why_wrong": "The parents talk quietly about a new dress, not angrily about whether she may take part."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (invented motive)",
+          "why_wrong": "She is awake because she is too excited to sleep, and the parents discuss a dress, not a Christmas present."
+        },
+        "D": {
+          "recipe": "reversed roles",
+          "why_wrong": "It is the mother who first says “we shouldn’t get it” and the father who says “let the little thing have it.”"
+        }
+      },
+      "models": [
+        "1.1",
+        "1.14",
+        "1.16"
+      ],
+      "sources": [
+        {
+          "what": "Elizabeth Ashe (pen name of Georgiana Pentlarge), “Blue Reefers,” in Atlantic Narratives: Modern Short Stories, Second Series, ed. Charles Swain Thomas (Boston: Atlantic Monthly Press, 1918; editor's introduction: 'the best of the recent stories' from the Atlantic Monthly); Project Gutenberg eBook #40718; opening paragraphs copied exactly (opening capitals THE set as The)",
+          "url": "https://www.gutenberg.org/ebooks/40718"
+        },
+        {
+          "what": "Edward J. O'Brien, The Best Short Stories of 1915 and the Yearbook of the American Short Story, magazine index: '\"ASHE, ELIZABETH.\" Blue Reefers. Atl. Nov., '14.' (Project Gutenberg eBook #20303)",
+          "url": "https://www.gutenberg.org/ebooks/20303"
+        }
+      ],
+      "notes": "Literature (American short story, 1910s). Author new to the bank (no Elizabeth Ashe, Pentlarge or Blue Reefers hits). Dated 1914 in review: first printed in the Atlantic Monthly, November 1914 (O'Brien's 1915 yearbook index). Easy: key names the situation and the decision; wrong options misstate the tone, invent a motive, or swap the parents' roles.",
+      "word_count": 135,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "introduction dated: \"early twentieth-century\" -> \"1914\" (Atlantic Monthly, November 1914, per O'Brien's 1915 yearbook); key softened from \"decide ... to buy\" to \"come around to buying\", since the mother only says \"perhaps it won't cost so very much\" and the story goes on with the narrator praying for the dress"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T3.easy.w11b2_21",
+      "template": "T3",
+      "subtype": "Main idea",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In 1759, King Louis XV commissioned Angélique du Coudray, a French midwife, to instruct midwives in the countryside, where many newborns died because those assisting at births lacked training. For about twenty-five years, du Coudray traveled across France and into parts of Belgium, offering courses that lasted roughly two months. Her students studied a textbook she wrote and practiced on “La Machine,” a model of a woman’s lower body made of leather, linen, and cotton, which allowed them to rehearse difficult deliveries safely.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Du Coudray became the best-known midwife in Paris, where she spent most of her long career helping with births.",
+        "Du Coudray built a model of the human body so that doctors could study anatomy without having to travel.",
+        "Du Coudray improved the training of rural midwives with courses in which students practiced on a model she used.",
+        "Du Coudray convinced King Louis XV to build new hospitals for mothers and newborns throughout the French countryside."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that du Coudray was commissioned “to instruct midwives in the countryside” and spent about twenty-five years offering courses in which students “practiced on ‘La Machine,’” a model that “allowed them to rehearse difficult deliveries safely.” Choice C sums up this work.",
+      "distractors": {
+        "A": {
+          "recipe": "overstated (invented reputation)",
+          "why_wrong": "The text says she traveled through France and Belgium teaching rural midwives; it never says she was the best-known midwife in Paris or worked there most of her career."
+        },
+        "B": {
+          "recipe": "twisted detail",
+          "why_wrong": "La Machine was for midwives to practice deliveries, not for doctors to study anatomy without traveling."
+        },
+        "D": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The king asked her to teach midwives; the text says nothing about building hospitals."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.12"
+      ],
+      "sources": [
+        {
+          "what": "Scharf JL et al. 2022, La Machine: Obstetric Phantoms of Madame Du Coudray ... Back to the Roots, Journal of Medical Education and Curricular Development 9 (PMC9021482 full text): commissioned by King Louis XV in October 1759 to educate rural midwives given high infant mortality from insufficient obstetric expertise; Tour de France about 1759-1783 through France and parts of Belgium; courses of about two months; her Abrege de l'Art des Accouchements published alongside the course; La Machine a lower female torso of leather, linen, canvas, taffeta and silk with cotton filling, used to simulate complex cases; also Jandu and Khan 2021 J Med Biogr abstract: complex cases simulated in a safe environment",
+          "url": "https://doi.org/10.1177/23821205221090168"
+        }
+      ],
+      "notes": "History (history of medicine, eighteenth-century France). Easy profile: aim, method, effect; key generalizes. 'A model she used' avoids the papers' 'first' priority claim. Idea check (du Coudray, La Machine, obstetric mannequin, midwife training): midwife hits are Martha Ballard, Frontier Nursing Service and midwife toads; no hit on this subject in satbank/rw, waves w1-w11, official items, claims, round1/round2.",
+      "word_count": 83,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ]
+}

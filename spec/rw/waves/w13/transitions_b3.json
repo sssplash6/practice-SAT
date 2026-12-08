@@ -1,0 +1,1223 @@
+{
+  "skill": "Transitions",
+  "slug": "transitions",
+  "part": "w13b3",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "K1_grant_turn",
+        "name": "Concession: grant, then the main claim resumes (but / Still)"
+      },
+      {
+        "code": "S1_spec_restate",
+        "name": "Specification/restatement: exact content or plain rewording"
+      },
+      {
+        "code": "C1_two_subject",
+        "name": "Contrast: two subjects, opposite values"
+      },
+      {
+        "code": "M1_emphasis",
+        "name": "Emphasis: stronger same-direction fact (content-contrast trap at hard)"
+      },
+      {
+        "code": "A1_addition",
+        "name": "Addition/similarity: a further item of the same kind"
+      },
+      {
+        "code": "C2_belief_finding",
+        "name": "Contrast: established view or appearance, then a finding that breaks it"
+      },
+      {
+        "code": "T1_sequence_time",
+        "name": "Sequence/time: next step, earlier or later event, end of a long effort"
+      },
+      {
+        "code": "P1_purpose_aptness",
+        "name": "Purpose and aptness: goal then deliberate act, or a fitting echo"
+      },
+      {
+        "code": "E2_motive_action",
+        "name": "Cause/effect: need or judgment, then the action it motivates"
+      },
+      {
+        "code": "X1_example",
+        "name": "Example: general claim, then one named instance"
+      },
+      {
+        "code": "E1_consequence",
+        "name": "Cause/effect: condition, principle or evidence, then its consequence"
+      },
+      {
+        "code": "C3_limiting_fact",
+        "name": "Contrast: positive claim, then a limiting fact about the same subject"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "transitions.K1_grant_turn.hard.w13b3_01",
+      "template": "K1_grant_turn",
+      "subtype": "Concession: grant, then the main claim resumes (Still)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In 1891 and 1892, a London magazine serialized The Fate of Fenella, a novel whose twenty-four authors each wrote one chapter. A reviewer for The Spectator was largely sympathetic toward the experiment. ______ the reviewer considered the plot “ridiculous” and complained that the characters “waver and change from chapter to chapter.” Still, the review judged the novel “an amusing one.”",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For this reason,",
+        "Similarly,",
+        "Granted,",
+        "Specifically,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence says the reviewer “was largely sympathetic toward the experiment.” The blank sentence then lists the reviewer’s complaints: the plot was “ridiculous,” and the characters “waver and change from chapter to chapter.” With “Still,” the last sentence comes back to the reviewer’s generous verdict that the book was “an amusing one.” “Granted” is the right choice: it admits the faults the reviewer found, which the writer sets aside before restating that the review was kind overall.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "Being sympathetic toward the experiment did not cause the reviewer to call the plot ridiculous; the complaints work against that verdict, and the passage marks that tension by opening the final sentence with “Still.”"
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "Calling the plot “ridiculous” is not a case like being sympathetic toward the experiment; it is a criticism that cuts against the reviewer’s favorable view."
+        },
+        "D": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The complaints are not details of the reviewer’s sympathy; they are faults admitted along the way, before the final sentence goes back to the reviewer’s praise."
+        }
+      },
+      "models": [
+        "3.19",
+        "3.17",
+        "f5959727"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "The Fate of Fenella: serialized in J. S. Wood's magazine The Gentlewoman 1891-1892, 24 parts, each author wrote one chapter and passed it on; contributors incl. Bram Stoker and Arthur Conan Doyle; Spectator review May 1892 quoted: plot is ridiculous, characters waver and change from chapter to chapter, on the whole the book is an amusing one",
+          "url": "https://en.wikipedia.org/wiki/The_Fate_of_Fenella"
+        }
+      ],
+      "notes": "K1 has no band-7 official item (spec/rw/band7/transitions.md), so this is a strong band 6 and band_target is 6. Grant then turn on the 3.19 shape (claim, concession at the blank, “Still” resumes). No adversative decoy (contrast and concession exclude each other) and no causal reading: the complaints do not follow from the reviewer being won over. Subject: literature (a collaborative Victorian serial novel and its reception). Quotations are the Spectator review's words as given on the fetched page. Duplicate scan (script over satbank/rw, every pending wave incl. w4 and w15, cb_api, transcripts, round1/round2, claims): Fenella, Gentlewoman, consecutive novel, Lovett Cameron: no hits; Conan Doyle appears only in unrelated items. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "dropped the Conan Doyle aside (passage 64 to 60 words, model median 56)",
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame",
+          "Spectator quotations and serial facts confirmed on the fetched Wikipedia page (review text quoted exactly)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "K1_grant_turn has no band-7 official items (spec/rw/band7/transitions.md), so it cannot be band 7; a strong band 6 on the f5959727 frame: the closing \"Still\" makes the concession readable, and the Specifically decoy (wrong grain) is the nearest trap. No second defensible option: the complaints are not caused by, like, or details of the sympathy."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.S1_spec_restate.hard.w13b3_02",
+      "template": "S1_spec_restate",
+      "subtype": "Restatement: a cautious claim reworded in the critic's terms",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Historian Edwin Bingham has described Margaret Jewett Bailey’s The Grains (1854), issued in Portland, Oregon, under the pseudonym Ruth Rover, as “the first novel written and published on the Pacific coast,” but he advances that claim cautiously. ______ he classifies the book as a novel only “by stretching the definition,” considering it “part autobiography, part religious testimonial, part history and travelogue.”",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "That is,",
+        "By contrast,",
+        "Moreover,",
+        "As a result,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence says that Bingham calls The Grains the first novel of the Pacific coast “but he advances that claim cautiously.” The blank sentence restates what that caution consists of: he classifies the book as a novel only “by stretching the definition,” considering it “part autobiography, part religious testimonial, part history and travelogue.” “That is” is the right choice, because the blank sentence tells the reader exactly what Bingham’s caution amounts to.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "Nothing in the blank sentence opposes the first sentence; it explains the caution the first sentence already describes. The contrast between the claim and its limits is carried by “but” before the blank."
+        },
+        "C": {
+          "recipe": "additive decoy",
+          "why_wrong": "Nothing new about Bingham or the book is being added here; the blank sentence explains what advancing the claim “cautiously” means."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "Bingham’s stretching of the definition is not a result of his caution; it is the caution itself, put in his own words."
+        }
+      },
+      "models": [
+        "3.1",
+        "3.5",
+        "e3edc138"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Margaret Jewett Bailey, pen name Ruth Rover; The Grains published in Portland, Oregon, by Carter & Austin in 1854; historian Edwin Bingham (foreword to 1986 edition): part autobiography, part religious testimonial, part history and travelogue; by stretching the definition may be called a novel, the first novel written and published on the Pacific coast",
+          "url": "https://en.wikipedia.org/wiki/Margaret_Jewett_Bailey"
+        }
+      ],
+      "notes": "S1 hard, band_target 6 (planned). Restatement on the 3.1 shape: an abstract statement (“makes the claim with care”), then its plain content. No specification or example decoy (both would sit too close to the key); the adversative decoy tempts a reader who reacts to “only” and to the “but” before the blank. Subject: literature (an early Oregon book and its classification). Quotations are Bingham's words as given on the fetched page. Duplicate scan: Ruth Rover, Grains, Margaret Jewett Bailey, Bingham, Oregon Spectator: no hits in any skill, pending wave or claims. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame",
+          "Bingham quotations confirmed on the fetched page (\"by stretching the definition\", \"part autobiography, part religious testimonial, part history and travelogue\", \"the first novel written and published on the Pacific coast\")"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Planned band 6; matches e3edc138 (band 6, That is): the blank sentence spells out the caution, with \"only\" and the earlier \"but\" pulling toward By contrast and Moreover tempting as addition. Moreover is not defensible because the sentence is the content of \"cautiously\", not a second point."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.C1_two_subject.hard.w13b3_03",
+      "template": "C1_two_subject",
+      "subtype": "Contrast: two subjects, opposite values (interrupter after a semicolon)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In 1944, astronomer Walter Baade sorted the Milky Way’s stars into two populations. Population I stars, including the Sun, are relatively young and rich in “metals,” astronomers’ term for all elements heavier than helium; Population II stars, ______ are much older and metal-poor, having formed when the galaxy held far fewer of those heavier elements.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "for instance,",
+        "in addition,",
+        "therefore,",
+        "by contrast,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Before the semicolon, Population I stars are described as “relatively young” and rich in metals. After it, Population II stars get the reverse on both counts: they “are much older and metal-poor.” “By contrast” is the right choice, because it marks how the two groups of stars differ.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Population II stars are not an instance of Population I stars; they are the other group, with the opposite age and metal content."
+        },
+        "B": {
+          "recipe": "additive decoy",
+          "why_wrong": "The clause about Population II does not extend the description of Population I; it gives the opposite values for a different set of stars."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "Population II stars are not old and metal-poor because Population I stars are young and metal-rich; the two facts describe separate groups."
+        }
+      },
+      "models": [
+        "3.18",
+        "2.6",
+        "edf30612",
+        "11df9b99"
+      ],
+      "word_count": 55,
+      "sources": [
+        {
+          "what": "Walter Baade 1944 stellar populations; population I recent stars with high metallicity (the Sun is population I); population II old stars with low metallicity; metal means all elements heavier than helium; metallicity has evolved through generations of stars",
+          "url": "https://en.wikipedia.org/wiki/Stellar_population"
+        }
+      ],
+      "notes": "C1 has no band-7 official item, so this is a strong band 6 (band_target 6). Hard features from 3.18 and 2.6: the blank is an interrupter inside the clause after a semicolon, and the register is technical with the term glossed in place. No adversative decoy beside the contrast key; the decoys are wrong grain (example), additive and unearned cause. Subject: natural science (astronomy). Duplicate scan: Baade, Population II, stellar population, metal-poor: no hits; metallicity appears once, in an unrelated Inferences item on a single star's age. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "C1_two_subject has no band-7 official items, so it cannot be band 7. Interrupter after a semicolon and a glossed technical term as in edf30612; the contrast itself is explicit (young/old, rich/poor), so it sits at the low end of band 6. No second defensible option."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.M1_emphasis.hard.w13b3_04",
+      "template": "M1_emphasis",
+      "subtype": "Emphasis: a rarity claim backed by a count of the few other cases",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Trophodiscus almus, a small starfish living in cold waters off northern Japan, carries its offspring on its upper surface, sheltered among the umbrella-shaped structures that cover its back. This brooding habit sets the species apart from nearly all other starfish; ______ only three other species, including its closest relative, are known to brood their young in this way.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "that said,",
+        "indeed,",
+        "in addition,",
+        "as a result,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Before the blank, the passage claims that brooding young on the upper surface “sets the species apart from nearly all other starfish.” After the blank, a count backs that claim up and makes it sharper: “only three other species” are known to do the same. “Indeed” is the right choice, because it introduces evidence that drives home the claim just made.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (qualification)",
+          "why_wrong": "Naming three other species that brood this way might look like a limit on the claim, but “only three” shows how rare the habit is, so the clause backs up the claim instead of qualifying it."
+        },
+        "C": {
+          "recipe": "additive decoy",
+          "why_wrong": "The count of other brooding species is no separate fact about T. almus; it is the evidence that its habit sets the species apart."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "The small number of other brooding species is not a result of the habit setting T. almus apart; it is the reason the habit can be called unusual."
+        }
+      },
+      "models": [
+        "3.10",
+        "3.6",
+        "47e238be",
+        "00e0170f"
+      ],
+      "word_count": 58,
+      "sources": [
+        {
+          "what": "Trophodiscus almus: Sea of Okhotsk, Sea of Japan and around Hokkaido; broods juveniles on the aboral (upper) surface between the paxillae (umbrella-shaped structures); very unusual among starfish, the only other species known to do it are the sister species T. uber, Leptychaster kerguelenensis and Ctenodiscus australis",
+          "url": "https://en.wikipedia.org/wiki/Trophodiscus_almus"
+        }
+      ],
+      "notes": "M1 hard planned as band_target 6. Emphasis on the 3.10 frame (an outlier claim, then a count that looks like an exception but proves it), with a qualification decoy for the surface reading. “Indeed” is the only emphasis option; no “in fact” beside it, and no other option shares the key's relation. Option set shares two options with 3.10 (indeed, in addition) and one with 3.6 (that said). Subject: natural science (marine biology). Duplicate scan: Trophodiscus, Leptychaster, Ctenodiscus, starfish and sea star with brood: no starfish brooding item in any skill (starfish hits concern other topics). Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Planned band 6 on the band-7 47e238be frame (outlier claim, then evidence; indeed). \"only three other species\" makes the confirming reading clearer than in 47e238be, so band 6, not 7. \"that said\" is not defensible: \"nearly all\" already allows the few exceptions and \"only\" stresses rarity, so the clause confirms rather than qualifies."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.C1_two_subject.medium.w13b3_05",
+      "template": "C1_two_subject",
+      "subtype": "Contrast: two sides of one landform, opposite values (interrupter)",
+      "tier": "medium",
+      "passage": "A roche moutonnée is a bedrock outcrop sculpted by an overriding glacier. On the upstream side, facing the advancing ice, abrasion grinds the rock smooth. The downstream side, ______ is rough and jagged: there, meltwater refreezes within cracks, attaching fragments of rock to the glacier, which then wrenches them away as it continues moving.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "likewise,",
+        "in other words,",
+        "in contrast,",
+        "for instance,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence says that on the upstream side “abrasion grinds the rock smooth.” The blank sentence describes the other side, which “is rough and jagged” because the glacier “wrenches” fragments of rock away. “In contrast” is the right choice: it marks the downstream side as the opposite of the smooth upstream side.",
+      "distractors": {
+        "A": {
+          "recipe": "false parallel",
+          "why_wrong": "The downstream side is not like the upstream side; it is rough and jagged, not smooth."
+        },
+        "B": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence is not the upstream description put another way; it describes the other side and a different process."
+        },
+        "D": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The rough downstream side is not an example of the smooth upstream side; it is the opposite surface of the same outcrop."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.4",
+        "11df9b99"
+      ],
+      "word_count": 54,
+      "sources": [
+        {
+          "what": "roche moutonnée: rock formation created by a passing glacier; abrasion on the upstream (stoss) side, plucking on the downstream (lee) side; rough and craggy down-ice side formed by plucking, where meltwater refreezes in cracks, the rock becomes attached to the glacier and chunks are ripped away",
+          "url": "https://en.wikipedia.org/wiki/Roche_moutonn%C3%A9e"
+        }
+      ],
+      "notes": "Medium: the blank is an interrupter after the subject (2.6 and 2.16 pattern), and the term is glossed in place. Subject: natural science (glaciology). Duplicate scan: roche moutonnée, stoss, plucking, drumlin, crag and tail: no landform item of this kind (drumlin hits concern other topics). Option set compared by script with every official item keyed by contrast or in contrast: at most 2 shared. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame",
+          "kept: C1 medium w12b3_06 (ripples vs antidunes) also contrasts upstream and downstream faces, but it compares two bedforms, not two sides of one glacial outcrop"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.A1_addition.medium.w13b3_06",
+      "template": "A1_addition",
+      "subtype": "Addition: a second use of the same object",
+      "tier": "medium",
+      "passage": "First manufactured in Cegléd, Hungary, in the 1910s, the Cegléd jug is a lidded metal vessel. Before piped water became widespread, such jugs carried drinking water to agricultural laborers during harvests. ______ the jug serves as a rhythm instrument in Hungarian Romani music, with performers producing varied sounds by striking or slapping its body, handle, and rim.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Additionally,",
+        "On the contrary,",
+        "In other words,",
+        "For this reason,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence says that such jugs “carried drinking water to agricultural laborers during harvests.” The blank sentence turns to another role the same jug plays: it “serves as a rhythm instrument in Hungarian Romani music.” “Additionally” is the right choice, since the jug’s musical use is one more thing to know about it, alongside its use for carrying water.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "Nothing in the blank sentence denies or corrects the jug’s use as a water container; it describes another use."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "Playing the jug as an instrument is a separate fact, not the water-carrying use put in other words."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "Carrying water to agricultural laborers is not what led to the jug being played in Romani music; the sentence gives no such link."
+        }
+      },
+      "models": [
+        "2.11",
+        "2.10",
+        "39d1a519"
+      ],
+      "word_count": 57,
+      "sources": [
+        {
+          "what": "Cegléd water jug: 7-9 liter metal jug with handle and lid, first made in Cegléd in the 1910s; before water pipelines, used to deliver water to farmers at harvest and other workers; became a rhythm instrument among Romani in the 1970s-1980s; struck with palms on handle, body, rim",
+          "url": "https://en.wikipedia.org/wiki/Cegl%C3%A9d_water_jug"
+        }
+      ],
+      "notes": "Medium. Same-referent addition (the band-7 A1 move used here at medium): B points back to the same object and adds a second use, so restatement is the tempting wrong grain. No similarity decoy beside the addition key. Subject: arts and culture (folk music and an everyday object). Duplicate scan: Cegléd, Kalyi Jag, water jug, kanna: no hits; jug hits concern other objects (no jug-as-instrument item). Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.A1_addition.medium.w13b3_07",
+      "template": "A1_addition",
+      "subtype": "Addition: a second act by the same person",
+      "tier": "medium",
+      "passage": "In the seventeenth century, French chemist Marie Meurdrac wrote La Chymie charitable et facile, en faveur des dames (Useful and Easy Chemistry, for the Benefit of Ladies), which set out chemical principles and gave instructions for making medicines and cosmetics. ______ she welcomed women unsure of those procedures to her laboratory, where she would demonstrate the techniques in person.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For instance,",
+        "In other words,",
+        "Regardless,",
+        "In addition,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence says that Meurdrac’s book “set out chemical principles and gave instructions for making medicines and cosmetics.” The blank sentence describes another way she helped women: she welcomed them “to her laboratory,” where she would demonstrate the techniques in person. “In addition” is the right choice, since the laboratory visits are a second form of help that went alongside the book.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Welcoming women to her laboratory is not an instance of the principles or recipes the book explained; it is a separate form of help."
+        },
+        "B": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "Demonstrating techniques in her laboratory goes beyond the book; it is not the book’s content put in other words."
+        },
+        "C": {
+          "recipe": "dismissive concession",
+          "why_wrong": "“Regardless” would mean the book’s instructions do not matter to her offer of demonstrations, but that offer was made to women unsure of exactly those procedures."
+        }
+      },
+      "models": [
+        "2.11",
+        "2.10",
+        "39d1a519"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Marie Meurdrac, La Chymie charitable et facile, en faveur des dames (roughly Useful and Easy Chemistry, for the Benefit of Ladies), 1656 or 1666; explained chemical principles and described how to prepare medicines and cosmetics; invited women who did not feel confident carrying out the procedures to visit her laboratory, where she offered to demonstrate the techniques or prepare the substances",
+          "url": "https://en.wikipedia.org/wiki/Marie_Meurdrac"
+        }
+      ],
+      "notes": "Medium. Two acts by the same person on the 2.11 shape (Dalla Ragione's lists, then her paintings). No similarity decoy beside the addition key; no causal decoy, since a reader might link unsure readers to the invitation. Publication year left out (sources give 1656 or 1666). Subject: history (history of science). Duplicate scan: Meurdrac, Chymie: no hits. Note: w13b2_20 (Sylvia Stoesser) is another chemist in an A1 item, but a different person, century and premise. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.S1_spec_restate.medium.w13b3_08",
+      "template": "S1_spec_restate",
+      "subtype": "Specification: a general statement, then its exact content",
+      "tier": "medium",
+      "passage": "Among the Natchez people, certain stories could be told only during winter, and many featured cannibals, characters to whom storytellers assigned a distinctive manner of speaking. ______ when voicing a cannibal, a storyteller replaced several ordinary Natchez words and grammatical prefixes with substitutes used exclusively in this “cannibal speech.”",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "However,",
+        "Specifically,",
+        "In addition,",
+        "Likewise,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence says that storytellers gave cannibal characters “a distinctive manner of speaking.” The blank sentence explains what that manner was: a storyteller “replaced several ordinary Natchez words and grammatical prefixes with substitutes” used only for these characters. “Specifically” is the right choice, because the blank sentence supplies the exact details behind the first sentence’s broad description.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "Nothing in the blank sentence works against the first sentence; it explains the special way of speaking that sentence mentions."
+        },
+        "C": {
+          "recipe": "additive decoy",
+          "why_wrong": "Rather than bringing in a new point, the blank sentence describes that same speech style in detail."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "Replacing words when voicing a cannibal is not a second, similar practice; it is what the distinctive manner of speaking consisted of."
+        }
+      },
+      "models": [
+        "2.12",
+        "2.3",
+        "9e3a215b"
+      ],
+      "word_count": 49,
+      "sources": [
+        {
+          "what": "Natchez: certain stories could only be told during winter, many revolved around cannibalism; storytellers used a special speech register, cannibal speech, when impersonating cannibal characters, substituting several morphemes and words (e.g. the optative prefix)",
+          "url": "https://en.wikipedia.org/wiki/Natchez_language"
+        }
+      ],
+      "notes": "Medium. Specification on the 2.12 shape (a general statement, then its exact content). No example decoy beside the specification key. Subject: social science (linguistics and oral literature of a Native American people). Duplicate scan: Natchez, Watt Sam, cannibal speech: no hits (other cannibal hits are animal behavior or an art manifesto). Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "decoy D Similarly to Likewise: the option set matched official 0ee64efc in 3 of 4 (However, Specifically, Similarly)",
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.C2_belief_finding.medium.w13b3_09",
+      "template": "C2_belief_finding",
+      "subtype": "Contrast: a common assumption, then the experts' finding (interrupter)",
+      "tier": "medium",
+      "passage": "Because the Ponosakan people of North Sulawesi, Indonesia, identify themselves as a subgroup of the Minahasan people, locals often assume that the endangered Ponosakan language belongs among the Minahasan languages. Linguists, ______ classify it within a separate branch, the Gorontalo–Mongondow languages, placing it at that group’s eastern edge.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "likewise,",
+        "that is,",
+        "as a result,",
+        "though,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence explains that locals “often assume” Ponosakan is a Minahasan language. The blank sentence says that linguists hold a different view: they “classify it within a separate branch, the Gorontalo–Mongondow languages.” “Though” is the right choice: it marks the linguists’ classification as running against what locals assume.",
+      "distractors": {
+        "A": {
+          "recipe": "false parallel",
+          "why_wrong": "The linguists do not share the locals’ view; they place the language in a different branch."
+        },
+        "B": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The linguists’ classification is not a rewording of the locals’ assumption; it contradicts it."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "The linguists’ conclusion does not result from the locals’ assumption; it disagrees with it."
+        }
+      },
+      "models": [
+        "2.16",
+        "2.1",
+        "f8c4591b"
+      ],
+      "word_count": 48,
+      "sources": [
+        {
+          "what": "Ponosakan: moribund Austronesian language near Belang, Southeast Minahasa, North Sulawesi; locals often falsely identify it as a Minahasan language because of the ethnic group's self-identification as a subgroup of Minahasan people; no doubt among scholars that it belongs to the Gorontalo-Mongondow subgroup; spoken at the eastern end of that group's distribution",
+          "url": "https://en.wikipedia.org/wiki/Ponosakan_language"
+        }
+      ],
+      "notes": "Medium. Appearance or assumption, then the experts' view, with the key as an interrupter after the subject (2.16 pattern). Option set shares only the key with 2.16 (for example, in addition, therefore, though). Subject: social science (linguistics). Duplicate scan: Ponosakan, Gorontalo, Mongondow: no hits; Minahasa appears only in a Boundaries item on a percussion instrument. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.medium.w13b3_10",
+      "template": "T1_sequence_time",
+      "subtype": "Time: an earlier stage of a career, after a later one",
+      "tier": "medium",
+      "passage": "American artist Louis C. C. Krieger has been regarded as unequaled among painters of North American fungi: beginning in 1902, he spent a decade as a botanical illustrator at Harvard University, completing more than 350 mushroom paintings. ______ he had taught drawing and painting in Baltimore and made a name for himself as a portraitist, although he considered that occupation tedious.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Previously,",
+        "Likewise,",
+        "Consequently,",
+        "For example,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence describes Krieger’s work at Harvard “beginning in 1902.” The blank sentence uses the past perfect (“had taught”) to describe what he did before that: teaching in Baltimore and painting portraits. “Previously” is the right choice, since it takes the reader back to an earlier stage of his career.",
+      "distractors": {
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "Teaching and painting portraits in Baltimore is not like illustrating mushrooms at Harvard; it is an earlier and different kind of work."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "Krieger’s portrait work did not result from his years at Harvard; it came before them."
+        },
+        "D": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The Baltimore teaching and portraits are not instances of his mushroom paintings or of his standing as a painter of fungi; they belong to an earlier stage of his career."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.13",
+        "a819d8b6"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Louis C. C. Krieger: considered the finest painter of North American fungi; after 1896 instructor of drawing and painting at the Maryland Institute in Baltimore, reputation as a portrait painter but found it dull; from 1902 botanical illustrator for William Gilson Farlow at Harvard for a decade, over 350 images of mushrooms",
+          "url": "https://en.wikipedia.org/wiki/Louis_C._C._Krieger"
+        }
+      ],
+      "notes": "Medium. Reverse order on the 2.2 shape: the later stage first, then “Previously” with the past perfect. No adversative decoy, because the portrait work contrasts in kind with the mushroom paintings and “however” could be defended. Subject: arts (botanical illustration). Duplicate scan: Krieger, Farlow, mushroom painting or illustration: no hits. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.P1_purpose_aptness.medium.w13b3_11",
+      "template": "P1_purpose_aptness",
+      "subtype": "Aptness: a fitting echo of a person's work",
+      "tier": "medium",
+      "passage": "Nathaniel Ireson (1685–1769), an English mason, architect, and potter, reconstructed much of central Wincanton, in Somerset, following a fire in 1707. In 1747 he personally financed the addition of a chancel and several monuments to the town’s parish church. ______ his own memorial, located in that churchyard, incorporates a statue he is believed to have sculpted himself.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Nevertheless,",
+        "Fittingly,",
+        "In other words,",
+        "Meanwhile,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first two sentences describe Ireson as a mason and architect who added “several monuments” to Wincanton’s parish church. The blank sentence says that his own memorial there incorporates a statue “he is believed to have sculpted himself.” “Fittingly” is the right choice: a builder of monuments was memorialized with his own handiwork, a detail that suits what came before.",
+      "distractors": {
+        "A": {
+          "recipe": "persisting concession",
+          "why_wrong": "“Nevertheless” would mean Ireson sculpted his own statue despite his work on the church’s monuments, but that work is exactly what the statue is in keeping with."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence reports a new fact about Ireson’s own memorial rather than putting the description of his building work in other words."
+        },
+        "D": {
+          "recipe": "phantom simultaneity",
+          "why_wrong": "The statue on his memorial is not presented as happening alongside his work on the church; it is a separate, fitting detail."
+        }
+      },
+      "models": [
+        "2.5",
+        "3.13",
+        "97e2e364"
+      ],
+      "word_count": 57,
+      "sources": [
+        {
+          "what": "Nathaniel Ireson (1685-1769): potter, architect and mason, Wincanton, Somerset; rebuilt much of the centre of Wincanton following a fire in 1707; 1747 modifications to St Peter and St Paul, Wincanton, including construction at his own expense of the chancel and several monuments; monument to him in the churchyard includes a statue he is believed to have carved himself",
+          "url": "https://en.wikipedia.org/wiki/Nathaniel_Ireson"
+        }
+      ],
+      "notes": "Medium. Aptness on the 2.5 shape (Okot School named after Okot). No causal decoy beside an aptness key (the bank never offers one). Subject: arts (architecture and sculpture, England). Duplicate scan: Ireson, Wincanton: no hits. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.E2_motive_action.medium.w13b3_12",
+      "template": "E2_motive_action",
+      "subtype": "Cause: a suspicion, then the experiment it prompted",
+      "tier": "medium",
+      "passage": "Regardless of a seed’s orientation in the soil, its root grows downward and its shoot grows upward. English horticulturist Thomas Andrew Knight suspected that gravity determines this orientation and that a substitute force would redirect the seedlings’ growth. ______ in experiments published in 1806, he germinated seeds on a rotating wheel, and their roots and shoots realigned in directions dictated by the rotation.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "That said,",
+        "Similarly,",
+        "Accordingly,",
+        "Specifically,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence says that Knight “suspected that gravity determines this orientation and that a substitute force would redirect the seedlings’ growth.” The blank sentence reports the experiment he then carried out: he germinated seeds on a rotating wheel. “Accordingly” is the right choice, since the experiment is the step his suspicion led him to take.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (qualification)",
+          "why_wrong": "The wheel experiment does not limit or qualify Knight’s suspicion; it is the test that suspicion led him to run."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "Germinating seeds on a wheel is not a case like his suspicion about gravity; it is the action his suspicion prompted."
+        },
+        "D": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The blank sentence is not a more exact statement of Knight’s suspicion; it reports an experiment and what it showed."
+        }
+      },
+      "models": [
+        "2.17",
+        "1.16",
+        "3fd0ab63"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Knight (1806) germinated garden beans on a wheel rotating perpendicular to the gravity vector; roots and shoots responded to the new gravity vector, suggesting gravity was responsible for plant orientation; observations of gravitropic response long pre-dated his inquiry",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4211383/"
+        },
+        {
+          "what": "early in the 19th century T. A. Knight used a water wheel as a centrifuge to expose seedlings to variable acceleration, showing plants sense this force in geotropic growth (Knight 1806, Phil. Trans. 96: 99-108)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6908503/"
+        },
+        {
+          "what": "Thomas Andrew Knight, English horticulturist, investigated the effects of gravity on seedlings",
+          "url": "https://en.wikipedia.org/wiki/Thomas_Andrew_Knight"
+        }
+      ],
+      "notes": "Reviewer replacement (w13 review): the Ossiannilsson leafhopper subject repeated the premise of pending WiC w12b5_22 (a cicada relative called mute or silent that does make sound, tymbals). New subject: Knight’s rotating-wheel test of gravity and seedling growth, from two fetched reviews (PMC4211383, PMC6908503) and his Wikipedia page; the two reviews differ on the seed (beans vs oats) and on which way roots turned, so the passage names neither. Suspicion then the experiment it prompted, keyed “Accordingly” (2.17), with a qualification decoy, a false parallel and a specification decoy (the blank sentence is an action, not the content of the suspicion). Option set unchanged. Duplicate scan (script over satbank/rw, pending waves w4 to w15, cb_api, claims, round1 and round2): Thomas Andrew Knight, gravitropism, geotropism, clinostat, roots and gravity, rotating wheel: no matching premise. Subject: natural science (plant physiology, history of an experiment).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced the subject: Ossiannilsson (leafhoppers thought silent, tymbals) repeated the premise of pending WiC w12b5_22 (the \"mute\" Karenia cicada that makes sound); new subject Thomas Andrew Knight rotating-wheel seedling test, from PMC4211383 and PMC6908503, claimed in claims.txt and the old claim withdrawn",
+          "passage written to lift the medium tier register to CB (check_rw flagged plainer than official)",
+          "new explanation and why_wrong lines",
+          "blind-solved again after the rewrite: C (Accordingly), no second defensible option"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w13b3_13",
+      "template": "T1_sequence_time",
+      "subtype": "Sequence: the next stage of a publication",
+      "tier": "easy",
+      "passage": "Chinese writer Lao She’s satirical novel Cat Country describes a space traveler stranded on Mars among inhabitants with the faces of cats. The novel first appeared in installments in the Shanghai literary journal Xiandai from August 1932 to April 1933. ______ in August 1933, it was published as a standalone book.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Then,",
+        "However,",
+        "In other words,",
+        "Likewise,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence says that the novel “first appeared in installments” from August 1932 to April 1933. The blank sentence reports the following step, in August 1933, when it came out “as a standalone book.” “Then” is the right choice, since it moves the account on to the next event.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "Publishing the novel as a book does not contrast with its appearing in installments; it is the next step."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence reports a new event rather than rewording the earlier sentence."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "Book publication in August 1933 is not a case like the earlier serialization; it is what happened after it."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.18",
+        "63c73b50"
+      ],
+      "word_count": 51,
+      "sources": [
+        {
+          "what": "Cat Country (1933) by Lao She: dystopian satirical novel; narrator's spaceship crash-lands on Mars, inhabitants have the faces of cats; serialized in the journal Xiandai between August 1932 and April 1933, then a standalone book in August 1933 in Shanghai",
+          "url": "https://en.wikipedia.org/wiki/Cat_Country"
+        }
+      ],
+      "notes": "Easy. Dates in order make the relation plain (1.18 shape), and “first” in the sentence before the blank points to a next step. Subject: literature (a Chinese novel's publication). Duplicate scan: Cat Country, Xiandai: no hits; Lao She appears only in a Cross-Text item on Camel Xiangzi and its English translation, a different work and premise. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w13b3_14",
+      "template": "T1_sequence_time",
+      "subtype": "Time: a later event after a long gap",
+      "tier": "easy",
+      "passage": "Constructed in 1628, the open-air courtyard theater in Almagro, Spain, became a lodging house during the eighteenth century, after a prohibition on building such theaters was enforced. In time, brick walls came to conceal its stage. ______ in 1953, workers renovating the town’s main square removed those walls and discovered the stage almost intact.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For example,",
+        "In conclusion,",
+        "Similarly,",
+        "Later,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The passage traces the theater from its building in 1628 to its use as a lodging house in the 1700s, when its stage was hidden. The blank sentence moves far ahead in time: “in 1953,” workers found the stage. “Later” is the right choice, because this event happened long after the ones described before it.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Finding the stage in 1953 is not an example of the stage being hidden; it ends that period."
+        },
+        "B": {
+          "recipe": "premature summary",
+          "why_wrong": "“In conclusion” would introduce a summary, but the blank sentence reports one more event in the theater’s history."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "Removing the walls and finding the stage is not like hiding it; it reverses what the previous sentence describes."
+        }
+      },
+      "models": [
+        "1.18",
+        "1.29",
+        "4154a7a3"
+      ],
+      "word_count": 54,
+      "sources": [
+        {
+          "what": "Corral de comedias de Almagro: construction credited to Leonardo de Oviedo, report dated 1628; in the eighteenth century, with the prohibition on corral construction, converted into a lodging house; in the 1953 reconstruction work on the Plaza Mayor the brick walls which concealed the place were removed and the stage area appeared almost intact",
+          "url": "https://en.wikipedia.org/wiki/Corral_de_comedias_de_Almagro"
+        }
+      ],
+      "notes": "Easy. Dated events in order (1628, the 1700s, 1953), key “Later” as in 1.18. Subject: arts and history (theater building, Spain). Duplicate scan: Almagro, corral de comedias, courtyard theater: no hits. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.X1_example.easy.w13b3_15",
+      "template": "X1_example",
+      "subtype": "Example: a general claim, then one named instance",
+      "tier": "easy",
+      "passage": "ASCII, a code early computers used for text, had room for fewer than a hundred printable characters, too few for the accented letters and currency symbols of many languages. Several countries therefore made their own versions, swapping some characters for others. ______ the United Kingdom’s version replaced the hash mark (#) with the pound sign (£).",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Instead,",
+        "Afterward,",
+        "For example,",
+        "Similarly,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence states that several countries made their own versions, “swapping some characters for others.” The blank sentence names one such version: the United Kingdom’s “replaced the hash mark (#) with the pound sign (£).” “For example” is the right choice, because the UK version illustrates the broad statement before it.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "The UK version is not an alternative to the national versions just described; it belongs among them."
+        },
+        "B": {
+          "recipe": "phantom sequence",
+          "why_wrong": "The UK version is not something that happened after the countries made their versions; it is one of those versions."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The UK version does not stand beside the national versions as a parallel case; it is one of them, named to illustrate the claim."
+        }
+      },
+      "models": [
+        "1.37",
+        "1.2",
+        "fc5e83cc"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "ASCII: 7-bit standard, 96 printable characters, not enough room for multinational currency symbols or accented letters; this led to country-specific varieties of 7-bit ASCII with certain characters replaced; the UK standard replaced the hash mark # with the pound symbol £",
+          "url": "https://en.wikipedia.org/wiki/National_Replacement_Character_Set"
+        }
+      ],
+      "notes": "Easy. General claim (“several countries”), then a named instance (1.4 and 1.37 shape). Subject: technology (computing history). Duplicate scan: ASCII, character set, hash mark: no hits; the one pound sign hit is unrelated. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "\"only 96 printable characters\" to \"fewer than a hundred printable characters\" (standard ASCII has 95 printable characters; the source page says 96)",
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.E1_consequence.easy.w13b3_16",
+      "template": "E1_consequence",
+      "subtype": "Cause/effect: a discovery, then its consequence",
+      "tier": "easy",
+      "passage": "Until the 1930s, Californian fishers caught the school shark mainly for its meat and fins. Then, around 1937, laboratory analyses revealed that its liver contained more vitamin A than that of any other fish tested. ______ a far larger fishery developed, and the shark became the nation’s principal source of vitamin A during World War II.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Regardless,",
+        "As a result,",
+        "For example,",
+        "Earlier,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence reports that tests showed the school shark’s liver “contained more vitamin A than that of any other fish tested.” The blank sentence reports what that finding led to: “a far larger fishery developed,” and the shark became the main US source of vitamin A. “As a result” is the right choice, since the growth of the fishery followed from the liver tests.",
+      "distractors": {
+        "A": {
+          "recipe": "dismissive concession",
+          "why_wrong": "“Regardless” would mean the vitamin A finding did not matter to the fishery, but the finding is exactly what made the fishery grow."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The larger fishery is not an example of the test results; it is what the results led to."
+        },
+        "D": {
+          "recipe": "wrong time",
+          "why_wrong": "The larger fishery came after the tests of around 1937, not before them."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.3",
+        "04ad68ca"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "school shark: before 1937 caught in California for shark fillet and fins; around that date liver tests showed higher vitamin A than any other fish tested; much larger-scale fishery developed; main source of vitamin A in the US during World War II, then overexploited",
+          "url": "https://en.wikipedia.org/wiki/School_shark"
+        }
+      ],
+      "notes": "Easy. Condition then consequence (1.5 shape). Subject: natural science and history (a fishery). Duplicate scan: school shark, tope, Galeorhinus, vitamin A plus shark or fish liver: no hits (vitamin A hits are nutrition tables and cassava). Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.E1_consequence.easy.w13b3_17",
+      "template": "E1_consequence",
+      "subtype": "Cause/effect: new competition, then decline",
+      "tier": "easy",
+      "passage": "Opened in 1780, France’s Givors canal transported barges of coal between Rive-de-Gier and the Rhône River for nearly fifty years. Between 1828 and 1833, however, the country’s first passenger railway was constructed along the same route. ______ the canal quickly became obsolete; even after an extension in 1839, its traffic declined sharply.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Consequently,",
+        "Nevertheless,",
+        "In other words,",
+        "For instance,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence says that a railway “was constructed along the same route” as the canal. The blank sentence reports the outcome: “the canal quickly became obsolete,” and its traffic fell sharply. “Consequently” is the right choice, since the railway’s arrival caused the canal’s decline.",
+      "distractors": {
+        "B": {
+          "recipe": "persisting concession",
+          "why_wrong": "“Nevertheless” would mean the canal became obsolete despite the railway, but the railway is what made it obsolete."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence is not the railway sentence put another way; it tells what then happened to the canal."
+        },
+        "D": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The canal’s decline is not an instance of the railway being built; it followed from it."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.27",
+        "01c8c433"
+      ],
+      "word_count": 52,
+      "sources": [
+        {
+          "what": "Givors canal: built 1761-1781 (opened 1780) to carry coal from Rive-de-Gier to Givors on the Rhône; peak 1827; became obsolete when the Saint-Étienne-Lyon railway, the first passenger railway in France, was built in 1828-33 along the same route; extended in 1839, traffic volumes slumped",
+          "url": "https://en.wikipedia.org/wiki/Givors_canal"
+        }
+      ],
+      "notes": "Easy. A change, then its consequence; the “however” in the sentence before the blank (as in 1.27) marks the turn from the canal's success to the railway. Subject: history and technology (transport, France). Duplicate scan: Givors, Rive-de-Gier, Saint-Étienne railway: no hits. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.C3_limiting_fact.easy.w13b3_18",
+      "template": "C3_limiting_fact",
+      "subtype": "Contrast: a positive claim, then a limiting fact",
+      "tier": "easy",
+      "passage": "Humbertia madagascariensis, a tree native only to southeastern Madagascar, produces timber so dense, hard, and durable that it is ideal for heavy construction, especially where the wood will remain exposed to moisture. ______ the species occupies a limited geographic range and has become rare, so it now requires protection.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Likewise,",
+        "In other words,",
+        "However,",
+        "Next,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence praises the tree’s wood as “so dense, hard, and durable that it is ideal for heavy construction.” The blank sentence adds a drawback of the same tree: it “has become rare” and “now requires protection.” “However” is the right choice, because the tree’s rarity works against the promise of its timber.",
+      "distractors": {
+        "A": {
+          "recipe": "false parallel",
+          "why_wrong": "The tree’s rarity is not like its useful wood; it is a drawback that limits that usefulness."
+        },
+        "B": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence gives new information about the tree’s range and rarity; the description of its wood is not being reworded."
+        },
+        "D": {
+          "recipe": "phantom sequence",
+          "why_wrong": "“Next” would mark a later step, but no process is under way here; the blank sentence names a drawback of the tree."
+        }
+      },
+      "models": [
+        "1.33",
+        "1.10",
+        "420dea42"
+      ],
+      "word_count": 49,
+      "sources": [
+        {
+          "what": "Humbertia madagascariensis: endemic to southeastern Madagascar; timber extremely dense, hard, and durable, well suited for heavy construction especially where exposed to wet conditions; the tree has a limited range and has become rare, in need of further research and protection",
+          "url": "https://en.wikipedia.org/wiki/Humbertia"
+        }
+      ],
+      "notes": "Easy. Positive claim, then a limiting fact about the same subject (1.33 shape). No causal decoy, because rarity could be read as a result of the wood being valued. Subject: natural science (botany). Duplicate scan: Humbertia, Convolvulaceae: no hits. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.E2_motive_action.easy.w13b3_19",
+      "template": "E2_motive_action",
+      "subtype": "Cause: a puzzling map, then the expedition it prompted",
+      "tier": "easy",
+      "passage": "Missionaries stationed along the East African coast heard reports of a great lake in the interior, and in 1855 they published a map depicting an enormous inland sea, which they called Lake Uniamési. ______ explorers Richard Burton and John Speke set out to investigate the region, ultimately finding that the region held not one lake but several.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In contrast,",
+        "Similarly,",
+        "In conclusion,",
+        "For this reason,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence says that missionaries “published a map depicting an enormous inland sea.” The blank sentence describes the response: explorers Burton and Speke “set out to investigate the region.” “For this reason” is the right choice, since the reports and the map are what led the explorers to go.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "The expedition does not contrast with the map; the map is what prompted it."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "The expedition is not a case like the publication of the map; it was a response to it."
+        },
+        "C": {
+          "recipe": "premature summary",
+          "why_wrong": "“In conclusion” would wrap up the passage, but the blank sentence reports the expedition, a new event the map set off."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.13",
+        "b7571c0a"
+      ],
+      "word_count": 57,
+      "sources": [
+        {
+          "what": "Lake Uniamési: name given by missionaries in the 1840s and 1850s to a huge lake or inland sea supposed to lie in Central East Africa; missionaries confined to the coastal belt heard of a great lake; map published in 1855; the map spurred the expedition of Burton and Speke, who found that lakes Victoria, Tanganyika and Nyasa were separate bodies of water",
+          "url": "https://en.wikipedia.org/wiki/Lake_Uniam%C3%A9si"
+        }
+      ],
+      "notes": "Easy. Cause then action (1.9 and 1.13 shape). Subject: history (geography and exploration). Duplicate scan: Uniamési, Unyamwezi, Speke and Burton as explorers: no hits (Speke appears only as a Rwenzori peak name; Lake Tanganyika items concern cichlids and history of Islam). Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "\"ultimately discovering not one lake but several separate ones\" to \"ultimately finding that the region held not one lake but several\" (page: they found the lakes were separate bodies of water; avoids \"discovering\" lakes known locally)",
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.C2_belief_finding.easy.w13b3_20",
+      "template": "C2_belief_finding",
+      "subtype": "Contrast: an old assumption, then the correction",
+      "tier": "easy",
+      "passage": "The Quan Tangshi, an anthology of Tang dynasty poetry compiled during the Qing dynasty, contains poems by Zhao Luanluan, whom its compilers believed to be a Tang poet. ______ Zhao actually lived in the mid-fourteenth century, during the last decades of the Yuan dynasty, centuries after the Tang dynasty had ended.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For this reason,",
+        "However,",
+        "In addition,",
+        "Next,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence says that the compilers of the Quan Tangshi believed Zhao Luanluan “to be a Tang poet.” The blank sentence corrects that view: Zhao “actually lived in the mid-fourteenth century,” centuries after the Tang dynasty. “However” is the right choice, because the real dates of Zhao’s life overturn the compilers’ assumption.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "The compilers’ mistake did not cause Zhao to live in the 1300s; the date shows that their view was wrong."
+        },
+        "C": {
+          "recipe": "additive decoy",
+          "why_wrong": "The dates of Zhao’s life do not add to the compilers’ assumption; they prove that assumption wrong."
+        },
+        "D": {
+          "recipe": "phantom sequence",
+          "why_wrong": "“Next” would mark a later step, but the passage describes no process; the blank sentence corrects the compilers’ belief."
+        }
+      },
+      "models": [
+        "1.1",
+        "2.1",
+        "20733eac"
+      ],
+      "word_count": 51,
+      "sources": [
+        {
+          "what": "Zhao Luanluan: Chinese poet of the Zhizheng reign (1341-1367) at the end of the Yuan dynasty; incorrectly included in the Quan Tangshi, a Qing dynasty anthology of Tang dynasty poems; the Qing compilers mistook her as a Tang dynasty poet",
+          "url": "https://en.wikipedia.org/wiki/Zhao_Luanluan"
+        }
+      ],
+      "notes": "Easy. Old view then a correcting fact (1.1 shape). Subject: literature (Chinese poetry and anthologies). Duplicate scan: Zhao Luanluan, Quan Tangshi: no hits. Facts taken from the fetched page in sources; passage checked by script against it for shared 6-word runs (only quotations and titles share). Option set compared by script with all 194 official Transitions items (cb_api): at most 2 options shared with any official item on the same template or with the same key.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded the explanation and why_wrong lines that shared runs of 6+ words with earlier Transitions explanations beyond the stock frame"
+        ],
+        "status": "fixed"
+      }
+    }
+  ],
+  "done": true
+}

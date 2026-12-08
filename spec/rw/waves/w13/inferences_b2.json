@@ -1,0 +1,1404 @@
+{
+  "skill": "Inferences",
+  "slug": "inferences",
+  "part": "w13b2",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1",
+        "name": "Controlled comparison of two groups"
+      },
+      {
+        "code": "S2",
+        "name": "Principle plus case leads to consequence (S10 trade-off folded in)"
+      },
+      {
+        "code": "S3",
+        "name": "Rule or timeline plus observation rejects a premise"
+      },
+      {
+        "code": "S4",
+        "name": "Elimination of alternatives"
+      },
+      {
+        "code": "S5",
+        "name": "Undercut leads to a hedged conclusion"
+      },
+      {
+        "code": "S6",
+        "name": "X but not Y, so Z"
+      },
+      {
+        "code": "S7",
+        "name": "Two cases or two accounts lead to a conditional or a common ground"
+      },
+      {
+        "code": "S8",
+        "name": "Co-occurrence or repeated pattern leads to a link"
+      },
+      {
+        "code": "S9",
+        "name": "Behaviour, design or content reveals a motive or belief (S12 example folded in)"
+      },
+      {
+        "code": "S11",
+        "name": "Received view plus counterevidence leads to revision"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "inferences.S2.hard.w13b2_01",
+      "template": "S2",
+      "subtype": "T3 counterfactual: torpor offsets the energy cost of eating less under predation risk, so a mammal without torpor could not afford as strong an antipredator response",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "For small mammals, foraging entails a trade-off: it supplies energy but also exposes the forager to predators, so an animal that reduces its foraging when danger is high purchases safety at the expense of food. Biologists Christopher Turbill and Lazar Stojanovski investigated whether torpor—a regulated drop in resting metabolic rate and body temperature—alleviates this trade-off. When the researchers reduced the ground cover available to captive house mice, increasing the animals’ perceived predation risk, the mice voluntarily consumed less food each day, and the magnitude of that reduction corresponded closely to how far their body temperature declined each day. These results suggest that a small mammal incapable of torpor would likely ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "cut its food intake even more sharply than the mice did when cover was reduced, since it would have no other way to stay safe.",
+        "forage less cautiously when predators seem near, since eating less would put it at greater risk of running out of energy.",
+        "be in less danger from predators than torpid mice are, since an animal that keeps a steady body temperature stays alert.",
+        "make up for eating less by moving to places with more cover, where searching for food carries less risk."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The mice ate less when cover was scarce, and “the magnitude of that reduction corresponded closely to how far their body temperature declined,” so torpor saved the energy that cautious foraging cost them. An animal that cannot enter torpor would have no such savings, so eating less would leave it short of energy, and it would likely keep foraging despite the danger, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Without torpor, eating less would be harder to afford, not easier; nothing suggests such an animal would cut its intake more than the mice did."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text never links body temperature to alertness; it presents torpor as a way of saving energy, not as a danger."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study changed the cover available; it never shows mice or other mammals moving to denser cover to compensate."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.31",
+        "3.33"
+      ],
+      "word_count": 110,
+      "sources": [
+        {
+          "what": "Turbill C, Stojanovski L 2018, Proc R Soc B 285: 20182370, abstract (Europe PMC): foraging increases predation risk and antipredator responses reduce energy intake; torpor is a controlled reduction in resting metabolism and body temperature; ground cover manipulated in house mice; lower food intake under low cover matched by daily reduction in body temperature; by reducing starvation risk, torpor can facilitate stronger antipredator behaviours",
+          "url": "https://doi.org/10.1098/rspb.2018.2370"
+        }
+      ],
+      "notes": "Area: natural science (animal physiology and behaviour). S2 hard, T3: torpor pays for eating less, so an animal without it would have to forage more boldly. Two steps: link the matched drop in body temperature to energy saved, then reverse it for a non-torpid animal. The food-withdrawal treatment is left out. Distractors: REV (eats even less), CAUSE (temperature and alertness), OUT (moves to cover). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): Turbill, Stojanovski, torpor with predation or ground cover, starvation risk: no item on this study (torpor items concern hibernation, hummingbirds and fairy-wrens on other premises). Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (ground cover, reduced intake matched by body-temperature drop, torpor offsets starvation risk). Key follows: torpor saves the energy that eating less costs; without it, cutting food is costlier. Duplicate scan by Python (Turbill, torpor with predation): only other torpor premises."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w13b2_02",
+      "template": "S2",
+      "subtype": "T3 from a mechanism: if perspective taking backfires because the arguments clash with one's own values, an opponent who shares those values should weaken the backfire",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Asking people to write arguments for a position they oppose is an established way of making them more open to that position, and decades of research implied that the technique should be especially effective if people first imagined themselves as someone who endorses it. In three preregistered experiments with more than 2,700 participants, however, Rhia Catapano, Zakary Tormala, and Derek Rucker found the opposite: adopting the opposing side’s perspective reduced participants’ receptiveness to its position. The team attributes this reversal to values, arguing that people who take that perspective generate arguments grounded in values they themselves do not share. If this account is correct, the backfire effect should be weakest when participants imagine an opponent who ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "holds the opposing view with unusual intensity and has argued for it in public.",
+        "differs from them both in position on the issue and in deeper values.",
+        "has studied the issue closely and can cite evidence for the opposing view.",
+        "disagrees with them on the issue but shares most of their broader values."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "According to the researchers, the backfire happens because people taking the other side’s perspective produce “arguments grounded in values they themselves do not share.” If the imagined opponent shares the participant’s broader values, the arguments that opponent would make should not clash with those values, so the backfire should be weakest in that case, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "How strongly the opponent holds the view is not part of the proposed account, which concerns whose values the arguments rest on."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "An opponent whose deeper values also differ would yield arguments that clash even more with the participant’s values, so the backfire should be strongest, not weakest."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "Expertise and evidence are not what the account turns on; a well-informed opponent could still argue from values the participant rejects."
+        }
+      },
+      "models": [
+        "3.4",
+        "3.33",
+        "3.34"
+      ],
+      "word_count": 116,
+      "sources": [
+        {
+          "what": "Catapano R, Tormala ZL, Rucker DD 2019, Psychological Science 30(3): 424-435, abstract (Europe PMC): counterattitudinal-argument generation opens people to alternative views and research implied it should be especially effective with perspective taking; three preregistered experiments (N = 2,734) found perspective taking lowers receptiveness and reduces attitude change; value congruence account; the effect is attenuated when people take the perspective of someone who holds the counterattitudinal view yet has similar overall values",
+          "url": "https://doi.org/10.1177/0956797618822697"
+        }
+      ],
+      "notes": "Area: social science (social psychology, persuasion). S2 hard, T3: the student applies the value-congruence account to a new kind of opponent; the attenuation result itself is not stated in the passage. Distractors: OUT (intensity), REV (values differ too), CAUSE (expertise). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): Catapano, Tormala, Rucker, counterattitudinal, self-persuasion, perspective taking: only a visual perspective-taking chess item and self-persuasion items on other studies. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "core claim confirmed: abstract fetched (Europe PMC); the attenuation with shared values is in the abstract, so the key is the study's own result. Duplicate scan clean."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w13b2_03",
+      "template": "S2",
+      "subtype": "T3 direction: timetables in London time while Bristol clocks kept a local time ten minutes behind, so a 9:00 train left at about 8:50 by a Bristol clock",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Before the railways, each British town kept its own local time, calculated from the sun’s position, so noon in Bristol, situated west of London, occurred approximately ten minutes later than noon in London. Because such discrepancies complicated railway scheduling, the Great Western Railway, which operated between the two cities, standardized its timetable on London time from 1840, although for several years Bristol’s public clocks continued to display local time. A traveler in Bristol during those years who consulted a clock displaying local time in order to catch a train scheduled to depart at 9:00 would therefore need to ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "be at the station by the time that clock read about 8:50.",
+        "set that clock ten minutes back to London time, since Bristol’s local time ran behind London’s.",
+        "allow ten extra minutes, until that clock read about 9:10, because Bristol lies west of London.",
+        "add ten minutes to the time the timetable gave for the train’s arrival in London."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The railway “standardized its timetable on London time,” and Bristol’s local noon came “approximately ten minutes later” than London’s, so Bristol clocks ran ten minutes behind London. When it was 9:00 in London, a Bristol clock showing local time read about 8:50, so the traveler had to be at the station by then, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal of direction (REV)",
+          "why_wrong": "It is true that Bristol time ran behind London time, but that means a Bristol clock must be set forward, not back, to show London time; setting it back would make the traveler twenty minutes late."
+        },
+        "C": {
+          "recipe": "reversal of direction (REV)",
+          "why_wrong": "Bristol is west of London, but that makes its clocks run behind London’s; waiting until 9:10 on a Bristol clock would mean arriving twenty minutes after the train had left."
+        },
+        "D": {
+          "recipe": "wrong quantity (MIX)",
+          "why_wrong": "Arrival times in London were already given in London time, so no adjustment was needed for them; the difference matters for reading a Bristol clock."
+        }
+      },
+      "models": [
+        "3.11",
+        "3.16",
+        "3.1"
+      ],
+      "word_count": 98,
+      "sources": [
+        {
+          "what": "Wikipedia, Railway time: local mean times differed by town; the variation caused problems for railway schedules, e.g. Bristol ten minutes behind London; the Great Western Railway first standardised its timetable on London (Greenwich) time in November 1840; Bristol's public clocks kept local time for some years, later with a second minute hand showing London time ten minutes ahead",
+          "url": "https://en.wikipedia.org/wiki/Railway_time"
+        }
+      ],
+      "notes": "Area: history (history of technology, railways). S2 hard, T3 with a direction to hold, as in 3.1: Bristol behind London plus a timetable in London time gives 8:50 by a Bristol clock. Distractors: REV (resetting the clock the wrong way, true premise), REV (9:10, true premise), MIX (arrival times). The dual-minute-hand clocks are left out because they would give the answer away. Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): railway time, London time, Bristol with clock or timetable, Greenwich Mean Time, minute hand: no item (Bristol items concern a bus boycott, local currency, plague quarantine; local-time items concern Abu al-Wafa and Marclay's The Clock). Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wikipedia Railway time fetched: Bristol ten minutes behind London, GWR London time from November 1840, Bristol public clocks on local time for some years. Direction checked: 9:00 London = about 8:50 Bristol. Related but distinct: paused w4 WiC item on 1883 North American time zones and w6 CID item on Ogle's history of uniform time; different case and premise."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w13b2_04",
+      "template": "S2",
+      "subtype": "T3 application: a steady counterclockwise drift in house alignment over time lets alignment order houses from earlier to later",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "At Vráble, an Early Neolithic settlement in Slovakia, radiocarbon dates show that houses built over roughly 300 years were not all aligned alike: the earliest pointed about 32 degrees from north, and later ones were turned progressively counterclockwise, to about 4 degrees. Nils Müller-Scheeßel and colleagues found similar counterclockwise drift at other settlements of the same culture and attribute it to pseudoneglect, a slight, unconscious leftward bias in judging direction that would have shifted each new house a little whenever builders tried to align it with a chosen direction or with its neighbors. If this account is correct, archaeologists mapping an undated settlement of this culture could reasonably ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "assume that the houses aligned closest to due north were the first built, since later builders drifted gradually away from that direction.",
+        "attribute houses with clearly different alignments to separate groups of builders whose sense of direction differed.",
+        "infer that a house pointing about 30 degrees from north was probably built before one pointing about 10 degrees from north.",
+        "use each house’s alignment to determine the exact year in which it was built, without any need for radiocarbon dating."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "At Vráble the earliest houses pointed about 32 degrees from north and later ones were turned “progressively counterclockwise,” toward 4 degrees, and the team found the same drift at other settlements of the culture. If the drift is a steady effect of builders’ bias, a house aligned farther from north should be older than one aligned closer to north, so a house at about 30 degrees was probably built before one at about 10 degrees, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal of direction (REV)",
+          "why_wrong": "The drift ran from about 32 degrees toward 4 degrees, so the houses closest to due north were the latest, not the first."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The account explains different alignments by one bias acting over time, not by groups of builders with different senses of direction."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "A gradual drift can order houses roughly in time, but nothing suggests it is regular enough to give an exact year; the Vráble sequence itself was dated by radiocarbon."
+        }
+      },
+      "models": [
+        "3.12",
+        "3.33",
+        "3.16"
+      ],
+      "word_count": 108,
+      "sources": [
+        {
+          "what": "Müller-Scheeßel N et al. 2020, PLOS ONE 15(1): e0226082, abstract (Europe PMC): at Vráble, southwest Slovakia, progressive counterclockwise rotation of house orientation from about 32 to 4 degrees over 300 years from Bayesian calibration of radiocarbon series; same trend in other dated LBK village plans; explained as pseudoneglect, an unconscious systematic leftward deviation when houses were meant to face a direction and be parallel; can be used to extrapolate the dating of settlement plans",
+          "url": "https://doi.org/10.1371/journal.pone.0226082"
+        }
+      ],
+      "notes": "Area: history and archaeology (Neolithic settlement). S2 hard, T3: apply a dated drift to undated houses; the passage does not say that orientation can date houses. Two steps: the drift is regular across settlements; so a larger angle means an earlier house. Distractors: REV (direction, with a plausible rationale), CAUSE (groups of builders), EXT (exact year). The culture is not named (LBK) to keep the passage plain. Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): pseudoneglect, house orientation, Vráble, LBK, Linear Pottery, Müller-Scheeßel: no item. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (32 to 4 degrees over 300 years, wider LBK trend, pseudoneglect, usable to extrapolate dating). Key only orders two houses, as the abstract allows; D (exact year) overreaches."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w13b2_05",
+      "template": "S2",
+      "subtype": "T3 consequence: soldiers cost reproduction and colonies adjust soldier numbers to local threat, so rising invasion pressure means more soldiers at a reproductive cost",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Several species of trematode flatworms that inhabit California horn snails form colonies with a reproductive division of labor: some members reproduce, while soldiers, which are incapable of reproducing, attack and kill rival parasites that invade the snail. Because every soldier represents a member that is not reproducing, allocation theory predicts that a colony should maintain only as many soldiers as its surroundings require. Examining 168 colonies at 26 sites, Emlyn Resetarits and colleagues found that colonies contained proportionally more soldiers where invasion risk was higher, even among neighboring sites—a pattern suggesting that colonies adjust soldier numbers to local conditions. If so, a colony at a site where invasions became considerably more frequent would likely ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "keep its proportion of soldiers unchanged, since every added soldier would mean one fewer member reproducing.",
+        "devote a larger share of its members to defense, at some cost to its reproduction.",
+        "add soldiers only after invaders had already destroyed part of the colony’s reproductive members.",
+        "leave its current snail for a snail at a site where the risk of invasion is lower."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The pattern suggests that colonies “adjust soldier numbers to local conditions,” and colonies had more soldiers where invasion risk was higher, so a colony facing more frequent invasions would likely add soldiers. Because “every soldier represents a member that is not reproducing,” that change would come at a cost to reproduction, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "true premise, wrong conclusion (REV)",
+          "why_wrong": "Soldiers do cost the colony reproduction, but colonies were found to keep more soldiers where invasion risk was higher and appear to adjust their numbers to local conditions, so rising invasions should bring more soldiers, not none."
+        },
+        "C": {
+          "recipe": "unsupported condition (OUT)",
+          "why_wrong": "The text links soldier numbers to the local risk of invasion, not to losses a colony has already suffered; nothing suggests colonies wait for damage before adding soldiers."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text describes colonies living inside a snail and defending it; nothing suggests a colony can move to another host."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.18",
+        "3.31"
+      ],
+      "word_count": 114,
+      "sources": [
+        {
+          "what": "Resetarits EJ, Torchin ME, Hechinger RF 2020, Biology Letters 16: 20190765, abstract (Europe PMC): trematode parasites of the California horn snail form colonies with reproductive division of labour including non-reproductive soldiers that attack and kill invading parasites; optimal allocation theory predicts soldier allocation should reflect local threats; 168 colonies, six species, 26 sites; soldier allocation matched invasion threat and correlated at fine spatial scales, suggesting allocation is at least partly inducible",
+          "url": "https://doi.org/10.1098/rsbl.2019.0765"
+        }
+      ],
+      "notes": "Area: natural science (parasitology, social organisation). S2 hard, T3: combine adjustability with the stated cost of soldiers. Distractors: REV with a true premise (the cost of soldiers), OUT (waits for damage), OUT (leaving the host). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): trematode, soldier caste, horn snail, Resetarits, invasion threat: only a Leucochloridium boundaries item and a Red Queen snail claim, both on other premises. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key reworded from \"shift more of its members into the soldier caste\" to \"devote a larger share of its members to defense\": the passage says colonies adjust soldier numbers, not that members change caste"
+        ],
+        "status": "fixed",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (168 colonies, 26 sites, allocation tracks invasion threat at fine scales, partly inducible)."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S9.hard.w13b2_06",
+      "template": "S9",
+      "subtype": "T2 purpose: grooming fighters, aggressing non-fighters, both raising later participation, and doing so mainly when valued food is at stake reveal a strategy to recruit male fighters",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In vervet monkeys, fights between neighboring groups unfold as episodes of aggression separated by pauses, and a group’s probability of winning depends on how many of its members participate relative to the opposing side. Tyler Arseneau-Robar and colleagues observed that during these pauses, females groomed males that had fought in the preceding episode but behaved aggressively toward males that had abstained, and that males receiving either treatment subsequently participated more than usual. Females behaved this way mostly when the fight concerned areas with high-quality food, the resource that most constrains females’ reproduction. This pattern suggests that females’ treatment of males ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "reflects a preference for mating with males that show aggression toward rival groups.",
+        "is a response to how much food each male has taken from the females during a fight.",
+        "serves to recruit males into fights, chiefly when females have the most to gain.",
+        "helps prevent the most aggressive males from leaving to join a neighboring group."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Both grooming and aggression were followed by males fighting “more than usual,” and winning depends on how many members take part, so the treatment draws more males into fights. Females did this “mostly when the fight concerned areas with high-quality food,” the resource that matters most to them, so the behavior looks like a way of recruiting fighters when females have most to gain, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival motive (CAUSE)",
+          "why_wrong": "A mating preference would not explain why females acted mainly when high-quality food was at stake, and the text links the treatment to later fighting, not to mating."
+        },
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text ties the treatment to whether a male fought in the last bout, not to any food a male took from females."
+        },
+        "D": {
+          "recipe": "rival motive (OUT)",
+          "why_wrong": "Nothing in the text concerns males leaving the group; the treatment is linked to how much males fight in the next bout."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.19",
+        "3.22"
+      ],
+      "word_count": 100,
+      "sources": [
+        {
+          "what": "Arseneau-Robar TJM, Taucher AL, Müller E, van Schaik C, Bshary R, Willems EP 2016, Proc R Soc B 283: 20161817, abstract (Europe PMC): intergroup fights in vervet monkeys have aggressive episodes with pauses; during pauses females groomed males that had participated and aggressed males that had not; males receiving either participated above baseline in later episodes; winning depended on the number of active participants relative to the opposing group; females used these incentives mainly where and when high-quality food, the resource primarily limiting female fitness, was at stake",
+          "url": "https://doi.org/10.1098/rspb.2016.1817"
+        }
+      ],
+      "notes": "Area: natural science (primate behaviour). S9 hard, T2: three facts must be combined (both treatments raise participation; numbers decide fights; use concentrated where food matters). Distractors: CAUSE (mate choice), OUT (food taken), OUT (keeping males). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): vervet with fight, groom or intergroup, Arseneau-Robar, punishment and reward in primates: vervet items concern food-colour conformity and Minoan fresco monkeys only. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (grooming and aggression both raise participation, winning depends on relative numbers, used mainly where high-quality food is at stake)."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S9.hard.w13b2_07",
+      "template": "S9",
+      "subtype": "T2 belief from an action: answering doubts about her output by painting a portrait in one sitting shows Sirani thought the doubts came from underrating her speed",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The Bolognese painter Elisabetta Sirani (1638–1665), who received commissions for public altarpieces as well as for private works, completed more than 200 paintings, together with etchings and hundreds of drawings, before her death at age 27; from the age of 16 she also managed her family’s workshop, after her father, himself a painter, became incapacitated. Her output was so extraordinary that some contemporaries suspected she had not executed all of it herself. In May 1664, Sirani responded to these doubters by inviting them to observe her as she completed a portrait in a single sitting. Sirani’s choice of response suggests that she believed the doubts ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "rested on an underestimate of how quickly she could work, which seeing her paint would correct.",
+        "concerned whether her style could be told apart from her father’s, which only a comparison of their works would settle.",
+        "stemmed from rival painters’ envy rather than from any question about how she produced her works.",
+        "applied to paintings she had made as a teenager but not to those she was producing in 1664."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The doubts arose because her “output was so extraordinary,” and Sirani answered them by inviting the doubters to watch as she “completed a portrait in a single sitting.” Showing how fast she painted only answers the doubts if she thought they came from assuming no one could work that quickly, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "rival concern (MIX)",
+          "why_wrong": "Her father appears in the text only as a painter whose workshop she ran; the doubts concerned how much she produced, and a demonstration of painting answers that, not a question of style."
+        },
+        "C": {
+          "recipe": "rival cause (CAUSE)",
+          "why_wrong": "If she thought the doubts were mere envy, a demonstration of how she worked would be beside the point; her response treats them as a question about her working method."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "Nothing in the text divides her works by date; the doubts concerned whether she had painted “all of it herself.”"
+        }
+      },
+      "models": [
+        "3.7",
+        "3.6",
+        "3.19"
+      ],
+      "word_count": 105,
+      "sources": [
+        {
+          "what": "Wikipedia, Elisabetta Sirani: Bolognese painter 1638-1665, died at 27; over 200 paintings, 15 etchings and hundreds of drawings; ran the family workshop from 1654 when her father Giovanni Andrea was incapacitated; painted quickly; so many works that many doubted she painted them all herself; on 13 May 1664 she invited her accusers to watch her paint a portrait in one sitting",
+          "url": "https://en.wikipedia.org/wiki/Elisabetta_Sirani"
+        }
+      ],
+      "notes": "Area: humanities (painting). S9 hard, T2 as in 3.7: the passage omits that she painted quickly, so the student must infer it from the demonstration. Distractors: MIX (father's style), CAUSE (envy), OUT (date of works). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): Sirani, one sitting, painting before witnesses, Bolognese woman painter: no item (the only 'one sitting' hit is unrelated). Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wikipedia Elisabetta Sirani fetched: 1638 to 1665, public altarpieces and private works, workshop from 1654 after her father's gout, doubts she painted all herself, 13 May 1664 portrait in one sitting; the page also says her output came from how quickly she painted, matching the key."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S3.hard.w13b2_08",
+      "template": "S3",
+      "subtype": "Rule plus observation rejects a premise: tracks worn only into unbroken ground now run into a sinkhole, so some sinkholes postdate the road",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "On the Trieste Karst in northeastern Italy, a limestone plateau pitted with sinkholes—steep-sided depressions that form where the ground collapses into underlying caves—a team led by Federico Bernardini traced the wheel ruts of an ancient road for more than four kilometers near early Roman military installations. More than 200 Roman shoe hobnails recovered along the route corroborate its Roman date. At one point the ruts, which carts could have worn only into continuous ground, run directly into a sinkhole and resume on its opposite side, and geophysical surveys indicate a cave beneath the sinkhole’s floor. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the Romans stopped using the road once sinkholes had begun to open along its route.",
+        "the sinkhole opened during an earthquake that struck the region after the road had been abandoned.",
+        "most of the sinkholes now seen on the Karst formed only after the Roman road was built.",
+        "some sinkholes on the Karst today may not yet have existed when the road was in use."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The ruts could have been worn “only into continuous ground,” yet they now run into a sinkhole and resume beyond it, so the ground there was continuous when carts used the road. At least that sinkhole must therefore have formed later, so some of today’s sinkholes may not have existed in Roman times, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The ruts show the sinkhole is younger than the road, but the text gives no information about when the road went out of use or why."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "It is right that the sinkhole formed after the road, but the text explains sinkholes by collapse “into underlying caves,” and the surveys found a cave beneath this one; nothing mentions an earthquake."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "One road crossing one sinkhole shows that some sinkholes are younger than the road; it does not show that most of them are."
+        }
+      },
+      "models": [
+        "3.5",
+        "3.32",
+        "3.27"
+      ],
+      "word_count": 99,
+      "sources": [
+        {
+          "what": "Bernardini F et al. 2018, PLOS ONE 13(3): e0194939, abstract (Europe PMC): Trieste Karst near early Roman military fortifications; ancient road tracks cut by at least one sinkhole; resistivity tomography suggests a cave below the sinkhole; ground penetrating radar detected no tectonic disturbances under the tracks (not used in the passage); over 200 Roman shoe hobnails along the route; a main Roman road traced for more than 4 km; sinkholes visible today could have been flat ground up to Roman times",
+          "url": "https://doi.org/10.1371/journal.pone.0194939"
+        }
+      ],
+      "notes": "Area: history and archaeology (Roman roads, karst geomorphology). S3 hard: the rule (tracks need unbroken ground) plus the observation rejects the premise that the karst looked the same in Roman times. Distractors: OUT (road abandoned because of sinkholes), CAUSE with a true first part (formed later, but by an earthquake the text never mentions), EXT (most sinkholes). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): sinkhole with Roman or road, hobnail, Trieste with road, Bernardini: no item (sinkhole items concern the Dead Sea shores; Trieste items concern a physics centre, a lighthouse and fish markets). Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (road over 4 km, 200+ hobnails, tracks cut by a sinkhole with a cave beneath, sinkholes may have been flat ground in Roman times). D hedges (\"some ... may\") as the abstract does."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S6.hard.w13b2_09",
+      "template": "S6",
+      "subtype": "X but not Y: apomicts are immune to relatives' pollen but shed pollen that harms sexual relatives, and sexuals but not apomicts grow apart, so sexuals are likely excluded from shared sites",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Among the hawksbeards of North America, wildflowers in the daisy family, some plants reproduce sexually, whereas others are apomicts, which produce seeds that are clones of the parent plant and require no pollination. Pollen from related plants therefore cannot disrupt an apomict’s seed production, yet apomicts still release some viable pollen of their own, which can reach nearby sexual relatives and diminish those plants’ reproductive success. Analyzing the distributions of the different forms, Jeannette Whitton and colleagues found that apomicts frequently occur alongside related forms, whereas sexual plants occupy isolated sites more often than a random distribution would produce. This pattern suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "sexual hawksbeards release pollen that is less viable than the pollen that apomicts release.",
+        "sexual hawksbeards may be pushed out of sites they share with apomicts, whose pollen hampers their reproduction.",
+        "sexual hawksbeards grow apart mainly because isolated sites have soils or climates that apomicts cannot tolerate.",
+        "apomicts usually arise from sexual plants in isolated sites and only later spread to sites with other relatives."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Apomicts cannot be harmed by relatives’ pollen, but their own pollen “can reach nearby sexual relatives and diminish those plants’ reproductive success.” The harm runs one way, and it is the sexual plants that turn up in isolated sites more often than chance, so they are likely losing out where they share sites with apomicts, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text never compares the viability of the two forms’ pollen, and such a difference would not explain why sexual plants, rather than apomicts, turn up in isolated sites."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text gives no information about soils or climates; the only interaction it describes is the effect of apomicts’ pollen on sexual plants."
+        },
+        "D": {
+          "recipe": "unsupported origin (MIX)",
+          "why_wrong": "The text says nothing about where apomicts arise, and this account would not explain why sexual plants, rather than apomicts, are the ones found apart."
+        }
+      },
+      "models": [
+        "3.20",
+        "3.25",
+        "3.29"
+      ],
+      "word_count": 103,
+      "sources": [
+        {
+          "what": "Whitton J, Sears CJ, Maddison WP 2017, Proc R Soc B 284: 20171579, abstract (Europe PMC): North American Crepis agamic complex; apomicts produce clonal seeds without pollination and are not subject to reproductive interference, but produce some viable pollen that can reduce reproductive success of nearby sexual relatives, potentially leading to local exclusion of sexuals; randomizations show sexuals over-represented in isolated sites while apomicts freely co-occur",
+          "url": "https://doi.org/10.1098/rspb.2017.1579"
+        }
+      ],
+      "notes": "Area: natural science (plant ecology). S6 hard: the two forms differ in vulnerability and in distribution, and the difference implies exclusion of sexuals. Distractors: CMP (pollen viability), CAUSE (soils and climate), MIX (origin of apomicts, which the paper rules out but the passage does not mention). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): Crepis, hawksbeard, apomict, apomixis, reproductive interference, Whitton: the live Crepis sancta seed-dispersal item (w3) is on a different species and premise; no other hit. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "dropped the genus name (\"wildflowers in the genus Crepis\" now \"wildflowers in the daisy family\") so the passage does not share the name Crepis with the live w3 Crepis sancta item; hawksbeards are Asteraceae"
+        ],
+        "status": "fixed",
+        "note": "core claim confirmed: abstract fetched (Europe PMC). Writer note judged: the w3 item (inferences.S2.hard.w3b2_05) is C. sancta seed dispersal in Montpellier tree pits, a different species, premise and finding (reproductive interference and co-occurrence here), so the subject is distinct; the shared genus name was removed from the passage to avoid a surface repeat."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.hard.w13b2_10",
+      "template": "S11",
+      "subtype": "T2 revision: if dormant cunners' metabolic drop is fully explained by cold and stillness, earlier reports of metabolic rate depression mistook inactivity for active slowing",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Animals that spend winter dormant, from hibernating mammals to certain fishes, are widely thought to conserve energy through metabolic rate depression: an active suppression of the energy their cells consume at rest. Earlier studies reported this strategy in the cunner (Tautogolabrus adspersus), a marine fish that passes the winter largely inactive in rocky refuges. Ben Speers-Roesch and colleagues simultaneously monitored the oxygen consumption and the movements of dormant cunners over several days and found that the decline in the fish’s metabolic rate was no greater than the frigid water and the fish’s inactivity would produce on their own. If this conclusion is correct, the earlier studies likely ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "underestimated how much less energy cunners use in winter, since they did not take the cold water into account.",
+        "were right about cunners but wrong to assume that hibernating mammals also depress their metabolic rates.",
+        "credited an active cellular slowdown with savings that the cold and the fish’s stillness fully explain.",
+        "studied cunners from populations that pass the winter in water too low in oxygen for normal activity."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Speers-Roesch’s team found that the fish’s metabolic drop “was no greater than the frigid water and the fish’s inactivity would produce on their own,” so no active slowing is needed to explain it. Earlier studies that reported metabolic rate depression therefore probably credited to an active slowing what was really the effect of the cold and of the fish being still, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The new finding shrinks the role of an active slowing; it gives no reason to think the earlier studies found too small a drop in energy use."
+        },
+        "B": {
+          "recipe": "swap of entity (MIX)",
+          "why_wrong": "The text treats metabolic rate depression in hibernating mammals as the accepted case; the new study questions it only for the cunner."
+        },
+        "D": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The text gives no information about where the earlier studies’ fish lived or about oxygen levels; the new account concerns how the earlier results were interpreted."
+        }
+      },
+      "models": [
+        "3.10",
+        "3.24",
+        "3.26"
+      ],
+      "word_count": 107,
+      "sources": [
+        {
+          "what": "Speers-Roesch B, Norin T, Driedzic WR 2018, Proc R Soc B 285: 20181593, abstract (Europe PMC): metabolic rate depression, an active downregulation of resting energy turnover, is thought to underlie winter dormancy including hibernating endotherms; simultaneous multi-day measurements of oxygen consumption and movement in winter-dormant cunner (Tautogolabrus adspersus); reductions in metabolic rate attributable to reduced activity under cold and darkness, not metabolic rate depression; previous reports of metabolic rate depression in cunner were probably confounded by variation in activity",
+          "url": "https://doi.org/10.1098/rspb.2018.1593"
+        }
+      ],
+      "notes": "Area: natural science (fish physiology). S11 hard, T2: what the earlier studies got wrong, given the new account; the passage never says the earlier work was confounded by activity. Distractors: REV (underestimate), MIX (mammals), OUT (low-oxygen populations). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): cunner, Tautogolabrus, metabolic rate depression, winter dormancy in fish, Speers-Roesch: no item (one live item cites a 2020 paper with Speers-Roesch as coauthor on ocean acidification, a different premise). Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key reworded to \"credited an active cellular slowdown with savings that the cold and the fish’s stillness fully explain\": the old key named only the energy saved by keeping still, while the passage attributes the decline to cold and inactivity together, so the old key needed an unstated step; explanation updated"
+        ],
+        "status": "fixed",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (title: savings come from inactivity and the cold; earlier reports probably confounded by activity)."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S4.hard.w13b2_11",
+      "template": "S4",
+      "subtype": "Elimination: none of the fungi are edible, only half have medicinal uses, five of six are tinder fungi and the sixth likely incidental, so tinder is the best account",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "At La Draga, a Neolithic lakeshore village in northeastern Spain, waterlogged deposits preserved 86 fragments of fungal fruiting bodies, an unusual discovery because such remains rarely survive. Fungi have traditionally been gathered as food, as medicine, and as tinder, the flammable material that catches the sparks used to kindle a fire. Analyzing the remains, Marian Berihuete-Azorín and colleagues identified six species, none of them edible: three possess known medicinal properties, five are recognized tinder fungi, and the sixth, represented by only three fragments, has no known use and typically grows on hazel shrubs, which surrounded the settlement. The evidence therefore most strongly suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "most of the fungi were probably gathered for lighting fires, though some may also have served as medicine.",
+        "the fungi were gathered mainly as medicine, since the species found at the site have medicinal properties.",
+        "the fungi were probably gathered for dyeing cloth or for some other purpose that is unknown today.",
+        "most of the fungi probably reached the site by accident on gathered wood, as the hazel-dwelling species may have."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Food is ruled out, since none of the species is edible. Only three of the six have medicinal properties, but five are “recognized tinder fungi,” and the sixth has no known use and may simply have come from the hazel around the site. Tinder is the one use that fits nearly all the remains, while medicine fits only some, so A is the best conclusion.",
+      "distractors": {
+        "B": {
+          "recipe": "half the evidence (PART)",
+          "why_wrong": "Only three of the six species have medicinal properties, while five are known tinder fungi, so medicine accounts for fewer of the remains than tinder does."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text gives no evidence of dyeing or of any unknown use, while five of the six species match a known use, tinder."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "Accidental arrival may explain the three pieces of the hazel species, but it does not explain why five of the six species are fungi known to be used as tinder."
+        }
+      },
+      "models": [
+        "3.23",
+        "3.1",
+        "2.17"
+      ],
+      "word_count": 104,
+      "sources": [
+        {
+          "what": "Berihuete-Azorín M, Girbal J, Piqué R, Palomo A, Terradas X 2018, PLOS ONE 13(4): e0195846, full text (Europe PMC): 86 fungal remains from waterlogged deposits at La Draga; fungi could be used as food, medicine and tinder; six taxa (Skeletocutis nivea, Coriolopsis gallica, Daedalea quercina, Daldinia concentrica, Ganoderma adspersum, Lenzites warnieri); five are known tinder fungi, only S. nivea has no known use, three remains, typically on Corylus avellana growing around the site; the taxa are not edible; G. adspersum, D. quercina and C. gallica have medicinal properties; main use interpreted as tinder",
+          "url": "https://doi.org/10.1371/journal.pone.0195846"
+        }
+      ],
+      "notes": "Area: history and archaeology (Neolithic technology). S4 hard: three candidate uses; food eliminated, medicine covers only half, tinder covers five of six. Distractors: PART (medicine), OUT (dyes or an unknown use), CAUSE (accidental arrival, with a true part for one species). The 'Lenzites' and charring details are left out. Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): La Draga, tinder fungus, Fomes, polypore, bracket fungus with Neolithic: no item (tinder hits are unrelated words). Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "core claim confirmed: full text fetched (Europe PMC PMC5918798): 86 remains, six taxa, none edible, five known tinder fungi, Skeletocutis nivea with three remains and no known use on hazel around the site, three named medicinal taxa, main use tinder. \"Most\" holds by species and by fragments."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S7.hard.w13b2_12",
+      "template": "S7",
+      "subtype": "Two cases lead to a conditional: property damage lowered giving while exposure to distress raised it, so a disaster's effect on sharing depends on the kind of experience",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Researchers Tom Vardy and Quentin Atkinson used economic games in which 164 residents of Vanuatu divided money between themselves and others, conducting the games both shortly before and again after Cyclone Pam devastated the country in 2015. After the storm, participants overall allocated less, both to members of their own community and to outsiders. When the researchers examined individuals’ experiences, however, they found that participants whose property had been more severely damaged became less generous and more inclined to favor their own community, whereas participants who had witnessed more people in distress became more generous toward both groups. These results suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "disasters reduce people’s willingness to share regardless of how they are affected, as the overall drop in giving shows.",
+        "witnessing others’ distress affected participants’ giving more strongly than losing property did.",
+        "communities hit by the cyclone will become less willing to accept help from outsiders in the years ahead.",
+        "whether a disaster makes people more or less willing to share may depend on what they experience during it."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Although giving fell overall, people with more property damage “became less generous,” while those who had seen more others in distress “became more generous toward both groups.” Two kinds of experience pushed sharing in opposite directions, so the effect of a disaster on sharing may depend on what a person goes through, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "half the evidence (PART)",
+          "why_wrong": "Giving did fall overall, but people who had seen more others in distress became more generous, so the effect was not the same however people were affected."
+        },
+        "B": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text says the two experiences pushed giving in opposite directions but never compares the size of their effects."
+        },
+        "C": {
+          "recipe": "speculative future (FUT)",
+          "why_wrong": "The study measured how individuals divided money shortly before and after the storm; it says nothing about accepting outside help in later years."
+        }
+      },
+      "models": [
+        "3.14",
+        "3.15",
+        "2.8"
+      ],
+      "word_count": 102,
+      "sources": [
+        {
+          "what": "Vardy T, Atkinson QD 2019, Psychological Science 30(4): 563-575, abstract (Europe PMC): two waves of modified dictator games with the same individuals in Vanuatu (N = 164), before and after Cyclone Pam in 2015; after the cyclone participants were less prosocial toward in-group and out-group and more parochial; greater property damage predicted less prosocial allocation and in-group preference; exposure to others in distress predicted increased prosocial allocations to in-group and out-groups; effect depends on type and severity of experience",
+          "url": "https://doi.org/10.1177/0956797619826972"
+        }
+      ],
+      "notes": "Area: social science (behavioural economics, disasters). S7 hard: two experiences with opposite effects lead to a 'depends on' key. Distractors: PART (the overall drop, a true premise), CMP (relative size of the effects), FUT (later aid). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): Cyclone Pam, Vardy, dictator game with disaster, Vanuatu with sharing or giving: no item (Vanuatu items concern volcanoes, sand drawing and other subjects). Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (N = 164, before and after Cyclone Pam, property damage less prosocial and parochial, exposure to distress more prosocial to both groups, effect depends on experience)."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.medium.w13b2_13",
+      "template": "S11",
+      "subtype": "Received view (folds strengthen shells for deep water) plus models showing little or offsetting effect leads to doubting the deep-water explanation",
+      "tier": "medium",
+      "passage": "The fossil shells of ammonites, extinct relatives of squid, are partitioned internally by walls called septa, whose edges are folded into intricate, frill-like patterns. The long-favored explanation for this folding is that it reinforced the shell against water pressure, enabling ammonites to inhabit greater depths. Using computer models of shells under pressure, paleontologist Robert Lemanis found that additional folding made little difference to the stress on the shell, and that where finer folds reduced stress on the outer wall, they correspondingly increased it on the septum itself. These results suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "ammonites with more intricately folded septa could live at greater depths than those with simpler septa.",
+        "the folding of ammonite septa is unlikely to have been an adaptation for life in deep water.",
+        "the folds of ammonite septa served no purpose at all and arose only by chance.",
+        "the septa, rather than the outer wall, were the part of the shell most in need of protection from pressure."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The deep-water explanation depends on the folds strengthening the shell, but the models showed that adding folds “made little difference to the stress on the shell,” and finer folds only moved stress from the wall to the septum. The folds therefore probably did not evolve to help ammonites withstand deep water, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "This is the long-favored explanation that the models undercut; folds did little to reduce stress, so they give no reason to expect deeper living."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The models count against one proposed purpose; they do not show that the folds had no purpose of any kind."
+        },
+        "D": {
+          "recipe": "swap of part (MIX)",
+          "why_wrong": "The text says finer folds increased stress on the septum; it never says the septum needed more protection than the outer wall."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.4",
+        "2.13"
+      ],
+      "word_count": 91,
+      "sources": [
+        {
+          "what": "Lemanis R 2020, Proc R Soc B 287: 20201919, abstract (Europe PMC): the enduring explanation for ammonoid septal folding is strengthening against pressure at increasing water depth; finite-element models; increasing the number of initial folds has little to no effect on stress in the shell wall or septum; higher-order folds reduce tensile stress in the shell wall but increase it in the septum; complexity should not significantly affect shell strength; septal evolution does not reflect a trend toward deeper water",
+          "url": "https://doi.org/10.1098/rspb.2020.1919"
+        }
+      ],
+      "notes": "Area: natural science (paleontology). S11 medium: a received view, then counterevidence, then the revised view. Distractors: REV (old view), EXT (no purpose), MIX (septum vs wall). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): ammonite, septa, Lemanis: only an ammolite gemstone item and a Hugh Miller excerpt. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (folds little effect; higher-order folds move stress to the septum; not a deep-water trend)."
+      }
+    },
+    {
+      "id": "inferences.S1.medium.w13b2_14",
+      "template": "S1",
+      "subtype": "T1 from a before-and-after comparison of two party groups: supporters of each party shifted toward their party's stance, so party positions shape supporters' views",
+      "tier": "medium",
+      "passage": "In 2015 and 2016, New Zealanders voted in two referendums on whether to replace their national flag. The proposal was championed by Prime Minister John Key, head of the National Party on the political center-right, and vigorously opposed by the Labour Party on the center-left. Analyzing survey responses that the same individuals provided in 2013, before any change had been proposed, and again in 2016, while the debate was at its peak, psychologist Nicole Satherley and colleagues found that National supporters had become more likely to switch from opposing a new flag to supporting one, whereas Labour supporters had become more likely to switch in the opposite direction. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the proposed replacement designs appealed more to National supporters than to Labour supporters.",
+        "most New Zealanders had settled their views on the flag before the change was proposed.",
+        "the stance a political party takes on an issue can shift the views of some of its own supporters on that issue.",
+        "Labour supporters cared more about national symbols than National supporters did."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "In 2013, before any change had been proposed, the flag was not yet a party issue; once National’s leader backed a change and Labour opposed it, each party’s supporters became more likely to shift toward their own party’s position. This suggests that a party’s stance can shape how its supporters see an issue, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "unmeasured variable (VAR)",
+          "why_wrong": "The text says nothing about how voters judged particular designs; the shifts it reports line up with the parties’ positions."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text reports that people switched between 2013 and 2016, so their views were not settled before the proposal."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study tracked attitudes toward changing the flag, not how much either group values national symbols in general."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.10"
+      ],
+      "word_count": 112,
+      "sources": [
+        {
+          "what": "Satherley N, Yogeeswaran K, Osborne D, Sibley CG 2018, Psychological Science 29(12): 1996-2009, abstract (Europe PMC): 2015-2016 New Zealand flag referendums; Prime Minister John Key of the center-right National Party championed changing the flag, strongly contested by the center-left Labour Party; national longitudinal panel data in 2013 before the proposal and in 2016; National supporters more likely to shift from opposing to supporting the change, Labour supporters more likely to shift from supporting to opposing",
+          "url": "https://doi.org/10.1177/0956797618805420"
+        }
+      ],
+      "notes": "Area: social science (political psychology). S1 medium: two groups compared before and after a party cue. Distractors: VAR (designs), REV (settled views), CMP (valuing symbols). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): flag referendum, John Key, New Zealand flag, partisan cue, Satherley: no item. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key \"can shift the views of many of its own supporters\" narrowed to \"some\": the passage says only that supporters became more likely to switch; B why_wrong likewise drops \"many\""
+        ],
+        "status": "fixed",
+        "note": "core claim confirmed: abstract fetched (Europe PMC)."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.medium.w13b2_15",
+      "template": "S2",
+      "subtype": "T3 application: envy of a peer's good fortune is stronger before the event than after it, applied to a coworker's promotion",
+      "tier": "medium",
+      "passage": "It might seem that the intensity of people’s envy toward a peer’s good fortune should depend solely on how much they desire that good fortune themselves. In a series of studies, however, Ann Kristal, Ed O’Brien, and Eugene Caruso found that timing also matters. In one study, participants’ envy of a peer’s upcoming Valentine’s Day date intensified as February 14 approached but stopped increasing once the date had passed, and additional studies showed that comparisons with a peer’s enviable experience became less painful once that experience lay in the past. Based on these findings, an employee whose colleague has just been chosen to attend a prestigious conference abroad next month would likely ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "feel the sting of comparison more sharply in the weeks before the conference than in the weeks after it.",
+        "feel the most envy if the conference happened to fall around Valentine’s Day.",
+        "feel envy in proportion to how much he or she wanted to attend, whether the conference is upcoming or past.",
+        "begin to feel inspired by the colleague’s success only after the conference has ended."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Envy “intensified as February 14 approached but stopped increasing” afterward, and comparisons with a peer’s good fortune “became less painful once that experience lay in the past.” Applied to the colleague, the comparison should sting most while the conference is still ahead and less once it is over, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "detail echo (ECHO)",
+          "why_wrong": "Valentine’s Day is only the setting of one study; the finding concerns whether a peer’s good fortune lies ahead or in the past, not the date on which it falls."
+        },
+        "C": {
+          "recipe": "polarity trap (POL)",
+          "why_wrong": "This is the simple view the passage sets up and then rejects: the researchers found that “timing also matters,” not just how much a person wants the outcome."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text describes envy and the sting of comparison; it says nothing about when people feel inspired."
+        }
+      },
+      "models": [
+        "2.3",
+        "2.22",
+        "2.12"
+      ],
+      "word_count": 112,
+      "sources": [
+        {
+          "what": "Kristal AC, O'Brien E, Caruso EM 2019, Psychological Science 30(5): 773-781, abstract (Europe PMC): reactions to others' desirable outcomes depend on temporal location; observers feel more envy before than after peers have identical experiences; envy in February rose as Valentine's Day approached and plateaued from February 15 onward; the passing of time specifically assuaged the pain of comparison",
+          "url": "https://doi.org/10.1177/0956797619839689"
+        }
+      ],
+      "notes": "Area: social science (social psychology). S2 medium: a finding applied to a new case. Distractors: ECHO (Valentine's Day), POL (the rejected simple view), OUT (inspiration). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): Kristal, envy with timing, Valentine's Day, upward comparison: Valentine's items concern other subjects; no envy-timing item. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "new case: a colleague chosen to attend a conference next month (was a promotion beginning next month): a promotion that has begun is ongoing, not an experience that \"lay in the past\", so the old key needed a step the passage does not give; options and explanation updated; \"demonstrated\" softened to \"found\" (the abstract says the studies \"suggest\")"
+        ],
+        "status": "fixed",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (envy rises before, plateaus after Valentine's Day; passing of time assuages the pain of comparison)."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S5.medium.w13b2_16",
+      "template": "S5",
+      "subtype": "Undercut: attributions to Teerlinc rest on her being the only prominent court miniaturist of the period, so a date in that period suggests but does not prove her authorship",
+      "tier": "medium",
+      "passage": "Levina Teerlinc, a painter from Bruges, served the English court from 1546 until she died in 1576, receiving an annual salary under four successive monarchs. She was the preeminent portrait miniaturist at court in the decades between Hans Holbein the Younger and Nicholas Hilliard, yet she frequently left her work unsigned, and only a handful of surviving miniatures are currently attributed to her. Several of those attributions rest largely on the observation that she was the only prominent miniaturist known to have been active at court during that period. Consequently, the fact that an unsigned miniature was commissioned by the court in the 1560s ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "proves that Teerlinc painted it, since no other painter of miniatures worked in England at that time.",
+        "suggests that it was more likely painted by Holbein or Hilliard than by Teerlinc.",
+        "shows that most of the miniatures Teerlinc painted for the court have since been lost.",
+        "makes Teerlinc a likely candidate as its painter but is not conclusive evidence that she was the one who painted it."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Teerlinc was “the only prominent miniaturist known to have been active at court” in the period, which makes her the obvious candidate for an unsigned court miniature of the 1560s. Being the only prominent painter known, however, does not exclude lesser or unrecorded ones, so the date alone points to her without settling the question, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text says she was the only prominent miniaturist known at court, not that no other painter of miniatures worked in England."
+        },
+        "B": {
+          "recipe": "swap of period (MIX)",
+          "why_wrong": "Teerlinc led the field “in the decades between” Holbein and Hilliard, so a miniature from the 1560s falls in her period, not theirs."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The date of one unsigned miniature says nothing about how many of Teerlinc’s works have been lost."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.11",
+        "2.20"
+      ],
+      "word_count": 104,
+      "sources": [
+        {
+          "what": "Wikipedia, Levina Teerlinc: Flemish miniaturist from Bruges, court painter to Henry VIII, Edward VI, Mary I and Elizabeth I from 1546 with an annual salary until her death in 1576; the most important miniaturist at the English court between Holbein and Hilliard; attribution is challenging because she did not always sign; some works are suspected to be hers because she was the only active miniaturist of prominence at court between Holbein (1543) and Hilliard (1570s); a 1983 V&A exhibition grouped a small number of attributed works",
+          "url": "https://en.wikipedia.org/wiki/Levina_Teerlinc"
+        }
+      ],
+      "notes": "Area: humanities (art history, attribution). S5 medium, as in 2.18: the evidence fits her but a rival is not excluded. Distractors: EXT (proves), MIX (Holbein or Hilliard), OUT (lost works). The Whitehall fire speculation is left out. Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): Teerlinc, Hilliard, Holbein, Tudor miniature, portrait miniature: no item. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wikipedia Levina Teerlinc fetched: Bruges, court painter 1546 to 1576 with annual salary under four monarchs, most important miniaturist between Holbein and Hilliard, often unsigned, some attributions rest on her being the only prominent active miniaturist at court."
+      }
+    },
+    {
+      "id": "inferences.S3.medium.w13b2_17",
+      "template": "S3",
+      "subtype": "Observation rejects a premise: genera thought confined to South America are found in Yucatán, so these lineages moved back north",
+      "tier": "medium",
+      "passage": "During the Great American Biotic Interchange, which began roughly 2.5 million years ago, numerous mammals dispersed between North and South America once the continents were connected by land. Two extinct carnivores, the bear Arctotherium and the doglike Protocyon, evolved in South America from North American ancestors that had migrated southward, and both genera were long considered exclusively South American. In Hoyo Negro, a submerged cave on Mexico’s Yucatán Peninsula, Blaine Schubert and colleagues have now identified fossils of both, dating from the late Pleistocene, more than 2,000 kilometers beyond South America. This discovery suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the Yucatán animals were the ancestors from which the South American members of these genera descended.",
+        "some members of these South American lineages later made their way back north across the land bridge.",
+        "the interchange between the continents took place in a single brief wave rather than over a long period.",
+        "carnivores were more common in Mexico than in South America during the late Pleistocene."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Arctotherium and Protocyon “evolved in South America from North American ancestors” and were “long considered exclusively South American,” yet their fossils turn up in the Yucatán. Lineages that developed in South America must therefore have spread north again, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal of sequence (REV)",
+          "why_wrong": "The genera evolved in South America long before the late Pleistocene, when the Yucatán animals lived, so these fossils cannot be the ancestors of the South American members."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says the interchange began about 2.5 million years ago and the fossils are late Pleistocene, which argues against a single brief wave; nothing supports this claim."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "Finding two genera in one cave says nothing about whether carnivores were more common in Mexico than in South America."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.16",
+        "1.5"
+      ],
+      "word_count": 95,
+      "sources": [
+        {
+          "what": "Schubert BW et al. 2019, Biology Letters 15: 20190148, abstract (Europe PMC): Great American Biotic Interchange began about 2.5 Ma; Hoyo Negro, a submerged cave in the Yucatán, late Pleistocene fauna dated about 38,400-12,850 cal BP; extinct ursid Arctotherium wingei and canid Protocyon troglodytes; both genera previously thought confined to South America; descended from North American progenitors and migrating back north across the Panama Isthmus; distribution expanded more than 2,000 km outside South America",
+          "url": "https://doi.org/10.1098/rsbl.2019.0148"
+        }
+      ],
+      "notes": "Area: natural science (paleontology, biogeography). S3 medium: an observation contradicts the premise that the genera stayed in South America. Distractors: REV (sequence reversed, needs the dates), OUT (single wave), CMP (more common in Mexico). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): Hoyo Negro, Arctotherium, Protocyon, Great American Biotic Interchange, Yucatán cave: no item. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (Hoyo Negro, Arctotherium and Protocyon, thought confined to South America, migrating back north, over 2,000 km outside South America)."
+      }
+    },
+    {
+      "id": "inferences.S8.medium.w13b2_18",
+      "template": "S8",
+      "subtype": "Pattern leads to a link: songs for everyday use, in Polish forms, sung by Polish choirs in all three partitions, gave divided Poles shared music",
+      "tier": "medium",
+      "passage": "For most of the nineteenth century there was no independent Polish state: Polish territory was partitioned among the Russian, Prussian, and Austrian empires. Composer Stanisław Moniuszko, who worked in the Russian-controlled region, published many of his songs in a collection titled Śpiewnik domowy (Home Songbook), intended for everyday domestic use, and he set texts by Polish poets to the rhythms of traditional Polish dances such as the mazurka and the krakowiak. Polish choirs under all three empires performed these songs, which remain popular in Poland today. Collectively, these details suggest that the Home Songbook ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "gave Poles living under separate governments a shared music they could claim as their own.",
+        "was meant mainly to introduce Polish music to listeners in western Europe.",
+        "introduced the mazurka and the krakowiak to audiences outside the Polish lands.",
+        "was more popular in the Austrian and Prussian lands than in the Russian-ruled region where Moniuszko himself lived."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The songs were “intended for everyday domestic use,” drew on Polish poets and Polish dance rhythms, and were sung by Polish choirs in all three empires that divided the Polish lands. Together these details suggest that the songbook gave Poles under different rulers a common music of their own, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The choirs the text mentions were Polish choirs in the lands that had divided Poland; nothing concerns listeners in western Europe."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says Moniuszko used these dance rhythms, not that he introduced them to new audiences; the choirs that sang the songs were Polish."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text says choirs in all three empires performed the songs but never compares how popular they were in different regions."
+        }
+      },
+      "models": [
+        "2.19",
+        "2.21",
+        "1.7"
+      ],
+      "word_count": 94,
+      "sources": [
+        {
+          "what": "Wikipedia, Stanisław Moniuszko: worked in Vilnius and Warsaw (Russian partition); his songs, published as Śpiewnik Domowy (Home Songbook), had a national character, used Polish dance rhythms such as polonaise, mazurka, kujawiak and krakowiak and texts by Polish national poets; the songbook held songs intended 'for everyday use'; the songs were often performed by 19th-century Polish choirs in Austria, Germany and Russia and remain popular today",
+          "url": "https://en.wikipedia.org/wiki/Stanis%C5%82aw_Moniuszko"
+        }
+      ],
+      "notes": "Area: humanities (music). S8 medium: a repeated pattern (everyday use, Polish texts and rhythms, choirs in all three partitions) leads to a link with shared identity. Partition background is general history. Distractors: OUT (western audiences), OUT (introduced dances), CMP (regional popularity). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): Moniuszko, Halka, Śpiewnik, Polish partition with music: no item. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wikipedia Stanislaw Moniuszko fetched: Home Songbook, songs for everyday use, Polish dance rhythms and poets, performed by Polish choirs in Austria, Germany and Russia, still popular."
+      }
+    },
+    {
+      "id": "inferences.S9.medium.w13b2_19",
+      "template": "S9",
+      "subtype": "T2 motive: choosing sitters from respected circles while clients came to her home shows Beale guarding her reputation and business",
+      "tier": "medium",
+      "passage": "Mary Beale (1633–1699) was one of a small number of women in seventeenth-century London who painted portraits professionally, and for roughly two decades her earnings were her family’s principal income. She worked from the residence she shared with her husband, Charles, who maintained detailed records of her practice. At the time, strangers repeatedly visiting a woman’s home on business could easily be interpreted as evidence of improper conduct. When Beale began accepting payment for portraits in the 1670s, she selected her sitters carefully, drawing many of them from her own circle of friends. Beale’s approach to acquiring clients suggests that she ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "preferred to paint people she knew because familiar faces were easier for her to capture accurately.",
+        "wanted her husband’s records to show a steady income from the wealthiest patrons in London.",
+        "understood that improper-seeming visitors could damage the reputation her business relied on.",
+        "charged her friends lower prices than she charged sitters she did not know."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Beale worked from home at a time when strangers calling on a woman for business “could easily be interpreted as evidence of improper conduct,” and she “selected her sitters carefully,” drawing many from her own circle of friends. Picking people she knew protected her good name, which a professional painter working from home depended on, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival motive (CAUSE)",
+          "why_wrong": "The text gives a social reason that bears on her choices, the risk of improper appearances; it says nothing about familiar faces being easier to paint."
+        },
+        "B": {
+          "recipe": "rival motive (MIX)",
+          "why_wrong": "Charles did keep records of her practice, but the text says she chose her sitters with care from among her friends, not for their wealth."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text gives no information about her prices or about any discount for friends."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.1",
+        "1.9"
+      ],
+      "word_count": 101,
+      "sources": [
+        {
+          "what": "Wikipedia, Mary Beale: English portrait painter (1633-1699), one of a small band of female professional artists in London; main financial provider for her family from 1670/71 to the 1690s; husband Charles Beale kept detailed documents of her practice; strangers entering a woman's home for business could be misconstrued as impropriety; once she began painting for money in the 1670s she carefully picked whom she would paint and used the praise of her circle of friends; clergymen of St James's were consistent customers",
+          "url": "https://en.wikipedia.org/wiki/Mary_Beale"
+        },
+        {
+          "what": "Daily Art Magazine, Masterpiece Story: Mary Beale, Young Bacchus: it was difficult for a woman to invite strangers, especially men, into her home, and Beale was careful to establish and preserve her virtuous reputation; she began painting for friends",
+          "url": "https://www.dailyartmagazine.com/masterpiece-story-mary-beale-young-bacchus/"
+        }
+      ],
+      "notes": "Area: humanities (painting, history of the art trade). S9 medium: the context (risk of appearances in a home studio) makes her careful choice of sitters rational. Distractors: CAUSE (familiar faces), MIX (records and wealth), OUT (prices). Replaces a claimed Dorothy Arzner subject withdrawn because a w15 item had it. Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): Mary Beale, Charles Beale, home studio, woman portrait painter in Restoration London: no item. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "removed \"and from the clergy of a nearby church\": on the cited Wikipedia page the clergy claim is tagged original research; option D (was \"charged friends and clergy less ... support of the local church\") rewritten as a price claim about friends, B and D why_wrong and explanation updated; added a second source (Daily Art Magazine) for the key premise, which the Wikipedia page also tags as original research"
+        ],
+        "status": "fixed",
+        "note": "Wikipedia Mary Beale fetched: small band of women professionals in London, main provider 1670/71 to the 1690s, Charles kept records, chose sitters carefully in the 1670s, circle of friends; Daily Art Magazine confirms it was difficult for a woman to invite strangers into her home and that she guarded her virtuous reputation."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S1.easy.w13b2_20",
+      "template": "S1",
+      "subtype": "T1 from a comparison of label conditions: graphic warnings lowered the sugary-drink share while total purchases held, so buyers switched drinks",
+      "tier": "easy",
+      "passage": "Some governments have proposed adding warning labels to sugary drinks, and most of these plans use labels with text only. Grant Donnelly and his colleagues wanted to know whether labels with pictures, which might lead people to think harder about health risks, would work better, so they tested different labels on the beverages sold in a cafeteria. Before any labels were added, sugary drinks made up 21.4 percent of the drinks that people bought there. When graphic warning labels were displayed, that share fell to 18.2 percent, most buyers chose water instead, and the total number of drinks sold did not go down. These results suggest that graphic warning labels ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "would stop most of the people in the cafeteria from buying sugary drinks at all.",
+        "work mostly by making sugary drinks seem to cost more.",
+        "work better in cafeterias than they do in grocery stores.",
+        "can lead some people to choose a healthier drink instead."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "With graphic warning labels, sugary drinks fell from 21.4 percent to 18.2 percent of purchases, and “most buyers chose water instead.” So the labels led some people to pick a healthier drink, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Sugary drinks still made up 18.2 percent of purchases, so the labels did not stop most people from buying them."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text says nothing about prices; the labels were warnings, and buyers simply switched to water."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study took place in a cafeteria only; grocery stores were not tested."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.14",
+        "1.4"
+      ],
+      "word_count": 110,
+      "sources": [
+        {
+          "what": "Donnelly GE, Zatz LY, Svirsky D, John LK 2018, Psychological Science 29(8): 1321-1333, abstract (Europe PMC): governments have proposed text warning labels for sugary drinks; graphic warning labels field-tested against text warnings, calorie labels and no labels; graphic labels reduced the share of sugary drinks purchased in a cafeteria from 21.4% at baseline to 18.2%, driven by substitution of water; labels did not decrease overall beverage purchases",
+          "url": "https://doi.org/10.1177/0956797618766361"
+        }
+      ],
+      "notes": "Area: social science (consumer behaviour, health policy). S1 easy: label condition vs baseline. Distractors: EXT, CAUSE, CMP. The text-label result is not stated, since the abstract does not give it. Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): graphic warning label, sugary drink with label, Donnelly: sugary-drink items concern taxes and other premises. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (21.4 to 18.2 percent, water substitution, overall purchases not reduced)."
+      }
+    },
+    {
+      "id": "inferences.S9.easy.w13b2_21",
+      "template": "S9",
+      "subtype": "T2 purpose: exaggerated scratches by mothers right before departure, followed by infants watching and approaching, are a signal to travel together",
+      "tier": "easy",
+      "passage": "Scratching is usually just a way to relieve an itch, but scientists who study wild Sumatran orangutans noticed something different. Before setting off to travel, mothers often scratched themselves in a loud, showy way. Marlen Fröhlich and her colleagues looked at 1,457 bouts of scratching by 17 orangutans, including four mothers and their young. They found that these loud scratches came right before the animals left a spot mainly when mothers made them, and that the mothers’ young often watched the scratching and then came closer or followed. This suggests that orangutan mothers ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "scratch loudly to warn other orangutans that a predator is nearby.",
+        "use loud scratches to tell their young that it is time to travel together.",
+        "scratch more often than other orangutans because they have more itches.",
+        "make louder scratches than adult males do when the males travel alone."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The loud scratches came “right before the animals left a spot mainly when mothers made them,” and the young watched and “then came closer or followed.” So the mothers seem to use the scratches as a signal to their young that they are about to travel together, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text never mentions predators; the scratches are linked to departures."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text contrasts these loud scratches with scratching to relieve an itch; their timing points to a signal."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text does not compare mothers’ scratches with those of adult males."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.9",
+        "1.11"
+      ],
+      "word_count": 93,
+      "sources": [
+        {
+          "what": "Fröhlich M, Lee K, Mitra Setia T, Schuppli C, van Schaik CP 2019, Biology Letters 15: 20190209, abstract (Europe PMC): loud scratches in wild Sumatran orangutans; 1,457 scratching bouts by 17 individuals including four mothers and offspring; scratching preceded departure mainly when produced by mothers and showed exaggeration; associates more attentive; approach or follow responses predicted by relationship (offspring); mothers use loud scratches to coordinate joint travel with infants",
+          "url": "https://doi.org/10.1098/rsbl.2019.0209"
+        }
+      ],
+      "notes": "Area: natural science (primate communication). S9 easy. Distractors: OUT (predator), REV (itch), CMP (males). Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): loud scratch, orangutan with scratch or gesture, Fröhlich: orangutan items concern other behaviours (wound treatment, nests, calls); no scratch item. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (1,457 bouts, 17 individuals, four mothers, pre-departure mainly by mothers, approach or follow by offspring, travel coordination)."
+      }
+    },
+    {
+      "id": "inferences.S6.easy.w13b2_22",
+      "template": "S6",
+      "subtype": "X but not Y: both shows had Black creators and played Broadway houses, but only In Dahomey was full-length and inside, so historians weigh those features",
+      "tier": "easy",
+      "passage": "In 1898 the composer Will Marion Cook staged Clorindy, or The Origin of the Cakewalk, a musical with Black creators and a Black cast. The show played at the Casino Theatre, a respected house on Broadway, but it was performed on the theater’s roof garden rather than inside, and it was a short, one-act show. In 1903 Cook’s musical In Dahomey, which also had a Black cast, was put on as a full-length show at a major Broadway theater. Historians generally regard In Dahomey, not Clorindy, as the landmark production. This suggests that these historians ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "think the music of Clorindy was weaker than the music of In Dahomey.",
+        "prefer musicals written by a single composer to those with several writers.",
+        "care whether a show was full-length and staged inside the theater.",
+        "believe that shows on roof gardens drew larger crowds than shows held indoors."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Both shows had Black casts and played at Broadway houses, but only In Dahomey was a full-length show at the theater, while Clorindy was “a short, one-act show” on the “roof garden.” Since historians regard In Dahomey as the landmark, they seem to count those differences, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text never compares the music of the two shows."
+        },
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text gives no information about how many people wrote either show; both are described as Cook’s."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about crowd sizes, and bigger crowds would not explain why Clorindy is not treated as the landmark."
+        }
+      },
+      "models": [
+        "1.10",
+        "1.12",
+        "2.7"
+      ],
+      "word_count": 95,
+      "sources": [
+        {
+          "what": "Wikipedia, Will Marion Cook: Clorindy: The Origin of the Cakewalk (1898), one-act musical, the first all-Black show to play at a prestigious Broadway house, staged on the Roof Garden of the Casino Theatre; because it was not staged in the theatre and was not full-length it lacks the landmark status of In Dahomey (1903); Bordman calls In Dahomey the first full-length musical written and played by Black artists at a major Broadway house",
+          "url": "https://en.wikipedia.org/wiki/Will_Marion_Cook"
+        }
+      ],
+      "notes": "Area: humanities (musical theatre history). S6 easy: two shows alike in cast and venue but different in length and staging. Distractors: OUT, OUT, OUT. Dunbar's role is left out. Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): Clorindy, In Dahomey, Will Marion Cook, cakewalk, Casino Theatre: no item (Bert Williams appears only in a transitions item on a different subject). Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Wikipedia Will Marion Cook fetched: Clorindy one-act on the Casino Theatre roof garden; lacks the landmark status of In Dahomey because not staged in the theatre and not full-length; In Dahomey first full-length all-Black musical at a major Broadway house."
+      }
+    },
+    {
+      "id": "inferences.S11.easy.w13b2_23",
+      "template": "S11",
+      "subtype": "Tested idea (body size explains startle displays) plus a comparison of 58 species finding no link leads to doubting it",
+      "tier": "easy",
+      "passage": "When a predator comes close, many praying mantises put on a startle display: they suddenly move dramatically, flash bright colors, or make sounds that can frighten or confuse attackers. One idea that scientists wanted to test was that a mantis’s body size might help explain whether its species uses such a display. Marta Vidal-García and her colleagues compared 58 mantis species, taking into account the evolutionary relationships among the species. Surprisingly, they found that body size was not linked to whether a species had a startle display or to the complexity of its display. This finding suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "a mantis species’ body size probably does not decide whether it uses a startle display.",
+        "larger mantis species are more likely than smaller species to perform complex startle displays.",
+        "mantises use startle displays more often than other insects do.",
+        "startle displays work only against predators, such as birds, that hunt mainly by sight."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The team found that “body size was not linked to whether a species had a startle display or to the complexity of its display.” So body size probably does not decide whether a mantis species uses such a display, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "This is the idea the study tested, and the comparison found no link between body size and having a display or its complexity."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study compared mantis species with one another; it did not compare mantises with other insects."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says the displays can frighten or confuse attackers but says nothing about which kinds of predators they work against."
+        }
+      },
+      "models": [
+        "1.13",
+        "2.2",
+        "2.15"
+      ],
+      "word_count": 98,
+      "sources": [
+        {
+          "what": "Vidal-García M, O'Hanlon JC, Svenson GJ, Umbers KDL 2020, Proc R Soc B 287: 20201016, abstract (Europe PMC): startle displays are complex performances with movements, colours and sounds that deter or confuse predators; first phylogenetically controlled comparative analysis, 58 mantis species; hypotheses on correlates including body size tested; surprisingly, body size was not correlated with display presence or complexity; species-rich clades were more likely to have displays",
+          "url": "https://doi.org/10.1098/rspb.2020.1016"
+        }
+      ],
+      "notes": "Area: natural science (insect behaviour, evolution). S11 easy: a tested idea and the finding that undercuts it. Distractors: REV (the tested idea), CMP (other insects), OUT (predator type). Replaces a hadrosaur strontium subject withdrawn because a w15 command of evidence item had it. Duplicate scan (Python over satbank/rw, material/rw/cb_api and transcripts, all pending waves w4 and w6-w15, claims.txt, round1/round2): startle display, deimatic, mantis with display, Vidal-García, Umbers: mantis items concern 3D glasses, the orchid mantis and mantis shrimp; one deimatic item is on fire-bellied toads. Own words: passage compared by script with the fetched source text; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "core claim confirmed: abstract fetched (Europe PMC) (58 species, phylogenetically controlled, body size not correlated with presence or complexity)."
+      }
+    }
+  ]
+}

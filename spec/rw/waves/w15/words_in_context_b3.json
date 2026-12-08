@@ -1,0 +1,1459 @@
+{
+  "skill": "Words in Context",
+  "slug": "words_in_context",
+  "part": "w15b3",
+  "domain": "Craft and Structure",
+  "plan": {
+    "templates": [
+      {
+        "code": "B1",
+        "name": "Blank completion, restatement clue"
+      },
+      {
+        "code": "B2",
+        "name": "Blank completion, cause or consequence clue"
+      },
+      {
+        "code": "B4",
+        "name": "Blank completion, example-pinned clue"
+      },
+      {
+        "code": "B5",
+        "name": "Blank completion, negated frame"
+      },
+      {
+        "code": "B6",
+        "name": "Blank completion, phrase options (word + preposition, a/an + word)"
+      },
+      {
+        "code": "M1",
+        "name": "Most nearly mean, underlined word"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "words_in_context.B6.hard.w15b3_01",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options (adjective + preposition)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Competitive Scrabble players accumulate years of experience extracting words from jumbled tiles, and Sophia van Hees and colleagues found that when such experts classified meaningless symbols, neuroimaging showed them recruiting the visuospatial regions associated with their anagramming. Although that result makes it tempting to regard the players’ expertise as ______ tasks outside the game, the experts proved neither faster nor more accurate at classifying the symbols than nonplayers.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "commensurate with",
+        "contingent on",
+        "transferable to",
+        "immaterial to"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Transferable to means able to be carried over to. The sentence concedes that the imaging result “makes it tempting to regard the players’ expertise as” applying beyond Scrabble, then overturns that view: “the experts proved neither faster nor more accurate at classifying the symbols than nonplayers.” The tempting but unproven view is that the expertise carries over to other tasks, so “transferable to” completes the text.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Commensurate with means proportional to. The text does not compare the size of the players’ expertise with the demands of other tasks; the issue is whether the expertise carries over to them at all."
+        },
+        "B": {
+          "recipe": "reversal or antonym of the key (ANT)",
+          "why_wrong": "Contingent on means dependent on. That reverses the relation: the question is whether the expertise affects other tasks, not whether it depends on them."
+        },
+        "D": {
+          "recipe": "reversal: trait of the wrong party (ANT)",
+          "why_wrong": "Immaterial to means irrelevant to. That is what the second half of the sentence shows, but the blank holds the view the imaging result makes tempting, which the symbol-task result then contradicts; the tempting view is not that the expertise is irrelevant."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.5",
+        "3.9",
+        "3.12",
+        "3.17",
+        "3.23",
+        "3021d9ef",
+        "1455b754"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "van Hees, Pexman, Hargreaves, Zdrazilova, Hart, Myers-Stewart, Cortese, Protzner 2016, Testing the Limits of Skill Transfer for Scrabble Experts in Behavior and Brain, Frontiers in Human Neuroscience 10:564, doi 10.3389/fnhum.2016.00564 (abstract and author names via Europe PMC): no behavioral far transfer to a symbol decision task, Scrabble experts no faster and no more accurate than controls; fMRI and EEG show experts engaging posterior visual and temporal-parietal regions, overlapping with regions associated with Scrabble expertise in the near-transfer task.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27881960/"
+        }
+      ],
+      "notes": "Subject: social science (cognitive psychology, expertise). Key letter C. Band 7. Raw freq.txt ranks: commensurate 34,042; contingent 17,762; transferable 41,646; immaterial 24,726 (all four past 10,000, three past 20,000; key past 20,000, so the combined gate passes; band-5 guard not triggered). Concessive frame as 3021d9ef and 1455b754: the blank holds the tempting view that the rest of the sentence overturns; immaterial to is the wrong-party trap (it names the finding, not the tempting view). No option is the plain antonym of the key. Idea check (dup.py over satbank/rw, every pending wave, trial, band-7 pilot, cb_api, claims.txt, round1/round2): scrabble 0 hits, van hees 0, pexman 0, protzner 0.",
+      "band7_moves": [
+        "Concessive frame: “Although ... makes it tempting to regard ... as ______”, the blank holding the view the sentence then overturns (3021d9ef, 1455b754).",
+        "Rare option set past rank 20,000 on three of four options, with the finding’s own trait (immaterial to) offered as the wrong-party reversal."
+      ],
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Concessive frame as 3021d9ef with the blank holding the tempting view the sentence then overturns; three of four options past rank 20,000; the finding’s own trait (immaterial to) is the wrong-party trap, and no option is killed by a single stated fact."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "words_in_context.B1.hard.w15b3_02",
+      "template": "B1",
+      "subtype": "Blank completion: verb, restatement clue after a colon",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Red-throated caracaras, falcons that specialize in preying on the brood of social wasps, were proposed to carry a chemical repellent that permits them to plunder nests unstung. Analyzing extracts from the birds’ faces and feet and filming their attacks, Sean McCann and colleagues concluded that caracaras succeed by ______ the wasps rather than repelling them: a bird strikes, retreats, and strikes again, damaging the nest until its occupants abandon it.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "evicting",
+        "subduing",
+        "exterminating",
+        "pacifying"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Evicting means forcing out of a dwelling. The text says the birds succeed “rather than repelling” the wasps, and the clause after the colon describes what happens instead: “a bird strikes, retreats, and strikes again, damaging the nest until its occupants abandon it.” Driving the wasps out of their nest is evicting them.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Subduing means overpowering or bringing under control. The wasps are not brought under control; the text says they leave, abandoning the nest, and nothing suggests they are overcome."
+        },
+        "C": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Exterminating means killing off entirely. The text never says the wasps die: the birds damage the nest “until its occupants abandon it,” so the wasps leave alive, and the brood, not the adult wasps, is what the birds take."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Pacifying means calming. Striking and damaging a nest until its occupants abandon it is not calming them, and the text gives no sign that the wasps become peaceful."
+        }
+      },
+      "models": [
+        "3.4",
+        "3.8",
+        "3.16",
+        "3.19",
+        "3.22",
+        "93665100",
+        "bce4d106",
+        "5444db38"
+      ],
+      "word_count": 69,
+      "sources": [
+        {
+          "what": "McCann, Moeri, Jones, Scott, Khaskin, Gries, O’Donnell, Gries 2013, Strike fast, strike hard: the red-throated caracara exploits absconding behavior of social wasps during nest predation, PLoS ONE 8(12): e84114, doi 10.1371/journal.pone.0084114 (abstract and author names via Europe PMC): red-throated caracaras are specialist predators of social wasps; it had been proposed they possess chemical repellents; video recording, surface extracts of faces, feet and feathers, and experimental nest damage; hit-and-run tactic; attacks invariably caused wasps to abscond; foot compounds acquired coincidentally from Azteca ants are not wasp repellents; predation success relies on the absconding response, not repellents.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24386338/"
+        }
+      ],
+      "notes": "Subject: natural science (ornithology, behavioral ecology). Key letter A. Band 7. Raw freq.txt ranks: evicting 71,062; subduing 15,435; exterminating 51,269; pacifying 21,071 (all four past 10,000, three past 20,000; key past 20,000, so the combined gate passes; band-5 guard not triggered). Restatement after a colon in plain words (strikes, retreats, damaging the nest until its occupants abandon it) carried by a rare key, as bce4d106 and 93665100; exterminating is the near-synonym trap that fails on one feature: the wasps leave alive (“its occupants abandon it”), and the text never names killing or survival outright, so the student must infer it. (Review replaced deterring, which the passage’s own word “repelling” killed outright, and trimmed the passage to the band-7 length.) No option is the plain antonym of the key (that would be admitting or welcoming). Idea check: caracara 0 hits, mccann 0; social wasp nest predation by a bird appears in no live or pending item.",
+      "band7_moves": [
+        "Rare key with the clue in a plainer register (strikes, retreats, abandon), as bce4d106.",
+        "Near-synonym trap (exterminating) that fails on one unstated feature: the occupants abandon the nest, so they survive."
+      ],
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced decoy “deterring” (killed outright by the passage’s own word “repelling”) with “exterminating”, which fails on an unstated feature (the wasps survive)",
+          "trimmed passage from 75 to 66 words (band-7 recipe: 40 to 70)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Rare key (evicting) with the clue in a plainer register, as bce4d106; after review the near-synonym trap (exterminating) fails on an unstated feature (the occupants abandon the nest alive) rather than on a word the passage names, and three of four options sit past rank 20,000."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "words_in_context.B1.hard.w15b3_03",
+      "template": "B1",
+      "subtype": "Blank completion: adjective, restatement clue after a colon",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Many caterpillars sever the petiole of a leaf they have consumed and let the remnant drop, a habit long interpreted as concealing the traces of feeding from predatory birds. Filming 26 species, David Dussourd concluded that the clipping serves a ______ purpose: every clipper rubbed saliva onto the stub, and in Symmerista caterpillars the red saliva penetrated the petiole within minutes, carrying compounds thought to suppress the tree’s defenses in the leaves the caterpillar subsequently consumes.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "nutritional",
+        "territorial",
+        "vestigial",
+        "preemptive"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Preemptive means acting in advance to prevent something. The clause after the colon describes what the saliva does: it carries “compounds thought to suppress the tree’s defenses in the leaves the caterpillar subsequently consumes.” Disabling the tree’s defenses before the next meal is a preemptive purpose.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nutritional means relating to nourishment. The saliva goes into the plant, not into the caterpillar, and the text describes it suppressing the tree’s defenses, not feeding the insect."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Territorial means relating to the defense of an area against rivals. Nothing in the text concerns other caterpillars or the holding of territory; the saliva acts on the tree’s defenses."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Vestigial means remaining as a useless trace of something that once had a function. The text shows the behavior doing something now, so it is not functionless."
+        }
+      },
+      "models": [
+        "3.4",
+        "3.8",
+        "3.16",
+        "3.19",
+        "3.22"
+      ],
+      "word_count": 75,
+      "sources": [
+        {
+          "what": "Dussourd 2022, Salivary surprise: Symmerista caterpillars anoint petioles with red saliva after clipping leaves, PLoS ONE 17(3): e0265490, doi 10.1371/journal.pone.0265490 (abstract via Europe PMC): caterpillars in ten families sever the petiole after feeding; earlier researchers proposed this reduced bird predation by removing visual evidence; 26 species in five families filmed; every clipper rubbed its spinneret over the stub; Symmerista albifrons and S. leucitys bathe stubs in red saliva; pigment travelled several mm in five minutes within the petiole xylem; saliva contains substances reported to suppress plant defenses; clipping likely functions to introduce salivary constituents that prevent defenses from being mobilized in nearby leaves where the caterpillar feeds next.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35294481/"
+        }
+      ],
+      "notes": "Subject: natural science (entomology, plant-insect interaction). Key letter D. Band 6. Raw freq.txt ranks: nutritional 67,752; territorial 41,623; vestigial not in freq.txt; preemptive not in freq.txt (a modern word; all four options past 10,000). Two steps: the student must set aside the bird-concealment explanation and read the colon clause as the real function, then name a function that works ahead of the next meal. The discarded bird hypothesis is not offered as an option, since any word for protection could also be read as protection from the tree’s defenses; the distractors are plainly unsupported or functionless. No option is the plain antonym of the key. Idea check: symmerista 0 hits, dussourd 0, red saliva 0; leaf clipping by caterpillars appears in no live or pending item. Review: softened “compounds that prevent” to “compounds thought to suppress” (the abstract says the substances are “reported to suppress” plant defenses and that clipping “likely functions” this way) and trimmed the passage from 81 to 75 words.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "softened “compounds that prevent the tree from mobilizing defenses” to “compounds thought to suppress the tree’s defenses” (abstract: “reported to suppress”, “likely functions”)",
+          "trimmed passage from 81 to 75 words; explanation quote updated",
+          "“found that” softened to “concluded that” (abstract: “likely functions”)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Planned band 6. Two-step read (set aside the bird hypothesis, then name a function that acts ahead of the next meal) with a modern key, but the three decoys are plainly unsupported rather than near synonyms, so the item is a strong band 6."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B5.hard.w15b3_04",
+      "template": "B5",
+      "subtype": "Blank completion: adjective + to, negation hidden in a comparative (barely)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Breaks in the settlement record of ancient Western Asia are commonly attributed to climatic events such as severe droughts. Simulating 8,000 years of climate on Iran’s Varamin Plain and comparing the output with pollen records, a team of geographers and archaeologists determined that average moisture there varied only slightly over the period, too little, they argue, to ______ the view that climate was the main driver of the plain’s settlement discontinuities.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "ratify",
+        "vindicate",
+        "dispel",
+        "presuppose"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Vindicate means to show to be justified or correct. The text says that settlement breaks are “commonly attributed to climatic events such as severe droughts” and then reports that “average moisture there varied only slightly over the period.” A climate that barely changed cannot support the claim that climate drove the breaks, so the small variation is too little to vindicate that view.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Ratify means to give formal approval, as a legislature ratifies a treaty. Evidence cannot ratify a view; it can only support or undermine it, and nothing in the text involves a formal decision."
+        },
+        "C": {
+          "recipe": "reversal of the implied logic (ANT)",
+          "why_wrong": "Dispel means to drive away or get rid of. The small variation in moisture is itself the evidence against the climate explanation, so it is not “too little” to dispel that view; the sentence is about what the finding fails to support, not what it fails to refute."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Presuppose means to take for granted in advance. A finding about moisture does not assume a view about settlement; the question is whether the finding supports that view."
+        }
+      },
+      "models": [
+        "3.13",
+        "3.14",
+        "3.21",
+        "3.24",
+        "6017ae31",
+        "d5ad34f0",
+        "d7807ec8",
+        "d3ca5d59"
+      ],
+      "word_count": 70,
+      "sources": [
+        {
+          "what": "Kirsten, Dallmeyer, Bernbeck, Böhmer, Busch, Hessari, Pollock, Schütt 2023, Were climatic forcings the main driver for mid-holocene changes in settlement dynamics on the Varamin Plain (Central Iranian Plateau)?, PLoS ONE 18(10): e0290181, doi 10.1371/journal.pone.0290181 (abstract and author names via E-utilities): settlement crises in ancient Western Asia commonly thought to be caused by climatic events such as severe droughts; transient Earth System Model simulation from 8 ka BP plus a regional snapshot simulation and a synthesis of pollen-based climate reconstructions; models reveal only slightly varying mean climatic conditions on the Varamin Plain but substantial changes in seasonality; the small overall changes in moisture call into question whether climate is the main driver for settlement discontinuities on the Central Iranian Plateau.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37906582/"
+        }
+      ],
+      "notes": "Subject: history and earth science (archaeology, paleoclimate; Western Asia). Key letter B. Band 7. Raw freq.txt ranks: ratify 44,154; vindicate 23,705; dispel 18,008; presuppose 64,079 (all four past 10,000, three past 20,000; key past 20,000, so the combined gate passes; band-5 guard not triggered). Negation hidden in a comparative (“too little ... to”) rather than stated with “by no means”, as the band-7 B5 recipe asks (d7807ec8 less, d5ad34f0 fail to); the student must see that a barely changing climate is evidence against, not for, the common climate explanation. ratify is the near synonym that fails on agent (formal approval by a body, not by evidence); dispel is the reversal of the implied logic (the finding is what undercuts the view); presuppose is unsupported. No option is the plain antonym of the key (that would be refute or discredit). The abstract gives the first author only as F. Kirsten, so the passage names no researcher, as in w15b3_07. The passage says no more than the abstract: “commonly thought to be caused by climatic events such as severe droughts”, “only slightly varying mean climatic conditions”, “the small overall changes in moisture call into question whether climate is the main driver for settlement discontinuities”. Idea check (satbank/rw, every pending wave, cb_api, claims.txt, round1/round2): varamin 0 hits, kirsten 0, alborz 0, settlement dynamics 0; drought plus settlement hits are the Khirsara crop-shift CoE item (w4b1_03) and Sarazm (boundaries w11b2_01), neither on climate as the driver of settlement breaks. Review (w15b3): this item replaces the writer’s home-advantage item, which repeated the premise of live CoE w3b1_02 (the 2020 empty-stadium natural experiment on crowd-induced referee bias) and whose key ancillary could not be separated from extraneous in a blind solve.",
+      "band7_moves": [
+        "Negation hidden in a comparative (too little ... to) rather than stated outright, as the band-7 B5 recipe (preclude, fail to, less).",
+        "Near-synonym trap (ratify) that fails on a single feature, agent, and a reversal of the implied logic (dispel) rather than a plain negation flip."
+      ],
+      "review": {
+        "blind_answer": "C",
+        "agreed": false,
+        "facts_checked": 3,
+        "fixes": [
+          "replaced the subject: the writer’s home-advantage item (Wunderlich et al. 2021, empty-stadium matches) repeated the premise of live CoE w3b1_02 (the same 2020 natural experiment on crowd-induced referee bias)",
+          "the original key ancillary was not separable from the decoy extraneous in a blind solve (“barely shrank”), so the item was rebuilt on a new subject (Kirsten et al. 2023, Varamin Plain climate and settlement breaks) with key vindicate and a hidden comparative negation",
+          "claims.txt: WITHDRAWN line for the home-advantage claim and a new claim for the Varamin Plain subject",
+          "register: a few plain words swapped for longer ones so the hard tier matches CB’s long-word share"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Rebuilt on the band-7 B5 recipe: negation hidden in “too little ... to”, the student must reverse the common explanation from a small climate change, key past rank 20,000 with three of four options past 20,000, a near-synonym trap failing on agent (ratify) and a logic reversal (dispel) rather than a plain flip."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "words_in_context.M1.hard.w15b3_05",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined verb in a transferred sense",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The following text is adapted from Aldous Huxley’s 1921 novel Crome Yellow. Denis, a young poet staying at a country house, has been concealing himself behind a newspaper to avoid conversation with the other guests.\n\nLowering it at last to take another cautious peep at his surroundings, he found himself, with what astonishment! confronted by Anne’s faint, amused, malicious smile. She was standing before him—the woman who was a tree—the swaying grace of her movement <u>arrested</u> in a pose that seemed itself a movement.",
+      "stem": "As used in the text, what does the word “arrested” most nearly mean?",
+      "options": [
+        "Halted",
+        "Detained",
+        "Captivated",
+        "Apprehended"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Halted means stopped. The underlined word describes “the swaying grace of her movement” being held still “in a pose”: Anne has stopped moving and stands in a position that still suggests motion. So the movement has been halted.",
+      "distractors": {
+        "B": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Detained means held in custody or delayed. “Arrested” can mean this when a person is held, but a movement is not kept in custody, and nothing delays Anne."
+        },
+        "C": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Captivated means charmed or fascinated. A sight can be arresting in this sense, but here “arrested” describes what happened to her movement, not an effect on an observer."
+        },
+        "D": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Apprehended means seized by the authorities or grasped mentally. Neither sense fits a movement held “in a pose.”"
+        }
+      },
+      "models": [
+        "3.3",
+        "3.11",
+        "3.15",
+        "9b22bf7b"
+      ],
+      "word_count": 84,
+      "sources": [
+        {
+          "what": "Project Gutenberg, Crome Yellow by Aldous Huxley (1921), eBook 1999, chapter XXII; text copied from the Gutenberg edition, with its comma-plus-double-hyphen dashes set as closed em dashes (hence “adapted from”); Denis has hidden behind the Times to avoid Mr. Scogan and Mary, and Anne, whom he admires (he has earlier likened her to a tree), has been standing in front of him unnoticed.",
+          "url": "https://www.gutenberg.org/cache/epub/1999/pg1999.txt"
+        }
+      ],
+      "notes": "Subject: literature (English novel, 1921). Key letter A. Band 6. Raw freq.txt ranks: target arrested 3,429; Halted 3,628; Detained 6,936; Captivated 21,005; Apprehended 18,428. Band-6 M1 build as 9b22bf7b (determine / Dictate): a common target in a secondary sense (stopped, not taken into custody), with all three distractors real senses of the target. Huxley appears in no official item of any skill and no live or pending item (crome yellow 0 hits; the huxley hits are the coccolithophore Emiliania huxleyi). One excerpt per author in this batch. Excerpt 48 words plus the source and context lines.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Planned band 6. Common target (arrested) in a secondary sense with three real-sense distractors, as 9b22bf7b; the key is an everyday word, which the band-7 M1 recipe avoids."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B4.hard.w15b3_06",
+      "template": "B4",
+      "subtype": "Blank completion: adjective, example-pinned clue after a colon",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Jigsaw puzzles are a widespread pastime in every age group, yet their cognitive effects went unstudied until Patrick Fissler and colleagues evaluated 100 adults aged 50 and older. The team found puzzling to be a cognitively ______ activity: skill at an unfamiliar 40-piece puzzle correlated with every one of the eight visuospatial abilities measured, from perception and mental rotation to reasoning and episodic memory, and lifelong puzzlers scored higher on those abilities taken together.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "strenuous",
+        "specialized",
+        "multifaceted",
+        "cumulative"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Multifaceted means having many different aspects. The clause after the colon lists what puzzling skill correlated with: “every one of the eight visuospatial abilities measured, from perception and mental rotation to reasoning and episodic memory.” An activity tied to so many distinct abilities is cognitively multifaceted.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Strenuous means demanding great effort. The list shows breadth, how many different abilities are involved, not how hard the activity is; the text says nothing about effort."
+        },
+        "B": {
+          "recipe": "reversal or antonym of the key (ANT)",
+          "why_wrong": "Specialized means confined to one particular area. The examples show the opposite: skill at puzzling went with eight different abilities, not one."
+        },
+        "D": {
+          "recipe": "half the clue (HALF)",
+          "why_wrong": "Cumulative means building up over time. The remark that lifelong puzzlers scored higher may suggest accumulation, but the clause after the colon, which pins the blank, is about the range of abilities a single puzzle draws on, not about change over time."
+        }
+      },
+      "models": [
+        "3.18",
+        "9ff88d6b",
+        "a06c434d",
+        "dd19befa"
+      ],
+      "word_count": 73,
+      "sources": [
+        {
+          "what": "Fissler, Küster, Laptinskaya, Loy, von Arnim, Kolassa 2018, Jigsaw Puzzling Taps Multiple Cognitive Abilities and Is a Potential Protective Factor for Cognitive Aging, Frontiers in Aging Neuroscience 10:299, doi 10.3389/fnagi.2018.00299 (abstract and author names via Europe PMC): cognitive effects of jigsaw puzzles not studied before despite frequent use in all age cohorts; 100 cognitively healthy adults aged 50 or more; eight visuospatial abilities (perception, constructional praxis, mental rotation, speed, flexibility, working memory, reasoning, episodic memory); skill at an untrained 40-piece puzzle associated with all eight and with global visuospatial cognition (r = 0.80); lifetime puzzle experience associated with global visuospatial cognition; the 30-day intervention improved puzzle skill but not global cognition.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30327598/"
+        }
+      ],
+      "notes": "Subject: social science (cognitive psychology, aging). Key letter C. Band 7. Raw freq.txt ranks: strenuous 8,823; specialized 34,794; multifaceted 63,726; cumulative 22,027 (three of four past 10,000, two past 20,000; key past 20,000, so the combined gate passes; band-5 guard not triggered). B4 band-7 build as dd19befa (elasticity) and a06c434d (disparate): the key is the abstract category that a colon list instantiates, and the distractors are other abstract categories the examples half fit (cumulative from the lifelong-puzzler remark, strenuous from the idea of mental work). The passage does not claim that puzzling improves cognition, since the 30-day trial did not. No option is the plain antonym of the key. Idea check: jigsaw hits are a Stasi-file reconstruction item, a sculptor who glues beams, and a parchment item, none on puzzling as cognition; fissler 0 hits. Review: trimmed the ability list to bring the passage to the band-7 length (about 70 words).",
+      "band7_moves": [
+        "Key is the abstract category a colon list instantiates (counterfactual, disparate, elasticity).",
+        "Distractors are rival abstract categories that the examples half fit (cumulative, strenuous), with one plain reversal (specialized)."
+      ],
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "trimmed the ability list so the passage runs 70 words (band-7 recipe); explanation quote updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "B4 build as dd19befa and a06c434d: the key is the abstract category the colon list instantiates; cumulative and strenuous are rival categories the examples half fit; key past rank 60,000 with two more options past 20,000."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "words_in_context.B5.medium.w15b3_07",
+      "template": "B5",
+      "subtype": "Blank completion: adjective, negated frame (by no means)",
+      "tier": "medium",
+      "passage": "Lantern bugs are among the largest jumping hemipterans, as much as 600 times heavier than diminutive relatives that leap by catapult-like mechanisms, which accumulate elastic energy before release. Analyzing high-speed video of two species from India and Malaysia, a team of biologists determined that the bugs are by no means ______ jumpers: the most powerful leaps attained a take-off velocity of 4.65 meters per second, exceeding a grasshopper’s, and demanded a power output far surpassing the capacity of muscle contraction alone.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "erratic",
+        "sluggish",
+        "formidable",
+        "timid"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Sluggish means slow and lacking energy. The text sets up the expectation that such heavy insects might jump poorly and then denies it: “by no means ______ jumpers” is followed by leaps that “attained a take-off velocity of 4.65 meters per second, exceeding a grasshopper’s.” Insects that fast are by no means sluggish.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Erratic means irregular or unpredictable. The text describes the speed and power of the jumps, not their consistency, so nothing supports saying the bugs are or are not erratic."
+        },
+        "C": {
+          "recipe": "reversal: negation flip (ANT)",
+          "why_wrong": "Formidable means impressively powerful. The clause after the colon shows the jumps are formidable, so saying the bugs are “by no means formidable jumpers” contradicts the text."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Timid means fearful or hesitant. The text says nothing about the bugs’ willingness to jump, only about how fast and powerfully they do."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.10",
+        "2.11",
+        "2.13",
+        "2.14",
+        "2.21"
+      ],
+      "word_count": 81,
+      "sources": [
+        {
+          "what": "Burrows, Ghosh, Sutton, Yeshwanth, Rogers, Sane 2021, Jumping in lantern bugs (Hemiptera, Fulgoridae), Journal of Experimental Biology 224(22), doi 10.1242/jeb.243361 (abstract via Europe PMC; Europe PMC and Crossref give the first author only as M. Burrows, so the passage names no researcher): lantern bugs up to 44 mm and 0.7 g, up to 600 times heavier than smaller hemipterans that jump with catapult mechanisms storing energy; two species from India and Malaysia filmed at high speed; take-off velocity 4.65 m/s in the best jumps by female Kalidasa lanata; required muscle power output 40 times the contractile limit of muscle, so a power amplification mechanism with energy storage is needed; comparable or higher take-off velocities than smaller relatives, outperforming grasshoppers.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34755862/"
+        }
+      ],
+      "notes": "Subject: natural science (insect biomechanics). Key letter B. Raw freq.txt ranks: erratic 16,787; sluggish 11,947; formidable 5,524; timid 3,937. Negated frame stated plainly (by no means), as 3.13 and 2.11; formidable is the negation-flip trap. No option is the plain antonym of the key (that would be energetic or lively). Idea check: lantern bug 0 hits, fulgorid 0; the lantern hits are lanternfish, lanternflies and paper lanterns; burrows m hits are Ediacaran burrows.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B6.medium.w15b3_08",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options (adjective + preposition)",
+      "tier": "medium",
+      "passage": "The transparent glass catfish possesses an organ dedicated to sensing magnetic fields, but its behavioral response to them had not been examined. Tracking the fish with automated software in a multi-armed maze, Ryan Hunt and colleagues found them plainly ______ magnetic fields: the fish consistently swam away from fields exceeding 20 microtesla and altered course when the field’s direction or location was changed.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "oblivious to",
+        "habituated to",
+        "reliant on",
+        "averse to"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Averse to means having a strong dislike of or opposition to. The clause after the colon shows the fish’s response: they “consistently swam away from fields exceeding 20 microtesla and altered course when the field’s direction or location was changed.” Fish that steer away from a field whenever it appears are averse to it.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal or antonym of the key (ANT)",
+          "why_wrong": "Oblivious to means unaware of. Fish that swim away from a field and adjust when it moves are clearly aware of it."
+        },
+        "B": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Habituated to means having stopped responding after repeated exposure. The fish kept responding: they “consistently swam away” and altered course when the field moved, which is the opposite of a response fading."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Reliant on means dependent on. The text shows the fish avoiding the fields, not using them for anything, so nothing supports dependence."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.7",
+        "2.15",
+        "2.18",
+        "2.20",
+        "2.28"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Hunt, Ashbaugh, Reimers, Udpa, Saldana De Jimenez, Moore, Gilad, Pelled 2021, Swimming direction of the glass catfish is responsive to magnetic stimulation, PLoS ONE 16(3): e0248141, doi 10.1371/journal.pone.0248141 (abstract and author names via Europe PMC): the transparent glass catfish contains an ampullary organ dedicated to sensing magnetic fields; behavior in static magnetic fields quantified with animal tracking software and artificial intelligence; in a radial arm maze the fish consistently swim away from magnetic fields over 20 microtesla and show adaptability to changing magnetic field direction and location.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33667278/"
+        }
+      ],
+      "notes": "Subject: natural science (sensory biology). Key letter D. Raw freq.txt ranks: oblivious 9,178; habituated 34,150; reliant 19,248; averse 13,878. Restatement after a colon; habituated to is the near miss (the fish adapt to a moved field but never stop responding). No option is the plain antonym of the key (that would be drawn to or attracted to). Idea check: glass catfish 0 hits, kryptopterus 0, hunt (as a surname with this study) 0; magnetic sense in fish appears in no live or pending Words in Context item.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B1.medium.w15b3_09",
+      "template": "B1",
+      "subtype": "Blank completion: adjective, restatement clue after a colon",
+      "tier": "medium",
+      "passage": "On a glacier in Uganda’s Rwenzori Mountains, Jun Uetake and colleagues discovered aggregations of the moss Ceratodon purpureus, a cosmopolitan species occurring from the tropics to the polar regions. The moss’s presence on the ice initially seemed ______: in laboratory cultures the species grew optimally at 20 to 30 degrees Celsius, far above the temperature of a glacier surface. The aggregations, however, warmed to roughly 10 degrees by day, which may permit the moss to persist there.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "incongruous",
+        "precarious",
+        "ephemeral",
+        "fortuitous"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Incongruous means out of keeping with its surroundings. The clause after the colon explains the mismatch: the moss “grew optimally at 20 to 30 degrees Celsius, far above the temperature of a glacier surface,” yet it was living on ice. A warmth-loving moss on a glacier is an incongruous presence.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Precarious means at risk of collapse. The clause after the colon is about a mismatch between the moss’s preferred warmth and the cold of the ice, not about the moss being in danger, and the last sentence suggests it persists."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Ephemeral means lasting only a short time. The text says nothing about how long the aggregations last and ends by suggesting how the moss persists."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Fortuitous means happening by chance. The clause after the colon is about the moss’s temperature preference, not about how it arrived on the ice, so nothing supports calling its presence accidental."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.9",
+        "2.16",
+        "2.23",
+        "2.27"
+      ],
+      "word_count": 77,
+      "sources": [
+        {
+          "what": "Uetake, Tanaka, Hara, Tanabe, Samyn, Motoyama, Imura, Kohshima 2014, Novel biogenic aggregation of moss gemmae on a disappearing African glacier, PLoS ONE 9(11): e112510, doi 10.1371/journal.pone.0112510 (abstract and author names via Europe PMC): biogenic aggregation at the terminus of a glacier in the Rwenzori Mountains, Uganda, formed by moss gemmae and protonema; identified as Ceratodon purpureus, a cosmopolitan species widespread from tropical to polar regions; optimal growing temperature of the isolate 20 to 30 C, so the cold glacier surface might seem unsuitable; the cluster reached about 10 C in daytime, suggesting diurnal warming contributes to the moss’s ability to inhabit the glacier surface.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25401789/"
+        }
+      ],
+      "notes": "Subject: natural science (glacier ecology, botany). Key letter A. Raw freq.txt ranks: incongruous 10,703; precarious 13,764; ephemeral 21,660; fortuitous 29,566. Restatement after a colon with one step: the student must see the temperature mismatch as the point of the colon clause. precarious is the near miss; the passage avoids calling the glacier shrinking so that risk is not supported. No option is the plain antonym of the key. Idea check: rwenzori hits are a mountain-heights lookup table; the Ceratodon claim in claims.txt (sperm-dispersing microarthropods) was withdrawn and is a different premise; glacier moss 0 hits, uetake 0.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B2.medium.w15b3_10",
+      "template": "B2",
+      "subtype": "Blank completion: verb, cause clue (because)",
+      "tier": "medium",
+      "passage": "From the mid-fourteenth century the French monarchy monopolized salt and taxed it through the gabelle. Because every household required salt for cooking and preserving provisions, because the government compelled every person older than eight to purchase a prescribed quantity annually, and because the price fluctuated enormously between regions, the gabelle was widely ______; the revolutionary National Assembly abolished it in 1790.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "circumvented",
+        "emulated",
+        "reviled",
+        "codified"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Reviled means hated and spoken of with contempt. The three “because” clauses give reasons for resentment: the tax touched every household, every person older than eight had to buy salt, and the price “fluctuated enormously between regions.” A tax that burdened everyone and did so unequally would be widely reviled, which also fits its abolition in 1790.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Circumvented means gotten around. The reasons given explain why people would hate the tax, not how they avoided it, and the text says nothing about evasion."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Emulated means imitated. The text never suggests other states copied the gabelle; the reasons given and the repeal point to hostility, not admiration."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Codified means written into a systematic code of law. The causes listed have nothing to do with how the tax was recorded, and abolition is the opposite of entrenching a law."
+        }
+      },
+      "models": [
+        "2.17",
+        "2.22",
+        "2.24",
+        "2.25"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Wikipedia, Gabelle: state monopoly of the salt trade and salt tax established in the mid-14th century; affected all French citizens (cooking, preserving food, cheese, livestock) and produced extreme regional disparities in salt prices; one of the most hated and unequal forms of revenue generation; everyone over the age of eight forced to buy a minimum amount of salt each year; repealed in 1790 by the National Assembly during the French Revolution (reinstated by Napoleon in 1806 and finally abolished after 1945).",
+          "url": "https://en.wikipedia.org/wiki/Gabelle"
+        }
+      ],
+      "notes": "Subject: history (French fiscal history). Key letter C. Raw freq.txt ranks: circumvented 31,153; emulated 26,669; reviled 27,536; codified 70,378 (one band). Cause clue in three because-clauses, as 2.24 and 2.25; circumvented is the near miss (hostility, not evasion). The passage says only that the crown taxed salt from the mid-fourteenth century and that the Assembly repealed the tax in 1790, both on the page. No option is the plain antonym of the key. Idea check: gabelle 0 hits, salt tax 0 hits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.M1.medium.w15b3_11",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined noun in a secondary sense",
+      "tier": "medium",
+      "passage": "The following text is adapted from Benjamin Disraeli’s 1845 novel Sybil. Sir Vavasour, a baronet, is discussing the political situation with Egremont, a young man recently elected to Parliament.\n\n“All that we want now is a strong government, that will put all things to rights. If the poor king had lived—”\n\n“He would have sent these men to the right-abouts;” said Egremont, a young politician, proud of his secret <u>intelligence</u>.\n\n“Ah! the poor king!” said Sir Vavasour, shaking his head.\n\n“He was entirely with us,” said Egremont.",
+      "stem": "As used in the text, what does the word “intelligence” most nearly mean?",
+      "options": [
+        "Cleverness",
+        "Information",
+        "Insight",
+        "Reputation"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Information means knowledge communicated about facts. Egremont confidently states what the late king would have done and adds that “He was entirely with us,” and the text calls him “proud of his secret intelligence.” What he is proud of is private knowledge about the king’s views, so “intelligence” here means information.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Cleverness is the most common meaning of “intelligence,” but the word is modified by “secret,” and what Egremont reveals is a fact about the king, not a display of mental ability."
+        },
+        "C": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Insight means deep understanding. Egremont is not interpreting anything; he is reporting what he knows the king thought, and the word “secret” points to something told to him, not understood by him."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Reputation means how one is regarded by others. Nothing in the text concerns Egremont’s standing, and a reputation cannot be “secret” in the way his knowledge of the king is."
+        }
+      },
+      "models": [
+        "2.3",
+        "2.19"
+      ],
+      "word_count": 87,
+      "sources": [
+        {
+          "what": "Project Gutenberg, Sybil, or The Two Nations by Benjamin Disraeli (1845), eBook 3760, Book I, chapter V; text copied from the Gutenberg edition, the excerpt opening partway through the baronet’s speech with an opening quotation mark supplied (hence “adapted from”); Sir Vavasour Firebrace congratulates Charles Egremont on his election and they discuss the new ministry and the late king.",
+          "url": "https://www.gutenberg.org/cache/epub/3760/pg3760.txt"
+        }
+      ],
+      "notes": "Subject: literature (English political novel, 1845). Key letter B. Raw freq.txt ranks: target intelligence 2,450; Cleverness 8,852; Information 1,387; Insight 8,292; Reputation 2,526 (meaning items key a plainer word, as 2.3 Characteristic and 2.19 Acquired). Two distractors are other senses of the target, one is unsupported. Disraeli appears in no official item of any skill and no live or pending item (disraeli 0 hits; the sybil hits are Sybil Ludington, a different subject). Excerpt 62 words plus the source and context lines.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w15b3_12",
+      "template": "B1",
+      "subtype": "Blank completion: adjective, restatement clue after a colon",
+      "tier": "easy",
+      "passage": "Bargello, a type of needlepoint named for a set of chairs in Florence’s Bargello palace, consists of upright stitches laid in mathematical patterns, traditionally in wool on canvas. Embroidery worked this way is remarkably ______: it withstands enough wear to serve on cushions, upholstery, and even carpets, though not for clothing.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "ornate",
+        "portable",
+        "costly",
+        "sturdy"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Sturdy means strong enough to withstand wear. The clause after the colon explains what is remarkable about the embroidery: “it withstands enough wear to serve on cushions, upholstery, and even carpets.” Fabric that stands up to such use is sturdy.",
+      "distractors": {
+        "A": {
+          "recipe": "topic echo (ASSOC)",
+          "why_wrong": "Ornate means elaborately decorated. Embroidery may well be ornate, but the clause after the colon is about how well the fabric withstands wear, not about its decoration."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Portable means easily carried. Nothing in the text concerns moving the embroidery; carpets and upholstery are, if anything, things that stay in place."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Costly means expensive. The text says nothing about price, and withstanding wear on carpets does not show that the work is expensive."
+        }
+      },
+      "models": [
+        "1.6",
+        "1.9",
+        "1.10",
+        "1.11",
+        "1.13",
+        "1.15",
+        "1.21",
+        "1.23",
+        "1.26",
+        "1.27",
+        "1.33",
+        "1.39",
+        "1.42",
+        "1.50",
+        "1.51",
+        "1.53"
+      ],
+      "word_count": 51,
+      "sources": [
+        {
+          "what": "Wikipedia, Bargello (needlework): a type of needlepoint embroidery of upright flat stitches laid in a mathematical pattern; named after a series of chairs in the Bargello palace in Florence; traditionally stitched in wool on canvas; remarkably durable, well suited for pillows, upholstery and even carpets, but not for clothing.",
+          "url": "https://en.wikipedia.org/wiki/Bargello_(needlework)"
+        }
+      ],
+      "notes": "Subject: humanities and arts (textile craft). Key letter D. Raw freq.txt ranks: ornate 21,070; portable 20,596; costly 1,508; sturdy 6,198. Near-verbatim clue in the next clause, as 1.11 and 1.23. No option is the plain antonym of the key (that would be fragile or flimsy). Idea check: bargello 0 hits, needlepoint 0 hits; the needlework hits are a poem and two other crafts. Review: “too stiff for clothing” replaced by “not for clothing” (the page gives no reason).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "“too stiff for clothing” changed to “not for clothing”; the Wikipedia page gives no reason"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w15b3_13",
+      "template": "B1",
+      "subtype": "Blank completion: verb, restatement clue after a colon",
+      "tier": "easy",
+      "passage": "Nalbinding, a technique for producing fabric by looping a short length of yarn through earlier loops with a single needle, ______ both knitting and crochet: the oldest surviving fragment, recovered from a cave in the Judean Desert, dates to approximately 6500 BCE, and needle-bound socks were worn in Egypt by the fourth century CE.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "predates",
+        "resembles",
+        "replaced",
+        "complements"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Predates means comes before in time. The clause after the colon gives dates that establish the technique’s age: a fragment “dates to approximately 6500 BCE,” and socks made this way were worn in Egypt “by the fourth century CE.” Those dates show that nalbinding existed before knitting and crochet, so it predates them.",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Resembles means looks like. The clause after the colon is about dates, not appearance, so it gives no grounds for comparing how the fabrics look."
+        },
+        "C": {
+          "recipe": "reversal or antonym of the key (ANT)",
+          "why_wrong": "Replaced means took the place of. A technique with a fragment from 6500 BCE came before knitting and crochet; it could not have replaced techniques that did not yet exist."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Complements means goes well with or completes. Nothing in the text concerns the techniques being used together; the dates speak to age alone."
+        }
+      },
+      "models": [
+        "1.6",
+        "1.9",
+        "1.10",
+        "1.11",
+        "1.13",
+        "1.15",
+        "1.21",
+        "1.23",
+        "1.26",
+        "1.27",
+        "1.33",
+        "1.39",
+        "1.42",
+        "1.50",
+        "1.51",
+        "1.53"
+      ],
+      "word_count": 54,
+      "sources": [
+        {
+          "what": "Wikipedia, Nålebinding: fabric creation technique predating both knitting and crochet, passing the full length of the working thread through each loop; oldest known textile fragment c. 6500 BCE from Nahal Hemar Cave in the Judean Desert; Coptic sandal socks of 4th-century Egypt among the oldest single-needle knitted clothing; needles historically of wood, antler or bone.",
+          "url": "https://en.wikipedia.org/wiki/N%C3%A5lebinding"
+        }
+      ],
+      "notes": "Subject: humanities and arts (textile history). Key letter A. Raw freq.txt ranks: predates not in freq.txt (a modern word); resembles 11,654; replaced 5,119; complements 19,388. Restatement by dates in the next clause, as 1.6 and 1.23. No option is the plain antonym of the key. Idea check: nalbinding, nålbinding, needle binding 0 hits.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w15b3_14",
+      "template": "B1",
+      "subtype": "Blank completion: noun, restatement clue after a colon",
+      "tier": "easy",
+      "passage": "A bookplate, or ex libris, is a printed label pasted inside a book’s front cover to record ______: it carries the name of the person to whom the book belongs, typically following a phrase such as “from the library of,” and frequently a coat of arms, a motto, or an artist’s commissioned design. The earliest printed examples come from fifteenth-century Germany.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "approval",
+        "ownership",
+        "authorship",
+        "completion"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Ownership means the state of possessing something. The clause after the colon says what the label carries: “the name of the person to whom the book belongs, typically following a phrase such as ‘from the library of.’” A label naming the person the book belongs to records ownership.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Approval means a favorable judgment. The label names the person the book belongs to; it says nothing about whether that person approved of the book."
+        },
+        "C": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Authorship means having written the book. The name on the plate belongs to the person who possesses the book, not the writer, as “from the library of” shows."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Completion means finishing. Nothing in the text suggests the label marks that a book has been read or finished."
+        }
+      },
+      "models": [
+        "1.6",
+        "1.9",
+        "1.10",
+        "1.11",
+        "1.13",
+        "1.15",
+        "1.21",
+        "1.23",
+        "1.26",
+        "1.27",
+        "1.33",
+        "1.39",
+        "1.42",
+        "1.50",
+        "1.51",
+        "1.53"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Wikipedia, Bookplate: an ex libris or bookplate is a printed or decorative label pasted into a book, often on the front endpaper, to indicate ownership; often bears a coat of arms, crest, motto or a design commissioned from an artist; the owner’s name usually follows an inscription such as “from the library of” or “ex libris”; the earliest known printed bookplates are German, from the 15th century.",
+          "url": "https://en.wikipedia.org/wiki/Bookplate"
+        }
+      ],
+      "notes": "Subject: humanities and arts (book history, graphic design). Key letter B. Raw freq.txt ranks: approval 4,059; ownership 13,858; authorship 17,663; completion 12,140. Restatement after a colon, as 1.10 and 1.21; authorship is the near miss. No option is the plain antonym of the key. Idea check: bookplate 0 hits, ex libris 0 hits.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.M1.easy.w15b3_15",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined verb in a concrete sense",
+      "tier": "easy",
+      "passage": "The following text is from Jack London’s 1909 novel Martin Eden. Martin, a young sailor, has just left the home of a wealthy family where he has been a guest for the first time.\n\nAs Martin Eden went down the steps, his hand dropped into his coat pocket. It came out with a brown rice paper and a pinch of Mexican tobacco, which were deftly rolled together into a cigarette. He <u>drew</u> the first whiff of smoke deep into his lungs and expelled it in a long and lingering exhalation. “By God!” he said aloud, in a voice of awe and wonder.",
+      "stem": "As used in the text, what does the word “drew” most nearly mean?",
+      "options": [
+        "Sketched",
+        "Attracted",
+        "Inhaled",
+        "Withdrew"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Inhaled means breathed in. The underlined word describes what Martin does with “the first whiff of smoke”: he takes it “deep into his lungs and expelled it in a long and lingering exhalation.” Taking smoke into the lungs is inhaling it.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Sketched means made a drawing. “Drew” can mean this, but smoke is not drawn in that sense, and the smoke goes “deep into his lungs.”"
+        },
+        "B": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Attracted means pulled toward oneself by appeal. “Drew” can mean this of people or attention, but Martin is not attracting the smoke; he is breathing it in."
+        },
+        "D": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Withdrew means took out or pulled back. “Drew” can mean this of a hand or an object, but the smoke is taken into Martin’s lungs, not removed from somewhere."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.4",
+        "1.8",
+        "1.14",
+        "1.19",
+        "1.32",
+        "1.36",
+        "1.38",
+        "1.40",
+        "1.41",
+        "1.45",
+        "1.54",
+        "1.55",
+        "1.56"
+      ],
+      "word_count": 102,
+      "sources": [
+        {
+          "what": "Project Gutenberg, Martin Eden by Jack London (1909), eBook 1056, chapter III; text copied exactly from the Gutenberg edition; Martin has just dined for the first time at the Morse family’s home in Oakland.",
+          "url": "https://www.gutenberg.org/cache/epub/1056/pg1056.txt"
+        }
+      ],
+      "notes": "Subject: literature (American novel, 1909). Key letter C. Raw freq.txt ranks: target drew 444; Sketched 4,157; Attracted 2,958; Inhaled 21,921; Withdrew 3,616. All three distractors are other senses of the target, as 1.19 (drew: Pulled, with Drained, Inspired, Sketched). This item uses the same target as 1.19 but in a different sense (breathing in rather than pulling a shade), and Pulled is left out so that the physical sense is not offered twice. Martin Eden appears in no official item of any skill and no live or pending item (martin eden 0 hits; the Jack London items use The Call of the Wild and The Apostate). Excerpt 73 words plus the source and context lines.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.M1.easy.w15b3_16",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined adjective in a figurative sense",
+      "tier": "easy",
+      "passage": "The following text is from Rafael Sabatini’s 1921 novel Scaramouche. During the French Revolution, the Countess de Plougastel and her young companion have been stopped at a Paris gate and, with the help of a sympathetic young man named Rougane, must apply to a local committee for a permit to leave the city.\n\nRougane set himself to pacify and reassure them. The section would put the matter in order. They would most certainly be accorded a permit. What possible reason could there be for refusing them? A mere formality, after all!\n\nHis assurance uplifted them merely to prepare them for a still more profound dejection when presently they met with a <u>flat</u> refusal from the president of the section who received the Countess.",
+      "stem": "As used in the text, what does the word “flat” most nearly mean?",
+      "options": [
+        "Level",
+        "Dull",
+        "Smooth",
+        "Outright"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Outright means complete and unqualified. Rougane has promised the women that the permit is “a mere formality,” and the text says that instead they “met with a flat refusal,” one that produces “a still more profound dejection.” A refusal that is absolute and leaves no room for hope is an outright refusal.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Level means even or horizontal. “Flat” has this meaning for surfaces, but a refusal has no shape."
+        },
+        "B": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Dull means lacking interest or energy. A flat performance can be dull, but the refusal here is not weak; it is decisive enough to cause “profound dejection.”"
+        },
+        "C": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Smooth means free of roughness. “Flat” can describe a smooth surface, but a refusal cannot be smooth, and nothing in the text suggests the president was gentle."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.4",
+        "1.8",
+        "1.14",
+        "1.19",
+        "1.32",
+        "1.36",
+        "1.38",
+        "1.40",
+        "1.41",
+        "1.45",
+        "1.54",
+        "1.55",
+        "1.56"
+      ],
+      "word_count": 123,
+      "sources": [
+        {
+          "what": "Project Gutenberg, Scaramouche: A Romance of the French Revolution by Rafael Sabatini (1921), eBook 1947, Book III, chapter XIV; text copied exactly from the Gutenberg edition; the Countess de Plougastel and Aline de Kercadiou, trying to leave Paris in August 1792, are turned back at the barrier for lack of a permit, and Rougane, the son of the mayor of Meudon, accompanies them to the Bondy section.",
+          "url": "https://www.gutenberg.org/cache/epub/1947/pg1947.txt"
+        }
+      ],
+      "notes": "Subject: literature (historical novel, 1921). Key letter D. Raw freq.txt ranks: target flat 1,876; Level 1,763; Dull 1,090; Smooth 1,893; Outright 8,799. All three distractors are other senses of the target, as 1.19 and 1.32. Scaramouche appears in no official item of any skill and no live or pending item (scaramouche 0 hits; the sabatini hits are a criterion item and a CID item on other works). Review: removed a why_wrong clause that cited the president’s brusqueness, which is in the sentence after the excerpt and invisible to students. Excerpt 71 words plus the source and context lines.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "why_wrong C no longer cites the president’s brusqueness, which is in the sentence after the excerpt"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "words_in_context.M1.easy.w15b3_17",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined verb in a less common sense",
+      "tier": "easy",
+      "passage": "The following text is from P. G. Wodehouse’s 1915 novel Something New. Ashe Marson, newly arrived at Blandings Castle in the role of a valet, is being told by the butler, Mr. Beach, about Mr. Beach’s many ailments.\n\nMr. Beach nodded.\n\n“You are right, Mr. Marson. Few persons realize the responsibilities of a man in my position. Sometimes, I can assure you, it preys on my mind, and I suffer from nervous headaches.”\n\nAshe began to feel like a man trying to put out a fire which, as fast as he <u>checks</u> it at one point, breaks out at another.",
+      "stem": "As used in the text, what does the word “checks” most nearly mean?",
+      "options": [
+        "Stops",
+        "Inspects",
+        "Verifies",
+        "Marks"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Stops means brings to a halt. The comparison is to “a man trying to put out a fire which, as fast as he checks it at one point, breaks out at another”: each time he halts the fire in one place, it starts again elsewhere. Halting the fire is stopping it, just as Ashe keeps stopping one complaint only to hear another.",
+      "distractors": {
+        "B": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Inspects means examines. “Checks” often means this, but a man putting out a fire is not examining it, and examining the fire would not keep it from breaking out elsewhere."
+        },
+        "C": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Verifies means confirms that something is true. “Checks” has this meaning for facts, but a fire is not confirmed; it is fought."
+        },
+        "D": {
+          "recipe": "another sense of the target word (SENSE)",
+          "why_wrong": "Marks means makes a sign or tick on something. “Checks” can mean this on a list, but it makes no sense of fighting a fire."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.4",
+        "1.8",
+        "1.14",
+        "1.19",
+        "1.32",
+        "1.36",
+        "1.38",
+        "1.40",
+        "1.41",
+        "1.45",
+        "1.54",
+        "1.55",
+        "1.56"
+      ],
+      "word_count": 100,
+      "sources": [
+        {
+          "what": "Project Gutenberg, Something New by P. G. Wodehouse (1915), eBook 2042, chapter VI; text copied exactly from the Gutenberg edition with straight quotation marks made curly; Ashe, who has come to Blandings as Mr. Peters’s valet, has just tried to steer the butler away from the subject of his feet.",
+          "url": "https://www.gutenberg.org/cache/epub/2042/pg2042.txt"
+        }
+      ],
+      "notes": "Subject: literature (English comic novel, 1915). Key letter A. Raw freq.txt ranks: target checks 3,110; Stops 788; Inspects 11,868; Verifies 16,324; Marks 1,342. All three distractors are other senses of the target, as 1.19; the key is the plainer word, as in easy meaning items. Something New appears in no official item of any skill and no live or pending item (the wodehouse hit is a Psmith in the City excerpt in Text Structure). Excerpt 60 words plus the source and context lines.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B6.easy.w15b3_18",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options (adjective + preposition)",
+      "tier": "easy",
+      "passage": "A cyclorama is a panoramic painting mounted around the interior of a cylindrical building, with spectators on a platform at its center. The first opened in Edinburgh in 1787, and by the late nineteenth century cycloramas depicting famous battles traveled between cities. The format was intended to make viewers feel ______ the scene: surrounded by the image on every side, they were to feel that they stood in the very place depicted.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "curious about",
+        "immersed in",
+        "responsible for",
+        "familiar with"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Immersed in means deeply involved in or surrounded by. The clause after the colon describes the intended effect: “surrounded by the image on every side, they were to feel that they stood in the very place depicted.” Viewers who feel they are inside the scene are immersed in it.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Curious about means wanting to know more about. The text describes a feeling of being inside the scene, not a desire to learn about it."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Responsible for means accountable for. Nothing in the text suggests viewers were to feel they had caused or must answer for the scene."
+        },
+        "D": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Familiar with means knowing well. The clause after the colon is about standing inside the scene, which is a different thing from knowing it well; a viewer could be surrounded by an unfamiliar battlefield."
+        }
+      },
+      "models": [
+        "1.2",
+        "1.3",
+        "1.17",
+        "1.20",
+        "1.29",
+        "1.43",
+        "1.49",
+        "1.52"
+      ],
+      "word_count": 72,
+      "sources": [
+        {
+          "what": "Wikipedia, Cyclorama: a panoramic image on the inside of a cylindrical platform designed to give viewers standing in the middle a 360-degree view, meant to make them feel as if standing in the midst of the place depicted; Robert Barker opened the first cyclorama building in Edinburgh in 1787; very popular in the late 19th century, with the most popular traveling from city to city; circular buildings constructed in almost every major US and European city; battles of Vicksburg, Chattanooga, Little Bighorn and Gettysburg depicted.",
+          "url": "https://en.wikipedia.org/wiki/Cyclorama"
+        }
+      ],
+      "notes": "Subject: humanities and arts (nineteenth-century popular art). Key letter B. Raw freq.txt ranks: curious 985; immersed 18,188; responsible 3,178; familiar 1,215. Restatement after a colon, as 1.43 (distant from). No option is the plain antonym of the key (that would be detached from or removed from). Idea check: cyclorama 0 hits; the panorama idea (a painting that surrounds the viewer) appears in no live or pending item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B6.easy.w15b3_19",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options (a/an + noun + preposition)",
+      "tier": "easy",
+      "passage": "In seventeenth- and eighteenth-century Europe, itinerant showmen carried wooden cabinets known as raree shows, in which a customer peered through a small aperture at pictures the showman changed by pulling strings. The showman’s recitation was ______ the pictures: it explained or dramatized whatever was happening inside the box.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "a substitute for",
+        "a critique of",
+        "an accompaniment to",
+        "an obstacle to"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "An accompaniment to means something that goes along with and supports something else. The clause after the colon says what the recitation did: “it explained or dramatized whatever was happening inside the box.” Speech that explains the pictures as they are viewed accompanies them.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal or antonym of the key (ANT)",
+          "why_wrong": "A substitute for means something used in place of. The customer looked at the pictures while the showman spoke, so the speech went with the pictures rather than replacing them."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "A critique of means a critical assessment of. The recitation “explained or dramatized” the pictures; nothing suggests it judged them."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "An obstacle to means something that blocks. Speech that explains what is in the box helps the viewer rather than getting in the way."
+        }
+      },
+      "models": [
+        "1.2",
+        "1.3",
+        "1.17",
+        "1.20",
+        "1.29",
+        "1.43",
+        "1.49",
+        "1.52"
+      ],
+      "word_count": 48,
+      "sources": [
+        {
+          "what": "Wikipedia, Raree show: a raree show, peep show or peep box is an exhibition of pictures or objects viewed through a small hole or magnifying glass; in 17th- and 18th-century Europe a popular form of entertainment provided by wandering showmen; wooden cabinets with viewing holes containing sets of pictures set into viewing position by pulling a corresponding string; the show was accompanied by spoken recitation that explained or dramatized what was happening inside.",
+          "url": "https://en.wikipedia.org/wiki/Raree_show"
+        }
+      ],
+      "notes": "Subject: humanities and arts (history of popular entertainment). Key letter C. Raw freq.txt ranks: substitute 9,221; critique 38,256; accompaniment 8,363; obstacle 8,054. Restatement after a colon, as 1.17 (indicator of) and 1.52 (reputation for). a substitute for is a reversal but not the plain antonym of the key. The passage takes only the showmen, the cabinets, the strings and the recitation from the page and leaves out the older history. Idea check: raree 0 hits, peepshow 0 hits; the magic lantern and zoetrope items are different devices.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B2.easy.w15b3_20",
+      "template": "B2",
+      "subtype": "Blank completion: adjective, cause clue (because)",
+      "tier": "easy",
+      "passage": "The first ballpoint pen patent went in 1888 to John J. Loud, an American seeking an instrument that could write on coarse surfaces like wood and rough wrapping paper, something fountain pens could not do. Loud intended his pen for marking packages, and its line proved too crude for correspondence. Because no commercial application was found for it, the design’s potential went ______, and the patent was eventually allowed to lapse.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "undisputed",
+        "unaltered",
+        "unrecorded",
+        "unfulfilled"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Unfulfilled means not realized or brought to completion. The sentence gives the cause, “no commercial application was found for it,” and the result, “the patent was eventually allowed to lapse.” A design that no one took up had potential that went unfulfilled.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Undisputed means not contested. The text says nothing about anyone challenging Loud’s design or his patent; the problem was that no one used it."
+        },
+        "B": {
+          "recipe": "reversal or antonym of the key (ANT)",
+          "why_wrong": "Unaltered means unchanged. The point of the sentence is that the pen’s potential came to nothing because no commercial application was found, which is the opposite of its remaining intact."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Unrecorded means not written down. The design was recorded in a patent, as the text says, so its potential was not unrecorded; it was simply never developed."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.16",
+        "1.31",
+        "1.35",
+        "1.44",
+        "1.47"
+      ],
+      "word_count": 71,
+      "sources": [
+        {
+          "what": "Wikipedia, Ballpoint pen (History, Origins): first ballpoint patent issued on 30 October 1888 to American inventor John J. Loud, who sought a writing instrument that could write on rough surfaces such as wood and coarse wrapping paper, which fountain pens could not; a small rotating steel ball held in a socket; intended for marking boxes and packaging, too coarse for letter-writing; with no commercial viability its potential went unexploited and the patent eventually lapsed.",
+          "url": "https://en.wikipedia.org/wiki/Ballpoint_pen"
+        }
+      ],
+      "notes": "Subject: history (history of technology). Key letter D. Raw freq.txt ranks: undisputed 23,699; unaltered 23,698; unrecorded 38,093; unfulfilled 26,811 (one band). Cause clue with because, as 1.31 and 1.35; unaltered is the reversal. No option is the plain antonym of the key. Idea check: ballpoint 0 hits, bíró 0 hits (the biro hits are the ant Ooceraea biroi); the passage stops at Loud and does not mention the later Bíró pens.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B4.easy.w15b3_21",
+      "template": "B4",
+      "subtype": "Blank completion: adjective, example-pinned clue after a colon",
+      "tier": "easy",
+      "passage": "Parquet, a wood flooring laid at Versailles from 1684 in place of marble, whose constant washing rotted the beams beneath, is a mosaic of small pieces of wood, often chosen for contrasting colors and grains. Its patterns are almost always ______: squares, triangles, and lozenges, most often arranged in a herringbone.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "angular",
+        "circular",
+        "irregular",
+        "textured"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Angular means having angles or sharp corners. The examples after the colon show the kind of pattern meant: “squares, triangles, and lozenges, most often arranged in a herringbone.” All of these are shapes made of straight lines and corners, so the patterns are angular.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal or antonym of the key (ANT)",
+          "why_wrong": "Circular means round. Squares, triangles, and lozenges have no curves, so they are not circular patterns."
+        },
+        "C": {
+          "recipe": "reversal or antonym of the key (ANT)",
+          "why_wrong": "Irregular means lacking a regular shape or arrangement. Squares, triangles, lozenges, and herringbone are all regular, repeating forms."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Textured means having a noticeable surface feel. The examples name shapes, not surface qualities, so nothing supports describing the patterns as textured."
+        }
+      },
+      "models": [
+        "1.7",
+        "1.18",
+        "1.22",
+        "1.25",
+        "1.34",
+        "1.46"
+      ],
+      "word_count": 51,
+      "sources": [
+        {
+          "what": "Wikipedia, Parquet: a geometric mosaic of wood pieces used for decorative effect in flooring; patterns often entirely geometrical and angular (squares, triangles, lozenges) but may contain curves; herringbone the most popular pattern; parquet de Versailles introduced in 1684 to replace marble flooring that required constant washing, which rotted the joists beneath; woods contrasting in color and grain.",
+          "url": "https://en.wikipedia.org/wiki/Parquetry"
+        }
+      ],
+      "notes": "Subject: humanities and arts (decorative arts, architecture). Key letter A. Raw freq.txt ranks: angular 16,677; circular 8,044; irregular 5,683; textured 13,826. Example-pinned clue after a colon, as 1.34 (distinct) and 1.7; two reversals (circular, irregular), as official items allow up to two. The page says patterns may contain curves, so the passage says “almost always.” No option is the plain antonym of the key (that would be curved or rounded). Idea check: parquetry 0 hits, parquet 0 hits among items (the marquetry items are a different craft, veneer pictures rather than floors).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B4.easy.w15b3_22",
+      "template": "B4",
+      "subtype": "Blank completion: adjective, example-pinned clue after a colon",
+      "tier": "easy",
+      "passage": "Mechanics’ institutes were founded in nineteenth-century Britain and its colonies to provide working men with instruction in technical subjects, frequently funded by local industrialists expecting to profit from more skilled employees. Many also maintained lending libraries. The buildings have since had ______ careers: some became parts of universities or adult education centers, while others were converted into theaters, cinemas, museums, or community halls.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "identical",
+        "divergent",
+        "temporary",
+        "controversial"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Divergent means going in different directions. The examples after the colon show what became of the buildings: “some became parts of universities or adult education centers, while others were converted into theaters, cinemas, museums, or community halls.” Buildings that ended up in such different uses have had divergent careers.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal or antonym of the key (ANT)",
+          "why_wrong": "Identical means exactly the same. The examples show the buildings going many different ways, not all the same way."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Temporary means lasting only a short time. The examples describe what the buildings became, and several of those uses continue; nothing suggests the careers were brief."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Controversial means causing disagreement. The text gives no sign that anyone disputed the buildings’ later uses."
+        }
+      },
+      "models": [
+        "1.7",
+        "1.18",
+        "1.22",
+        "1.25",
+        "1.34",
+        "1.46"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Wikipedia, Mechanics’ institute: educational establishments originally formed to provide adult education, particularly in technical subjects, to working men in Victorian-era Britain and its colonies; often funded by local industrialists on the grounds that they would benefit from more knowledgeable and skilled employees; many included lending libraries; buildings have evolved into parts of universities, adult education facilities, theatres, cinemas, museums, recreational facilities or community halls.",
+          "url": "https://en.wikipedia.org/wiki/Mechanics%27_institute"
+        }
+      ],
+      "notes": "Subject: history (social history of education). Key letter B. Raw freq.txt ranks: identical 10,292; divergent 13,246; temporary 4,540; controversial 33,131. Example-pinned clue after a colon, as 1.34 and 1.46; identical is the reversal. No option is the plain antonym of the key beyond that single reversal. Idea check: mechanics' institute 0 hits, mechanics institute 0 hits; the lyceum item (w15b2_18) is the American lecture movement, a different institution and country.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B5.easy.w15b3_23",
+      "template": "B5",
+      "subtype": "Blank completion: adjective, negated frame (not)",
+      "tier": "easy",
+      "passage": "Angela Attwood and colleagues had 159 adults drink lager or a nonalcoholic soft drink from a straight-sided or a curved glass. Participants took approximately 60 percent longer to finish the lager from the straight glass, apparently because they misjudged the midpoint of the curved glass. The effect was not ______, however: it appeared only with a full glass, not a half-full one, and not with the soft drink.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "lasting",
+        "evident",
+        "universal",
+        "harmful"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Universal means applying in every case. The clause after the colon limits the effect: “it appeared only with a full glass, not a half-full one, and not with the soft drink.” An effect that shows up in some conditions but not others is not universal.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Lasting means continuing for a long time. The clause after the colon is about which conditions produced the effect, not how long it lasted."
+        },
+        "B": {
+          "recipe": "reversal or antonym of the key (ANT)",
+          "why_wrong": "Evident means plainly seen. The researchers observed a 60 percent difference in drinking time, so saying the effect was not evident contradicts the text."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Harmful means causing damage. The text reports differences in drinking speed and says nothing about harm; the clause after the colon concerns when the effect appeared."
+        }
+      },
+      "models": [
+        "1.12",
+        "1.24",
+        "1.28",
+        "1.37",
+        "1.48"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "Attwood, Scott-Samuel, Stothart, Munafò 2012, Glass shape influences consumption rate for alcoholic beverages, PLoS ONE 7(8): e43007, doi 10.1371/journal.pone.0043007 (abstract and author names via Europe PMC): 159 social drinkers randomised to lager or a soft drink from a curved or straight-sided glass; participants were 60% slower to consume the alcoholic beverage from a straight glass than from a curved glass; effect observed only for a full glass, not a half-full glass, and not for the non-alcoholic beverage; participants misjudged the half-way point of the curved glass more, with a trend linking the error to drinking time.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22912776/"
+        }
+      ],
+      "notes": "Subject: social science (experimental psychology, public health). Key letter C. Raw freq.txt ranks: lasting 134; evident 1,719; universal 4,086; harmful 22,343. Negated frame stated plainly (not), as 1.24 and 1.28; evident is the negation-flip trap. The link between the midpoint error and drinking time is given as “apparently because,” matching the abstract’s trend. No option is the plain antonym of the key. Idea check: glass shape 0 hits; the attwood hits are a different Attwood (museum change blindness).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

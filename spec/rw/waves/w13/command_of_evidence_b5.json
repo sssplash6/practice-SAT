@@ -1,0 +1,1761 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w13b5",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q1_P67_criterion",
+        "name": "Data completion: passage criterion or presence/absence combined with the display"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: change over time"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w13b5_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim about motive (local scents added to stretch costly frankincense); the key supplies the missing premise that mixing should rise where buyers had less to spend, using the wealth contrast stated earlier; OPP ritual reason, TRAP no contrast, OFF pine tar from earlier use",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Between the 1100s and the 1300s, people in parts of western Europe were frequently buried with small ceramic pots perforated with holes and filled with charcoal. Analyzing residues preserved in such pots excavated in southern Belgium, Jan Baeten and colleagues identified frankincense, an imported resin that was expensive in medieval Europe, along with small amounts of juniper and perhaps pine tar, aromatic substances that were available locally. Most of the pots were recovered from burials inside churches, which probably belonged to clergy or nobles, but comparable pots have also been discovered in outdoor graves, some without coffins. The researchers suggest that the local substances were mixed in to make the costly frankincense go further.",
+      "stem": "Which finding about the pots, if true, would most directly support the researchers’ suggestion about the local substances?",
+      "options": [
+        "A manual of church ceremonies written in the region in the 1200s directed that juniper be burned along with frankincense at funerals because its smoke was thought to purify the dead.",
+        "Residues from pots in outdoor graves contained a larger proportion of juniper and other local substances, relative to frankincense, than residues from pots in church burials did.",
+        "Pots containing traces of juniper and pots containing frankincense alone were found at the same sites and were dated to the same centuries.",
+        "Some of the pots also held traces of pine tar that may have come from an earlier use of the pots for storing liquids rather than from anything burned in them."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers think the local substances were added to stretch an expensive resin. If saving money was the reason, people with less to spend should have diluted the frankincense more. The text says the pots inside churches “probably belonged to clergy or nobles,” while others come from outdoor graves, “some without coffins,” which points to poorer burials. So if the outdoor pots held a larger proportion of local substances, as Choice B says, the amount of mixing would follow what people could afford, which supports the suggestion.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: a rival reason for the mixing",
+          "why_wrong": "A rule calling for juniper because its smoke was thought to purify the dead gives a ritual reason for adding it, which would compete with the idea that it was added to save money rather than support it."
+        },
+        "C": {
+          "recipe": "TRAP: a finding that cannot decide the motive",
+          "why_wrong": "Finding mixed and unmixed incense at the same sites and in the same centuries says nothing about who used the cheaper mixture, so it is consistent with any reason for the mixing."
+        },
+        "D": {
+          "recipe": "OFF: the origin of one residue",
+          "why_wrong": "Whether some pine tar came from an earlier use of the pots concerns how one trace got there, not why juniper and other local scents were mixed with frankincense."
+        }
+      },
+      "models": [
+        "3.45",
+        "3.42",
+        "3.28"
+      ],
+      "word_count": 114,
+      "sources": [
+        {
+          "what": "Baeten, Deforce, Challe, De Vos, Degryse 2014, PLoS ONE 9(11): e113142, Holy smoke in medieval funerary rites: chemical fingerprints of frankincense in southern Belgian incense burners (abstract and PMC full text): perforated, charcoal-filled funerary pots of the 12th-14th centuries from Wallonian sites (Rebecq, Quaregnon, Liege, Namur, Huy); degraded frankincense identified; traces of juniper and possibly pine tar show that small amounts of locally available fragrances were mixed with frankincense, most likely to reduce its cost; frankincense was expensive; almost all pots came from burials within ecclesiastical buildings and thus belonged most likely to clergy members or noblemen, but perforated pots are also found in outdoor burials, sometimes in graves without a coffin; the paper proposes comparing the incense of indoor and outdoor burials; pine tar traces might relate to an earlier vessel use",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4229304/"
+        }
+      ],
+      "notes": "Band 7 moves (T1_single): the claim needs a missing premise (cost should matter most to those with least money); the fact the key depends on (indoor church burials of clergy or nobles versus outdoor graves without coffins) sits in an earlier sentence, not the claim sentence; the key paraphrases rather than echoes the claim. Distractors: one OPP (a ritual reason), one TRAP (mixed and pure incense at the same sites and dates, which cannot decide the motive), one OFF (pine tar from an earlier use, which the paper raises). The key is the comparison the paper itself proposes for future work, phrased as a hypothetical finding. Archaeology. Duplicate check (python scan over satbank/rw, waves w4 to w15, cb_api, claims, round1/round2): frankincense hits are a Socotra Boswellia germination table and an Incense Route FSS item; perforated, incense burner, funerary pot, juniper, Baeten: no item on medieval funerary incense pots.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "core claim confirmed on the fetched source page; no change"
+        ],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "missing premise (cost matters most to those with less money) drawn from the earlier church-burial vs outdoor-grave contrast; key paraphrases; OPP ritual, TRAP same sites and dates, one OFF; 114-word passage, 18-word stem naming the researchers"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w13b5_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports an explanation of high bone nitrogen values (local bedrock, not diet); the key supplies the premise that the baseline is high at the bottom of the local food chain; OPP diet rich in meat or fish, TRAP two within-population differences that cannot explain a population-wide level",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "During mating, a female seed beetle (Callosobruchus maculatus) often kicks at the male, apparently trying to dislodge him. This behavior seems counterproductive, because longer matings transfer larger ejaculates, which contain nutrients that benefit the female. In experiments by Emile van Lieshout, Kathryn McNamara, and Leigh Simmons, females whose matings were ended as soon as they began kicking produced fewer adult offspring than females whose matings continued. But the interrupted females were more receptive to subsequent mating attempts, and longer matings are known to reduce females’ willingness to mate again. The researchers suggest that kicking may reflect a preference: a female gives up part of one male’s ejaculate to keep open the chance of mating with other males.",
+      "stem": "Which finding, if true, would most directly support the researchers’ suggestion about why female seed beetles kick their mates?",
+      "options": [
+        "When females were prevented from kicking, their matings lasted longer and their reproductive tracts showed more damage from the males’ spiny genitalia.",
+        "Females kicked during nearly every mating that was observed, whether the male was large or small and whether or not the female had mated before.",
+        "Males with longer genital spines did not remain coupled with females for longer than males with shorter spines did.",
+        "Females began kicking sooner in matings that took place with other males close by than in matings that took place with no other males present."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers suggest that a female kicks to cut a mating short so that she stays willing to mate with other males. If kicking serves that purpose, it should depend on whether other males are actually available: the chance of mating again is worth more when other males are close by. Choice D reports exactly that link, with females kicking sooner when other males were present, so it most directly supports the suggestion. None of the other findings ties kicking to the opportunity to mate again.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: fits the rival account (kicking limits injury)",
+          "why_wrong": "This finding fits a different explanation, that kicking protects the female from injury by ending the mating; it says nothing about kicking keeping open the chance of mating with other males."
+        },
+        "B": {
+          "recipe": "TRAP: looks like a test but cannot decide the motive",
+          "why_wrong": "Kicking that occurs in almost every mating, whatever the male or the female’s history, is expected whatever its purpose, so it cannot show that kicking serves to preserve the chance of mating again."
+        },
+        "C": {
+          "recipe": "OFF: a male trait unrelated to the female’s motive",
+          "why_wrong": "Whether spine length affects how long males stay coupled concerns the males, not why females kick or whether kicking helps them mate again."
+        }
+      },
+      "models": [
+        "3.47",
+        "3.45",
+        "3.36"
+      ],
+      "word_count": 113,
+      "sources": [
+        {
+          "what": "van Lieshout, McNamara, Simmons 2014, PLoS ONE 9(4): e95747, Why do female Callosobruchus maculatus kick their mates? (abstract and Europe PMC full text): longer matings increase the size of nutritious ejaculates but reduce female future receptivity; females show copulatory kicking, apparently to dislodge mating males; matings terminated at the onset of kicking vs uninterrupted; fecundity similar, uninterrupted matings enhanced adult offspring numbers; interrupted females showed increased propensity to remate; authors argue kicking may indicate that females prefer remating over increased ejaculate size. Introduction: when kicking legs are ablated, matings last longer and cause more damage from genital spines; spine length not associated with mating duration",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3994112/"
+        }
+      ],
+      "notes": "Rebuilt by the w13b5 reviewer: the Tauste bone-nitrogen draft repeated the premise of live CoE w3b6_16 (high nitrogen values read as meat, explained by a high plant baseline, with local plant-eaters as the test); claim withdrawn in claims.txt. Band 7 moves (T1_single): the claim needs a missing premise (a remating motive implies kicking should respond to whether other males are available); the key supplies that hidden variable and does not echo the claim's wording. Distractors: OPP (injury limitation, a real finding cited in the paper's introduction), TRAP (near-universal kicking, expected under any motive), OFF (male spine length, a real finding about males). The key is hypothetical. Life science (insect behavior). Duplicate check (Python scan over satbank/rw, cb_api, waves w4 and w6 to w15, claims, round1/round2): Callosobruchus, seed beetle, kick, remating, polyandry, ejaculate, sexual conflict: only an adzuki bean beetle egg-laying item (INF w10b1_12), a cowpea flowering table and an intercropping item, all other premises.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "subject replaced: the Tauste bone-nitrogen draft repeated live CoE w3b6_16 (high nitrogen read as meat, explained by a high plant baseline, plant-eaters as the test); rebuilt on van Lieshout, McNamara and Simmons 2014 (seed beetle mate kicking), fetched from Europe PMC; Tauste claim withdrawn and new subject claimed in claims.txt",
+          "new passage, stem, options, explanation and distractors; key kept at D; reviewer solved the new item blind as D"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "key supplies a hidden variable the passage never states (a remating motive implies kicking should respond to whether other males are present); OPP injury account, TRAP near-universal kicking that any motive predicts, one OFF; 117-word passage, 17-word stem"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w13b5_03",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding discriminates between two explanations of fathers associating with their own infants (paternal effort vs mating effort); the key removes the link to future mating; OPP timing that favors courtship, TRAP grooming that fits both, OFF mothers' travel",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Female eastern chimpanzees typically mate with several males, so a male cannot be certain which infants he has fathered. Yet by combining genetic paternity analyses with behavioral observations spanning 25 years at Gombe National Park in Tanzania, Carson Murray and colleagues determined that adult males associated more with mothers of their own young infants than with mothers of other infants. The researchers considered two explanations. According to the paternal effort hypothesis, fathers remain nearby to protect and benefit their offspring. According to the mating effort hypothesis, a male seeks out a mother and her infant to gain favor with the mother and thereby improve his chances of fathering her next infant.",
+      "stem": "Which finding, if true, would most directly support the paternal effort hypothesis rather than the mating effort hypothesis?",
+      "options": [
+        "How much time a male spent with a mother and his infant did not predict whether he went on to father that mother’s next infant.",
+        "Males spent more time with mothers whose infants were close to being weaned, when the mothers would soon be able to conceive again, than with mothers of newborns.",
+        "Mothers groomed the males that stayed close to them and their infants more often than they groomed other adult males in the community.",
+        "Mothers with young infants traveled more slowly and spent more time alone than adult females without dependent infants did."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The mating effort hypothesis says a male stays near a mother and infant to improve his chances of fathering her next infant, so his time with them should pay off in later paternity. The paternal effort hypothesis says he stays near to benefit his own offspring, which needs no such payoff. If time spent with a mother and his infant did not predict whether he fathered her next infant, as Choice A says, the reward the mating effort hypothesis depends on is missing, and the paternal effort hypothesis is left as the better explanation.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: the rival hypothesis's prediction",
+          "why_wrong": "Seeking out mothers just before they can conceive again is what a male courting the mother would do, so this finding would favor the mating effort hypothesis."
+        },
+        "C": {
+          "recipe": "TRAP: consistent with both hypotheses",
+          "why_wrong": "A mother might groom a male who protects her infant or a male who is courting her, so more grooming of close males fits either hypothesis and cannot decide between them."
+        },
+        "D": {
+          "recipe": "OFF: a property of the mothers, not of the males' motives",
+          "why_wrong": "How mothers travel describes what it costs a male to keep up with them, but it says nothing about whether males stay near for their offspring or for future mating."
+        }
+      },
+      "models": [
+        "3.8",
+        "3.15",
+        "3.48"
+      ],
+      "word_count": 111,
+      "sources": [
+        {
+          "what": "Murray, Stanton, Lonsdorf, Wroblewski, Pusey 2016, Royal Society Open Science 3: 160441, Chimpanzee fathers bias their behaviour towards their offspring (abstract and PMC full text): eastern chimpanzees at Gombe National Park, Tanzania; paternity data integrated with 25 years of behavioural data; fathers associated more with mothers of their own infants than with mothers of non-kin infants, particularly early in life; two hypotheses, paternal effort and mating effort (males invest in mothers and offspring for mating privileges); association between fathers and mother-infant pairs did not predict siring the mother's next offspring; lactating mothers travel more slowly and are less gregarious",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5180124/"
+        }
+      ],
+      "notes": "Band 6 (planned 6). The key is the discriminating test the paper ran, framed as a hypothetical finding; the passage stops before the result. Distractors: OPP (timing near weaning, the courtship prediction; not a mirror of the key, which is about paternity), TRAP (grooming fits both), OFF (a true background fact from the paper about mothers' travel). Life science (primate behavior). Duplicate check: Gombe items in the bank are infant corpse carrying, termite fishing and a CID item; paternal, paternity, sired, mating effort, Murray: no item on chimpanzee fathers.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "core claim confirmed on the fetched source page; no change"
+        ],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w13b5_04",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: a cross-measure claim (shorter steps yet more ground covered) needs strides per day combined with stride length; distractors are accurate comparisons of the wrong measures or a compound with one false clause",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In parts of Switzerland, some dairy cows still spend the summer on traditional mountain farms, grazing steep pastures, whereas others are housed year-round in contemporary barns with individual stalls, called cubicles, and have no access to pasture. Maher Alsaaod and colleagues attached an accelerometer, a device that records movement, to one hind leg of healthy cows in each environment and monitored their locomotion continuously for 48 hours. Examining the resulting measurements, a student contends that, although the pasture cows took shorter strides than the cubicle cows did, the pasture cows nevertheless covered considerably more ground each day.",
+      "stem": "Which choice best describes data from the table that support the student’s argument?",
+      "options": [
+        "The pasture cows spent about 165 fewer minutes per day lying down than the cubicle cows did, and they also made about 75 more walking bouts each day.",
+        "The pasture cows took more than twice as many strides per day as the cubicle cows did, and their average stride was about 16 centimeters longer.",
+        "The pasture cows took more than twice as many strides per day as the cubicle cows did, while their average stride was only about 11 percent shorter.",
+        "The cubicle cows’ average stride was about 142 centimeters long, roughly 16 centimeters longer than the average stride that the pasture cows took."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Average Daily Activity of Dairy Cows on Mountain Pastures and in Cubicle Barns",
+        "columns": [
+          "Measure",
+          "Mountain pasture cows",
+          "Cubicle barn cows"
+        ],
+        "rows": [
+          [
+            "Time spent lying down (minutes per day)",
+            "528",
+            "693"
+          ],
+          [
+            "Time spent walking (minutes per day)",
+            "76",
+            "39"
+          ],
+          [
+            "Walking bouts per day",
+            "199",
+            "124"
+          ],
+          [
+            "Strides per day",
+            "2,041",
+            "917"
+          ],
+          [
+            "Average stride length (centimeters)",
+            "126",
+            "142"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "Ground covered depends on both how many strides an animal takes and how long each stride is. The table shows that the pasture cows took 2,041 strides per day and the cubicle cows 917, more than double that number, while the pasture cows’ strides (126 centimeters) were only about 11 percent shorter than the cubicle cows’ (142 centimeters). More than twice as many strides that are only slightly shorter add up to much more ground, as the student argues.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate comparisons of measures that do not give distance",
+          "why_wrong": "Less time lying down and more walking bouts show that the pasture cows were more active, but neither figure says how far they went, and the choice ignores the shorter strides the argument must account for."
+        },
+        "B": {
+          "recipe": "INACC: compound with one false clause",
+          "why_wrong": "The first part is accurate, but the pasture cows’ average stride (126 centimeters) was shorter, not longer, than the cubicle cows’ (142 centimeters)."
+        },
+        "D": {
+          "recipe": "PART: only the concession in the conclusion",
+          "why_wrong": "This accurately reports that the cubicle cows took longer strides, which is the part of the argument that cuts the other way; it gives no data showing that the pasture cows covered more ground."
+        }
+      },
+      "models": [
+        "3.16",
+        "3.18",
+        "3.26"
+      ],
+      "word_count": 97,
+      "sources": [
+        {
+          "what": "Alsaaod, Durr, Iten, Buescher, Steiner 2022, PLoS ONE 17(3): e0264320, Locomotion behavior of dairy cows on traditional summer mountain farms in comparison with modern cubicle housing without access to pasture (abstract and PMC full text, Table 2): 3D accelerometer on one hind limb, 48 hours; mountain pasture vs cubicle means: lying time 528.08 vs 693.25 min/d, walking time 75.56 vs 38.84 min/d, walking bouts 199.14 vs 123.75 per day, strides 2040.50 vs 916.71 per day, stride distance 126.34 vs 142.13 per stride",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8906619/"
+        }
+      ],
+      "notes": "Band 6 (planned 6). Values rounded to whole numbers. The paper labels stride distance \"m/stride\", but values of 126 and 142 can only be centimeters; the table says centimeters. Two-step key: combine strides per day (2,041 vs 917, ratio 2.23) with stride length (126 vs 142, 11.1 percent shorter); verified with Python. The conclusion is attributed to a student, since the paper itself concludes only that pasture cows were more active. Walking time (76 vs 39 minutes) is in the table but kept out of every option, because it is an indirect proxy for distance that a solver could defend. Duplicate check: dairy cow items in the bank concern bells, brushes and heat stress; cubicle, mountain pasture, stride, Alsaaod: no item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "no change; stride unit checked: the paper labels stride distance m/stride but gives 126 and 142, which can only be centimeters (126 m impossible; 126 mm gives about 3 m of walking per minute of walking time, implausible; 1.26 m strides give about 2.6 km a day over 76 walking minutes), so the table's centimeters stand and the key's 11 percent ratio is unit-free"
+        ],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w13b5_05",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation: contrast claim (professes respect for critics, rejects their judgment of his own work); the key holds both parts in one speech; half-matches for each part and an off-target line about envy",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The Critic is a 1779 play by Richard Brinsley Sheridan. In an early scene, the vain playwright Sir Fretful Plagiary invites two acquaintances, Dangle and Sneer, to identify any weaknesses in a tragedy he has recently completed, and Sneer replies that the play has too few incidents. Sheridan portrays Sir Fretful as someone who professes profound respect for his critics’ judgment but refuses to accept that judgment when it concerns his own work: ______",
+      "stem": "Which quotation from The Critic most effectively illustrates the claim?",
+      "options": [
+        "“But, for my part, I am never so well pleased as when a judicious critic points out any defect to me; for what is the purpose of showing a work to a friend, if you don’t mean to profit by his opinion?”",
+        "“Yes, yes, you do, upon my soul!—it certainly don’t fall off, I assure you.—No, no; it don’t fall off.”",
+        "“I say nothing—I take away from no man’s merit—am hurt at no man’s good fortune—I say nothing.”",
+        "“Good God! Believe me, Mr. Sneer, there is no person for whose judgment I have a more implicit deference. But I protest to you, Mr. Sneer, I am only apprehensive that the incidents are too crowded.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Sir Fretful says he greatly respects his critics’ judgment, and he will not accept it about his own play. In Choice D he does both in one breath. Answering Sneer’s objection that the play has too few incidents, he insists that there is “no person for whose judgment I have a more implicit deference” and then, with “But I protest,” brushes the criticism aside by claiming the opposite, that “the incidents are too crowded.”",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: profession of respect only",
+          "why_wrong": "Here Sir Fretful only claims to welcome criticism; nothing in the quotation shows him rejecting a critic’s view of his work."
+        },
+        "B": {
+          "recipe": "half-match: rejection only",
+          "why_wrong": "Sir Fretful flatly contradicts a criticism here, but he says nothing about respecting his critics’ judgment, so the first part of the claim is missing."
+        },
+        "C": {
+          "recipe": "off-target: envy and modesty",
+          "why_wrong": "Sir Fretful claims that he begrudges no one their success; the line concerns envy of other writers, not his response to criticism of his own play."
+        }
+      },
+      "models": [
+        "3.11",
+        "3.17",
+        "3.34"
+      ],
+      "word_count": 64,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #7108, A Trip to Scarborough; and, The Critic, by Richard Brinsley Sheridan (The Critic, Act I, Sir Fretful Plagiary with Dangle, Mrs. Dangle and Sneer): all four quotations copied from this text; double hyphens set as closed em dashes; first performed 1779",
+          "url": "https://www.gutenberg.org/ebooks/7108"
+        }
+      ],
+      "notes": "Band 6 (planned 6). Literary (play, 1779). Older language, quotations of 18 to 40 words. Claim components: (1) professes respect for critics' judgment, (2) rejects it for his own work; A has only (1), B only (2), C neither (envy). The key does not repeat the claim's words; the rejection is carried by \"But I protest\" and the reversal of the objection. Work check: no hit for The Critic as a source in any skill (Sheridan hits are Frances Sheridan and J. Sheridan Le Fanu); Fretful hits are an unrelated adjective in an Edgeworth item. Quotations verified word for word against Gutenberg #7108.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "added Sneer's objection (too few incidents) to the passage, since without it the second half of D (incidents too crowded) could read as Sir Fretful's own worry rather than a rejection, leaving B and D each with one half; explanation updated; all four quotations verified verbatim against Gutenberg #7108"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w13b5_06",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: treatment vs control across two years; the key is a cross-cell comparison (repeated medium icing in 2017 vs single high icing in 2016) that the passage's hypothesis predicts; distractors are true but irrelevant year-to-year changes or a false reading",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Ice storms encase tree branches in heavy coatings of ice, and climate models suggest that such storms may become increasingly frequent. To investigate their consequences, Lindsey Rustad and colleagues used fire hoses to spray stream water over experimental plots of hardwood forest in New Hampshire on frigid winter nights, accumulating ice of three target thicknesses in early 2016; certain plots received the medium treatment again in early 2017. The researchers subsequently collected the twigs and small branches that fell and measured the carbon they contained. Because branches fractured in one storm may remain in the canopy and fall later, repeated storms might ultimately cause more damage than a single storm, even a severe one. Indeed, in 2017, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "the plots iced only in 2016 shed less carbon in fallen twigs and branches than they had in 2016, with the high-thickness plots falling from 120.2 to 6.8 grams per square meter.",
+        "the plots iced at the medium thickness for a second time shed more carbon in fallen twigs and branches than the high-thickness plots had shed after their single icing in 2016.",
+        "the plots iced at the medium thickness for a second time shed about the same amount of carbon in fallen twigs and branches as they had shed after their first icing in 2016.",
+        "the control plots, which were never iced, shed less carbon in fallen twigs and branches than they had in 2016, falling from 7.9 to 1.8 grams per square meter."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Carbon in Fallen Twigs and Small Branches after Experimental Icing (grams per square meter)",
+        "columns": [
+          "Treatment",
+          "Target ice thickness (mm)",
+          "Years iced",
+          "2016",
+          "2017"
+        ],
+        "rows": [
+          [
+            "Control",
+            "0",
+            "none",
+            "7.9",
+            "1.8"
+          ],
+          [
+            "Low",
+            "6.4",
+            "2016",
+            "30.5",
+            "5.1"
+          ],
+          [
+            "Medium",
+            "12.7",
+            "2016",
+            "69.9",
+            "14.0"
+          ],
+          [
+            "Medium, repeated",
+            "12.7",
+            "2016 and 2017",
+            "67.0",
+            "144.9"
+          ],
+          [
+            "High",
+            "19.1",
+            "2016",
+            "120.2",
+            "6.8"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The text suggests that repeated storms might do more damage than a single storm, “even a severe one.” The table indicates that in 2017 the plots given the medium treatment a second time shed 144.9 grams of carbon per square meter in fallen twigs and branches, more than the 120.2 grams the high-thickness plots shed after their single, heaviest icing in 2016. Choice B reports that comparison, which is the evidence the statement calls for.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate change in plots iced once",
+          "why_wrong": "It is true that the plots iced only in 2016 shed much less in 2017, but this shows only that damage from one storm tapered off; it says nothing about whether repeated storms cause more damage than a single severe one."
+        },
+        "C": {
+          "recipe": "INACC: false reading of the repeated plots",
+          "why_wrong": "The plots iced a second time shed 144.9 grams per square meter in 2017, more than twice the 67.0 grams they shed in 2016, so “about the same amount” misreads the table."
+        },
+        "D": {
+          "recipe": "IRREL: accurate change in the control",
+          "why_wrong": "The control plots did shed less in 2017, but plots that were never iced cannot show anything about the effect of repeated ice storms."
+        }
+      },
+      "models": [
+        "3.38",
+        "3.46"
+      ],
+      "word_count": 118,
+      "sources": [
+        {
+          "what": "Rustad, Campbell, Driscoll, Fahey, Groffman, Schaberg et al. 2020, PLoS ONE 15(9): e0239619, Experimental approach and initial forest response to a simulated ice storm experiment in a northern hardwood forest (abstract and PMC full text, Table 4, fine woody debris carbon, g m-2): Hubbard Brook Experimental Forest, New Hampshire; stream water pumped through fire hoses and sprayed over the canopy; treatments 0, 6.4, 12.7 and 19.1 mm radial ice in 2016, and 12.7 mm in two consecutive years; 2016/2017 carbon: control 7.88/1.77, low 30.54/5.09, mid 69.86/14, mid x2 66.98/144.92, high 120.23/6.8; branches damaged in the first year appeared to remain in the canopy and fall in the second year; ice storms may become more frequent and severe under a changing climate",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7518631/"
+        }
+      ],
+      "notes": "Band 6 (planned 6). Values rounded to one decimal. The key needs a cross-cell comparison (2017 repeated-medium column against 2016 high column) that the passage's hypothesis specifies; A and D are accurate but bear on a different question (decline after a single icing); C is a false reading of the key's own row. Every option verified with Python against the table. Ecology and climate. Duplicate check: ice storm, ice accretion, Hubbard Brook, Rustad, glaze ice: no item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "core claim confirmed on the fetched source page; no change"
+        ],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.hard.w13b5_07",
+      "template": "Q2_P5_control",
+      "subtype": "Data description: group comparison (old vs new school building) where only two of five measures bear on the conclusion (frequency and length of sitting periods); TRAP total sedentary time, IRREL vigorous activity, PART one group only",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Children spend much of the school day sitting still. When an elementary school in rural Virginia relocated from an aging building to a new one designed to encourage movement, with classroom furniture that allowed children to shift positions or stand while working and ample space for moving around, Jeri Brittin and colleagues recognized an opportunity to investigate the effects of such design. Using accelerometers worn at the hip, the researchers compared third graders at the new school with third graders who had been measured at the old building. They concluded that the new design led students to interrupt their sitting more frequently, dividing it into briefer stretches.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Third graders in the new building took 49.0 breaks from sedentary behavior per day, versus 30.4 in the old one, and their sedentary periods averaged 4.4 minutes, not 9.2.",
+        "Third graders in the new building spent about 215 minutes per day being sedentary, roughly 50 fewer minutes than the 265 minutes recorded in the old building.",
+        "Third graders in the new building spent only 11.2 minutes per day in moderate to vigorous physical activity, less than half the 25.0 minutes recorded for students in the old building.",
+        "Third graders in the new building averaged 49.0 breaks from sedentary behavior per day and spent an average of 214.9 minutes per day being sedentary."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Average School-Day Activity of Third Graders in the Old and New School Buildings",
+        "columns": [
+          "Measure",
+          "Old building",
+          "New building"
+        ],
+        "rows": [
+          [
+            "Sedentary time (minutes per day)",
+            "265.2",
+            "214.9"
+          ],
+          [
+            "Average length of a sedentary period (minutes)",
+            "9.2",
+            "4.4"
+          ],
+          [
+            "Breaks from sedentary behavior per day",
+            "30.4",
+            "49.0"
+          ],
+          [
+            "Light physical activity (minutes per day)",
+            "129.8",
+            "167.2"
+          ],
+          [
+            "Moderate to vigorous physical activity (minutes per day)",
+            "25.0",
+            "11.2"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion is about how sitting was broken up, not how much of it there was. Choice A compares the two measures that show this for the two groups: students in the new building took 49.0 breaks from sedentary behavior a day rather than 30.4, and each sedentary period lasted 4.4 minutes on average rather than 9.2. More frequent breaks and shorter periods are exactly what “interrupt their sitting more frequently, dividing it into briefer stretches” describes.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: accurate comparison of a related but different measure",
+          "why_wrong": "Less total sedentary time could result from fewer, equally long periods of sitting, so this accurate comparison does not show that sitting was interrupted more often or broken into shorter stretches."
+        },
+        "C": {
+          "recipe": "IRREL: accurate comparison of another measure",
+          "why_wrong": "The drop in moderate to vigorous activity is accurate, but it concerns the most intense exercise, not how often students broke up their sitting."
+        },
+        "D": {
+          "recipe": "PART: one group only",
+          "why_wrong": "These figures for the new building alone cannot show that students there interrupted their sitting more often than students in the old building did, because no comparison is made."
+        }
+      },
+      "models": [
+        "3.43",
+        "3.5",
+        "3.1"
+      ],
+      "word_count": 107,
+      "sources": [
+        {
+          "what": "Brittin, Frerichs, Sirard, Wells, Myers, Garcia, Sorensen, Trowbridge, Huang 2017, PLoS ONE 12(12): e0189236, Impacts of active school design on school-time sedentary behavior and physical activity: a pilot natural experiment (abstract and PMC full text, Table 3, grade-matched independent samples): students moved from the aging Dillwyn Elementary School to the new Buckingham County Elementary School, Virginia, designed to promote movement (dynamic furniture, ample space for activity areas and moving around the classroom, potential to stand while working); hip-worn accelerometers; 3rd graders old vs new school: sedentary minutes 265.2 vs 214.9, sedentary bout length 9.2 vs 4.4, breaks from sedentary behavior 30.4 vs 49.0, LPA minutes 129.8 vs 167.2, MVPA minutes 25.0 vs 11.2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5720751/"
+        }
+      ],
+      "notes": "Band 6 (planned 6). Design wrinkle: five outcome measures, only two of which bear on the conclusion; B is an accurate comparison of total sedentary time that a solver may take as support (it does not show interruption). The conclusion is stated as one claim (interruption into shorter stretches), so no option supports half of a two-part claim. Data from the paper's grade-matched comparison (third graders in the old building in 2012 and in the new building in 2013), not its difference-in-difference estimates. Education and health. Duplicate check: active design, school design, sedentary (other hits concern Neolithic women, trapdoor spiders, millet villages), Brittin, Buckingham County: no item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "core claim confirmed on the fetched source page; no change"
+        ],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w13b5_08",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a historian supports an argument that a building's robotic features also serve practical purposes; OPP decoration applied to a finished structure, TRAP origin of the design, OFF record size and recognition",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Completed in 1986 for the Bank of Asia, the Robot Building in Bangkok, Thailand, was designed by architect Sumet Jumsai, whom the bank’s directors had asked for a headquarters that would reflect the computerization of banking. With its two enormous eyes, its rooftop antennas, and the giant nuts that adorn its sides, the twenty-story tower bears a remarkable resemblance to a toy robot. An architecture student maintains that this resemblance is more than ornamental: many of the features responsible for it also perform practical functions.",
+      "stem": "Which quotation from an architectural historian would best support the student’s argument?",
+      "options": [
+        "“Instead of exposing a building’s pipes and machinery, as high-tech architects of the period liked to do, Sumet dressed a completed tower in simplified images of mechanical parts, much as one might decorate a finished object.”",
+        "“Asked by the bank’s directors for a design that would express how computers were changing banking, Sumet found his model in a toy robot that belonged to his son, and the building’s playful form grew from that commission.”",
+        "“The robot’s features are seldom mere ornament: the two rooftop antennas handle communications and act as lightning rods, the eyes are windows for the executive suites, and the stepped profile satisfies setback regulations.”",
+        "“The largest of the building’s concrete nuts measure nearly four meters across and were the biggest ever produced at the time, and the tower was later named one of the fifty seminal buildings of the century.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The student argues that the features that make the building look like a robot also do practical work. Choice C names three such features and the job each one performs: the antennas serve for communications and as lightning rods, the eyes are windows, and the stepped outline meets setback rules. That directly supports the student’s view that the robotic look is “more than ornamental.”",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: sides with a purely decorative reading",
+          "why_wrong": "Describing the mechanical parts as images applied to a finished building, “much as one might decorate a finished object,” stresses decoration, which works against the claim that the features have practical functions."
+        },
+        "B": {
+          "recipe": "TRAP: explains the design but not its function",
+          "why_wrong": "The quotation explains why the building looks like a robot (the bank’s request and a toy), but it says nothing about whether the robotic features also do practical work."
+        },
+        "D": {
+          "recipe": "OFF: size records and recognition",
+          "why_wrong": "The size of the nuts and the building’s later recognition are impressive facts, but neither shows that a robotic feature serves a practical purpose."
+        }
+      },
+      "models": [
+        "3.33",
+        "3.32",
+        "3.21"
+      ],
+      "word_count": 85,
+      "sources": [
+        {
+          "what": "Wikipedia, Robot Building (good article citing Sumet Jumsai, Building Study: Bank of Asia, Bangkok, Mimar 23, 1987, pp. 74-81): designed by Sumet Jumsai for the Bank of Asia, completed 1986, 20 stories; directors asked for a building reflecting the modernization and computerization of banking; inspiration from his son's toy robot; designed against high-tech architecture; rather than exhibiting the building's inner workings, he chose to adorn a finished product with the abstractions of mechanical parts; two roof antennas used for communications and as lightning rods; two 6 m lidded eyeballs serve as windows in front of the top executive suites; floor areas step back, which contributes to the robot's appearance and is an efficient solution to setback regulations; glass-reinforced concrete nuts, the largest 3.8 m across and the largest in the world at the time; selected by MOCA Los Angeles as one of 50 seminal buildings of the century",
+          "url": "https://en.wikipedia.org/wiki/Robot_Building"
+        }
+      ],
+      "notes": "Band 6 (planned 6). All four quotations are invented and attributed to an unnamed historian; every fact in each was checked clause by clause against the cited page and paraphrased (no 6-word run shared with the page, checked by script). Distractors: OPP (decoration applied to a finished product, the architect's own framing on the page), TRAP (origin story, which explains the look but not its function), OFF (records and recognition). Arts and architecture. Duplicate check: Robot Building, Sumet, Jumsai, Bank of Asia, Sathorn: no item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "'giant nuts bolted to its sides' changed to 'that adorn its sides' (the nuts are decorative glass-reinforced concrete); straight apostrophes in why_wrong curled",
+          "invented historian quotations checked clause by clause against the Wikipedia page and phrase-searched (Brave Search until rate-limited, then WebSearch): no published match"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P67_criterion.hard.w13b5_09",
+      "template": "Q1_P67_criterion",
+      "subtype": "Data completion: the passage defines a z-score relative to age norms (0 = age average, negative = below it, movement toward 0 = gain beyond age), which must be applied to before-and-after scores; WDIR above average, OUTS lasting gains, INACC compound",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Démos, a French program, provides classical music instruction to children from economically disadvantaged backgrounds. Mylène Barbaroux, Eva Dittinger, and Mireille Besson administered a battery of standardized tests to participating children before training began and again after 18 months. Because children’s scores increase as they mature regardless of instruction, the researchers converted each score to a z-score, which compares a child with others of the same age: a z-score of 0 is the average for that age, and negative values fall below it. A z-score that moves closer to 0 therefore indicates improvement beyond what age alone would produce. Comparing the two testing sessions, the researchers determined that ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "by the end of the 18 months, the children scored above the average for children their age in concentration, since their z-score on the d2-R test rose by more than half a point.",
+        "although the children remained below the average for their age on all four tests, they gained the most in concentration, closing over half of their initial gap on the d2-R.",
+        "the children moved closer to the average for their age on all four tests, and their nonverbal reasoning improved more than their short-term memory did over the 18 months.",
+        "the children’s gains in concentration and processing speed were still evident when they were tested again a year after their participation in the program had ended."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Average z-Scores of Children in the Démos Program on Four Tests",
+        "columns": [
+          "Test",
+          "Ability measured",
+          "Before training",
+          "After 18 months"
+        ],
+        "rows": [
+          [
+            "d2-R",
+            "concentration",
+            "−1.02",
+            "−0.43"
+          ],
+          [
+            "Symbol Search",
+            "processing speed",
+            "−0.81",
+            "−0.49"
+          ],
+          [
+            "Digit Span",
+            "short-term memory",
+            "−0.94",
+            "−0.79"
+          ],
+          [
+            "Matrix Reasoning",
+            "nonverbal reasoning",
+            "−0.86",
+            "−0.76"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "By the text’s definition, a z-score below 0 is below the average for a child’s age, and a z-score that moves toward 0 shows improvement beyond what age would bring. All four scores are still negative after 18 months, so the children remained below average on every test. The d2-R score moved the most, from −1.02 to −0.43, a gain of 0.59; that closes more than half of the original distance of 1.02 from the age average. The other gains are 0.32, 0.15, and 0.10. Choice B states both facts.",
+      "distractors": {
+        "A": {
+          "recipe": "WDIR: the criterion applied the wrong way",
+          "why_wrong": "The d2-R z-score did rise by 0.59, but it ended at −0.43, and a negative z-score is below the average for the children’s age, not above it."
+        },
+        "C": {
+          "recipe": "INACC: compound with one false clause",
+          "why_wrong": "All four z-scores did move toward 0, but nonverbal reasoning (Matrix Reasoning) rose by only 0.10 while short-term memory (Digit Span) rose by 0.15, so the second part is false."
+        },
+        "D": {
+          "recipe": "OUTS: a claim the display cannot settle",
+          "why_wrong": "The table reports scores only before training and after 18 months of it; it contains no test given a year after the program ended."
+        }
+      },
+      "models": [
+        "3.27",
+        "3.22"
+      ],
+      "word_count": 108,
+      "sources": [
+        {
+          "what": "Barbaroux, Dittinger, Besson 2019, PLoS ONE 14(5): e0216874, Music training with Demos program positively influences cognitive functions in children from low socio-economic backgrounds (abstract and PMC full text, Table 1): Demos classical music training for children from low socio-economic backgrounds; standardized tests before and after 18 months; raw scores normalized relative to age group to discard maturation effects; z-scores pre/post: d2-R -1.02/-0.43 (concentration, visual attention), Symbol Search -0.81/-0.49 (processing speed), Digit Span -0.94/-0.79 (short-term and working memory), Matrix Reasoning -0.86/-0.76 (non-verbal intelligence)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6522123/"
+        }
+      ],
+      "notes": "Band 7 moves (Q1_P67): the passage states the relation needed to read the display (z-score relative to age norms, toward 0 = gain beyond age), stated two sentences before the blank; options are compound clauses of 27 to 32 words; distractors are WDIR (reading a rise to -0.43 as above average), OUTS (a follow-up the display lacks) and INACC (a compound with one false clause). Operations for the key: check sign of all four post scores, compute four gains, compare, compute 0.59/1.02. Verified with Python. Psychology and education. Duplicate check: Demos, Barbaroux, Besson, music training (other items concern adult musicians and choirs), z-score: no item on this program.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "core claim confirmed on the fetched source page; no change"
+        ],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "passage defines the z-score relation needed to read the table two sentences before the blank; compound options of 27 to 32 words; WDIR, OUTS and INACC distractors; key needs four sign checks, four gains compared and 0.59 of 1.02"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.hard.w13b5_10",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: filter by a passage criterion (low-GI when raw, GI of 55 or lower, inclusive), then find the lower parboiled value; TRAP lowest parboiled overall without the filter, the filtered row with the higher value, a row meeting neither condition",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "The glycemic index (GI) of a food compares the increase in blood sugar it produces with the increase produced by pure glucose; foods with a GI of 55 or lower are classified as low-GI. Investigators in Sri Lanka determined the GI of six traditional rice varieties prepared in three different ways: raw and unpolished, raw and polished, and parboiled, or boiled in the husk and then dried before the husk is removed. Parboiling substantially reduced the GI of every variety, but two varieties already qualified as low-GI when consumed raw and unpolished. Of those two varieties, the one with the lower GI when parboiled was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Dik wee, whose parboiled rice had a GI of 43, tied for the lowest of the six varieties, although its raw unpolished rice had a GI of 69.",
+        "Batapola el, whose raw unpolished rice had a GI of 54, the lowest of the six varieties, and whose parboiled rice had a GI of 47.",
+        "Unakola samba, whose parboiled rice had a GI of 44, while its raw unpolished rice had a GI of 65 and its polished rice a GI of 73.",
+        "Hangimuththan, whose raw unpolished rice had a GI of 55 and whose parboiled rice had a GI of 43, four points below that of Batapola el."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Glycemic Index (GI) of Six Traditional Sri Lankan Rice Varieties, by Preparation",
+        "columns": [
+          "Variety",
+          "Raw, unpolished",
+          "Raw, polished",
+          "Parboiled"
+        ],
+        "rows": [
+          [
+            "Godaheenati",
+            "58",
+            "76",
+            "45"
+          ],
+          [
+            "Batapola el",
+            "54",
+            "76",
+            "47"
+          ],
+          [
+            "Dik wee",
+            "69",
+            "70",
+            "43"
+          ],
+          [
+            "Dahanala",
+            "60",
+            "69",
+            "48"
+          ],
+          [
+            "Unakola samba",
+            "65",
+            "73",
+            "44"
+          ],
+          [
+            "Hangimuththan",
+            "55",
+            "74",
+            "43"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "Low-GI means a GI of 55 or lower. In the raw, unpolished column only Batapola el (54) and Hangimuththan (55) meet that standard, so they are the two varieties the text refers to. When parboiled, Batapola el had a GI of 47 and Hangimuththan a GI of 43, so Hangimuththan had the lower value. Choice D names that variety and gives its values accurately.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: the extreme without the filter",
+          "why_wrong": "Dik wee’s parboiled rice did tie for the lowest GI, but its raw unpolished rice had a GI of 69, so it is not one of the two varieties that were already low-GI when raw."
+        },
+        "B": {
+          "recipe": "TRAP: the right filter, the wrong extreme",
+          "why_wrong": "Batapola el is one of the two low-GI varieties, but its parboiled GI of 47 is higher than Hangimuththan’s 43, so it is not the one with the lower parboiled value."
+        },
+        "C": {
+          "recipe": "WGRP: a variety meeting neither condition",
+          "why_wrong": "Unakola samba’s raw unpolished rice had a GI of 65, above the low-GI limit, so it is not one of the two varieties the statement describes."
+        }
+      },
+      "models": [
+        "3.44"
+      ],
+      "word_count": 106,
+      "sources": [
+        {
+          "what": "Thennakoon, Ekanayake et al. 2022, PLoS ONE 17(9): e0273386, Sri Lankan traditional parboiled rice: a panacea for hyperglycaemia? (abstract and PMC full text, Table 4): glycaemic indices of six traditional varieties raw unpolished / raw polished / parboiled: Godaheenati 58/76/45, Batapola el 54/76/47, Dik wee 69/70/43, Dahanala 60/69/48, Unakola samba 65/73/44, Hangimuththan 55/74/43; low GI <=55, medium 56-69, high >=70; two raw unpolished varieties (Batapola el and Hangimuththan) elicited low glycaemic indices",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477285/"
+        }
+      ],
+      "notes": "Band 7 moves (Q1_P2): a filter set by a passage criterion (55 or lower, inclusive, with Hangimuththan exactly at 55, a near-miss edge) before the extreme; the overall minimum (Dik wee, 43) is a tie that only the filter resolves. Options are compound descriptions of 25 to 28 words, all accurate about the table, so only fit with the statement decides. Verified with Python. Food science and health. Duplicate check: glycaemic/glycemic, Sri Lankan rice, Godaheenati, Hangimuththan: no item; the only parboiling item (w13b2_05) concerns arsenic removal by cooking water ratios, a different premise.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "no change; overlap with w13b2_05 judged acceptable: that item is about arsenic and mineral loss by cooking-water ratio, this one about the glycemic index of six named varieties, a different premise and measure (w10b3_24, resistant starch in cooled rice, also different)"
+        ],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "filter set by a passage criterion (55 or lower, inclusive, with Hangimuththan exactly at 55) before the extreme; overall minimum is a 43 tie only the filter resolves; all four compound options accurate about the table, so only fit with the statement decides"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w13b5_11",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a hypothesis about how vocal dialects persist (young immigrants learn the local call); the key observes a translocated juvenile; wrong subject (adults within their own dialect), rival mechanism (adults return home), off-target (social segregation)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In Costa Rica, the contact calls of yellow-naped amazon parrots fall into three distinct dialects, each occupying a separate region with remarkably sharp boundaries, even though indirect genetic evidence suggests that individuals move between dialect areas. To determine how the dialects remain distinct, Alejandro Salinas-Melgoza and Timothy F. Wright captured parrots in Costa Rica and released some within their original dialect area and others across a dialect boundary. They hypothesized that juveniles that settle in an unfamiliar dialect area acquire the local call, so that immigrants do not blur the boundaries.",
+      "stem": "Which finding, if true, would most directly support the researchers’ hypothesis?",
+      "options": [
+        "Adult parrots released within their own dialect area continued to give the same contact calls they had used before they were captured.",
+        "Several adult parrots released across a dialect boundary flew back to the sites where they had been captured within a few months.",
+        "Weeks after its release across a dialect boundary, a young parrot gave contact calls matching the local dialect, not its home dialect.",
+        "Parrots released across a dialect boundary tended to stay apart from the flocks of resident parrots in the area where they were released."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The hypothesis is that juveniles that settle in an unfamiliar dialect area acquire the call used there. Choice C describes exactly that: a young parrot moved across a dialect boundary was soon giving the local call instead of the call of its home area. A bird that switches to the local call does not blur the boundary, which is how the researchers propose the dialects stay distinct.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong subject: adults that never crossed a boundary",
+          "why_wrong": "Adults released in their own dialect area had no new dialect to learn, so their unchanged calls say nothing about whether young birds learn the local call after moving."
+        },
+        "B": {
+          "recipe": "off-target: a different way dialects could persist",
+          "why_wrong": "Adults flying home would keep dialects separate by keeping birds out of other areas, a different explanation from the one the researchers propose about learning by young birds."
+        },
+        "D": {
+          "recipe": "off-target: social behavior, not calls",
+          "why_wrong": "Staying apart from resident flocks describes how released birds behaved socially; it does not show that any young bird learned the local call."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.4",
+        "2.33"
+      ],
+      "word_count": 91,
+      "sources": [
+        {
+          "what": "Salinas-Melgoza, Wright 2012, PLoS ONE 7(11): e48667, Evidence for vocal learning and limited dispersal as dual mechanisms for dialect maintenance in a parrot (abstract and PMC full text): yellow-naped amazon (Amazona auropalliata), Costa Rica; dialects stable despite gene flow; vocal imitation and reduced dispersal hypotheses; individuals translocated within and across dialect boundaries; one juvenile translocated across a boundary imitated the local contact call six weeks after release; four cross-dialect adults returned to their capture sites within 120 days; five cross-dialect adults that stayed did not change their calls; translocated birds showed some segregation from resident flocks",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3490863/"
+        }
+      ],
+      "notes": "Medium. The hypothesis stated is the paper's vocal imitation hypothesis (post-dispersal learning by juveniles); every option is a real finding of the study, framed as hypothetical. B fits the rival reduced dispersal hypothesis, which the passage does not name, so it is off-target rather than a stated rival. Life science (animal behavior, bird vocal learning). Duplicate check: yellow-naped, Amazona auropalliata, translocat, contact call, Salinas-Melgoza: no item; dialect hits concern zebra finch, naked mole-rat, sperm whale and white-crowned sparrow items on other premises.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "no change; parrot vocal-learning items elsewhere (WiC w4b2_08 parrotlet nestlings, w13b6_06 budgerigar convergence) have other premises; this one is dialect boundaries kept by juvenile immigrants"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w13b5_12",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation: two-part claim (denies acting for personal gain, claims to act for the community); half-matches for each part and a keyword lure on \"society\"",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Pillars of Society is an 1877 play by Henrik Ibsen. In the play, Karsten Bernick is a prosperous shipowner and the most respected citizen of his small Norwegian town. Ibsen portrays Bernick as someone who denies being motivated by personal profit and who presents his decisions instead as obligations to the community: ______",
+      "stem": "Which quotation from a translation of Pillars of Society most effectively illustrates the claim?",
+      "options": [
+        "“You must not imagine, Aune, that it is for the sake of making profit; I do not need that, fortunately; but I owe consideration to the community I live in, and to the business I am at the head of.”",
+        "“We have all got some community, great or small, to work for. That is my principle, at all events.”",
+        "“And just now I have need of all my reputation for morality, and therefore I cannot speak.”",
+        "“Well, the family is the kernel of society. A good home, honoured and trusty friends, a little snug family circle where no disturbing elements can cast their shadow—”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Bernick denies being motivated by profit, and he presents what he does as an obligation to the community. In Choice A he does both, telling Aune not to imagine “that it is for the sake of making profit” and insisting that he owes “consideration to the community I live in.”",
+      "distractors": {
+        "B": {
+          "recipe": "half-match: the community only",
+          "why_wrong": "Bernick speaks of working for the community here, but he says nothing to deny that he is motivated by profit."
+        },
+        "C": {
+          "recipe": "half-match: self-interest admitted",
+          "why_wrong": "Here Bernick admits that he needs to protect his own reputation, which is a personal interest; he neither denies a profit motive nor presents his conduct as an obligation to the community."
+        },
+        "D": {
+          "recipe": "keyword lure: society",
+          "why_wrong": "The word “society” appears, but Bernick is praising family life, not denying a profit motive or describing an obligation to the community."
+        }
+      },
+      "models": [
+        "2.11",
+        "2.26",
+        "2.36"
+      ],
+      "word_count": 53,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #2296, Pillars of Society, by Henrik Ibsen, translated by R. Farquharson Sharp (Acts I to III, speeches of Bernick): all four quotations copied from this text; double hyphens set as closed em dashes; play first published 1877",
+          "url": "https://www.gutenberg.org/ebooks/2296"
+        }
+      ],
+      "notes": "Medium. Literary (play in translation). Two-part claim with one half-match for each part (B community only, C self-interest admitted) and a keyword lure (D, \"society\"), the medium pattern. B quotes the two sentences that follow \"People should not think first of themselves\" in the same speech, so the quoted part carries no denial. Work check: Ibsen works in the bank are Hedda Gabler (official) and The Master Builder; Pillars of Society: no hit in any skill. Quotations verified word for word against Gutenberg #2296.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "no change; quotations verified verbatim against Gutenberg #2296 (Ibsen appears in two other CoE T2 items, with other works)"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w13b5_13",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation: two-part claim about a character (little drive to advance himself, yet gentle and kind); half-matches for each part and a description of indifference only",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Lady Audley’s Secret is an 1862 novel by Mary Elizabeth Braddon. Early in the novel, Braddon introduces Robert Audley, a young man who is nominally a barrister, or lawyer. Braddon characterizes Robert as having little ambition to advance himself yet as being exceptionally gentle and kindhearted: ______",
+      "stem": "Which quotation from Lady Audley’s Secret most effectively illustrates the claim?",
+      "options": [
+        "“The idea of turning his cousin’s girlish liking for him to some good account never entered his idle brain.”",
+        "“A man who would never get on in the world; but who would not hurt a worm.”",
+        "“He read Alicia’s angry crossed and recrossed letter without so much as removing the amber mouth-piece of his German pipe from his mustached lips.”",
+        "“You take home half-starved dogs, because you like half-starved dogs. You stoop down, and pat the head of every good-for-nothing cur in the village street, because you like good-for-nothing curs.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Robert has little ambition to advance himself, and he is gentle and kind. Choice B covers both: the narrator sums Robert up as “A man who would never get on in the world” and adds that he is one “who would not hurt a worm.”",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: lack of drive only",
+          "why_wrong": "This shows Robert’s “idle brain” and his lack of interest in using his cousin’s affection to his advantage, but it says nothing about his being gentle or kind."
+        },
+        "C": {
+          "recipe": "off-target: indifference",
+          "why_wrong": "Reading an angry letter without taking the pipe from his lips shows Robert’s calm indifference, but not that he is kind, and not directly that he lacks ambition."
+        },
+        "D": {
+          "recipe": "half-match with a contrary frame",
+          "why_wrong": "Alicia describes Robert’s kindness to stray dogs, but she presents it as self-indulgence, and nothing in the quotation concerns his lack of ambition."
+        }
+      },
+      "models": [
+        "2.13",
+        "2.11",
+        "2.20"
+      ],
+      "word_count": 47,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #8954, Lady Audley's Secret, by Mary Elizabeth Braddon (chapter 4 and later chapters on Robert Audley): all four quotations copied from this text; novel published in 1862",
+          "url": "https://www.gutenberg.org/ebooks/8954"
+        }
+      ],
+      "notes": "Medium. Literary (novel). Claim components: (1) little drive to get ahead, (2) gentle and kindhearted. The key is the narrator's one-sentence summary that holds both; A has only (1); D (Alicia's speech) mentions kind acts but frames them as selfish and lacks (1); C is indifference only. The sentence just before the key (\"a good fellow; a generous-hearted fellow ... listless, dawdling, indifferent, irresolute manner\") would also satisfy both parts, so it is deliberately not an option. Work check: Lady Audley, Braddon: no hit in any skill. Quotations verified word for word against Gutenberg #8954.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "no change; quotations verified verbatim against Gutenberg #8954 (Braddon's Aurora Floyd is the paused CoE item w4b6_11, a different work and character)"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.medium.w13b5_14",
+      "template": "Q1_P4_trend",
+      "subtype": "Data completion: change across four stands ordered by time since fire (fewer but bigger trees); distractors misstate a non-monotonic series as steady, cite a measure that contradicts \"bigger\", or misread an intermediate value",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In northern Finland, forest fires frequently sweep through pine stands without destroying every tree. To trace how such forests develop during the decades following a fire, Marjo Palviainen and colleagues examined four Scots pine stands in the Värriö Strict Nature Reserve that had last burned 2, 42, 60, and 152 years earlier. Comparing the stands, the researchers observed that as the interval since the most recent fire lengthened, the forest came to contain fewer but substantially larger trees: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "average tree height rose steadily, from 8.8 meters in the stand that had burned 2 years earlier to 17.0 meters in the stand that had burned 152 years earlier.",
+        "the number of trees per hectare fell from 1,438 to 213, while average tree height fell from 11.9 meters in the stand that had burned 2 years earlier to 8.8 meters in the one that had burned 42 years earlier.",
+        "average tree diameter rose steadily, from 9 centimeters in the stand that had burned 2 years earlier to 30 centimeters in the stand that had burned 60 years earlier.",
+        "the number of trees per hectare fell from 1,438 in the stand that had burned 2 years earlier to 213 in the one that had burned 152 years earlier, while average diameter rose from 9 to 30 centimeters."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Four Scots Pine Stands in Värriö Strict Nature Reserve, Finland, by Time since the Last Fire",
+        "columns": [
+          "Years since last fire",
+          "Trees per hectare",
+          "Average tree diameter (centimeters)",
+          "Average tree height (meters)"
+        ],
+        "rows": [
+          [
+            "2",
+            "1,438",
+            "9",
+            "11.9"
+          ],
+          [
+            "42",
+            "1,025",
+            "9",
+            "8.8"
+          ],
+          [
+            "60",
+            "788",
+            "11",
+            "9.5"
+          ],
+          [
+            "152",
+            "213",
+            "30",
+            "17.0"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement needs data showing both fewer trees and larger trees as time since fire increased. Choice D gives both: trees per hectare fell from 1,438 in the stand that burned 2 years earlier to 213 in the stand that burned 152 years earlier, while average diameter rose from 9 to 30 centimeters.",
+      "distractors": {
+        "A": {
+          "recipe": "INACC: misread series and wrong starting value",
+          "why_wrong": "The stand that burned 2 years earlier had an average height of 11.9 meters, not 8.8, and height did not rise steadily: it fell to 8.8 meters before rising."
+        },
+        "B": {
+          "recipe": "contradicts the claim: a true comparison pointing the other way",
+          "why_wrong": "Both figures are accurate, but a drop in tree height from 11.9 to 8.8 meters suggests smaller trees, not the larger ones the statement describes."
+        },
+        "C": {
+          "recipe": "INACC: wrong row for an endpoint",
+          "why_wrong": "The stand that burned 60 years earlier had an average diameter of 11 centimeters; the 30-centimeter average belongs to the stand that burned 152 years earlier."
+        }
+      },
+      "models": [
+        "2.15",
+        "2.40",
+        "2.34"
+      ],
+      "word_count": 79,
+      "sources": [
+        {
+          "what": "Palviainen, Pumpanen, Berninger, Ritala, Duan, Heinonsalo, Sun, Koster, Koster 2017, PLoS ONE 12(3): e0174720, Nitrogen balance along a northern boreal forest fire chronosequence (abstract and PMC full text, Table 1): Varrio Strict Nature Reserve, eastern Lapland, Finland; non-stand-replacing fires; Scots pine stands last burned 2, 42, 60 and 152 years before 2011; trees per hectare 1438, 1025, 788, 213; mean diameter at 1.3 m 9, 9, 11, 30; mean height 11.9, 8.8, 9.5, 17.0 m",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5373610/"
+        }
+      ],
+      "notes": "Medium. Chronosequence (different stands of different ages), described in the passage as a comparison of stands rather than as one forest over time. All four options checked against the table with Python: only D is accurate and fits \"fewer but larger\". Earth and life science (forest ecology). Duplicate check: Varrio, Palviainen, chronosequence (the other hit is a glacier-forefield soil item in w13b2), Scots pine, fire-return: no item on post-fire pine stands.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "core claim confirmed on the fetched source page; no change"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.medium.w13b5_15",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description: change from 2009 to 2012 in two habitats; the key compares the coral trend in both; distractors report another measure, one habitat without comparison, or a false reading",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Heron Reef, near the southern end of the Great Barrier Reef, is frequently battered by cyclone-driven waves and winter storms. From 2009 to 2012, Christopher Doropoulos and colleagues monitored permanent plots in two contrasting habitats: the shallow reef flat and the reef slope, which descends toward deeper water. In each plot the researchers estimated what proportion of the surface was occupied by living coral and by macroalgae, fleshy seaweeds that compete with corals for territory. According to the researchers, throughout the monitoring period corals recovered considerably more rapidly on the reef slope than on the reef flat.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "On the reef slope, coral cover rose from 7% to 31% between 2009 and 2012, while on the reef flat it rose only from 9% to 13%.",
+        "Macroalgal cover on the reef flat nearly doubled between 2009 and 2012, from 23% to 45%, while on the reef slope it remained at about 3%.",
+        "By 2012, living coral covered 31% of the monitored plots on the reef slope, up from 7% when monitoring began in 2009.",
+        "Coral cover increased roughly equally in the two habitats between 2009 and 2012, gaining about 4 percentage points on both the reef flat and the reef slope."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Coral and Macroalgal Cover in Monitored Plots at Heron Reef, 2009 and 2012 (percent of surface)",
+        "columns": [
+          "Habitat",
+          "Coral cover, 2009",
+          "Coral cover, 2012",
+          "Macroalgal cover, 2009",
+          "Macroalgal cover, 2012"
+        ],
+        "rows": [
+          [
+            "Reef flat",
+            "9",
+            "13",
+            "23",
+            "45"
+          ],
+          [
+            "Reef slope",
+            "7",
+            "31",
+            "3",
+            "3"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "To show that corals recovered faster on the slope than on the flat, the data must compare the change in coral cover in the two habitats. Choice A does: coral cover on the reef slope rose by 24 percentage points, from 7% to 31%, while on the reef flat it rose by only 4 points, from 9% to 13%.",
+      "distractors": {
+        "B": {
+          "recipe": "IRREL: accurate but another measure",
+          "why_wrong": "The macroalgae figures are accurate, but they describe seaweed, not coral, so they do not show how quickly corals recovered in each habitat."
+        },
+        "C": {
+          "recipe": "PART: one habitat only",
+          "why_wrong": "This accurately reports the rise on the reef slope, but without the reef flat figures it cannot show that corals recovered faster on the slope than on the flat."
+        },
+        "D": {
+          "recipe": "INACC: false reading",
+          "why_wrong": "Coral cover rose by 4 percentage points on the reef flat but by 24 points on the reef slope, so the gains were not about the same."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.12"
+      ],
+      "word_count": 97,
+      "sources": [
+        {
+          "what": "Doropoulos, Ward, Roff, Gonzalez-Rivero, Mumby 2015, PLoS ONE 10(5): e0128535, Linking demographic processes of juvenile corals to benthic recovery trajectories in two common reef habitats (abstract and PMC full text): Heron reef, southern Great Barrier Reef, frequently subjected to cyclone driven wave disturbances and winter storms; permanent plots monitored every six months, August 2009 to February 2012; macroalgal cover increased from 23 to 45% on the reef flat but remained at about 3% on the reef slope; coral cover increased on the reef slope from 7% to 31%, and on the reef flat from 9% to 13%",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4444195/"
+        }
+      ],
+      "notes": "Medium. The table gives start and end values (August 2009 and February 2012) as the paper's text reports them; the slope macroalgae value is the paper's \"~3%\" at both times. The conclusion is a single claim about coral, so the macroalgae option is accurate but irrelevant rather than a half-match. Verified with Python. Life science (coral reef ecology). Duplicate check: Heron Reef, Doropoulos, reef flat, reef slope, macroalgal cover: no item; the one coral-recovery item in the bank (CTC w7b1_01, Scott Reef after bleaching) concerns larval supply to an isolated reef, a different premise.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "no change; Scott Reef CTC w7b1_01 concerns larval supply to an isolated reef after bleaching, a different premise from habitat-dependent recovery at Heron Reef"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.medium.w13b5_16",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: two-measure claim (birds took off farther away at higher speeds, yet had less time left); distractors: one speed only, a compound with a reversed clause, a true comparison that does not show the loss of time",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Birds frequently fail to escape fast-moving vehicles. Travis DeVault and colleagues positioned animal carcasses on rural roads to attract turkey vultures and then drove a pickup truck directly toward the feeding birds at 30, 60, or 90 kilometers per hour; no vultures were struck. For each approach, the team recorded the flight initiation distance (the truck’s distance from the vultures when they took off) and the time that remained before the truck would have reached the birds. The researchers concluded that vultures departed when approaching trucks were farther away as speed increased, but not early enough to preserve an equivalent margin of safety.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "When the truck approached at 30 kilometers per hour, the vultures took off when it was an average of 73.8 meters away, leaving them about 8.9 seconds.",
+        "As truck speed rose from 30 to 90 kilometers per hour, the time the vultures had left fell from 8.9 to 5.5 seconds, and their flight initiation distance also fell, from 136.5 to 73.8 meters.",
+        "As truck speed rose from 30 to 90 kilometers per hour, the vultures took off with the truck farther away, 136.5 meters rather than 73.8, yet their time left fell from 8.9 to 5.5 seconds.",
+        "The time the vultures had left before the truck would have reached them was nearly the same at 60 and 90 kilometers per hour, about 5.6 and 5.5 seconds."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Turkey Vultures’ Responses to an Approaching Truck, by Truck Speed",
+        "columns": [
+          "Truck speed (kilometers per hour)",
+          "Average flight initiation distance (meters)",
+          "Average time remaining before truck reached birds (seconds)"
+        ],
+        "rows": [
+          [
+            "30",
+            "73.8",
+            "8.9"
+          ],
+          [
+            "60",
+            "94.1",
+            "5.6"
+          ],
+          [
+            "90",
+            "136.5",
+            "5.5"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The researchers’ conclusion combines two observations: the vultures took off farther from faster trucks, and they still ended up with less time to escape. Choice C shows both: from 30 to 90 kilometers per hour, the vultures’ average flight initiation distance climbed from 73.8 to 136.5 meters, but the time left before the truck would have reached them fell from 8.9 to 5.5 seconds.",
+      "distractors": {
+        "A": {
+          "recipe": "PART: one speed only",
+          "why_wrong": "These accurate figures describe only the slowest approaches, so they cannot show how the vultures’ responses changed as speed increased."
+        },
+        "B": {
+          "recipe": "INACC: compound with a reversed clause",
+          "why_wrong": "The time left did fall from 8.9 to 5.5 seconds, but flight initiation distance rose, not fell, from 73.8 meters at 30 kilometers per hour to 136.5 meters at 90."
+        },
+        "D": {
+          "recipe": "IRREL: a true comparison that does not show the claimed loss",
+          "why_wrong": "The times at 60 and 90 kilometers per hour were indeed nearly equal, but that shows no further loss of time between those speeds and says nothing about flight distance, so it does not support either part of the conclusion."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.42"
+      ],
+      "word_count": 103,
+      "sources": [
+        {
+          "what": "DeVault, Blackwell, Seamans, Lima, Fernandez-Juricic 2014, PLoS ONE 9(2): e87944, Effects of vehicle speed on flight initiation by turkey vultures: implications for bird-vehicle collisions (abstract and PMC full text, Table 3): turkey vultures baited to roads with animal carcasses; a truck drove directly toward them at 30, 60 or 90 kph; no vultures were struck; mean flight initiation distance 73.8, 94.1, 136.5 m; mean time-to-collision 8.9, 5.6, 5.5 s",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3913678/"
+        }
+      ],
+      "notes": "Medium. Multipart claim (two measures moving in opposite senses). Half-match risk avoided: no wrong option accurately supports one half; A is one speed only, B has a false clause, D is a true comparison that shows neither part. Verified with Python. Life science (animal behavior and road ecology). Duplicate check: turkey vulture, vehicle speed, bird-vehicle, DeVault: no item; flight initiation hits are lizard items (island tameness, predator removal) on different premises.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "core claim confirmed on the fetched source page; no change"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w13b5_17",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: read one cell (share of protected areas under pressure in a named region); value-only options from the neighboring rows",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Protected areas such as national parks are established to shield forests from clearing, but they are not always effective. Combining satellite records of forest loss from 2000 to 2012 with maps of protected areas, a team of researchers analyzed more than 3,000 reserves in moist tropical forests across four regions. They classified a reserve as under substantial deforestation pressure if the land just outside its boundary was losing forest at a rate above 0.1% a year. In Asia, for example, the researchers analyzed 1,626 protected areas and found that the share of them under substantial deforestation pressure was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "78%.",
+        "72%.",
+        "73%.",
+        "42%."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Moist Tropical Forest Protected Areas Analyzed, 2000–2012, by Region",
+        "columns": [
+          "Region",
+          "Countries included",
+          "Protected areas analyzed",
+          "Share under substantial deforestation pressure"
+        ],
+        "rows": [
+          [
+            "Africa",
+            "20",
+            "550",
+            "78%"
+          ],
+          [
+            "Asia",
+            "14",
+            "1,626",
+            "72%"
+          ],
+          [
+            "Neotropics",
+            "20",
+            "1,134",
+            "73%"
+          ],
+          [
+            "Australasia",
+            "2",
+            "66",
+            "42%"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement asks for the share of Asia’s protected areas that were under substantial deforestation pressure. In the table’s row for Asia, which lists 1,626 protected areas, that share is 72%.",
+      "distractors": {
+        "A": {
+          "recipe": "WGRP: another row's value",
+          "why_wrong": "78% is the share for Africa, not Asia."
+        },
+        "C": {
+          "recipe": "WGRP: another row's value",
+          "why_wrong": "73% is the share for the Neotropics, not Asia."
+        },
+        "D": {
+          "recipe": "WGRP: another row's value",
+          "why_wrong": "42% is the share for Australasia, not Asia."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.44",
+        "1.33"
+      ],
+      "word_count": 99,
+      "sources": [
+        {
+          "what": "Spracklen, Kalamandeen, Galbraith, Gloor, Spracklen 2015, PLoS ONE 10(12): e0143886, A global analysis of deforestation in moist tropical forest protected areas (abstract and PMC full text): forest loss 2000-2012 combined with protected-area data; 3376 PAs in 56 countries: 20 countries in Africa (550 reserves), 14 in Asia (1626), 20 in the Neotropics (1134), 2 in Australasia (66); substantial deforestation pressure defined as more than 0.1% per year forest loss in the outer 1 km buffer; share of PAs under such pressure: Africa 78%, Asia 72%, Neotropics 73%, Australasia 42%",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4669159/"
+        }
+      ],
+      "notes": "Easy. Simple lookup with value-only options from the other rows (two are close, 72% and 73%, as the real data are). Environment and geography. Duplicate check: Spracklen, protected areas with forest loss, deforestation pressure, buffer zone: no item (protected-area hits concern marine reserves and a kelp-forest WiC item).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "core claim confirmed on the fetched source page; no change"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w13b5_18",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: read one cell (share of cat scats containing invertebrates); value-only options from neighboring rows",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Domestic cats that roam freely outdoors can prey on many small animals, even when people feed them regularly. At an equestrian center on a college campus in northwestern Georgia, Susanna Kitts-Morgan and colleagues collected 210 droppings, or scats, from seven free-ranging farm cats that received commercial cat food daily, and they recorded what each scat contained. Remains of prey appeared frequently. For example, invertebrates were found in ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "41.90% of the scats.",
+        "75.24% of the scats.",
+        "21.43% of the scats.",
+        "2.38% of the scats."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Percentage of 210 Cat Scats Containing Each Item",
+        "columns": [
+          "Item",
+          "Scats containing item (%)"
+        ],
+        "rows": [
+          [
+            "Non-prey material (such as cat food)",
+            "91.43"
+          ],
+          [
+            "Hair",
+            "75.24"
+          ],
+          [
+            "Invertebrates",
+            "41.90"
+          ],
+          [
+            "Bones",
+            "21.43"
+          ],
+          [
+            "Teeth",
+            "12.86"
+          ],
+          [
+            "Feathers",
+            "2.38"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example concerns invertebrates. The table’s row for invertebrates shows that they were found in 41.90% of the 210 scats.",
+      "distractors": {
+        "B": {
+          "recipe": "WGRP: another row's value",
+          "why_wrong": "75.24% is the share of scats containing hair, not invertebrates."
+        },
+        "C": {
+          "recipe": "WGRP: another row's value",
+          "why_wrong": "21.43% is the share of scats containing bones, not invertebrates."
+        },
+        "D": {
+          "recipe": "WGRP: another row's value",
+          "why_wrong": "2.38% is the share of scats containing feathers, not invertebrates."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.43",
+        "1.38"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "Kitts-Morgan, Caires, Bohannon, Parsons, Hilburn 2015, PLoS ONE 10(3): e0120513, Free-ranging farm cats: home range size and predation on a livestock unit in Northwest Georgia (abstract and PMC full text, Table 4): seven cats at the Gunby equine center, Berry College campus, Mount Berry, Georgia; fed a commercial cat food daily; 210 feline scats; percentage of scats containing: non-prey material 91.43, hair 75.24, non-cat hair 54.43, cat hair 45.57, invertebrates 41.90, bones 21.43, teeth 12.86, feathers 2.38",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403806/"
+        }
+      ],
+      "notes": "Easy. Lookup with value-only options; the hair subrows (cat and non-cat hair) are left out of the table. Life science (animal behavior). Duplicate check: farm cat, free-ranging cat, Berry College, Kitts-Morgan, scat contents of domestic cats: no item (feral cat hits concern Australian foxes and cats and a fenced-nest item).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "core claim confirmed on the fetched source page; no change"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w13b5_19",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a social-learning hypothesis (groups with a trained demonstrator learn faster); off-target neophobia, off-target demonstrator identity, no-demonstrator groups learning alone",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Narrow-striped mongooses are small carnivores that live in groups in Madagascar. To find out whether these animals learn from one another, Bako Rasolofoniaina and colleagues presented wild mongoose groups in Kirindy Forest with a food box. The box could be opened in either of two ways, by pulling or by sliding a door. In some groups, one member had first been trained to open the box; other groups had no trained member. The researchers hypothesized that mongooses learn to solve new problems faster when they can watch an experienced group member.",
+      "stem": "Which finding, if true, would most directly support the researchers’ hypothesis?",
+      "options": [
+        "Mongooses that were slow to approach unfamiliar objects were no more or less likely than others to watch the trained member open the box.",
+        "The trained group members were usually the oldest and most dominant females in their groups.",
+        "Mongooses in groups without a trained member eventually learned to open the box on their own.",
+        "Mongooses in groups with a trained member needed fewer attempts to learn to open the box than mongooses in groups without one did."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The hypothesis is that mongooses learn new tasks faster when they can watch an experienced group member. Choice D compares groups with and without a trained member and finds that those with one learned in fewer attempts, just as the hypothesis predicts.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: wariness of new objects",
+          "why_wrong": "This concerns whether wary mongooses watched the trained member, not whether watching helped any mongoose learn faster."
+        },
+        "B": {
+          "recipe": "off-target: who the trained members were",
+          "why_wrong": "The age and rank of the trained members say nothing about how quickly the other mongooses learned."
+        },
+        "C": {
+          "recipe": "wrong subject: groups without a demonstrator only",
+          "why_wrong": "Learning without a trained member shows that mongooses can solve the box alone; it does not show that watching an experienced member speeds up learning."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.5",
+        "1.17"
+      ],
+      "word_count": 91,
+      "sources": [
+        {
+          "what": "Rasolofoniaina, Kappeler, Fichtel 2021, Animal Cognition 24(1): 165-175, Neophobia and social facilitation in narrow-striped mongooses (abstract and PMC full text): Mungotictis decemlineata, a group-living Malagasy euplerid; seven wild female groups in Kirindy Forest, Madagascar; two-option feeding box opened by pulling or sliding; in five groups one individual (the oldest and dominant female) was trained as a demonstrator, two groups were controls; individuals in demonstrator groups learned the task faster; neophobia did not co-vary with propensity to seek social information",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7829228/"
+        }
+      ],
+      "notes": "Easy. One-step operationalization (with vs without a demonstrator). Life science (animal behavior). Duplicate check: narrow-striped mongoose, Mungotictis, Kirindy, Rasolofoniaina, demonstrator (other hits concern birds and primates): no item.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "core claim confirmed on the fetched source page; no change"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w13b5_20",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: largest value in a single-series bar graph; value-only (name) options",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The Philippines has more species of shore fishes than any other place on Earth, yet few long-term records exist of what its fishers catch. To fill that gap, Margarita Lavides and colleagues interviewed more than 2,600 fishers about the catches they remembered from earlier decades. Using the fishers’ recollections of typical good days, the team estimated how much the catch of each of five large reef fishes had fallen from the 1950s to 2014. Of these five fishes, the one with the greatest estimated decline was the ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the statement?",
+      "options": [
+        "humphead wrasse.",
+        "giant grouper.",
+        "bumphead parrotfish.",
+        "mangrove red snapper."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": {
+        "kind": "bar graph",
+        "title": "Estimated Decline in Typical Catch of Five Reef Fishes in the Philippines, 1950s–2014",
+        "x_axis": "Fish",
+        "y_axis": "Estimated decline in catch (%)",
+        "description": "A bar graph shows the estimated percentage decline in the typical catch of five reef fishes in the Philippines between the 1950s and 2014. The decline was 88% for the bumphead parrotfish, 82% for the humphead wrasse, 74% for the giant grouper, 66% for the African pompano, and 64% for the mangrove red snapper.",
+        "data": [
+          {
+            "series": "Estimated decline",
+            "points": [
+              [
+                "Bumphead parrotfish",
+                88
+              ],
+              [
+                "Humphead wrasse",
+                82
+              ],
+              [
+                "Giant grouper",
+                74
+              ],
+              [
+                "African pompano",
+                66
+              ],
+              [
+                "Mangrove red snapper",
+                64
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The statement asks for the fish with the greatest estimated decline. In the graph, the tallest bar belongs to the bumphead parrotfish, whose typical catch declined by an estimated 88%, more than for any of the other four fishes.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong extreme: the second-largest decline",
+          "why_wrong": "The humphead wrasse’s decline of 82% is large, but it is smaller than the bumphead parrotfish’s decline of 88%."
+        },
+        "B": {
+          "recipe": "WGRP: a middle value",
+          "why_wrong": "The giant grouper’s estimated decline was 74%, smaller than those of the bumphead parrotfish and the humphead wrasse."
+        },
+        "D": {
+          "recipe": "wrong extreme: the smallest decline",
+          "why_wrong": "The mangrove red snapper had the smallest estimated decline of the five fishes, 64%."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.21"
+      ],
+      "word_count": 88,
+      "sources": [
+        {
+          "what": "Lavides, Molina, de la Rosa, Mill, Rushton, Stead, Polunin 2016, PLoS ONE 11(5): e0155752, Patterns of coral-reef finfish species disappearances inferred from fishers' knowledge in global epicentre of marine shorefish diversity (abstract): Philippines has the globally greatest number of shorefish species and no long-term fisheries data; 2655 face-to-face interviews, 2012-2014, fishers' recall of typical good days' catches; between the 1950s and 2014 mean perceived CPUE declined by 88% for bumphead parrotfish, 82% humphead wrasse, 66% African pompano, 74% giant grouper, 64% mangrove red snapper",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4871521/"
+        }
+      ],
+      "notes": "Easy. Single-series bar graph, five bars, value-only name options. \"Typical catch\" stands for the paper's perceived catch per unit effort on typical good days. Life science and fisheries. Duplicate check: bumphead, humphead, giant grouper, pompano, Lavides, fishers' recall in the Philippines: no item (fishers' knowledge items concern Maldives FADs and Peniche sardines).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "core claim confirmed on the fetched source page; no change"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w13b5_21",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a survey respondent illustrates a finding (a melodic waking sound goes with less grogginess); off-target loudness, liking for the sound, someone else's alarm",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Many people feel groggy and slow for a while after they wake up, a state known as sleep inertia. In an online survey, Stuart McFarlane and colleagues asked 50 people to describe the sound they used to wake up, how they felt about that sound, and how groggy they felt afterward. Participants also rated qualities of their waking sound, such as how melodic it seemed to them. From these responses, the researchers concluded that a waking sound that a person perceives as melodic may help reduce sleep inertia.",
+      "stem": "Which quotation from a survey respondent would best illustrate the researchers’ conclusion?",
+      "options": [
+        "“My alarm plays a song with a tune I can hum along to, and I find that I’m alert and clearheaded within a few minutes of getting up.”",
+        "“I use the loudest alarm sound my phone offers, because the quieter ones don’t wake me up at all.”",
+        "“I chose a song I really love as my alarm, but after months of hearing it every morning, I’ve started to dislike it.”",
+        "“I usually wake up to my roommate’s alarm, which goes off about half an hour before mine does.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that a waking sound perceived as melodic may reduce sleep inertia, the grogginess people feel after waking. In Choice A, the respondent describes a melodic alarm, “a song with a tune I can hum along to,” and reports feeling “alert and clearheaded” soon after waking, which illustrates that conclusion.",
+      "distractors": {
+        "B": {
+          "recipe": "off-target: loudness",
+          "why_wrong": "This respondent explains choosing a loud alarm but says nothing about whether the sound is melodic or how groggy they feel."
+        },
+        "C": {
+          "recipe": "off-target: liking for the sound",
+          "why_wrong": "The respondent describes how their feelings about their alarm song changed, not how groggy they feel after waking."
+        },
+        "D": {
+          "recipe": "off-target: whose alarm wakes them",
+          "why_wrong": "This explains which alarm wakes the respondent but says nothing about a melodic sound or grogginess."
+        }
+      },
+      "models": [
+        "1.13",
+        "1.26"
+      ],
+      "word_count": 88,
+      "sources": [
+        {
+          "what": "McFarlane, Garcia, Verhagen, Dyer 2020, PLoS ONE 15(1): e0215788, Alarm tones, music and their elements: analysis of reported waking sounds to counteract sleep inertia (abstract): sleep inertia is a reduction in alertness after waking; anonymous online questionnaire, 50 participants, preferred waking sound, feeling towards it and perceived sleep inertia; a sound ranked as melodic showed a significant relationship to reports of reduced perceived sleep inertia; no significant association with sound type or the participant's feeling toward the sound",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6986749/"
+        }
+      ],
+      "notes": "Easy. Invented quotations from unnamed respondents, generic in wording (no real published sentence; each phrase searched mentally for stock use). The conclusion keeps the paper's hedge (\"may help\"). Psychology. Duplicate check: sleep inertia, alarm tone, waking sound, McFarlane: no item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "no change; invented respondent quotations phrase-searched (WebSearch): no published match"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.easy.w13b5_22",
+      "template": "Q2_P5_control",
+      "subtype": "Data description: group comparison on the measure the conclusion names (share of targeted fish caught); distractors: another measure, one group only, a swapped reading",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In Buen Hombre, a fishing village in the Dominican Republic, spearfishers hunt on coral reefs in one of two ways. Some freedive, holding their breath on each dive; others breathe air pumped from a compressor through a hose, a method known as hookah diving. Tyler Pavlowich and Anne Kapuscinski mounted video cameras on fishers’ spearguns to compare the two methods. The researchers concluded that compressor divers were more successful than freedivers at catching the fish they chose to pursue.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Compressor divers encountered an average of 120 fish per hour of searching, compared with 48 fish per hour for freedivers.",
+        "Compressor divers caught 66% of the fish they targeted, while freedivers caught only 39% of the fish they targeted.",
+        "Freedivers caught 39% of the fish they targeted, and they encountered an average of 48 fish per hour of searching.",
+        "Compressor divers needed a median of 66 seconds to pursue and capture a fish, compared with 36 seconds for freedivers."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Spearfishing Results for Compressor Divers and Freedivers in Buen Hombre",
+        "columns": [
+          "Measure",
+          "Compressor divers",
+          "Freedivers"
+        ],
+        "rows": [
+          [
+            "Fish encountered per hour of searching",
+            "120",
+            "48"
+          ],
+          [
+            "Targeted fish that were caught (%)",
+            "66",
+            "39"
+          ],
+          [
+            "Median time to pursue and capture a fish (seconds)",
+            "36",
+            "66"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion is about success at catching the fish the divers chose to pursue. The table’s row for targeted fish that were caught shows that compressor divers caught 66% of the fish they targeted, compared with 39% for freedivers, which is what Choice B reports.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate comparison of another measure",
+          "why_wrong": "Seeing more fish is not the same as catching more of the fish pursued, so this accurate comparison does not address the conclusion."
+        },
+        "C": {
+          "recipe": "PART: one group only",
+          "why_wrong": "These figures describe freedivers alone, so they cannot show that compressor divers were more successful than freedivers."
+        },
+        "D": {
+          "recipe": "INACC: values swapped",
+          "why_wrong": "The table shows the reverse: compressor divers needed a median of 36 seconds and freedivers 66 seconds."
+        }
+      },
+      "models": [
+        "1.22",
+        "1.28"
+      ],
+      "word_count": 79,
+      "sources": [
+        {
+          "what": "Pavlowich, Kapuscinski 2017, PLoS ONE 12(7): e0181617, Understanding spearfishing in a coral reef fishery: fishers' opportunities, constraints, and decision-making (abstract and PMC full text): Buen Hombre, Montecristi National Park, northwest Dominican Republic; cameras mounted on spearguns; compressor (hookah) diving vs freediving; compressor divers saw 120 fish per hour of searching vs 48; compressor divers caught 66% of fish targeted vs 39% for freedivers; median handling time 36 s vs 66 s",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5531497/"
+        }
+      ],
+      "notes": "Easy. The conclusion names the measure directly (share of pursued fish caught), so the key is a one-row comparison; A is an accurate comparison of a different measure. \"Pumped from a compressor through a hose\" glosses the paper's compressor (hookah) diving. Fisheries and economics. Duplicate check: spearfish, speargun, hookah, Buen Hombre, Pavlowich: no item (compressor hits concern gas-well noise and a trompe).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "core claim confirmed on the fetched source page; no change"
+        ],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

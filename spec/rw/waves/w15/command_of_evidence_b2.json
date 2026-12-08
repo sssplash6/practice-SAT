@@ -1,0 +1,1900 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w15b2",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P67_criterion",
+        "name": "Data completion: passage criterion or presence/absence combined with the display"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: change over time"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w15b2_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim that the sex composition of an occupational sector captures partner opportunities better than residential sex ratios; key adds the comparison the claim needs (sector effect present where residential ratios are balanced)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Studies of relationship stability have repeatedly found that where the adult sex ratio is unbalanced, so that one sex enjoys an abundance of potential partners, marriages tend to dissolve more often. Most such studies have defined the pool of potential partners geographically, by the region where people live. Demographers Caroline Uggla and Gunnar Andersson contend that for working adults, the sex composition of an occupational sector captures the opportunity to encounter a new partner better than the sex ratio of a residential area does. Using Danish population registers covering everyone who married between 1981 and 2002, they examined whether divorce risk is associated with the proportion of opposite-sex workers in each person’s sector.",
+      "stem": "Which finding, if true, would most directly support Uggla and Andersson’s contention?",
+      "options": [
+        "Divorce risk was higher among people living in the Copenhagen area than among people living elsewhere in Denmark, regardless of the sector in which they worked.",
+        "Divorce risk rose with the share of opposite-sex workers in a person’s sector, and this association was present even among people whose residential areas had a balanced sex ratio.",
+        "Divorce risk was strongly associated with the sex ratio of a person’s residential area but showed no additional association with the sex composition of the person’s sector once residence was taken into account.",
+        "Divorce risk was similar for men and women working in sectors with a balanced sex ratio, and it declined with the duration of the marriage in both groups."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Uggla and Andersson contend that the sex composition of a sector “captures the opportunity to encounter a new partner better than the sex ratio of a residential area does.” If divorce risk rose with the share of opposite-sex workers in a sector even among people whose residential areas were balanced, the workplace measure would be picking up an effect that the residential measure misses, which is exactly what their contention predicts.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: accurate-sounding comparison on the wrong variable (residence), no sector comparison",
+          "why_wrong": "A difference between Copenhagen and the rest of Denmark concerns where people live, not the sex composition of their sector, so it cannot show that the sector measure captures anything the residential measure misses."
+        },
+        "C": {
+          "recipe": "OPP: the residential measure does all the work",
+          "why_wrong": "If the sector’s sex composition added nothing once residence was accounted for, the residential sex ratio would be the better measure, which weakens rather than supports the contention."
+        },
+        "D": {
+          "recipe": "TRAP: no comparison across sex ratios",
+          "why_wrong": "Similar risks for men and women in balanced sectors, and a decline with marriage duration, say nothing about whether risk changes as the share of opposite-sex workers changes, so the finding does not bear on the contention."
+        }
+      },
+      "models": [
+        "3.36",
+        "3.39",
+        "3.42"
+      ],
+      "sources": [
+        {
+          "what": "Uggla and Andersson 2018, Biology Letters, Higher divorce risk when mates are plentiful? Evidence from Denmark: Danish register data, marriages 1981 to 2002; sector sex ratio as a measure of opportunities to meet opposite-sex partners beyond residential areas; higher share of opposite-sex workers in one’s sector linked to higher divorce risk",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6170753/"
+        }
+      ],
+      "notes": "Social science (demography). Key paraphrased away from the passage; each wrong option true in its first part and failing on the comparison the contention needs. Duplicate checks: Uggla, divorce (literary and albatross items only), sex ratio (other premises), occupational sector: none on this study.",
+      "word_count": 113,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "explanation now quotes the passage word for word"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w15b2_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports the conclusion that landscape heterogeneity, not crop diversity, governs bird richness; key ties richness to heterogeneity components while holding crop diversity constant",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Cultivating a wider variety of crops across a farming landscape is often recommended as a way to support wildlife without withdrawing land from production, yet evidence that crop diversity benefits birds has been inconsistent. Ecologist Sarah Redlich and colleagues surveyed breeding birds in 14 agricultural landscapes in central Germany selected to differ independently in two respects: the diversity of annual crops cultivated and the heterogeneity of the landscape itself, meaning the variety of perennial habitats such as hedgerows and woodland and the size of its fields. They detected no relationship between crop diversity and the number of bird species, and they concluded that landscape heterogeneity, not what farmers plant, governs bird richness in such areas.",
+      "stem": "Which finding from the study, if true, would most directly support Redlich and colleagues’ conclusion?",
+      "options": [
+        "Landscapes with high crop diversity tended also to have smaller fields and more hedgerows than landscapes dominated by one or two crops.",
+        "Insect-eating birds, which depend on prey that varies among crop types, were more numerous in landscapes where a greater number of crop species were grown.",
+        "Bird richness in the landscapes was highest in late spring, when most annual crops had not yet grown tall enough to conceal ground-nesting birds.",
+        "Bird richness increased with the cover of perennial habitats and fell as average field size grew, whether a landscape had few or many crop types."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The team concluded that “landscape heterogeneity, not what farmers plant, governs bird richness.” Perennial habitat cover and field size are the components of heterogeneity the text names. If richness tracked those components in landscapes with few crop types and in landscapes with many alike, heterogeneity would be shaping richness independently of crop diversity, which is the conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: a confound consistent with either factor",
+          "why_wrong": "If diverse-crop landscapes also had smaller fields and more hedgerows, the two factors would move together, so no finding about them could tell which one governs richness; the study design depends on their varying independently."
+        },
+        "B": {
+          "recipe": "OPP: supports a crop-diversity effect",
+          "why_wrong": "More insect-eating birds where more crop species are grown is a benefit of crop diversity for a group of birds, the opposite of what the conclusion claims."
+        },
+        "C": {
+          "recipe": "OFF: seasonal timing, no comparison between landscapes",
+          "why_wrong": "When richness peaks within a season concerns the crops’ growth stage, not how landscapes differing in heterogeneity or crop diversity compare with one another."
+        }
+      },
+      "models": [
+        "3.36",
+        "3.42",
+        "3.28"
+      ],
+      "sources": [
+        {
+          "what": "Redlich, Martin, Wende and Steffan-Dewenter 2018, PLoS ONE, Landscape heterogeneity rather than crop diversity mediates bird diversity in agricultural landscapes: 14 landscapes in central Germany along independent gradients of crop diversity and landscape heterogeneity; no effect of crop diversity on bird richness; heterogeneity (perennial habitat diversity, field size, cropland amount) strongly associated with richness",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6070203/"
+        }
+      ],
+      "notes": "Life science (agricultural ecology), Germany. The key names the heterogeneity components (perennial habitat, field size) defined earlier in the passage, not the claim sentence. Duplicate checks: Redlich, crop diversity (a Mount Kenya seed-network item and a seed-saving RS item, different premises), landscape heterogeneity: none.",
+      "word_count": 115,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w15b2_03",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding supports local populations over long-range migration as the explanation for hadrosaurs’ wide distribution; key via the strontium record, OPP alternating distant signatures, TRAP hadrosaur differs from river-bound fish, irrelevant tooth replacement",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Fossils of certain hadrosaurs, the duck-billed dinosaurs of the Late Cretaceous, occur across a wide swath of North America, and the breadth of that distribution has been interpreted in two ways. Some paleontologists propose that herds undertook long seasonal migrations each year, so that the same populations ranged over thousands of kilometers; others hold that the species were simply widespread, each population confined to a comparatively restricted territory. Because tooth enamel incorporates strontium whose isotopic signature varies geographically, enamel formed at different times records where an animal fed. Paleontologist David Terrill and colleagues measured strontium isotopes along the teeth of a hadrosaur from Dinosaur Provincial Park in Alberta, Canada, and they argue that the wide distribution cannot be attributed to long-range migration.",
+      "stem": "Which finding from Terrill and colleagues’ analysis, if true, would most directly support their argument over the migration explanation?",
+      "options": [
+        "The ratios along the teeth varied as they grew, but every value matched a locality within about 80 kilometers of the park and none of the distant ones where the species occurs.",
+        "The isotope ratios along the teeth shifted between values typical of the park and values typical of a locality several hundred kilometers to the south, alternating with each year of the animal’s growth.",
+        "The isotope ratios varied more along the hadrosaur’s teeth than along the teeth of fish and crocodiles from the same site, animals that spend their whole lives in one river.",
+        "The hadrosaur’s teeth were replaced continuously throughout its life, so that each tooth records only the final year or two before it was shed."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The passage explains that enamel formed at different times “records where an animal fed.” Varying ratios show that the animal moved while its teeth grew, but if every value matched a locality within about 80 kilometers and none of the distant localities where the species occurs, its movements stayed within a small area. That is what the widespread-species view, with each population “confined to a comparatively restricted territory,” predicts, and it rules out herds that “ranged over thousands of kilometers.”",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: fits the migration explanation",
+          "why_wrong": "Ratios alternating each year between the park and a locality hundreds of kilometers away would record a yearly round trip, which is what seasonal migration predicts."
+        },
+        "C": {
+          "recipe": "TRAP: variation without distance, consistent with both explanations",
+          "why_wrong": "More variation than in animals confined to one river shows only that the hadrosaur moved more than a fish; both explanations predict that, and the finding does not say how far it moved."
+        },
+        "D": {
+          "recipe": "TRAP: a property of the method that bears on neither explanation",
+          "why_wrong": "How long a tooth records limits what the analysis can show, but it does not indicate where the animal fed, so it favors neither local populations nor migration."
+        }
+      },
+      "models": [
+        "3.14",
+        "3.48",
+        "3.9"
+      ],
+      "sources": [
+        {
+          "what": "Terrill, Henderson and Anderson 2020, Biology Letters, New application of strontium isotopes reveals evidence of limited migratory behaviour in Late Cretaceous hadrosaurs: strontium isotope ratios from fossil enamel of a hadrosaur from Dinosaur Provincial Park, Alberta; movement consistent with a range between the park and the South Saskatchewan River area, a minimum of about 80 km; continent-wide distribution of some hadrosaur species not the result of extremely long-range migration",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7115185/"
+        },
+        {
+          "what": "comparison with fish and crocodile teeth from single rivers (option C), tooth replacement (option D): both drawn from the paper’s methods and discussion as hypothetical findings",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7115185/"
+        }
+      ],
+      "notes": "Band 7 moves (reviewer rebuilt the key so that variation alone cannot decide it, and C as the variation-without-distance trap): two named explanations; the deciding mechanism (enamel records where the animal fed) sits in the sentence before the claim; stem 19 words naming the analysis and the claimants; one OPP, two TRAPs consistent with both explanations, no OFF. Earth science (paleontology), Canada. Duplicate checks: hadrosaur (a dinosaur-decline TSP item and a Parasaurolophus crest item, different premises), Terrill, Dinosaur Provincial Park, strontium migration dinosaur: none.",
+      "word_count": 122,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "claim softened to the paper (rules out long-range migration; populations ranging over a small area)",
+          "key rebuilt: ratios vary but all within 80 km, so variation alone does not decide",
+          "option C rebuilt as variation greater than river-bound animals (fits both views)",
+          "explanation and why_wrong C rewritten",
+          "option lengths or passage length adjusted so the key is not the longest option / passage length near the models’ median (check_rw)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Two named views; the mechanism (enamel records where the animal fed) sits before the claim; key needs variation plus the 80 km scale; B is the migration prediction, C fits both views, D is a property of the method. Discrimination: migration predicts distant signatures (B), the widespread view predicts local ones only (A); C does not split them."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w15b2_04",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding supports a muscle-based trigger over the energy-cost explanation of the walk-to-run transition; key is switching below the energetic crossover in both conditions, TRAP both speeds rise with the harness, OPP coincidence, irrelevant stride length",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "As people on a treadmill are made to accelerate, they switch from walking to running at a fairly predictable speed. The conventional explanation is energetic: above a certain speed, running costs less energy per meter than walking, and people switch at approximately the point where the two costs cross. Some physiologists instead attribute the transition to the legs: the muscles that lift the foot and push off the ground work progressively harder as walking speeds up, and the switch comes when they approach their limits. Daijiro Abe and colleagues had thirteen young men walk and run on a treadmill, both normally and in a harness that supported 30 percent of their body weight, a condition that reduces both the energy cost of walking and the muscular workload. Abe and colleagues concluded that energy cost alone cannot account for the transition.",
+      "stem": "Which finding from the study, if true, would most directly support Abe and colleagues’ conclusion over the energetic explanation?",
+      "options": [
+        "Both the speed at which participants switched to running and the speed at which running became the cheaper gait were higher with the harness than without it.",
+        "In both conditions, the speed at which participants switched to running coincided closely with the speed at which running became the cheaper gait.",
+        "In both conditions, participants switched from walking to running at a speed below the one at which running would have become cheaper than walking.",
+        "Participants’ stride length increased steadily as treadmill speed rose, and it was longer at every speed with the harness than without it."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "On the energetic explanation, people switch “at approximately the point where the two costs cross.” If participants switched at a speed below that point, and did so both normally and in the harness, they gave up walking while it was still the cheaper gait, so something other than energy cost must have prompted the switch, which is what Abe and colleagues concluded.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: consistent with both explanations",
+          "why_wrong": "The harness “reduces both the energy cost of walking and the muscular workload,” so both explanations predict that the switch would come at a higher speed with support; a rise in both speeds cannot tell the explanations apart."
+        },
+        "B": {
+          "recipe": "OPP: fits the energetic explanation",
+          "why_wrong": "A switch that coincides with the energetic crossover is exactly what the energy-cost explanation predicts, so this finding would support that explanation rather than the conclusion."
+        },
+        "D": {
+          "recipe": "irrelevant property of the same walkers",
+          "why_wrong": "Longer strides at higher speeds and with support describe how people walked, not when or why they switched, so the finding bears on neither explanation."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.6",
+        "3.14"
+      ],
+      "sources": [
+        {
+          "what": "Abe, Fukuoka and Horiuchi 2019, PeerJ, Why do we transition from walking to running? Energy cost and lower leg muscle activity before and after gait transition under body weight support: 13 healthy young males; treadmill walking and running under normal walking and 30% body weight support; energetically optimal transition speed was significantly faster than the preferred transition speed under both conditions, and both were faster with support; transition not triggered solely by minimization of whole-body energy expenditure",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6924320/"
+        }
+      ],
+      "notes": "Band 7 moves: two named explanations; the harness’s effect on both energy and muscle load (the fact the TRAP turns on) is stated before the claim sentence; stem 18 words; one OPP, one TRAP consistent with both, one irrelevant property. The key matches the paper’s actual finding (preferred speed below the energetic optimum in both conditions). Physiology (human locomotion), Japan. Duplicate checks: walk-to-run, gait transition, Abe D, body weight support: none.",
+      "word_count": 140,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "explanation and why_wrong A now quote the passage word for word"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Two named explanations; the harness effect (both energy and muscle load reduced) is stated before the claim; key needs the crossover definition plus both conditions; A (both speeds rise) is the design's own manipulation and fits both views; B is the energetic prediction; D irrelevant."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w15b2_05",
+      "template": "Q2_P8_multipart",
+      "subtype": "Interaction: black bears below brown bears in late summer but far above them at peak hyperphagia; distractors are accurate readings of the wrong period, a half-match, and a false reading",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Before hibernating, bears enter a period of hyperphagia, feeding intensively to accumulate fat reserves. Asian black bears in Japan fatten principally on hard mast such as acorns and beechnuts, whose yields vary sharply between years and between localities, whereas Eurasian brown bears in Sweden depend on berries that are more uniformly available. Biologist Boris Fuchs and colleagues fitted three female black bears and four female brown bears with implanted loggers that recorded heart rate, which rises with physical activity and metabolic rate, from summer until the animals entered their dens. The team concluded that the fattening season imposes a far greater metabolic demand on black bears than on brown bears, even though in late summer, before hyperphagia commences, black bears’ metabolic rate is lower than brown bears’.",
+      "stem": "Which choice best describes data from the table that support Fuchs and colleagues’ conclusion?",
+      "options": [
+        "After den entry, both species’ mean heart rates fell far below their late summer values, with black bears’ rate remaining about 10 beats per minute above brown bears’ rate.",
+        "Black bears’ mean heart rate was below brown bears’ in late summer but at the peak of hyperphagia was far above it, nearly double its own summer value.",
+        "Brown bears’ mean heart rate changed relatively little between late summer and the peak of hyperphagia, whereas black bears’ heart rate was lowest after den entry.",
+        "Black bears’ mean heart rate exceeded brown bears’ in all three periods, and the gap between the species was largest at the peak of hyperphagia."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Mean Heart Rate of Female Bears in Three Periods (beats per minute)",
+        "columns": [
+          "Period",
+          "Asian black bears (Japan)",
+          "Eurasian brown bears (Sweden)"
+        ],
+        "rows": [
+          [
+            "Late summer (121 to 84 days before denning)",
+            "60",
+            "79"
+          ],
+          [
+            "Peak of hyperphagia (35 to 20 days before denning)",
+            "119",
+            "70"
+          ],
+          [
+            "After den entry",
+            "30",
+            "20"
+          ]
+        ],
+        "note": "The brown bear value at the peak of hyperphagia is approximate."
+      },
+      "figure": null,
+      "explanation": "The conclusion has two parts: the fattening season demands far more of black bears, and in late summer black bears’ metabolic rate “is lower than brown bears’.” Because heart rate “rises with physical activity and metabolic rate,” the table supports both parts at once: black bears’ late summer rate (60) is below brown bears’ (79), yet at the peak of hyperphagia it reaches 119, nearly double its summer value and far above the brown bears’ roughly 70.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate, wrong period (den entry)",
+          "why_wrong": "The hibernation values (30 and 20) are read correctly, but the conclusion concerns the fattening season and late summer, which this comparison leaves out."
+        },
+        "C": {
+          "recipe": "half-match: brown bears’ small change plus an irrelevant black bear reading",
+          "why_wrong": "Brown bears’ rate changed little (79 to about 70), and black bears’ low value after den entry concerns hibernation; neither comparison shows black bears below brown bears in late summer or far above them at the peak, which is what the conclusion needs."
+        },
+        "D": {
+          "recipe": "false reading",
+          "why_wrong": "In late summer black bears’ rate (60) was below brown bears’ (79), so black bears did not exceed brown bears in all three periods."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.26",
+        "3.16"
+      ],
+      "sources": [
+        {
+          "what": "Fuchs et al. 2019, Biology Letters, Heart rate during hyperphagia differs between two bear species: three female Asian black bears (Japan) and four female Eurasian brown bears (Sweden); heart rate 121 to 84 days before denning 60 vs 79 bpm; black bears peaked at a mean of 119 bpm 35 to 20 days before denning, about 50 bpm above brown bears; after den entry 30 vs 20 bpm; black bears feed on hard mast, brown bears on berries",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6371904/"
+        }
+      ],
+      "notes": "Table values from the paper’s results text; the brown bear peak value (70) is derived from the stated difference of about 50 bpm (reviewer rounded the writer’s 69 to 70, since the paper gives only the difference) and is flagged as approximate in the table note. Life science (animal physiology), Japan and Sweden. Duplicate checks: hyperphagia (none), brown bear and black bear items (other premises: diets, hibernation genetics, urban bears), Fuchs: none.",
+      "word_count": 129,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "brown bear peak value 69 changed to 70 (paper gives only “about 50 bpm” below the black bears’ 119)",
+          "second half of the claim rebuilt on what the paper asserts (lower heart rate, hence metabolic rate, before hyperphagia) instead of “less active species”",
+          "explanation and why_wrong C rewritten",
+          "option lengths or passage length adjusted so the key is not the longest option / passage length near the models’ median (check_rw)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w15b2_06",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation with an indirect verb (intimates): Volpone prizes the scheming over the wealth; distractors worship gold, praise riches’ power, explain the scheme’s basis",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Volpone is a 1606 play by Ben Jonson. Volpone, a wealthy Venetian without heirs, pretends to be dying so that those who expect to inherit his fortune will shower him with presents. Although he opens the play by worshipping his gold, Jonson intimates that what Volpone prizes is the scheming by which he acquires wealth rather than the wealth itself: ______",
+      "stem": "Which quotation from Volpone most effectively illustrates the claim?",
+      "options": [
+        "“Hail the world’s soul, and mine! more glad than is / The teeming earth to see the long’d-for sun / Peep through the horns of the celestial Ram, / Am I, to view thy splendour darkening his.”",
+        "“Riches, the dumb God, that giv’st all men tongues; / That canst do nought, and yet mak’st men do all things; / The price of souls; even hell, with thee to boot, / Is made worth heaven.”",
+        "“I have no wife, no parent, child, ally, / To give my substance to; but whom I make / Must be my heir: and this makes men observe me: / This draws new clients daily, to my house.”",
+        "“Yet I glory / More in the cunning purchase of my wealth, / Than in the glad possession; since I gain / No common way.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Volpone prizes “the scheming by which he acquires wealth rather than the wealth itself.” In the quotation he says he glories “More in the cunning purchase of my wealth, / Than in the glad possession”: the cunning acquisition ranks above the possessing, which is the preference the claim describes.",
+      "distractors": {
+        "A": {
+          "recipe": "opposite stance: adoration of the gold itself",
+          "why_wrong": "Volpone here greets his gold as the “world’s soul” and rejoices in viewing its splendour, which is the worship of wealth the claim says is not what he truly prizes."
+        },
+        "B": {
+          "recipe": "keyword lure: the power of riches",
+          "why_wrong": "These lines praise what riches can do to men, the “price of souls,” and say nothing about scheming or about Volpone preferring acquisition to possession."
+        },
+        "C": {
+          "recipe": "half-match: explains the scheme, not what he prizes",
+          "why_wrong": "Volpone explains why clients court him (he has no heir), which describes the basis of his scheme but not that he values the scheming above the wealth."
+        }
+      },
+      "models": [
+        "3.37",
+        "3.11",
+        "3.17"
+      ],
+      "sources": [
+        {
+          "what": "Ben Jonson, Volpone; Or, The Fox (1606), Act 1, Scene 1, text of all four quotations",
+          "url": "https://www.gutenberg.org/ebooks/4039"
+        }
+      ],
+      "notes": "Quotations copied verbatim from the Gutenberg text (apostrophes made curly, line breaks as slashes). Jonson appears in the bank only through an epigram (To My Book) in a TSP item; Volpone is unused. Elizabethan verse for the hard tier, claim with an indirect verb.",
+      "word_count": 61,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w15b2_07",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an art historian challenges an underlined claim (Stern’s Suenos as a faithful record with no viewpoint of her own); distractors side with the claim, praise technique, note the series’ incompleteness",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Trained at the Bauhaus, the German-born photographer Grete Stern emigrated to Argentina in the 1930s. From 1948 to 1951 she produced approximately 150 photomontages for Idilio, a weekly magazine addressed to working-class women, to illustrate a column in which an expert offered psychoanalytic interpretations of dreams that readers had submitted. <u>Because Stern worked to a commission defined by the magazine, the Sueños (Dreams) series is best understood as a faithful visual transcription of the readers’ dreams, with little room for a perspective of her own.</u> Only 46 of the approximately 150 montages survive as negatives.",
+      "stem": "Which quotation from an art historian most directly challenges the underlined claim in the text?",
+      "options": [
+        "“The dreams were the magazine’s raw material, but the montages are Stern’s own commentary: again and again they turn the readers’ scenes into sly critiques of the roles women were expected to fill at home and of the psychoanalytic advice the column dispensed beside them.”",
+        "“Stern’s montages are at their most impressive precisely where they efface the artist: she gave each dream the literal, dreamlike form the column’s editors wanted, and the series owes its documentary interest to that restraint rather than to any argument of her own.”",
+        "“The Bauhaus training shows in every frame, in the clean cuts and the careful balance of figures against empty space, and it is this technical discipline, far more than the dream material the magazine supplied, that lifts the series above the ordinary illustration of its day.”",
+        "“That only 46 of the roughly 150 montages survive as negatives makes any account of the series provisional; what remains suggests a photographer working quickly, week after week, to turn a stranger’s dream into a single arresting image.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that the series is “a faithful visual transcription of the readers’ dreams, with little room for a perspective of her own.” The quotation argues the reverse: the montages are “Stern’s own commentary” and turn the dreams into “sly critiques” of women’s roles and of the column’s advice, so they carry a viewpoint and are not a neutral record.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: sides with the underlined claim",
+          "why_wrong": "Praising the montages for effacing the artist and for restraint “rather than to any argument of her own” restates the claim instead of challenging it."
+        },
+        "C": {
+          "recipe": "TRAP: reconciliation on technique that misses the claim",
+          "why_wrong": "Crediting the series to technical discipline says nothing about whether the images record the dreams faithfully or express Stern’s own view, so it leaves the claim untouched."
+        },
+        "D": {
+          "recipe": "half-match: the incomplete record and the weekly pace",
+          "why_wrong": "Noting how few montages survive and how quickly they were made qualifies what can be known but does not dispute that the images were a faithful record without a viewpoint."
+        }
+      },
+      "models": [
+        "3.21",
+        "3.3",
+        "3.32"
+      ],
+      "sources": [
+        {
+          "what": "Grete Stern: Bauhaus training; from 1948 worked for Idilio, a women’s magazine aimed at lower and lower-middle class women; Los Suenos illustrated the column El psicoanalisis te ayudara, readers submitted dreams analyzed by an expert and illustrated by Stern through photomontage; about 150 made, 46 survive in negatives; surreal interpretations that subtly pushed back on the magazine’s traditional values with feminist critique of Argentine gender roles and of the psychoanalytic project",
+          "url": "https://en.wikipedia.org/wiki/Grete_Stern"
+        }
+      ],
+      "notes": "Every clause of each invented quotation checked against the page: feminist critique of gender roles and of the psychoanalytic project (A), editors’ brief and documentary framing (B, from the passage’s own premise), Bauhaus training (C), 46 of about 150 surviving and weekly production (D). Arts (photography), Argentina. Duplicate checks: Grete Stern, Idilio (none), photomontage (a Sammy Baloji item, different premise).",
+      "word_count": 97,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "“a psychoanalyst” changed to “an expert” (the page says the dreams were analyzed by “the expert”)",
+          "dropped the unsourced “exhibited internationally” clause",
+          "explanation and why_wrong B now quote the passage and option word for word"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.hard.w15b2_08",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Two comparisons across years showing a rank reversal (Bangladesh below Indonesia in 2000, above in 2020); distractors reverse a comparison, give a true comparison without a reversal, cherry-pick a single decade",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Rice is the staple grain of most of Asia, and the region’s output has expanded over the past two decades as improved varieties and irrigation raised yields. Growth, however, has been uneven: in several countries production peaked around 2010 and then receded, while in others it continued to climb. The divergence becomes apparent when production at the beginning, middle and end of the period is compared. A student researching the trend observes that these divergent trajectories have reshuffled the ranking of the region’s producers, so that countries which once trailed their neighbors now surpass them. For example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "Vietnam produced more rice than Bangladesh in 2000 but less in 2020, since Vietnam’s output stalled after 2010 while Bangladesh’s kept rising.",
+        "Thailand produced less rice than Vietnam in every year shown, although both countries’ output grew between 2000 and 2010.",
+        "Bangladesh produced less rice than Indonesia in 2000 but more in 2020, after Indonesia’s output fell back from its 2010 level.",
+        "Myanmar’s output grew by more than half between 2000 and 2010, the largest proportional rise of any of the five countries in that decade."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Rice Production in Five Asian Countries (millions of tonnes)",
+        "columns": [
+          "Country",
+          "2000",
+          "2010",
+          "2020"
+        ],
+        "rows": [
+          [
+            "Bangladesh",
+            "36.3",
+            "49.5",
+            "56.1"
+          ],
+          [
+            "Indonesia",
+            "51.9",
+            "59.3",
+            "54.6"
+          ],
+          [
+            "Myanmar",
+            "21.3",
+            "32.6",
+            "26.4"
+          ],
+          [
+            "Thailand",
+            "24.9",
+            "34.7",
+            "31.0"
+          ],
+          [
+            "Vietnam",
+            "32.5",
+            "40.0",
+            "42.8"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example must show that different trajectories “reshuffled the ranking.” In 2000 Bangladesh (36.3) produced less than Indonesia (51.9); in 2020 Bangladesh (56.1) produced more than Indonesia (54.6), whose output had fallen from 59.3 in 2010. One country rose past another, which is a change in rank.",
+      "distractors": {
+        "A": {
+          "recipe": "reversed comparison (false)",
+          "why_wrong": "Vietnam (32.5) produced less than Bangladesh (36.3) in 2000, not more, so there was no reversal between these two countries."
+        },
+        "B": {
+          "recipe": "accurate, no change in rank",
+          "why_wrong": "Thailand did stay below Vietnam in all three years, but a ranking that never changes cannot illustrate a reshuffled ranking."
+        },
+        "D": {
+          "recipe": "cherry-picked single decade, no comparison of rank",
+          "why_wrong": "Myanmar’s rise from 21.3 to 32.6 is the largest proportional gain of the decade, but one country’s growth rate says nothing about its rank relative to the others."
+        }
+      },
+      "models": [
+        "3.30",
+        "3.29",
+        "2.32"
+      ],
+      "sources": [
+        {
+          "what": "Rice production by country, FAO data via Our World in Data; values for 2000, 2010 and 2020 rounded to 0.1 million tonnes",
+          "url": "https://ourworldindata.org/grapher/rice-production"
+        }
+      ],
+      "notes": "Data checked by script: B (Thailand below Vietnam all years) true but no reversal; D true (Myanmar +53%, next Thailand +39%); A false; C true and the only rank reversal among the pairs named. Economics and geography (agriculture), Asia. Duplicate checks: rice production (none), the countries named appear only in other premises.",
+      "word_count": 98,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 15,
+        "fixes": [
+          "dropped the unsourced causes of the post-2010 declines",
+          "option lengths or passage length adjusted so the key is not the longest option / passage length near the models’ median (check_rw)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P67_criterion.hard.w15b2_09",
+      "template": "Q1_P67_criterion",
+      "subtype": "Passage criterion combined with the display: visits divided by area as the measure of pressure; key names the smallest park as the most pressured, distractors apply the proxy the wrong way, contain one false clause, or rest on something the table cannot settle",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Annual visit counts are the figures the National Park Service reports most prominently, and parks are routinely ranked by them. Managers concerned with congestion, however, caution that a raw count reveals little about how crowded a park feels. A park that distributes its visitors over thousands of square kilometers of backcountry can absorb millions of people with little strain, whereas a compact park channels a comparable number onto a handful of roads and trails. For that reason, planners who compare parks often divide annual visits by area to obtain visits per square kilometer, treating that ratio, rather than the total, as the measure of pressure on a park. By this measure, among the parks in the table, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Yellowstone, which receives more visits than any park in the table except Zion, comes under the greatest pressure, since its visits are spread across by far the largest area of the five.",
+        "Acadia, which receives the fewest visits of the five, comes under the greatest pressure, with roughly forty times as many visits per square kilometer as Yellowstone.",
+        "Zion comes under greater pressure than Acadia, since Zion receives about 900,000 more visits per year while covering a smaller area.",
+        "Grand Canyon comes under greater pressure than Rocky Mountain, because its visitors are concentrated on the South Rim rather than spread through its backcountry."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Area and Recreation Visits for Five US National Parks, 2025",
+        "columns": [
+          "Park",
+          "Area (square kilometers)",
+          "Recreation visits (millions)"
+        ],
+        "rows": [
+          [
+            "Acadia",
+            "198.6",
+            "4.08"
+          ],
+          [
+            "Grand Canyon",
+            "4,862.9",
+            "4.43"
+          ],
+          [
+            "Rocky Mountain",
+            "1,075.8",
+            "4.17"
+          ],
+          [
+            "Yellowstone",
+            "8,983.2",
+            "4.76"
+          ],
+          [
+            "Zion",
+            "595.9",
+            "4.98"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The passage defines pressure as “visits per square kilometer,” so each park’s visits must be divided by its area. Acadia has the fewest visits (4.08 million) but by far the smallest area (198.6 km²), giving about 20,500 visits per square kilometer; Yellowstone’s 4.76 million visits over 8,983.2 km² give about 530. Acadia’s ratio is the highest of the five and roughly forty times Yellowstone’s.",
+      "distractors": {
+        "A": {
+          "recipe": "WDIR: the proxy applied the wrong way",
+          "why_wrong": "Spreading visits over the largest area lowers visits per square kilometer; Yellowstone’s ratio (about 530) is the lowest in the table, not the highest."
+        },
+        "C": {
+          "recipe": "INACC: compound with one false clause",
+          "why_wrong": "Zion does receive about 900,000 more visits than Acadia, but it covers a larger area (595.9 km² against 198.6), and its ratio (about 8,400) is below Acadia’s."
+        },
+        "D": {
+          "recipe": "OUTS: a claim the table cannot settle, and false by the ratio",
+          "why_wrong": "Where visitors gather inside a park is not in the table, and by the stated measure Grand Canyon (about 910 per km²) is under less pressure than Rocky Mountain (about 3,900)."
+        }
+      },
+      "models": [
+        "3.27",
+        "3.22",
+        "3.16"
+      ],
+      "sources": [
+        {
+          "what": "List of national parks of the United States: area in acres and square kilometers and recreation visitors (2025) for Acadia, Grand Canyon, Rocky Mountain, Yellowstone and Zion (National Park Service figures as tabulated on the page)",
+          "url": "https://en.wikipedia.org/wiki/List_of_national_parks_of_the_United_States"
+        }
+      ],
+      "notes": "Band 7 moves: the display’s measure (visits) must be translated through a relation stated in the passage (divide by area) before the blank can be filled; five divisions and a ranking (visits per km²: Acadia 20,540; Zion 8,364; Rocky Mountain 3,877; Grand Canyon 911; Yellowstone 530); options are compound clauses of 21 to 27 words; one WDIR, one INACC, one OUTS. Verified by script. Social science (geography, recreation management), United States. Duplicate checks: national park visit (none), Acadia, Zion (none in data items).",
+      "word_count": 118,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "The display's measure must be divided by area before the blank can be filled (proxy), five divisions and a ranking, compound options; A applies the proxy the wrong way, C has one false clause (Zion's area), D rests on something the table cannot settle. Key is the park with the fewest visits."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.hard.w15b2_10",
+      "template": "Q1_P2_extreme",
+      "subtype": "Filter (islands lying in a lake) then extreme (largest); distractors are the overall largest island (filter ignored), the second-largest lake island, and a compound with one false clause",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Most of the world’s large islands lie in the sea, but lakes contain islands as well, and a few of those are substantial. Because even the largest lakes are minute beside the oceans, the largest freshwater islands appear modest against the great sea islands; nevertheless, the largest of them extend over thousands of square kilometers. Geographers comparing islands therefore customarily specify the body of water in which an island lies, since an island unremarkable among sea islands may be the largest of its category. A student assembling such comparisons observes that the table lists islands in both seas and lakes and that, of the islands listed, the largest lying in a lake is ______",
+      "stem": "Which choice most effectively uses data from the table to complete the text?",
+      "options": [
+        "Sicily, at 25,498 square kilometers, more than twice the area of Hawaiʻi and more than five times the area of the four lake islands in the table combined.",
+        "Olkhon, at 730 square kilometers, larger than both Samosir and Isle Royale but less than a tenth the area of Hawaiʻi and only about a quarter that of Manitoulin.",
+        "Manitoulin, at 2,766 square kilometers, about a ninth of Sicily’s area and less than a third of Hawaiʻi’s, yet larger than the other three lake islands combined.",
+        "Samosir, at 630 square kilometers, larger than Olkhon and nearly a fifth larger than Isle Royale, though less than a quarter the area of Manitoulin."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Area of Six Islands",
+        "columns": [
+          "Island",
+          "Body of water",
+          "Area (square kilometers)"
+        ],
+        "rows": [
+          [
+            "Sicily",
+            "Mediterranean Sea",
+            "25,498"
+          ],
+          [
+            "Hawaiʻi",
+            "Pacific Ocean",
+            "10,493"
+          ],
+          [
+            "Manitoulin",
+            "Lake Huron",
+            "2,766"
+          ],
+          [
+            "Olkhon",
+            "Lake Baikal",
+            "730"
+          ],
+          [
+            "Samosir",
+            "Lake Toba",
+            "630"
+          ],
+          [
+            "Isle Royale",
+            "Lake Superior",
+            "535"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The blank asks for the largest island among those lying in a lake, so the two sea islands, Sicily and Hawaiʻi, are excluded. Of the four lake islands, Manitoulin (2,766 square kilometers) is the largest; it is about a ninth of Sicily’s 25,498 and less than a third of Hawaiʻi’s 10,493, and it exceeds Olkhon, Samosir and Isle Royale together (730 + 630 + 535 = 1,895).",
+      "distractors": {
+        "A": {
+          "recipe": "filter ignored: the largest island overall",
+          "why_wrong": "Sicily is the largest island in the table and both comparisons are accurate (the four lake islands total 4,661 square kilometers), but it lies in the Mediterranean Sea, not in a lake."
+        },
+        "B": {
+          "recipe": "wrong extreme within the filtered set",
+          "why_wrong": "Olkhon does lie in a lake and the comparisons are accurate, but Manitoulin, also a lake island, is nearly four times its size, so Olkhon is not the largest."
+        },
+        "D": {
+          "recipe": "INACC: compound with one false clause",
+          "why_wrong": "Samosir is larger than Isle Royale and smaller than a quarter of Manitoulin, but it is smaller than Olkhon (630 against 730), not larger, so one clause misreads the table."
+        }
+      },
+      "models": [
+        "3.44"
+      ],
+      "sources": [
+        {
+          "what": "List of islands by area: Sicily 25,498 km², Hawaiʻi 10,493 km², Manitoulin 2,766 km² (noted as the largest lake island)",
+          "url": "https://en.wikipedia.org/wiki/List_of_islands_by_area"
+        },
+        {
+          "what": "Olkhon Island: area 730 km², Lake Baikal",
+          "url": "https://en.wikipedia.org/wiki/Olkhon_Island"
+        },
+        {
+          "what": "Samosir: area 630 km², Lake Toba",
+          "url": "https://en.wikipedia.org/wiki/Samosir"
+        },
+        {
+          "what": "Isle Royale: area 535.4 km², Lake Superior",
+          "url": "https://en.wikipedia.org/wiki/Isle_Royale"
+        }
+      ],
+      "notes": "Reviewer replaced the writer’s segmented-mirror telescope table: it reused three of the four telescopes of live command_of_evidence.Q1_P3_pairwise.easy.w2b4_21 under the same segmented-mirror framing (w5b3_22 was withdrawn for the same reason), and the list page’s first-light years contradicted the telescopes’ own pages (Keck 1 1990, Hobby-Eberly 1996, Gran Telescopio Canarias 2007, Gemini South 2000). Band 7 move (as in 3.44): a filter on a categorical column (lake, read from the body-of-water names) before the extreme; options name the island, the value and a comparison clause. Values checked against the pages: 730 + 630 + 535 = 1,895 < 2,766; 25,498 / 2,766 = 9.2; 25,498 / 10,493 = 2.4; 730 / 10,493 = 0.07. Earth science (geography). Duplicate checks: Manitoulin (only a Daphne Odjig quotation item), Olkhon, Samosir, Isle Royale, Lake Toba, lake island (a TSP w11 item mentions lake islands in another sense): none a lake-island comparison. Reviewer lengthened the options to a mean of 27 words (band-7 check 9) with second comparison clauses: 25,498 / 4,661 = 5.5; 730 / 2,766 = 0.26; 2,766 / 10,493 = 0.26; 630 / 535 = 1.18; 630 / 2,766 = 0.23.",
+      "word_count": 114,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "item replaced: the telescope table duplicated live w2b4_21 and its first-light years were wrong; rebuilt as lake islands (filter then extreme) on Wikipedia data; subject withdrawn and the new one claimed in claims.txt",
+          "option lengths or passage length adjusted so the key is not the longest option / passage length near the models’ median (check_rw)",
+          "options lengthened to a mean of 27 words with table-checked comparison clauses (band-7 check 9)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Filter (body of water is a lake) before the extreme, with the overall largest island failing the filter; options are compound clauses with a value and a comparison; B is accurate for its cells but not the extreme, D fails on one clause, A is accurate but ignores the filter. Three reads, a filter and a sum to verify the key."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w15b2_11",
+      "template": "T2_lit_quote",
+      "subtype": "Two-part claim (disapproves of his son’s bookishness, tolerates it for a promise to his late wife); half-match distractors carry one part each, a fourth is a keyword lure about the mother",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The Amateur Gentleman is a 1913 novel by Jeffery Farnol. John Barty, a former prizefighter who keeps an inn, has just learned that his son Barnabas has unexpectedly inherited a fortune. The narrator presents John as a man who disapproves of his son’s bookish inclinations but has tolerated them out of loyalty to a promise made to Barnabas’s late mother: ______",
+      "stem": "Which quotation from The Amateur Gentleman most effectively illustrates the claim?",
+      "options": [
+        "“Sometimes when I’ve seen you a-stooping your back over your reading, or cramping your fist round a pen, Barnabas, why—I’ve took it hard, Barnabas, hard, I’ll not deny—But Natty Bell has minded me as it was her wish and so—why—there y’ are.”",
+        "“If you’d only followed your nat’ral gifts, Barnabas, I say you might ha’ been Champion of England to-day, wi’ Markisses an’ Lords an’ Earls proud to shake your hand.”",
+        "“She made me promise as you should be taught to read an’ cypher—an’ taught I’ve had you according—for a promise is a promise, Barnabas—an’ there y’ are.”",
+        "“When—your mother were alive, Barnabas, she used to keep all my accounts for me. She likewise larned me to spell my own name wi’ a capital G for John, an’ a capital B for Barty.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: John disapproves of his son’s bookishness, and he tolerates it because of a promise to Barnabas’s mother. In the quotation John admits that seeing Barnabas at his reading and writing he has “took it hard” (the disapproval), and that he has put up with it because Natty Bell reminded him “it was her wish” (the loyalty to her wish).",
+      "distractors": {
+        "B": {
+          "recipe": "half-match: disapproval only",
+          "why_wrong": "John’s regret that Barnabas did not follow his gifts into the prize ring shows his disappointment, but nothing here mentions the promise or the mother."
+        },
+        "C": {
+          "recipe": "half-match: the promise only",
+          "why_wrong": "John explains the promise and that he has kept it, but the quotation shows no disapproval of the reading and writing it concerns."
+        },
+        "D": {
+          "recipe": "keyword lure: the mother’s learning",
+          "why_wrong": "These lines recall the mother’s own schooling and bookkeeping; they say nothing about Barnabas’s habits, John’s view of them, or a promise."
+        }
+      },
+      "models": [
+        "2.11",
+        "2.13",
+        "2.10"
+      ],
+      "sources": [
+        {
+          "what": "Jeffery Farnol, The Amateur Gentleman (1913), Chapter I, text of all four quotations",
+          "url": "https://www.gutenberg.org/ebooks/9879"
+        }
+      ],
+      "notes": "Quotations copied verbatim from the Gutenberg text (double hyphens rendered as closed em dashes, apostrophes curly). Farnol and this novel are unused in the bank.",
+      "word_count": 61,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w15b2_12",
+      "template": "T2_lit_quote",
+      "subtype": "Two-part claim (enjoys the attention, performs for the crowd); distractors describe her dress, show indignation at teasing, show absorption in the attention without performance",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Liza of Lambeth is an 1897 novel by W. Somerset Maugham. Liza Kemp, a young factory worker, appears in her street one Saturday evening in a new violet dress, and her neighbors greet her with shouting and teasing. The narrator presents Liza as someone who not only enjoys the attention but deliberately performs for the assembled crowd: ______",
+      "stem": "Which quotation from Liza of Lambeth most effectively illustrates the claim?",
+      "options": [
+        "“It was a young girl of about eighteen, with dark eyes, and an enormous fringe, puffed-out and curled and frizzed, covering her whole forehead from side to side, and coming down to meet her eyebrows. She was dressed in brilliant violet, with great lappets of velvet.”",
+        "“‘Garn!’ said Liza indignantly. ‘I’ll swipe yer over the snitch if yer talk ter me. I got the mayterials in the West Hend, didn’t I?’”",
+        "“Liza put on the air of a conquering hero, and sauntered on, enchanted at the uproar. She stuck out her elbows and jerked her head on one side.”",
+        "“Liza had been so intent on her new dress and the comment it was exciting that she had not noticed the organ.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim says Liza enjoys the attention and performs for the crowd. In the quotation she is “enchanted at the uproar,” which is the enjoyment, and she “put on the air of a conquering hero” and struck a pose, sticking out her elbows and jerking her head, which is the performance.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: her appearance",
+          "why_wrong": "A description of the dress and hat shows what drew the crowd’s attention, not how Liza felt about it or what she did in response."
+        },
+        "B": {
+          "recipe": "near emotion: indignation rather than enjoyment",
+          "why_wrong": "Liza’s angry retort answers a tease about the dress; it shows irritation, not pleasure in the attention or a show put on for the crowd."
+        },
+        "D": {
+          "recipe": "half-match: absorbed in the attention, no performance",
+          "why_wrong": "Being intent on the comment her dress excited suggests she cared about the attention, but the sentence shows no performing; it only explains why she missed the organ."
+        }
+      },
+      "models": [
+        "2.13",
+        "2.11",
+        "2.36"
+      ],
+      "sources": [
+        {
+          "what": "W. Somerset Maugham, Liza of Lambeth (1897), Chapter 1, text of all four quotations",
+          "url": "https://www.gutenberg.org/ebooks/16517"
+        }
+      ],
+      "notes": "Quotations copied verbatim from the Gutenberg text (apostrophes and quotation marks made curly; the key is cut at a sentence boundary). Maugham appears in the bank only through other works; Liza of Lambeth is unused.",
+      "word_count": 58,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w15b2_13",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a conclusion that cave lions comprised at least two subspecies (Beringian and western Eurasian); key is consistent morphological difference between the regions, distractors concern modern lions, fossil ages, and a finding that blurs the division",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The cave lion, which ranged across Eurasia and into North America during the Late Pleistocene, has been classified variously as a subspecies of the living lion and as a species of its own. David Stanton and colleagues sequenced mitochondrial genomes from 31 cave lion specimens spanning the animal’s former range. The sequences fell into two deeply divergent groups, one confined to Beringia, the region spanning Siberia and Alaska, and the other distributed across western Eurasia, and the team concluded that cave lions themselves comprised at least two subspecies.",
+      "stem": "Which finding, if true, would most directly support the team’s conclusion?",
+      "options": [
+        "Mitochondrial sequences from living lions in Africa show considerably less variation than those from living lions in Asia.",
+        "Skulls of cave lions from Beringia differ consistently in size and shape from skulls of cave lions found in Europe.",
+        "Cave lion remains from Beringia are on average several thousand years younger than the oldest remains from western Eurasia.",
+        "Several cave lion specimens from western Eurasia carried mitochondrial sequences typical of the Beringian group."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The team’s conclusion rests on two genetic groups, one “confined to Beringia” and the other “distributed across western Eurasia.” If cave lion skulls from Beringia also differed consistently from those found in Europe, the two populations would be distinct in body as well as in genes, which is the kind of regional difference that defines a subspecies.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong subject: living lions",
+          "why_wrong": "Variation among living lions in Africa and Asia says nothing about whether the extinct cave lions were divided into regional groups."
+        },
+        "C": {
+          "recipe": "off-target: age of the remains",
+          "why_wrong": "A difference in the ages of fossils from the two regions does not show that the animals in them were different kinds of cave lion."
+        },
+        "D": {
+          "recipe": "opposite: blurs the division",
+          "why_wrong": "Beringian-type sequences turning up in western Eurasia would mean the two groups were not separated by region, which undercuts the basis for two subspecies."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.33",
+        "2.4"
+      ],
+      "sources": [
+        {
+          "what": "Stanton et al. 2020, Scientific Reports, Early Pleistocene origin and extensive intra-species diversity of the extinct cave lion: 31 cave lion mitochondrial genomes; two deeply diverged clades, one restricted to Beringia and the other prevalent across western Eurasia; in line with earlier observations that Beringian and European cave lions were morphologically distinct; results support cave lions existing as at least two subspecies",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7387438/"
+        }
+      ],
+      "notes": "The key matches the paper’s own supporting observation (Beringian skulls smaller, morphologically distinct); the passage omits it so the finding stays hypothetical. Life science (paleogenetics), Eurasia and North America. Duplicate checks: cave lion (none), Stanton (other people), Beringia (Upward Sun River and other premises).",
+      "word_count": 88,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "explanation now quotes the passage word for word",
+          "option lengths or passage length adjusted so the key is not the longest option / passage length near the models’ median (check_rw)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w15b2_14",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Two comparisons on two measures (shorter river, larger discharge); distractors reverse a comparison, give a true pair that fits the length-equals-discharge view, and misname the shortest river",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Rivers are commonly compared by length, but a river’s discharge, the volume of water it delivers to the sea each second, depends more on precipitation over its drainage basin than on the distance it travels. Rivers draining the humid tropics can therefore carry far more water than considerably longer rivers that traverse arid or cold regions. A student researching the question observes that length is an unreliable guide to discharge; for example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "the Congo is shorter than the Yenisei yet carries less than half as much water to the sea.",
+        "the Congo is both longer than the Orinoco and carries more water than it does.",
+        "the Brahmaputra is the shortest of the five rivers yet has the greatest discharge.",
+        "the Orinoco is roughly half the length of the Mississippi yet carries nearly twice as much water."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Length and Average Discharge of Five Rivers",
+        "columns": [
+          "River",
+          "Length (kilometers)",
+          "Average discharge (cubic meters per second)"
+        ],
+        "rows": [
+          [
+            "Congo",
+            "5,118",
+            "41,400"
+          ],
+          [
+            "Orinoco",
+            "3,010",
+            "39,000"
+          ],
+          [
+            "Brahmaputra",
+            "3,848",
+            "27,000"
+          ],
+          [
+            "Mississippi",
+            "6,084",
+            "21,300"
+          ],
+          [
+            "Yenisei",
+            "5,816",
+            "20,200"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example must show length failing as a guide to discharge. The Orinoco is 3,010 kilometers long, about half the Mississippi’s 6,084, yet its discharge of 39,000 cubic meters per second is nearly twice the Mississippi’s 21,300: the shorter river carries far more water.",
+      "distractors": {
+        "A": {
+          "recipe": "reversed comparison",
+          "why_wrong": "The Congo is shorter than the Yenisei, but it carries about twice as much water (41,400 against 20,200), not less than half."
+        },
+        "B": {
+          "recipe": "accurate but fits the view the claim rejects",
+          "why_wrong": "The Congo is longer than the Orinoco and does carry more water, so this pair shows length and discharge agreeing, which cannot illustrate that length is a poor guide."
+        },
+        "C": {
+          "recipe": "wrong extreme on both measures",
+          "why_wrong": "The Orinoco, not the Brahmaputra, is the shortest river in the table, and the Congo has the greatest discharge."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.24",
+        "2.27"
+      ],
+      "sources": [
+        {
+          "what": "List of rivers by discharge: average discharge (m³/s) and length (km) for the Congo, Orinoco, Brahmaputra, Mississippi and Yenisei",
+          "url": "https://en.wikipedia.org/wiki/List_of_rivers_by_discharge"
+        }
+      ],
+      "notes": "Checked by script: D true (3,010/6,084 = 0.49; 39,000/21,300 = 1.83); A false; B true but not illustrative; C false. Earth science (hydrology). Duplicate checks: river discharge (none), Congo River (two items, other premises), Orinoco, Yenisei: none in data items.",
+      "word_count": 73,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [
+          "option lengths or passage length adjusted so the key is not the longest option / passage length near the models’ median (check_rw)"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.medium.w15b2_15",
+      "template": "Q1_P4_trend",
+      "subtype": "Trend contrast between countries on a line graph (Poland more than doubled, France lower in 2020 than 2000); distractors are a false rise, a false 'every year' comparison, and a true but partial description of two flat countries",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Apples are cultivated throughout the temperate world, and output in some countries has risen sharply as growers have planted new orchards, while elsewhere production has stagnated or declined. Output in Turkey, Poland, Italy and France, four of the region’s larger producers, illustrates the pattern. A student comparing the trends concludes that growth has been concentrated in particular countries rather than distributed across the region. For example, ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the example?",
+      "options": [
+        "Poland’s production more than doubled between 2000 and 2020, while France’s was lower in 2020 than in 2000.",
+        "Italy’s production rose steadily from 2000 to 2020, overtaking Turkey’s by 2015.",
+        "Turkey’s production was higher than Poland’s in every year shown, and the gap between the two widened after 2015.",
+        "France’s and Italy’s production both stayed between about 1.7 and 2.5 million tonnes throughout the period."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Apple Production in Four Countries, 2000–2020",
+        "x_axis": "Year",
+        "y_axis": "Production (millions of tonnes)",
+        "description": "Four lines across the years 2000, 2005, 2010, 2015 and 2020; y-axis 0 to 5 in steps of 1. Poland: about 1.45 in 2000, 2.07 in 2005, 1.88 in 2010, 3.17 in 2015, 3.56 in 2020. Turkey: about 2.40, 2.57, 2.60, 2.57, then 4.30 in 2020. Italy: about 2.23, 2.19, 2.20, 2.47, 2.46. France: about 2.13, 1.83, 1.75, 1.97, 1.74. Poland rises past Turkey in 2015; Turkey jumps above all others in 2020; Italy and France stay roughly flat.",
+        "data": [
+          {
+            "series": "Poland",
+            "points": [
+              [
+                "2000",
+                1.45
+              ],
+              [
+                "2005",
+                2.07
+              ],
+              [
+                "2010",
+                1.88
+              ],
+              [
+                "2015",
+                3.17
+              ],
+              [
+                "2020",
+                3.56
+              ]
+            ]
+          },
+          {
+            "series": "Turkey",
+            "points": [
+              [
+                "2000",
+                2.4
+              ],
+              [
+                "2005",
+                2.57
+              ],
+              [
+                "2010",
+                2.6
+              ],
+              [
+                "2015",
+                2.57
+              ],
+              [
+                "2020",
+                4.3
+              ]
+            ]
+          },
+          {
+            "series": "Italy",
+            "points": [
+              [
+                "2000",
+                2.23
+              ],
+              [
+                "2005",
+                2.19
+              ],
+              [
+                "2010",
+                2.2
+              ],
+              [
+                "2015",
+                2.47
+              ],
+              [
+                "2020",
+                2.46
+              ]
+            ]
+          },
+          {
+            "series": "France",
+            "points": [
+              [
+                "2000",
+                2.13
+              ],
+              [
+                "2005",
+                1.83
+              ],
+              [
+                "2010",
+                1.75
+              ],
+              [
+                "2015",
+                1.97
+              ],
+              [
+                "2020",
+                1.74
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The student’s conclusion is that growth was “concentrated in particular countries rather than distributed across the region.” Poland rose from about 1.45 million tonnes in 2000 to about 3.56 million in 2020, more than double, while France fell from about 2.13 million to about 1.74 million over the same years: strong growth in one country beside a decline in another.",
+      "distractors": {
+        "B": {
+          "recipe": "false reading",
+          "why_wrong": "Italy’s line is roughly flat (about 2.2 to 2.5 million tonnes) and never rises above Turkey’s."
+        },
+        "C": {
+          "recipe": "false 'every year' comparison",
+          "why_wrong": "Poland’s production (about 3.17 million tonnes) was above Turkey’s (about 2.57 million) in 2015, so Turkey was not higher in every year shown."
+        },
+        "D": {
+          "recipe": "accurate but partial: two flat countries only",
+          "why_wrong": "France and Italy did stay within that range, but describing two countries without growth cannot show that growth was concentrated elsewhere; the contrast with a growing country is missing."
+        }
+      },
+      "models": [
+        "2.15",
+        "2.34",
+        "2.40"
+      ],
+      "sources": [
+        {
+          "what": "Apple production by country, FAO data via Our World in Data; values for 2000, 2005, 2010, 2015 and 2020 rounded to 0.01 million tonnes",
+          "url": "https://ourworldindata.org/grapher/apple-production"
+        }
+      ],
+      "notes": "Figure rendered with satbank.rw_figures.render; four series. Values checked by script with a reading tolerance of 0.1. Economics (agriculture), Europe and Turkey. Duplicate checks: apple product (none); apple appears in the bank only in other senses (apple plant roots, Apple the company).",
+      "word_count": 67,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 20,
+        "fixes": [
+          "dropped the unsourced dwarf-tree explanation",
+          "explanation now quotes the passage word for word",
+          "option lengths or passage length adjusted so the key is not the longest option / passage length near the models’ median (check_rw)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.medium.w15b2_16",
+      "template": "Q2_P4_trend",
+      "subtype": "Accelerating trend on a line graph (each decade added more than the one before); distractors give the endpoints only, a false doubling claim, and a single decade's proportional rise",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Mass production of plastics began in the early 1950s, and the material rapidly displaced glass, metal, and paper in packaging and innumerable other applications. Drawing on figures compiled by industrial ecologist Roland Geyer and colleagues, a student examining the growth of the industry concludes that production has not merely continued to rise but has accelerated, with each decade since 1950 adding more tonnes of output than the decade before it.",
+      "stem": "Which choice best describes data from the graph that support the student’s conclusion?",
+      "options": [
+        "Production was about 2 million tonnes in 1950 and about 460 million tonnes in 2019, a more than two-hundredfold increase over the period shown.",
+        "Production roughly doubled in every decade shown, from about 2 million tonnes in 1950 to about 313 million tonnes in 2010.",
+        "Production rose by about 35 million tonnes during the 1970s, by about 50 million during the 1980s, and by about 90 million during the 1990s.",
+        "Between 1960 and 1970, production more than quadrupled, from about 8 million tonnes to about 35 million, the largest proportional increase of any decade shown."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Global Plastic Production, 1950–2019",
+        "x_axis": "Year",
+        "y_axis": "Production (millions of tonnes)",
+        "description": "One line across 1950, 1960, 1970, 1980, 1990, 2000, 2010 and 2019; y-axis 0 to 500 in steps of 100. Values: about 2 in 1950, 8 in 1960, 35 in 1970, 70 in 1980, 120 in 1990, 213 in 2000, 313 in 2010 and 460 in 2019. The line curves upward, steeper with each decade.",
+        "data": [
+          {
+            "series": "World",
+            "points": [
+              [
+                "1950",
+                2
+              ],
+              [
+                "1960",
+                8
+              ],
+              [
+                "1970",
+                35
+              ],
+              [
+                "1980",
+                70
+              ],
+              [
+                "1990",
+                120
+              ],
+              [
+                "2000",
+                213
+              ],
+              [
+                "2010",
+                313
+              ],
+              [
+                "2019",
+                460
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The conclusion is that each decade added more output than the one before. The graph shows production rising from about 35 to 70 million tonnes in the 1970s (about 35 million added), from 70 to 120 in the 1980s (about 50 million), and from 120 to 213 in the 1990s (about 90 million): the amount added grows decade by decade, which is the acceleration the student describes.",
+      "distractors": {
+        "A": {
+          "recipe": "endpoints only, no change in rate",
+          "why_wrong": "Comparing 1950 with 2019 shows that production rose enormously, but two points cannot show whether each decade added more than the last."
+        },
+        "B": {
+          "recipe": "false reading",
+          "why_wrong": "Production did not double in every decade: it rose from about 213 million tonnes in 2000 to about 313 million in 2010, far less than double."
+        },
+        "D": {
+          "recipe": "single decade, proportional rather than added tonnes",
+          "why_wrong": "The 1960s’ fourfold rise is accurate, but one decade’s proportional increase says nothing about whether later decades added more tonnes, and in added tonnes the 1960s (about 27 million) were among the smallest."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.12",
+        "2.22"
+      ],
+      "sources": [
+        {
+          "what": "Global plastics production 1950 to 2019 (Geyer, Jambeck and Law 2017, updated) via Our World in Data; values in millions of tonnes",
+          "url": "https://ourworldindata.org/grapher/global-plastics-production"
+        }
+      ],
+      "notes": "Figure rendered with satbank.rw_figures.render; one series. Increments per decade checked by script: 6, 27, 35, 50, 93, 100, then 147 for 2010 to 2019. Technology and industry (materials), global. Duplicate checks: plastic production, plastics production (none); other plastic items concern waste, bacteria on marine plastics and recycling.",
+      "word_count": 70,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.medium.w15b2_17",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an art historian supports a two-part claim (the lesson shown as identity-building rather than ordinary schooling); distractors describe realist technique, the historical demand the painting records, and the work’s later reception",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In 1959, as Singapore moved toward self-government and an anticipated merger with Malaya, the painter Chua Mia Tee completed National Language Class, which depicts young Singaporeans of different ethnic backgrounds seated around a table learning Malay from a teacher. In an essay on the painting, a student claims that Chua presents the language lesson not as ordinary schooling but as an act of constructing a shared national identity.",
+      "stem": "Which quotation from an art historian best supports the student’s claim?",
+      "options": [
+        "“Chua painted the scene with the careful realism of the Equator Art Society, to which he belonged: the figures are individualized, the light falls plainly across the table, and nothing in the handling calls attention to the painter rather than his subject.”",
+        "“The round table places no one above another, and the teacher’s two simple questions, asking each pupil’s name and where they live, turn a language drill into an invitation to young people of different backgrounds to speak as one community.”",
+        "“The painting records a specific moment: in the late 1950s, students in Singapore’s Chinese-medium schools were demanding to learn Malay rather than English, the language of the colonial administration, and Chua’s classroom gives that demand a human face.”",
+        "“Chua’s later career as a portraitist of ministers and presidents has led some to read National Language Class as official commemoration, but in 1960 it was shown by an artists’ society that the authorities regarded with suspicion.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The student’s claim is that the lesson is shown “not as ordinary schooling but as an act of constructing a shared national identity.” The quotation reads the painting that way: the round table makes the students equals, and the teacher’s questions “turn a language drill into an invitation to young people of different backgrounds to speak as one community,” which is a shared identity being formed rather than a routine lesson.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: technique and style",
+          "why_wrong": "How carefully and plainly the scene is painted says nothing about whether the lesson stands for something beyond schooling."
+        },
+        "C": {
+          "recipe": "half-match: the historical demand without the identity point",
+          "why_wrong": "The quotation explains what the painting documents, students’ demand to learn Malay, but it treats the picture as a record of a demand, not as a depiction of a shared identity being built."
+        },
+        "D": {
+          "recipe": "wrong relation: reception of the work",
+          "why_wrong": "How the painting has been read in light of Chua’s later commissions concerns its reception, not what the lesson in the picture is made to mean."
+        }
+      },
+      "models": [
+        "2.23",
+        "2.29"
+      ],
+      "sources": [
+        {
+          "what": "Chua Mia Tee: National Language Class (1959) depicts Singaporeans of different ethnicities learning Malay to free themselves from English; left-wing Chinese school students demanded to study Malay instead of English; the painting reflects an emerging Malayan national identity with Malay uniting communities; round table symbolizing equality; the teacher’s questions Siapa nama kamu? Di-mana awak tinggal?; Chua a member of the realist Equator Art Society, which showed the painting in 1960 and was seen as left-leaning; later portraits of ministers and presidents",
+          "url": "https://en.wikipedia.org/wiki/Chua_Mia_Tee"
+        }
+      ],
+      "notes": "Every clause of each invented quotation checked against the page (round table and equality, the two questions, different ethnicities, Chinese-school students’ demand for Malay over English, Equator Art Society realism and its 1960 exhibition and left-leaning reputation, later portraits of ministers and the president). Arts (painting), Singapore. Duplicate checks: Chua Mia Tee, National Language Class (none).",
+      "word_count": 68,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "explanation now quotes the passage word for word"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w15b2_18",
+      "template": "Q1_P1_lookup",
+      "subtype": "Filter rows by a threshold (fewer than 10,000 described species); distractors pair the right group with a wrong one",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Biologists have formally described more than two million species, and the inventory keeps expanding as new ones are named. Vertebrates, the animals with backbones, constitute only a small fraction of that total, and the groups within them differ enormously in size. According to a tabulation compiled from the IUCN Red List, among the five vertebrate groups in the table, the only groups with fewer than 10,000 described species are ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "amphibians and reptiles.",
+        "mammals and reptiles.",
+        "birds and reptiles.",
+        "amphibians and mammals."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Number of Described Species in Five Vertebrate Groups",
+        "columns": [
+          "Group",
+          "Described species"
+        ],
+        "rows": [
+          [
+            "Amphibians",
+            "8,918"
+          ],
+          [
+            "Birds",
+            "11,185"
+          ],
+          [
+            "Fishes",
+            "37,288"
+          ],
+          [
+            "Mammals",
+            "6,815"
+          ],
+          [
+            "Reptiles",
+            "12,502"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement asks for the groups with fewer than 10,000 described species. In the table, amphibians have 8,918 and mammals 6,815; birds (11,185), reptiles (12,502) and fishes (37,288) are all above 10,000.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong group: birds exceed the threshold",
+          "why_wrong": "Amphibians are below 10,000, but reptiles, at 12,502, are not."
+        },
+        "B": {
+          "recipe": "wrong group: reptiles exceed the threshold",
+          "why_wrong": "Mammals are below 10,000, but reptiles, at 12,502, are not."
+        },
+        "C": {
+          "recipe": "both groups exceed the threshold",
+          "why_wrong": "Birds and reptiles both have more than 10,000 described species."
+        }
+      },
+      "models": [
+        "1.12",
+        "1.40",
+        "1.30"
+      ],
+      "sources": [
+        {
+          "what": "Number of described species by group (IUCN Red List tally) via Our World in Data: amphibians 8,918; birds 11,185; fishes 37,288; mammals 6,815; reptiles 12,502",
+          "url": "https://ourworldindata.org/grapher/number-of-described-species"
+        }
+      ],
+      "notes": "Easy lookup with a filter, as in official 1.12 (rows where moons = 1). Life science (biodiversity). Duplicate checks: described species (items that mention described species in other premises, none a species-count table).",
+      "word_count": 71,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w15b2_19",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a hypothesis that a resin coating helps assassin bugs capture prey; key compares resin-deprived and resin-equipped bugs, distractors concern when the coating is applied, a property of the resin, and a finding that shows no advantage",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Tool use, in which an animal manipulates a detached object to obtain some benefit, is uncommon among insects. Several species of assassin bug, however, coat their bodies with adhesive plant resins, and biologists have suspected that the coating helps the bugs capture prey. Fernando Soley and Marie Herberstein studied an assassin bug of the genus Gorareduvius in Western Australia, where the bugs scrape resin from the leaves of spinifex grass and apply it meticulously to their forelegs. The researchers hypothesized that the resin coating gives the bugs an advantage in capturing prey.",
+      "stem": "Which finding, if true, would most directly support the researchers’ hypothesis?",
+      "options": [
+        "In staged encounters, bugs whose resin had been removed caught prey less often than bugs that kept their coating.",
+        "Bugs applied resin to their forelegs within hours of hatching, before they had encountered any prey.",
+        "The resin stayed sticky for several days after the bugs applied it, even in the dry heat of the region.",
+        "Prey that touched a bug coated with resin escaped as often as prey that touched a bug without resin."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The hypothesis is that the resin coating “gives the bugs an advantage in capturing prey.” If bugs without resin caught prey less often than bugs that kept their coating, with everything else the same, the coating itself would be improving capture, which is exactly the advantage the hypothesis proposes.",
+      "distractors": {
+        "B": {
+          "recipe": "off-target: when the coating is applied",
+          "why_wrong": "Applying resin soon after hatching shows the behavior is inborn, but it says nothing about whether the coating helps the bugs catch prey."
+        },
+        "C": {
+          "recipe": "off-target: a property of the resin",
+          "why_wrong": "How long the resin stays sticky describes the material, not whether coated bugs capture prey more successfully."
+        },
+        "D": {
+          "recipe": "opposite: no advantage",
+          "why_wrong": "If prey escaped coated and uncoated bugs equally often, the resin would give no advantage in capture, the reverse of the hypothesis."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.8",
+        "1.29"
+      ],
+      "sources": [
+        {
+          "what": "Soley and Herberstein 2023, Biology Letters, Assassin bugs enhance prey capture with a sticky resin: Gorareduvius sp. in the East Kimberley region of Western Australia scrape resin from spinifex (Triodia) leaves and apply it to their forelegs; staged interactions of resin-deprived and resin-equipped bugs with ants and flies; resin conveyed a clear predatory advantage (about 33% higher probability of capture); behaviour present in all individuals including first-instar nymphs",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10130711/"
+        }
+      ],
+      "notes": "Reviewer replaced the writer’s Iron Age sheep item (Turó de la Font de la Canya): it repeated the enamel-strontium local-versus-distant premise of w15b2_03 in the same batch and of live items in other skills (CoE w3b7_09, Inferences w11b3_01, w8b2_03). The key states the paper’s actual finding as a hypothetical; B is also a real finding (first-instar nymphs apply resin) but bears on stereotypy, not advantage. Life science (animal behavior), Australia. Duplicate checks: Gorareduvius, Reduviidae, spinifex resin: none; “assassin bug” appears once in the bank (Boundaries w2b3_23, Acanthaspis corpse camouflage, a different species and premise); resin items concern other subjects.",
+      "word_count": 92,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "item replaced: the sheep-and-goat strontium premise repeated w15b2_03 and live strontium items; rebuilt on Soley and Herberstein 2023 (assassin bug resin); subject withdrawn and the new one claimed in claims.txt",
+          "option lengths or passage length adjusted so the key is not the longest option / passage length near the models’ median (check_rw)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w15b2_20",
+      "template": "Q1_P2_extreme",
+      "subtype": "Largest value on a bar graph (Argentina, not the crop’s homeland Mexico); distractors name wrong countries as largest or give a true but irrelevant smallest",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Maize, also called corn, was domesticated in Mexico thousands of years ago, but today it is cultivated on every inhabited continent and is processed into animal feed and industrial products as well as consumed as food. Production statistics from the United Nations Food and Agriculture Organization (FAO) illustrate how far the crop has spread beyond its homeland. For example, in 2020, ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the example?",
+      "options": [
+        "Mexico was the largest maize producer of the four countries, with about 27 million tonnes.",
+        "Ukraine was the largest maize producer of the four countries, with about 30 million tonnes.",
+        "Argentina, not Mexico, was the largest maize producer of the four countries, with about 58 million tonnes.",
+        "South Africa was the smallest maize producer of the four countries shown, with only about 16 million tonnes."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": {
+        "kind": "bar graph",
+        "title": "Maize Production in Four Countries, 2020",
+        "x_axis": "Country",
+        "y_axis": "Production (millions of tonnes)",
+        "description": "Four bars; y-axis 0 to 70 in steps of 10. Argentina: about 58 million tonnes. Mexico: about 27. South Africa: about 16. Ukraine: about 30.",
+        "data": [
+          {
+            "series": "Production",
+            "points": [
+              [
+                "Argentina",
+                58.4
+              ],
+              [
+                "Mexico",
+                27.4
+              ],
+              [
+                "South Africa",
+                15.8
+              ],
+              [
+                "Ukraine",
+                30.3
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The example illustrates how far maize has spread beyond its homeland. In the graph, Argentina’s bar, at about 58 million tonnes, is the tallest of the four, well above Mexico’s roughly 27 million: the largest producer shown is not the country where the crop originated.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong extreme (the homeland)",
+          "why_wrong": "Mexico’s bar, about 27 million tonnes, is less than half of Argentina’s."
+        },
+        "B": {
+          "recipe": "wrong extreme",
+          "why_wrong": "Ukraine’s roughly 30 million tonnes is the second-highest bar, not the highest."
+        },
+        "D": {
+          "recipe": "accurate but irrelevant (the smallest)",
+          "why_wrong": "South Africa is the smallest producer, but naming the smallest does not show the crop’s spread beyond Mexico."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.21",
+        "1.31"
+      ],
+      "sources": [
+        {
+          "what": "Maize production by country, FAO data via Our World in Data; 2020 values (Argentina 58.4, Ukraine 30.3, Mexico 27.4, South Africa 15.8 million tonnes)",
+          "url": "https://ourworldindata.org/grapher/maize-production"
+        }
+      ],
+      "notes": "Figure rendered with satbank.rw_figures.render; single series, four bars. Economics (agriculture). Duplicate checks: maize product (two items in other premises, none a production comparison).",
+      "word_count": 62,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "softened the unsourced claim about the share of maize used as feed",
+          "option lengths or passage length adjusted so the key is not the longest option / passage length near the models’ median (check_rw)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w15b2_21",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an art critic supports a curator’s claim that animals in Garduño’s Bestiarium are symbols about the people pictured; distractors concern printing style, her training, and equal attention to animals and people",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Mexican photographer Flor Garduño is known for black-and-white images of Indigenous communities in Mexico and elsewhere in Latin America. In a series she titled Bestiarium, animals appear alongside the people she photographed. A museum curator preparing a wall text for an exhibition of the series claims that Garduño includes the animals not as incidental details but as symbols that communicate meaning about the people pictured.",
+      "stem": "Which quotation from an art critic would be the most effective evidence for the curator to include in support of this claim?",
+      "options": [
+        "“Garduño prints her photographs in black and white, and the deep shadows she favors give even a daylight scene the stillness of a dream.”",
+        "“In Totem, Mexico, a man is posed next to a bull that carries a goat on its back, and the title tells us to read the animals as emblems linking him to a mythical world rather than as a farmyard curiosity.”",
+        "“Before taking up her own projects, Garduño spent two years in Manuel Álvarez Bravo’s darkroom printing his portfolios, and his influence is visible in her careful compositions.”",
+        "“The animals in Bestiarium receive the same unhurried attention as the people: a goat or a bull is lit and framed as carefully as any human subject in the series, and neither is ever allowed to upstage the other.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The curator claims the animals are “symbols that communicate meaning about the people pictured.” The quotation makes that case for a specific photograph: the title Totem tells the viewer to read the bull and goat “as emblems linking him to a mythical world,” that is, as symbols about the man, not as a passing detail.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: printing style",
+          "why_wrong": "The quotation describes the look of the prints, not what the animals in them mean."
+        },
+        "C": {
+          "recipe": "off-target: her training",
+          "why_wrong": "Garduño’s apprenticeship and compositional care say nothing about the animals in Bestiarium."
+        },
+        "D": {
+          "recipe": "keyword lure: animals given equal attention, not symbolism",
+          "why_wrong": "Saying the animals are photographed as carefully as the people shows they are not incidental, but it does not say they stand for anything about the people."
+        }
+      },
+      "models": [
+        "1.15",
+        "1.20",
+        "1.19"
+      ],
+      "sources": [
+        {
+          "what": "Flor Garduno: Mexican photographer known for black-and-white images of Indigenous peoples and cultures; assistant to Manuel Alvarez Bravo for two years printing his portfolios; the Bestiarium theme uses animals as symbolic attributes; Totem, Mexico shows a man beside a bull with a goat standing on its back, titled so viewers connect the animals to a mythical world",
+          "url": "https://en.wikipedia.org/wiki/Flor_Gardu%C3%B1o"
+        }
+      ],
+      "notes": "Every clause of each invented quotation checked against the page (black-and-white prints and mythical, dreamlike subjects; two years printing Alvarez Bravo’s portfolios; Totem, Mexico and its symbolism; Bestiarium pairing people and animals). Arts (photography), Mexico. Duplicate checks: Garduno (none), Alvarez Bravo (none in this skill).",
+      "word_count": 65,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "explanation now quotes the passage word for word",
+          "option lengths or passage length adjusted so the key is not the longest option / passage length near the models’ median (check_rw)",
+          "option B reworded so it no longer echoes the Wikipedia sentence (6-word run check)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.easy.w15b2_22",
+      "template": "T2_lit_quote",
+      "subtype": "Single-trait claim (Young Matt hides his feelings even when they overwhelm him); distractors show his eagerness, Sammy’s talk, and the father’s concern",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The Shepherd of the Hills is a 1907 novel by Harold Bell Wright. Young Matt, a powerfully built young farmer in the Ozark hills, is in love with Sammy Lane, a neighbor who has stopped at his family’s homestead for the night. The narrator suggests that Young Matt conceals his feelings even when they overwhelm him: ______",
+      "stem": "Which quotation from The Shepherd of the Hills most effectively illustrates the claim?",
+      "options": [
+        "“When the girl was gone, the big fellow led the horse away to the stable, where he crossed his arms upon the saddle and hid his face from the light.”",
+        "“Operations at the woodpile suddenly ceased and Young Matt was first at the barn-yard gate.”",
+        "“The other returned with a gay laugh, ‘I was never sick a minute in my life that anybody ever heard tell. I’m powerful hungry, though.’”",
+        "“The elder man laid his hand on the broad shoulder of the lad so like him, and looked full into the clear eyes. ‘Is it alright, son?’ he asked gruffly.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Young Matt hides his feelings even when they overwhelm him. In the quotation, once Sammy has gone, he goes to the stable and “hid his face from the light,” concealing an emotion so strong that he must lean on the saddle, which shows both the feeling and the hiding.",
+      "distractors": {
+        "B": {
+          "recipe": "half-match: eagerness shown, not hidden",
+          "why_wrong": "Dropping his axe to be first at the gate shows how eager Young Matt is to see Sammy, but it shows the feeling openly rather than hidden."
+        },
+        "C": {
+          "recipe": "wrong subject: Sammy speaking",
+          "why_wrong": "These are Sammy’s cheerful words about her health and appetite, not a description of Young Matt."
+        },
+        "D": {
+          "recipe": "off-target: the father’s concern",
+          "why_wrong": "The father’s gentle question shows his concern for his son but does not itself show Young Matt hiding his feelings."
+        }
+      },
+      "models": [
+        "1.39",
+        "1.42",
+        "1.36"
+      ],
+      "sources": [
+        {
+          "what": "Harold Bell Wright, The Shepherd of the Hills (1907), Chapter II, text of all four quotations",
+          "url": "https://www.gutenberg.org/ebooks/4735"
+        }
+      ],
+      "notes": "Quotations copied verbatim from the Gutenberg text. Wright appears in the bank only through The Winning of Barbara Worth (a WiC item); this novel is unused.",
+      "word_count": 57,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.easy.w15b2_23",
+      "template": "Q1_P4_trend",
+      "subtype": "Rise in one country beside a fall in another on a line graph; distractors give a false steady rise, a true comparison that does not show the shift, and a false crossover",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Wine has been produced in Europe for thousands of years, and European countries still account for most of the world’s supply. Over the past two decades, however, output has contracted in some long-established producers, while newer wine regions in the Southern Hemisphere have expanded considerably. Statistics kept by the FAO, the United Nations food agency, record the change in each country’s annual output, and the graph documents this shift for three of them. For example, ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the example?",
+      "options": [
+        "Portugal’s production rose steadily from 2000 to 2020, ending the period well above its level at the start.",
+        "Germany produced more wine than Portugal in both 2000 and 2005, the two earliest years shown on the graph.",
+        "New Zealand’s production exceeded Portugal’s by 2020.",
+        "New Zealand’s production grew more than fivefold between 2000 and 2020, while Germany’s fell by more than half."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Wine Production in Three Countries, 2000–2020",
+        "x_axis": "Year",
+        "y_axis": "Production (thousands of tonnes)",
+        "description": "Three lines across the years 2000, 2005, 2010, 2015 and 2020; y-axis 0 to 1,200 in steps of 200. Germany: about 1,008 in 2000, 945 in 2005, 691 in 2010, 572 in 2015, 473 in 2020, falling throughout. Portugal: about 784, 706, 715, 704, 627, drifting down. New Zealand: about 60, 102, 190, 235, 329, rising throughout.",
+        "data": [
+          {
+            "series": "Germany",
+            "points": [
+              [
+                "2000",
+                1008
+              ],
+              [
+                "2005",
+                945
+              ],
+              [
+                "2010",
+                691
+              ],
+              [
+                "2015",
+                572
+              ],
+              [
+                "2020",
+                473
+              ]
+            ]
+          },
+          {
+            "series": "Portugal",
+            "points": [
+              [
+                "2000",
+                784
+              ],
+              [
+                "2005",
+                706
+              ],
+              [
+                "2010",
+                715
+              ],
+              [
+                "2015",
+                704
+              ],
+              [
+                "2020",
+                627
+              ]
+            ]
+          },
+          {
+            "series": "New Zealand",
+            "points": [
+              [
+                "2000",
+                60
+              ],
+              [
+                "2005",
+                102
+              ],
+              [
+                "2010",
+                190
+              ],
+              [
+                "2015",
+                235
+              ],
+              [
+                "2020",
+                329
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The example should show established producers falling while a Southern Hemisphere region expands. New Zealand rose from about 60 thousand tonnes in 2000 to about 329 thousand in 2020, more than five times as much, while Germany fell from about 1,008 thousand to about 473 thousand, less than half its 2000 output.",
+      "distractors": {
+        "A": {
+          "recipe": "false reading",
+          "why_wrong": "Portugal’s line drifts downward, from about 784 thousand tonnes in 2000 to about 627 thousand in 2020, so it did not rise."
+        },
+        "B": {
+          "recipe": "accurate but does not show the shift",
+          "why_wrong": "Germany was above Portugal in 2000 and 2005, but a comparison of two European producers in two early years shows neither a decline nor the rise of a new region."
+        },
+        "C": {
+          "recipe": "false reading",
+          "why_wrong": "In 2020 New Zealand’s production (about 329 thousand tonnes) was still well below Portugal’s (about 627 thousand)."
+        }
+      },
+      "models": [
+        "1.10",
+        "1.6"
+      ],
+      "sources": [
+        {
+          "what": "Wine production by country, FAO data via Our World in Data; values for 2000, 2005, 2010, 2015 and 2020 in tonnes, shown in thousands",
+          "url": "https://ourworldindata.org/grapher/wine-production"
+        }
+      ],
+      "notes": "Figure rendered with satbank.rw_figures.render; three series. Checked by script: New Zealand 329/60 = 5.5; Germany 473/1008 = 0.47. Economics (agriculture), Europe and New Zealand. Duplicate checks: wine product (one TSP item on Islamic Sicily, different premise).",
+      "word_count": 76,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 15,
+        "fixes": [
+          "dropped the unsourced causes (vineyards uprooted, consumption fallen, planting for export)"
+        ],
+        "status": "fixed"
+      }
+    }
+  ],
+  "done": true
+}

@@ -1,0 +1,1434 @@
+{
+  "skill": "Inferences",
+  "slug": "inferences",
+  "part": "w15b1",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1",
+        "name": "Controlled comparison of two groups"
+      },
+      {
+        "code": "S2",
+        "name": "Principle plus case leads to consequence (S10 trade-off folded in)"
+      },
+      {
+        "code": "S3",
+        "name": "Rule or timeline plus observation rejects a premise"
+      },
+      {
+        "code": "S4",
+        "name": "Elimination of alternatives"
+      },
+      {
+        "code": "S5",
+        "name": "Undercut leads to a hedged conclusion"
+      },
+      {
+        "code": "S6",
+        "name": "X but not Y, so Z"
+      },
+      {
+        "code": "S7",
+        "name": "Two cases or two accounts lead to a conditional or a common ground"
+      },
+      {
+        "code": "S8",
+        "name": "Co-occurrence or repeated pattern leads to a link"
+      },
+      {
+        "code": "S9",
+        "name": "Behaviour, design or content reveals a motive or belief (S12 example folded in)"
+      },
+      {
+        "code": "S11",
+        "name": "Received view plus counterevidence leads to revision"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "inferences.S2.hard.w15b1_01",
+      "template": "S2",
+      "subtype": "T4 explanation: life-history trade-off applied to males in poor habitats, who range farther but feed broods less and keep their own condition",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "According to life-history theory, parents with limited resources will balance investment in their current offspring against their prospects of producing offspring later, withholding effort from a brood whose chances are poor. Ecologist Robin Séchaud and colleagues tracked 128 GPS-tagged male barn owls (Tyto alba) in Swiss farmland, comparing males nesting in prey-rich habitat with males nesting in poorer habitat. Males in poorer habitat covered larger territories and longer nightly distances yet delivered prey to their nestlings less frequently; their later-hatched young consequently grew more slowly and fledged less successfully. The fathers themselves, however, lost no more body mass than their counterparts and reproduced equally well in subsequent years, suggesting that male barn owls in poor habitat ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "compensate for scarce prey by hunting farther afield and thereby maintain feeding rates comparable to those of males in richer habitat.",
+        "lose condition over the breeding season because their longer nightly flights consume more energy than the additional hunting ground returns.",
+        "accept a weaker brood rather than compromise their own condition and future breeding.",
+        "would raise as many young as males in prey-rich habitat if their broods hatched earlier in the season."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The theory says parents will withhold effort “from a brood whose chances are poor.” Males in poor habitat “delivered prey to their nestlings less frequently” and their young fledged less successfully, yet the fathers “lost no more body mass than their counterparts and reproduced equally well in subsequent years.” The cost of a poor habitat fell on the brood, not on the father, which is what C describes.",
+      "distractors": {
+        "A": {
+          "recipe": "mixed-up link (MIX)",
+          "why_wrong": "The males did cover larger territories and longer distances, but the text says they “delivered prey to their nestlings less frequently,” so the extra hunting ground did not keep their feeding rates up."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The fathers “lost no more body mass than their counterparts,” so the longer flights did not cost them condition."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text says only that later-hatched young in poor habitat grew more slowly; it gives no basis for claiming that earlier hatching would erase the difference in prey between the habitats."
+        }
+      },
+      "models": [
+        "3.34",
+        "3.2",
+        "3.33"
+      ],
+      "word_count": 117,
+      "subject_area": "natural science (behavioral ecology)",
+      "sources": [
+        {
+          "what": "Séchaud, Schalcher, Almasi, Bühler, Safi, Romano, Roulin 2022, Scientific Reports 12: 6516, Home range size and habitat quality affect breeding success but not parental investment in barn owl males (abstract and full text via Europe PMC): life-history theory premise; 128 males GPS-tagged 2016-2020 in western Switzerland farmland; males in lower-quality habitats used bigger home ranges, fed broods less frequently, covered longer nightly distances; slower growth of late-hatched nestlings and lower fledging success; no difference in body mass variation or future reproductive success",
+          "url": "https://doi.org/10.1038/s41598-022-10324-7"
+        }
+      ],
+      "notes": "Area: natural science (behavioral ecology). S2 hard T4 as 3.34: principle (withhold effort from a brood with poor chances) plus the case (poor habitat, more travel but fewer deliveries, unchanged condition and future breeding) gives the direction of the trade-off. Distractors: MIX (more travel, but deliveries fell), CAUSE (no mass loss), EXT (hatching date not tested). Idea check (scan.py over satbank/rw, cb_api, transcripts, all wave files, band7, claims, round1 and round2): barn owl&home range 0, barn owl&habitat 0, Séchaud 0; other barn owl items (hearing into old age, nest boxes, lizard teeth digestion) are different premises.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "two linked steps (theory plus the brood's cost and the father's unchanged condition); each wrong option keeps a true finding and fails on a later link"
+      },
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w15b1_02",
+      "template": "S2",
+      "subtype": "T1 conclusion with a method step: comparing eggs within clutches removes maternal and population differences, so egg size itself raises larval fitness",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Life-history theory predicts that island animals, which typically face intense competition from members of their own species, will produce larger eggs, since a better-provisioned egg should give offspring a competitive advantage. Demonstrating that larger eggs themselves confer the advantage is difficult, however, because mothers and populations producing them may differ in other respects, including genetic makeup, that also influence larval performance. Feng Xu and colleagues found that rice frogs (Fejervarya limnocharis) on most of 20 islands in China’s Zhoushan Archipelago laid larger eggs than mainland frogs did. Comparing larvae from eggs of different sizes within single clutches, between clutches of one population, and between islands, they found that at every level larvae from larger eggs performed better, suggesting that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "larger eggs themselves, not merely other characteristics of the mothers or populations producing them, improve larval performance.",
+        "island frogs produce larger eggs primarily because their larvae encounter fewer competitors than mainland larvae do.",
+        "island frogs lay fewer eggs per clutch than mainland frogs in order to offset the cost of producing larger ones.",
+        "island populations differ genetically from mainland populations in ways that affect larval growth and survival."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The difficulty was that mothers and populations “may differ in other respects, including genetic makeup, that also influence larval performance.” Larvae from larger eggs did better even “within single clutches,” where the mother and the population are the same, so those other differences cannot explain the advantage there. The advantage therefore belongs to the larger eggs themselves, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The theory in the text starts from the opposite premise: island animals “typically face intense competition from members of their own species,” so island larvae face more competition, not less."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text never mentions how many eggs a clutch contains, so there is no basis for a claim about clutch size."
+        },
+        "D": {
+          "recipe": "true but not the step (REP)",
+          "why_wrong": "Genetic differences are the kind of confounding factor the within-clutch comparison was designed to rule out; the finding does not establish that such differences exist, and its point is that they are not needed to explain the advantage."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.21",
+        "3.4"
+      ],
+      "word_count": 120,
+      "subject_area": "natural science (evolutionary ecology)",
+      "sources": [
+        {
+          "what": "Xu, Yang, Li 2019, Scientific Reports 9: 11653, Enlarged Egg Size Increases Offspring Fitness of a Frog Species on the Zhoushan Archipelago of China (abstract and full text via Europe PMC): life-history theory predicts enlarged eggs on islands because of increased maternal investment to improve offspring performance under intra-specific competition; covarying effects (genetic variation, developmental plasticity) hard to exclude; 20 islands and two mainland sites; comparisons within clutches, among clutches within populations and among islands; most islands produced enlarged eggs; at all three levels offspring from enlarged eggs had higher fitness; species rice frog Fejervarya limnocharis (full text)",
+          "url": "https://doi.org/10.1038/s41598-019-48147-8"
+        }
+      ],
+      "notes": "Area: natural science (evolutionary ecology). S2 hard: the principle (larger eggs give an edge under island crowding) plus the three-level design; the key needs the student to see why the within-clutch comparison matters, as in 3.17 and 2.6. Distractors: REV (competition direction), OUT (clutch size), REP (the confound the design removes, offered as the conclusion). Idea check: zhoushan 0, egg size&island 0, rice frog 0, Fejervarya 0.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "the key needs the within-clutch comparison, two sentences before the blank; D is the confound the design removes, a close trap"
+      },
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w15b1_03",
+      "template": "S2",
+      "subtype": "T4 explanation: segmentation cues are unreliable in verse, so listeners grouped evenly timed syllables into lines by applying the form's fixed line length",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Listeners ordinarily segment the continuous stream of speech into words and phrases using cues within the speech itself: pauses, the shapes of familiar words, and the tendency of particular syllables to occur together. In classical Chinese verse these cues are unreliable, because poetic language departs from ordinary usage. The jueju, a Tang-dynasty form, is exceptionally constrained: every poem comprises four lines of exactly five or seven syllables. Xiangbin Teng and colleagues composed artificial jueju and presented them to native Mandarin speakers as uninterrupted sequences of evenly timed syllables while recording the listeners’ brain activity. The recordings showed that listeners nevertheless grouped the syllables into lines, most likely because they ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "detected subtle pauses the researchers had inserted at the end of each line despite the otherwise even timing of the syllables.",
+        "relied on the frequent pairing of particular syllables in jueju to determine where one line ended and the next began.",
+        "interpret any sequence of evenly timed syllables as verse once they have heard it more than once.",
+        "applied their knowledge of the genre’s fixed line lengths to the syllables rather than detecting boundaries in the sound itself."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says the usual cues “are unreliable” in classical verse and that the poems were presented “as uninterrupted sequences of evenly timed syllables,” so the sound itself offered no boundaries. What the listeners did have was the rule that a jueju “comprises four lines of exactly five or seven syllables,” so the grouping must have come from that knowledge, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The syllables were presented as “uninterrupted sequences of evenly timed syllables,” so there were no pauses to detect."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The tendency of syllables to occur together is one of the cues the text says are unreliable in verse, so it cannot be what marked the lines."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The study involved only jueju heard by speakers who knew the form; nothing in the text supports a claim about any evenly timed sequence or about repeated hearing."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.22",
+        "3.9"
+      ],
+      "word_count": 110,
+      "subject_area": "humanities (poetry, psycholinguistics)",
+      "sources": [
+        {
+          "what": "Teng, Ma, Yang, Blohm, Cai, Tian 2020, Current Biology 30(7): 1299-1305, Constrained Structure of Ancient Chinese Poetry Facilitates Speech Content Grouping (abstract via Europe PMC): common linguistic and statistical cues unreliable in poems; artificial jueju presented twice as an isochronous sequence of syllables to native Mandarin speakers during MEG; listeners deployed prior knowledge of jueju to build the line structure; statistical co-occurrence of monosyllabic words negatively correlated with segmentation",
+          "url": "https://doi.org/10.1016/j.cub.2020.01.059"
+        },
+        {
+          "what": "Wikipedia, Jueju: quatrains, each line of five or seven syllables, popular in the Tang dynasty",
+          "url": "https://en.wikipedia.org/wiki/Jueju"
+        }
+      ],
+      "notes": "Area: humanities (classical Chinese poetry, speech perception). S2 hard T4 as 3.18 and 3.22: the principle (segmentation needs cues) plus the case (cues removed, form known) forces the explanation. Distractors: REV (no pauses), CAUSE (the co-occurrence cue the text rules out), EXT (any sequence). The passage omits the second hearing and phase precession. Idea check: jueju 0, chinese poetry 0, Teng 0; live haiku (w3b3_04, sound units vs syllables) and poetic meter and memory (w8b1_12) are different premises.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "premise (cues unreliable) sits three sentences before the blank; B reuses a cue the text rules out, A reads against the method"
+      },
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w15b1_04",
+      "template": "S2",
+      "subtype": "T1 conclusion: a theory locating movement in the body's dealings with gravity, plus a work timed to the dancers' breathing instead of music, implies that rhythm too was for Humphrey something that comes from the body",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The American choreographer Doris Humphrey (1895–1958) held that dance movement lies on what she called “the arc between two deaths.” At one extreme the body gives itself up entirely to gravity; at the other it strives for balance; dance takes place between them, in the body’s fall away from balance and its recovery. In Water Study (1928), a group work in which the dancers’ movements evoke the motion of water, Humphrey dispensed with musical accompaniment and had the dancers time their movements to their own breathing. Humphrey’s theory and her handling of Water Study together suggest that she regarded ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "breathing as a more exact way than music of keeping a group of dancers together, since each dancer feels it directly.",
+        "rhythm, like movement itself, as arising within the body rather than being imposed on it from outside.",
+        "the motion of water as too irregular for any musical score to follow, so that silence was the only option left to her.",
+        "music as incompatible with the dance she envisioned, so that her later works would likewise be performed without it."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Humphrey’s theory places the source of movement inside the body: dance happens “in the body’s fall away from balance and its recovery,” the body’s own dealings with gravity. In Water Study she “dispensed with musical accompaniment and had the dancers time their movements to their own breathing,” so the dance’s timing came from the body as well, not from a score. Taken together, the theory and the choice point to the view that rhythm, like movement, originates in the body, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "mixed-up link (MIX)",
+          "why_wrong": "The dancers did time their movements to their breathing, but the text says nothing about keeping a group together or about exactness, and neither Humphrey’s theory nor the description of Water Study concerns coordination among dancers."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "Water Study does evoke the motion of water and has no music, but the text gives no sign that Humphrey wanted a score and could not find one; her theory points to a positive reason for drawing timing from the body, not to a shortage of suitable music."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text describes the handling of one work; nothing in it supports a claim about Humphrey’s later works or about music being incompatible with her dance in general."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.12",
+        "3.30"
+      ],
+      "word_count": 100,
+      "subject_area": "humanities (dance)",
+      "sources": [
+        {
+          "what": "Wikipedia, Doris Humphrey: American dancer and choreographer, 1895-1958; principle of fall and recovery, which she called the arc between two deaths; at one extreme the individual surrenders to gravity, at the other attempts to achieve balance; Water Study (1928) was her experiment of dancing without music, dancers moving to their natural breathing patterns as they represented the natural movement of water",
+          "url": "https://en.wikipedia.org/wiki/Doris_Humphrey"
+        }
+      ],
+      "notes": "Area: humanities (modern dance). Written by the w15b1 reviewer to replace the Martu fire-mosaics item (shared the Martu hunting-fire setting and researcher with live WiC w3b6_09). S2 hard as 3.9 and 3.12: a theorist's principle plus one work; the key joins the principle (movement comes from the body's dealings with gravity) to the case (timing from breath, not a score) one level up. Distractors: MIX (breath as coordination), CAUSE (no suitable score), EXT (later works). Idea check (scan over satbank/rw, cb_api, all wave files, round1 and round2, claims): doris humphrey 0, fall and recovery 0, water study 0, denishawn 0; other Humphrey hits are different people; the one dance-in-silence item (RS w9b2_07) is an invented choreographer in a notes task.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "theory in sentence 1 and 2, case in sentence 4; the key joins them one level up; A and C keep true pieces and break one link"
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced the subject: the Martu fire-mosaics item shared the Martu hunting-fire setting and lead researcher (Bliege Bird) with live WiC w3b6_09, a second item on Martu burning; rewritten on Doris Humphrey's fall and recovery principle and Water Study (Wikipedia), claim appended, Martu claim withdrawn"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w15b1_05",
+      "template": "S2",
+      "subtype": "T1 conclusion: within-category memory confusion is the signature of social categorization, and it appeared for language even inside one bilingual community",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "People spontaneously sort those they encounter into social categories, and one signature of this sorting is a memory error: having heard several people speak, listeners confuse two from the same category more often than two from different ones. A foreign accent, earlier research found, prompts listeners to classify a speaker as an outsider. Psychologist Anna Lorenzoni and colleagues asked whether language functions as such a category even where it marks no outsiders, testing bilinguals in Spain’s Basque Country (Spanish and Basque) and Italy’s Veneto (Italian and Venetian). Participants heard sentences paired with faces, half the faces always speaking one language, then had to say which face had uttered each. They confused faces from the same language group more often, suggesting that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "listeners treat a person’s language as a marker of social group even where it distinguishes no one from the community.",
+        "bilinguals classify speakers by language only when one of the languages belongs to a group they regard as outsiders.",
+        "participants confused faces because those paired with one language happened to resemble one another more than those paired with the other.",
+        "speakers of Basque and Venetian identify more strongly with their regional language than with the national language of their country."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Confusing two speakers “from the same category” is the signature that listeners have sorted people into categories. In communities where both languages are everyone’s, participants still “confused faces from the same language group more often,” so language was working as a category even though it marked no outsiders, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Earlier research did involve outsiders, but this study was designed for places where language “marks no outsiders,” and the categorization still appeared, so it is not limited to outsider languages."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text says half the faces always spoke one language and gives no indication that the faces in one half looked alike; the explanation it supports is the shared language, not resemblance."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study measured memory confusions, not how strongly participants identified with either language, so there is no basis for this claim."
+        }
+      },
+      "models": [
+        "3.19",
+        "3.4",
+        "3.34"
+      ],
+      "word_count": 122,
+      "subject_area": "social science (psycholinguistics)",
+      "sources": [
+        {
+          "what": "Lorenzoni, Santesteban, Peressotti, Baus, Navarrete 2022, PLoS ONE 17(11): e0276334, Language as a cue for social categorization in bilingual communities (abstract and full text via Europe PMC): memory confusion paradigm, Who said what task; faces paired with auditory sentences, half the faces always in one language; Study 1 Spanish and Basque in the Basque Country, Study 2 Italian and Venetian dialect in Veneto; participants more likely to confuse faces from the same language category; full text: foreign accent generates immediate classification of the speaker as an out-group member",
+          "url": "https://doi.org/10.1371/journal.pone.0276334"
+        }
+      ],
+      "notes": "Area: social science (psycholinguistics, social cognition). S2 hard: the principle (same-category confusion signals categorization) is applied to a case built to remove the outsider explanation; the key is the generalization. Distractors: REV (outsider-only), CAUSE (face resemblance), OUT (identification). Idea check: lorenzoni 0, who said what 0, memory confusion 0, bilingual&categoriz 0; the live bilingual infants item (w6b2_19) is a different study.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "the key generalises from a case built to remove the outsider explanation; B keeps the earlier finding and misses the design"
+      },
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w15b1_06",
+      "template": "S2",
+      "subtype": "T3 consequence: a shared, language-independent prosodic signature for certainty and honesty implies impressions of reliability from voice alone, even in an unknown language",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Cooperation depends on detecting when another person is unreliable, and listeners appear to derive such judgments partly from how words are spoken rather than from the words themselves. Cognitive scientist Louise Goupil and colleagues used a data-driven method to isolate the patterns of pitch, timing, and loudness that lead French listeners to perceive a speaker as certain and, separately, as honest. The two judgments proved to rest on a single prosodic signature, which English and Spanish listeners with no knowledge of French rated in the same way. Listeners registered the signature automatically, and it even influenced how well they remembered the words they heard. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "speakers who sound certain of what they are saying are more likely than other speakers to be telling the truth.",
+        "listeners’ judgments of a speaker’s honesty depend on the meaning of the words more than on the manner of their delivery.",
+        "a listener may form an impression of a speaker’s reliability from the voice alone, even in an unfamiliar language.",
+        "people who speak several languages are better than monolinguals at detecting unreliable speakers."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The signature for certainty and honesty lay in “pitch, timing, and loudness,” and listeners “with no knowledge of French rated in the same way” as French listeners. If the cue works without the words being understood, a listener could judge a speaker’s reliability from the voice alone in an unfamiliar language, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "mixed-up link (MIX)",
+          "why_wrong": "The study concerns how listeners perceive certainty and honesty, both of which rest on the same vocal signature; it says nothing about whether speakers who sound certain actually are truthful."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The signature was carried by pitch, timing, and loudness and was rated the same by listeners who could not understand the words, so manner, not meaning, drove the judgments."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The listeners were compared by native language, not by how many languages they spoke, so there is no basis for this claim."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.12",
+        "3.33"
+      ],
+      "word_count": 109,
+      "subject_area": "social science (cognitive science, speech)",
+      "sources": [
+        {
+          "what": "Goupil, Ponsot, Richardson, Reyes, Aucouturier 2021, Nature Communications 12: 861, Listeners' perceptions of the certainty and honesty of a speaker are associated with a common prosodic signature (abstract and full text via Europe PMC): data-driven method decoding prosodic features (pitch, duration, loudness) driving certainty and honesty judgments; common signature perceived independently of conceptual knowledge and native language; extracted automatically; affects memorization of spoken words; full text: 20 native French speakers; additional groups of English (22) and Spanish (21) native speakers with no exposure to French rated the stimuli in the same way",
+          "url": "https://doi.org/10.1038/s41467-020-20649-4"
+        }
+      ],
+      "notes": "Area: social science (cognitive science of speech). S2 hard T3 as 3.2 and 3.33: the principle (reliability judged partly from delivery) plus the case (one signature, same ratings from listeners who do not know the language) licenses the forward consequence. Distractors: MIX (perception vs actual truthfulness), REV (meaning over manner), OUT (polyglots). Idea check: goupil 0, prosod&honest 0, certainty&honest 0 apart from my claim; live prosody items (fetal hearing, haiku, poetic meter, kakawin) are different premises.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "two linked steps (one signature across pitch, timing, loudness; same ratings from listeners without the language); A is a close perception-versus-truth trap"
+      },
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S9.hard.w15b1_07",
+      "template": "S9",
+      "subtype": "T2 belief from practice: Segers's one-of-a-kind impressions and the few that survive imply printmaking served him as a field for experiment, not a way to multiply copies",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Printmaking is ordinarily prized for what the press makes possible: numerous near-identical impressions of a single plate. The Dutch painter and printmaker Hercules Segers (c. 1589–c. 1638), remembered chiefly for his etched landscapes, approached the medium differently. He printed his plates on colored paper or cloth, frequently in colored ink, then worked over the impressions by hand and trimmed them to varying dimensions, so that impressions from the same plate differ markedly in color and size. Only 183 impressions survive from his 54 known plates, and prints were probably never a significant source of his income. Taken together, these circumstances suggest that for Segers printmaking served ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "mainly as a way of preparing landscape compositions that he would subsequently paint on panel or canvas.",
+        "less as a means of multiplying copies for sale than as a medium for experiment.",
+        "as a way of reproducing his rare paintings for collectors who could not otherwise obtain the originals.",
+        "as a technique he kept deliberately secret so that no other printmaker could imitate his effects."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The press is prized for “numerous near-identical impressions,” but Segers printed on colored paper or cloth and worked each impression by hand so that impressions from one plate “differ markedly in color and size,” and prints were probably never “a significant source of his income.” An artist who makes each impression unique and does not live by selling them is using the medium to explore its effects, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text describes the prints as finished, hand-worked pictures and never links them to later paintings, so there is no basis for calling them preparatory."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Reproduction requires impressions that look alike, whereas Segers made impressions from one plate “differ markedly in color and size”; the text also never says the prints copied his paintings."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "Nothing in the text concerns secrecy or other printmakers; the facts given concern how Segers treated his own impressions."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7",
+        "3.19"
+      ],
+      "word_count": 106,
+      "subject_area": "humanities (art history)",
+      "sources": [
+        {
+          "what": "Wikipedia, Hercules Seghers (Segers): Dutch painter and printmaker c. 1589 to c. 1638, mainly known for etchings, mostly landscapes, often printed on coloured paper or cloth and with coloured ink, hand-coloured and often hand-cropped to different sizes; only 183 known impressions survive from his fifty-four plates; given the small number of surviving impressions it is unlikely that prints were a major source of income; the spelling Segers was used by the painter himself",
+          "url": "https://en.wikipedia.org/wiki/Hercules_Seghers"
+        }
+      ],
+      "notes": "Area: humanities (art history, Dutch Golden Age printmaking). S9 hard T2 as 3.6: the practice plus the survival count imply the artist's attitude to the medium; the key supplies the unstated premise that copies for sale would be alike and numerous. Distractors: CAUSE (preparatory), REV (reproduction), OUT (secrecy). The passage leaves out Rembrandt (a fame cue) and the sugar-bite aquatint priority claim (Wikipedia-only). Idea check: segers 0, seghers 0 (scan of both spellings).",
+      "band7": {
+        "verdict": "band 6",
+        "why": "the key supplies an unstated premise (copies for sale would be alike and many); C keeps the press's purpose and fails on resemblance"
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "softened “two impressions from the same plate could resemble different pictures” to “impressions from the same plate differ markedly in color and size,” which is what the source states (hand-coloured, hand-cropped to different sizes); explanation and C updated"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S3.hard.w15b1_08",
+      "template": "S3",
+      "subtype": "modus tollens: if the dwarf elephant were r-selected its growth would be short and its life brief; histology shows slow growth, late maturity and a long life, so it was not",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Among mammals, life-history traits generally scale with body mass: smaller species grow for a shorter period, reproduce earlier, and die younger than larger ones. Accordingly, the extinct dwarf elephant Palaeoloxodon falconeri of Pleistocene Sicily, roughly one meter tall, has been widely regarded as having become small by truncating its growth period, maturing early and living briefly. Paleobiologist Meike Köhler and colleagues examined the growth records preserved in the animal’s bones, molars, and tusks and found instead a prolonged period of exceptionally slow growth, maturity at about 15 years, and a lifespan of at least 68 years, exceeding the prediction from its body mass and even the figures for its far larger relatives. Köhler and colleagues therefore concluded that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "P. falconeri matured earlier than its large mainland relatives because its small body could be built in less time.",
+        "P. falconeri lived longer than its relatives because Pleistocene Sicily lacked the predators that threatened elephants elsewhere.",
+        "the large relatives of P. falconeri likely matured later than scaling from their body mass would predict.",
+        "P. falconeri became small by growing slowly for a long time rather than by halting its growth early."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The scaling-based view holds that the elephant became small “by truncating its growth period, maturing early and living briefly.” If that were so, its remains should show rapid growth, early maturity, and a short life. Instead they show “a prolonged period of exceptionally slow growth,” maturity at about 15, and a lifespan of at least 68 years, so its small size must have come from slow growth over a long time, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "This is the scaling-based expectation that the findings overturn: maturity at about 15 years after a prolonged period of slow growth is not early maturity."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text says nothing about predators on Sicily; the findings concern the animal’s growth record, not the reasons it survived so long."
+        },
+        "C": {
+          "recipe": "mixed-up link (MIX)",
+          "why_wrong": "It was P. falconeri whose lifespan exceeded the prediction from body mass; the text attaches no such finding to its large relatives, which serve only as a comparison."
+        }
+      },
+      "models": [
+        "3.5",
+        "3.32",
+        "3.27"
+      ],
+      "word_count": 119,
+      "subject_area": "natural science (paleobiology)",
+      "sources": [
+        {
+          "what": "Köhler, Herridge, Nacarino-Meneses, Fortuny, Moncunill-Solé, Rosso, Sanfilippo, Palombo, Moyà-Solà 2021, Scientific Reports 11: 22862, Palaeohistology reveals a slow pace of life for the dwarfed Sicilian elephant (abstract via Europe PMC): 1-m-tall P. falconeri of Pleistocene Sicily; widely considered r-selected by truncation of the growth period with early reproduction and abbreviated lifespan, based on scaling of life-history traits with body mass; bone, molar and tusk histology; very slow growth over an extended period; maturity at 15 years; minimum lifespan 68 years, surpassing values predicted from body mass and those of P. antiquus and L. africana",
+          "url": "https://doi.org/10.1038/s41598-021-02192-4"
+        }
+      ],
+      "notes": "Area: natural science (paleobiology). S3 hard as 3.5: the rule (small body by truncated growth implies early maturity and short life) plus the observation rejects the premise; the key names the alternative route to small size. Distractors: REV (the rejected expectation), CAUSE (predators), MIX (finding attached to the wrong species). Idea check: falconeri 0; dwarf elephant 2 hits, both a withdrawn RS claim on island-rule body size (different premise); elephant items in the bank are about living elephants.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "modus tollens on the scaling view; A is the rejected expectation, C attaches the finding to the comparison species"
+      },
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S6.hard.w15b1_09",
+      "template": "S6",
+      "subtype": "X but not Y: the font cut letter and word recognition errors in peripheral vision but did not speed reading, so letter confusion is not the only limit on peripheral reading",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "People who lose central vision read very slowly with what remains, and a leading explanation is that letters seen away from the center of gaze are difficult to distinguish, since acuity there is low and neighboring letters crowd one another. Vision scientist Jean-Baptiste Bernard and colleagues designed a typeface, Eido, whose letters were made as dissimilar as possible, and compared it with the standard Courier font, matched for spacing and height, in six normally sighted volunteers restricted to peripheral vision. Eido reduced errors in recognizing briefly flashed letters and words by roughly 30 percent, yet with a simulated blind spot covering the center of gaze, the volunteers read sentences no faster in Eido than in Courier, suggesting that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the slowness of reading with peripheral vision cannot be attributed solely to the difficulty of distinguishing letters.",
+        "Eido reduced recognition errors because it allowed the volunteers to move their eyes more efficiently along each line of text.",
+        "Courier would likewise improve peripheral letter recognition if the spaces between its letters were widened.",
+        "readers with damaged central vision would read faster with Eido than with the typefaces they currently use."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Eido addressed the problem the leading explanation points to: it “reduced errors in recognizing briefly flashed letters and words by roughly 30 percent.” Yet the volunteers “read sentences no faster in Eido than in Courier.” If distinguishing letters were the only obstacle, easier letters should have meant faster reading, so something else must also limit peripheral reading, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The errors fell on “briefly flashed letters and words,” a task that does not involve moving the eyes along a line, and the one task that did involve reading along lines showed no gain."
+        },
+        "C": {
+          "recipe": "mixed-up link (MIX)",
+          "why_wrong": "The two fonts were “matched for spacing and height,” so spacing was held constant and the text offers no evidence about what wider spacing would do."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The volunteers were normally sighted people whose reading speed did not improve with Eido, so the result points away from faster reading, not toward it."
+        }
+      },
+      "models": [
+        "3.20",
+        "3.25",
+        "3.29"
+      ],
+      "word_count": 119,
+      "subject_area": "social science (vision science, typography)",
+      "sources": [
+        {
+          "what": "Bernard, Aguilar, Castet 2016, PLoS ONE 11(4): e0152506, A New Font, Specifically Designed for Peripheral Vision, Improves Peripheral Letter and Word Recognition, but Not Eye-Mediated Reading Performance (abstract via Europe PMC): reading speed dramatically reduced without central vision because low acuity and crowding impair peripheral letter recognition; Eido font designed to reduce inter-letter similarity, compared with Courier, letter spacing and x-height identical; six normally sighted subjects using only peripheral vision; reading speed not significantly different with a simulated gaze-contingent central scotoma (10 degrees); Eido decreased errors by about 30 percent in peripheral letter recognition and 32 percent in word recognition at 6 degrees eccentricity",
+          "url": "https://doi.org/10.1371/journal.pone.0152506"
+        }
+      ],
+      "notes": "Area: social science (vision science and typography). S6 hard as 3.20 and 3.25: one measure improved, the other did not, and the key names what the untouched measure implies. Distractors: REV (eye movements on a no-eye-movement task), MIX (spacing was matched), EXT (patients and faster reading). The 32 percent word figure is rounded to roughly 30 percent for both. Idea check: eido 0 as a word (hits are Eidophusikon), font&peripheral 0, peripheral vision&font 0; live font items (poetry readability w6b3_08 and w12b1_13) are different premises.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "X-but-not-Y with two measures; the key needs the leading explanation plus the null reading result; C and B keep true pieces"
+      },
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.hard.w15b1_10",
+      "template": "S11",
+      "subtype": "received view plus counterevidence: sixteenth-century overfishing blamed for the shift to spring-spawning herring; ancient DNA shows the fishery hurt one stock but the shift came four centuries later",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "An industrial-scale fishery for Baltic herring existed some 800 years ago, and it has been proposed that intensive fishing at Øresund in the sixteenth century caused a lasting shift in the Baltic from herring that spawn in autumn to herring that spawn in spring. Lane Atmore and colleagues combined modern genomes with DNA from archaeological herring bones to reconstruct the histories of four Baltic stocks that had remained distinct for at least 200 generations. The Øresund fishery did diminish the western Baltic stock, but spring spawners did not become dominant until the twentieth century, and the stocks’ trajectories matched the expected effects of environmental change together with historical records of changing fishing targets. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the Øresund fishery had little effect on Baltic herring, since the four stocks remained distinct for at least 200 generations.",
+        "spring spawners came to dominate because sixteenth-century fishers concentrated on autumn spawners and gradually depleted them.",
+        "whatever its toll on one stock, the sixteenth-century fishery did not cause the Baltic’s shift to spring spawners.",
+        "environmental change rather than fishing has governed the size of Baltic herring stocks since the fishery began."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The proposal blames the sixteenth-century fishery for the shift to spring spawners. The DNA shows that the fishery “did diminish the western Baltic stock,” so it was not harmless, but “spring spawners did not become dominant until the twentieth century,” some four hundred years later. A cause cannot precede its effect by that long, so the fishery’s real damage and the spawning shift are separate matters, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "mixed-up link (MIX)",
+          "why_wrong": "The stocks did stay distinct, but that concerns their separateness, not their size; the fishery “did diminish the western Baltic stock,” so it was not without effect."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "This keeps the sixteenth-century fishery as the cause, which the timing rules out: spring spawners became dominant only in the twentieth century. The text also never says which spawners the early fishers targeted."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The trajectories matched environmental change “together with historical records of changing fishing targets,” and the fishery reduced one stock, so fishing cannot be set aside as a factor."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.10",
+        "3.26"
+      ],
+      "word_count": 118,
+      "subject_area": "history and archaeology (historical ecology)",
+      "sources": [
+        {
+          "what": "Atmore, Martínez-García, Makowiecki, André, Lõugas, Barrett, Star 2022, PNAS 119(45): e2208703119, Population dynamics of Baltic herring since the Viking Age revealed by ancient DNA and genomics (abstract via Europe PMC; first name from the full text): Baltic Sea home to the first industrial fishery about 800 years ago targeting Baltic herring; modern whole-genome data combined with ancient DNA; demographic independence for four local stocks over at least 200 generations; suggested that overfishing at Øresund in the 16th century caused a demographic shift from autumn-spawning to spring-spawning dominance; the Øresund fishery had a negative impact on the western Baltic stock but the shift to spring-spawning dominance did not occur until the 20th century; reconstructions consistent with expected impacts of environmental change and historical reports on shifting fishing targets",
+          "url": "https://doi.org/10.1073/pnas.2208703119"
+        }
+      ],
+      "notes": "Area: history and archaeology (historical ecology, fisheries). S11 hard as 3.24: a received view, counterevidence that confirms part of it (the fishery did harm a stock) and refutes the causal claim by timing; the key must keep both halves. Distractors: MIX (distinctness read as no effect), REV (the old cause with a mechanism), EXT (fishing dismissed). Replaced the Kura-Araxes pottery-residue item on the advisor's note that pottery residues are a saturated theme. Idea check: øresund hits are the Sound Toll items (inferences w3b1_01, w7b2_15, TSP w8b2_22), a different premise; atmore 1 (Patmore), herring&baltic 3 (surströmming and others), spring-spawning 0, autumn-spawning 0, herring&viking 0.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "the key must keep both halves (real harm, wrong cause); A and D each keep one true finding and overreach"
+      },
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S1.hard.w15b1_11",
+      "template": "S1",
+      "subtype": "controlled comparison: the same puck motion with and without the game around it produces different eye movements, so knowledge of the game, not the motion, drives anticipation",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Eye movements were once regarded as automatic reactions to whatever moves within the visual field, but expectations and intentions have since proved to shape where the eyes go. When people control events, such as making tea, or participate in them, such as hitting a cricket ball, their gaze is known to run ahead of the action; whether it does so for events merely observed has been less certain. Vision scientist Alexander Goettker and colleagues recorded the eye movements of spectators watching annotated videos of ice hockey and found that their gaze anticipated the puck’s movement, whereas when identical motion was presented stripped of the surrounding game, the viewers’ eye movements were fundamentally different. These results suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "spectators who have played hockey themselves track the puck more accurately than spectators who have never played.",
+        "spectators use their knowledge of the game to predict the puck’s path rather than merely reacting to its motion.",
+        "the eye movements made while following a puck are chiefly reflexive responses to its changing speed and direction of travel.",
+        "watching a game as a spectator produces the same anticipatory eye movements as participating in it does."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The motion of the puck was identical in both conditions; what differed was whether “the surrounding game” was visible. Since the viewers’ gaze ran ahead of the puck only when the game was there, the anticipation must have come from what the game told them, not from the motion itself, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text does not distinguish spectators who have played hockey from those who have not, so there is no basis for comparing them."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Reflexive responses to speed and direction would be the same whether or not the game was visible, but the eye movements were “fundamentally different” without it."
+        },
+        "D": {
+          "recipe": "mixed-up link (MIX)",
+          "why_wrong": "The text says gaze is known to run ahead of the action for people who control or participate in events, but it never compares the spectators’ eye movements with those of participants."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.21",
+        "2.6"
+      ],
+      "word_count": 118,
+      "subject_area": "social science (visual cognition)",
+      "sources": [
+        {
+          "what": "Goettker, Pidaparthy, Braun, Elder, Gegenfurtner 2021, Current Biology 31(18): R991-R992, Ice hockey spectators use contextual cues to guide predictive eye movements (abstract via Europe PMC): eye movements long regarded as machine-like responses but shaped by expectations, intended actions and rewards; anticipation demonstrated when people control events (making a sandwich or tea) or take part (hitting a cricket ball); carefully annotated hockey videos; the brain exploits the semantic context of the game to anticipate the puck's motion, leading to eye movements fundamentally different from following exactly the same motion without any context",
+          "url": "https://doi.org/10.1016/j.cub.2021.06.087"
+        }
+      ],
+      "notes": "Area: social science (visual cognition). S1 hard as 3.17: the comparison holds the motion constant and varies the context; the key reads the difference as knowledge-driven prediction. Distractors: CMP (players vs non-players), REV (reflexive), MIX (spectators equated with participants). Only the abstract was reachable (Cell Press blocks fetches), so the passage says no more about the control condition than the abstract does. Idea check: hockey&eye 0, Goettker 0; the one hockey item in the bank (bandy vs ice hockey team sizes, FSS) is unrelated.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "controlled comparison with the context varied; C mirrors the historical view the text rejects; D equates spectators with participants, which the text leaves open"
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S7.hard.w15b1_12",
+      "template": "S7",
+      "subtype": "two cases to a conditional consequence: toxicity depends on temperature and stage, so tests at one moderate temperature may understate the risk to larvae in cold water",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Because amphibians are ectotherms, water temperature governs how rapidly their larvae metabolize and eliminate chemicals, so a given pesticide may be more or less harmful depending on the season. Ecotoxicologist Christoph Leeb and colleagues exposed larvae of the common frog (Rana temporaria) and the European green toad (Bufotes viridis) to the vineyard fungicide folpet at temperatures from 6°C to 26°C. Early-stage larvae were approximately twice as sensitive at 6°C as at 21°C, and sensitivity varied with species and developmental stage as well: the most vulnerable larvae tested were 14.5 times as sensitive as the least vulnerable. Standard assessments of pesticide effects on amphibians, the researchers observe, are typically conducted at 15°C to 20°C. They therefore caution that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "folpet is most dangerous to larvae at the warm temperatures at which it is typically applied to vineyards.",
+        "green toad larvae would prove as sensitive as common frog larvae if the two species were tested at identical temperatures.",
+        "larvae in cold water are protected from folpet because their slowed metabolism prevents them from absorbing it.",
+        "a test conducted at a single moderate temperature may understate the danger folpet poses to larvae in cold water."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Larvae were “approximately twice as sensitive at 6°C as at 21°C,” and standard assessments “are typically conducted at 15°C to 20°C.” A test at those moderate temperatures would therefore miss the greater harm the fungicide does in colder water, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Sensitivity was highest at the coldest temperature tested, not at warm temperatures; the text also says nothing about when folpet is applied."
+        },
+        "B": {
+          "recipe": "mixed-up link (MIX)",
+          "why_wrong": "The two species were tested at the same temperatures, and sensitivity still “varied with species,” so identical testing conditions did not make them equally sensitive."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The finding runs the other way: cold water made the larvae more sensitive, not less, so slowed metabolism did not protect them."
+        }
+      },
+      "models": [
+        "3.14",
+        "3.15",
+        "2.8"
+      ],
+      "word_count": 118,
+      "subject_area": "natural science (ecotoxicology)",
+      "sources": [
+        {
+          "what": "Leeb, Schuler, Brühl, Theissinger 2022, PLoS ONE 17(8): e0258631, Low temperatures lead to higher toxicity of the fungicide folpet to larval stages of Rana temporaria and Bufotes viridis (abstract via Europe PMC): ectotherm metabolism depends on temperature and so affects processes that enhance or reduce toxic effects; viticultural fungicide Folpan 500 SC (folpet) at 6, 11, 16, 21, 26 C; early larvae about twice as sensitive at 6 C as at 21 C; species and developmental stage also affected sensitivity; most sensitive 14.5 times more sensitive than least; typical ecotoxicological studies run at 15 to 20 C; authors suggest tests at natural temperature ranges",
+          "url": "https://doi.org/10.1371/journal.pone.0258631"
+        }
+      ],
+      "notes": "Area: natural science (ecotoxicology). S7 hard as 3.14: outcomes that differ with a condition lead to a conditional caution; the key links the temperature effect to the testing convention stated earlier. Distractors: REV (warm), MIX (species difference at equal temperatures), CAUSE (slowed metabolism protects). The passage simplifies the metabolism premise to how rapidly larvae metabolize and eliminate chemicals, which the abstract's 'processes that might enhance or reduce toxic effects' covers. Idea check: folpet 0, fungicide&tadpole 0, fungicide&larva 0, Leeb 0.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "conditional caution joining the temperature result to the testing convention stated two sentences earlier; B and C keep true pieces"
+      },
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.medium.w15b1_13",
+      "template": "S11",
+      "subtype": "received view plus counterevidence: Levantine and Schematic rock art thought to share one paint composition; four recipes found, none tied to a tradition and some shared",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Two traditions of prehistoric rock art, Levantine and Schematic, survive in the rock shelters of eastern Spain, and some researchers have held that both were painted with pigments of essentially identical composition. At El Carche, a site near Jalance where paintings of both traditions overlap, Annalisa Chieli and colleagues analyzed microscopic samples of paint and identified four distinct recipes, prepared from different iron-oxide materials by different processing techniques, a variety never before documented. None of the recipes, however, corresponded to a particular tradition or style, and some were employed by painters of both. These results suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "painters of both traditions drew on a range of recipes, and a painting’s recipe does not reveal its tradition.",
+        "the two traditions can now be distinguished by the processing techniques their painters used to prepare pigments.",
+        "the Schematic paintings at El Carche were made with raw materials brought from farther away than those used for the Levantine paintings.",
+        "all Levantine and Schematic paintings in eastern Spain were produced from the same four iron-oxide recipes."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The old view was that both traditions used pigments “of essentially identical composition.” The analysis found “four distinct recipes,” so the paint was more varied than that, but none of them “corresponded to a particular tradition or style,” and “some were employed by painters of both.” Variety that cuts across the two traditions means a recipe cannot tell you which tradition a painting belongs to, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The recipes did differ in processing techniques, but “None of the recipes” corresponded to a tradition, so technique cannot be used to tell the traditions apart."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about where the raw materials came from, so there is no basis for a claim about distance."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The four recipes were found at one site, El Carche, so nothing supports extending the finding to all paintings in eastern Spain."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.2",
+        "2.15"
+      ],
+      "word_count": 98,
+      "subject_area": "history and archaeology (prehistoric rock art)",
+      "sources": [
+        {
+          "what": "Chieli, Vendrell, Roldán, Giráldez, Domingo 2022, PLoS ONE 17(8): e0271276, Characterizing paint technologies and recipes in Levantine and Schematic rock art: El Carche site as a case study (Jalance, Spain) (abstract via Europe PMC; author names from the full text): site preserves both Levantine and Schematic paintings; it had been argued that there is little differentiation between the two traditions in paint composition; up to four different paint compositions produced with various hematite-based raw materials and different processing techniques, variability not previously documented; no direct correlation between styles or sub-styles and recipes; some mixtures shared by both traditions; results challenge previous interpretations of a similar pigment composition",
+          "url": "https://doi.org/10.1371/journal.pone.0271276"
+        }
+      ],
+      "notes": "Area: history and archaeology (prehistoric art, Spain). S11 medium as 2.4: a received view, counterevidence that overturns it only in part, and a key that must hold both halves of the finding (variety, but not tied to tradition). Distractors: REV, OUT, EXT. Hematite written as iron oxide. Idea check: carche 0, levantine rock art 0, Chieli 0.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S2.medium.w15b1_14",
+      "template": "S2",
+      "subtype": "T3 consequence by chain: laying position itself widens bills, wide bills go with less attractive song, so laying order may affect later mating",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In many songbirds the last egg laid in a clutch hatches last, and the resulting nestling grows more slowly and survives less frequently than its nestmates. In Lincoln’s sparrows (Melospiza lincolnii), last-hatched nestlings also develop wider bills, a trait associated with less attractive courtship song in adult males. Because these disadvantages might reflect either an egg’s position in the laying order or the composition of late-laid eggs, biologist Keith Sockman moved freshly laid first eggs into other sparrows’ nests, positioning each either first or fourth in the host clutch. Eggs positioned fourth hatched later and produced slower-growing nestlings with wider bills. Since courtship song influences males’ success in attracting mates, the finding suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the disadvantages of last-laid eggs arise mainly from differences in their contents rather than from their position in the clutch.",
+        "Lincoln’s sparrow mothers provision the last egg of a clutch more richly to compensate for its late hatching.",
+        "the order in which an egg is laid may ultimately affect a male’s success in finding a mate.",
+        "nestlings that hatch last would grow as quickly as their nestmates if they were moved to a nest with fewer young."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "All the eggs moved were “freshly laid first eggs,” so their composition was alike; only their position differed, and those “positioned fourth hatched later and produced slower-growing nestlings with wider bills.” Wide bills are “associated with less attractive courtship song,” and song “influences males’ success in attracting mates,” so laying position may reach all the way to a male’s mating prospects, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The eggs moved were all first eggs, so their composition did not differ; the disadvantages followed position alone, which is the opposite of what this option claims."
+        },
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about how mothers provision their eggs, so there is no basis for this inference."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Brood size was never varied in the study, so nothing in the text supports a claim about what would happen in a smaller brood."
+        }
+      },
+      "models": [
+        "2.3",
+        "2.12",
+        "2.22"
+      ],
+      "word_count": 115,
+      "subject_area": "natural science (ornithology)",
+      "sources": [
+        {
+          "what": "Sockman 2018, Biology Letters 14(12): 20180658, Oviposition drives hatching order and developmental disparities with brood mates (abstract via Europe PMC): last-laid eggs in Lincoln's sparrow clutches hatch last and produce nestlings with reduced growth and survival; last-hatched nestlings develop wider bills associated with reduced attractiveness of adult courtship songs; first or fourth freshly laid egg in four-egg host nests replaced with a freshly laid first egg from a donor nest; elevated oviposition, controlling for egg composition, delayed hatching, inhibited growth and widened bill gape; potential role for oviposition in reproductive success",
+          "url": "https://doi.org/10.1098/rsbl.2018.0658"
+        }
+      ],
+      "notes": "Area: natural science (ornithology). S2 medium as 2.3: a stated link (wide bills, less attractive song) plus the experimental result chains to a consequence for mating, hedged. Distractors: REV (contents), OUT (provisioning), EXT (brood size). Idea check: lincoln's sparrow 0 (both apostrophes), hatching order 0, Sockman 0.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S3.medium.w15b1_15",
+      "template": "S3",
+      "subtype": "modus tollens: had the best local fuel stayed available, poorer and distant trees would not appear; they do in later layers, so the fuel supply was failing",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "From roughly the eleventh to the ninth century BCE, copper was smelted on an industrial scale in the Timna Valley of present-day southern Israel, a hyper-arid landscape where woody fuel for the furnaces was the principal constraint on production. Mark Cavanagh, Erez Ben-Yosef, and Dafna Langgut identified hundreds of charcoal fragments from two well-dated heaps of smelting waste. In both, the smelters depended heavily on local white broom and acacia, species that burn intensely and were best suited to the work. In the later layers, however, charcoal of juniper and pistacia also appears, trees unsuited to the valley’s extreme conditions. The researchers therefore concluded that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the industry’s demand for fuel was modest enough for the valley’s broom and acacia to regrow between smelting seasons.",
+        "the smelters eventually had to gather wood from farther away because the best local fuel had become scarce.",
+        "the copper industry at Timna declined because its ore deposits, rather than its fuel supplies, were exhausted.",
+        "juniper and pistacia were preferred for smelting once the smelters discovered that they burned hotter than broom and acacia."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Broom and acacia “burn intensely and were best suited to the work,” so as long as they were available there was no reason to burn anything else. Yet later layers contain juniper and pistacia, “trees unsuited to the valley’s extreme conditions,” which must have grown elsewhere. The smelters were reaching farther for wood because the good local fuel was running out, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "If broom and acacia had regrown fast enough to meet demand, the smelters would have had no need to turn to trees from outside the valley; the later charcoal shows the opposite."
+        },
+        "C": {
+          "recipe": "mixed-up link (MIX)",
+          "why_wrong": "The text identifies fuel, not ore, as “the principal constraint on production,” and the evidence concerns what was burned, not what was mined."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text says broom and acacia “burn intensely and were best suited to the work,” so the newcomers were not a better fuel; they appear only in the later layers, when the preferred fuel was failing."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.16",
+        "1.5"
+      ],
+      "word_count": 106,
+      "subject_area": "history and archaeology (ancient metallurgy)",
+      "sources": [
+        {
+          "what": "Cavanagh, Ben-Yosef, Langgut 2022, Scientific Reports 12: 15434, Fuel exploitation and environmental degradation at the Iron Age copper industry of the Timna Valley, southern Israel (abstract and full text via Europe PMC): early Iron Age (c. eleventh to ninth centuries BCE) copper smelting in the hyper-arid Aravah; woody fuel the greatest limiting factor; hundreds of charcoal samples from two well-stratified waste accumulations; heavy reliance on Retama raetam (white broom) and Acacia, high-calorific taxa best suited; later appearance of taxa unsuited to the regional conditions (full text: particularly juniper and pistacia trees), suggesting an increasing range of wood collection over time and environmental degradation; industry ended due to limits on fuel",
+          "url": "https://doi.org/10.1038/s41598-022-18940-z"
+        }
+      ],
+      "notes": "Area: history and archaeology (Iron Age copper industry). S3 medium as 2.16: a rule (the best fuel would be used while available) and an observation (unsuited trees in later layers) reject the premise of a steady supply; the key names the consequence the authors draw. Distractors: REV, MIX (ore), CAUSE (better fuel). The passage does not claim the industry ended for lack of fuel, which the abstract only suggests. Idea check: timna&fuel 0, charcoal&copper 2 (other subjects); the one live Timna item (TSP w11b1_20) is about dyed textiles at the site.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S5.medium.w15b1_16",
+      "template": "S5",
+      "subtype": "undercut to a hedged conclusion: theobromine occurs in about a hundred plants, so theobromine alone is not conclusive evidence of cacao",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Cacao, the source of a ceremonially important Mesoamerican beverage, has usually been identified in ancient Maya pottery by traces of theobromine, a compound its seeds contain, and the vessels examined have largely been the decorated forms found in elite settings, which suggested that cacao was restricted to the elite. Theobromine and related compounds, however, have been found in about one hundred plant species. Archaeologist Anabel Ford and colleagues therefore tested 54 pottery fragments from the settlement of El Pilar for theophylline, a compound that in this region is distinctive to cacao, and detected it in fragments from ordinary residences as well as from civic buildings. The presence of theobromine alone in a vessel, then, ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "would be difficult to account for if the vessel had held anything other than cacao.",
+        "rules out the possibility that the vessel held a drink made from another plant.",
+        "shows that cacao was consumed by ordinary Maya residents as well as by the elite.",
+        "is not conclusive evidence that the vessel once held cacao."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Theobromine and related compounds “have been found in about one hundred plant species,” so a vessel could carry traces of it after holding something made from one of the others. That is why the researchers turned to theophylline, which “in this region is distinctive to cacao.” Theobromine by itself therefore cannot settle the question, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Because theobromine comes from many plants, its presence is easy to account for without cacao; this option treats the compound as if it were the distinctive marker."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "A compound found in about a hundred species cannot rule out other plants; only theophylline is described as distinctive to cacao in the region."
+        },
+        "C": {
+          "recipe": "polarity trap (POL)",
+          "why_wrong": "The finding that cacao reached ordinary residences rests on theophylline, the distinctive marker, not on theobromine alone, which is what the sentence is about."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.11",
+        "2.20"
+      ],
+      "word_count": 115,
+      "subject_area": "history and archaeology (Maya)",
+      "sources": [
+        {
+          "what": "Ford, Williams, de Vries 2022, PNAS 119(41): e2121821119, New light on the use of Theobroma cacao by Late Classic Maya (abstract and full text via Europe PMC): past identification of cacao focused on decorative vessels from elite ceremonial contexts, creating assumptions about access; identification has depended on theobromine; theophylline used as the unique key biomarker for cacao in the region; 54 sherds from El Pilar (Belize/Guatemala), Late Classic residential and civic contexts; 30 of 54 (56 percent) positive; cacao present in all contexts, common to all Maya residents near and far from centers; full text: caffeine, theobromine and theophylline found in 100 species across 13 plant orders",
+          "url": "https://doi.org/10.1073/pnas.2121821119"
+        }
+      ],
+      "notes": "Area: history and archaeology (Maya archaeology). S5 medium built on 2.18: evidence (theobromine) plus an undercut (it occurs in a hundred species) leads to a hedged status for that evidence; the option set follows 2.18's shape (not conclusive, difficult to account for, eliminates, plus a POL option in place of the frequency claim). Idea check: el pilar 0, theobromine 4 hits (chocolate chemistry items, no archaeology), cacao&maya 0, Ford 0 on this subject.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S7.medium.w15b1_17",
+      "template": "S7",
+      "subtype": "a dated find sets an onset bound: moth remains 1,600 to 2,100 years old show the harvest recorded by settlers was already ancient",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Settlers’ accounts from the 1830s to the mid-1800s describe Aboriginal groups from several clans assembling near the Australian Alps each summer to harvest Bogong moths (Agrotis infusa), which migrate there in enormous numbers and are rich in fat. Within three decades of colonization the gatherings had ceased, and no archaeological evidence of the practice had ever been recovered. Excavating Cloggs Cave on the southern fringe of the Alps in partnership with the GunaiKurnai Land and Waters Aboriginal Corporation, Birgitta Stephenson, Bruno David, and colleagues identified microscopic traces of Bogong moths, ground and cooked, on a grindstone from hearth deposits dated to between 1,600 and 2,100 years ago. The researchers therefore concluded that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the moth harvests that settlers witnessed continued a practice that was already at least 1,600 years old.",
+        "Bogong moths were a more important food for Aboriginal groups in the past than they were by the 1830s.",
+        "the gatherings ceased because the moths’ migration shifted away from the Alps after colonization.",
+        "insects were ground on stone tools across Aboriginal Australia two thousand years ago."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The settlers saw the harvests in the 1830s, but the grindstone with “microscopic traces of Bogong moths, ground and cooked,” comes from deposits “dated to between 1,600 and 2,100 years ago.” If moths were being prepared that long ago, the practice the settlers recorded had been going on for at least 1,600 years, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "A single grindstone shows that moths were eaten long ago; it gives no measure of how important they were then compared with the 1830s."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text links the end of the gatherings to colonization and says nothing about the moths’ migration route changing."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The evidence comes from one cave in one region; nothing in the text supports a claim about stone tools across the whole continent."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.14",
+        "1.2"
+      ],
+      "word_count": 113,
+      "subject_area": "history and archaeology (Aboriginal Australia)",
+      "sources": [
+        {
+          "what": "Stephenson, David, Fresløv, Arnold, GunaiKurnai Land and Waters Aboriginal Corporation, Delannoy, Petchey, Urwin, Wong, Fullagar, Green, Mialanes, McDowell, Wood, Hellstrom 2020, Scientific Reports 10: 22151, 2000 Year-old Bogong moth (Agrotis infusa) Aboriginal food remains, Australia (abstract and full text via Europe PMC): settler writings from the 1830s to mid-1800s report groups from multiple clans and language groups taking advantage of the annual migration near the Australian Alps; moths targeted for numbers and fat; festivals ceased within 30 years of contact; no reliable archaeological evidence before; microscopic remains of ground and cooked moths on a grindstone from Cloggs Cave; full text: grindstone dates to between 1600 and 2100 years ago, hearth layers 1567-1696 to 2002-2117 cal BP; moths processed and eaten for at least 1600-2000 years",
+          "url": "https://doi.org/10.1038/s41598-020-79307-w"
+        }
+      ],
+      "notes": "Area: history and archaeology (Aboriginal Australia). S7 medium as 2.8: a dated find bounds the onset of a practice known otherwise from later records. Distractors: CMP (importance then vs 1830s), OUT (migration route), EXT (whole continent). The GunaiKurnai corporation is a listed coauthor and is named as a partner. Idea check: bogong 2 hits, both WIC items on the moths' cave aestivation (different premise), cloggs 0, grindstone&moth 0.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S1.medium.w15b1_18",
+      "template": "S1",
+      "subtype": "controlled comparison: rider's sex made no difference to horses' speed, stride or heart rate, and race placings were similar, so the scarcity of female jockeys is not about horse performance",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Women make up most of the stable staff and exercise riders in horse racing, yet few become professional jockeys, and no study had asked whether a rider’s sex affects a horse’s performance. Charlotte Schrurs and colleagues used sensors recording heart rate, stride length, and speed to analyze 3,568 training sessions of 530 Thoroughbreds at one Australian racing stable, ridden by 103 riders, two-thirds of them men. At every intensity, from slow canter to hard gallop, the rider’s sex made no difference to the horses’ speed, stride length, or heart rate, and in 52,464 race results male and female jockeys were equally likely to finish in the top three. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "female riders are better suited than male riders to the slower training sessions that make up most of a horse’s work.",
+        "the scarcity of female jockeys is unlikely to reflect any effect of a rider’s sex on how horses perform.",
+        "horses’ heart rates rise less under female riders than under male riders at the highest training intensities.",
+        "trainers at the stable already assigned their best horses to male and female riders in equal measure."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The rider’s sex “made no difference to the horses’ speed, stride length, or heart rate” in training, and in races “male and female jockeys were equally likely to finish in the top three.” If horses perform the same under either, the small number of female jockeys cannot be explained by how horses respond to them, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The rider’s sex made no difference “At every intensity,” including slow canters, so the data show no advantage for female riders at slower work."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Heart rate did not differ by the rider’s sex at any intensity, so there is no basis for claiming a smaller rise under female riders."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about how trainers assigned horses to riders, so there is no basis for this claim."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.10",
+        "1.4"
+      ],
+      "word_count": 113,
+      "subject_area": "natural science (animal physiology, sport)",
+      "sources": [
+        {
+          "what": "Schrurs, Dubois, Van Erck-Westergren, Gardner 2022, PLoS ONE 17(8): e0273310, Does sex of the jockey influence racehorse physiology and performance (abstract via Europe PMC; first name from the full text): racing supported by a predominance of female stablehands and work riders but few become professional jockeys; Equimetre tracking of heart rate, stride length and frequency, speed; 530 Thoroughbreds, 3,568 sessions, one yard in Australia, 103 riders (66 male, 37 female); sex of rider did not influence speed, stride length or heart rate at any intensity; heart rate recovery differed only at extremes; 52,464 race results, similar chance of a top-three placing for male and female jockeys; data could improve access of female jockeys to better mounts",
+          "url": "https://doi.org/10.1371/journal.pone.0273310"
+        }
+      ],
+      "notes": "Area: natural science (equine physiology). S1 medium as 2.6: a null comparison whose key is one step more general than the data; the small heart-rate recovery difference at extremes is left out of the passage, and option C is written about heart rate during work, which did not differ. Distractors: CMP, REV, OUT. Idea check: jockey 3 hits (Palio di Siena RS item and a DJ item where the word does not appear as a subject), Schrurs 0, racehorse&sex 0.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S8.medium.w15b1_19",
+      "template": "S8",
+      "subtype": "co-occurrence to a link: cortisol fell with time in riparian and scenic places, not with wildlife sightings, so the setting rather than time outdoors carries the benefit",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Outdoor recreation is widely credited with improving well-being, but which features of a landscape produce the benefit has been hard to establish. Ellie Opdahl and colleagues combined GPS tracks, photographs, surveys, and saliva samples taken before and after hikes from 88 hikers in the Boise Foothills, public lands bordering Idaho’s largest city. Time spent in riparian zones, the biodiverse corridors of vegetation along streams, and in places the hikers considered beautiful was associated with declining levels of the stress hormone cortisol. Wildlife sightings, which were rarer on busy days, went along with riparian travel and with aesthetic preferences but were not themselves associated with changes in cortisol. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "seeing wildlife is the main route by which time in nature lowers hikers’ stress.",
+        "hikers who walk along streams cover less distance than hikers who keep to drier ground.",
+        "a hike’s calming effect may depend on the kinds of places it passes through rather than on time outdoors as such.",
+        "hikers who visit on busy days, when wildlife sightings are scarce, gain no reduction in stress from the time they spend outdoors."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Cortisol fell with time “in riparian zones” and “in places the hikers considered beautiful,” not with hiking in general, and the study set out to learn “which features of a landscape produce the benefit.” Since the drop tracked particular settings, the benefit seems to come from where a hike goes, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Wildlife sightings “were not themselves associated with changes in cortisol,” so seeing animals is not the route to lower stress."
+        },
+        "B": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text reports time spent in riparian zones, not distance covered, so there is no basis for comparing distances."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Sightings were rarer on busy days, but sightings had no link to cortisol; a hiker who spent time by streams on a busy day would still be expected to benefit."
+        }
+      },
+      "models": [
+        "2.19",
+        "2.21",
+        "1.7"
+      ],
+      "word_count": 112,
+      "subject_area": "social science (recreation, environmental psychology)",
+      "sources": [
+        {
+          "what": "Opdahl, Demps, Heath 2021, Scientific Reports 11: 848, Decreased cortisol among hikers who preferentially visit and value biodiverse riparian zones (abstract and full text via Europe PMC): pre-post salivary cortisol, GPS tracks, visitor photos and surveys from 88 hikers on peri-urban public lands in southwest Idaho (full text: Boise Foothills, Ridge to Rivers area, Boise); time in biodiverse riparian areas and areas of perceived aesthetic value correlates with decreases in cortisol and improved well-being; wildlife sightings not associated with cortisol changes but associated with riparian travel and aesthetic preferences; sightings decreased on high-use days",
+          "url": "https://doi.org/10.1038/s41598-020-79822-w"
+        }
+      ],
+      "notes": "Area: social science (outdoor recreation and stress). S8 medium as 2.19: two observations line up (cortisol with setting, not with sightings) and the key states the link one level up. Distractors: REV, CMP, EXT (the busy-day trap needs two links). Boise is Idaho's largest city (general knowledge, not from the paper). Idea check: riparian&cortisol 0, hiker&cortisol 0, Opdahl 0; other hiker items (bird territories, phantom birdsong, Suriname cats) are different studies.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S4.medium.w15b1_20",
+      "template": "S4",
+      "subtype": "elimination: listings but not reviews predicted later violence, so the mechanism is loss of settled residents, not visitors",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Many residents believe that short-term rental listings on platforms such as Airbnb bring crime and disorder to their neighborhoods, but the belief had rarely been tested. Laiyang Ke and colleagues considered two mechanisms: the visitors themselves might commit or attract crime, or the conversion of residences into transient lodging might weaken the social ties through which neighbors maintain order. Using Boston data, they treated guest reviews as a measure of visitors and listings as a measure of converted residences, and tracked conflict, disorder, and violence in the same year and the next. Increases in listings, but not in reviews, were followed by more violence the next year. Thus, the researchers concluded that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "neighborhoods with more guest reviews experienced more violence in the same year than neighborhoods with fewer reviews did.",
+        "listings increased reports of private conflict and social disorder as well as reports of violence.",
+        "visitors staying in short-term rentals were frequent targets of crime in the neighborhoods they visited.",
+        "the platform’s link to violence runs through the loss of settled residents rather than through the visitors it brings."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Two mechanisms were possible, and each had its own measure: reviews for visitors, listings for converted residences. “Increases in listings, but not in reviews, were followed by more violence the next year,” so the visitor mechanism is ruled out and the one that remains is the weakening of “the social ties through which neighbors maintain order,” as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "mixed-up link (MIX)",
+          "why_wrong": "Reviews, the measure of visitors, did not predict violence; it was listings that did, and in the following year."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text reports a result only for violence; it does not say that conflict or disorder rose with listings."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study measured crime in neighborhoods, not who its victims were, so there is no basis for a claim about visitors being targeted."
+        }
+      },
+      "models": [
+        "2.17",
+        "3.1",
+        "3.23"
+      ],
+      "word_count": 113,
+      "subject_area": "social science (urban sociology)",
+      "sources": [
+        {
+          "what": "Ke, O'Brien, Heydari 2021, PLoS ONE 16(7): e0253315, Airbnb and neighborhood crime: The incursion of tourists or the erosion of local social dynamics? (abstract via Europe PMC; first name from the full text): public belief that listings increase crime and disorder; few causal tests; two mechanisms, inflow of tourists vs transient properties undermining local social dynamics; Boston neighborhoods; number of tourists approximated with reviews, prevalence of listings; outcomes private conflict, social disorder, violence, concurrently and the following year; increases in listings but not reviews led to more violence in later years; supports erosion of a neighborhood's ability to prevent crime, not tourists bringing crime",
+          "url": "https://doi.org/10.1371/journal.pone.0253315"
+        }
+      ],
+      "notes": "Area: social science (urban sociology). S4 medium as 2.17: two candidates, one excluded by its own measure, the survivor named in the key. Distractors: MIX (reviews, same year), EXT (other outcomes), OUT (victims). Idea check: airbnb 3 hits, all a WIC item on listings and rents (Barron et al. 2021), a different study and premise; Ke&crime 0.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S9.easy.w15b1_21",
+      "template": "S9",
+      "subtype": "behavior reveals function: standing rest by males at midday suggests a way to keep cool while staying ready to flee",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Most hoofed animals of small or medium size lie down to rest. An animal on its feet, however, can escape more quickly than one lying down. Yunchao Luo and colleagues observed 304 Tibetan antelopes living on the high, open Tibetan Plateau. Nearly half of the adult and young adult males sometimes stood completely still for a while, as if frozen, a behavior the team named puppet behavior. Only about 6 percent of the females did so. The behavior was most common around midday and in the afternoon, and the antelopes often chewed their cud while standing. The team therefore suggests that puppet behavior is a form of rest that may ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "be learned by young males as they watch the older males in their group.",
+        "help the animals keep cool while letting them stay ready to escape danger.",
+        "be used mainly by females that are caring for young.",
+        "let the antelopes sleep more deeply than lying down does."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The behavior was “most common around midday and in the afternoon,” the warmest part of the day, and the text notes that an animal on its feet “can escape more quickly than one lying down.” A way of resting that is timed to the heat and keeps the animal standing fits both ideas, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about how the behavior develops or whether young males learn it, so there is no basis for this inference."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Nearly half of the males showed the behavior but “Only about 6 percent of the females did so,” so it is not mainly a female behavior."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text does not discuss sleep, and the antelopes were chewing their cud while standing, which does not suggest deep sleep."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.8",
+        "1.11"
+      ],
+      "word_count": 111,
+      "subject_area": "natural science (animal behavior)",
+      "sources": [
+        {
+          "what": "Luo, Wang, Yang, Tan, Wu, Li, Li 2018, PLoS ONE 13(12): e0204379, Puppet resting behavior in the Tibetan antelope (Pantholops hodgsonii) (abstract via Europe PMC; first name from the full text): small or medium ungulates usually bed to rest, standing rest very rare; standing rest behavior named Puppet behavior; of 304 individuals, 48.3 percent of adult and sub-adult males and 6.3 percent of females showed it; more frequent at noon and in the afternoon on sunny and cloudy days; accompanied by rumination; suggested adaptive form of rest with thermoregulatory and anti-predation functions, simpler and safer than recumbent rest",
+          "url": "https://doi.org/10.1371/journal.pone.0204379"
+        }
+      ],
+      "notes": "Area: natural science (animal behavior). S9 easy as 1.9: the timing and posture of the behavior point to its function, hedged with may. Distractors: OUT, REV, CAUSE. The sentence about fleeing supplies the anti-predation premise the abstract states as a function. Idea check: tibetan antelope 0, chiru 0, puppet 0 on this subject.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S2.easy.w15b1_22",
+      "template": "S2",
+      "subtype": "T3 consequence: sound made birds slow and turn away from towers, so broadcasting sound could protect birds from other tall structures",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Every year billions of birds are killed when they fly into tall structures such as towers and buildings. Efforts to prevent these collisions have mostly tried to make the structures easier for birds to see, with limited success. In earlier experiments with captive birds, adding sound to visual cues had reduced the risk of collision. Timothy Boycott and colleagues broadcast sound beside tall communication towers in Virginia during migration and tracked how birds flew around them. When the sound was playing, birds slowed down and changed direction more than when it was not. The researchers suggest that broadcasting sound ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "could help birds avoid other tall structures, including wind turbines and buildings.",
+        "works best when the towers themselves are hidden from the birds’ view.",
+        "would keep birds from migrating through the area around the towers at all.",
+        "reduces collisions more effectively at night than during the day."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Birds “slowed down and changed direction more” when sound was playing beside the towers. Since the problem the text describes is collisions with tall structures in general, a cue that helps birds avoid towers could help them avoid other tall structures too, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The earlier experiments showed that “adding sound to visual cues” reduced collisions, so the approach depends on the birds seeing the structure, not on hiding it."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Birds still flew around the towers; they only slowed and changed direction more, so nothing suggests they stopped migrating through the area."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text does not compare night and day, so there is no basis for this inference."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.15"
+      ],
+      "word_count": 100,
+      "subject_area": "natural science (conservation biology)",
+      "sources": [
+        {
+          "what": "Boycott, Mullis, Jackson, Swaddle 2021, PLoS ONE 16(4): e0249826, Field testing an acoustic lighthouse: Combined acoustic and visual cues provide a multimodal solution that reduces avian collision risk with tall human-made structures (abstract via Europe PMC; first name from the full text): billions of birds fatally collide with human-made structures each year; efforts focused on visual stimuli with limited success; captive flight trials showed acoustic plus visual cues decrease collision risk; sound (4 to 6 and 6 to 8 kHz) broadcast in front of tall communication towers in Virginia during migration; 12 to 16 percent lower bird activity near towers during sound; in 145 at-risk flights birds reduced velocity and deflected trajectories more; concept could be applied to wind turbines and tall buildings",
+          "url": "https://doi.org/10.1371/journal.pone.0249826"
+        }
+      ],
+      "notes": "Area: natural science (conservation biology). S2 easy as 1.3: a general problem plus a case where the remedy worked leads to the next application, hedged with could. Distractors: REV, EXT, CMP. The two frequency ranges and the 4 to 6 kHz result are left out for the easy tier. Idea check: acoustic lighthouse 0, tower&collision 0, Boycott 0; bird&collision hits are window-collision and other subjects.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S1.easy.w15b1_23",
+      "template": "S1",
+      "subtype": "controlled comparison: aroma loss in clear bottles but not in colored bottles or in the dark, so light is the cause",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "White wine is often sold in clear bottles, called flint glass, so that shoppers can see its color. Silvia Carlin and colleagues wanted to know what this choice does to the wine’s aroma. They stored more than a thousand bottles of 24 different white wines under typical supermarket conditions. After only a week in clear bottles, the wines had lost 10 to 30 percent of their terpenes and 30 to 70 percent of their norisoprenoids, two groups of compounds that give white wine its fruity and flowery smell. Wines in colored bottles showed no such loss even after 50 days, and wines kept in darkness kept their aroma. This finding suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "white wine loses its aroma faster at the warm temperatures found in some supermarkets.",
+        "colored glass changes the aroma of white wine over time.",
+        "light passing through clear glass is what damages the aroma of white wine.",
+        "all foods sold in clear packaging lose their flavor within a week."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The wines lost their aroma compounds “in clear bottles,” but not “in colored bottles” and not when “kept in darkness.” The one thing clear bottles let through that colored bottles and darkness do not is light, so light must be what harms the aroma, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong variable (VAR)",
+          "why_wrong": "All the bottles were kept under the same shelf conditions; what differed was the glass and the light, not the temperature."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Wines in colored bottles “showed no such loss even after 50 days,” so colored glass protected the aroma rather than changing it."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The study tested only white wine, so there is no basis for a claim about all foods in clear packaging."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.4",
+        "1.14"
+      ],
+      "word_count": 113,
+      "subject_area": "natural science (food chemistry)",
+      "sources": [
+        {
+          "what": "Carlin, Mattivi, Durantini, Dalledonne, Arapitsas 2022, PNAS 119(29): e2121940119, Flint glass bottles cause white wine aroma identity degradation (abstract via Europe PMC; first name from the full text): white wines often bottled in flint glass to showcase color; 1,052 bottles of 24 white wines under typical supermarket shelf conditions; after 7 days in flint glass a loss of terpenes (10 to 30 percent) and norisoprenoids (30 to 70 percent); colored glass bottles showed no such behavior even after 50 days; darkness preserved the fruity and flowery aroma",
+          "url": "https://doi.org/10.1073/pnas.2121940119"
+        }
+      ],
+      "notes": "Area: natural science (food chemistry). S1 easy as 1.1: three conditions, loss in only one, and the key names the factor that differs. Distractors: VAR, REV, EXT. Idea check: flint glass 0, wine&bottle&light 0, Carlin 0; wine items in the bank are about grapes, fermentation and vineyards.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

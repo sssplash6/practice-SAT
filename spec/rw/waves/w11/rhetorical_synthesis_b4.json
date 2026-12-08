@@ -1,0 +1,1138 @@
+{
+  "skill": "Rhetorical Synthesis",
+  "slug": "rhetorical_synthesis",
+  "part": "w11b4",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "STUDY",
+        "name": "Research study (aim, method, results)"
+      },
+      {
+        "code": "GEN",
+        "name": "Generalization, with or without support"
+      },
+      {
+        "code": "AUD_FAM",
+        "name": "Present or describe to an already familiar audience"
+      },
+      {
+        "code": "EXAMPLE",
+        "name": "Example, or explanation plus example"
+      },
+      {
+        "code": "DIFF",
+        "name": "Difference"
+      },
+      {
+        "code": "AUD_NEW",
+        "name": "Introduce or describe to an unfamiliar or new audience"
+      },
+      {
+        "code": "EMPH",
+        "name": "Emphasize one attribute"
+      },
+      {
+        "code": "EXPL",
+        "name": "Explain (cause, origin, advantage, mechanism, definition, significance)"
+      },
+      {
+        "code": "SIM",
+        "name": "Similarity"
+      },
+      {
+        "code": "RANK",
+        "name": "Order or relative degree"
+      },
+      {
+        "code": "SPEC",
+        "name": "Specify or identify a single fact"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "rhetorical_synthesis.STUDY.hard.w11b4_01",
+      "template": "STUDY",
+      "subtype": "Present the findings (two numeric findings)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Halophytes are plants that can tolerate soils with very high concentrations of salt.\n• Salting roads to melt ice in winter can create roadside conditions that give these plants a competitive advantage.\n• Botanists from Hungary’s University of Debrecen surveyed roadside verges, the strips of vegetation along roads, for native halophytes.\n• Finding: at least one halophyte species occurred at 71% of the sampling sites.\n• Finding: heavier traffic significantly increased the likelihood of occurrence for four of the five species examined in detail.",
+      "stem": "The student wants to present the findings of the study. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The botanists found that 71% of the sites with heavy traffic had at least one halophyte species, a pattern that held for four of the five species examined in detail.",
+        "Because salting roads in winter can give salt-tolerant plants a competitive advantage, botanists surveyed Hungarian roadside verges for native halophytes.",
+        "The botanists found native halophytes at a large majority of the roadside sites they sampled and found that most of the species examined in detail were more likely to occur beside busier roads.",
+        "According to the botanists, halophytes occurred at 71% of the sampling sites, and heavier traffic increased the likelihood of occurrence for all five of the species examined in detail."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to present the study’s findings. The notes give two: “at least one halophyte species occurred at 71% of the sampling sites,” and “heavier traffic significantly increased the likelihood of occurrence for four of the five species examined in detail.” Choice C states both accurately without the figures: halophytes turned up at a large majority of the sites, and most of the species examined in detail (four of five) were more likely to occur where traffic was heavier.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (goal-shaped: number misattached)",
+          "why_wrong": "It attaches the 71% figure to sites with heavy traffic. In the notes, 71% is the share of all sampling sites with at least one halophyte species; the notes give no figure for heavy-traffic sites."
+        },
+        "B": {
+          "recipe": "OG (background and method offered for findings)",
+          "why_wrong": "It explains why the botanists surveyed roadsides and what they did, but it reports neither finding."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: overstates a finding)",
+          "why_wrong": "It gives the 71% finding correctly but says heavier traffic raised the likelihood of occurrence for “all five” species; the notes say “four of the five.”"
+        }
+      },
+      "models": [
+        "3.21",
+        "5645f119",
+        "3.10"
+      ],
+      "word_count": 80,
+      "sources": [
+        {
+          "what": "Fekete R, Bak H, Vincze O, Süveges K, Molnár VA 2022, Scientific Reports 12:1423, abstract (fetched via Europe PMC): winter de-icing creates habitats and a competitive advantage for salt-tolerant species; halophytes mapped along roads in Hungary; at least one halophyte species at 71% of sampling points; traffic intensity had a significant positive effect on occurrence of four of the five model species; affiliation University of Debrecen",
+          "url": "https://doi.org/10.1038/s41598-022-05084-3"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: science (plant ecology: native halophytes on Hungarian roadside verges). Band 7 moves (spec/rw/band7/rhetorical_synthesis.md, STUDY): “present the findings” with two numeric findings; the key drops the numbers and states both findings as a derived summary (“widespread”, “most of the species”); two goal-shaped FALSE options each misattach or overstate one number (71% moved onto heavy-traffic sites; four of five turned into all five); one OG option gives background and method. The researchers are named by affiliation only (first name not on the fetched record). Idea check: no halophyte, road-verge or roadside-salt-plant item in satbank/rw, cb_api, waves w4 and w6 to w11, round1/round2 or claims (Python scan); the live Transitions road-salt item (harms to lakes and moose) is a different premise. Reviewer (w11b4): key reworded from “widespread along Hungarian roadsides” to “at a large majority of the roadside sites they sampled”, since the abstract also calls the species early in their roadside spread; 71% stays unnamed in the key.",
+      "band_target": 7,
+      "band7": {
+        "verdict": "band 7",
+        "why": "Built like the band-7 official 5645f119: “present the findings” with two numeric findings, a key that drops both numbers and derives “a large majority” and “most of the species”, and two goal-shaped FALSE options that each misattach or overstate one number (71% moved onto heavy-traffic sites; four of five made all five), plus one method OG. A goal-only solver finds three options that present findings. The FALSE options are each killed by one checked fact, as in the official model, so it sits at the easy edge of band 7."
+      },
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key reworded from “widespread” to “at a large majority of the roadside sites they sampled” (abstract: at least one halophyte at 71% of sampling points; species mostly early in their roadside spread)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.GEN.hard.w11b4_02",
+      "template": "GEN",
+      "subtype": "Generalization about a record (derived)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Black Arrow was a British three-stage rocket built to carry small satellites into orbit.\n• Four Black Arrow rockets were launched from Australia’s Woomera range between 1969 and 1971.\n• During the inaugural flight, an electrical malfunction sent the rocket into an erratic roll, and it was destroyed.\n• The second flight (March 1970) was entirely successful, but in September 1970 a leak shut down the third rocket’s second stage prematurely, preventing it from reaching orbit.\n• In October 1971, the fourth rocket successfully placed the satellite Prospero into orbit.",
+      "stem": "The student wants to make a generalization about the results of Black Arrow’s launches. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Black Arrow’s launch record was mixed: half of the four flights succeeded, and half failed.",
+        "Black Arrow became steadily more reliable over its four launches, failing only on its inaugural flight.",
+        "In October 1971, the fourth Black Arrow rocket successfully placed the satellite Prospero into orbit.",
+        "Most of Black Arrow’s launches were successful, including the 1971 flight that placed Prospero into orbit."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is a generalization about the results of the launches. The notes say the inaugural flight failed (“it was destroyed”), the second “was entirely successful,” the third was prevented “from reaching orbit,” and the fourth “successfully placed the satellite Prospero into orbit.” Choice A sums up that record at a general level: two of the four flights succeeded and two failed.",
+      "distractors": {
+        "B": {
+          "recipe": "FALSE (goal-shaped: misstates the record)",
+          "why_wrong": "It is a generalization, but it is wrong: the third flight also failed, since a leak shut down its second stage and prevented it from reaching orbit, so the rocket did not become steadily more reliable."
+        },
+        "C": {
+          "recipe": "OG (a specific result, not a generalization)",
+          "why_wrong": "It reports one launch accurately but makes no general statement about the results of all four."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: overstates)",
+          "why_wrong": "It generalizes, but only two of the four launches succeeded, which is not “most.”"
+        }
+      },
+      "models": [
+        "3.11",
+        "3dcc7140",
+        "2c61e0b9",
+        "3b02e88a"
+      ],
+      "word_count": 86,
+      "sources": [
+        {
+          "what": "Wikipedia, Black Arrow (fetched): British three-stage launcher; launched from the RAAF Woomera Range Complex; four launches 1969 to 1971; first flight electrical fault, rolled erratically, destroyed by range safety; second launch 4 March 1970 entirely successful; third launch 2 September 1970 failed after a leak made the second stage cut out early and did not reach orbit; fourth launch 28 October 1971 orbited Prospero; studies for carrier rockets to test systems for larger spacecraft",
+          "url": "https://en.wikipedia.org/wiki/Black_Arrow"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: history of technology (the British Black Arrow launcher). Band 7 moves (GEN): the generalization climbs a level from four launch outcomes to a statement about the whole record (derived “half ... half”, never stated in the notes); two goal-shaped FALSE options are generalizations that misstate the record (steadily more reliable; most succeeded); one OG option is a true specific result. The “first and only British orbital launch” claim is left out (priority claim). The note on design purpose is simplified from the page’s “carrier rocket ... to place a payload into low Earth orbit” and “test systems.” Idea check: no Black Arrow, Prospero satellite, Woomera or British launcher item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan; Prospero hits are all Shakespeare).",
+      "band_target": 7,
+      "band7": {
+        "verdict": "band 7",
+        "why": "GEN that climbs a level (from four launch outcomes to the whole record), key derived (“half ... half”, never stated), two goal-shaped FALSE generalizations (steadily more reliable; most succeeded) that need the third-flight bullet read closely, and a true specific OG, the 7f5715e4 claim-plus-false-support shape. Notes register 5.48 characters per word."
+      },
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_FAM.hard.w11b4_03",
+      "template": "AUD_FAM",
+      "subtype": "Present a study’s findings to a familiar audience",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Vocal individuality refers to acoustic features of an animal’s calls that make each individual’s voice distinctive.\n• Animal scientist Alexandra Green and her colleagues analyzed 333 calls made by 13 Holstein-Friesian heifers (young female cattle).\n• Some calls were recorded in positive situations, such as while the heifers waited to be fed.\n• Others were recorded in negative situations, such as when the heifers were denied feed or isolated from the herd.\n• The researchers found that the heifers’ vocal individuality remained stable across both kinds of situation.",
+      "stem": "The student wants to present the study’s findings to an audience already familiar with vocal individuality. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Vocal individuality, the acoustic features that make each animal’s voice distinctive, remained stable in Holstein-Friesian heifers across positive and negative situations, Green and her colleagues found.",
+        "Analyzing 333 calls made by 13 Holstein-Friesian heifers, Green and her colleagues compared calls recorded in positive situations with calls recorded in negative ones.",
+        "Green and her colleagues studied vocal individuality, which refers to acoustic features of an animal’s calls that make each individual’s voice distinctive, in 13 Holstein-Friesian heifers.",
+        "Green and her colleagues found that Holstein-Friesian heifers’ vocal individuality remained stable in positive situations, such as waiting to be fed, and in negative ones, such as being denied feed."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to present the findings to readers who already know what vocal individuality is, so the sentence should use the term without explaining it. Choice D reports the finding that “the heifers’ vocal individuality remained stable across both kinds of situation,” gives an example of each kind, and uses the familiar term as it is.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (complete finding, but re-defines the familiar term)",
+          "why_wrong": "It reports the finding but stops to define vocal individuality, which this audience already knows, so it does not suit the audience."
+        },
+        "B": {
+          "recipe": "OG (method offered for findings)",
+          "why_wrong": "It describes what the team analyzed and compared but does not say what the team found."
+        },
+        "C": {
+          "recipe": "AUD + PART (re-defines the term, no finding)",
+          "why_wrong": "It defines vocal individuality for an audience that already knows the term and says only what the team studied, not what it found."
+        }
+      },
+      "models": [
+        "3.7",
+        "2.1",
+        "39ccb463"
+      ],
+      "word_count": 84,
+      "sources": [
+        {
+          "what": "Green A, Clark C, Favaro L, Lomax S, Reby D 2019, Scientific Reports 9:18030, abstract (fetched via Europe PMC): 333 high-frequency vocalisations from 13 Holstein-Friesian heifers; putatively positive contexts (oestrus, anticipation of feed) and negative contexts (denied feed access, isolation from conspecifics); vocal individuality maintained across positive and negative valence; first author Alexandra Green, Livestock Production and Welfare Group, School of Life and Environmental Sciences (University of Sydney)",
+          "url": "https://doi.org/10.1038/s41598-019-54968-4"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: science (animal behavior: individuality of cattle calls). Band 6 (AUD_FAM has no band-7 official item). Distractors: one AUD that gives the full finding but stops to define the familiar term (the 2.1 D pattern, the hardest), one AUD that defines the term and gives only what was studied, one method-for-findings OG. The definition bullet is my paraphrase of “encode individual-identity information” and the study’s use of “individual distinctiveness.” “Animal scientist” rests on the first author’s livestock production and welfare group. Idea check: no cattle-voice, heifer-call or vocal-individuality item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan); the CoE heat-stress Holstein calves item is a different subject.",
+      "band_target": 6,
+      "band7": {
+        "verdict": "band 6",
+        "why": "AUD_FAM has no band-7 official item, so it cannot be band 7; it is a strong band 6: the hardest distractor (A) gives the full finding but re-defines the familiar term, as in 2.1 D."
+      },
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXAMPLE.hard.w11b4_04",
+      "template": "EXAMPLE",
+      "subtype": "Explanation and example",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Scordatura is the practice of tuning a string instrument differently from its standard tuning.\n• Composers employ it to produce special effects, unusual chords, or distinctive timbres, or to simplify difficult passages.\n• Camille Saint-Saëns’s 1874 orchestral composition Danse macabre features a solo violin representing Death playing his fiddle.\n• The soloist’s E string, normally the violin’s highest, is tuned down to E-flat.\n• Consequently, the violin enters playing a dissonant interval called the tritone.",
+      "stem": "The student wants to provide an explanation and an example of scordatura. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Scordatura, the practice of tuning a string instrument differently from its standard tuning, can produce special effects, unusual chords, or distinctive timbres.",
+        "Scordatura is the practice of tuning a string instrument differently from its standard tuning; in Saint-Saëns’s Danse macabre, for example, the solo violin’s E string is tuned down to E-flat.",
+        "In Saint-Saëns’s 1874 orchestral composition Danse macabre, the solo violin’s E string is tuned down to E-flat so that the violin enters playing a dissonant interval called the tritone.",
+        "Scordatura is a dissonant interval called the tritone; Saint-Saëns’s Danse macabre, for example, features a solo violin that enters playing it."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal has two parts: explain what scordatura is and give an example of it. Choice B explains the term (“the practice of tuning a string instrument differently from its standard tuning”) and then gives an instance from the notes: in Danse macabre, the soloist’s E string “is tuned down to E-flat.”",
+      "distractors": {
+        "A": {
+          "recipe": "PART (explanation without an example)",
+          "why_wrong": "It explains scordatura and what composers use it for, but it gives no example of a piece that uses it."
+        },
+        "C": {
+          "recipe": "PART (example without the explanation)",
+          "why_wrong": "It describes the retuned violin in Danse macabre but never names scordatura or says what the practice is, so it gives an example without the explanation."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: misreads the notes)",
+          "why_wrong": "It has the shape of an explanation plus an example, but it misdefines scordatura: in the notes, the tritone is the interval that the retuned string makes possible, not the practice itself."
+        }
+      },
+      "models": [
+        "3.4",
+        "2.16",
+        "ec03f090"
+      ],
+      "word_count": 71,
+      "sources": [
+        {
+          "what": "Wikipedia, Scordatura (fetched): a tuning of a string instrument different from the normal, standard tuning; typically allows special effects or unusual chords or timbre, or makes certain passages easier to play; Saint-Saëns, solo violin in Danse macabre, E string tuned to E-flat, giving the tritone used as the opening motif",
+          "url": "https://en.wikipedia.org/wiki/Scordatura"
+        },
+        {
+          "what": "Wikipedia, Danse macabre (Saint-Saëns) (fetched): symphonic poem for orchestra written in 1874; Death plays his fiddle, represented by a solo violin; the solo violin enters playing the tritone (A and E-flat), the E string tuned down to E-flat",
+          "url": "https://en.wikipedia.org/wiki/Danse_macabre_(Saint-Sa%C3%ABns)"
+        }
+      ],
+      "notes": "Reviewer replacement (w11b4): the drafted New Khmer Architecture item (modernist design joined with local building traditions) was a concept twin of live and pending regional-modernism items (Minnette de Silva wic w3b2_02, Kenzo Tange boundaries w4b2_25, Sedad Hakkı Eldem coe w11b3_09; the same premise got Rifat Chadirji replaced in tsp w8b2_04). Subject: arts (music, a string-tuning practice). Rhetorical Synthesis: no fact-checking (WAVE.md), but every fact was taken from the two fetched pages and written in my own words; “distinctive timbres” follows the page’s “timbre” and “simplify difficult passages” renders “make certain passages easier to play”, and “normally the violin’s highest” rests on the standard G-D-A-E tuning the Scordatura page gives. Band 6: EXAMPLE has no band-7 official item, so the hard cell is a strong band 6. Distractors follow 3.4: explanation-only PART, example-only PART that describes the retuning without naming or explaining the term (the hardest), and a goal-shaped FALSE that confuses the term with the interval. Idea check (accent-folded Python scan of satbank/rw, cb_api, w4 and w6 to w12, round1/round2 and claims): no scordatura, Danse macabre, Saint-Saëns, tritone or open-string item; the one Biber item (Transitions, Sonata representativa animal imitation) is a different composer and premise.",
+      "band_target": 6,
+      "band7": {
+        "verdict": "band 6",
+        "why": "EXAMPLE has no band-7 official item, so by rule it is a strong band 6: the example-only option C describes the retuning in full and must be rejected for not naming or explaining the term, and D is a goal-shaped misdefinition."
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "replaced the subject: New Khmer Architecture (modernism joined with local tradition) repeated the regional-modernism premise of live and pending items (Minnette de Silva, Kenzo Tange, Sedad Hakkı Eldem); new subject scordatura in Saint-Saëns’s Danse macabre, facts from the Scordatura and Danse macabre pages"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w11b4_05",
+      "template": "DIFF",
+      "subtype": "Contrast two forms on one property",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Phosphorus, a chemical element, exists in several forms, including white phosphorus and red phosphorus.\n• White phosphorus is a waxy solid that glows greenish in the dark when exposed to oxygen.\n• It ignites spontaneously in air at relatively low temperatures.\n• Red phosphorus can be made by heating white phosphorus in the absence of air.\n• Bulk red phosphorus does not ignite in air at temperatures below 240°C.",
+      "stem": "The student wants to contrast how readily white phosphorus and red phosphorus ignite in air. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "While white phosphorus ignites spontaneously in air at relatively low temperatures, bulk red phosphorus does not ignite in air below 240°C.",
+        "White phosphorus and red phosphorus, two forms of the same chemical element, differ in how readily they ignite in air.",
+        "White phosphorus, a waxy solid that glows greenish in the dark when exposed to oxygen, ignites spontaneously in air at relatively low temperatures.",
+        "Red phosphorus, a form of the chemical element phosphorus, can be made by heating white phosphorus in the absence of air."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to contrast how readily the two forms ignite in air. Choice A gives both sides and joins them with “While”: white phosphorus “ignites spontaneously in air at relatively low temperatures,” whereas bulk red phosphorus “does not ignite in air at temperatures below 240°C.”",
+      "distractors": {
+        "B": {
+          "recipe": "VAGUE (says they differ without saying how)",
+          "why_wrong": "It says the two forms differ in how readily they ignite but never says which one ignites more readily or under what conditions, so it gives no actual contrast."
+        },
+        "C": {
+          "recipe": "PART (one form only)",
+          "why_wrong": "It describes how readily white phosphorus ignites but says nothing about red phosphorus, so nothing is contrasted."
+        },
+        "D": {
+          "recipe": "OG (how one form is made, not how readily it ignites)",
+          "why_wrong": "It links the two forms by explaining how red phosphorus can be made from white phosphorus, not how their tendencies to ignite differ."
+        }
+      },
+      "models": [
+        "2.32",
+        "2.17",
+        "2.10"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Wikipedia, Allotropes of phosphorus (fetched): white and red the most common allotropes; white phosphorus a translucent waxy solid that glows greenish in the dark when exposed to oxygen and ignites spontaneously in air; red phosphorus formed by heating white phosphorus to 300 °C in the absence of air (or by exposing it to sunlight); bulk red phosphorus does not ignite in air below 240 °C",
+          "url": "https://en.wikipedia.org/wiki/Allotropes_of_phosphorus"
+        }
+      ],
+      "notes": "Reviewer replacement (w11b4): the drafted Junkanoo item (two theories of the festival name) was a second Caribbean masked festival on the same template and tier as pending rs DIFF.medium.w10b4_05 (vejigantes, whose notes also give the name’s origin). Subject: science (chemistry, two forms of one element). Rhetorical Synthesis: no fact-checking (WAVE.md), but every fact was taken from the fetched page in my own words; the page gives two ignition temperatures for white phosphorus (about 50 °C, and about 30 °C for pieces), so the notes say only “relatively low temperatures”. Medium DIFF on one named property (ignition in air), so the other contrasts in the notes (glow, how each is made) cannot make a second key; distractors are VAGUE, one-side PART and a production OG. Idea check (accent-folded Python scan of satbank/rw, cb_api, w4 and w6 to w12, round1/round2 and claims): no white or red phosphorus, allotrope or match-head item; phosphorus hits are all the nutrient (guano, Saharan dust, fertilizer, wetlands) or the Delhi pillar’s iron, and the one allotrope-like item (tin pest, Transitions w9b2_20) is another element and premise.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "replaced the subject: Junkanoo was a second Caribbean masked festival on the same template and tier as pending rs DIFF.medium.w10b4_05 vejigantes; new subject white vs red phosphorus ignition, facts from the Allotropes of phosphorus page"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w11b4_06",
+      "template": "DIFF",
+      "subtype": "Contrast two versions on one attribute",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Kinzua Bridge was a railroad viaduct spanning the valley of Kinzua Creek in Pennsylvania.\n• The original bridge, completed in 1882, was constructed from 1,552 tons of wrought iron in only 94 working days.\n• By 1900, locomotives had become so much heavier that the iron structure could no longer safely support trains.\n• That year, the bridge was dismantled and reconstructed using 3,358 tons of steel.\n• The replacement bridge could safely accommodate the railroad’s heavy locomotives.",
+      "stem": "The student wants to contrast the material of the original Kinzua Bridge with that of the 1900 bridge. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Both the original Kinzua Bridge and the replacement bridge carried trains across the valley of Kinzua Creek in Pennsylvania.",
+        "The original Kinzua Bridge, completed in 1882, was constructed from 1,552 tons of wrought iron in only 94 working days.",
+        "The replacement bridge was constructed from a different material from the one used for the original Kinzua Bridge.",
+        "Whereas the original Kinzua Bridge was constructed from wrought iron, the bridge that replaced it in 1900 was made of steel."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to contrast the two bridges’ materials. Choice D names both bridges and both materials and joins them with “Whereas”: the original was built from “wrought iron,” and the 1900 bridge was reconstructed “using 3,358 tons of steel.”",
+      "distractors": {
+        "A": {
+          "recipe": "REL (a similarity instead of a difference)",
+          "why_wrong": "It states what the two bridges had in common, not how their materials differed."
+        },
+        "B": {
+          "recipe": "PART (one bridge only)",
+          "why_wrong": "It gives the material of the original bridge but says nothing about the 1900 bridge, so there is no contrast."
+        },
+        "C": {
+          "recipe": "VAGUE (says they differ without saying how)",
+          "why_wrong": "It says the materials were different but never names either material."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.41",
+        "2.23"
+      ],
+      "word_count": 75,
+      "sources": [
+        {
+          "what": "Wikipedia, Kinzua Bridge (fetched): railroad trestle over Kinzua Creek, McKean County, Pennsylvania; first bridge built 1882 from 1,552 short tons of wrought iron in 94 working days; by the start of the 20th century locomotives were almost 85 percent heavier and the iron bridge could no longer safely carry trains; 1900 rebuilt out of 3,358 short tons of steel; new bridge able to safely accommodate Erie’s heavy 2-8-2 Mikados",
+          "url": "https://en.wikipedia.org/wiki/Kinzua_Bridge"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: history (engineering, Pennsylvania railroad bridge). Medium DIFF on one named attribute (material), so the other differences in the notes (tonnage, load) cannot make a second key: the goal asks only about material. Tons are short tons on the page, written as “tons” as US sources do. Idea check: no Kinzua, Chanute, Garabit or wrought-iron-to-steel bridge item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan); bridge items in the bank (Millau, Danyang–Kunshan, Pamban, St. Lawrence) are on other premises.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w11b4_07",
+      "template": "AUD_NEW",
+      "subtype": "Introduce a concept to a new audience",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• In 1977, Kip Thorne and Anna Żytkow theorized the existence of an unusual type of star.\n• Now called a Thorne–Żytkow object, it is a hypothetical hybrid star.\n• It would be a red giant or a red supergiant with a neutron star embedded at its center.\n• Such an object could theoretically form if a neutron star crashed into a giant star.\n• In 2014, the star HV 2112 was proposed as a candidate, but that interpretation has since been rejected.",
+      "stem": "The student wants to introduce Thorne–Żytkow objects to an audience unfamiliar with them. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In 2014, astronomers proposed that the star HV 2112 was a Thorne–Żytkow object, but that interpretation has since been rejected.",
+        "Thorne–Żytkow objects take their name from Kip Thorne and Anna Żytkow, who theorized their existence in 1977.",
+        "A Thorne–Żytkow object is a hypothetical hybrid star: a red giant or a red supergiant with a neutron star at its center.",
+        "Thorne–Żytkow objects could theoretically form if a neutron star crashed into a giant star."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "An audience unfamiliar with Thorne–Żytkow objects first needs to know what they are. Choice C says what kind of thing the term names (“a hypothetical hybrid star”) and describes it as a red giant or a red supergiant with “a neutron star” at its center.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (assumes the audience knows the term)",
+          "why_wrong": "It reports a rejected candidate but never says what a Thorne–Żytkow object is, so an unfamiliar reader cannot follow it."
+        },
+        "B": {
+          "recipe": "OG (origin of the name)",
+          "why_wrong": "It explains where the name comes from and when the idea was proposed, but not what a Thorne–Żytkow object is."
+        },
+        "D": {
+          "recipe": "AUD (how one forms, without saying what it is)",
+          "why_wrong": "It describes how such an object might form, but it never identifies the object as a kind of star or says what it would consist of."
+        }
+      },
+      "models": [
+        "2.43",
+        "2.26",
+        "2.8"
+      ],
+      "word_count": 78,
+      "sources": [
+        {
+          "what": "Wikipedia, Thorne–Żytkow object (fetched): conjectured hybrid star in which a red giant or red supergiant contains a neutron star at its core, formed from the collision of the giant with the neutron star; hypothesized by Kip Thorne and Anna Żytkow in 1977; in 2014 HV 2112 was a strong candidate, though this view has since been refuted",
+          "url": "https://en.wikipedia.org/wiki/Thorne%E2%80%93%C5%BBytkow_object"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: science (astronomy, a hypothetical star). Medium AUD_NEW for a concept, as in 2.43 and 2.26. “Rejected” paraphrases the page’s “refuted”; “conjectured” is rendered “hypothetical”. Idea check: no Thorne–Żytkow, Żytkow or neutron-star-inside-giant item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan; the “thorne” hits are other people).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w11b4_08",
+      "template": "AUD_NEW",
+      "subtype": "Describe a person’s work to an unfamiliar audience",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Elene Akhvlediani (1898–1975) was a Georgian painter who also worked as a graphic artist and theater designer.\n• In 1924, she enrolled at the Académie Colarossi in Paris, producing a series of Parisian cityscapes.\n• She also created illustrations for works by the Georgian writers Ilia Chavchavadze and Vazha-Pshavela.\n• She is famous for her depictions of Georgian towns.\n• Her views of Old Tbilisi won wide appreciation in the late Soviet era, when interest in urban folk culture revived.",
+      "stem": "The student wants to describe the subject matter Akhvlediani is famous for to an audience unfamiliar with her. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Akhvlediani’s views of Old Tbilisi won wide appreciation in the late Soviet era, when interest in urban folk culture revived.",
+        "Georgian painter Elene Akhvlediani is famous for her depictions of Georgian towns, especially her views of Old Tbilisi.",
+        "Georgian painter Elene Akhvlediani, who also worked as a graphic artist and theater designer, enrolled at the Académie Colarossi in Paris in 1924.",
+        "Akhvlediani, who lived from 1898 to 1975, created illustrations for works by the Georgian writers Ilia Chavchavadze and Vazha-Pshavela."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to describe the subject matter Akhvlediani is famous for, for readers who do not know her. Choice B first identifies her (“Georgian painter”) and then gives that subject: she “is famous for her depictions of Georgian towns,” especially her views of Old Tbilisi.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (drops the identifying context)",
+          "why_wrong": "It mentions her views of Old Tbilisi but uses her surname alone, without saying who she was, so an unfamiliar reader would not know she was a Georgian painter."
+        },
+        "C": {
+          "recipe": "OG (training, not subject matter)",
+          "why_wrong": "It introduces her well but tells where she studied, not the subject she is famous for."
+        },
+        "D": {
+          "recipe": "OG + AUD (other work, no identity)",
+          "why_wrong": "It gives her illustrations of literary works, not the subject the notes say she is famous for, and gives only her dates rather than saying who she was."
+        }
+      },
+      "models": [
+        "2.36",
+        "2.34",
+        "1.12"
+      ],
+      "word_count": 76,
+      "sources": [
+        {
+          "what": "Wikipedia, Elene Akhvlediani (fetched): 1898 Telavi to 1975 Tbilisi; Georgian painter, graphic artist and theater decorator; famous for depictions of Georgian towns and illustrations for works of Ilia Chavchavadze and Vazha-Pshavela; began studying at Académie Colarossi in Paris in 1924, where she made a series of Parisian views; landscapes of Old Tbilisi embraced during the late Soviet period’s revival of interest in urban folk culture",
+          "url": "https://en.wikipedia.org/wiki/Elene_Akhvlediani"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: arts (Georgian painting). Medium AUD_NEW in the 2.36 and 2.34 shape (describe a person’s work to an unfamiliar audience); the AUD distractor has the right content but no identity. Naming protocol: no request on her page about naming. Idea check: no Akhvlediani, Gudiashvili or Marjanishvili item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan); the live Tbilisi items (Pirosmani signboards, a clock tower) are other subjects. Reviewer (w11b4): “Her best-known works depict Georgian towns” became “She is famous for her depictions of Georgian towns” (the page says she is famous for her town views, her illustrations and her theater designs, so “best-known” said more than the page); stem and key follow.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "note “Her best-known works depict Georgian towns” narrowed to the page’s “famous for her depictions of Georgian towns” (the page lists three things she is famous for); stem, key and explanations follow"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.medium.w11b4_09",
+      "template": "EMPH",
+      "subtype": "Emphasize a quantity (range)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Nereid is Neptune’s third-largest moon.\n• It was discovered in 1949 by astronomer Gerard Kuiper.\n• Its orbit is highly eccentric, or stretched out, rather than nearly circular.\n• Its average distance from Neptune is 5.51 million kilometers.\n• At its nearest, Nereid comes within 1.37 million kilometers of the planet; at its farthest, it is 9.65 million kilometers away.",
+      "stem": "The student wants to emphasize how much Nereid’s distance from Neptune changes as it orbits. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Discovered by astronomer Gerard Kuiper in 1949, Nereid is Neptune’s third-largest moon.",
+        "Nereid, Neptune’s third-largest moon, has an average distance from the planet of 5.51 million kilometers.",
+        "At its nearest, Nereid comes within 1.37 million kilometers of Neptune.",
+        "Nereid’s stretched-out orbit brings it within 1.37 million kilometers of Neptune at its nearest but carries it 9.65 million kilometers away at its farthest."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "To emphasize how much Nereid’s distance from Neptune changes, the sentence should give both ends of the range. Choice D does: Nereid comes “within 1.37 million kilometers of the planet” at its nearest and is “9.65 million kilometers away” at its farthest, and the sentence ties the range to the stretched-out shape of the orbit.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (discovery and rank)",
+          "why_wrong": "It gives Nereid’s discoverer and size rank, nothing about how its distance changes."
+        },
+        "B": {
+          "recipe": "OG (average hides the variation)",
+          "why_wrong": "An average distance is a single number and shows nothing about how much the distance varies."
+        },
+        "C": {
+          "recipe": "PART (one end of the range)",
+          "why_wrong": "It gives only the closest distance; without the farthest distance, the size of the change is not shown."
+        }
+      },
+      "models": [
+        "2.40",
+        "2.6"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "Wikipedia, Nereid (moon) (fetched): third-largest moon of Neptune; discovered 1 May 1949 by Gerard Kuiper; unusually eccentric orbit, eccentricity 0.75; average distance 5.51 million km; as close as 1.37 million km and as far as 9.65 million km",
+          "url": "https://en.wikipedia.org/wiki/Nereid_(moon)"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: science (astronomy, Neptune’s moon Nereid). Medium EMPH in the 2.40 shape (one quantity with an emphatic frame); “stretched out” glosses “eccentric” in plain words; the page’s ranking claim (second-most eccentric moon) is left out. Idea check: no Nereid, Halimede or Neptune-moon orbit item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan); the official CID eccentric-orbit moon (db2da2bf) is a different moon and premise.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXPL.medium.w11b4_10",
+      "template": "EXPL",
+      "subtype": "Explain how (mechanism)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The merkhet was a timekeeping instrument used in ancient Egypt.\n• It consisted of a horizontal bar with a weighted plumb line dangling from one end, attached to a wooden handle.\n• Merkhets replaced sundials, which were useless after dark.\n• As Earth rotates, every visible star crosses an imaginary celestial line called the meridian.\n• Egyptians aligned two merkhets, one oriented toward the North Star, to observe when particular stars crossed the meridian, thereby determining the hour.",
+      "stem": "The student wants to explain how the merkhet was used to tell time at night. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "By aligning two merkhets, one oriented toward the North Star, Egyptians observed when particular stars crossed the meridian, which told them the hour.",
+        "Because sundials were useless after dark, ancient Egyptians relied instead on the merkhet, a timekeeping instrument, to tell the time at night.",
+        "An ancient Egyptian merkhet consisted of a horizontal bar with a weighted plumb line dangling from one end, attached to a wooden handle.",
+        "As Earth rotates, every visible star crosses the meridian, an imaginary celestial line."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to explain how the merkhet told time at night. Choice A gives the method in the notes: Egyptians “aligned two merkhets, one oriented toward the North Star, to observe when particular stars crossed the meridian,” and those crossings determined “the hour.”",
+      "distractors": {
+        "B": {
+          "recipe": "OG (why merkhets were needed, not how they worked)",
+          "why_wrong": "It explains why Egyptians used merkhets at night but not how the instrument was used to tell the time."
+        },
+        "C": {
+          "recipe": "OG (describes the object)",
+          "why_wrong": "It describes what a merkhet looked like but not how it was used."
+        },
+        "D": {
+          "recipe": "PART (background without the instrument)",
+          "why_wrong": "It gives the astronomical fact the method relied on but never mentions the merkhet or how it was used."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.3",
+        "2.13"
+      ],
+      "word_count": 74,
+      "sources": [
+        {
+          "what": "Wikipedia, Merkhet (fetched): ancient Egyptian surveying and timekeeping instrument; bar with a plumb line attached to a wooden handle; used to track the alignment of decan stars at night; merkhets replaced sundials, useless in the dark; as the earth rotates all visible objects cross the meridian line; Egyptians determined time by observing transits of particular stars across the meridian in alignment with two merkhets, one aligned with Polaris",
+          "url": "https://en.wikipedia.org/wiki/Merkhet"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: history of science (ancient Egyptian timekeeping). Medium EXPL (how): the key states the method and its result; distractors are a why-OG, a describe-OG and a background PART. “North Star” is used for Polaris in plain words. The decans and the bay sighting tool are left out. Idea check: no merkhet, decan-star timekeeping or Egyptian star-clock item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan); the live incense-clock EXPL is a different instrument and method.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.medium.w11b4_11",
+      "template": "SIM",
+      "subtype": "Similarity between two works",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Orkhon inscriptions are eighth-century texts carved on two memorial stones in Mongolia’s Orkhon Valley.\n• One stone commemorates Kul Tigin (684–731), a Göktürk military commander.\n• The other commemorates his brother, Bilge Qaghan (683–734).\n• Each stone originally stood on a carved stone turtle inside a walled enclosure.\n• Bilge Qaghan’s stone also bears a carved ibex, a symbol of Göktürk rulers.",
+      "stem": "The student wants to emphasize a similarity in how the two memorial stones were originally displayed. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Bilge Qaghan’s memorial stone, which also bears a carved ibex, originally stood on a carved stone turtle inside a walled enclosure.",
+        "Kul Tigin died in 731, three years before his brother, Bilge Qaghan, who died in 734.",
+        "Both the Kul Tigin stone and the Bilge Qaghan stone originally stood on carved stone turtles inside walled enclosures.",
+        "The Orkhon inscriptions, carved in the eighth century, commemorate Kul Tigin and his brother, Bilge Qaghan."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is a similarity in how the stones were displayed. The notes say “each stone originally stood on a carved stone turtle inside a walled enclosure.” Choice C names both stones and uses “Both” to state that shared arrangement.",
+      "distractors": {
+        "A": {
+          "recipe": "PART (one stone only)",
+          "why_wrong": "It describes how Bilge Qaghan’s stone was displayed but says nothing about Kul Tigin’s, so no similarity is shown."
+        },
+        "B": {
+          "recipe": "REL (a difference, about the men)",
+          "why_wrong": "It contrasts the dates of the two brothers’ deaths, a difference about the men rather than a similarity in how their stones were displayed."
+        },
+        "D": {
+          "recipe": "OG (whom the inscriptions commemorate)",
+          "why_wrong": "It says whom the inscriptions commemorate but nothing about how the stones were displayed."
+        }
+      },
+      "models": [
+        "2.30",
+        "2.24",
+        "2.46"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Wikipedia, Orkhon inscriptions (fetched): two memorial steles erected in the early 8th century by the Göktürks in the Orkhon Valley, Mongolia, honoring Kul Tigin and his brother Bilge Qaghan; Bilge Qaghan (683–734) and Kul Tigin (684–731), one a politician and the other a military commander; both monuments originally erected on carved stone turtles within walled enclosures; Bilge Qaghan’s stone shows a carved ibex (the emblem of Göktürk qaghans) and a twisted dragon",
+          "url": "https://en.wikipedia.org/wiki/Orkhon_inscriptions"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: history (Göktürk memorial inscriptions, Mongolia). Medium SIM with a narrowed goal (how the stones were set up, as 2.30 narrows to how people celebrate) so the stones’ other shared facts (date, place) cannot serve. The bilingual Chinese and Old Turkic text and the decipherment are left out of the notes to keep one shared trait. Idea check: no Orkhon, Kul Tigin, Bilge Qaghan, Göktürk or Old Turkic item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan); the withdrawn w11b1 balbal claim is not live.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.RANK.medium.w11b4_12",
+      "template": "RANK",
+      "subtype": "Relative degree (heights)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Latte stones are stone pillars topped with hemispherical capstones, which the ancient Chamorro people used as building supports.\n• They occur on most islands in the Marianas, in the western Pacific.\n• Typical latte pillars measure between 60 centimeters and three meters tall.\n• The tallest latte that still stands, located at the House of Taga on Tinian, measures approximately five meters.\n• On Rota, latte that were quarried but never erected would have stood approximately eight meters tall.",
+      "stem": "The student wants to emphasize how the tallest standing latte compares in height with the quarried latte on Rota. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Typical latte pillars measure between 60 centimeters and three meters tall, but the quarried latte on Rota would have stood approximately eight meters tall.",
+        "Although it is the tallest latte that still stands, the five-meter latte at the House of Taga is shorter than the quarried latte on Rota would have been.",
+        "Latte stones, which the ancient Chamorro people used as building supports, occur on most islands in the Marianas, in the western Pacific.",
+        "The tallest latte that still stands, located at the House of Taga on Tinian, measures approximately five meters."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to compare the two heights. Choice B does so with a comparative: the five-meter latte at the House of Taga “is shorter than the quarried latte on Rota would have been,” which the notes put at “approximately eight meters.”",
+      "distractors": {
+        "A": {
+          "recipe": "REL (right relation, wrong pair compared)",
+          "why_wrong": "It compares the Rota latte with typical latte pillars, not with the tallest latte that still stands."
+        },
+        "C": {
+          "recipe": "OG (use and location)",
+          "why_wrong": "It tells what latte stones were used for and where they occur, not how the tallest standing latte compares in height with the Rota latte."
+        },
+        "D": {
+          "recipe": "PART (one latte only)",
+          "why_wrong": "It gives the height of the House of Taga latte but says nothing about the Rota latte."
+        }
+      },
+      "models": [
+        "2.37",
+        "2.44",
+        "5fa51c86"
+      ],
+      "word_count": 75,
+      "sources": [
+        {
+          "what": "Wikipedia, Latte stone (fetched): pillar (haligi) capped by a hemispherical capital (tasa); used as building supports by the ancient Chamorro people; found throughout most of the Mariana Islands; typical pillars 60 cm to three meters; largest latte still standing 16 feet (5 m) at the House of Taga on Tinian; in Rota, quarried latte would have stood 25 feet (8 m) high if erected",
+          "url": "https://en.wikipedia.org/wiki/Latte_stone"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: history and culture (Chamorro architecture, Mariana Islands). Medium RANK: the key states the relation with a comparative and drops the eight-meter figure, as 2.37 and 2.44 drop raw numbers; the “would have been” keeps the page’s hedge (never erected). Idea check: no latte stone, haligi, tasa or House of Taga item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan); Chamorro hits are a poet (Craig Santos Perez), another subject. Reviewer (w11b4): option A (“The tallest latte that still stands measures approximately five meters, and the quarried latte on Rota would have stood approximately eight meters tall”) gave both heights in the goal’s pair and was arguably a comparison by juxtaposition; it now compares the wrong pair (typical pillars vs Rota). Option C, which used the typical range, now gives use and location so that two options do not share it.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "option A rewritten: it listed the two goal heights side by side and was arguably a second defensible comparison; it now compares the Rota latte with typical pillars (wrong pair)",
+          "option C changed from the typical height range to use and location, so A alone carries the typical range"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXAMPLE.medium.w11b4_13",
+      "template": "EXAMPLE",
+      "subtype": "Provide an example",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Swallows are soft, dough-like staples of African cooking, made from cooked starchy vegetables or grains.\n• Diners pinch off a portion, roll it into a ball, dip it in soup or stew, and swallow it without chewing.\n• The term “swallow” is a Nigerian English usage.\n• Swallows can be grouped by their main starch, such as cassava or maize.\n• Kenkey, a swallow eaten in Ghana, is made from maize kernels that are soaked, milled, and fermented into a dough.",
+      "stem": "The student wants to provide an example of a swallow made from maize. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "To eat a swallow, diners pinch off a portion, roll it into a ball, dip it in soup or stew, and swallow it without chewing.",
+        "Swallows can be grouped by their main starch, and some swallows are made from maize.",
+        "The term “swallow,” a Nigerian English usage, refers to soft, dough-like staples of African cooking made from cooked starchy vegetables or grains.",
+        "Kenkey, which is eaten in Ghana, is a swallow made from maize kernels that are soaked, milled, and fermented into a dough."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to give one example of a swallow made from maize. Choice D names an instance, kenkey, and shows that it fits: it is “a swallow eaten in Ghana” and is “made from maize kernels.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (how swallows are eaten)",
+          "why_wrong": "It explains how swallows are eaten but names no particular swallow."
+        },
+        "B": {
+          "recipe": "VAGUE (the category without an instance)",
+          "why_wrong": "It says some swallows are made from maize but never names one."
+        },
+        "C": {
+          "recipe": "OG (definition and origin of the term)",
+          "why_wrong": "It defines the term and where it comes from but gives no example."
+        }
+      },
+      "models": [
+        "2.42",
+        "2.25"
+      ],
+      "word_count": 77,
+      "sources": [
+        {
+          "what": "Wikipedia, Swallow (food) (fetched): dough-like African staple foods made of cooked starchy vegetables and/or grains; pinched off, molded into a small ball, dipped in soup or stew and swallowed without chewing; a Nigerian English usage, most consumers use each dish’s local name; categorized by primary starch (cassava, maize); kenkey listed under maize",
+          "url": "https://en.wikipedia.org/wiki/Swallow_(food)"
+        },
+        {
+          "what": "Wikipedia, Kenkey (fetched): staple swallow food from Ga and Fante regions; produced by steeping maize for about one week, milling, kneading into a dough that ferments four days to a week; eaten in Ghana and neighboring countries",
+          "url": "https://en.wikipedia.org/wiki/Kenkey"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: social science and culture (West African food). Medium EXAMPLE in the 2.42 shape (provide an example of a member of a category); the VAGUE option names the category without an instance, as 2.42 A does. Idea check: no kenkey, fufu, banku, sadza, nsima or swallow-food item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan; the one ugali hit is an unrelated FSS item).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.STUDY.medium.w11b4_14",
+      "template": "STUDY",
+      "subtype": "Present the study and its findings",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Crops often require months to grow from seed to seed, which slows the development of improved varieties.\n• In a 2018 study, plant scientist Amy Watson and colleagues presented a technique called speed breeding.\n• Speed breeding extends plants’ daily exposure to light so that they mature and produce seeds faster.\n• Under conventional greenhouse conditions, crops such as wheat, barley, and chickpea complete two or three generations a year.\n• With speed breeding, the researchers achieved as many as six generations of these crops a year.",
+      "stem": "The student wants to present the study and its findings. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In a 2018 study, Amy Watson and colleagues found that speed breeding allowed crops such as wheat and chickpea to complete up to six generations a year.",
+        "Speed breeding extends the daily exposure to light of crops such as wheat, barley, and chickpea so that they mature and produce seeds faster.",
+        "In a 2018 study, Amy Watson and colleagues presented speed breeding, a technique for shortening the time that crops require to grow from seed to seed.",
+        "Up to six generations of crops such as wheat and chickpea can be completed in a year with speed breeding, rather than two or three."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal has two parts: present the study and its findings. Choice A identifies the study (“a 2018 study” by “Amy Watson and colleagues”) and gives its finding: with speed breeding, crops completed “as many as six generations” a year, compared with “two or three” under conventional conditions.",
+      "distractors": {
+        "B": {
+          "recipe": "OG (method, no study or finding)",
+          "why_wrong": "It explains how speed breeding works but does not mention the study or what it found."
+        },
+        "C": {
+          "recipe": "PART (study without its findings)",
+          "why_wrong": "It presents the study but gives no finding about how many generations the method allowed."
+        },
+        "D": {
+          "recipe": "PART (finding without the study)",
+          "why_wrong": "It gives the finding but never says which study produced it."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.5",
+        "2.21"
+      ],
+      "word_count": 83,
+      "sources": [
+        {
+          "what": "Watson A, Ghosh S, Williams MJ et al. 2018, Nature Plants 4:23-29, abstract (fetched via Europe PMC): slow crop improvement attributed partly to long generation times; a method called speed breeding; up to 6 generations per year for spring wheat, durum wheat, barley, chickpea and pea, and 4 for canola, instead of 2-3 under normal glasshouse conditions; first author Amy Watson, University of Queensland",
+          "url": "https://doi.org/10.1038/s41477-017-0083-8"
+        },
+        {
+          "what": "Ghosh S, Watson A et al. 2018, Nature Protocols 13:2944-2963, abstract (fetched via Europe PMC): speed breeding extends the duration of plants’ daily exposure to light, combined with early seed harvest, to cycle quickly from seed to seed",
+          "url": "https://doi.org/10.1038/s41596-018-0072-z"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: science (crop breeding). Medium STUDY in the 2.2 shape (present the study and its findings): the key carries both the study and the finding; distractors give method only, study only and finding only. “Plant scientist” is a light identity for an agriculture researcher (University of Queensland). “Greenhouse” renders “glasshouse”. Canola (four generations) is left out so the six-generation finding holds for every crop named. Idea check: no speed-breeding or generation-time crop item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SPEC.medium.w11b4_15",
+      "template": "SPEC",
+      "subtype": "Specify who (identify one entity)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• In the religion of the Caribbean’s Taíno people, a zemi was a deity or an ancestral spirit.\n• The term also referred to a sculpture believed to contain such a spirit.\n• Yúcahu, the Taíno creator god, presided over the growth of cassava, a staple food.\n• The goddess Attabeira presided over rivers and seas.\n• A lesser zemi, Boinayel, was known as the Rain Giver; his tears were believed to become rainfall.",
+      "stem": "The student wants to specify which zemi was believed to bring rainfall. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Attabeira, a Taíno goddess, presided over rivers and seas.",
+        "Boinayel, the Rain Giver, was a Taíno zemi whose tears were believed to become rainfall.",
+        "Yúcahu, the Taíno creator god, presided over the growth of cassava, a staple food.",
+        "Among the Taíno, a zemi was a deity, an ancestral spirit, or a sculpture believed to contain one."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal asks which zemi was believed to bring rain. The notes say that Boinayel “was known as the Rain Giver; his tears were believed to become rainfall,” and Choice B states exactly that.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (a different zemi’s domain)",
+          "why_wrong": "Attabeira governed “rivers and seas,” not rainfall; the notes credit rain to Boinayel."
+        },
+        "C": {
+          "recipe": "OG (a different zemi’s domain)",
+          "why_wrong": "It names the zemi linked to cassava, not the one linked to rain."
+        },
+        "D": {
+          "recipe": "OG (definition of the term)",
+          "why_wrong": "It defines what a zemi was but does not specify any particular zemi."
+        }
+      },
+      "models": [
+        "2.45",
+        "2.39",
+        "3.19"
+      ],
+      "word_count": 69,
+      "sources": [
+        {
+          "what": "Wikipedia, Zemi (fetched): a deity or ancestral spirit, and a sculptural object housing the spirit, among the Taíno of the Caribbean; creator god Yúcahu governs the growth of cassava; goddess Attabeira governs water, rivers and seas; Boinayel, the Rain Giver, a lesser zemi whose magical tears become rainfall",
+          "url": "https://en.wikipedia.org/wiki/Zemi"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: history and culture (Taíno religion). Medium SPEC: a who-question answered by one bullet, with the other deities as OG distractors. Attabeira’s domain is written “rivers and seas” (the page has “water, rivers, and seas”) so that her option cannot be read as including rain. Idea check: no zemi, cemi, Boinayel, Yúcahu or Attabeira item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan); the Taíno hits are a duho seat, a güiro and a poster designer, other subjects.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.GEN.medium.w11b4_16",
+      "template": "GEN",
+      "subtype": "Generalization from cases (range)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Pachypodium is a genus of spiny succulent plants native to Madagascar and other parts of Africa.\n• Every Pachypodium possesses a swollen trunk that stores water, enabling the plant to survive droughts.\n• Some species are flattened dwarf plants measuring less than 8 centimeters tall.\n• Others are bottle-shaped shrubs reaching heights of 4 meters.\n• Still others are cigar-shaped or cactus-like trees that can grow 5 meters tall.",
+      "stem": "The student wants to make a generalization about the sizes of Pachypodium plants. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Every Pachypodium possesses a swollen trunk that stores water, enabling the plant to survive droughts.",
+        "Some Pachypodium species are bottle-shaped shrubs reaching heights of 4 meters, and others are cactus-like trees that can grow 5 meters tall.",
+        "Pachypodium plants vary widely in size, from flattened dwarfs less than 8 centimeters tall to trees 5 meters tall.",
+        "Some Pachypodium species are flattened dwarf plants measuring less than 8 centimeters tall."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "A generalization about the plants’ sizes should describe the group as a whole. Choice C does: it says Pachypodium plants “vary widely in size” and supports that with the two extremes in the notes, dwarfs “less than 8 centimeters tall” and trees that “can grow 5 meters tall.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (generalization on another trait)",
+          "why_wrong": "It does generalize about every Pachypodium, but about its water-storing trunk, not its size."
+        },
+        "B": {
+          "recipe": "PART (cases without generalizing)",
+          "why_wrong": "It lists two of the larger forms but makes no statement about Pachypodium sizes in general, and it leaves out the dwarfs that show how wide the range is."
+        },
+        "D": {
+          "recipe": "PART (one case)",
+          "why_wrong": "It describes only the smallest species, a single case rather than a generalization."
+        }
+      },
+      "models": [
+        "2.12",
+        "2.22"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Wikipedia, Pachypodium (fetched): genus of succulent spine-bearing trees and shrubs native to Madagascar and Africa; all Pachypodium have pachycaul trunks that store water to survive seasonal drought; habits range from flattened dwarf species less than 8 cm tall, to bottle- or oval-shaped shrubs to 4 m tall, to branching and unbranched cigar- and cactus-like trees to 5 m tall",
+          "url": "https://en.wikipedia.org/wiki/Pachypodium"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: science (botany, Madagascar and African succulents). Medium GEN in the 2.12 shape (a range generalization drawn from cases, “range widely in length”); the goal names size so the trunk generalization is off-goal. “Pachycaul” is given in plain words (swollen trunk). Idea check: no Pachypodium, pachycaul or halfmens item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SPEC.easy.w11b4_17",
+      "template": "SPEC",
+      "subtype": "Specify what (organization)",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Painter Lee Man Fong (1913–1988) was born in the Chinese city of Guangzhou.\n• His father, who was a merchant, took him to Singapore.\n• He settled in Jakarta, Indonesia, in 1932.\n• In 1955, he founded Yin Hua, an organization of Chinese painters in Jakarta.\n• He later became the presidential painter for Indonesia’s president Sukarno.",
+      "stem": "The student wants to specify the organization that Lee Man Fong founded in 1955. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In 1955, Lee Man Fong founded Yin Hua, an organization of Chinese painters in Jakarta.",
+        "Lee Man Fong, who was born in Guangzhou, China, settled in Jakarta, Indonesia, in 1932.",
+        "Lee Man Fong became the presidential painter for Indonesia’s president Sukarno.",
+        "Lee Man Fong’s father, who was a merchant, took him from China to Singapore."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal asks for the organization Lee founded in 1955. The notes say that “in 1955, he founded Yin Hua, an organization of Chinese painters in Jakarta,” and Choice A gives that fact.",
+      "distractors": {
+        "B": {
+          "recipe": "OG (birthplace and move)",
+          "why_wrong": "It gives his birthplace and his 1932 move but names no organization."
+        },
+        "C": {
+          "recipe": "OG (later role)",
+          "why_wrong": "It gives a role he later held, not the organization he founded."
+        },
+        "D": {
+          "recipe": "OG (childhood move)",
+          "why_wrong": "It tells how he came to Singapore and names no organization."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.5",
+        "1.3"
+      ],
+      "word_count": 53,
+      "sources": [
+        {
+          "what": "Wikipedia, Lee Man Fong (fetched): 1913 to 1988; painter born in Guangzhou; his father brought him to Singapore; in 1932 he moved to Jakarta; encouraged to establish Yin Hua in 1955, an organization of Chinese painters with an office in Jakarta; appointed the next presidential painter by Sukarno",
+          "url": "https://en.wikipedia.org/wiki/Lee_Man_Fong"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: arts (painter in Indonesia). Easy SPEC: one bullet answers the question; the distractors are the other bullets. “Founded” renders the page’s “establish.” Idea check: no Lee Man Fong, Yin Hua or Sukarno item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.easy.w11b4_18",
+      "template": "EMPH",
+      "subtype": "Emphasize a quantity (how few)",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Tofa, a Turkic language, is spoken in Russia’s Irkutsk Oblast.\n• Its speakers belong to the Tofalar, an Indigenous Siberian people.\n• Tofa is closely related to Tuvan, another Turkic language.\n• UNESCO classifies Tofa as critically endangered.\n• Recent estimates of the number of Tofa speakers run from 67 down to fewer than 40.",
+      "stem": "The student wants to emphasize how few people speak Tofa. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Tofa, a Turkic language, is spoken in Russia’s Irkutsk Oblast.",
+        "Tofa is closely related to Tuvan, another Turkic language.",
+        "According to recent estimates, Tofa may have fewer than 40 speakers.",
+        "Tofa’s speakers belong to the Tofalar, an Indigenous Siberian people."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "To emphasize how few people speak Tofa, the sentence should give the small number of speakers. Choice C does, using the lowest recent estimate: Tofa “may have fewer than 40 speakers.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (location)",
+          "why_wrong": "It tells where Tofa is spoken, not how few people speak it."
+        },
+        "B": {
+          "recipe": "OG (related language)",
+          "why_wrong": "It names a related language and says nothing about the number of speakers."
+        },
+        "D": {
+          "recipe": "OG (who speaks it)",
+          "why_wrong": "It names the people who speak Tofa but not how many of them do."
+        }
+      },
+      "models": [
+        "1.16",
+        "1.7",
+        "1.15"
+      ],
+      "word_count": 51,
+      "sources": [
+        {
+          "what": "Wikipedia, Tofa language (fetched): Turkic language spoken in Irkutsk Oblast, Russia, by the Tofalar, an indigenous people of Siberia; most closely related to Tuvan; critically endangered in UNESCO’s Atlas of the World’s Languages in Danger; recent estimates for speakers run from 67 to fewer than 40",
+          "url": "https://en.wikipedia.org/wiki/Tofa_language"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: social science (linguistics, an endangered Siberian language). Easy EMPH: one bullet holds the quantity and the key frames it (“may have fewer than 40”). Idea check: no Tofa, Tofalar or Karagas item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan; Tuvan hits are throat singing and herders); the saturated theme of a language revived by learners after its last speaker is not used.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "estimate bullet reworded from “range between 67 and fewer than 40” (awkward) to “run from 67 down to fewer than 40”"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.RANK.easy.w11b4_19",
+      "template": "RANK",
+      "subtype": "Order of two events",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Ambohimanga is a fortified royal hill about 24 kilometers northeast of Antananarivo, Madagascar.\n• Inside its walls, the royal compound is divided into three smaller compounds.\n• The Bevato compound was founded before 1710.\n• The Mahandrihono compound was founded between 1710 and 1730.\n• Mahandrihono, the largest of the three, contains the royal tombs.",
+      "stem": "The student wants to emphasize the order in which the Bevato and Mahandrihono compounds were founded. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Mahandrihono, which was founded between 1710 and 1730, is the largest of Ambohimanga’s three compounds.",
+        "Ambohimanga, a fortified royal hill near Antananarivo, Madagascar, contains three smaller compounds.",
+        "Bevato and Mahandrihono are two of the three compounds inside the walls of Ambohimanga.",
+        "The Bevato compound was founded before the Mahandrihono compound, which dates from between 1710 and 1730."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is the order in which the two compounds were founded. Choice D states it directly: Bevato came “before” Mahandrihono, which the notes date to “between 1710 and 1730,” while Bevato “was founded before 1710.”",
+      "distractors": {
+        "A": {
+          "recipe": "PART (one compound’s date)",
+          "why_wrong": "It dates Mahandrihono but says nothing about when Bevato was founded, so the order is not shown."
+        },
+        "B": {
+          "recipe": "OG (location and layout)",
+          "why_wrong": "It describes where Ambohimanga is and how it is divided, not when either compound was founded."
+        },
+        "C": {
+          "recipe": "VAGUE (names both, no order)",
+          "why_wrong": "It names both compounds but gives no dates and no order."
+        }
+      },
+      "models": [
+        "1.20",
+        "1.17"
+      ],
+      "word_count": 51,
+      "sources": [
+        {
+          "what": "Wikipedia, Ambohimanga (fetched): hill and traditional fortified royal settlement about 24 km northeast of Antananarivo; the complex inside the wall is subdivided into three smaller rova; Mahandrihono, the largest, established between 1710 and 1730, contains the royal tombs; Bevato established before 1710",
+          "url": "https://en.wikipedia.org/wiki/Ambohimanga"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: history (Merina royal site, Madagascar). Easy RANK on order (the 2.27 frame at easy level: one comparison word, dates given in adjacent bullets). Idea check: no Ambohimanga, Bevato, Mahandrihono or Andrianampoinimerina item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan); the Merina hits are a lamba textile, hiragasy and a painter, other subjects.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXAMPLE.easy.w11b4_20",
+      "template": "EXAMPLE",
+      "subtype": "Define a term and provide an example",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Inverted relief is a landscape feature whose elevation has been reversed relative to its surroundings.\n• It often forms when a valley fills with lava or sediment that resists erosion better than the surrounding rock.\n• As the softer rock wears away, the former valley floor is left standing as a ridge.\n• Table Mountain in Tuolumne County, California, is a ridge formed where lava flows filled an ancient river valley.\n• Inverted relief has also been found on Mars.",
+      "stem": "The student wants to define the term “inverted relief” and provide an example of it. Which choice most effectively uses relevant information from the notes to accomplish these goals?",
+      "options": [
+        "Table Mountain in Tuolumne County, California, is a ridge formed where lava flows filled an ancient river valley.",
+        "Inverted relief, a landscape feature whose elevation has been reversed relative to its surroundings, can be seen at Table Mountain in California.",
+        "Inverted relief often forms when a valley fills with lava or sediment that resists erosion better than the surrounding rock.",
+        "Landscape features whose elevation has been reversed have been found on Earth and also on Mars."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goals are to define the term and give an example. Choice B defines inverted relief (“a landscape feature whose elevation has been reversed relative to its surroundings”) and names an example, Table Mountain in California.",
+      "distractors": {
+        "A": {
+          "recipe": "PART (example without the term or definition)",
+          "why_wrong": "It describes Table Mountain but never names or defines inverted relief."
+        },
+        "C": {
+          "recipe": "PART (how it forms, no example)",
+          "why_wrong": "It explains how inverted relief forms but gives no example of it."
+        },
+        "D": {
+          "recipe": "VAGUE (places, no named example or term)",
+          "why_wrong": "It does not use the term and gives only “Earth” and “Mars,” not a specific example."
+        }
+      },
+      "models": [
+        "1.19",
+        "2.16"
+      ],
+      "word_count": 76,
+      "sources": [
+        {
+          "what": "Wikipedia, Inverted relief (fetched): landscape features that have reversed their elevation relative to other features; low areas fill with lava or sediment that hardens into material more resistant to erosion than its surroundings; differential erosion leaves a ridge where there was a valley; observed on Mars; classic example Table Mountain, Tuolumne County, California, where lava flows filled an ancient river valley",
+          "url": "https://en.wikipedia.org/wiki/Inverted_relief"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md); every real-subject fact in the notes and options was taken from the fetched page listed in sources and written in my own words (6-word overlap with the page checked by script). Subject: science (geology, landforms). Easy EXAMPLE in the 1.19 shape (define a term and give an example, “these goals”). Idea check: no inverted relief, inverted topography or Tuolumne Table Mountain item in satbank/rw, cb_api, pending waves, rounds or claims (Python scan); the live EXAMPLE items on landforms (tombolo, oxbow, misfit stream, guyot) are other features.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

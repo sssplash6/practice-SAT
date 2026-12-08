@@ -1,0 +1,1860 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w9b6",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: trend or change over time"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w9b6_01",
+      "template": "T1_single",
+      "subtype": "Claim that one stage of an event produces an effect needs a test that removes that stage while the others still occur; the key supplies it",
+      "tier": "hard",
+      "passage": "When a drop falls into a pool of water, a rapid sequence follows: the drop strikes the surface, it pushes open a small cavity, a tiny air bubble may become trapped underwater beneath that cavity, and the surface then rebounds into a narrow jet. As early as 1933, a physicist suggested that the characteristic “plink” of a dripping tap might originate in the vibration of the trapped bubble. Combining high-speed cameras with simultaneous recordings from a microphone above the water and a hydrophone below it, Samuel Phillips, Anurag Agarwal, and Peter Jordan investigated drops falling into a tank. They concluded that the bubble’s vibration produces the plink and that the other stages of the splash are effectively silent.",
+      "stem": "Which finding from the study, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Each plink was picked up both by the microphone held above the water and by the hydrophone placed in the tank below the falling drops.",
+        "When a thin rod held in the water kept a bubble from being trapped, the drops still struck the surface and opened a cavity but made no plink.",
+        "Drops that fell too slowly to trap a bubble produced plinks about as loud as those produced by drops that did trap one.",
+        "Drops released from greater heights hit the surface at higher speeds and produced louder plinks than drops released from lower heights did."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The conclusion credits the plink to one stage, the trapped bubble, and says the other stages make no real sound. The strongest test removes only that stage. In choice B the rod prevents the bubble while the drop still strikes the surface and opens a cavity, and the plink disappears, so the stages that remained were silent and the sound depended on the bubble.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: consistent with both (any stage could be heard in air and in water)",
+          "why_wrong": "A sound made by the impact or by the bubble could be picked up both above and below the water, so recording it in both places does not show which stage produced it."
+        },
+        "C": {
+          "recipe": "OPP: the rival’s prediction",
+          "why_wrong": "If drops that trapped no bubble were just as loud, the plink could not depend on the bubble, so this would weaken the conclusion."
+        },
+        "D": {
+          "recipe": "TRAP: a variable that changes several stages at once",
+          "why_wrong": "A faster drop strikes harder and also changes the cavity and the bubble, so louder plinks from higher drops do not show which stage makes the sound; if anything, the pattern fits a sound made by the impact."
+        }
+      },
+      "models": [
+        "3.39",
+        "3.41",
+        "3.42",
+        "3.12"
+      ],
+      "sources": [
+        {
+          "what": "Phillips S, Agarwal A, Jordan P 2018, Scientific Reports 8: 9515, The Sound Produced by a Dripping Tap is Driven by Resonant Oscillations of an Entrapped Air Bubble: high-speed video synchronised with a microphone in air and a hydrophone in water; drop falling into a tank; impact sequence (initial contact, cavity, entrapped air bubble, recoil of the surface forming a jet); Minnaert 1933 suggested the bubble's oscillation as a possible mechanism; when a sizing rod prevented bubble entrainment the usual cavity formed but no sound was produced; the oscillation of the entrapped bubble is the key driver of the airborne plink, all the other features are effectively silent",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6014985/"
+        }
+      ],
+      "notes": "Physical science (acoustics of a drop impact). Reviewer replacement: the draft subject (obsidian tools at Quartier Nu, Malia: local adoption of mainland symbols rather than newcomers) repeated the rival pair of pending command_of_evidence.T1_single.hard.w9b5_02 (Bavarian elongated skulls: newcomers rather than locals adopting a custom) and central_ideas_and_details.T2.hard.w7b1_06 (Tarim Basin, genes but not ideas). Band-6 move: the key is the comparison that removes one stage while the others still occur (the paper's rod test), a step from the claim's 'other stages are silent'; A fits either source of sound, C is the rival's prediction, D varies several stages at once. The paper's frequency match is left out of the options so that no wrong option is a second supporting finding. Duplicate scan (scan of satbank/rw, cb_api, transcripts, waves w1 to w10, claims, round1 and round2): dripping, plink, drop sound, bubble sound, splash, hydrophone, Minnaert, Phillips, Agarwal: no item (bubble hits are glacier ice popping, a Boundaries item).",
+      "word_count": 118,
+      "band_target": 6,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "subject replaced: the Quartier Nu obsidian draft (key B on blind solve, agreed) repeated the newcomers-vs-local-adoption rival pair of pending CoE T1_single w9b5_02 (Bavarian elongated skulls) and CID w7b1_06 (Tarim Basin); new item on the dripping-tap plink (Phillips, Agarwal, Jordan 2018 Sci Rep, fetched from PMC6014985), key = the paper's rod test, claimed in claims.txt and the old claim withdrawn",
+          "new item written by the reviewer, so it has no independent blind solve; checked that A fits either sound source, C is the rival's prediction and D varies several stages at once"
+        ],
+        "status": "fixed",
+        "note": "blind answer and agreement refer to the replaced Quartier Nu draft"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w9b6_02",
+      "template": "T1_single",
+      "subtype": "Claim rests on a stated assumption (skill tracks the maker's age); the key supplies the comparison group that turns the assumption into evidence",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "During the Copper Age, people in southwestern Iberia manufactured thousands of palm-sized slate plaques engraved with geometric designs, many of them featuring two prominent circular eyes. Most researchers have interpreted the plaques as representations of goddesses with ritual functions. Juan J. Negro and colleagues, however, observe that many plaques resemble owls of two species abundant in the region, and they scored a sample of plaques from 0 to 6 according to how many anatomical features of real owls each displays, such as wings or a beak. Assuming that the skill evident in an image reflects its maker’s age and experience, the researchers propose that many of the plaques may have been engraved by children rather than by skilled artisans.",
+      "stem": "Which finding, if true, would most directly support Negro and colleagues’ proposal?",
+      "options": [
+        "Plaques with two holes drilled at the top, where feathers may have been inserted, tended to have higher owl scores than plaques with one hole or none.",
+        "Even the plaques with the lowest owl scores were engraved with fine, evenly spaced lines that replication experiments could reproduce only with specialized tools and long practice.",
+        "Many of the plaques were found in large communal tombs, where they had been placed among the remains of adults who were buried there.",
+        "Owl drawings by children aged 4 to 13, scored on the same scale, ranged as widely as the plaques, with the youngest children’s drawings scoring as low as the simplest plaques."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The proposal depends on the assumption that skill reflects a maker’s age, so it needs evidence that the plaques show the kind of skill children have. If children’s owl drawings, scored the same way, spanned the same range as the plaques, with the youngest children matching the simplest plaques, the plaques would show exactly the levels of skill expected from children of different ages (choice D).",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: a pattern within the plaques that says nothing about the makers",
+          "why_wrong": "A link between perforations and owl scores concerns how the plaques were decorated or used; it gives no information about the age or skill of the people who engraved them."
+        },
+        "B": {
+          "recipe": "OPP: the rival’s prediction (skilled artisans)",
+          "why_wrong": "If even the simplest plaques required specialized tools and fine control, that would suggest skilled makers, which weakens the proposal."
+        },
+        "C": {
+          "recipe": "TRAP: where the objects ended up, not who made them",
+          "why_wrong": "Plaques placed among adult burials show how the objects were finally used, which fits both a ritual view and the researchers’ view; it does not show who engraved them."
+        }
+      },
+      "models": [
+        "3.25",
+        "3.31",
+        "3.45",
+        "3.7"
+      ],
+      "sources": [
+        {
+          "what": "Negro JJ, Blanco G, Rodríguez-Rodríguez E, Díaz Núñez de Arenas VM 2022, Scientific Reports 12: 19227, Owl-like plaques of the Copper Age and the involvement of children: slate engraved plaques produced massively in southwestern Iberia, about 4000 located, many on communal megalithic graves; most researchers favored goddesses and ritual purposes; owls modelled after the little owl and long-eared owl; owl score 0 to 6 from six traits (two eyes, feathery ventral area, rostral marks, facial disk, bill, wings) for 100 plaques; assumption that differences in craftsmanship result from the engravers' skill associated with age and experience, compared with 100 owl drawings by children aged 4 to 13 scored on the same traits; owl engravings could have been executed by youngsters, crafted not necessarily by experienced artisans; perforations interpreted as insertion points for feathers",
+          "url": "https://www.nature.com/articles/s41598-022-23530-0"
+        }
+      ],
+      "notes": "Archaeology (Copper Age Iberia). The assumption is stated in the passage; the key supplies the comparison group (children's drawings on the same scale) that the assumption needs. A and C are findings about the plaques that cannot decide who made them; B is the skilled-artisan prediction. The claim is kept as tentative as the paper (\"may have been\", \"could have been executed by youngsters\"). Duplicate scan: owl plaques, slate, Copper Age, Negro: no item (only Copper Age vessels at Pietrele and Bronze Age daggers).",
+      "word_count": 119,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w9b6_03",
+      "template": "T1_compete",
+      "subtype": "Competing explanations (general distraction vs a direction-specific illusion); the key is the direction-specific shift only the illusion predicts",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Digital boards that display animated advertisements now surround many professional soccer fields, sometimes immediately behind the goal. Gareth Paterson, John van der Kamp, and Geert Savelsbergh had players of intermediate skill take penalty kicks at a goal onto which a video of a goalkeeper diving to one side was projected, sometimes with an advertisement moving across the area behind the goal. Such an advertisement might function merely as a distraction, generally reducing the accuracy or consistency of kicks. Alternatively, it might produce a perceptual illusion, documented in laboratory studies, in which background motion makes a stationary target appear displaced the opposite way. The researchers concluded that the illusion better explained the advertisement’s influence on performance.",
+      "stem": "Which finding from the study, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "When the advertisement moved from left to right, kicks tended to land left of the goal’s center, and when it moved right to left, they tended to land right of center.",
+        "Kicks landed farther from the players’ intended targets, on average, when an advertisement was moving behind the goal than when no advertisement was displayed there at all.",
+        "Players spent more of each run-up looking at the advertisement when it was moving than when the same advertisement was shown standing still.",
+        "Players scored on about the same share of their kicks whether the advertisement moved from left to right or from right to left across the goal."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The illusion makes the target seem displaced opposite to the background motion, so it predicts that players’ aim should shift in a direction that depends on which way the advertisement moves. Choice A reports exactly that: kicks landed left of center when the advertisement moved rightward and right of center when it moved leftward. A mere distraction would not shift kicks one way or the other.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: the rival’s prediction, but also expected under the illusion",
+          "why_wrong": "Less accurate kicks overall are what a general distraction predicts, but a direction-specific illusion would also push kicks away from their targets, so this finding fits both explanations and cannot show that the illusion is the better one."
+        },
+        "C": {
+          "recipe": "TRAP: consistent with both explanations",
+          "why_wrong": "Both explanations require the moving advertisement to draw players’ attention, so evidence that it did cannot favor one over the other."
+        },
+        "D": {
+          "recipe": "TRAP: a comparison with no difference",
+          "why_wrong": "Equal scoring in the two directions is consistent with distraction and does not show the direction-specific shift in aim that the illusion predicts."
+        }
+      },
+      "models": [
+        "3.48",
+        "3.9",
+        "3.14",
+        "3.15"
+      ],
+      "sources": [
+        {
+          "what": "Paterson G, van der Kamp J, Savelsbergh G 2019 (2020 citation), Frontiers in Sports and Active Living 1: 69, Moving Advertisements Systematically Affect Gaze Behavior and Performance in the Soccer Penalty Kick: intermediate skilled players; goalkeeper video projected onto the goal area, diving left or right; no, stationary and moving advertisement conditions; hypotheses: distractor (non-specific disruptions in aiming accuracy and precision) vs Duncker illusion (background motion makes a stationary object appear to move in the opposite direction, direction-specific aiming changes); results: moving advertisement caught visual attention, kicks less precise with a moving advertisement, kicks aimed left of center when the advertisement moved left to right and right of center when it moved right to left, no difference in scores between directions; conclusion: no measurable distractive non-specific effects, systematic direction-specific effects on aiming",
+          "url": "https://www.frontiersin.org/articles/10.3389/fspor.2019.00069/full"
+        }
+      ],
+      "notes": "Psychology and sport (perception and aiming). Discrimination check: distraction predicts B and is silent on direction; the illusion predicts A; both predict C; D fits distraction and does not test the illusion. The key never names the opposite-direction rule: the student must apply it (background moves right, target seems shifted left, kicks go left). Paper's conclusion is softened to 'better explained'. Duplicate scan: Duncker, penalty kick, kicker, goalkeeper: only a goalkeeper action-bias Inferences item and a shootout-order CID item.",
+      "word_count": 115,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "B why_wrong rewritten: a general loss of accuracy is also expected under the illusion (displaced aim moves kicks off target), so B fits both accounts rather than favoring distraction; recipe relabelled TRAP"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w9b6_04",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates an indirect claim (the speaker intimates lasting remorse over the speaker’s own conduct when Ken was taken away), verse",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "“Ken” is a poem by Charlotte Mew, collected in the 1921 edition of her book The Farmer’s Bride. The speaker recalls Ken, a man in an old town whom neighbors mocked for his peculiar behavior but who delighted in the local children and the deer in the park, until he was taken away to an institution. In the poem, the speaker intimates a lasting remorse over how the speaker behaved at the moment the two were parted: ______",
+      "stem": "Which quotation from “Ken” most effectively illustrates the claim?",
+      "options": [
+        "“When first I came upon him there / Suddenly, on the half-lit stair, / I think I hardly found a trace / Of likeness to a human face / In his.”",
+        "“But in that red brick barn upon the hill / I wonder—can one own the deer, / And does one walk with children still / As one did here—”",
+        "“So, when they took / Ken to that place, I did not look / After he called and turned on me / His eyes. These I shall see—”",
+        "“‘God help the folk that next him sits / He fidgets so, with his poor wits.’ / The neighbours said on Sunday nights / When he would go to Church to ‘see the lights!’”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two elements: how the speaker behaved when the speaker and Ken were parted, which the passage identifies as the moment Ken was taken away, and remorse that lasts. In choice C the speaker admits, “when they took / Ken to that place, I did not look” even though he “called and turned on me / His eyes,” and then says, “These I shall see”: the speaker will keep seeing the eyes that were ignored, which conveys lasting remorse without naming it.",
+      "distractors": {
+        "A": {
+          "recipe": "nearby emotion (first impression, not the moment of parting)",
+          "why_wrong": "These lines record the speaker’s shock on first meeting Ken, when his face seemed hardly human; they concern the beginning of their acquaintance, not the moment he was taken away or any regret about it."
+        },
+        "B": {
+          "recipe": "nearby emotion (concern for Ken’s new life)",
+          "why_wrong": "The speaker wonders whether Ken can still enjoy the deer and the children in the institution; this is concern for his present life, not remorse over the speaker’s own conduct when he was taken."
+        },
+        "D": {
+          "recipe": "wrong speaker (the neighbors’ mockery)",
+          "why_wrong": "These lines quote the neighbors’ complaint about Ken in church; they show how others treated him, not anything the speaker did or regrets."
+        }
+      },
+      "models": [
+        "3.37",
+        "3.11",
+        "3.17",
+        "3.35"
+      ],
+      "sources": [
+        {
+          "what": "Charlotte Mew, The Farmer’s Bride, new edition with eleven new poems (London: The Poetry Bookshop, 1921), poem “Ken”; text copied exactly (Gutenberg uses -- for the dash); the town, the neighbors’ remarks, the children and deer in the park, the “red brick barn upon the hill” with “twenty windows in a row”, and the closing lines",
+          "url": "https://www.gutenberg.org/ebooks/71305"
+        },
+        {
+          "what": "Charlotte Mew (1869 to 1928): first collection The Farmer’s Bride published 1916 by the Poetry Bookshop",
+          "url": "https://en.wikipedia.org/wiki/Charlotte_Mew"
+        }
+      ],
+      "notes": "Literature (verse, 1921 edition, public domain). Band 7 T2 moves: an indirect claim verb (\"intimates\"), a claim whose remorse is never named in the key (it must be read from \"I did not look\" and \"These I shall see\"), and distractors that show the same speaker in nearby states (first shock, later concern) plus the neighbors' voice. No wrong option shows the speaker's conduct at the parting or a lasting regret, so none supports either element. Source line names the 1921 edition, which is the text copied. Mew is in the bank only for the CID poem Sea Love; Ken is in no item.",
+      "word_count": 78,
+      "band7": {
+        "verdict": "band 7",
+        "why": "After the claim was reworded away from the key's words, it matches the official band-7 T2 items (Richard II 4ef17800, King Lear 825dc766): pre-1929 verse, an indirect verb ('intimates'), remorse never named in the key and read from 'I did not look' plus 'These I shall see', and distractors that show the same speaker in nearby states (first shock, later concern for Ken in the institution) plus the neighbors' opposite stance. No wrong option shows conduct at the parting or lasting regret."
+      },
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "claim reworded from 'at the moment Ken was taken away' to 'at the moment the two were parted', so the key's 'when they took / Ken to that place' no longer echoes the claim and the student must map the parting to the passage's account; explanation updated",
+          "all four quotations confirmed word for word against Gutenberg 71305 (The Farmer's Bride, 1921 edition)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w9b6_05",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates an indirect claim (lacking religious faith, the Captain has staked his hope of outliving death on his daughter), drama in translation",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "The Father is an 1887 play by August Strindberg, translated in 1912 by Edith and Warner Oland. A cavalry captain quarrels bitterly with his wife, Laura, over their daughter Bertha’s education, and Laura deliberately plants doubts in his mind about whether he is Bertha’s father. Speaking to Laura, the Captain suggests that, having no religious faith, he has placed all his hope of outlasting his own death in his child: ______",
+      "stem": "Which quotation from The Father most effectively illustrates the claim?",
+      "options": [
+        "“It won’t do to try to make a soul in patches like that. I, who have the chief right to try to form her character, am constantly opposed in my efforts.”",
+        "“I do not believe in a hereafter; the child was my future life. That was my conception of immortality, and perhaps the only one that has any analogy in reality.”",
+        "“Good Lord, that is my child! Mine? We can never know. Do you know what we would have to do to make sure?”",
+        "“If I die, my life insurance will fall to you. But if I take my own life, you will get nothing. Consequently, it is to your interest that I should live out my life.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two elements: the Captain lacks religious faith, and he looks to his child as his only way of living on after death. In choice B he says, “I do not believe in a hereafter,” and then calls the child “my future life” and “my conception of immortality,” so both elements are present.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target (his right to shape her character)",
+          "why_wrong": "Here the Captain complains that others oppose his efforts to form Bertha’s character; he says nothing about faith or about living on after death."
+        },
+        "C": {
+          "recipe": "nearby emotion (doubt about paternity)",
+          "why_wrong": "This shows the Captain’s anguished doubt that Bertha is his, which the passage mentions, but it says nothing about religious belief or about the child as his hope of outlasting death."
+        },
+        "D": {
+          "recipe": "nearby state (his own death, as a calculation of Laura’s interest)",
+          "why_wrong": "The Captain speaks to Laura about his death, but only to show what she would gain or lose by it; he says nothing about religious faith or about the child as his way of living on."
+        }
+      },
+      "models": [
+        "3.37",
+        "3.11",
+        "3.17",
+        "3.35"
+      ],
+      "sources": [
+        {
+          "what": "August Strindberg, Plays: The Father; Countess Julie; The Outlaw; The Stronger, translated by Edith and Warner Oland (Boston: Luce, 1912; preface notes his death in May 1912 as the book went to type); The Father, cast list “A Captain of Cavalry”; quotations copied exactly",
+          "url": "https://www.gutenberg.org/ebooks/8499"
+        },
+        {
+          "what": "The Father (Fadren), naturalistic tragedy written in 1887, struggle between parents over the future of their child",
+          "url": "https://en.wikipedia.org/wiki/The_Father_(Strindberg_play)"
+        }
+      ],
+      "notes": "Literature (drama in translation, public domain). Band 7 T2 moves: an indirect claim verb (\"suggests\"), the key's two elements stated in different words from the claim (no religious faith = no belief in a hereafter; outlasting death = future life, immortality), and distractors from the same speaker in nearby states (his paternity doubt, his struggle for control, his right to form her character). The two closer lines (\"give her my soul, too\", the grafted-tree speech) were left out because each could be read as hope of living on through the child. Strindberg is in the bank only for a WIC excerpt from The Red Room; The Father is in no item.",
+      "word_count": 70,
+      "band7": {
+        "verdict": "band 6",
+        "why": "Even with D replaced by a nearby state about the Captain's death, the key states both claim elements outright ('I do not believe in a hereafter', 'my conception of immortality'), so a strong student finds it in one scan; unlike the official band-7 T2 keys it needs no interpretation. Harder lines from the play (the grafted-tree speech, 'give her my soul, too') would each support half the claim, so it stays a fair, strong band 6."
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "D (control over the child, off-target) replaced by the Captain's life-insurance lines to Laura, a nearby state about his own death that shows neither faith nor hope in the child; quotations confirmed word for word against Gutenberg 8499 (Oland translation, 1912)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w9b6_06",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: two-part claim (woody resources declined where the boom arrived; nonwoody resources did not decline anywhere) read from counts by village group",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In Gaza Province in southern Mozambique, large-scale charcoal producers typically move into an area, harvest its large mopane trees, and withdraw once those trees are exhausted. Emily Woollen and colleagues investigated seven villages at different stages of this cycle: three where the charcoal boom had already peaked and passed (post-boom villages), two where it was under way (boom villages), and two that it had not yet reached (pre-boom villages). Residents of each village evaluated whether the availability of several woodland resources had declined since 1993–1994. The researchers concluded that the charcoal trade had reduced the availability of woody resources but had left other woodland resources largely unaffected.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Both pre-boom villages reported a decline in woody construction materials, whereas neither of the two boom villages reported any decline in that resource.",
+        "Every post-boom village reported a decline in firewood, and at least one village in each of the three groups reported a decline in either medicinal plants or grass.",
+        "Neither pre-boom village reported a decline in any of the five resources shown, including firewood and woody construction materials.",
+        "Every village the boom had reached reported a decline in woody construction materials, but no village reported declines in wild food, medicinal plants, or grass."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Villages Reporting a Decline in Woodland Resources since 1993–1994, by Stage of the Charcoal Boom",
+        "columns": [
+          "Resource",
+          "Post-boom villages",
+          "Boom villages",
+          "Pre-boom villages"
+        ],
+        "rows": [
+          [
+            "Firewood",
+            "1 of 3",
+            "1 of 2",
+            "0 of 2"
+          ],
+          [
+            "Woody construction materials",
+            "3 of 3",
+            "2 of 2",
+            "0 of 2"
+          ],
+          [
+            "Wild food",
+            "0 of 3",
+            "0 of 2",
+            "0 of 2"
+          ],
+          [
+            "Medicinal plants",
+            "0 of 3",
+            "0 of 2",
+            "0 of 2"
+          ],
+          [
+            "Grass",
+            "0 of 3",
+            "0 of 2",
+            "0 of 2"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion has two parts: woody resources became less available, and other resources did not. Choice D covers both: every village the boom had reached, whether it had passed (3 of 3) or was under way (2 of 2), reported a decline in woody construction materials, which neither pre-boom village reported, and no village in any group reported a decline in wild food, medicinal plants, or grass.",
+      "distractors": {
+        "A": {
+          "recipe": "INACC: groups swapped (wrong columns read)",
+          "why_wrong": "This misreads the table: neither pre-boom village reported a decline in woody construction materials (0 of 2), and both boom villages did (2 of 2)."
+        },
+        "B": {
+          "recipe": "INACC: wrong count and a resource with no declines",
+          "why_wrong": "This misreads the table: only 1 of the 3 post-boom villages reported a decline in firewood, and no village in any group reported a decline in medicinal plants or grass."
+        },
+        "C": {
+          "recipe": "IRREL: accurate, but only the villages the trade had not reached",
+          "why_wrong": "This is accurate, but it describes only villages the charcoal boom had not yet reached. It shows no decline in woody resources anywhere, so it cannot show that the trade reduced them, and an absence of declines where the trade was absent says nothing about how the trade affected other resources."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.26",
+        "3.24",
+        "3.22"
+      ],
+      "sources": [
+        {
+          "what": "Woollen E, Ryan CM, Baumert S, et al. 2016, Phil Trans R Soc B 371: 20150315, Charcoal production in the Mopane woodlands of Mozambique: what are the trade-offs with other ecosystem services?: villages A to C post-boom (peaks passed 2006, 2009, 2013, after which large-scale operators withdrew as large Mopane trees declined), D and E boom, F and G pre-boom; Table 4 (PMC numbering; Table 5 in some versions) perceived trends since 1993/1994 per village (firewood decline A and D only; woody construction decline A to E; food, medicinal plants and grass no change in all villages); abstract: villages with longer histories of charcoal production had declines in wood for charcoal, firewood and construction, other provisioning services largely unaffected",
+          "url": "https://europepmc.org/article/PMC/PMC4978873"
+        }
+      ],
+      "notes": "Earth and life science / economics (charcoal trade, Mozambique). Table counts villages per group from the paper's per-village Table 5 (decline vs no change); the wood-for-charcoal row is left out because village G gave no rating for it. Operations: map stage labels to columns, read the woody-construction row across two groups and the pre-boom column, then confirm three nonwoody rows are zero everywhere. All three wrong options are false readings in the key's frame, so no wrong option supports either half of the conclusion. Woollen, Mopane and Gaza Province: no CoE or other-skill item on this study (only a mopane-worm Boundaries item).",
+      "word_count": 107,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "C (reversed reading, killed by one cell) replaced by an accurate but irrelevant reading of the pre-boom villages, so not every wrong option is a misread; all table counts confirmed against the per-village trend table (Table 4 in the PMC version); source note corrected"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w9b6_07",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: group vs control where only one difference counts (a significance column filters the comparisons); the key states a narrow advantage",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Choir singing has been associated with improved mood and quality of life in older adults, but its relationship to cognitive functioning has been less clear. Emmi Pentikäinen and colleagues administered a battery of cognitive tests to 39 choir singers and 35 control subjects, all healthy adults aged 60 or older in Finland. On every test, a higher score indicates better performance, and after accounting for background differences between the groups, the researchers determined which differences between the groups were statistically significant. The results suggest that any cognitive advantage associated with choir singing is narrow rather than general: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "choir singers scored significantly higher than control subjects in verbal flexibility (17.3 vs. 16.0), while differences in the other four areas shown, such as working memory, were not significant.",
+        "choir singers scored higher than control subjects not only in verbal flexibility (17.3 vs. 16.0) but also in general cognition (25.9 vs. 25.7), working memory (34.03 vs. 33.51), and verbal skills (60.1 vs. 59.5).",
+        "control subjects scored significantly higher than choir singers in processing speed (75.3 vs. 70.6), while choir singers scored significantly higher in verbal flexibility (17.3 vs. 16.0).",
+        "choir singers outperformed control subjects in every area shown, though only their advantage in verbal flexibility (17.3 vs. 16.0) was statistically significant."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Average Cognitive Test Scores of Choir Singers and Control Subjects Aged 60 or Older",
+        "columns": [
+          "Cognitive area",
+          "Choir singers",
+          "Control subjects",
+          "Statistically significant difference?"
+        ],
+        "rows": [
+          [
+            "General cognition",
+            "25.9",
+            "25.7",
+            "no"
+          ],
+          [
+            "Verbal flexibility",
+            "17.3",
+            "16.0",
+            "yes"
+          ],
+          [
+            "Processing speed",
+            "70.6",
+            "75.3",
+            "no"
+          ],
+          [
+            "Working memory",
+            "34.03",
+            "33.51",
+            "no"
+          ],
+          [
+            "Verbal skills",
+            "60.1",
+            "59.5",
+            "no"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "A narrow advantage means the choir singers did better in one area but not in general. The significance column shows exactly one significant difference, verbal flexibility, where choir singers averaged 17.3 against the controls’ 16.0; the other four differences were not significant. Choice A reports this pattern.",
+      "distractors": {
+        "B": {
+          "recipe": "IRREL and CONTRA: accurate means that ignore the significance column and suggest a general advantage",
+          "why_wrong": "The averages are accurate, but the differences in general cognition, working memory, and verbal skills were not significant, and presenting them as advantages implies a general benefit, the opposite of a narrow one."
+        },
+        "C": {
+          "recipe": "INACC: a nonsignificant difference read as significant",
+          "why_wrong": "The table marks the processing-speed difference as not significant, so controls did not score significantly higher there."
+        },
+        "D": {
+          "recipe": "INACC: false through the passage's scoring rule (processing speed read as a choir advantage)",
+          "why_wrong": "On every test a higher score is better, and in processing speed the choir singers scored lower than the control subjects (70.6 vs. 75.3), so they did not outperform them in every area."
+        }
+      },
+      "models": [
+        "3.4",
+        "3.38",
+        "3.46"
+      ],
+      "sources": [
+        {
+          "what": "Pentikäinen E, Pitkäniemi A, Siponkoski S-T, Jansson M, Louhivuori J, Johnson JK, Paajanen T, Särkämö T 2021, PLoS ONE 16(2): e0245666, Beneficial effects of choir singing on cognition and well-being of older adults: Evidence from a cross-sectional study (University of Helsinki): healthy adults aged 60 or older; neuropsychological subcohort of 39 choir singers and 35 controls; ANCOVAs with background variables as covariates; Table 3 means: general cognition 25.9 vs 25.7 (p 0.275), verbal flexibility 17.3 vs 16.0 (p 0.047), processing speed 70.6 vs 75.3 (p 0.637), working memory 34.03 vs 33.51 (p 0.469), verbal skills 60.1 vs 59.5 (p 0.151); abstract: choir singers performed better than controls on the verbal flexibility domain of executive function, but not on other cognitive domains",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7857631/"
+        }
+      ],
+      "notes": "Psychology (aging and music, Finland). Five of the paper's ten domains, all scored so that higher is better (the timed shifting and inhibition measures, where lower is better, are left out). The significance column turns the paper's p-values (threshold 0.05) into yes/no, as official tables use yes/no columns. Band 7 Q1 moves: the filter (only significant differences count), a distractor of accurate means that ignores it (B), a misread significance (C) and a wrong row (D), compound options of about 25 to 35 words. Duplicate scan: choir singers, older adults singing, Pentikäinen: no item (choir appears only in a UK virtual-choir T3 item).",
+      "word_count": 98,
+      "band7": {
+        "verdict": "band 7",
+        "why": "Matches the Q1 band-7 signals: a filter built into the display (only significant differences count), options of 26 to 34 words, one accurate-but-unfiltered option (B, IRREL), one option false only through the passage's higher-is-better rule (D, WDIR) and one misread significance (C); verifying the key needs reading the significance column, finding the one 'yes' row, reading its values and checking the rest are 'no'. Passage 98 prose words, just under the 100-word signal."
+      },
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [
+          "key A: 'the other four areas tested' changed to 'the other four areas shown' (the study tested ten domains, the table shows five)",
+          "D (wrong significant row, killed by one cell) replaced by 'outperformed in every area shown', false only through the passage's higher-is-better rule in the processing-speed row; all means and p-values confirmed against Table 3"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.hard.w9b6_08",
+      "template": "Q2_P5_control",
+      "subtype": "Data description: two treatments plus a no-treatment group; the claim compares the two treatments, values are before-minus-after changes",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Premature infants spend their first weeks in incubators in a neonatal intensive care unit, where many are separated from their parents for extended periods. In a study in South Korea, Hyo-Jin Shin and colleagues played infants in one group a recording of their own mother singing lullabies and infants in a second group a recording of a lullaby by Mozart, for 15 minutes daily over seven consecutive days; a third group heard no lullaby. Before and after each session, the researchers measured the infants’ heart rate, respiratory rate, and systolic blood pressure, vital signs for which lower readings indicate greater physiological stability in these infants. They concluded that the mother’s lullaby stabilized the infants more effectively than Mozart’s lullaby did.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Heart rate fell by an average of about 7 beats per minute in infants who heard Mozart’s lullaby but rose by about 7 beats per minute in infants who heard no lullaby.",
+        "Breathing rate fell by an average of about 8.6 breaths per minute in infants who heard their mother’s lullaby but rose by about 3.7 breaths per minute in infants who heard no lullaby.",
+        "Heart rate and breathing rate both fell more in infants who heard their mother’s lullaby (about 24 beats and 8.6 breaths per minute) than in those who heard Mozart’s lullaby (about 7 beats and 2.6 breaths per minute).",
+        "Each of the three vital signs fell more than three times as much, on average, in infants who heard their mother’s lullaby as in infants who heard Mozart’s lullaby."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Average Decrease in Premature Infants’ Vital Signs from before to after Each Session",
+        "columns": [
+          "Measure",
+          "Mother’s lullaby (22 infants)",
+          "Mozart’s lullaby (22 infants)",
+          "No lullaby (21 infants)"
+        ],
+        "rows": [
+          [
+            "Heart rate (beats per minute)",
+            "23.99",
+            "7.32",
+            "−7.10"
+          ],
+          [
+            "Breathing rate (breaths per minute)",
+            "8.56",
+            "2.62",
+            "−3.66"
+          ],
+          [
+            "Systolic blood pressure (mmHg)",
+            "10.73",
+            "4.50",
+            "0.27"
+          ]
+        ],
+        "note": "Negative values indicate an increase."
+      },
+      "figure": null,
+      "explanation": "The conclusion compares the two lullabies, so the supporting data must set the mother’s lullaby against Mozart’s lullaby, not against the group that heard nothing. Choice C does this: heart rate fell by about 24 beats per minute with the mother’s lullaby but by only about 7 with Mozart’s, and breathing rate fell by about 8.6 breaths per minute against about 2.6.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate comparison of the wrong pair (Mozart vs no lullaby)",
+          "why_wrong": "These figures are accurate, but they compare Mozart’s lullaby with no lullaby; they say nothing about whether the mother’s lullaby worked better than Mozart’s."
+        },
+        "B": {
+          "recipe": "IRREL: accurate comparison of the wrong pair (mother vs no lullaby)",
+          "why_wrong": "These figures are accurate, but comparing the mother’s lullaby with no lullaby shows only that it beat silence, not that it beat Mozart’s lullaby."
+        },
+        "D": {
+          "recipe": "INACC: a quantified comparison of the right pair that is false in one row",
+          "why_wrong": "Heart rate (23.99 vs. 7.32) and breathing rate (8.56 vs. 2.62) did fall more than three times as much, but systolic blood pressure fell by 10.73 mmHg with the mother’s lullaby and 4.50 mmHg with Mozart’s, less than two and a half times as much."
+        }
+      },
+      "models": [
+        "3.1",
+        "3.5",
+        "3.43"
+      ],
+      "sources": [
+        {
+          "what": "Shin H-J, Park J, Oh H-K, Kim N 2022, Frontiers in Public Health 10: 870740, Comparison of Effects of Mothers’ and Mozart’s Lullabies on Physiological Responses, Feeding Volume, and Body Weight of Premature Infants in NICU: quasi-experimental design, mother’s lullaby group 22, Mozart’s lullaby group 22, no-lullaby control 21; lullabies played 15 min for 7 consecutive days; Table 2 mean difference (before–after intervention) over seven sessions: heart rate 23.99, 7.32, −7.10; systolic pressure 10.73, 4.50, 0.27; respiratory rate 8.56, 2.62, −3.66; conclusion: mother’s lullaby significantly improved physiological homeostasis, much more effective than Mozart’s lullaby",
+          "url": "https://www.frontiersin.org/articles/10.3389/fpubh.2022.870740/full"
+        }
+      ],
+      "notes": "Life science / medicine (neonatal care, South Korea). Band 7 Q2_P5 moves: a third (no-treatment) condition, so two accurate comparisons with the wrong group are available (A and B); the table reports decreases, so negative values must be read as increases; the fourth option swaps the two lullaby columns. Oxygen saturation (higher is better) is left out so that 'lower readings indicate greater stability' holds for every row shown. Operations: identify the claimed pair (mother vs Mozart), read two rows for both columns, ignore the no-lullaby column. Duplicate scan: lullaby, NICU, premature infant, Mozart: no item on this study (a lullaby TSP item on foreign lullabies was withdrawn; Mozart appears only in history-of-music items).",
+      "word_count": 120,
+      "band7": {
+        "verdict": "band 7",
+        "why": "Q2_P5 recipe: a third (no-lullaby) condition gives two accurate comparisons with the wrong group (A, B), decreases must be read with negatives as increases, and the replaced D compares the right pair but is false only after computing the ratio in the systolic row, so the key is not the only right-pair option. Passage 120 words; four or more operations to verify."
+      },
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [
+          "D (swapped columns, killed by one read) replaced by 'each of the three vital signs fell more than three times as much' for the right pair, true for heart and breathing rate but false for systolic pressure (10.73 vs 4.50); all values confirmed against Table 2"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.hard.w9b6_09",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two pairwise comparisons whose margins differ (the claim is about the size of the advantage, not its direction)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In 2012, authorities in China’s Yunnan Province began converting intensive coffee monocultures into agroforestry systems, distributing a limited number of shade tree species for farmers to cultivate alongside their coffee plants. Clément Rigal, Philippe Vaast, and Jianchu Xu asked coffee farmers to rank tree species growing on their farms by how well each provides various benefits and converted the rankings to standardized scores between 0 and 1, with higher scores indicating that farmers judged a species more likely to provide a benefit. Comparing government-promoted species with other species, the researchers found that how far promoted species outscored the others depended greatly on the benefit in question: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "promoted species scored higher than other species for every benefit shown, and by roughly the same margin for each benefit.",
+        "promoted species scored twice as high as other species for economic benefit (0.66 vs. 0.33) but only slightly higher for coffee yield (0.73 vs. 0.62).",
+        "other species scored higher than promoted species for nutrient enhancement (0.63 vs. 0.51) but scored lower than promoted species for heat protection (0.48 vs. 0.74).",
+        "promoted species scored higher for heat protection (0.74) than for any other benefit shown, with coffee yield (0.73) a close second."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Coffee Farmers’ Average Scores for Shade Tree Species in Yunnan, China",
+        "columns": [
+          "Benefit",
+          "Species promoted by the government",
+          "Other species"
+        ],
+        "rows": [
+          [
+            "Heat protection",
+            "0.74",
+            "0.48"
+          ],
+          [
+            "Erosion control",
+            "0.66",
+            "0.39"
+          ],
+          [
+            "Nutrient enhancement",
+            "0.63",
+            "0.51"
+          ],
+          [
+            "Coffee yield",
+            "0.73",
+            "0.62"
+          ],
+          [
+            "Economic benefit",
+            "0.66",
+            "0.33"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement is about the size of the promoted species’ advantage, so the completion must show that advantage varying from one benefit to another. Choice B does: for economic benefit, promoted species scored twice as high as the others (0.66 vs. 0.33), but for coffee yield their lead was small (0.73 vs. 0.62).",
+      "distractors": {
+        "A": {
+          "recipe": "CONTRA and INACC: sameness offered where difference is claimed",
+          "why_wrong": "The margins are not similar: they range from 0.11 (coffee yield) to 0.33 (economic benefit), and an equal margin would contradict the statement in any case."
+        },
+        "C": {
+          "recipe": "INACC: values swapped between columns",
+          "why_wrong": "This reverses the nutrient-enhancement values: promoted species scored 0.63 and other species 0.51, so promoted species scored higher for both benefits."
+        },
+        "D": {
+          "recipe": "IRREL: accurate, but within one group of species",
+          "why_wrong": "This is accurate, but it compares benefits within promoted species only and never compares promoted species with the others, so it says nothing about the size of their advantage."
+        }
+      },
+      "models": [
+        "3.29",
+        "3.30"
+      ],
+      "sources": [
+        {
+          "what": "Rigal C, Vaast P, Xu J 2018, PLoS ONE 13(9): e0204046, Using farmers’ local knowledge of tree provision of ecosystem services to strengthen the emergence of coffee-agroforestry landscapes in southwest China: 2012 conversion program in Pu’er and Xishuangbanna toward coffee-agroforestry, large-scale distribution of a limited number of shade tree species by the government; farmers ranked 30 species against ecosystem services and disservices; Bradley-Terry scores normalized between 0 and 1 (likelihood a species performs better); Table 2 mean scores promoted vs non-promoted: heat protection 0.74 vs 0.48, erosion control 0.66 vs 0.39, nutrient enhancement 0.63 vs 0.51, coffee yield 0.73 vs 0.62, economic benefit 0.66 vs 0.33",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0204046"
+        }
+      ],
+      "notes": "Agriculture / social science (farmers' ecological knowledge, Yunnan). Five of the paper's ten columns, chosen to avoid the disservice 'root competition' (where a high score is not a benefit) and the overall preference column. Hard moves: the claim concerns the margin, so a correct-direction reading is not enough; A states the opposite pattern; D is accurate but stays within one column. Duplicate scan: shade tree species, coffee agroforestry, Rigal: no item (other coffee items: shade vs sun bird counts in RS, shade and sweetness in CoE w6b3_05). Planned as band_target 7, but Q1_P3 has no band-7 official items (spec/rw/band7/command_of_evidence.md), so it is written as a strong band 6 and set to 6, as WAVE.md directs.",
+      "word_count": 107,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.hard.w9b6_10",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: maximum after a two-condition filter stated in the passage (enforced protected area and no blast fishing)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Seaweed farms, in which seaweed is grown on lines strung over shallow reefs, are spreading across coral ecosystems in the Philippines, and some observers have argued that the farms could benefit fish by adding physical complexity to degraded reefs. On the Danajon Bank, a rare double barrier reef, E. James Hehre and Jessica J. Meeuwig surveyed fish communities at farms of different sizes in locations with differing levels of human disturbance: some lay within an enforced marine protected area, and others were subjected to blast fishing, the illegal practice of detonating explosives to kill fish. Of the locations shown that had both an enforced protected area and no blast fishing, the one with the largest farm was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Tambo, whose farm covered 2,025 square meters, the largest of any location shown, and lay just 4 kilometers from the nearest port.",
+        "Pandanon, whose farm covered 900 square meters and lay 10.5 kilometers from the nearest port, the greatest distance of any location shown.",
+        "Cataban, whose farm covered 1,050 square meters and lay 6.58 kilometers from the nearest port, farther from port than any other protected location.",
+        "Handumon, whose farm covered 1,500 square meters and lay 3.5 kilometers from the nearest port, the shortest distance of any location shown."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Characteristics of Five Seaweed Farm Locations on the Danajon Bank, Philippines",
+        "columns": [
+          "Location",
+          "Farm size (square meters)",
+          "Blast fishing",
+          "Enforced marine protected area",
+          "Distance to port (km)"
+        ],
+        "rows": [
+          [
+            "Busili-an",
+            "500",
+            "no",
+            "yes",
+            "4.93"
+          ],
+          [
+            "Pandanon",
+            "900",
+            "yes",
+            "no",
+            "10.5"
+          ],
+          [
+            "Cataban",
+            "1,050",
+            "no",
+            "yes",
+            "6.58"
+          ],
+          [
+            "Handumon",
+            "1,500",
+            "no",
+            "yes",
+            "3.5"
+          ],
+          [
+            "Tambo",
+            "2,025",
+            "no",
+            "no",
+            "4"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "Only Busili-an, Cataban, and Handumon had an enforced marine protected area and no blast fishing. Of these three, Handumon had the largest farm (1,500 square meters, against 1,050 and 500), and at 3.5 kilometers it was also the closest of all five locations to port, so choice D completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "WGRP: the overall maximum, ignoring the filter",
+          "why_wrong": "Tambo had the largest farm overall, but it had no enforced marine protected area, so it is not one of the locations the statement describes."
+        },
+        "B": {
+          "recipe": "WGRP and IRREL: fails the filter, extreme on another column",
+          "why_wrong": "Pandanon experienced blast fishing and had no enforced protected area, and its distinction is distance to port, not farm size."
+        },
+        "C": {
+          "recipe": "WGRP: passes the filter but is not the maximum",
+          "why_wrong": "Cataban meets both conditions, and the distance detail is accurate, but its farm (1,050 square meters) was smaller than Handumon’s (1,500 square meters)."
+        }
+      },
+      "models": [
+        "3.44",
+        "1.23"
+      ],
+      "sources": [
+        {
+          "what": "Hehre EJ, Meeuwig JJ 2015, PLoS ONE 10(3): e0118838, Differential response of fish assemblages to coral reef-based seaweed farming: Danajon Bank, a rare shallow double barrier reef in the Philippines; hypothesis that farms on degraded reefs could benefit fish by adding structural complexity; locations classified by exposure to human disturbance (enforced MPAs, unprotected, blast fishing); Table 1 sampling locations: Busili-an 500 m2, enforced MPA, 4.93 km; Pandanon 900, blast, 10.5; Cataban 1050, enforced MPA, 6.58; Handumon 1500, enforced MPA, 3.5; Tambo 2025, neither, 4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4378911/"
+        }
+      ],
+      "notes": "Earth and life science (marine ecology, Philippines). Five of the fourteen sampling locations in the paper's Table 1, checkmarks written as yes and no; the MPA-establishment year, island size and population columns are left out. Band 7 Q1_P2 move: the extreme must be taken after a two-condition filter stated in the passage; every option is a compound clause with an accurate distance detail, so only the filter and the size comparison decide. Duplicate scan: seaweed farm, Danajon, Hehre: no item.",
+      "word_count": 117,
+      "band7": {
+        "verdict": "band 7",
+        "why": "Built like the official band-7 Q1_P2 item 626a1308 (filter, then extreme): a two-condition filter stated in the passage, every option a compound clause with an accurate distance detail, and distractors for the overall maximum (A), a location failing the filter (B) and one passing the filter but not the maximum (C)."
+      },
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 16,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w9b6_11",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a single-trait claim (Maggie treats the marriage as a commercial venture), drama",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Hobson’s Choice is a 1915 play by Harold Brighouse. Maggie Hobson, the eldest daughter of a domineering shopkeeper in industrial Salford, England, has decided to marry Will Mossop, her father’s shy but highly skilled bootmaker. When she tells Will of her plan, she presents their marriage first of all as a sound commercial venture: ______",
+      "stem": "Which quotation from Hobson’s Choice most effectively illustrates the claim?",
+      "options": [
+        "“To invest in. You’re a business idea in the shape of a man.”",
+        "“Maybe I’ve had enough of father, and you’re as different from him as any man I know.”",
+        "“He’ll say a lot, and he can say it. It’ll make no difference to me.”",
+        "“I’ll tell you something, Will. It’s a poor sort of woman who’ll stay lazy when she sees her best chance slipping from her.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Maggie first presents the marriage as a commercial venture. When Will asks what she wants him for, she answers, “To invest in,” and calls him “a business idea in the shape of a man,” which describes a husband as a business investment.",
+      "distractors": {
+        "B": {
+          "recipe": "off-target (a personal reason: escaping her father)",
+          "why_wrong": "Maggie gives a personal reason here, that Will is unlike her father; nothing in the line presents the marriage as a business venture."
+        },
+        "C": {
+          "recipe": "off-target (defiance of her father)",
+          "why_wrong": "This shows Maggie’s indifference to her father’s objections, not how she regards the marriage itself."
+        },
+        "D": {
+          "recipe": "keyword lure (chance, opportunity)",
+          "why_wrong": "Maggie says a woman should not let her best chance slip away, which shows her boldness in speaking up, but it does not describe the marriage in commercial terms."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.13",
+        "2.17",
+        "2.35"
+      ],
+      "sources": [
+        {
+          "what": "Harold Brighouse, Hobson’s Choice: A Lancashire Comedy in Four Acts; Act I proposal scene, quotations copied exactly (straight apostrophes made curly); Maggie runs the shop, Willie Mossop makes the boots; Salford",
+          "url": "https://www.gutenberg.org/ebooks/6347"
+        },
+        {
+          "what": "Hobson’s Choice premiered November 2, 1915, Princess Theatre, New York",
+          "url": "https://en.wikipedia.org/wiki/Hobson%27s_Choice_(play)"
+        }
+      ],
+      "notes": "Literature (drama). Medium single-trait claim with three lines from the same scene: a personal motive, defiance, and a keyword lure about chance. Year is the premiere (1915), as CB dates plays; the Gutenberg text notes the first English production in 1916. Brighouse has no item in the bank.",
+      "word_count": 55,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "claim softened from 'regards their marriage above all as' to 'presents their marriage first of all as' (Maggie later says she has 'the love all right'); quotations and the 1915 premiere confirmed (Gutenberg 6347, Wikipedia)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w9b6_12",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates an ironic outcome (the elms planted out of love have ruined the lane named for the planter), verse",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "“Women He Liked” is a poem by Edward Thomas, published in his 1917 collection Poems. It describes Bob Hayward, a farmer who loved horses and trees and who planted a row of elms along a country lane. The poem’s speaker implies that the trees Hayward planted out of affection eventually ruined the lane that now carries his name: ______",
+      "stem": "Which quotation from “Women He Liked” most effectively illustrates the claim?",
+      "options": [
+        "“Women he liked, did shovel-bearded Bob, / Old Farmer Hayward of the Heath, but he / Loved horses. He himself was like a cob, / And leather-coloured. Also he loved a tree.”",
+        "“For the life in them he loved most living things, / But a tree chiefly. All along the lane / He planted elms where now the stormcock sings / That travellers hear from the slow-climbing train.”",
+        "“Many years since, Bob Hayward died, and now / None passes there because the mist and the rain / Out of the elms have turned the lane to slough / And gloom, the name alone survives, Bob’s Lane.”",
+        "“Till then the track had never had a name / For all its thicket and the nightingales / That should have earned it. No one was to blame. / To name a thing beloved man sometimes fails.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Hayward’s elms ended up ruining the lane named after him. In choice C, “the mist and the rain / Out of the elms have turned the lane to slough / And gloom,” so that “None passes there,” and only the name, “Bob’s Lane,” survives.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target (his loves and appearance)",
+          "why_wrong": "This stanza introduces Hayward, his likes, and his looks; it says nothing about the lane or what became of it."
+        },
+        "B": {
+          "recipe": "keyword lure (the elms and the lane, but a pleasant result)",
+          "why_wrong": "These lines mention the elms Hayward planted along the lane, but they show a stormcock singing in them, not the trees ruining the lane."
+        },
+        "D": {
+          "recipe": "keyword lure (the lane’s name)",
+          "why_wrong": "These lines concern the fact that the track had no name before, not any harm the elms did to it."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.11",
+        "2.31",
+        "2.37"
+      ],
+      "sources": [
+        {
+          "what": "Edward Thomas, Poems (London: Selwyn & Blount, first printed October 1917), dedicated to Robert Frost; poem “Women He Liked”, four stanzas copied exactly (Bob Hayward, Old Farmer Hayward of the Heath; planted elms along the lane; mist and rain out of the elms turned the lane to slough; Bob’s Lane) (the source sets the poem's first word in capitals, WOMEN, a typographic convention; written here as Women)",
+          "url": "https://www.gutenberg.org/ebooks/22423"
+        },
+        {
+          "what": "Edward Thomas (1878 to 1917), British poet",
+          "url": "https://en.wikipedia.org/wiki/Edward_Thomas_(poet)"
+        }
+      ],
+      "notes": "Literature (verse, public domain). Medium claim with an ironic outcome; each option is a whole stanza; the two lures share the key's nouns (elms, lane, name) but not its result, and no wrong option shows the trees ruining the lane. Edward Thomas appears in the bank only for the CID poem Tall Nettles; this poem is in no item.",
+      "word_count": 58,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w9b6_13",
+      "template": "T1_single",
+      "subtype": "Claim that an effect depends on a condition (dense sowing helps only under high evaporative demand); the key gives the comparison across conditions",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Pearl millet, a staple grain for smallholder farmers in India and West Africa, is traditionally sown at low density. Sowing it more densely produces additional leaves, which could increase the crop’s water requirements. However, a denser canopy may also keep the surrounding air more humid and thereby limit water loss. After testing several varieties in field trials in India and Senegal, Raphaël Pilloni and colleagues concluded that denser sowing raises yields mainly when evaporative demand is high, that is, in seasons when hot, dry air draws water from plants quickly.",
+      "stem": "Which finding from the field trials, if true, would most directly support Pilloni and colleagues’ conclusion?",
+      "options": [
+        "All of the pearl millet varieties tested responded to denser sowing in the same way, with no variety gaining noticeably more from it than the others did.",
+        "Densely sown plots used more water over the course of a growing season than sparsely sown plots of the same variety did.",
+        "In seasons with cooler, more humid air, densely sown plots outyielded sparsely sown plots by a wider margin than they did in hot, dry seasons.",
+        "In seasons with hot, dry air, densely sown plots outyielded sparsely sown plots, but in seasons with cooler, more humid air, the two produced similar yields."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The conclusion is that the benefit of dense sowing depends on the season’s evaporative demand. To support it, a finding must compare seasons: choice D shows a yield gain from dense sowing when the air was hot and dry and no real gain when it was cooler and more humid.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: a true but unrelated comparison (varieties, not seasons)",
+          "why_wrong": "Whether varieties responded alike says nothing about whether the benefit of dense sowing depends on how hot and dry the season is."
+        },
+        "B": {
+          "recipe": "OFF: water use, not the seasonal pattern in yield",
+          "why_wrong": "More water use by dense plots fits the passage’s point about extra leaves, but it gives no comparison between hot, dry seasons and cooler, humid ones."
+        },
+        "C": {
+          "recipe": "OPP: the reversed seasonal pattern",
+          "why_wrong": "A larger gain in cooler, humid seasons would mean dense sowing helps most when evaporative demand is low, the opposite of the conclusion."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.7",
+        "2.43",
+        "2.21"
+      ],
+      "sources": [
+        {
+          "what": "Pilloni R, Faye A, Kakkera A, Kholova J, Badji R, Faye C, Vadez V 2022, Frontiers in Plant Science 13: 1035181, Higher sowing density of pearl millet increases productivity and water use efficiency in high evaporative demand seasons: pearl millet the main subsistence crop for smallholders, grown at low plant density; higher density increases leaf area and water budget, a denser canopy could create a more favorable microclimate; field and lysimeter trials in India and Senegal; higher sowing density significantly increased yield in all genotypes when trials were carried out in high evaporative demand conditions, no genotype x density interaction; high density decreased canopy vapor pressure deficit",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9773418/"
+        }
+      ],
+      "notes": "Agriculture (crop science, India and Senegal). Medium T1 with a condition-dependent claim: the key needs both seasons; A is a real finding (no genotype x density interaction) that is off the point; B fits the passage's background but not the claim; C reverses the pattern. Duplicate scan: pearl millet (only an RS item with invented figures on variety trials), sowing density, evaporative demand: no item.",
+      "word_count": 91,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w9b6_14",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two pairwise comparisons in one statement (a large gap on one measure, near equality on another)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "To estimate how much beekeeping adds to household income, Zewdu Abro and colleagues surveyed 392 randomly selected households in four districts of northwestern Ethiopia, some of which kept bees. Before making their estimate, the researchers compared the two kinds of households and found that beekeeping households differed sharply from other households in some respects but closely resembled them in others. For example, compared with heads of households that did not keep bees, heads of beekeeping households were ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "much more likely to know friends or neighbors who kept bees but about as likely to know that bees help pollinate crops.",
+        "much more likely to know that bees help pollinate crops but about as likely to know friends or neighbors who kept bees.",
+        "about as likely to know friends or neighbors who kept bees and about as likely to have received training in beekeeping.",
+        "much more likely to have access to market information and much more likely to know that bees help pollinate crops."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Characteristics of Household Heads in Northwestern Ethiopia, by Whether the Household Kept Bees",
+        "columns": [
+          "Household head",
+          "Beekeeping households (%)",
+          "Other households (%)"
+        ],
+        "rows": [
+          [
+            "Knows friends or neighbors who keep bees",
+            "49",
+            "15"
+          ],
+          [
+            "Has received beekeeping training",
+            "16",
+            "5"
+          ],
+          [
+            "Knows that bees help pollinate crops",
+            "55",
+            "53"
+          ],
+          [
+            "Has access to market information",
+            "45",
+            "51"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example needs one sharp difference and one close resemblance. Heads of beekeeping households were far more likely to know friends or neighbors who kept bees (49% vs. 15%), but nearly identical in knowing that bees help pollinate crops (55% vs. 53%), so choice A completes the example.",
+      "distractors": {
+        "B": {
+          "recipe": "WDIR: the two comparisons swapped",
+          "why_wrong": "This reverses the two measures: knowing beekeeping friends or neighbors is where the groups differ sharply (49% vs. 15%), and knowing about pollination is where they are close (55% vs. 53%)."
+        },
+        "C": {
+          "recipe": "INACC: sameness claimed for two large differences",
+          "why_wrong": "The groups were not alike on these measures: 49% vs. 15% for knowing beekeepers and 16% vs. 5% for training."
+        },
+        "D": {
+          "recipe": "INACC: differences claimed where the groups are close or reversed",
+          "why_wrong": "Beekeeping household heads were slightly less likely to have market information (45% vs. 51%), and the pollination figures are nearly equal (55% vs. 53%)."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.24",
+        "2.28",
+        "2.32"
+      ],
+      "sources": [
+        {
+          "what": "Abro Z, Kassie M, Tiku HA, Taye B 2022, Heliyon 8: e09492, The impact of beekeeping on household income: evidence from north-western Ethiopia: 392 randomly selected households; districts Machakel, North Mecha, Dangila and Ankesha; Table 2 means for beekeepers vs non-beekeepers: household head knows friends and/or neighbours practising beekeeping 0.49 vs 0.15; received beekeeping training 0.16 vs 0.05; aware of bees' benefits to pollination 0.55 vs 0.53; access to market information 0.45 vs 0.51; abstract: important differences between beekeepers and non-beekeepers in skills and resource endowments",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9136274/"
+        }
+      ],
+      "notes": "Economics / agriculture (beekeeping, Ethiopia). Proportions shown as percentages. Medium pairwise item built as a 2x2 of 'much more likely' and 'about as likely' over two measures, plus two options naming the wrong pairs of rows. Duplicate scan: beekeeping household income, Ethiopia beekeeping, Abro: no item (beehive fences against elephants and other beehive items are unrelated premises).",
+      "word_count": 77,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.medium.w9b6_15",
+      "template": "Q1_P4_trend",
+      "subtype": "Data completion: change over three periods in one row, with a reversed-direction and a wrong-row option",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Keuntae Kim and Jong-Kil Kim analyzed records of more than 57,000 Korean scholars who received doctoral degrees between 1980 and 2009 to identify characteristics that helped them obtain university positions. One characteristic they examined, the number of research papers scholars had published while still doctoral students, changed considerably over the three decades of the study. For example, the percentage of new doctorate holders who ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "had published no papers as doctoral students rose from 38% in the 1980s to 83% in the 2000s.",
+        "had published three or more papers as doctoral students rose from 6% in the 1980s to 37% in the 2000s.",
+        "had published exactly one paper as doctoral students rose from 6% in the 1980s to 37% in the 2000s.",
+        "had published three or more papers as doctoral students fell from 37% in the 1980s to only 6% in the 2000s."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Papers Published as Doctoral Students by Korean Doctorate Recipients, by Decade of Degree",
+        "columns": [
+          "Papers published",
+          "1980–89 (%)",
+          "1990–99 (%)",
+          "2000–09 (%)"
+        ],
+        "rows": [
+          [
+            "None",
+            "83",
+            "69",
+            "38"
+          ],
+          [
+            "One",
+            "7",
+            "12",
+            "14"
+          ],
+          [
+            "Two",
+            "4",
+            "7",
+            "12"
+          ],
+          [
+            "Three or more",
+            "6",
+            "12",
+            "37"
+          ]
+        ],
+        "note": "Percentages may not total 100 because of rounding."
+      },
+      "figure": null,
+      "explanation": "The example must report a change in publishing that the table shows. The row “Three or more” rises from 6% for degrees earned in 1980–89 to 37% for degrees earned in 2000–09, so choice B completes the example accurately.",
+      "distractors": {
+        "A": {
+          "recipe": "WDIR: direction reversed in the right row",
+          "why_wrong": "The share with no papers fell, from 83% in the 1980s to 38% in the 2000s; it did not rise."
+        },
+        "C": {
+          "recipe": "WGRP: the right numbers attached to the wrong row",
+          "why_wrong": "The 6% and 37% figures belong to the “Three or more” row; the share with exactly one paper rose only from 7% to 14%."
+        },
+        "D": {
+          "recipe": "WDIR: endpoints swapped",
+          "why_wrong": "This reverses the trend: the share with three or more papers grew from 6% to 37%, not the other way around."
+        }
+      },
+      "models": [
+        "2.15",
+        "2.34",
+        "2.40"
+      ],
+      "sources": [
+        {
+          "what": "Kim K, Kim J-K 2015, PLoS ONE 10(10): e0141428, Trends in Determinants of Entry into the Academic Career: The Case of South Korea, 1980–2010: large sample of Korean scholars who received doctoral degrees between 1980 and 2010 (cohorts 1980–89 n = 6,577, 1990–99 n = 22,712, 2000–09 n = 27,938); Table 1 descriptive statistics by doctoral cohort, number of publications as doctoral student: 0 publications 0.83, 0.69, 0.38; 1 publication 0.07, 0.12, 0.14; 2 publications 0.04, 0.07, 0.12; 3+ publications 0.06, 0.12, 0.37",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4625013/"
+        }
+      ],
+      "notes": "Social science (higher education, South Korea). Proportions in the source (0.83 and so on) are shown as percentages; the cohort sizes sum to 57,227. Medium trend completion: one reversed option in the right row, one with the right numbers on the wrong row, one with swapped endpoints. Duplicate scan: doctorate, doctoral publications, academic career, Korea: no item on this study (a WIC item concerns publishing costs for Colombian doctoral students).",
+      "word_count": 65,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 13,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.medium.w9b6_16",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description: change over time that is attributed to one category rather than another (fewer marriages, not fewer unmarried couples)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Commentators in Japan have claimed that young adults there are losing interest in romantic relationships. Using data from Japan’s National Fertility Survey, Cyrus Ghaznavi and colleagues estimated how the relationship status of adults aged 18 to 39 changed between 1992 and 2015. The share of these adults who were single rose for both women and men, but the researchers attributed this rise mainly to a decline in marriage rather than to a decline in unmarried relationships.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "The share of women who were single rose from 27.4% to 40.7%, and the share of men who were single rose from 40.3% to 50.8%.",
+        "In both 1992 and 2015, a larger share of men than of women were single, and a smaller share of men than of women were married.",
+        "The share who were married fell by nearly 15 points among women and nearly 10 among men, while the share in unmarried relationships changed by under 2 points.",
+        "The share of men in unmarried relationships fell from 14.6% to 13.6%, a larger decline than the decline in the share of men who were married over the same period."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Relationship Status of Japanese Adults Aged 18 to 39, 1992 and 2015 (%)",
+        "columns": [
+          "Status",
+          "Women, 1992",
+          "Women, 2015",
+          "Men, 1992",
+          "Men, 2015"
+        ],
+        "rows": [
+          [
+            "Married",
+            "57.7",
+            "42.9",
+            "45.0",
+            "35.5"
+          ],
+          [
+            "Unmarried, in a relationship",
+            "14.9",
+            "16.3",
+            "14.6",
+            "13.6"
+          ],
+          [
+            "Single",
+            "27.4",
+            "40.7",
+            "40.3",
+            "50.8"
+          ]
+        ],
+        "note": "Figures for 1992 are adjusted to the age distribution of 2015."
+      },
+      "figure": null,
+      "explanation": "To show that the rise in singles came from fewer marriages rather than fewer unmarried couples, the data must show a large drop in the married share and little change in the share in unmarried relationships. Choice C does: the married share fell from 57.7% to 42.9% for women and from 45.0% to 35.5% for men, while the unmarried-relationship share moved only from 14.9% to 16.3% and from 14.6% to 13.6%.",
+      "distractors": {
+        "A": {
+          "recipe": "PART: restates the rise without its source",
+          "why_wrong": "This is accurate, but it only repeats that the share of singles rose, which the passage already says; it does not show whether marriages or unmarried relationships account for the rise."
+        },
+        "B": {
+          "recipe": "IRREL: accurate comparison between the sexes, not over time",
+          "why_wrong": "This compares men with women within each year and says nothing about how either share changed from 1992 to 2015."
+        },
+        "D": {
+          "recipe": "INACC: decline sizes misread",
+          "why_wrong": "This misreads the table: the share of men in unmarried relationships fell by only 1 point, while the share of married men fell by 9.5 points."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.12",
+        "2.22"
+      ],
+      "sources": [
+        {
+          "what": "Ghaznavi C, Sakamoto H, Nomura S, Kubota A, Yoneoka D, Shibuya K, Ueda P 2020, PLoS ONE 15(11): e0241571, The herbivore’s dilemma: Trends in and factors associated with heterosexual relationship status and interest in romantic relationships among young adults in Japan: National Fertility Survey 1987–2015, adults aged 18–39; age-standardized proportions (1992–2010 standardized to 2015): single 27.4% to 40.7% (women) and 40.3% to 50.8% (men); unmarried in a relationship 14.9% to 16.3% (women) and 14.6% to 13.6% (men); married 57.7% to 42.9% (women) and 45.0% to 35.5% (men); increase in singles largely driven by decreases in married proportions",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652314/"
+        }
+      ],
+      "notes": "Social science (demography, Japan). Values are the paper's age-standardized proportions given in its results text; each year's column sums to 100 (99.9 for men in 1992). The passage keeps the paper's frame (claims of lost interest, then a finding about marriage). Medium Q2_P4: a restatement option, a cross-sectional comparison, and a misread size of change. Duplicate scan: romantic relationship, herbivore, National Fertility Survey, Japan marriage: no item.",
+      "word_count": 76,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 13,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.medium.w9b6_17",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: quantified claim (snowmaking ranks second among investments at every resort size)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Ski resorts in the French Alps have invested heavily in snowmaking, the production of artificial snow, to make up for unreliable natural snowfall. Lucas Berard-Chenu and colleagues compiled investment records for 131 of these resorts, which they grouped into four sizes according to the capacity of their ski lifts. The researchers found that from 2005 to 2016, snowmaking was the second-largest category of investment for ski resorts, regardless of resort size.",
+      "stem": "Which choice best describes data from the table that support the researchers’ finding?",
+      "options": [
+        "At every resort size, snowmaking investment was smaller than investment in new ski lifts but larger than investment in ski lift maintenance or in slopes and tracks.",
+        "Very large resorts invested slightly more in snowmaking (234,516 thousand euros) than large resorts did (232,351 thousand euros), though slightly less in new ski lifts.",
+        "At small resorts, investment in snowmaking (28,872 thousand euros) was about twice as great as investment in ski lift maintenance (14,457 thousand euros).",
+        "At resorts of every size, more money was invested in snowmaking than in new ski lifts, ski lift maintenance, or slopes and tracks."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Total Investment by French Alps Ski Resorts, 2005–2016, by Resort Size (thousands of euros)",
+        "columns": [
+          "Resort size",
+          "New ski lifts",
+          "Ski lift maintenance",
+          "Snowmaking",
+          "Slopes and tracks"
+        ],
+        "rows": [
+          [
+            "Small",
+            "67,793",
+            "14,457",
+            "28,872",
+            "6,400"
+          ],
+          [
+            "Medium",
+            "141,406",
+            "28,829",
+            "46,841",
+            "13,909"
+          ],
+          [
+            "Large",
+            "666,617",
+            "127,747",
+            "232,351",
+            "66,547"
+          ],
+          [
+            "Very large",
+            "657,246",
+            "190,401",
+            "234,516",
+            "78,329"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "To be the second-largest category at every size, snowmaking must trail exactly one category in each row and exceed the others. Choice A states this: in every row, snowmaking is below new ski lifts (for example, 28,872 vs. 67,793 at small resorts) and above both ski lift maintenance and slopes and tracks.",
+      "distractors": {
+        "B": {
+          "recipe": "IRREL: accurate comparison across sizes, not within each size",
+          "why_wrong": "This is accurate, but it compares two sizes of resort with each other; it says nothing about where snowmaking ranks among the categories at any one size."
+        },
+        "C": {
+          "recipe": "PART: one size only, one comparison only",
+          "why_wrong": "This is accurate, but it covers only small resorts and compares snowmaking with only one other category, so it does not show that snowmaking ranked second at every size."
+        },
+        "D": {
+          "recipe": "INACC: rank misread (first instead of second)",
+          "why_wrong": "This misreads the table: at every size, more was invested in new ski lifts than in snowmaking."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.42"
+      ],
+      "sources": [
+        {
+          "what": "Berard-Chenu L, Cognard J, François H, Morin S, George E 2021, International Journal of Biometeorology 65: 659–675, Do changes in snow conditions have an impact on snowmaking investments in French Alps ski resorts?: Table 4 descriptive statistics about investments 2005–2016 by ski resort size (S, M, L, XL by ski lift power), 131 resorts in the collection; cumulated investment in new ski lifts, ski lift maintenance, snowmaking, ticketing and slopes tracks (k€); abstract: snowmaking has been the second investment item for ski resorts regardless of the elevation or ski resort size",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8116227/"
+        }
+      ],
+      "notes": "Economics / earth science (ski tourism, French Alps). Values copied from the paper's Table 4; the ticketing row is left out (always the smallest category) and the size codes S, M, L, XL are written out. The column 'slopes tracks' is labelled 'Slopes and tracks'. Duplicate scan: snowmaking, ski resort, ski lift: no item (only a WIC item on glacier tarpaulins).",
+      "word_count": 71,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 17,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w9b6_18",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: one row read across two columns (value-only options)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Radio telescopes collect faint radio waves from distant astronomical objects. Astronomers can construct them either as a single large dish or as an array of many smaller dishes whose signals are combined. Several radio telescopes now operate in Africa, including a single-dish telescope at Kuntunse, Ghana, and a group of instruments in South Africa’s Meerkat National Park. A student researching these telescopes notes that MeerKAT, a forerunner of the planned Square Kilometre Array, consists of ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "seven dishes, each 12 meters across.",
+        "a single dish 32 meters across.",
+        "a single dish 26 meters across.",
+        "64 dishes, each 13.5 meters across."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Selected Radio Telescopes in Africa",
+        "columns": [
+          "Telescope",
+          "Location",
+          "Number of dishes",
+          "Diameter of each dish (meters)"
+        ],
+        "rows": [
+          [
+            "AVN-Ghana",
+            "Kuntunse, Ghana",
+            "1",
+            "32"
+          ],
+          [
+            "HartRAO 26m",
+            "Hartebeesthoek, South Africa",
+            "1",
+            "26"
+          ],
+          [
+            "KAT-7",
+            "Meerkat National Park, South Africa",
+            "7",
+            "12"
+          ],
+          [
+            "MeerKAT",
+            "Meerkat National Park, South Africa",
+            "64",
+            "13.5"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "In the table’s MeerKAT row, the number of dishes is 64 and the diameter of each dish is 13.5 meters, so choice D completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "WGRP: the neighboring row at the same site (KAT-7)",
+          "why_wrong": "Seven dishes 12 meters across describes KAT-7, the other telescope in Meerkat National Park, not MeerKAT."
+        },
+        "B": {
+          "recipe": "WGRP: another row (AVN-Ghana)",
+          "why_wrong": "A single 32-meter dish is the AVN-Ghana telescope at Kuntunse."
+        },
+        "C": {
+          "recipe": "WGRP: another row (HartRAO)",
+          "why_wrong": "A single 26-meter dish is the HartRAO telescope at Hartebeesthoek."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.37",
+        "1.43",
+        "1.44"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, List of radio telescopes, Africa section: AVN-Ghana, Kuntunse, Ghana, 32-metre single dish, first of the African VLBI Network; HartRAO 26m, Hartebeesthoek Radio Astronomy Observatory, 26 m dish; KAT-7, Meerkat National Park, seven 12 metre dishes; MeerKAT, Meerkat National Park, sixty-four 13.5 m dishes, a pathfinder for the Square Kilometre Array",
+          "url": "https://en.wikipedia.org/wiki/List_of_radio_telescopes"
+        }
+      ],
+      "notes": "Earth and space science / technology (radio astronomy in Africa). Every fact in the passage is on the cited list page (dish counts and sizes, Meerkat National Park, MeerKAT as a pathfinder for the Square Kilometre Array). Easy lookup with value-only options, each wrong option taken whole from another row. Duplicate scan: MeerKAT, Square Kilometre Array, Kuntunse, HartRAO: no item (only meerkat the animal).",
+      "word_count": 75,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w9b6_19",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: one named cell (value-only options)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "A minaret is a tower attached to or near a mosque, traditionally used for the call to prayer. Long before modern construction techniques, architects in lands stretching from Morocco to India constructed minarets of remarkable height from brick and stone, and several of these structures survive. One is the Minaret of Jam in Afghanistan’s Shahrak District, which appears on UNESCO’s List of World Heritage in Danger. According to the table, the Minaret of Jam rises ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "60 meters.",
+        "65 meters.",
+        "72.5 meters.",
+        "77 meters."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Heights of Five Minarets Built before 1600",
+        "columns": [
+          "Minaret",
+          "Location",
+          "Height (meters)"
+        ],
+        "rows": [
+          [
+            "Kutubiyya Mosque minaret",
+            "Marrakesh, Morocco",
+            "77"
+          ],
+          [
+            "Qutub Minar",
+            "Delhi, India",
+            "72.5"
+          ],
+          [
+            "Selimiye Mosque minarets",
+            "Edirne, Turkey",
+            "70.89"
+          ],
+          [
+            "Minaret of Jam",
+            "Shahrak District, Afghanistan",
+            "65"
+          ],
+          [
+            "Kutlug Timur Minaret",
+            "Konye-Urgench, Turkmenistan",
+            "60"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "In the table, the row for the Minaret of Jam gives a height of 65 meters, so choice B completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "WGRP: the next row (Kutlug Timur)",
+          "why_wrong": "60 meters is the height of the Kutlug Timur Minaret in Turkmenistan."
+        },
+        "C": {
+          "recipe": "WGRP: another row (Qutub Minar)",
+          "why_wrong": "72.5 meters is the height of the Qutub Minar in Delhi."
+        },
+        "D": {
+          "recipe": "WGRP: the tallest row (Kutubiyya)",
+          "why_wrong": "77 meters is the height of the Kutubiyya Mosque minaret in Marrakesh, the tallest in the table."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.43",
+        "1.44",
+        "1.38"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, List of tallest minarets: Kutubiyya Mosque Minaret, Marrakesh, 77 m, 1195; Qutub Minar, Delhi, 72.5 m, 1311, tallest minaret made of bricks; Selimiye Mosque Minarets, Edirne, 70.89 m, 1574; Minaret of Jam, Shahrak District, Afghanistan, 65 m, 1194, endangered, in UNESCO List of World Heritage in Danger; Kutlug Timur Minaret, Konye-Urgench, 60 m, 1011",
+          "url": "https://en.wikipedia.org/wiki/List_of_tallest_minarets"
+        }
+      ],
+      "notes": "Humanities / architecture (Islamic architecture). Building years on the list are approximate and sometimes disputed, so the table gives heights only and the title says 'before 1600', which holds for every listed date. Easy single-cell lookup, wrong options taken from other rows. Duplicate scan: minaret (only the unfinished Kalta Minor in a Boundaries item), Qutub, Jam, Kutubiyya: no CoE item.",
+      "word_count": 76,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 12,
+        "fixes": [
+          "passage regions changed from 'North Africa, South Asia, and Central Asia' to 'lands stretching from Morocco to India', since the table includes Edirne in Turkey; all five heights and the Jam World Heritage in Danger listing confirmed on the Wikipedia list (raw page fetched)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w9b6_20",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a one-step causal claim (slow-tempo music raises salivary oxytocin)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Oxytocin is a hormone that promotes the activity of the parasympathetic nervous system, the part of the nervous system that helps the body rest and relax. Yuuki Ooishi and colleagues had male volunteers listen to 20-minute sequences of piano compositions by Frédéric Chopin, some performed at a slow tempo and others at a fast tempo. The researchers collected saliva from the volunteers before and after each sequence. The researchers hypothesized that listening to slow-tempo music would increase the level of oxytocin in listeners’ saliva.",
+      "stem": "Which finding, if true, would most directly support the researchers’ hypothesis?",
+      "options": [
+        "The volunteers rated the fast-tempo music as more exciting than the slow-tempo music.",
+        "The volunteers’ heart rates were higher during the fast-tempo music than during the slow-tempo music.",
+        "The level of oxytocin in the volunteers’ saliva was higher after they heard the slow-tempo music than before.",
+        "The level of cortisol, a stress hormone, in the volunteers’ saliva was lower after the fast-tempo music than before."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The hypothesis predicts that oxytocin in saliva will rise when people listen to slow-tempo music. Choice C reports exactly that: the oxytocin level was higher after the slow-tempo music than before it.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: listeners’ ratings, not oxytocin",
+          "why_wrong": "How exciting the volunteers found the music says nothing about their oxytocin levels."
+        },
+        "B": {
+          "recipe": "OFF: heart rate, not oxytocin",
+          "why_wrong": "This compares heart rates between the two kinds of music but does not measure oxytocin at all."
+        },
+        "D": {
+          "recipe": "SUBJ: a different hormone and the other tempo",
+          "why_wrong": "This concerns cortisol after fast-tempo music, not oxytocin after slow-tempo music."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.17",
+        "1.41",
+        "1.8"
+      ],
+      "sources": [
+        {
+          "what": "Ooishi Y, Mukai H, Watanabe K, Kawato S, Kashino M 2017, PLoS ONE 12(12): e0189075, Increase in salivary oxytocin and decrease in salivary cortisol after listening to relaxing slow-tempo and exciting fast-tempo music: parasympathetic and sympathetic nerve activities facilitated by oxytocin and glucocorticoid; hypothesis that slow-tempo and fast-tempo music raise oxytocin and cortisol respectively; male participants (females not selected); slow- and fast-tempo sequences of 20 min of Chopin piano pieces; saliva collected before and after; results: salivary oxytocin increased with slow-tempo music, cortisol decreased with fast-tempo music",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5718605/"
+        }
+      ],
+      "notes": "Life science / psychology (music and hormones). Easy one-step T1: the key measures the claim's variable directly; two off-target measures from the same study and one wrong-hormone option. Duplicate scan: oxytocin (dog and vole items only), tempo, salivary: no item on this study.",
+      "word_count": 86,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w9b6_21",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: highest value in one column (rate, not count)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Claudia Berlin and colleagues linked Swiss national population records with an avalanche accident database to learn which residents of Switzerland died in snow avalanches from 1995 to 2014. To compare regions with different populations, the researchers calculated a death rate for each region: the number of its residents killed per million residents per year. Living in one of the country’s four Alpine regions was associated with a higher rate, but the rate varied widely among those regions. The highest rate was found among residents of the ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Western Alps.",
+        "Eastern Alps.",
+        "Northern Alps.",
+        "Southern Alps."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Avalanche Deaths among Residents of Four Alpine Regions of Switzerland, 1995–2014",
+        "columns": [
+          "Region of residence",
+          "Number of deaths",
+          "Deaths per million residents per year"
+        ],
+        "rows": [
+          [
+            "Eastern Alps",
+            "17",
+            "5.36"
+          ],
+          [
+            "Southern Alps",
+            "5",
+            "0.89"
+          ],
+          [
+            "Western Alps",
+            "43",
+            "10.46"
+          ],
+          [
+            "Northern Alps",
+            "59",
+            "2.83"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement concerns the death rate, which the table gives in the column “Deaths per million residents per year.” The largest value in that column is 10.46, for residents of the Western Alps, so choice A completes the statement.",
+      "distractors": {
+        "B": {
+          "recipe": "WGRP: second-highest rate",
+          "why_wrong": "The Eastern Alps had a rate of 5.36, about half the rate in the Western Alps (10.46)."
+        },
+        "C": {
+          "recipe": "IRREL: highest value in the wrong column (count, not rate)",
+          "why_wrong": "The Northern Alps had the most deaths (59), but because many more people live there, its rate (2.83) was lower than that of the Western Alps."
+        },
+        "D": {
+          "recipe": "WDIR: the lowest rate",
+          "why_wrong": "The Southern Alps had the lowest rate of the four regions (0.89), not the highest."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.18",
+        "1.21",
+        "1.23"
+      ],
+      "sources": [
+        {
+          "what": "Berlin C, Techel F, Moor BK, Zwahlen M, Hasler RM, Swiss National Cohort 2019, PLoS ONE 14(12): e0225735, Snow avalanche deaths in Switzerland from 1995 to 2014: linkage of the Swiss National Cohort with the SLF avalanche accident database; 250 deaths; crude rates are deaths per person-years (per 1,000,000); Table 1 Swiss alpine regions: Eastern Alps 1 + 16 deaths, rate 5.36; Southern Alps 1 + 4, 0.89; Western Alps 10 + 33, 10.46; Northern Alps 15 + 44, 2.83; living in the Alpine regions associated with higher avalanche mortality",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0225735"
+        }
+      ],
+      "notes": "Earth science / public health (avalanches, Switzerland). Death counts are the sums of the paper's two periods (1995 to 2000 and 2000 to 2014); rates are the paper's overall crude rates. Easy extreme item with value-only options, the count column as the trap. No item uses this study (Berlin, Techel, Swiss avalanche deaths: 0 hits).",
+      "word_count": 86,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.easy.w9b6_22",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two values of one row compared (ownership vs primary use)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Smoke from open cooking fires is a serious health hazard in rural Senegal, and public health organizations there have promoted cleaner-burning alternatives. In 2012, Laura Hooper and colleagues surveyed 1,103 women who cook for households in the Niakhar region about the stoves their households owned and the stove they used most. The researchers found that owning a cleaner-burning stove did not mean relying on it. For example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "92% of households owned a traditional open fire, and 68% of households used one as their primary stove.",
+        "22% of households owned an improved cookstove, and 22% of households used one as their primary stove.",
+        "26% of households owned a liquid propane gas stove, but less than 1% of households used one as their primary stove.",
+        "less than 1% of households owned a liquid propane gas stove, but 26% of households used a liquid propane gas stove as their primary stove."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Stove Ownership and Primary Stove Use among Surveyed Households in Niakhar, Senegal",
+        "columns": [
+          "Type of stove",
+          "Households owning this type (%)",
+          "Households using this type as primary stove in the dry season (%)"
+        ],
+        "rows": [
+          [
+            "Traditional open fire",
+            "92",
+            "68"
+          ],
+          [
+            "Improved cookstove",
+            "22",
+            "2"
+          ],
+          [
+            "Liquid propane gas stove",
+            "26",
+            "<1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example must show a cleaner-burning stove that households owned but did not rely on. According to the table, 26% of households owned a liquid propane gas stove, but less than 1% used one as their primary stove, so choice C completes the example.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, but the stove is not a cleaner-burning one",
+          "why_wrong": "These figures are accurate, but the traditional open fire is the smoky stove the programs hope to replace, and most households that owned one did rely on it."
+        },
+        "B": {
+          "recipe": "INACC: misplaced value",
+          "why_wrong": "Only 2% of households, not 22%, used an improved cookstove as their primary stove."
+        },
+        "D": {
+          "recipe": "WDIR: values swapped between columns",
+          "why_wrong": "This reverses the table: 26% owned a liquid propane gas stove, and less than 1% used one as their primary stove."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.4",
+        "1.7",
+        "1.27"
+      ],
+      "sources": [
+        {
+          "what": "Hooper LG, Dieye Y, Ndiaye A, et al. 2018, PLoS ONE 13(11): e0206822, Traditional cooking practices and preferences for stove features among women in rural Senegal: 2012 survey of 1,103 women in the Niakhar region; Table 1 stoves owned: traditional 92%, improved cook stove 22%, liquid propane gas 26%; primary stove in dry season: traditional (3-stone or metal tripod) 68%, improved cook stove 2%, LPG <1%; abstract: less than 1% of households that owned a liquid propane stove used it as the primary cooking device",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0206822"
+        }
+      ],
+      "notes": "Social science / public health (cooking stoves, Senegal). The coal pot row is left out (its ownership and primary-use figures come from differently worded questions). Easy pairwise item: options in one frame, one reversed, one misplaced value, one accurate but about the wrong kind of stove. No item uses Niakhar or this study; other stove items are national clean-fuel access (w4b2_16), the Justa stove trial and Himalayan rebates.",
+      "word_count": 68,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.easy.w9b6_23",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a single-trait claim (Otto’s friendship with Brother John deepens over time), novel",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Otto of the Silver Hand is an 1888 novel by Howard Pyle. Otto, the young son of a medieval German baron, is raised in the monastery of St. Michaelsburg, where he becomes devoted to Brother John, a simple and gentle monk who cared for him as a baby. In the novel, Pyle portrays the friendship between Otto and Brother John as deepening over time despite the demands of Otto’s schooling: ______",
+      "stem": "Which quotation from Otto of the Silver Hand most effectively illustrates the claim?",
+      "options": [
+        "“At least Otto was not slow with his studies, and Brother Emmanuel, who taught him his lessons, said more than once that, if his wits were cracked in other ways, they were sound enough in Latin.”",
+        "“Below them stretched the white walls of the garden, beyond them the vineyard, and beyond that again the far shining river, that seemed to Otto’s mind to lead into wonder-land.”",
+        "“‘It may be,’ said he, ‘that the wisdom of little children flies higher than our heavy wits can follow.’”",
+        "“Although, as Otto grew up into boyhood, his lessons and his tasks separated him from Brother John, the bond between them seemed to grow stronger rather than weaker.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that the friendship grew deeper over time even though Otto’s schooling took up his time. Choice D says that although “his lessons and his tasks separated him from Brother John, the bond between them seemed to grow stronger rather than weaker.”",
+      "distractors": {
+        "A": {
+          "recipe": "off-target (Otto’s progress in his studies)",
+          "why_wrong": "This describes how well Otto learned his lessons, not his friendship with Brother John."
+        },
+        "B": {
+          "recipe": "off-target (the view from the belfry)",
+          "why_wrong": "This describes the landscape seen from the belfry and Otto’s sense of wonder, not how the friendship changed."
+        },
+        "C": {
+          "recipe": "wrong speaker (the Father Abbot on children’s wisdom)",
+          "why_wrong": "This is the Abbot’s remark about the wisdom of children; it says nothing about Otto and Brother John’s bond."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.16",
+        "1.39",
+        "1.42"
+      ],
+      "sources": [
+        {
+          "what": "Howard Pyle, Otto of the Silver Hand, chapter on Otto at St. Michaelsburg: Brother John given charge of baby Otto; the bond grew stronger as lessons and tasks separated them; the belfry view; the Father Abbot’s remark; Brother Emmanuel and Otto’s Latin; Baron Conrad of Drachenhausen; quotations copied exactly",
+          "url": "https://www.gutenberg.org/ebooks/2865"
+        },
+        {
+          "what": "Otto of the Silver Hand, 1888 children’s novel by Howard Pyle (Charles Scribner’s Sons)",
+          "url": "https://en.wikipedia.org/wiki/Otto_of_the_Silver_Hand"
+        }
+      ],
+      "notes": "Literature (children's novel). Easy single-trait item: two off-target passages from the same chapter and one line by another speaker. Brother John is described in the text as 'half-witted'; the passage says 'simple and gentle', which the text also uses ('poor, simple Brother'). Pyle has no item in the bank.",
+      "word_count": 70,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.easy.w9b6_24",
+      "template": "T1_compete",
+      "subtype": "Claim that one division (city vs countryside) matters more than another (country); the key compares across both",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Spanish is spoken across Spain and much of the Americas, and the word used for a given thing often varies from place to place: a computer, for instance, may be called a computadora, an ordenador, or a computador. Bruno Gonçalves and David Sánchez analyzed more than two years of geotagged Spanish-language posts on Twitter to identify the vocabulary characteristic of different regions. They concluded that the principal division in Spanish word choice is not between countries. Instead, it separates the speech of major cities, shared throughout the Americas and Spain, from the speech of rural areas and small towns.",
+      "stem": "Which finding, if true, would most directly support Gonçalves and Sánchez’s conclusion?",
+      "options": [
+        "Users in small towns in Spain chose the same words as users in Madrid more often than users in Buenos Aires did.",
+        "Users in Madrid chose the same words as users in Buenos Aires more often than they chose the same words as users in small towns in Spain.",
+        "Users in major cities posted more messages per person than users in rural areas and small towns did.",
+        "Users in rural areas of Mexico and users in rural areas of Spain chose different words for many things."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "If the main division is between cities and the countryside rather than between countries, a big city in Spain should share more vocabulary with a big city in another country than with small towns in its own country. Choice B describes exactly that pattern for Madrid, Buenos Aires, and small Spanish towns.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the country-based pattern",
+          "why_wrong": "If Spanish small towns matched Madrid better than Buenos Aires did, word choice would follow national borders, which goes against the conclusion."
+        },
+        "C": {
+          "recipe": "OFF: how much users post, not which words they use",
+          "why_wrong": "The number of messages per person says nothing about which words city and rural users choose."
+        },
+        "D": {
+          "recipe": "TRAP: consistent with both views",
+          "why_wrong": "Rural speech differing between two countries fits a country-based split and also fits the researchers’ view that rural speech is varied, so it does not favor their conclusion."
+        }
+      },
+      "models": [
+        "1.25",
+        "2.9",
+        "2.30"
+      ],
+      "sources": [
+        {
+          "what": "Gonçalves B, Sánchez D 2014, PLoS ONE 9(11): e112074, Crowdsourcing dialect characterization through Twitter: all geotagged Twitter messages written in Spanish over more than two years; concepts with alternative words (computadora, ordenador, computador); cluster analysis finds two superdialects, an urban speech used across major American and Spanish cities and a diverse form in rural areas and small towns, the latter clustered into regional varieties",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4237322/"
+        }
+      ],
+      "notes": "Linguistics (Spanish dialects). Easy compete item: the claim states a rival (a country-based split); A is the rival's prediction, D fits both, C is off-topic. Duplicate scan: Twitter dialects, Spanish varieties, ordenador: no item (an official Inferences item concerns New Mexican Spanish, a different premise).",
+      "word_count": 101,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

@@ -1,0 +1,1024 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w11b2",
+  "domain": "Craft and Structure",
+  "done": true,
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_framework_critique",
+        "name": "Respond: critique of the target's framework or standard"
+      },
+      {
+        "code": "S1_alt_explanation",
+        "name": "Respond: the behavior might be explained without the target's interpretation"
+      },
+      {
+        "code": "S2_joint_inference",
+        "name": "Agree: joint inference from two compatible studies"
+      },
+      {
+        "code": "S4_relate",
+        "name": "Relationship: function of each text"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      },
+      {
+        "code": "S1_rival_hypothesis",
+        "name": "Respond: rival hypothesis with evidence the target does not account for"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w11b2_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nNo autograph manuscript of Johann Sebastian Bach’s six suites for unaccompanied cello survives. An important early source is a copy prepared by his second wife, Anna Magdalena Bach, and in 2006 music professor Martin Jarvis proposed that she, rather than her husband, had composed the suites. <u>Since no score of the cello suites in Johann Sebastian’s handwriting exists, the surviving documentary evidence leaves Jarvis’s proposal genuinely unresolved.</u>\n\nText 2\n\nAdmittedly, no autograph of the cello suites has come down to us, and editors have long relied on Anna Magdalena’s manuscript. Nevertheless, the documentary record is hardly silent. Bach himself transcribed the fifth suite for lute, and his autograph of that arrangement survives. Christoph Wolff, formerly director of the Leipzig Bach Archive, has stated that he and his colleagues there refuted the basic premises of Jarvis’s thesis using documents, manuscript sources, and evidence from the music itself.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that editors still depend on Anna Magdalena’s copy of the suites but arguing that she prepared that copy from Johann Sebastian’s arrangement for lute",
+        "By acknowledging that Johann Sebastian left no handwritten score of the cello suites but denying that the surviving evidence leaves their authorship unsettled",
+        "By granting that Jarvis’s proposal cannot yet be ruled out but insisting that the lute manuscript proves that Johann Sebastian at least revised the suites",
+        "By accepting that Johann Sebastian is known to have composed only the fifth suite but suggesting that the other five may well be Anna Magdalena’s work"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim has two parts: no score of the cello suites in Johann Sebastian’s hand exists, and so the evidence leaves Jarvis’s proposal “genuinely unresolved.” The author of Text 2 grants the first part (“Admittedly, no autograph of the cello suites has come down to us”) but rejects the second (“the documentary record is hardly silent”), citing Bach’s own lute autograph and Wolff’s statement that the thesis’s basic premises were refuted. Choice B states both halves.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (invented rebuttal)",
+          "why_wrong": "Text 2 does say editors “have long relied on Anna Magdalena’s manuscript,” but it never says she copied the suites from the lute arrangement; that autograph is offered as evidence of Johann Sebastian’s authorship."
+        },
+        "C": {
+          "recipe": "D7 half right (wrong concession)",
+          "why_wrong": "Text 2 does not grant that the proposal remains possible; it says the record “is hardly silent” and reports that Wolff and his colleagues refuted the basic premises of the thesis. It also never says the lute manuscript shows a revision."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The lute autograph concerns the fifth suite, but Text 2 does not say Johann Sebastian composed only that suite or that the others may be Anna Magdalena’s; it treats the evidence as answering Jarvis for the whole set."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Wikipedia, Cello Suites (Bach) (raw wikitext fetched 2026-11-09): no autograph manuscript of the Cello Suites survives; editions rely on secondary sources incl. Anna Magdalena's hand-written copy; Bach transcribed Suite No. 5 for lute, autograph manuscript of that version exists (BWV 995); Martin Jarvis of Charles Darwin University School of Music speculated in 2006 that Anna Magdalena wrote the six Cello Suites; musicologists remain dismissive",
+          "url": "https://en.wikipedia.org/wiki/Cello_Suites_(Bach)"
+        },
+        {
+          "what": "Wikipedia, Anna Magdalena Bach: Jarvis claims she composed the suites; Christoph Wolff, director of the Leipzig Bach Archive 2001-2013: he and colleagues refuted the thesis on grounds of documents, manuscript sources and musical grounds; Ruth Tatlow calls the claims flawed and untenable",
+          "url": "https://en.wikipedia.org/wiki/Anna_Magdalena_Bach"
+        }
+      ],
+      "notes": "Area: arts (music history, authorship). Underlined sentence is Text 1's own inference (the premise about the missing autograph is a page fact; Jarvis's own reasoning is not attributed). Text 2 concedes the missing autograph and rebuts the conclusion with the lute autograph (BWV 995) and Wolff's statement, paraphrased. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2-w11 incl. w4, claims, round1/round2; python regex scan, all hits read): Anna Magdalena, Jarvis, cello suite, BWV 1007, Bach wife; only unrelated Jarvis hits.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Wolff now says he and colleagues refuted “the basic premises” of Jarvis’s thesis, as in his quoted statement (the passage had said they refuted the thesis outright)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "two-part By options recombined from the concession and the rebuttal; the strongest trap (C) grants the proposal is open, which Text 2 denies; key paraphrased (authorship unsettled vs genuinely unresolved)"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w11b2_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nExhaust from gasoline and diesel engines contains fine particles that pollute the air of city streets. Battery-electric cars, by contrast, have no tailpipe at all, and many governments are passing laws to end sales of new cars that burn gasoline or diesel. <u>As electric vehicles replace conventional ones, then, the particle pollution produced by road traffic should largely disappear.</u>\n\nText 2\n\nExhaust is hardly the only source of particles from road vehicles: brakes, tires, and road surfaces abrade as vehicles travel, and traffic resuspends accumulated dust. Examining how these non-exhaust emissions vary with vehicle mass, David Beddows and Roy Harrison found that whether the extra weight of electric vehicles raises such emissions depends critically on how extensively regenerative braking substitutes for friction brakes. Overall, they concluded, electrification would alter local particulate emissions only modestly.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that particles in vehicle exhaust degrade the air of city streets but contending that electric cars release more particles overall than gasoline and diesel cars do",
+        "By acknowledging that electric cars produce no exhaust but insisting that governments should delay ending the sale of gasoline and diesel cars",
+        "By accepting that heavier vehicles release more particles from tires and brakes but disputing that electric cars weigh more than conventional cars do",
+        "By granting that electric cars have no tailpipe emissions but arguing that adopting them would likely make little difference to traffic’s particle pollution"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reasons from the absence of a tailpipe to the claim that traffic’s particle pollution “should largely disappear.” Text 2 accepts that exhaust is one source but adds that “brakes, tires, and road surfaces abrade” and that traffic “resuspends accumulated dust,” and Beddows and Harrison concluded that electrification “would alter local particulate emissions only modestly.” Choice D grants the point about exhaust and rejects the conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 says that whether the extra weight of electric vehicles raises non-exhaust emissions depends on regenerative braking, and that overall emissions would change “only modestly”; it never says electric cars release more particles in total."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about when governments should end sales of conventional cars."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 refers to “the extra weight of electric vehicles,” so it would not dispute that they weigh more."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.13"
+      ],
+      "word_count": 135,
+      "sources": [
+        {
+          "what": "Beddows and Harrison 2021, Atmospheric Environment 244: 117886 (abstract via Semantic Scholar/Crossref): governments legislating to end sale of ICE vehicles; suggestion that BEV non-exhaust emissions may exceed all ICEV particle emissions due to increased weight; examines weight dependence of PM10/PM2.5 from brake, tyre and road surface wear and resuspension; outcome critically dependent on extent of regenerative braking relative to friction brakes; overall only modest changes to total local particle emissions from a passenger car built to current standards; abstract re-fetched in review via Semantic Scholar API: the paper examines weight dependence and says the outcome is critically dependent on regenerative braking, not that the extra weight does increase emissions",
+          "url": "https://doi.org/10.1016/j.atmosenv.2020.117886"
+        }
+      ],
+      "notes": "Area: environmental science and technology. Text 1's position is unattributed. 'Could release more ... depending greatly on regenerative braking' keeps the paper's conditional; the final sentence is the abstract's conclusion. Exhaust particles polluting street air is background stated generally. Duplicate scan: non-exhaust, tyre/tire wear, regenerative braking, Beddows, electric car + particulate; no item on this premise (EV items in the bank concern batteries and range).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Text 2 no longer says Beddows and Harrison found that EV weight “could increase” non-exhaust emissions (the abstract reports only that others suggested it and that the outcome depends critically on regenerative braking); it now says whether the extra weight raises them depends on regenerative braking; why_wrong A and C updated"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "concede-rebut with every distractor half right (A overstates the modest change, C reverses the weight premise); key needs both the concession and the overall verdict"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w11b2_03",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nWhen a city considers paying for a new stadium to attract or keep a professional sports franchise, supporters of the project typically promise substantial economic rewards. Spectators, they argue, will spend money at nearby restaurants and businesses, while the venue itself will create jobs and draw commercial development to the area. <u>On this view, public spending on a stadium is an investment that the local economy will repay.</u>\n\nText 2\n\nEconomists John Charles Bradbury, Dennis Coates, and Brad Humphreys surveyed more than 130 studies, spanning three decades, of how professional franchises and their venues affect local economies. Although recent analyses employing more sophisticated methods have produced more nuanced findings, they still support a long-standing consensus: such economic impacts are very limited. Even when civic pride and other improvements in residents’ quality of life are included, the benefits typically fall well short of the public outlays.",
+      "stem": "Based on the texts, how would Bradbury, Coates, and Humphreys (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By pointing out that the evidence indicates the returns to a community seldom approach the amount of public funding devoted to a stadium",
+        "By conceding that new stadiums generate large economic returns but arguing that those returns go mainly to team owners rather than to the residents who pay for them",
+        "By arguing that civic pride, rather than economic growth, is the benefit that best justifies public spending on a stadium",
+        "By suggesting that earlier studies underestimated stadiums’ economic effects because their methods were too simple to detect them"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says stadium spending is an investment that “the local economy will repay.” Bradbury, Coates, and Humphreys report a consensus that the economic impacts “are very limited” and that even with civic pride included, the benefits “typically fall well short of the public outlays.” Choice A states that the returns do not come close to the public cost.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (wrong concession)",
+          "why_wrong": "Text 2 does not grant that stadiums produce large returns; it says the impacts “are very limited,” and it says nothing about team owners."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions civic pride only to say that even with such gains included, the benefits fall short of the spending, so it does not offer civic pride as a justification."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says newer, more sophisticated analyses found “more nuanced findings” but still support the consensus that impacts are “very limited”; it does not say earlier studies underestimated them."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 143,
+      "sources": [
+        {
+          "what": "Bradbury, Coates, Humphreys 2022, Journal of Economic Surveys, 'The impact of professional sports franchises and venues on local economies: A comprehensive survey' (abstract via Crossref): local governments subsidize venues citing economic development; 30+ years, 130+ studies; recent analyses more nuanced with more sophisticated methods but confirm decades-old consensus of very limited economic impacts; even with nonpecuniary benefits (quality of life, civic pride), welfare gains fall well short of public outlays",
+          "url": "https://doi.org/10.1111/joes.12533"
+        }
+      ],
+      "notes": "Area: social science (urban economics). Text 1 gives the proponents' case generally (as the abstract describes the usual justification). Duplicate scan: stadium, arena subsidy, sports franchise/venue, Bradbury, Coates, Humphreys; stadium hits concern architecture and air quality, none this premise.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "lower end of band 6, comparable to official 3.5: refute-by-survey, key paraphrased (seldom approach the public funding); C and D recycle passage wording (civic pride, more nuanced findings) and each fails on one later link"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w11b2_04",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nCoastal planners must estimate how frequently a particular shoreline will be hit by an exceptionally powerful hurricane, yet such estimates are difficult to make. <u>Historical and instrumental records of hurricanes encompass a relatively brief interval, and the most intense storms are infrequent enough that these records may contain few or none of them for any particular coastline.</u>\n\nText 2\n\nResearchers Kam-biu Liu and Miriam Fearn investigated Lake Shelby, near Alabama’s Gulf of Mexico coastline. When Hurricane Frederic struck the region in 1979, its storm tide carried sand across the beaches and dunes, leaving a distinct layer of sand in the lake’s nearshore sediments. Cores extracted from the center of the lake contained several older sand layers, which the researchers attributed to category 4 or 5 hurricanes that had struck the coast approximately once every 600 years over roughly the past three millennia.",
+      "stem": "Based on the texts, how would Liu and Fearn (Text 2) most likely respond to the underlined portion of Text 1?",
+      "options": [
+        "By suggesting that because Hurricane Frederic left only a single sand layer in the lake, sediment records are likely to understate how often powerful storms have occurred",
+        "By noting that intense hurricanes struck the Alabama coast more often in the distant past than they have since records began",
+        "By indicating that deposits preserved in coastal lakes can extend the record of major hurricane strikes far beyond the period that observations cover",
+        "By recommending that coastal planners use the 1979 storm as their model, since its effects on Lake Shelby can be measured directly"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s problem is that historical and instrumental records cover too brief an interval to include many of the rarest, strongest hurricanes. Liu and Fearn found that storm-driven sand layers in Lake Shelby’s sediments record category 4 or 5 strikes “approximately once every 600 years over roughly the past three millennia,” a span far longer than observations. Choice C states this solution.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Frederic’s single sand layer is how Liu and Fearn confirmed that storms leave such deposits; Text 2 never suggests the method undercounts storms."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 gives an average interval of about 600 years but makes no comparison between past and recent hurricane frequency."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Frederic serves in Text 2 as a modern check on the method, not as a model for planners; the older layers record stronger storms than Frederic."
+        }
+      },
+      "models": [
+        "3.6",
+        "2.11"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Liu and Fearn 1993, Geology 21(9): 793-796, 'Lake-sediment record of late Holocene hurricane activities from coastal Alabama' (abstract via OpenAlex, LSU Department of Geography and Anthropology): coastal lake sediments record major hurricane strikes; Frederic, category 3, 1979, left a distinct sand layer in nearshore sediments of Lake Shelby from storm-tide overwash of beaches and dunes; cores from lake center contain multiple sand layers suggesting category 4 or 5 strikes at ca. 3.2-3.0, 2.6, 2.2, 1.4 and 0.8 ka (14C yr), average recurrence interval ~600 yr",
+          "url": "https://doi.org/10.1130/0091-7613(1993)021<0793:LSROLH>2.3.CO;2"
+        }
+      ],
+      "notes": "Area: earth science (paleotempestology). Text 1's problem is stated generally (no figure for the length of instrumental records, which the paper does not give). 'Roughly the past three millennia' rounds the oldest layer, ~3.2 ka in radiocarbon years. Frederic is called a hurricane, not given a category, to keep the contrast with the older category 4-5 layers simple. Duplicate scan: hurricane + sediment/lake/core, overwash, paleotempestology, Kam-biu Liu, Lake Shelby; no hits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "solution mapping as in 3.6: the student must link the sand layers and the 3,000-year span to Text 1’s short-record problem; A and D twist the Frederic layer"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.hard.w11b2_05",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nHistorians conventionally designate the state governed from Constantinople until 1453 as the Byzantine Empire, and the designation serves a purpose. <u>Because the empire’s Greek-speaking culture, its Christian institutions, and its capital at Constantinople distinguished it so thoroughly from the Rome of Augustus, treating it as a separate civilization with its own name helps readers recognize its distinctive character.</u>\n\nText 2\n\nThe empire’s own people did not call their state Byzantine. Its inhabitants identified themselves as Romans and their homeland as the land of the Romans, and their Islamic contemporaries described it in similar terms; in contemporary usage, “Byzantine” referred only to residents of the capital. The label came into wide use for the whole empire only after its collapse, and some modern historians reject it as inaccurate and, from its origins, prejudicial.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that the empire differed from Augustus’s Rome in several respects but arguing that historians should call it the Eastern Roman Empire instead",
+        "By arguing that the empire’s Muslim neighbors, rather than its own people, were the first to describe it as a state distinct from Rome",
+        "By contending that the empire’s inhabitants began calling themselves Byzantines only once Constantinople had fallen in 1453",
+        "By objecting that the approach imposes on the empire a break with Rome that the empire’s own people did not recognize"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 defends treating the empire “as a separate civilization with its own name.” Text 2 answers that its inhabitants “identified themselves as Romans and their homeland as the land of the Romans” and that the label “came into wide use for the whole empire only after its collapse.” The author therefore faults the framework for separating the empire from Rome in a way its people never did, as choice D says.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (add-on recommendation)",
+          "why_wrong": "Text 2 neither grants nor discusses the differences Text 1 lists, and although it says some historians reject the label, it proposes no replacement name."
+        },
+        "B": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 says the empire’s Islamic contemporaries “described it in similar terms,” as a land of Romans, not as a state distinct from Rome."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the label came into wide use for the empire after its collapse; its people called themselves Romans, and “Byzantine” referred only to the capital’s residents."
+        }
+      },
+      "models": [
+        "3.14",
+        "1.7"
+      ],
+      "word_count": 126,
+      "sources": [
+        {
+          "what": "Wikipedia, Byzantine Empire (raw wikitext fetched 2026-11-09), lead and Nomenclature: continuation of the eastern Roman Empire centred on Constantinople until 1453; term coined only after its demise, citizens called themselves Romans; Islamic contemporaries called it the land of the Romans; 'Byzantine' only described the inhabitants of the city; empire called Romanland by its citizens; early modern scholars spread the term (Hieronymus Wolf); some modern historians believe it should not be used because it was originally a prejudicial and inaccurate term; Christianity, Greek",
+          "url": "https://en.wikipedia.org/wiki/Byzantine_Empire"
+        }
+      ],
+      "notes": "Area: history (historiography of the eastern Roman empire). Both texts are authors' own arguments; Text 1's thesis is unattributed. Muslim 'neighbors' paraphrases 'Islamic contemporaries'. The western 'Greeks' usage and Wolf are left out to keep Text 2 short. Fame check: the naming debate is not a textbook topic. Duplicate scan: Byzantine + term/name/label/called, Hieronymus Wolf, Romanland, Rhomaioi, Kaldellis; Byzantine items in the bank concern architecture, Negev farms, chant acoustics, Greek fire and Varangians, none the naming question.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "softened two absolute claims the page does not support: “Nobody within that state considered it Byzantine” became “The empire’s own people did not call their state Byzantine,” and “was extended to the entire empire only after” became “came into wide use for the whole empire only after” (Wikipedia notes the usage may have begun with Theodore Metochites, before 1453); “exclusively” became “only”"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "framework critique: key abstracts Text 2’s evidence into a break with Rome the people did not recognize; A (rename it Eastern Roman Empire) is a close half-right trap"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_alt_explanation.hard.w11b2_06",
+      "template": "S1_alt_explanation",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nStan Kuczaj and colleagues gave six bottlenose dolphins a sealed container holding fish, with a rope attached to each end. The container opened most easily when two dolphins pulled in opposite directions, and the animals received no training in how to use it. Two adult males repeatedly pulled the ropes together, and both ate the fish without showing aggression toward each other. <u>Because each male pulled on its own rope in the opposite direction, the researchers viewed the pair’s efforts as cooperative.</u>\n\nText 2\n\nStephanie King and colleagues question that interpretation. The task called for two animals to pull in opposite directions to reach the food, they note, and that arrangement does not favor cooperation: the same opposing pulls could just as well reflect a competitive tug-of-war over the fish. The task, they conclude, is of doubtful use for distinguishing cooperation from competition.",
+      "stem": "Based on the texts, how would King and colleagues (Text 2) most likely respond to the researchers’ conclusion in the underlined sentence in Text 1?",
+      "options": [
+        "The males’ pulling might have been a contest over the fish rather than a joint effort to obtain it.",
+        "The males’ pulling was probably cooperative, but the task should have been tried with more than two dolphins.",
+        "The males’ pulling could not have been competitive, because both of them ate the fish once the container opened.",
+        "The males’ pulling may have been competitive, but only because the dolphins were never trained to work together."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Kuczaj and colleagues took the males’ opposing pulls as evidence of cooperation. King and colleagues answer that the task “does not favor cooperation” and that “the same opposing pulls could just as well reflect a competitive tug-of-war over the fish.” So they would say the behavior might be a contest rather than a joint effort, as choice A says.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (wrong concession)",
+          "why_wrong": "Text 2 does not grant that the pulling was cooperative; it says the task cannot tell cooperation from competition, and it raises no complaint about the number of dolphins."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "That both males ate the fish is a detail from Text 1’s case for cooperation; King and colleagues argue that the same pulls could reflect competition, so they would not rule competition out."
+        },
+        "D": {
+          "recipe": "D7 half right (invented reason)",
+          "why_wrong": "The first half fits Text 2, but Text 2 traces the problem to the design of the task, in which two animals had to pull in opposite directions, not to any lack of training."
+        }
+      },
+      "models": [
+        "3.12"
+      ],
+      "word_count": 143,
+      "sources": [
+        {
+          "what": "Kuczaj, Winship, Eskelinen 2015, Animal Cognition 18: 543-550, “Can bottlenose dolphins (Tursiops truncatus) cooperate when solving a novel task?” (abstract via link.springer.com; author names via Crossref: Stan A. Kuczaj): six dolphins exposed to a task most easily solved if dolphins cooperated; had to learn without human intervention or training; two adult males consistently and spontaneously jointly interacted to open a container of fish by pulling on ropes at its ends; viewed as cooperative because each pulled its own rope in the opposite direction; no aggression; both consumed the food",
+          "url": "https://doi.org/10.1007/s10071-014-0822-4"
+        },
+        {
+          "what": "King, Allen, Connor, Jaakkola 2016, Animal Cognition, “Cooperation or dolphin ‘tug-of-war’? Comment on Kuczaj et al. and Eskelinen et al.” (abstract via link.springer.com; names via Crossref: Stephanie L. King): the task, requiring two dolphins to pull in opposite directions for a food reward, is not conducive to cooperation but could instead reflect a competitive tug-of-war; therefore of questionable use in distinguishing competitive from cooperative interactions",
+          "url": "https://doi.org/10.1007/s10071-016-1026-x"
+        }
+      ],
+      "notes": "Reviewer replacement (w11b2 review): the Hamlin helper/hinderer study is a textbook developmental-psychology finding (fame tell, like the replaced mere-exposure item). Area: natural science (animal cognition). Pronoun-statement shell as in 3.12. Text 1 keeps Kuczaj’s stated reason for the cooperative reading; Text 2 paraphrases the comment’s two sentences (task not conducive to cooperation, could reflect a tug-of-war, of questionable use for telling the two apart). The follow-up acoustic study (Eskelinen et al. 2016) and the comment’s point about burst-pulse sounds are left out. “Captive” is not used (the abstract does not say). Duplicate scan (python regex over satbank/rw, cb_api, transcripts, waves w4 and w6-w12, claims, round1/round2, every hit read): dolphin + cooperate/container/rope/tug, Kuczaj, Eskelinen, Jaakkola, tug-of-war; only the Laguna fishers-and-dolphins WiC item (w11b4_22, people cooperating with wild dolphins) and an official FSS tug-of-war game item, both different premises.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "subject replaced: the Hamlin, Wynn and Bloom helper/hinderer study is a textbook developmental-psychology finding (fame tell, as with the replaced mere-exposure item); new subject: Kuczaj et al. 2015 dolphins pulling ropes at opposite ends of a fish container, read as cooperation, vs King, Allen, Connor and Jaakkola 2016 (could be a competitive tug-of-war); both fetched (Springer abstracts, Crossref names), grepped and claimed; key stays A"
+        ],
+        "status": "fixed",
+        "note": "blind answer refers to the replaced item; the rewritten item was checked by the reviewer for one defensible option (not blind)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "rewritten on a new subject: alternative-explanation shell as in 3.12; B and D are half-right two-clause statements, C turns Text 1’s evidence against Text 2; key paraphrases tug-of-war as a contest rather than a joint effort"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_joint_inference.hard.w11b2_07",
+      "template": "S2_joint_inference",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nHoney that bees make from the nectar of New Zealand’s manuka shrub is known for its unusually strong antibacterial activity. In 2008, Elvira Mavric and colleagues measured methylglyoxal, a reactive compound, in a range of commercially available honeys. Most samples had levels similar to those reported in earlier studies, but six samples of manuka honey held up to 100 times more than conventional honeys did. After testing both the honeys and the compound itself against two species of bacteria, the team concluded that methylglyoxal is directly responsible for the pronounced antibacterial activity of manuka honey.\n\nText 2\n\nChristopher Adams, Merilyn Manley-Harris, and Peter Molan set out to learn where the methylglyoxal in manuka honey comes from. Nectar rinsed from manuka flowers contained no methylglyoxal that they could detect, but it was rich in a related compound, dihydroxyacetone. Honey that bees had only just produced likewise held little methylglyoxal and a great deal of dihydroxyacetone. When the researchers stored such honey at 37°C, its dihydroxyacetone content declined while its methylglyoxal content rose.",
+      "stem": "Based on the texts, if Mavric and colleagues (Text 1) and Adams and colleagues (Text 2) were aware of the findings of both studies, they would most likely agree with which statement?",
+      "options": [
+        "Dihydroxyacetone is likely responsible for most of the antibacterial activity that distinguishes manuka honey from other honeys.",
+        "Bees probably gather methylglyoxal from manuka nectar and concentrate it as they turn the nectar into honey.",
+        "Manuka honey that bees have just made is probably less effective against bacteria than the same honey becomes after it has been stored.",
+        "The amount of methylglyoxal in manuka honey depends mainly on which kinds of bacteria are present in the hive while the honey is stored."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says the team concluded that methylglyoxal “is directly responsible for the pronounced antibacterial activity of manuka honey.” Text 2 says honey that bees had only just produced “held little methylglyoxal” and that during storage “its methylglyoxal content rose.” Together the findings imply that fresh manuka honey is weaker against bacteria than it becomes after storage, as choice C says.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 1 credits methylglyoxal, not dihydroxyacetone, with the antibacterial activity; in Text 2 dihydroxyacetone is only the compound whose decline accompanies the rise in methylglyoxal."
+        },
+        "B": {
+          "recipe": "D2 contradicted detail",
+          "why_wrong": "Text 2 says nectar from manuka flowers “contained no methylglyoxal that they could detect,” so bees cannot be collecting it there."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text links methylglyoxal levels to bacteria in the hive; Text 2 ties the rise to storage of honey rich in dihydroxyacetone."
+        }
+      },
+      "models": [
+        "3.4"
+      ],
+      "word_count": 170,
+      "sources": [
+        {
+          "what": "Mavric, Wittmann, Barth, Henle 2008, Molecular Nutrition & Food Research 52(4): 483-489 (abstract via Crossref/Europe PMC): six New Zealand manuka honey samples had 38-761 mg/kg MGO, up to 100-fold higher than conventional honeys; antibacterial tests on E. coli and S. aureus; 'This clearly demonstrates that the pronounced antibacterial activity of New Zealand Manuka honey directly originates from MGO'",
+          "url": "https://doi.org/10.1002/mnfr.200700282"
+        },
+        {
+          "what": "Adams, Manley-Harris, Molan 2009, Carbohydrate Research 344(8): 1050-1053 (abstract via Europe PMC): MGO originates from dihydroxyacetone present in manuka nectar; freshly produced manuka honey low in MGO, high in DHA; storage at 37 C decreased DHA and increased MGO; nectar washed from flowers had high DHA and no detectable MGO",
+          "url": "https://doi.org/10.1016/j.carres.2009.03.020"
+        }
+      ],
+      "notes": "Area: natural science (food chemistry, microbiology). Joint inference neither text states: fresh honey has little MGO (Text 2) and MGO causes the activity (Text 1), so fresh honey is weaker than stored honey. Adams's clover-honey experiment is left out of Text 2 because it would make an option about adding compounds to other honeys defensible. 'Known for' replaces any claim of traditional use. Duplicate scan: manuka, methylglyoxal, dihydroxyacetone, honey + antibacterial, Mavric, Molan; no hits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "joint inference neither text states (3.4 pattern, a band-7 official): fresh honey has little MGO and MGO causes the activity; CTC hard cells are planned band 6 and the step is clean, so a strong band 6"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S4_relate.hard.w11b2_08",
+      "template": "S4_relate",
+      "subtype": "Relationship",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nSquids and cuttlefish have ten arms, whereas vampyropods, the group that includes octopuses and the vampire squid, have eight. Describing a fossil more than 320 million years old from Montana’s Bear Gulch Limestone, Christopher Whalen and Neil Landman reported a stiff internal support called a gladius, ten arms lined with suckers, and no chambered shell. They named the animal Syllipsimopodi bideni and concluded that it was the oldest known vampyropod, extending the group’s fossil record back by about 82 million years.\n\nText 2\n\nChristian Klug and colleagues compared the specimen with Gordoniconus beargulchensis, a previously named species from the same site, and found the two so alike in size and shape that they may well be one species. The chambered shell, they argue, may simply have been lost when the rock split. If so, the fossil does not support placing vampyropods that far back in time.",
+      "stem": "Which choice best describes how Text 1 and Text 2 relate to each other?",
+      "options": [
+        "Text 1 describes how a fossil was removed from the rock around it, whereas Text 2 argues that the removal damaged the fossil too badly for it to be identified.",
+        "Text 1 reports how researchers identified a fossil and what they concluded from it, whereas Text 2 offers another identification of the fossil that undercuts that conclusion.",
+        "Text 1 presents two competing accounts of when vampyropods first appeared, whereas Text 2 provides evidence that favors the earlier of those two accounts.",
+        "Text 1 reports a find that pushes back the fossil record of a group, whereas Text 2 describes a newly discovered fossil that pushes that record back even further."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports that Whalen and Landman identified the fossil’s features and “concluded that it was the oldest known vampyropod.” Text 2 argues that the fossil may be the previously named Gordoniconus beargulchensis, that its chambered shell “may simply have been lost when the rock split,” and that it therefore “does not support placing vampyropods that far back in time.” Text 2 thus reidentifies the fossil in a way that undercuts Text 1’s conclusion, as choice B says.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 misassigned function",
+          "why_wrong": "Text 1 describes the fossil’s features and the team’s conclusion, not how it was removed, and Text 2 does identify the fossil, as a probable Gordoniconus, rather than calling it too damaged to identify."
+        },
+        "C": {
+          "recipe": "D3 misassigned function",
+          "why_wrong": "Text 1 gives a single account, Whalen and Landman’s, and Text 2 argues against it rather than choosing between two accounts."
+        },
+        "D": {
+          "recipe": "D7 half right (wrong second half)",
+          "why_wrong": "The first half fits Text 1, but Text 2 compares the fossil with a previously named species and argues that the record should not be pushed back so far; it describes no new discovery."
+        }
+      },
+      "models": [
+        "3.11"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Whalen and Landman 2022, Nature Communications 13: 1107, “Fossil coleoid cephalopod from the Mississippian Bear Gulch Lagerstätte sheds light on early vampyropod evolution” (abstract via Europe PMC, PMC8904582): Syllipsimopodi bideni from the Carboniferous (Mississippian) Bear Gulch Lagerstätte of Montana; gladius and ten robust arms with biserial rows of suckers; only known vampyropod with the ancestral ten-arm condition; oldest definitive vampyropod, pushing back the fossil record by about 81.9 million years; loss of the chambered phragmocone",
+          "url": "https://doi.org/10.1038/s41467-022-28333-5"
+        },
+        {
+          "what": "Klug, Stevens, Hoffmann, Zatoń et al. 2023, Nature Communications Matters Arising, “Revisiting the identification of Syllipsimopodi bideni and timing of the decabrachian-octobrachian divergence” (full text via PMC10703834): Bear Gulch, Serpukhovian age; S. bideni and Gordoniconus beargulchensis share size, conch and body-chamber shape and proportions, so S. bideni may be a junior synonym of G. beargulchensis; absence of the chambered phragmocone due to oblique splitting of the rock, parts probably lost during extraction; extension of the decabrachian-octobrachian (vampyropod) split into the Early Carboniferous not supported; Vampyropoda = Octobrachia, sister group of the ten-armed Decabrachia",
+          "url": "https://doi.org/10.1038/s41467-023-42842-x"
+        }
+      ],
+      "notes": "Reviewer replacement (w11b2 review): the Nataruk subject (prehistoric violence among hunter-gatherers, a contested massacre site) repeated the premise of live CID w5b2_16 (Jebel Sahaba, recurrent violence rather than a single conflict). Area: natural science (paleontology). Function shell as in 3.11 (discovery and conclusion, then a reinterpretation that undercuts it). Age given as “more than 320 million years” (Serpukhovian, which ends about 323 million years ago); “about 82 million years” rounds the abstract’s 81.9. Whalen and Landman’s published reply is not described. Duplicate scan (python regex, all corpora above, every hit read): Syllipsimopodi, vampyropod/vampire squid, Gordoniconus, Klug, Landman, Whalen, Bear Gulch, cephalopod + fossil/oldest, ten/eight arms; hits are a vampire squid feeding trial item (marine snow), a pending CoE Typhloesus item from Bear Gulch (a different animal and question) and a belemnite FSS item: no repeat.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "subject replaced: Nataruk (prehistoric violence among hunter-gatherers, a contested massacre) repeated the premise of live CID w5b2_16 (Jebel Sahaba, recurrent violence among foragers rather than a single conflict); new subject: Whalen and Landman 2022 Syllipsimopodi bideni as the oldest vampyropod vs Klug et al. 2023 (probably Gordoniconus beargulchensis, shell lost when the rock split); both fetched (Europe PMC, PMC full text), grepped and claimed; key stays B"
+        ],
+        "status": "fixed",
+        "note": "blind answer refers to the replaced item; the rewritten item was checked by the reviewer for one defensible option (not blind)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "rewritten on a new subject: relate stem as in 3.11; D is right on Text 1 and wrong only on Text 2 (no new fossil), A misreads the rock-splitting point; key stated abstractly"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w11b2_09",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nBefore paper, Chinese scribes wrote on bamboo strips, which were heavy and cumbersome, or on silk, which was expensive. According to his biography in China’s official dynastic histories, the court official Cai Lun presented the emperor with a technique for manufacturing paper from tree bark, hemp, rags, and discarded fishing nets in 105 CE. <u>Paper, in other words, was first produced in China in that year.</u>\n\nText 2\n\nIn 1986, archaeologists excavating burials at Fangmatan, near the city of Tianshui in Gansu province, opened a tomb dating to the early Western Han period, in the second century BCE. Its occupant had been interred with a map placed on his chest. Water damage left only a small fragment of the map, a few centimeters across, but its surviving lines, which depict mountains, waterways, and roads, were drawn on paper: the fragment is among the oldest pieces of paper known to survive.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that Cai Lun probably learned how to make paper by studying maps like the one buried at Fangmatan",
+        "By pointing out that maps were drawn on silk and bamboo long before anyone in China drew them on paper",
+        "By noting that paper was being used in China centuries before the date that the claim gives",
+        "By suggesting that the paper found at Fangmatan was made from the same materials that Cai Lun used"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says paper was first produced in China in 105 CE. Text 2 describes a map drawn on paper in a tomb from “the second century BCE,” a fragment that is “among the oldest pieces of paper known to survive.” So the author of Text 2 would note that paper existed long before 105 CE, as choice C says.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about how Cai Lun developed his method."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Bamboo and silk appear in Text 1 as writing materials, and Text 2 makes no claim about maps drawn on them."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 does not identify what the Fangmatan paper was made from."
+        }
+      },
+      "models": [
+        "1.4",
+        "2.4"
+      ],
+      "word_count": 147,
+      "sources": [
+        {
+          "what": "Wikipedia, History of paper (raw wikitext fetched 2026-11-09): papermaking traditionally attributed to Cai Lun; archaeological evidence predates the attribution; earliest extant paper fragment unearthed at Fangmatan, Gansu, part of a map, 179-141 BCE; invention attributed to Cai Lun dated to 105 CE, paper of mulberry and other bast fibres, fishing nets, old rags, hemp waste; Cai Lun's biography in the Twenty-Four Histories: bamboo heavy, silk costly, Cai Lun made paper from bark of trees, remnants of hemp, rags and fishing nets, submitted to the emperor in 105 CE",
+          "url": "https://en.wikipedia.org/wiki/History_of_paper"
+        },
+        {
+          "what": "Wikipedia, Fangmatan: Tomb 5, excavated 1986, early Western Han (early 2nd century BCE); occupant buried with a paper map laid on his chest; water damage left a single fragment; map depicts mountains, waterways and roads; drawn on the oldest extant piece of paper",
+          "url": "https://en.wikipedia.org/wiki/Fangmatan"
+        }
+      ],
+      "notes": "Area: history (history of technology), China. Counterexample to a 'first' claim, as in 1.4. The underlined sentence is Text 1's own inference from the traditional attribution. Duplicate scan: Fangmatan, Cai Lun/Tsai Lun, papermaking, invention of paper, paper map; no item on the origin of paper.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "“the oldest specimen of paper known to survive” became “among the oldest pieces of paper known to survive” (a priority claim confirmed only on Wikipedia; WAVE.md priority-claim lesson); key unaffected"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w11b2_10",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nThe Indian Ocean tsunami of December 2004 devastated coastal communities, but some shorelines apparently fared better than others. In an assessment published the following year, Finn Danielsen and colleagues concluded that mangroves and beach forests had helped protect nearby settlements. <u>Coastal forests, the team suggested, can act as a natural barrier that shields people from tsunamis</u>, and many conservation groups have since promoted planting them.\n\nText 2\n\nResearchers Alexander Kerr and Andrew Baird urge caution. Nearly all early reports that vegetation reduced the 2004 tsunami’s damage were anecdotal, they note, and when a reanalysis of data from India took account of the elevation and distance from shore of coastal hamlets, it found no link between forest cover and deaths. A dense band of trees clearly weakens ordinary storm waves, but its effect diminishes as wave energy increases.",
+      "stem": "Based on the texts, how would Kerr and Baird (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By suggesting that whatever protection coastal forests provide is likely to be weak against waves as powerful as those of a major tsunami",
+        "By arguing that mangroves offer no protection against waves of any kind and should not be planted along coastlines",
+        "By claiming that the 2004 tsunami caused fewer deaths in India than Danielsen and colleagues had reported",
+        "By pointing out that forests located farther inland protected villages more effectively than forests along the shore did"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 suggests that coastal forests shield people from tsunamis. Kerr and Baird grant that trees weaken “ordinary storm waves” but add that this effect “diminishes as wave energy increases,” and they report that forest cover showed no link to deaths once elevation and distance were considered. Choice A states that any protection is likely to be weak against a tsunami’s force.",
+      "distractors": {
+        "B": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Kerr and Baird say a dense band of trees “clearly weakens ordinary storm waves,” so they do not deny all protection, and they do not oppose planting."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 does not dispute any death toll; it questions whether forest cover explains the differences."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions distance from shore as a factor the reanalysis controlled for, not as evidence that inland forests protected villages better."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.8"
+      ],
+      "word_count": 135,
+      "sources": [
+        {
+          "what": "Danielsen et al. 2005, Science 310: 643, 'The Asian Tsunami: A Protective Role for Coastal Vegetation' (abstract via Crossref): coastal vegetation such as mangroves and beach forests helped provide protection and reduce effects on adjacent communities; greenbelts may play a key role in reducing the effect of future events",
+          "url": "https://doi.org/10.1126/science.1118387"
+        },
+        {
+          "what": "Kerr and Baird 2007, BioScience 57(2): 102-103, 'Natural Barriers to Natural Disasters' (text via OpenAlex): many organizations advocate replanting forests as natural barriers (e.g., IUCN Mangroves for the Future); nearly all primary accounts anecdotal; reanalysis of Tamil Nadu data (Kerr et al. 2006) found no relationship between mortality and forest extent fronting hamlets when controlling for elevation and distance from shore; protection by dense trees substantial for typical storm waves but decreases monotonically with increasing wave energy; Krakatoa 1883 tsunami penetrated 8 km of rainforest; authors do not argue the effect does not exist",
+          "url": "https://doi.org/10.1641/b570202"
+        }
+      ],
+      "notes": "Area: natural science (coastal ecology, hazards), South Asia. Limit-degree reading: Kerr and Baird do not deny an effect ('we do not argue that such an effect does not exist') and grant protection against storm waves, so the key hedges ('whatever protection ... likely weak'). Duplicate scan: mangrove + tsunami, coastal forest, greenbelt, bioshield, Danielsen, Kerr and Baird; mangrove items in the bank concern carbon, nurseries and other topics, none tsunami protection.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w11b2_11",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nSeaweeds take up carbon dioxide as they grow, and some proposals for slowing climate change call for cultivating seaweed across vast stretches of the open ocean and then sinking it to the deep seafloor, an approach known as ocean afforestation. <u>On this reasoning, all the carbon that the seaweed absorbs as it grows would count as carbon dioxide removed from the atmosphere.</u>\n\nText 2\n\nLennart Bach and colleagues evaluated this reasoning using a natural example: the Great Atlantic Sargassum Belt, a vast band of floating seaweed that has reappeared repeatedly in the tropical Atlantic. The seaweed, they found, consumes nutrients that phytoplankton, microscopic organisms that also take up carbon, would otherwise have used. In addition, tiny organisms encrusting the seaweed construct hard parts of calcium carbonate, a process that releases carbon dioxide into seawater. Together, these consequences reduced the seaweed’s carbon dioxide removal by 20 to 100 percent.",
+      "stem": "Based on the texts, how would Bach and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that floating seaweed adds more carbon dioxide to the atmosphere than it takes up as it grows",
+        "By suggesting that seaweed sunk to the deep seafloor would soon release its carbon back into the atmosphere",
+        "By noting that the Great Atlantic Sargassum Belt grows too slowly to show what large seaweed farms would do",
+        "By indicating that the carbon the seaweed absorbs is likely to overstate how much carbon dioxide its growth removes"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 counts “all the carbon that the seaweed absorbs” as carbon dioxide removed. Bach and colleagues found that the seaweed’s use of nutrients and the shell building of organisms encrusting it “reduced the seaweed’s carbon dioxide removal by 20 to 100 percent.” So they would say that the carbon taken up overstates the actual removal, as choice D says.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 says the side effects cut the seaweed’s removal by 20 to 100 percent, so at worst the removal falls to nothing; it never says the seaweed adds more carbon dioxide than it takes up."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about what happens to carbon after seaweed is sunk; its point concerns effects at the surface while the seaweed grows."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 uses the Sargassum belt as its test case and says nothing about its growth rate making it unsuitable."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9"
+      ],
+      "word_count": 148,
+      "sources": [
+        {
+          "what": "Bach, Tamsitt, Gower, Hurd et al. 2021, Nature Communications 12: 2556, “Testing the climate intervention potential of ocean afforestation using the Great Atlantic Sargassum Belt” (abstract via Europe PMC; full text via PMC8105394): ocean afforestation, CO2 removal through basin-scale seaweed farming in the open ocean; recent re-occurring trans-basin belts of floating Sargassum in the (sub)tropical North Atlantic as a natural analogue; carbon fixed could be viewed as a first-order estimate of CO2 removal; nutrient reallocation (nutrients taken up by Sargassum become unavailable to phytoplankton, reducing their carbon sequestration) and calcification by encrusting epibionts (which releases CO2 by reducing alkalinity) reduce the CO2 removal efficacy of Sargassum by 20-100%",
+          "url": "https://doi.org/10.1038/s41467-021-22837-2"
+        },
+        {
+          "what": "Boyd, Bach, Hurd, Paine et al. 2022, Nature Ecology & Evolution, “Potential negative effects of ocean afforestation on offshore ecosystems” (abstract via Europe PMC): ocean afforestation involves offshore growth of macroalgae followed by their export into the deep ocean",
+          "url": "https://doi.org/10.1038/s41559-022-01722-1"
+        }
+      ],
+      "notes": "Reviewer replacement (w11b2 review): coral symbiont shuffling as a limited route to heat tolerance repeated the idea of official CID c5cba39c (a proposed coral heat-resistance strategy with a limit). Area: natural science (ocean biogeochemistry, climate). Limit-degree reading as in 2.8 and 2.9: Text 2 grants that the seaweed takes up carbon and limits how much counts as removal (20 to 100 percent less), so the key hedges (“likely to overstate”). Text 1’s reasoning is unattributed and matches the paper’s “first-order estimate”; the disputed later exchange (Wang et al. 2023 Matters Arising and Bach’s reply) is not described, and Text 2 reports only the 2021 finding, attributed. Albedo and verification points are left out. Duplicate scan (python regex, all corpora, every hit read): ocean afforestation, Sargassum (live items: whale sharks digest it, the 2018 belt seen by satellite, grouper and herbivory, turtles among mats; none on carbon removal), seaweed + carbon/CO2/sink, Bach and colleagues: no repeat.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "subject replaced: coral symbiont shuffling as a limited route to heat tolerance repeated the idea of official CID c5cba39c (a proposed coral heat-resistance strategy that carries a limit); new subject: ocean afforestation tested on the Great Atlantic Sargassum Belt (Bach et al. 2021, nutrient reallocation and epibiont calcification cut CO2 removal by 20-100 percent); fetched (Europe PMC, PMC full text), grepped and claimed; key stays D"
+        ],
+        "status": "fixed",
+        "note": "blind answer refers to the replaced item; the rewritten item was checked by the reviewer for one defensible option (not blind)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w11b2_12",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nAccording to the intermediate disturbance hypothesis, local species diversity peaks where disturbances such as storms or fires occur neither too seldom nor too often. Where disturbance is rare, a few strong competitors gradually crowd out other species; where it is constant, only a handful of species can persist. At moderate levels, species that thrive soon after a disturbance can coexist with species that take over later.\n\nText 2\n\nIn a boulder field on the southern California coast, ecologist Wayne Sousa found that winter storm waves frequently overturn small boulders but seldom dislodge large ones. Small boulders supported only sparse communities of green algae and barnacles, while large boulders were dominated by a single red alga, Gigartina canaliculata. Boulders of intermediate size usually held the most diverse communities, combining early colonists with several red algae that arrive later.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the pattern Sousa found in the boulder field?",
+      "options": [
+        "As puzzling, because the largest boulders, which waves rarely disturbed, should have supported a greater number of species than any of the others",
+        "As expected, because the boulders that waves overturned at a moderate rate supported a mix of early and late arrivals",
+        "As unsurprising, because winter storms in southern California are strong enough to keep any single species from dominating",
+        "As inconclusive, because Sousa examined algae and barnacles rather than the larger animals that the hypothesis concerns"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says diversity peaks where disturbance is moderate, because early and later species can coexist there. Sousa found that intermediate-sized boulders, overturned less often than small ones but more often than large ones, “held the most diverse communities, combining early colonists with several red algae that arrive later.” The author of Text 1 would see this as expected, as choice B says.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong reading of the frame",
+          "why_wrong": "Text 1 predicts that rarely disturbed places are taken over by a few strong competitors, so it would expect the large boulders to be less diverse, as they were."
+        },
+        "C": {
+          "recipe": "D6 right verdict, wrong reason",
+          "why_wrong": "The verdict fits, but the reason does not: Text 2 says large boulders were “dominated by a single red alga,” so the storms did not keep every species from dominating."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 1 does not limit the hypothesis to large animals; it speaks of species in general."
+        }
+      },
+      "models": [
+        "1.11",
+        "2.6"
+      ],
+      "word_count": 135,
+      "sources": [
+        {
+          "what": "Wikipedia, Intermediate disturbance hypothesis (raw wikitext fetched 2026-11-09): local species diversity maximized when disturbance neither too rare nor too frequent; at low disturbance competitive species push out subordinates; at high disturbance species at risk; at intermediate levels early- and late-successional species coexist",
+          "url": "https://en.wikipedia.org/wiki/Intermediate_disturbance_hypothesis"
+        },
+        {
+          "what": "Sousa 1979, Ecology 60(6): 1225-1239, 'Disturbance in Marine Intertidal Boulder Fields: The Nonequilibrium Maintenance of Species Diversity' (abstract via Crossref): algal-dominated intertidal boulder field in southern California; winter storm waves overturn boulders; small boulders overturned more often; small boulders support sparse early communities of Ulva and barnacles; large infrequently disturbed boulders dominated by Gigartina canaliculata; intermediate boulders support the most diverse communities (Ulva, barnacles, several middle successional red algae, Gigartina)",
+          "url": "https://doi.org/10.2307/1936969"
+        }
+      ],
+      "notes": "Area: natural science (ecology). Text 1 speaks about Text 2 (As-adjective shell, as in 1.11). 'Usually held the most diverse' keeps Sousa's seasonal qualification (large boulders were richer in spring). Connell is not named, to keep the frame unattributed. Distinct from the live Janzen-Connell item (enemies near parent trees). Duplicate scan: intermediate disturbance, Sousa (only Sousaphone and other Sousas), boulder field, intertidal succession; no item on this hypothesis.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w11b2_13",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "passage": "Text 1\n\n“Pelo Telefone” (“On the Telephone”) occupies a distinctive place in Brazilian musical history: the National Library of Brazil’s records identify it as the first samba recorded in the country. The guitarist and composer Ernesto dos Santos, known as Donga, registered the song as his own composition in November 1916, and it subsequently achieved enormous popularity.\n\nText 2\n\nDonga was the first person to register “Pelo Telefone,” but the composition was hardly his alone. It originated in 1916 at gatherings held behind the home of Tia Ciata, a house frequented by popular musicians, among them Pixinguinha, who participated in improvising the song. Donga later acknowledged that he had not written the lyrics, and in 1972 the broadcaster Henrique Foréis Domingues publicly accused him of appropriating a collective creation.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Donga wrote both the music and the words of “Pelo Telefone” without help from other musicians.",
+        "“Pelo Telefone” was created jointly by a group of musicians who met at the home of Tia Ciata.",
+        "Donga was the person who formally claimed “Pelo Telefone” by registering it as a composition.",
+        "“Pelo Telefone” was rarely performed in the years after it was first recorded."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says Donga “registered the song as his own composition in November 1916.” Text 2 disputes his sole authorship but grants that “Donga was the first person to register ‘Pelo Telefone.’” Both authors therefore accept that Donga registered the song, as choice C says.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Text 1 reports that Donga registered the song as his own, but Text 2 says he “acknowledged that he had not written the lyrics” and that others helped improvise it."
+        },
+        "B": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Text 2 describes the song as a collective creation, but Text 1 presents it as Donga’s composition and does not mention Tia Ciata."
+        },
+        "D": {
+          "recipe": "D1 contradicted add-on",
+          "why_wrong": "Text 1 says the song “subsequently achieved enormous popularity,” and Text 2 says nothing to the contrary."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3"
+      ],
+      "word_count": 127,
+      "sources": [
+        {
+          "what": "Wikipedia, Pelo Telefone (raw wikitext fetched 2026-11-09): attributed to guitarist and composer Donga (Ernesto dos Santos); considered the first samba recorded in Brazil according to records at the National Library of Brazil (earlier recordings exist); collective creation of controversial authorship; registered 27 November 1916 as authored only by Donga; conceived at the house of Tia Ciata, frequented by popular musicians; huge success; composed 1916 in Tia Ciata's backyard with Pixinguinha and others; Donga first to register it; Donga conceded he was not the author of the lyrics; Henrique Foréis Domingues, O Dia, 13 February 1972, accused Donga of appropriating a collective work",
+          "url": "https://en.wikipedia.org/wiki/Pelo_Telefone"
+        }
+      ],
+      "notes": "Area: arts (music history), Brazil. Shared premise beneath an authorship dispute (registration by Donga), as in 1.6 and 2.1. 'According to records at the National Library of Brazil' keeps the page's qualification for 'first samba recorded'. Text 2 says 'may have been the first to register' so both texts entail that he registered it. Distinct from the live bossa nova item (Gilberto and Jobim). Duplicate scan: Pelo Telefone, Donga, Tia Ciata, Pixinguinha, samba (hits are Samba Diallo, Chéri Samba and the bossa nova item); no hits on this song.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "Text 2 opener “Donga may have been the first to register” became “Donga was the first to register” (the page’s wording), so Text 2 plainly states the shared premise rather than hedging it; explanation updated (it also lacked a period)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_rival_hypothesis.medium.w11b2_14",
+      "template": "S1_rival_hypothesis",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nPlastic has been documented in the digestive tracts of every sea turtle species, and large fragments can obstruct the passage of food. A widespread explanation holds that the turtles are deceived visually: a plastic bag drifting underwater closely resembles a jellyfish, a prey item for several sea turtle species, so a foraging turtle may simply confuse one with the other.\n\nText 2\n\nJoseph Pfaller and colleagues suspected that an additional cue was involved. Plastic drifting at sea becomes colonized by algae, microbes, and other organisms. When the researchers exposed sea turtles to odors emanating from such biofouled plastic, the animals displayed the same behavior that food odors elicited, suggesting that the smell of ocean plastic may attract turtles to it.",
+      "stem": "Based on the texts, how would Pfaller and colleagues (Text 2) most likely respond to the explanation presented in Text 1?",
+      "options": [
+        "By arguing that turtles stop eating plastic once they learn from experience that the bags are not jellyfish",
+        "By claiming that plastic coated with organisms looks even more like a jellyfish than clean plastic does",
+        "By insisting that turtles swallow plastic only when jellyfish and their other usual foods are scarce",
+        "By suggesting that the explanation may overlook a cue other than appearance that draws turtles to plastic at sea"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 explains plastic eating by sight: bags resemble jellyfish. Pfaller and colleagues found that turtles exposed to the odors of biofouled plastic “displayed the same behavior that food odors elicited,” suggesting that smell “may attract turtles to it.” So they would suggest that the explanation may overlook smell, as choice D says.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about turtles learning to avoid plastic."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions the colonizing organisms because of the odor they give plastic, not because of how they make it look."
+        },
+        "C": {
+          "recipe": "D5 unsupported condition",
+          "why_wrong": "Neither text links plastic eating to a shortage of food."
+        }
+      },
+      "models": [
+        "2.5"
+      ],
+      "word_count": 118,
+      "sources": [
+        {
+          "what": "Pfaller, Goforth, Gil, Savoca, Lohmann 2020, Current Biology 30(5): R213-R214, 'Odors from marine plastic debris elicit foraging behavior in sea turtles' (summary via PubMed E-utilities and Europe PMC): sea turtles respond to odors from biofouled plastic debris with the same behavior elicited by food odors, a possible unifying explanation for why sea turtles interact with marine plastic",
+          "url": "https://doi.org/10.1016/j.cub.2020.01.071"
+        },
+        {
+          "what": "Wikipedia, Marine plastic pollution (raw wikitext fetched 2026-11-09): turtles cannot reject plastic bags, which resemble jellyfish when immersed in water; plastic blocks the passage of food",
+          "url": "https://en.wikipedia.org/wiki/Marine_plastic_pollution"
+        },
+        {
+          "what": "Plastic ingestion by freshwater turtles: a review and call to action, Scientific Reports 2021 (abstract via Europe PMC): plastic ingestion reported for all 7 marine turtle species",
+          "url": "https://doi.org/10.1038/s41598-021-84846-x"
+        }
+      ],
+      "notes": "Area: natural science (animal behavior, marine pollution). Text 1's explanation is unattributed ('a common explanation'). Text 2 keeps the study's hedge ('suggesting ... may'); details the summary does not give (species, setting) are left out. 'Coated with algae, microbes, and other organisms' glosses 'biofouled'. Duplicate scan: Pfaller (only an unrelated Columbus crab item), biofoul, turtle + plastic, turtle + odor/smell, jellyfish + plastic; sea turtle items in the bank concern homing, sex ratios, jellyfish diet and other topics, none plastic ingestion.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.medium.w11b2_15",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nMany bats live considerably longer than other mammals of comparable size, yet they exhibit few outward signs of aging, so distinguishing an elderly bat from a young adult can be difficult. <u>For wild animals such as bats, researchers typically determine an individual’s age only through long-term marking and recapture or through lethal sampling of its tissues.</u> Without such information, investigating how traits like sensory perception or metabolism change over an animal’s lifetime is difficult.\n\nText 2\n\nGerald Wilkinson and colleagues measured DNA methylation—chemical modifications of DNA whose patterns change as an animal ages—in 712 wing tissue samples from known-age bats of 26 species. From these patterns, they could estimate a bat’s age to within approximately a year. The small wing biopsies the technique requires are nonlethal and relatively easy to obtain from bats captured in the wild.",
+      "stem": "Based on the texts, how would Wilkinson and colleagues (Text 2) most likely respond to the underlined portion of Text 1?",
+      "options": [
+        "By recommending that researchers mark many more bats at birth so that recaptured individuals can be aged exactly",
+        "By indicating that a sample taken without killing a bat can reveal its age fairly precisely, even if its birth date is unknown",
+        "By arguing that bats show few signs of aging because the methylation patterns on their DNA change very little over time",
+        "By noting that wing tissue reveals a bat’s age only in species that researchers have marked and recaptured for decades"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that the ages of wild animals are usually determined only through long-term marking and recapture or lethal sampling. Wilkinson and colleagues found that methylation in a wing sample can reveal a bat’s age “to within approximately a year,” and that the biopsies “are nonlethal and relatively easy to obtain from bats captured in the wild.” Choice B states this solution.",
+      "distractors": {
+        "A": {
+          "recipe": "D9 generic recommendation",
+          "why_wrong": "Text 2 offers a method that avoids long-term marking; it does not recommend marking more bats."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says methylation patterns “change as an animal ages,” which is what makes the age estimates possible; it does not say they change very little."
+        },
+        "D": {
+          "recipe": "D5 unsupported limit",
+          "why_wrong": "Text 2 calibrated the method with bats of known age, but it does not say the method works only for species marked for decades; it stresses that biopsies are easy to obtain from wild bats."
+        }
+      },
+      "models": [
+        "2.11",
+        "3.6"
+      ],
+      "word_count": 137,
+      "sources": [
+        {
+          "what": "Wilkinson et al. 2021, Nature Communications 12: 1615, 'DNA methylation predicts age and provides insight into exceptional longevity of bats' (abstract and full text via Europe PMC, PMC7955057): bats rarely show overt signs of aging; maximum lifespans more than four times those of similar-sized mammals; aging wild animals typically requires long-term mark-recapture data or lethal tissue sampling; DNAm profiles from 712 wing tissue biopsies of known-age bats from 26 species; DNAm from a wing sample can reveal the animal's age at the time of sampling to within a year (median absolute error 0.74 years); non-lethal biopsies relatively easy to obtain from wild-caught bats; an accurate noninvasive aging method would enable study of age-associated changes in traits such as sensory perception and metabolic regulation",
+          "url": "https://doi.org/10.1038/s41467-021-21900-2"
+        }
+      ],
+      "notes": "Area: natural science (molecular ecology). Problem and solution both come from the paper (the problem paraphrases its 'long-term mark-recapture data or lethal tissue sampling'). The definition of methylation is glossed generally. Duplicate scan: methylation, epigenetic clock, wing biopsy, bat + age/longevity, Wilkinson; no hits (bat items in the bank concern echolocation, vampire bat sharing, and others).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w11b2_16",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "passage": "Text 1\n\nThe Caesar salad, which combines romaine lettuce and croutons with a dressing that typically includes egg and Worcestershire sauce, is generally credited to Caesar Cardini, an immigrant from Italy who ran a restaurant in Tijuana, Mexico. According to his daughter, Rosa, he invented the dish there on July 4, 1924, when a holiday rush depleted the kitchen’s supplies and he improvised with the remaining ingredients.\n\nText 2\n\nNot everyone accepts that Caesar Cardini deserves credit for the celebrated salad that bears his name. Some accounts maintain that his brother, Alex, created the salad and that it was originally called the “Aviator Salad.” Several members of Cardini’s staff likewise claimed to have invented the dish, and the son of Livio Santini, a cook at Cardini’s restaurant, has asserted that the recipe was his father’s.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Many people regard Caesar Cardini as the person who first made the Caesar salad.",
+        "Caesar Cardini invented the Caesar salad when his kitchen ran short of supplies.",
+        "The Caesar salad was originally known as the Aviator Salad.",
+        "The Caesar salad first became popular among diners in the United States."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says the salad “is generally credited to Caesar Cardini.” Text 2 questions whether he “deserves credit,” which assumes that the credit is commonly given to him. Both authors would therefore agree that Cardini is commonly regarded as the salad’s creator, as choice A says.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This is Rosa Cardini’s account in Text 1; the author of Text 2 doubts that Caesar Cardini invented the salad."
+        },
+        "C": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Only Text 2 mentions the name “Aviator Salad,” and it attributes that claim only to what “Some accounts maintain.”"
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says where the salad first became popular."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.6"
+      ],
+      "word_count": 131,
+      "sources": [
+        {
+          "what": "Wikipedia, Caesar salad (raw wikitext fetched 2026-11-09): green salad of romaine lettuce and croutons dressed with lemon juice, olive oil, eggs, Worcestershire sauce, etc.; creation generally attributed to Caesar Cardini, an Italian immigrant who ran Caesar's in Tijuana; his daughter Rosa recounted that he invented it when a Fourth of July rush in 1924 depleted the kitchen's supplies; other accounts say his brother Alex Cardini made it, previously named the Aviator Salad; a number of Cardini's staff said they invented it; Livio Santini's son Aldo said his father provided the recipe while a cook in Cardini's restaurant",
+          "url": "https://en.wikipedia.org/wiki/Caesar_salad"
+        }
+      ],
+      "notes": "Area: history (food history), Mexico. Shared premise beneath a dispute over credit (common attribution to Cardini), as in 1.6. The 2024 book confirming Cardini is left out so that neither text settles the dispute. Duplicate scan: Caesar salad, Cardini, Santini (hits are Santiniketan), Tijuana, Aviator Salad; no hits.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.easy.w11b2_17",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "passage": "Text 1\n\nFor generations, people suffering from colds have relied on chicken soup, and the remedy remains popular today. Many home cooks are convinced that a steaming bowl accomplishes far more than comforting a sick person. <u>In their view, chicken soup actually cures a cold</u>, ridding the body of the illness rather than merely making it easier to endure.\n\nText 2\n\nResearchers Barbara Rennard, Stephen Rennard, and colleagues examined a traditional chicken soup in the laboratory. Because colds involve inflammation, they tested whether the soup affected neutrophils, white blood cells that take part in inflammation. In lab dishes, the soup significantly slowed the movement of these cells. The researchers proposed that this mild anti-inflammatory effect might be one mechanism by which chicken soup could alleviate the symptoms of a cold.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that chicken soup makes colds worse because it slows the white blood cells that fight infection",
+        "By pointing out that soups sold in stores are more effective against colds than soups made at home",
+        "By suggesting that chicken soup may help ease the symptoms of a cold, a more modest benefit than a cure",
+        "By noting that the vegetables in chicken soup, not the chicken, are what help people recover"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports the belief that chicken soup “actually cures a cold.” Text 2 describes a laboratory finding that the soup has a “mild anti-inflammatory effect” that “might be one mechanism by which chicken soup could alleviate the symptoms of a cold.” The author of Text 2 would therefore point to a more modest benefit, easing symptoms, than the cure the home cooks describe, as choice C says.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 presents the slowing of neutrophils as a possible benefit, a way to alleviate symptoms, not as something that makes colds worse."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 describes tests on a traditional soup and says nothing about store-bought soups."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 does not compare the soup’s ingredients."
+        }
+      },
+      "models": [
+        "1.10"
+      ],
+      "word_count": 126,
+      "sources": [
+        {
+          "what": "Rennard, Ertl, Gossman, Robbins, Rennard 2000, Chest 118(4): 1150-1157, 'Chicken soup inhibits neutrophil chemotaxis in vitro' (abstract via Europe PMC; names via Crossref): chicken soup long regarded as a remedy for colds; colds share an inflammatory response; a traditional chicken soup significantly inhibited neutrophil migration in a chemotaxis chamber; a mild anti-inflammatory effect could be one mechanism by which the soup could mitigate symptoms of upper respiratory tract infections",
+          "url": "https://doi.org/10.1378/chest.118.4.1150"
+        }
+      ],
+      "notes": "Area: natural science (medicine). Text 1's belief is unattributed. Neutrophils glossed as white blood cells that take part in inflammation (general). The ingredient and commercial-soup findings are left out of Text 2, so options B and D are add-ons. Duplicate scan: chicken soup, neutrophil, Rennard, cold remedy; no hits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key reworded: it had the author of Text 2 assert that the soup “does not cure the illness,” which Text 2 never states; it now says the soup may ease symptoms, “a more modest benefit than a cure”; explanation updated"
+        ],
+        "status": "fixed"
+      }
+    }
+  ]
+}

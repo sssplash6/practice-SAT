@@ -1,0 +1,10 @@
+[Unit]
+Description=Herdr server for the R&W generator (default session)
+
+[Service]
+ExecStart=%h/.local/bin/herdr server
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

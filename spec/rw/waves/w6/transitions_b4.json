@@ -1,0 +1,1256 @@
+{
+  "skill": "Transitions",
+  "slug": "transitions",
+  "part": "w6b4",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "A1_addition",
+        "name": "Addition/similarity: a further item of the same kind"
+      },
+      {
+        "code": "C1_two_subject",
+        "name": "Contrast: two subjects, opposite values"
+      },
+      {
+        "code": "C2_belief_finding",
+        "name": "Contrast: established view or appearance, then a finding that breaks it"
+      },
+      {
+        "code": "C3_limiting_fact",
+        "name": "Contrast: positive claim, then a limiting fact about the same subject"
+      },
+      {
+        "code": "E1_consequence",
+        "name": "Cause/effect: condition, principle or evidence, then its consequence"
+      },
+      {
+        "code": "E2_motive_action",
+        "name": "Cause/effect: need or judgment, then the action it motivates"
+      },
+      {
+        "code": "K2_qualification",
+        "name": "Concession: supported claim, then a fact that qualifies it"
+      },
+      {
+        "code": "M1_emphasis",
+        "name": "Emphasis: stronger same-direction fact (content-contrast trap at hard)"
+      },
+      {
+        "code": "S1_spec_restate",
+        "name": "Specification/restatement: exact content or plain rewording"
+      },
+      {
+        "code": "T1_sequence_time",
+        "name": "Sequence/time: next step, earlier or later event, end of a long effort"
+      },
+      {
+        "code": "U1_culmination_alt",
+        "name": "Culmination, alternative and place (ultimately, alternatively, there)"
+      },
+      {
+        "code": "X1_example",
+        "name": "Example: general claim, then one named instance"
+      }
+    ],
+    "skipped": []
+  },
+  "items": [
+    {
+      "id": "transitions.K2_qualification.hard.w6b4_01",
+      "template": "K2_qualification",
+      "subtype": "Concession: supported claim, then a fact that qualifies it",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Polylactic acid (PLA), a plastic made from fermented plant sugars, is often promoted as a remedy for plastic pollution. Unlike most plastics, it is compostable: microbes can break it down into water, carbon dioxide, and organic matter. ______ PLA decomposes reliably in industrial composting facilities, which hold temperatures near 60°C for weeks; in a typical backyard compost pile, it breaks down far more slowly, if at all.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Consequently,",
+        "Moreover,",
+        "That said,",
+        "In other words,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text presents PLA as “a remedy for plastic pollution” because “it is compostable.” The next sentence opens with a point in PLA’s favor (it “decomposes reliably in industrial composting facilities”) but then limits the claim without overturning it: “in a typical backyard compost pile, it breaks down far more slowly, if at all.” “That said” fits, since it introduces a qualification of the point just made.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "PLA being promoted as compostable does not cause it to break down slowly in backyard piles; the sentence states a limit on the claim, not a result of it."
+        },
+        "B": {
+          "recipe": "additive decoy",
+          "why_wrong": "The sentence’s first clause sounds like another point in PLA’s favor, but the sentence as a whole narrows the compostability claim: outside industrial facilities, PLA “breaks down far more slowly, if at all.”"
+        },
+        "D": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The sentence is not a rewording of “compostable”; it adds new conditions (industrial facilities, about 60°C for weeks, backyard piles) that cut against the claim."
+        }
+      },
+      "models": [
+        "ecb31049",
+        "3.12",
+        "3.14",
+        "3.8"
+      ],
+      "word_count": 67,
+      "sources": [],
+      "notes": "Qualification of a supported claim on the 3.12 shape (a widely held hope, then a fact that cuts against it), keyed That said, the band-7 K2 key. Band-7 settings from spec/rw/band7/transitions.md section 5: key outside the core 13; no phantom-sequence or summary decoy; distractor set changed from the model's (For this reason, Moreover, Specifically) to Consequently, Moreover, In other words. Traps: Moreover for a reader who takes the blank sentence as more detail on composting, In other words for a reader who takes it as unpacking 'compostable'. No contrast decoy (contrast and concession exclude each other) and no In fact. Subject: technology and chemistry (PLA bioplastic). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "band7_moves": [
+        "key outside the core 13",
+        "no obvious decoys",
+        "decoys answer a nearby relation (more detail, rewording)",
+        "dense technical register"
+      ],
+      "band7": {
+        "verdict": "band 7",
+        "why": "Same shape and decoy family as the band-7 K2 official ecb31049 (belief, then a record that cuts against it; key That said; cause, additive and wrong-grain decoys). After the fix the blank sentence opens with a favorable clause, so Moreover pulls on a first read; the qualification only shows in the semicolon clause. No second defensible option: the sentence ends against the claim."
+      },
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "hardened: removed \"only\" from the blank sentence so its first clause reads as support (the surface points toward Moreover, band-7 move from section 3) and ended it with \"far more slowly, if at all\"; explanation and why_wrong updated"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.S1_spec_restate.hard.w6b4_02",
+      "template": "S1_spec_restate",
+      "subtype": "Restatement: a technical claim reworded plainly",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Roughly 90 percent of bird species are socially monogamous: a male and a female form a partnership to raise their offspring. Genetic paternity testing has revealed, however, that many of these species are not sexually monogamous; ______ although a pair may build a nest and feed its nestlings together, some of those nestlings were fathered by males from outside the partnership.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "nevertheless,",
+        "in other words,",
+        "similarly,",
+        "for this reason,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first clause of the second sentence states, in technical terms, that many socially monogamous species “are not sexually monogamous.” The clause after the semicolon says the same thing in plain terms: “although a pair may build a nest and feed its nestlings together, some of those nestlings were fathered by males from outside the partnership.” “In other words” fits, since it introduces a rewording of the claim just made.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The clause after the semicolon does not hold true despite the species not being sexually monogamous; it explains what that phrase means."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "The clause does not describe a second, similar case; it describes the same species and the same finding."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "Not being sexually monogamous is not a cause of nestlings being fathered by outside males; the two are the same fact stated two ways."
+        }
+      },
+      "models": [
+        "3.5",
+        "3.1",
+        "e3edc138",
+        "2.15"
+      ],
+      "word_count": 60,
+      "sources": [],
+      "notes": "Restating an abstract claim (report section 6, hard pattern 4) on the 3.5 shape: semicolon, lowercase key, plain rewording of a technical distinction. The surface contrast markers (however, although) pull toward nevertheless; the rewording has no new facts. Band 6 by plan. No example or specification option, so no second restatement-like option; no In fact. Subject: natural science (social versus genetic monogamy in birds); the bird-divorce item in w6 inferences_b2 is a different premise. Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "Band-6 S1 restatement (That is family, e3edc138 shape): the \"although\" inside B pulls toward nevertheless, but once B is read as a concrete rewording of \"not sexually monogamous\" the key is clear. Meets its band-6 target; the band-7 S1 form (more often) is a different move."
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.U1_culmination_alt.hard.w6b4_03",
+      "template": "U1_culmination_alt",
+      "subtype": "Culmination: a long struggle, then its resolution",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "For decades, ornithologists could not determine where the chimney swifts that breed across eastern North America spent the winter. Each autumn, enormous flocks gathered—funneling by the thousands into chimneys to roost—and then disappeared southward. ______ the mystery was solved in 1944, when bands that researchers had fastened to swifts’ legs in North America were found in Peru.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Hence,",
+        "Moreover,",
+        "To that end,",
+        "Ultimately,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text describes a long-standing puzzle: “For decades, ornithologists could not determine where the chimney swifts that breed across eastern North America spent the winter.” The last sentence gives the outcome of that long search: “the mystery was solved in 1944,” when bands fastened to swifts’ legs in North America “were found in Peru.” “Ultimately” fits, since it introduces the final result after a long period of uncertainty.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "The swifts disappearing each autumn did not cause the mystery to be solved; the bands found in Peru did."
+        },
+        "B": {
+          "recipe": "additive decoy",
+          "why_wrong": "The sentence does not add another fact about the unsolved puzzle; it ends the puzzle."
+        },
+        "C": {
+          "recipe": "unearned cause (purpose)",
+          "why_wrong": "“To that end” would present the 1944 discovery as a step taken to reach a goal named before it, but no goal or plan is stated; the sentence gives the final outcome of decades of uncertainty."
+        }
+      },
+      "models": [
+        "332e75bf",
+        "3.4",
+        "3.2",
+        "6e0c60da"
+      ],
+      "word_count": 57,
+      "sources": [],
+      "notes": "Culmination after a long struggle with a dash interruption in sentence 1 (band-7 U1 setting, spec/rw/band7/transitions.md section 5), keyed Ultimately. No time word such as Finally or Eventually on offer, and no adversative decoy (However or Nevertheless could be read as unsolved against solved, so none is offered, as in 332e75bf). Distractors Hence, Moreover (as in the model) and Similarly in place of the model's To that end. Subject: natural science and history of ornithology (chimney swift wintering range, bands recovered in Peru in 1944). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "band7_moves": [
+        "key outside the core 13",
+        "no obvious decoys",
+        "dash interruption in the struggle sentence",
+        "decoys of three different relations"
+      ],
+      "band7": {
+        "verdict": "band 7",
+        "why": "Culmination after a long struggle with a dash interruption, on the 332e75bf shape; after the fix the decoys are the official family (Hence, To that end, Moreover), each a relation a hurried reader attaches to \"the mystery was solved\". Ultimately is the only option that marks an outcome; no time word or adversative on offer."
+      },
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "replaced decoy C \"Similarly,\" (no pull) with \"To that end,\" as in the band-7 U1 official 332e75bf; why_wrong updated",
+          "\"eastern Peru\" narrowed to \"Peru\" (Wikipedia, Chimney swift: wintering grounds discovered in 1944 when bands from North American birds were recovered in Peru)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.M1_emphasis.hard.w6b4_04",
+      "template": "M1_emphasis",
+      "subtype": "Emphasis: outlier claim, then the majority case that proves it",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Spain’s national anthem, the “Marcha Real,” has no official lyrics, so during football matches and state ceremonies, Spaniards often hum along or stand in silence while it plays. The anthem is thus an anomaly among national anthems; ______ nearly every other country’s anthem includes official lyrics that crowds can sing.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "indeed,",
+        "that said,",
+        "in addition,",
+        "as a result,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first clause of the second sentence claims that the “Marcha Real” is “an anomaly among national anthems.” The clause after the semicolon backs up that claim with a stronger fact: “nearly every other country’s anthem includes official lyrics that crowds can sing.” “Indeed” fits, since it introduces a point that confirms and strengthens the one before it.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The clause does not qualify the claim that the anthem is an anomaly; other anthems having lyrics is exactly what makes Spain’s unusual."
+        },
+        "C": {
+          "recipe": "additive decoy",
+          "why_wrong": "The clause is not a separate, additional point; it is the evidence for calling the anthem an anomaly."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "The Spanish anthem being an anomaly does not cause other countries’ anthems to have lyrics; if anything, the relation runs the other way."
+        }
+      },
+      "models": [
+        "3.10",
+        "3.6",
+        "47e238be",
+        "00e0170f"
+      ],
+      "word_count": 50,
+      "sources": [],
+      "notes": "Outlier, then the majority (spec/rw/band7/transitions.md section 3, move 1): B describes other anthems with the opposite value, so that said tempts; B proves the anomaly claim. Band 6 by plan. The model's frame ('mark ... as outliers; indeed') is not copied. No plain contrast option (by contrast or however would be defensible against a two-subject reading). Subject: social science and music (Spain's wordless national anthem); the live multilingual-anthem Rhetorical Synthesis item is a different premise. Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "Uses the band-7 M1 frame (outlier, then the majority with the opposite value; that said as false opposition), but the subject is familiar, the register is plain and \"anomaly ... thus\" makes the emphasis relation easy to see. Meets its band-6 target."
+      },
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "narrowed \"official lyrics that schoolchildren memorize and that crowds are expected to sing\" to \"official lyrics that crowds can sing\" (a general claim about all anthems; Wikipedia: Marcha Real is one of three anthems, with Bosnia and Herzegovina and Kosovo, with no official lyrics, so \"nearly every other\" holds)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.A1_addition.hard.w6b4_05",
+      "template": "A1_addition",
+      "subtype": "Addition: same referent, a new feature",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "German biologist Ernst Haeckel’s Kunstformen der Natur (Art Forms in Nature) came out in parts between 1899 and 1904. Among its one hundred plates are jellyfish, sea anemones, and tiny ocean creatures called radiolarians, many drawn with an almost ornamental symmetry. ______ these plates reached an audience well beyond biology: architects and designers of the Art Nouveau movement drew on their spiraling, symmetrical shapes in their own work.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Specifically,",
+        "Additionally,",
+        "That is,",
+        "Conversely,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text first describes what Haeckel’s book contains: among its “one hundred plates” are “jellyfish, sea anemones, and tiny ocean creatures called radiolarians.” The next sentence adds a separate point about the same plates: they “reached an audience well beyond biology,” as Art Nouveau architects and designers “drew on their spiraling, symmetrical shapes in their own work.” “Additionally” fits, since it introduces a further fact about the plates.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The sentence does not single out one plate or narrow the description of the plates; it moves on to their influence on art and design."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The sentence is not a rewording of “an almost ornamental symmetry”; it adds new information about who used the plates."
+        },
+        "D": {
+          "recipe": "false opposition",
+          "why_wrong": "Designers borrowing the plates’ forms is not the reverse of anything described before it; it follows from, and adds to, the plates’ symmetry."
+        }
+      },
+      "models": [
+        "8fbf206d",
+        "7ce14583",
+        "3.20",
+        "1872cd6d"
+      ],
+      "word_count": 68,
+      "sources": [],
+      "notes": "Same referent, new member (spec/rw/band7/transitions.md section 3, move 4) on the 8fbf206d shape: B points back with 'these plates' and adds a new feature (their influence), so Specifically and That is tempt. Key Additionally; one adversative decoy (Conversely). No causal decoy, since 'As a result' could be read as precision causing influence. Subject: arts and science (Haeckel's Kunstformen der Natur and Art Nouveau), stated only at the level of the widely documented influence; no named building or designer. Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "band7_moves": [
+        "key outside the core 13",
+        "same referent, new member",
+        "two wrong-grain decoys plus one adversative",
+        "no obvious decoys"
+      ],
+      "band7": {
+        "verdict": "band 7",
+        "why": "Same referent, new member on the 8fbf206d shape: \"these plates\" points back to A, so Specifically and That is pull; Conversely is the adversative. The added point (influence beyond biology) is a separate feature, not a narrowing, so Additionally is the one defensible key."
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "narrowed \"Its one hundred plates show jellyfish, sea anemones, and tiny ocean creatures, each drawn ...\" to \"Among its one hundred plates are ... radiolarians, many drawn ...\" (the plates also show fishes, ammonites, orchids and other subjects; Wikipedia, Kunstformen der Natur)",
+          "\"borrowed ... for their own work\" softened to \"drew on ... in their own work\" (the page says Art Nouveau artists were influenced by the images)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.C1_two_subject.medium.w6b4_06",
+      "template": "C1_two_subject",
+      "subtype": "Contrast: two subjects, opposite values (interrupter)",
+      "tier": "medium",
+      "passage": "In the post mills of medieval Europe, the sails rotate in a vertical plane around a horizontal axle, and the entire wooden structure can be swiveled to face the prevailing wind. The centuries-old windmills of Nashtifan, Iran, ______ rotate around vertical axles: their wooden blades revolve horizontally behind towering clay walls that channel the wind toward them.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "for instance,",
+        "similarly,",
+        "therefore,",
+        "by contrast,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence says that in European post mills the sails rotate “around a horizontal axle.” The second sentence describes windmills that work the opposite way: the windmills of Nashtifan “rotate around vertical axles,” with blades that “revolve horizontally.” “By contrast” fits, since it marks the difference between the two kinds of windmill.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The Nashtifan windmills are not an example of mills that rotate around a horizontal axle; they rotate around vertical ones."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "The Nashtifan windmills do not work like the post mills; their axles and blades are oriented the other way."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "How European post mills are built does not cause the windmills in Iran to have vertical axles."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.4",
+        "1.34",
+        "2.18"
+      ],
+      "word_count": 56,
+      "sources": [],
+      "notes": "Two subjects with opposite values, blank as an interrupter after the second subject (2.6 position), lowercase options. Subject: history and technology (vertical-axis windmills of Nashtifan, Iran, against European post mills); details kept general (wooden blades, clay walls). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "confirmed: Wikipedia, Windmill: post mill whole body turned; Persian horizontal (vertical-axis) windmills in Khorasan"
+      }
+    },
+    {
+      "id": "transitions.A1_addition.medium.w6b4_07",
+      "template": "A1_addition",
+      "subtype": "Addition: a second harm of the same subject",
+      "tier": "medium",
+      "passage": "Introduced to Europe from East Asia in the 1800s as an ornamental garden plant, Japanese knotweed now ranks among the continent’s most problematic invasive species. Its dense thickets, which can reach three meters in height, shade out native vegetation along riverbanks and roadsides. ______ its stems die back each winter, leaving the denuded riverbanks beneath them vulnerable to erosion.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Moreover,",
+        "On the contrary,",
+        "In other words,",
+        "Regardless,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says Japanese knotweed “ranks among the continent’s most problematic invasive species” and names one harm: its thickets “shade out native vegetation along riverbanks and roadsides.” The last sentence names a second, separate harm: its stems “die back each winter, leaving the denuded riverbanks beneath them vulnerable to erosion.” “Moreover” fits, since it adds another point that supports the claim.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "The winter dieback does not deny or reverse the earlier point about shading out native vegetation; it is another problem the plant causes."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "Exposing riverbanks to erosion is a new harm, not a rewording of shading out native vegetation."
+        },
+        "D": {
+          "recipe": "dismissive concession",
+          "why_wrong": "Nothing in the last sentence holds true in spite of the earlier point, as “regardless” would suggest; both sentences describe harms."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.11",
+        "1.7"
+      ],
+      "word_count": 59,
+      "sources": [],
+      "notes": "Two harms of one subject on the 2.10 shape (wishcycling: contamination, then machinery damage), keyed Moreover. No similarity decoy (addition and similarity exclude each other); no Thus, since a reader could link shaded-out natives to the bare banks. Subject: natural science (Japanese knotweed in Europe); the damage-to-buildings claim, which recent studies call overstated, is left out. Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "\"can exceed three meters\" softened to \"can reach three meters\""
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.A1_addition.medium.w6b4_08",
+      "template": "A1_addition",
+      "subtype": "Similarity: a parallel case from the same set",
+      "tier": "medium",
+      "passage": "Many of Hans Christian Andersen’s fairy tales grant elaborate inner lives to objects and plants ordinarily incapable of thought or feeling. In “The Steadfast Tin Soldier” (1838), a one-legged toy soldier silently adores a paper ballerina throughout a series of perilous adventures. ______ in “The Fir Tree” (1844), a young evergreen grows dissatisfied with the forest, yearning for a more glamorous existence.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Nevertheless,",
+        "In other words,",
+        "Likewise,",
+        "Consequently,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence says that many of Andersen’s tales “grant elaborate inner lives to objects and plants ordinarily incapable of thought or feeling.” The second sentence gives one such tale, in which “a one-legged toy soldier silently adores a paper ballerina.” The last sentence describes a second tale of the same kind, in which “a young evergreen grows dissatisfied with the forest.” “Likewise” fits, since it introduces a case similar to the one before it.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "“The Fir Tree” does not go against “The Steadfast Tin Soldier”; both give feelings to things that are ordinarily incapable of them."
+        },
+        "B": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The sentence about “The Fir Tree” is not a rewording of the sentence about the tin soldier; it describes a different story."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "The plot of “The Steadfast Tin Soldier” does not cause the fir tree in a different story to yearn for a more glamorous existence."
+        }
+      },
+      "models": [
+        "2.7"
+      ],
+      "word_count": 61,
+      "sources": [],
+      "notes": "Similarity key (likewise) on the 2.7 shape: a collection-level claim, one story, then a second story of the same kind. No addition decoy (addition and similarity exclude each other) and no For example (the bank rejects it here, but a reader could tie the second story to the opening claim). Subject: literature (two Andersen tales, dates of first publication 1838 and 1844). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "confirmed: Andersen Centre register: The Steadfast Tin Soldier first published 2 October 1838; The Fir Tree 21 December 1844"
+      }
+    },
+    {
+      "id": "transitions.S1_spec_restate.medium.w6b4_09",
+      "template": "S1_spec_restate",
+      "subtype": "Restatement: a technical term glossed after a dash",
+      "tier": "medium",
+      "passage": "To position a circular dome above a square room, Byzantine architects frequently relied on pendentives—______ curved triangular sections of masonry that rise from the room’s four corners and converge to form a ring on which the dome can rest. Ottoman builders later adopted the technique, and many of their mosques feature multiple domes supported by pendentives.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "for example,",
+        "that is,",
+        "similarly,",
+        "nevertheless,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Right before the blank, the text uses the technical term “pendentives.” What follows the blank explains what that term means: “curved triangular sections of masonry that rise from the room’s four corners and converge to form a ring on which the dome can rest.” “That is” fits, since it introduces a definition of the word just used.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The words after the blank do not name one instance of a pendentive; they describe what all pendentives are."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "The words after the blank do not describe something similar to pendentives; they describe pendentives themselves."
+        },
+        "D": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The definition does not hold true despite anything said before it; it simply explains the term."
+        }
+      },
+      "models": [
+        "2.15",
+        "3.1",
+        "3.5"
+      ],
+      "word_count": 56,
+      "sources": [],
+      "notes": "Restatement after an em dash, the 2.15 position (that is glossing a technical term), lowercase options. For example against that is occurs in 2.15. Subject: arts and architecture (pendentives in Byzantine and Ottoman domes); Hagia Sophia, already in two live items, is not named. Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.C2_belief_finding.medium.w6b4_10",
+      "template": "C2_belief_finding",
+      "subtype": "Contrast: long-held view, then a finding that breaks it",
+      "tier": "medium",
+      "passage": "The muscle soreness that develops a day or two after strenuous exercise was long attributed to lactic acid, a metabolic by-product presumed to accumulate in fatigued muscles. Studies, ______ have shown that lactic acid is cleared from the muscles within an hour or so after exercise ends, long before the soreness begins; the discomfort is now attributed primarily to microscopic damage to muscle fibers.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "as a result,",
+        "in other words,",
+        "similarly,",
+        "however,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence gives a long-held view: soreness after exercise “was long attributed to lactic acid.” The second sentence reports findings that go against it: lactic acid “is cleared from the muscles within an hour or so after exercise ends, long before the soreness begins.” “However” fits, since it marks the contrast between the old belief and the newer findings.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "The belief that lactic acid causes soreness did not produce the findings that it is cleared within an hour; the findings contradict the belief."
+        },
+        "B": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The findings are not a rewording of the old explanation; they show that lactic acid is gone before the soreness begins."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "The findings are not like the old view that lactic acid causes the soreness; they point to a different cause, microscopic damage to muscle fibers."
+        }
+      },
+      "models": [
+        "2.1",
+        "1.1",
+        "2.16"
+      ],
+      "word_count": 64,
+      "sources": [],
+      "notes": "Belief then finding with the blank as an interrupter after the subject of the finding sentence (2.16 and 2.1 positions), lowercase options. Subject (review replacement): health and physiology, delayed muscle soreness not caused by lactic acid. Replaced in review: the original subject (birds long assumed to have a poor sense of smell, petrels and dimethyl sulfide) repeats the belief of a live item, inferences.S1.hard.w5b1_10 (\"birds were long assumed to lack a sense of smell\"), and the hummingbird-smell TSP item; in a belief-finding item the belief is the hinge. Transitions: no web check (WAVE.md, 2026-10-16); textbook exercise physiology kept general (lactate returns to resting levels within about an hour; soreness peaks a day or more later and is linked to muscle-fiber microdamage); no study or researcher named.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "replaced subject: bird olfaction (petrels and dimethyl sulfide) repeated the belief \"birds were long assumed to lack a sense of smell\" of live inferences.S1.hard.w5b1_10; new subject delayed muscle soreness and lactic acid (grepped satbank/rw, cb_api, waves, rounds, claims; claimed). Key, options and letter kept"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.E1_consequence.medium.w6b4_11",
+      "template": "E1_consequence",
+      "subtype": "Cause/effect: condition, then its consequence",
+      "tier": "medium",
+      "passage": "Cheetahs are so genetically uniform that biologists believe the species passed through a severe population bottleneck, perhaps about 10,000 years ago, when its population shrank drastically. ______ the immune systems of unrelated cheetahs may fail to recognize one another’s tissue as foreign: in a 1980s experiment, skin grafted from one unrelated cheetah onto another was not rejected.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Hence,",
+        "Nevertheless,",
+        "Previously,",
+        "Likewise,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence says that cheetahs are “so genetically uniform” that the species likely passed through a severe bottleneck. The second sentence gives a consequence of that likeness: “the immune systems of unrelated cheetahs may fail to recognize one another’s tissue as foreign.” “Hence” fits, since it introduces a result of what came before.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The immune systems’ failure to tell cheetahs apart does not happen despite their genetic uniformity; it happens because of it."
+        },
+        "C": {
+          "recipe": "wrong time",
+          "why_wrong": "The skin-graft experiment of the 1980s did not come before the bottleneck of perhaps about 10,000 years ago, and the sentence is not about an earlier time."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The sentence does not describe a similar case in another species or group; it describes an effect of the cheetahs’ own genetic uniformity."
+        }
+      },
+      "models": [
+        "2.14",
+        "2.9"
+      ],
+      "word_count": 57,
+      "sources": [],
+      "notes": "Consequence keyed Hence (2.14 key). No For instance or Moreover, since the graft result could be read as evidence or an instance of genetic likeness. Subject: natural science (cheetah genetic uniformity and the 1980s reciprocal skin-graft study); no researcher named. Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "narrowed the bottleneck: \"roughly 10,000 years ago, when perhaps only a few individuals survived\" to \"perhaps about 10,000 years ago, when its numbers fell very low\" (the date and size are estimates)",
+          "graft sentence now says \"unrelated\" cheetah, matching the study (PubMed 2983425, O'Brien et al. 1985 Science: 14 reciprocal skin grafts between unrelated cheetahs were accepted)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.medium.w6b4_12",
+      "template": "T1_sequence_time",
+      "subtype": "Time: the end of a long effort",
+      "tier": "medium",
+      "passage": "In 1978, Italian conservator Pinin Brambilla Barcilon began restoring Leonardo da Vinci’s Last Supper, a deteriorating mural whose original brushwork had been nearly obscured by grime and centuries of clumsy overpainting. Working on tiny sections at a time, she and her team painstakingly removed the later layers. ______ in 1999, the restored mural was reopened to the public.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In other words,",
+        "However,",
+        "Finally,",
+        "Likewise,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text describes a slow restoration that began in 1978, with the team “Working on tiny sections at a time.” The last sentence gives the end of that long effort: “in 1999, the restored mural was reopened to the public.” “Finally” fits, since it marks the completion of the work after more than two decades.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The reopening in 1999 is not a rewording of the restoration work; it is the event that ended it."
+        },
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "The reopening does not contrast with the restoration; it is the restoration’s outcome."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "Reopening the mural is not similar to removing the later layers of paint; it is what came after."
+        }
+      },
+      "models": [
+        "2.13",
+        "1.29"
+      ],
+      "word_count": 57,
+      "sources": [],
+      "notes": "End of a long effort (2.13, 1.29: Finally), with dates bracketing two decades of work. No causal decoy (As a result could be read as the work leading to the reopening). Subject: arts (the 1978 to 1999 restoration of Leonardo's Last Supper led by Pinin Brambilla Barcilon). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.E2_motive_action.medium.w6b4_13",
+      "template": "E2_motive_action",
+      "subtype": "Cause/effect: a need, then the action it motivates",
+      "tier": "medium",
+      "passage": "Longyearbyen, a town founded by a coal-mining company in 1906, sits on Norway’s Arctic archipelago of Svalbard. Its ground remains permanently frozen just beneath the surface, so bodies interred in the settlement’s small cemetery barely decompose, even after many decades. ______ the town stopped permitting conventional burials around 1950; residents who die there are now generally transported to the Norwegian mainland for burial.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For instance,",
+        "Accordingly,",
+        "However,",
+        "Likewise,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains a problem: in Longyearbyen’s frozen ground, “bodies interred in the settlement’s small cemetery barely decompose, even after many decades.” The second sentence describes the action taken in response: “the town stopped burying its dead around 1950.” “Accordingly” fits, since it introduces an action that follows from the situation just described.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The town stopping burials is not an example of bodies failing to decompose; it is the town’s response to that problem."
+        },
+        "C": {
+          "recipe": "false opposition",
+          "why_wrong": "Stopping burials does not contrast with the problem of frozen ground; it is what the problem led the town to do."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The sentence does not describe a similar case somewhere else; it describes what Longyearbyen itself did."
+        }
+      },
+      "models": [
+        "2.17",
+        "1.9",
+        "1.16"
+      ],
+      "word_count": 63,
+      "sources": [],
+      "notes": "Need then the action it motivates, keyed Accordingly (2.17 key). Subject: social science and geography (Longyearbyen, Svalbard, where burials stopped around 1950 because permafrost preserves bodies); worded as 'generally buried on the mainland', not as a law forbidding death. Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "\"stopped burying its dead\" narrowed to \"stopped permitting conventional burials\" (ashes can still be buried with permission; Wikipedia, Longyearbyen: burial ground in use until 1950, bodies sent to the mainland since)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.U1_culmination_alt.medium.w6b4_14",
+      "template": "U1_culmination_alt",
+      "subtype": "Place: the place just named",
+      "tier": "medium",
+      "passage": "When US military aircraft are retired, many are flown to an enormous storage facility at Davis-Monthan Air Force Base in Tucson, Arizona. ______ the desert’s low humidity slows corrosion, and maintenance crews seal each plane against dust and intense sunlight so that it can be preserved for years, returned to service, or dismantled for replacement parts.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Specifically,",
+        "Similarly,",
+        "However,",
+        "There,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence names a place: “an enormous storage facility at Davis-Monthan Air Force Base in Tucson, Arizona.” The second sentence describes what happens to the planes at that place: “the desert’s low humidity slows corrosion, and maintenance crews seal each plane against dust and intense sunlight.” “There” fits, since it points back to the storage facility just named.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The second sentence does not narrow or make more precise the claim that retired aircraft are flown to Davis-Monthan; it describes what is done to them once they arrive."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "The second sentence does not describe a similar situation somewhere else; it describes the same storage facility."
+        },
+        "C": {
+          "recipe": "false opposition",
+          "why_wrong": "Preserving the planes in dry air does not contrast with sending them to the facility; it is the reason the facility is useful."
+        }
+      },
+      "models": [
+        "2.8"
+      ],
+      "word_count": 55,
+      "sources": [],
+      "notes": "Place key There on the 2.8 shape (readings sent to the BIPM in France; There, ...). Distractors changed from the model's (In particular, For example, Conversely). Subject: technology (the aircraft storage yard at Davis-Monthan Air Force Base, Tucson); no figures given. Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w6b4_15",
+      "template": "T1_sequence_time",
+      "subtype": "Sequence: the next step of a process",
+      "tier": "easy",
+      "passage": "Mochi, a chewy Japanese rice cake, is traditionally prepared by first soaking glutinous rice in water overnight and then steaming it until tender. ______ the steaming rice is transferred to a large wooden mortar and pounded with a heavy mallet until it becomes a smooth, elastic dough. Finally, the dough is divided and shaped into small rounds.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Next,",
+        "In contrast,",
+        "For instance,",
+        "Similarly,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text lists the stages of making mochi in order. The rice is “first” soaked and then steamed; after the blank, the rice is “pounded with a heavy mallet”; and “Finally,” the dough is shaped. “Next” fits, since it introduces the step that comes after the first one and before the last.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "Pounding the rice does not contrast with steaming it; it is the following step of the same process."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Pounding the rice is not an example of soaking or steaming it; it is a separate, later step."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "Pounding the rice is not similar to steaming it; it is a different step that comes after."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.22",
+        "1.35"
+      ],
+      "word_count": 56,
+      "sources": [],
+      "notes": "Procedure with First and Finally around the blank (1.8, 1.22). Subject: culture and food (making mochi by pounding steamed glutinous rice in a wooden mortar). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w6b4_16",
+      "template": "T1_sequence_time",
+      "subtype": "Time: a later dated event",
+      "tier": "easy",
+      "passage": "In 1938, art collector Louis Caldor noticed several paintings of farm life displayed in a drugstore window in Hoosick Falls, New York. Their creator was Anna Mary Robertson Moses, a farmer in her late seventies with no formal artistic training. ______ in 1940, Moses had her first solo exhibition in New York City, and she soon became widely celebrated as Grandma Moses.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "However,",
+        "In other words,",
+        "Later,",
+        "For example,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text gives two dated events in order. “In 1938,” a collector noticed Moses’s paintings in a drugstore window; “in 1940,” Moses had her first solo exhibition. “Later” fits, since the second event happened after the first.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "The 1940 exhibition does not contrast with the collector noticing her paintings; it followed from her work being noticed."
+        },
+        "B": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The exhibition in 1940 is a new event, not a rewording of what happened in 1938."
+        },
+        "D": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The exhibition is not an example of anything described before it; it is a later event in Moses’s career."
+        }
+      },
+      "models": [
+        "1.18",
+        "1.12",
+        "1.31"
+      ],
+      "word_count": 61,
+      "sources": [],
+      "notes": "Dated events in order (1.18: 1891 then 1896, Later). Subject: arts (Grandma Moses: paintings in a Hoosick Falls drugstore window in 1938, first solo show in New York in 1940). She was self-taught. Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "Real facts (Louis Caldor 1938, Hoosick Falls drugstore window, 1940 first solo show in New York) known well; no change."
+      }
+    },
+    {
+      "id": "transitions.X1_example.easy.w6b4_17",
+      "template": "X1_example",
+      "subtype": "Example: general claim, then one instance",
+      "tier": "easy",
+      "passage": "Some of the world’s oldest covered markets are still bustling with shoppers today. ______ Istanbul’s Grand Bazaar, whose construction began in the 1450s, still contains roughly 4,000 shops arranged along more than sixty covered streets, where merchants sell carpets, jewelry, leather goods, and ceramics.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Nevertheless,",
+        "For example,",
+        "In conclusion,",
+        "Previously,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence makes a general claim: “Some of the world’s oldest covered markets are still bustling with shoppers today.” The next sentence names one such market, “Istanbul’s Grand Bazaar, whose construction began in the 1450s,” and describes its many shops. “For example” fits, since it introduces a specific instance of the general claim.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The Grand Bazaar’s thousands of shops do not exist in spite of old markets still being busy; the bazaar is one of those markets."
+        },
+        "C": {
+          "recipe": "premature summary",
+          "why_wrong": "The sentence does not sum up earlier points; it gives a particular case of the claim just made."
+        },
+        "D": {
+          "recipe": "wrong time",
+          "why_wrong": "The sentence describes the bazaar as it is now (it “still contains” its shops), not an earlier time."
+        }
+      },
+      "models": [
+        "1.20",
+        "1.25",
+        "1.2"
+      ],
+      "word_count": 43,
+      "sources": [],
+      "notes": "General claim then one named instance (1.25 Singletary 'often collaborates', For example). Subject: history and culture (Istanbul's Grand Bazaar, begun in the 1450s; about 4,000 shops and some sixty streets, the usual round figures). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "confirmed: Wikipedia, Grand Bazaar: construction began winter 1455/56, 61 covered streets, over 4,000 shops"
+      }
+    },
+    {
+      "id": "transitions.X1_example.easy.w6b4_18",
+      "template": "X1_example",
+      "subtype": "Example: general claim, then one instance",
+      "tier": "easy",
+      "passage": "Dutch still-life painters of the 1600s frequently filled their compositions with reminders that life is brief. ______ beside a goblet of wine or a bowl of ripe fruit, a painter might include a skull, an hourglass, or a candle that has just been extinguished. Such paintings are called vanitas, after a Latin word meaning “emptiness.”",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "However,",
+        "As a result,",
+        "Similarly,",
+        "For instance,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence says that Dutch still-life painters “frequently filled their compositions with reminders that life is brief.” The next sentence names some of those reminders: “a skull, an hourglass, or a candle that has just been extinguished.” “For instance” fits, since it introduces examples of the reminders the first sentence mentions.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "The skull and hourglass do not contrast with the reminders that life is brief; they are such reminders."
+        },
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "Painters including reminders of death is not a result of the reminders; the second sentence simply shows what they were."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "The second sentence does not describe a similar practice by other painters; it gives examples of the same painters’ reminders."
+        }
+      },
+      "models": [
+        "1.26",
+        "1.37",
+        "1.4"
+      ],
+      "word_count": 54,
+      "sources": [],
+      "notes": "General claim then concrete instances, keyed For instance (1.26), with a follow-up sentence as in 1.4. Subject: arts (Dutch vanitas still lifes of the 1600s). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.E1_consequence.easy.w6b4_19",
+      "template": "E1_consequence",
+      "subtype": "Cause/effect: a change, then its result",
+      "tier": "easy",
+      "passage": "Completed in 1936, the Hoover Dam blocked the Colorado River where it flows through Black Canyon on the border between Nevada and Arizona. ______ the river’s water accumulated behind the enormous concrete structure, gradually forming Lake Mead, which remains one of the largest reservoirs in the United States.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "As a result,",
+        "Regardless,",
+        "For instance,",
+        "Earlier,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence says the Hoover Dam “blocked the Colorado River.” The next sentence gives the effect of that blockage: “the river’s water accumulated behind the enormous concrete structure, gradually forming Lake Mead.” “As a result” fits, since the lake formed because of the dam.",
+      "distractors": {
+        "B": {
+          "recipe": "dismissive concession",
+          "why_wrong": "The lake did not form regardless of the dam; it formed because the dam blocked the river."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The forming of Lake Mead is not an example of the dam blocking the river; it is the outcome of it."
+        },
+        "D": {
+          "recipe": "wrong time",
+          "why_wrong": "The water accumulated after the dam was built, not before."
+        }
+      },
+      "models": [
+        "1.36",
+        "1.5",
+        "1.3"
+      ],
+      "word_count": 47,
+      "sources": [],
+      "notes": "Change then its consequence (1.36, 1.5). Subject: history and engineering (Hoover Dam, completed 1936, and Lake Mead). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.C1_two_subject.easy.w6b4_20",
+      "template": "C1_two_subject",
+      "subtype": "Contrast: two subjects, opposite values (interrupter)",
+      "tier": "easy",
+      "passage": "Dolphins, porpoises, and other toothed whales, which must regularly surface to breathe air, breathe through a single blowhole located on top of the head. Baleen whales, ______ possess two blowholes positioned side by side, much like a pair of human nostrils.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "for instance,",
+        "likewise,",
+        "in contrast,",
+        "therefore,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence says that toothed whales breathe through “a single blowhole.” The last sentence says that baleen whales “possess two blowholes positioned side by side.” “In contrast” fits, since it marks the difference between the two groups of whales.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Baleen whales are not an example of animals with a single blowhole; they have two."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "Baleen whales are not like toothed whales in this respect; they have two blowholes instead of one."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "Toothed whales having one blowhole does not cause baleen whales to have two."
+        }
+      },
+      "models": [
+        "1.34",
+        "1.17",
+        "1.14"
+      ],
+      "word_count": 40,
+      "sources": [],
+      "notes": "Two subjects with opposite values, blank as an interrupter after the second subject (1.34 position), lowercase options; option set changed from 1.34's. Subject: natural science (one blowhole in toothed whales, two in baleen whales). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.C3_limiting_fact.easy.w6b4_21",
+      "template": "C3_limiting_fact",
+      "subtype": "Contrast: positive claim, then a limiting fact",
+      "tier": "easy",
+      "passage": "Most kitchen knives are made of steel, but some professional cooks prefer blades made of zirconia, an extremely hard ceramic material. Ceramic blades remain sharp considerably longer than steel ones, and they never rust. ______ ceramic blades are brittle, so a knife dropped on a tile floor can chip or even snap in two.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For this reason,",
+        "However,",
+        "In other words,",
+        "Firstly,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence praises ceramic blades: they “remain sharp considerably longer than steel ones, and they never rust.” The last sentence gives a drawback of the same blades: they “are brittle,” so a dropped knife “can chip or even snap in two.” “However” fits, since it introduces a fact that limits the earlier praise.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "Remaining sharp and never rusting do not cause ceramic blades to be brittle; brittleness is a separate weakness."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "Being brittle is not a rewording of remaining sharp and never rusting; it is a new and opposite point."
+        },
+        "D": {
+          "recipe": "phantom sequence",
+          "why_wrong": "Nothing is being listed in order, so a word that marks a first item does not fit."
+        }
+      },
+      "models": [
+        "1.33",
+        "1.10",
+        "1.23"
+      ],
+      "word_count": 53,
+      "sources": [],
+      "notes": "Positive claim then a limiting fact about the same subject (1.33 Gold Vine jumpsuit: flexible, but heavy rhinestones). Subject: technology and materials (zirconia ceramic knives). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.E2_motive_action.easy.w6b4_22",
+      "template": "E2_motive_action",
+      "subtype": "Cause/effect: a need, then the action it motivates",
+      "tier": "easy",
+      "passage": "Much of the paper manufactured from wood pulp after the mid-1800s contains acids that gradually turn its pages yellow and brittle. Ordinary cardboard boxes and folders can also transfer acids to the documents stored inside them, accelerating the damage. ______ archivists typically preserve old letters and photographs in specially made acid-free boxes.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In contrast,",
+        "For example,",
+        "Similarly,",
+        "For this reason,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that acids can turn paper “yellow and brittle” and that ordinary boxes “can also transfer acids to the documents stored inside them.” The last sentence describes what archivists do because of that danger: they “typically preserve old letters and photographs in specially made acid-free boxes.” “For this reason” fits, since it introduces an action taken in response to the problem.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "Using acid-free boxes does not contrast with the danger of acids; it is a way of guarding against it."
+        },
+        "B": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Using acid-free boxes is not an example of boxes transferring acids to documents; it is the opposite practice."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "Archivists using acid-free boxes is not similar to ordinary boxes transferring acids to documents; it is a response to that problem."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.13",
+        "1.16"
+      ],
+      "word_count": 51,
+      "sources": [],
+      "notes": "Need then action, keyed For this reason (1.9, 1.13, 1.16). Subject: history and library science (acidic wood-pulp paper and acid-free storage). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.A1_addition.easy.w6b4_23",
+      "template": "A1_addition",
+      "subtype": "Addition: a second act of the same person",
+      "tier": "easy",
+      "passage": "Ethiopian poet and playwright Tsegaye Gabre-Medhin (1936–2006), often described as his country’s poet laureate, wrote plays in both Amharic and English and for years helped run the national theater in Addis Ababa. Several of his best-known plays, such as Tewodros, dramatize episodes from Ethiopian history. ______ he translated several of William Shakespeare’s plays, including Hamlet and Othello, into Amharic.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In addition,",
+        "On the contrary,",
+        "For instance,",
+        "Today,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text first describes Tsegaye Gabre-Medhin’s own plays: he “wrote plays in both Amharic and English,” and several of them “dramatize episodes from Ethiopian history.” The next sentence adds a different kind of work: he “translated several of William Shakespeare’s plays, including Hamlet and Othello, into Amharic.” “In addition” fits, since it introduces another of his accomplishments.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "Translating Shakespeare does not contradict his writing his own plays; it is another contribution to Ethiopian theater."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Translating Shakespeare’s plays is not an instance of writing plays about Ethiopian history; it is a separate kind of work."
+        },
+        "D": {
+          "recipe": "wrong time",
+          "why_wrong": "The translations are not something happening today; like the rest of the text, they describe his career before his death in 2006."
+        }
+      },
+      "models": [
+        "1.7",
+        "1.30"
+      ],
+      "word_count": 59,
+      "sources": [],
+      "notes": "Two acts of one person (1.7 Naff: interviews, In addition, photographs). Subject: literature (Tsegaye Gabre-Medhin, Ethiopian playwright, Amharic translations of Shakespeare such as Hamlet and Othello). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "narrowed unverified details: \"wrote dozens of plays, most of them in Amharic, Ethiopia's official language\" to \"wrote plays in both Amharic and English\" (Amharic is no longer the sole federal working language; Wikipedia: works in Amharic and English); \"Many of his plays dramatize episodes from Ethiopian history\" to \"Several of his best-known plays, such as Tewodros, ...\" (Wikipedia: Tewodros, Petros at the Hour); Shakespeare translations including Hamlet and Othello confirmed on the same page",
+          "added \"for years helped run the national theater in Addis Ababa\" to reach the models' median length (Wikipedia: on returning to Ethiopia he devoted himself to managing and developing the Ethiopian National Theater)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.M1_emphasis.easy.w6b4_24",
+      "template": "M1_emphasis",
+      "subtype": "Emphasis: a stronger fact in the same direction",
+      "tier": "easy",
+      "passage": "Saunas are central to everyday life in Finland, where families have relaxed in small, steamy wooden rooms for centuries. Many Finns take a sauna at least once a week, frequently in their own apartments or houses. ______ the country has approximately three million saunas for a population of about five and a half million people.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Regardless,",
+        "Previously,",
+        "In fact,",
+        "Instead,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says saunas are “central to everyday life in Finland” and that many Finns use one “at least once a week.” The last sentence gives a striking fact that strengthens this point: Finland has “approximately three million saunas for a population of about five and a half million people.” “In fact” fits, since it introduces a stronger piece of support for what came before.",
+      "distractors": {
+        "A": {
+          "recipe": "dismissive concession",
+          "why_wrong": "The number of saunas does not hold true regardless of saunas being central to Finnish life; it shows how central they are."
+        },
+        "B": {
+          "recipe": "wrong time",
+          "why_wrong": "The number of saunas describes Finland now, not an earlier time."
+        },
+        "D": {
+          "recipe": "false opposition",
+          "why_wrong": "The sentence does not give an alternative to anything mentioned before; it supports the earlier point."
+        }
+      },
+      "models": [
+        "1.6"
+      ],
+      "word_count": 54,
+      "sources": [],
+      "notes": "Claim then a stronger same-direction fact (1.6 Tyrian purple, In fact); option set changed from 1.6's. Subject: culture and social science (Finnish saunas, about three million for about 5.5 million people). Transitions: no web check (WAVE.md, 2026-10-16); real subject described from general knowledge, kept to facts I am sure of; no made-up finding attributed to a real person or organisation.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

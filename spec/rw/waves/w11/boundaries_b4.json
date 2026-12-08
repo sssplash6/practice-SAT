@@ -1,0 +1,1156 @@
+{
+  "skill": "Boundaries",
+  "slug": "boundaries",
+  "part": "w11b4",
+  "domain": "Standard English Conventions",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_period",
+        "name": "Period between independent clauses (second often opens with an introductory phrase)"
+      },
+      {
+        "code": "S1_adverb",
+        "name": "Conjunctive adverb: semicolon or period on the correct side, comma on the other"
+      },
+      {
+        "code": "S2_colon",
+        "name": "Colon after a complete clause before an explanation or specified item"
+      },
+      {
+        "code": "S4_restrictive",
+        "name": "No punctuation with a restrictive clause or restrictive appositive"
+      },
+      {
+        "code": "S3_dash_pair",
+        "name": "Dash pair around a supplementary element"
+      },
+      {
+        "code": "S1_colon_clauses",
+        "name": "Colon between independent clauses (second explains first)"
+      },
+      {
+        "code": "S4_subj_verb",
+        "name": "No punctuation between subject and verb"
+      },
+      {
+        "code": "S1_comma_conj",
+        "name": "Comma plus coordinating conjunction between independent clauses"
+      },
+      {
+        "code": "S2_trailing",
+        "name": "Comma before a trailing nonrestrictive modifier"
+      },
+      {
+        "code": "S2_intro_comma",
+        "name": "Comma after an introductory element"
+      },
+      {
+        "code": "S5_series",
+        "name": "Items in a series (commas; semicolons when items contain commas)"
+      },
+      {
+        "code": "S4_object",
+        "name": "No punctuation between a verb or preposition and its object"
+      },
+      {
+        "code": "S6_question",
+        "name": "Question versus statement (word order and end mark)"
+      },
+      {
+        "code": "S1_semicolon",
+        "name": "Semicolon between independent clauses"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "boundaries.S1_period.hard.w11b4_01",
+      "template": "S1_period",
+      "subtype": "Joining two independent clauses: period before a past-participle opener",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "From 1402 to 1407, Italian composer Matteo da Perugia served as magister cappellae, or chapel master, of Milan Cathedral, where his duties included teaching three boys chosen by the cathedral’s deputies. Musicologist Willi Apel asserted that Matteo was the leading composer of his ______ by Heinrich Besseler, that assertion remains contested, as does Matteo’s historical position.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "generation, challenged",
+        "generation and challenged",
+        "generation challenged",
+        "generation. Challenged"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "“Musicologist Willi Apel asserted that Matteo was the leading composer of his generation” is a complete sentence. The next sentence opens with the participial phrase “Challenged by Heinrich Besseler,” which describes its subject, “that assertion,” and then gives the main verb “remains.” A period correctly separates the two sentences.",
+      "distractors": {
+        "A": {
+          "recipe": "comma splice",
+          "why_wrong": "With a comma, “challenged by Heinrich Besseler” seems to describe “his generation,” and the main clause “that assertion remains contested” is then joined to the first sentence with only a comma, a comma splice."
+        },
+        "B": {
+          "recipe": "added word creates the error",
+          "why_wrong": "“And challenged by Heinrich Besseler” still leaves the main clause “that assertion remains contested” attached to the first sentence by only a comma, a comma splice."
+        },
+        "C": {
+          "recipe": "misplaced boundary (opener glued to clause 1)",
+          "why_wrong": "With no mark, “generation challenged by Heinrich Besseler” keeps the phrase inside the first sentence, and the main clause “that assertion remains contested” follows with only a comma, a comma splice."
+        }
+      },
+      "models": [
+        "aab74a3b",
+        "b15724fc",
+        "a872c60a"
+      ],
+      "word_count": 55,
+      "sources": [],
+      "notes": "Subject: music history (Matteo da Perugia, Italian composer, magister cappellae of Milan Cathedral 1402 to 1407; Willi Apel asserted he was the principal composer of his generation, a claim challenged by Heinrich Besseler; Matteo's historical position remains an open question). Facts from a fetched page: https://en.wikipedia.org/wiki/Matteo_da_Perugia (presumed origin in Perugia left out; Apel and Besseler not given nationalities). Opener of 4 words, past participle that could hang on clause 1's last noun; splice cue “that assertion remains” after the blank. Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Matteo da Perugia, Perugia, contratenor, magister cappellae, Milan Cathedral, Willi Apel, Besseler: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S1_period.hard.w11b4_02",
+      "template": "S1_period",
+      "subtype": "Joining two independent clauses: period before a long past-participle opener with an inner clause",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "When too many users access an online application simultaneously, the underlying computing infrastructure can become overloaded, leaving the application unable to respond and possibly driving users to competing alternatives. Applications with brownout capabilities temporarily disable certain ______ for power-grid brownouts, in which reduced voltage dims incandescent bulbs, the technique sacrifices some features to preserve responsiveness.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "functions. Named",
+        "functions, named",
+        "functions named",
+        "functions, which are named"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "“Applications with brownout capabilities temporarily disable certain functions” is a complete sentence. The next sentence opens with the long participial phrase “Named for power-grid brownouts, in which reduced voltage dims incandescent bulbs,” which describes its subject, “the technique,” and then gives the main verb “sacrifices.” A period correctly separates the two sentences.",
+      "distractors": {
+        "B": {
+          "recipe": "comma splice",
+          "why_wrong": "With a comma, “named for power-grid brownouts ...” seems to describe the functions, and the main clause “the technique sacrifices some features” is then joined to the first sentence with only a comma, a comma splice."
+        },
+        "C": {
+          "recipe": "misplaced boundary (opener glued to clause 1)",
+          "why_wrong": "With no mark, “functions named for power-grid brownouts ...” keeps the phrase inside the first sentence, and the main clause “the technique sacrifices some features” follows with only a comma, a comma splice."
+        },
+        "D": {
+          "recipe": "added word creates the error",
+          "why_wrong": "“Which are named for power-grid brownouts ...” is a relative clause about the functions, so the main clause “the technique sacrifices some features” is still attached by only a comma, a comma splice."
+        }
+      },
+      "models": [
+        "a872c60a",
+        "ba8ebf49",
+        "0fa289a7"
+      ],
+      "word_count": 54,
+      "sources": [],
+      "notes": "Subject: technology (brownout in software engineering: an application under capacity shortage disables certain features to avoid overload; the name comes from power-grid brownouts, in which reduced voltage makes incandescent bulbs dim). Facts from a fetched page: https://en.wikipedia.org/wiki/Brownout_(software_engineering) (elasticity and phased-deprecation uses left out). Opener of 11 words with an inner relative clause; splice cue “the technique sacrifices” 12 words after the blank. Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. brownout, graceful degradation, dimming bulbs, overload: no item on this technique (overload hits are choice overload and information overload). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S1_adverb.hard.w11b4_03",
+      "template": "S1_adverb",
+      "subtype": "Conjunctive adverb closing clause 1, which denies a narrow scope (“isn’t limited to”) implied by sentence 1; clause 2 agrees with sentence 1 and elaborates clause 1 (“also”)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "On Mali’s Bandiagara Escarpment, the Dogon people still use some of the granaries built centuries ago by the Tellem, the escarpment’s earlier inhabitants. The Dogon’s reuse of Tellem structures isn’t limited to ______ Tellem houses high on the cliff also serve as Dogon cemeteries, with the bodies of the dead hoisted up to them by rope.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "granaries; however, former",
+        "granaries, however, former",
+        "granaries, however; former",
+        "granaries however former"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence says the Dogon still use Tellem granaries, which suggests that granaries are the Tellem structures they use. “The Dogon’s reuse of Tellem structures isn’t limited to granaries” corrects that impression, so “however” belongs at the end of this clause, followed by a semicolon. The second clause, “former Tellem houses high on the cliff also serve as Dogon cemeteries,” adds another example of that reuse (note “also”); it agrees with the first clause, so it cannot begin with “however.”",
+      "distractors": {
+        "A": {
+          "recipe": "logic-wrong adverb placement",
+          "why_wrong": "Placing “however” at the start of the second clause would set “former Tellem houses ... also serve as Dogon cemeteries” against “isn’t limited to granaries,” but the second clause supports the first: it names another Tellem structure the Dogon reuse."
+        },
+        "B": {
+          "recipe": "comma splice",
+          "why_wrong": "With commas on both sides of “however,” the independent clauses “The Dogon’s reuse of Tellem structures isn’t limited to granaries” and “former Tellem houses ... also serve as Dogon cemeteries” are joined by only a comma, a comma splice."
+        },
+        "D": {
+          "recipe": "fused sentence",
+          "why_wrong": "With no punctuation, the two independent clauses run together with nothing to join them, a fused sentence."
+        }
+      },
+      "models": [
+        "c06af4d8",
+        "81f43b85",
+        "790fc366"
+      ],
+      "word_count": 55,
+      "sources": [],
+      "notes": "Subject: history and archaeology (Tellem of the Bandiagara Escarpment, Mali; Dogon villages generally at the bottom or top of the escarpment; the Tellem built their houses on the sides of the cliffs; some Tellem buildings, most notably granaries, still used by the Dogon; old Tellem houses high on the cliff serve as Dogon cemeteries). Facts from a fetched page: https://en.wikipedia.org/wiki/Tellem (dates and the rope-hoisting detail left out). However test (WAVE w9 lesson): clause 1 (“The Dogon do still use certain Tellem structures”) contrasts with the previous sentence; clause 2 gives examples and carries “for instance,” so it plainly cannot contrast with clause 1. Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Tellem, Bandiagara, escarpment, cliff dwellings, granaries: no Tellem item; the only Dogon item is the toguna meeting shelter (transitions w5b1_04), a different premise. Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames. LEAD-REQUESTED REWORK (blind safety solver chose A on the previous version, whose clause 2 “granaries remain in use ... former Tellem dwellings ... function as cemeteries” contradicted sentence 1 on its own): now built like c06af4d8, b771d175 and be37d4ae: sentence 1 states the narrow fact (Dogon still use Tellem granaries), clause 1 denies only its scope (“isn’t limited to granaries, however;”), and clause 2 agrees with sentence 1 and adds “also”, so “However, former Tellem houses ... also serve as Dogon cemeteries” does not read as a contrast with sentence 1. Facts from the fetched page (https://en.wikipedia.org/wiki/Tellem): some Tellem buildings, most notably the granaries, are still used by the Dogon; old Tellem houses high on the cliff serve as a cemetery for the Dogon, who hoist the bodies of their dead with ropes; Tellem present 11th to 16th centuries.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "after the lead's blind safety solve chose A, rebuilt on the official however build (c06af4d8, b771d175, be37d4ae): clause 2 no longer contradicts sentence 1 on its own; it agrees with sentence 1 and elaborates clause 1 with “also”, and clause 1 denies only a narrow scope (“isn’t limited to”, “alone”); key letter kept; explanation and option reasons rewritten"
+        ],
+        "status": "fixed",
+        "note": "Safety-solve failure on the earlier versions: clause 2 stated a fact that contrasted with sentence 1 by itself, so “; however,” opening clause 2 read naturally."
+      }
+    },
+    {
+      "id": "boundaries.S1_adverb.hard.w11b4_04",
+      "template": "S1_adverb",
+      "subtype": "Conjunctive adverb closing clause 1, which denies a narrow scope (“consonant letters alone”) implied by sentence 1; clause 2 agrees with sentence 1 and elaborates clause 1 (“also”)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Bassa Vah, an alphabet used to write Liberia’s Bassa language, takes its name from a Bassa word meaning “throwing a sign.” It is read from left to right, and twenty-three of its letters represent consonants. The script doesn’t consist of consonant letters ______ also has seven vowel letters and five diacritical marks that indicate the tone of a vowel.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "alone; however, it",
+        "alone, however; it",
+        "alone, however, it",
+        "alone however, it"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The sentence before the blank describes the script only through its twenty-three consonant letters. “The script doesn’t consist of consonant letters alone” corrects that impression, so “however” belongs at the end of this clause, followed by a semicolon. The second clause, “it also has seven vowel letters and five diacritical marks that indicate the tone of a vowel,” explains what else the script has (note “also”); it agrees with the first clause, so it cannot begin with “however.”",
+      "distractors": {
+        "A": {
+          "recipe": "logic-wrong adverb placement",
+          "why_wrong": "Placing “however” at the start of the second clause would set “it also has seven vowel letters and five diacritical marks” against “The script doesn’t consist of consonant letters alone,” but the second clause supports the first by naming the script’s other symbols."
+        },
+        "C": {
+          "recipe": "comma splice",
+          "why_wrong": "With commas on both sides of “however,” the independent clauses “The script doesn’t consist of consonant letters alone” and “it also has seven vowel letters ...” are joined by only a comma, a comma splice."
+        },
+        "D": {
+          "recipe": "comma splice",
+          "why_wrong": "With no punctuation before “however” and only a comma after it, the independent clauses “The script doesn’t consist of consonant letters alone however” and “it also has seven vowel letters ...” are joined by just a comma, a comma splice."
+        }
+      },
+      "models": [
+        "a9e5b788",
+        "2bb7416a",
+        "c06af4d8"
+      ],
+      "word_count": 58,
+      "sources": [],
+      "notes": "Subject: language and writing systems (Bassa Vah, alphabet for the Bassa language of Liberia; rediscovered among Bassa in Brazil and the West Indies, then revived in Liberia by Thomas Flo Lewis; type cast and a promotion association formed in Liberia in 1959; not used today). Facts from a fetched page: https://en.wikipedia.org/wiki/Bassa_Vah (letter counts, tones and Unicode details left out). However test: clause 1 opens “To support that revival,” so it plainly continues the previous sentence and cannot contrast with it; clause 2 contrasts with clause 1. Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Bassa Vah, Thomas Flo Lewis, failed script, revived script or alphabet: no hits (bassa hits are Cahora Bassa, ambassador, Ibn Bassal). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames. REVIEW (w11 reviewer): rebuilt on the official close-clause-1 build (c06af4d8, 790fc366) per the newest WAVE.md however lesson; every official “however” key closes clause 1, none opens clause 2. “there” (ambiguous between Brazil and the Caribbean and Liberia) replaced by “in Liberia”. Move test: “The revival did not last; however, the alphabet is not in use today” plainly makes no sense, since clause 2 agrees with clause 1. LEAD-REQUESTED REWORK (blind safety solver chose A on the revival version, whose clause 2 “the alphabet is not in use today” contradicted the revival described in sentences 1 and 2 on its own): subject kept (Bassa Vah), premise moved to the script's letters and built like c06af4d8 (“doesn't make such decisions single-handedly, however;”): sentence 1 gives the consonant letters, clause 1 denies only their scope (“doesn't consist of consonant letters alone, however;”), clause 2 agrees and adds “also”. Facts from the fetched page (https://en.wikipedia.org/wiki/Bassa_Vah): an alphabetic script for writing the Bassa language of Liberia (reworded to avoid an 8-word page run); written left to right; Vah means “throwing a sign” in Bassa; a true alphabet with 23 consonant letters, 7 vowels and 5 tone diacritics, the diacritics marking the tone of its vowels.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "rebuilt on the official close-clause-1 however build (c06af4d8, 790fc366): sentences 1-2 set up the revival, clause 1 “The revival did not last, however;” denies it, clause 2 restates it; the old key opened clause 2 with however, a placement no official however key uses (WAVE.md newest however lesson)",
+          "“reintroduced there” (could point to Brazil and the Caribbean) replaced by “revived the script in Liberia”",
+          "two page runs reworded (“an alphabetic script for writing the Bassa language”, “revived in Liberia by Thomas Flo Lewis”); explanation and distractors rewritten",
+          "after the lead's blind safety solve chose A, rebuilt on the official however build (c06af4d8, b771d175, be37d4ae): clause 2 no longer contradicts sentence 1 on its own; it agrees with sentence 1 and elaborates clause 1 with “also”, and clause 1 denies only a narrow scope (“isn’t limited to”, “alone”); key letter kept; explanation and option reasons rewritten"
+        ],
+        "status": "fixed",
+        "note": "blind answer B was for the pre-fix option set; the rebuilt set's key is also B Safety-solve failure on the earlier versions: clause 2 stated a fact that contrasted with sentence 1 by itself, so “; however,” opening clause 2 read naturally."
+      }
+    },
+    {
+      "id": "boundaries.S2_colon.hard.w11b4_05",
+      "template": "S2_colon",
+      "subtype": "Colon after a complete clause before a specified noun phrase with a relative clause",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Methemoglobin, a form of hemoglobin that cannot bind oxygen and that in excess turns blood an abnormally dark bluish brown, differs chemically from ordinary hemoglobin in the oxidation state of a single ______ iron within its heme group, which is ferric rather than ferrous.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "element: the",
+        "element; the",
+        "element. The",
+        "element, it is the"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "“Methemoglobin ... differs chemically from ordinary hemoglobin in the oxidation state of a single element” is a complete clause that leads the reader to expect the element to be named. A colon correctly introduces the noun phrase that names it: “the iron within its heme group, which is ferric rather than ferrous.”",
+      "distractors": {
+        "B": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "“The iron within its heme group, which is ferric rather than ferrous” is a noun phrase; its only verb, “is,” belongs to the relative clause beginning with “which,” so the semicolon is followed by a fragment."
+        },
+        "C": {
+          "recipe": "period leaves a fragment",
+          "why_wrong": "“The iron within its heme group, which is ferric rather than ferrous” has no main verb of its own, so the period leaves a fragment."
+        },
+        "D": {
+          "recipe": "added word creates the error",
+          "why_wrong": "“It is the iron within its heme group ...” is an independent clause, so joining it to the first clause with only a comma creates a comma splice."
+        }
+      },
+      "models": [
+        "fba5d8d1",
+        "c468db1c",
+        "e9aee0d8"
+      ],
+      "word_count": 43,
+      "sources": [],
+      "notes": "Subject: science (methemoglobin: a form of hemoglobin whose heme iron is in the ferric rather than the ferrous state; it cannot bind oxygen and so cannot carry oxygen to tissues; in excess, blood becomes abnormally dark bluish brown). Facts from a fetched page: https://en.wikipedia.org/wiki/Methemoglobin (Fe oxidation numbers, normal percentages and the pulse-oximeter effect left out; a live boundaries item, w9b3_22, is on the pulse oximeter). No lone dash option. Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. methemoglobin, ferric, ferrous, heme iron: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S4_restrictive.hard.w11b4_06",
+      "template": "S4_restrictive",
+      "subtype": "Restrictive non-person appositive (category noun + name) followed by an object complement",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In 2012, Malaysia’s National Heritage Department declared the ceremonial ______ a Fine Art National Heritage, honoring a multicolored cotton cloth, woven by the Iban people on backstrap looms with yarn colored by natural dyes from rainforest plants, whose patterns can recount episodes from a weaver’s own life or from mythology.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "textile, pua kumbu,",
+        "textile, pua kumbu",
+        "textile pua kumbu,",
+        "textile pua kumbu"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "“Pua kumbu” is a restrictive appositive: it tells which of the many ceremonial textiles the department honored, so it is essential and takes no commas. No punctuation is needed between the verb’s object (“the ceremonial textile pua kumbu”) and the phrase that completes it (“a Fine Art National Heritage”).",
+      "distractors": {
+        "A": {
+          "recipe": "commas around a restrictive element",
+          "why_wrong": "The commas treat “pua kumbu” as extra information, as if there were only one ceremonial textile, but the name is needed to identify which textile was declared a Fine Art National Heritage."
+        },
+        "B": {
+          "recipe": "comma intrudes into a unit",
+          "why_wrong": "The comma separates the category noun “textile” from the name that identifies it, splitting a restrictive appositive."
+        },
+        "C": {
+          "recipe": "comma intrudes into a unit",
+          "why_wrong": "The comma separates the object “the ceremonial textile pua kumbu” from its complement “a Fine Art National Heritage,” which are not separated by punctuation."
+        }
+      },
+      "models": [
+        "59a246dc",
+        "78e978b5",
+        "6d4b2e1e"
+      ],
+      "word_count": 49,
+      "sources": [],
+      "notes": "Subject: arts (pua kumbu, a patterned multicoloured ceremonial cotton cloth of the Iban; a cloth may tell a weaver's personal story or a mythological tale; declared a Fine Art National Heritage by Malaysia's National Heritage Department in 2012; raw materials for the natural dyes are harvested from the rainforest; weaving is done on a backstrap loom). Facts from a fetched page: https://en.wikipedia.org/wiki/Pua_kumbu. Ambiguity check: nothing before the blank names a cloth, so “the Iban textile” is a broad category (the Iban weave many textiles) and the name is essential, as with “the chemical compound aluminum oxide” in 59a246dc. Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. pua kumbu, Iban, Sarawak, Dayak, rengat, ikat: no Iban textile item (Sarawak hit is the Sarawak Chamber cave). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames. REVIEW: “the Iban textile” changed to “the ceremonial textile” (Iban moved after the blank): the passage never told students the Iban weave more than one textile, so the comma pair could be read as naming the only one; “ceremonial textile”, like “chemical compound” in 59a246dc, is plainly a broad category.",
+      "band7_moves": [
+        "non-person restrictive appositive (category noun + name), as in 59a246dc",
+        "object complement after the name tempts a comma; menu adds the comma-pair and both single-comma variants"
+      ],
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "“the Iban textile” changed to “the ceremonial textile” (Iban moved after the blank): nothing told students the Iban weave more than one textile, so the comma pair could be defended as naming the only one; “ceremonial textile” is plainly a broad category, as “chemical compound” in 59a246dc"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Same build as band-7 59a246dc (non-person category noun + name), the rarest S4_restrictive trap; the object complement “a Fine Art National Heritage” right after the name makes the comma versions (A, C) look natural, and nothing in the passage restates the rule. Local cue, as at every band for this template."
+      }
+    },
+    {
+      "id": "boundaries.S4_restrictive.hard.w11b4_07",
+      "template": "S4_restrictive",
+      "subtype": "Restrictive appositive (descriptor + occupation + name, no article) followed by a nonrestrictive who clause before the verb",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Kept from painting for more than a decade by the turbulence of the Pacific War and the Korean War, Korean abstract ______ had studied oil painting in Tokyo in the 1930s, resumed his professional career two years after the Korean War ended and eventually became known as “the painter of mountains.”",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "painter, Yoo Youngkuk, who",
+        "painter Yoo Youngkuk who",
+        "painter Yoo Youngkuk, who",
+        "painter, Yoo Youngkuk who"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "“Korean abstract painter” is a title that comes directly before the name “Yoo Youngkuk” with no article, so the name is essential and takes no comma before it. The clause “who had studied oil painting in Tokyo in the 1930s” adds extra information about a person already identified by name, so it is set off by a pair of commas: one before “who” and the one after “1930s.”",
+      "distractors": {
+        "A": {
+          "recipe": "commas around a restrictive element",
+          "why_wrong": "The comma after “painter” sets off “Yoo Youngkuk” as if it were extra information, but without an article “Korean abstract painter” cannot stand alone as the subject; the title and name form one unit."
+        },
+        "B": {
+          "recipe": "missing required mark",
+          "why_wrong": "The “who” clause adds information about Yoo Youngkuk, who is already identified by name, so it is nonrestrictive and needs a comma before “who” to pair with the comma after “1930s.”"
+        },
+        "D": {
+          "recipe": "commas around a restrictive element",
+          "why_wrong": "The comma after “painter” splits the title from the name it introduces, and with no comma before “who,” the comma after “1930s” has no partner."
+        }
+      },
+      "models": [
+        "6d4b2e1e",
+        "0a114526",
+        "5aae2475"
+      ],
+      "word_count": 50,
+      "sources": [],
+      "notes": "Subject: arts (Yoo Youngkuk, Korean abstract painter; could not paint for more than a decade because of social turbulence during the Pacific and Korean wars; decided to paint again two years after the war; mountain was a favorite motif and he became known as “the painter of mountains”). Facts from a fetched page: https://en.wikipedia.org/wiki/Yoo_Youngkuk (the page's “first abstract painter” and survey claims left out). No earlier mention of the painter, so no “the artist, X,” reading is possible. Naming protocol: no request on the page. Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Yoo Youngkuk (also Yoo Young-kuk), Uljin, Jukbyeon, painter of mountains, Sinsasil-pa: no hits (Kim Whanki items are a different painter). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames. REVIEW: hardened with a second slot of a different rule (band-7 recipe: title + name followed by material that tempts a comma; models w4b1_08 shape): the name is restrictive, the who clause is not. Facts from the fetched page: Bunka Gakuin oil painting department in Tokyo, arrived 1935, graduated 1938; could not paint for more than a decade during the Pacific and Korean wars; painted again two years after the war; known as “the painter of mountains.” “social turbulence during the Pacific and Korean wars” (a page run) reworded.",
+      "band7_moves": [
+        "title + name as subject after an introductory phrase; the verb right after the name tempts a closing comma",
+        "menu: both single-comma variants plus commas around the name"
+      ],
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "hardened with a second slot of a different rule: a nonrestrictive who clause after the restrictive title + name (key “painter Yoo Youngkuk, who”, partner comma after “1930s”); new fact (studied oil painting in Tokyo in the 1930s) from the fetched page",
+          "page run “the Pacific and Korean wars” and “social turbulence” reworded; models now 6d4b2e1e, 0a114526, 5aae2475"
+        ],
+        "status": "fixed",
+        "note": "blind answer C was for the pre-fix option set; the rebuilt set's key is also C"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Before the fix it was the plain title + name + verb build shared by band-6 4dcedc31, so likely band 6. Now each option has two slots governed by different rules (no comma in the restrictive title + name, a comma before the nonrestrictive who clause), the deciding partner comma sits 10 words after the blank, and a long participial opener ending in a comma tempts the polite comma pair (A); this is the band-7 recipe's second-slot build (0a114526)."
+      }
+    },
+    {
+      "id": "boundaries.S3_dash_pair.hard.w11b4_08",
+      "template": "S3_dash_pair",
+      "subtype": "Closing a dash pair whose element contains its own comma-set relative clause",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The 1522 second edition of Judita—the epic poem in which Croatian humanist Marko Marulić, drawing extensively on the poetry of Dante and Petrarch, retold the biblical narrative of ______ contains nine woodcut illustrations that are presumed to be the work of Marulić himself; the last of the woodcuts bears the signature “M.”",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "Judith,",
+        "Judith—",
+        "Judith",
+        "Judith;"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The supplementary element “the epic poem in which ... retold the biblical narrative of Judith” opens with a dash after “Judita,” so it must close with a dash. The commas around “drawing extensively on the poetry of Dante and Petrarch” belong to a phrase inside that element, and the closing dash after “Judith” returns the reader to the main sentence: “The 1522 second edition of Judita ... contains nine woodcut illustrations.”",
+      "distractors": {
+        "A": {
+          "recipe": "mismatched pair",
+          "why_wrong": "The element was opened with a dash, so a comma cannot close it; a comma here does not match the opening dash and reads as part of the inner comma level, leaving the dash unpaired."
+        },
+        "C": {
+          "recipe": "missing required mark",
+          "why_wrong": "Without a closing mark, the element opened by the dash never ends, and “Judith contains nine woodcut illustrations” runs the main verb into the element as if Judith were its subject."
+        },
+        "D": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "A semicolon cannot close a dash pair, and it would separate the subject “The 1522 second edition of Judita” from its verb “contains.”"
+        }
+      },
+      "models": [
+        "aacddbd8",
+        "626a1642",
+        "109d5bbb"
+      ],
+      "word_count": 51,
+      "sources": [],
+      "notes": "Subject: literature (Marko Marulić, Croatian poet and Renaissance humanist; Judita, epic poem retelling the Book of Judith, written in 1501 and published in Venice in 1521, drawing very heavily on the Italian poetry of Dante and Petrarch; the second edition, dated 1522, is adorned with nine woodcuts, the last signed “M”, and the illustrations are assumed to be by Marulić). Facts from a fetched page: https://en.wikipedia.org/wiki/Marko_Maruli%C4%87 (the page also gives 1520 to 1522 for Judita in one sentence; the passage follows its detailed account, written 1501, printed Venice 1521). One-sentence item; partner dash 23 words before the blank, with an inner comma pair (“drawing extensively on the poetry of Dante and Petrarch”). Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Marulić / Marulic, Judita, Book of Judith, Split, Zadar woodcuts: no Marulić item (judith hits are Judith Leyster, Judith Wright and others). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S1_colon_clauses.hard.w11b4_09",
+      "template": "S1_colon_clauses",
+      "subtype": "Colon between independent clauses; the second explains the first",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "A blind signature, a variety of digital signature introduced by David Chaum, is commonly used in protocols designed to protect privacy, such as digital cash and cryptographic voting systems. Its name describes what happens to a message before ______ content is disguised, so the signer can sign it without ever viewing what it says.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "signing, its",
+        "signing its",
+        "signing and, its",
+        "signing: its"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "“Its name describes what happens to a message before signing” is an independent clause, and so is “its content is disguised, so the signer can sign it without ever viewing what it says.” The second clause explains the first: it tells what happens to the message. A colon correctly joins two independent clauses when the second explains the first.",
+      "distractors": {
+        "A": {
+          "recipe": "comma splice",
+          "why_wrong": "A comma alone cannot join the two independent clauses “Its name describes what happens to a message before signing” and “its content is disguised ...,” so this choice creates a comma splice."
+        },
+        "B": {
+          "recipe": "fused sentence",
+          "why_wrong": "With no punctuation, “before signing its content” misleadingly reads as a single phrase, and the two independent clauses are fused, with “is disguised” left without a proper subject."
+        },
+        "C": {
+          "recipe": "comma after the conjunction",
+          "why_wrong": "“And” does not need a comma after it, and “and” with no comma before it is not the conventional way to join these two long clauses; it also presents the explanation as a separate, added fact."
+        }
+      },
+      "models": [
+        "bb4557cf",
+        "435809d8",
+        "9d4a701b"
+      ],
+      "word_count": 53,
+      "sources": [],
+      "notes": "Subject: technology (blind signature, introduced by David Chaum: a digital signature in which the message content is disguised (blinded) before it is signed; the signer does not view the content; used in privacy-related protocols such as cryptographic election systems and digital cash). Facts from a fetched page: https://en.wikipedia.org/wiki/Blind_signature (RSA details and the carbon-paper analogy left out). Clause 1 announces (“describes what happens to a message”); clause 2 explains. No lone-dash or semicolon option. Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. blind signature, Chaum, digital cash, digital signature, blinded ballot: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S4_subj_verb.hard.w11b4_10",
+      "template": "S4_subj_verb",
+      "subtype": "No punctuation between a long subject (ending in a name) and its verb",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Trained initially in goldsmithing under his father and subsequently in bronze casting under Bartolomeo Bellano, the Paduan sculptor born Andrea Briosco but customarily called Andrea ______ is chiefly celebrated for small bronzes in a classicizing Renaissance style, many of them functional objects such as inkwells and door knockers.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "Riccio;",
+        "Riccio,",
+        "Riccio",
+        "Riccio—"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "After the introductory phrase, the subject is the long noun phrase “the Paduan sculptor born Andrea Briosco but customarily called Andrea Riccio,” and its verb is “is.” No punctuation is needed between a subject and its verb, however long the subject is.",
+      "distractors": {
+        "A": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "A semicolon would separate the subject from its verb “is,” leaving a fragment on each side."
+        },
+        "B": {
+          "recipe": "comma intrudes into a unit",
+          "why_wrong": "The comma separates the subject (“the Paduan sculptor born Andrea Briosco but customarily called Andrea Riccio”) from its verb “is”; the comma after “Bellano” closes the introductory phrase, so no comma opened earlier needs closing here."
+        },
+        "D": {
+          "recipe": "stray dash",
+          "why_wrong": "No dash appears earlier in the sentence, so a single dash has no partner and would split the subject from its verb."
+        }
+      },
+      "models": [
+        "f868d438",
+        "2fd05c15",
+        "8d00cd7c"
+      ],
+      "word_count": 47,
+      "sources": [],
+      "notes": "Subject: arts (Andrea Riccio, real name Andrea Briosco, Italian sculptor born in Padua; trained first as a goldsmith by his father, later studied bronze casting under Bartolomeo Bellano; mainly known for small bronzes, often practical objects such as inkwells, door knockers or fire-dogs, exquisitely sculpted). Facts from a fetched page: https://en.wikipedia.org/wiki/Andrea_Riccio (dates and the Paduan commissions left out). One-sentence item; subject of 11 words before the blank after a 15-word introductory phrase; no comma-set element inside the subject. Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Riccio, Briosco, Bellano, Paschal candelabrum, Santa Giustina: no hits (the only riccio hit is a capriccio). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames. REVIEW: the ending near-copied the page by synonym swaps (“principally/mainly known for small bronzes, frequently/often functional/practical objects such as inkwells ... decorated in a classicizing Renaissance style”, a 5-word run); rewritten.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "ending near-copied the page by synonym swaps (5-word run “decorated in a classicizing Renaissance style”); rewritten"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S1_comma_conj.medium.w11b4_11",
+      "template": "S1_comma_conj",
+      "subtype": "Comma plus coordinating conjunction between two independent clauses",
+      "tier": "medium",
+      "passage": "Brazzaville and Kinshasa, the capitals of two neighboring Central African nations that both bear the name Congo, face each other across the Congo River. Plans for a bridge connecting the two cities were financed in ______ they were shelved two years later because of insufficient funding and turmoil in the Republic of the Congo.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "1991, but",
+        "1991 but",
+        "1991,",
+        "1991"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "“Plans for a bridge connecting the two cities were financed in 1991” and “they were shelved two years later ...” are both independent clauses. A comma plus the coordinating conjunction “but” correctly joins them and marks the contrast between financing the plans and shelving them.",
+      "distractors": {
+        "B": {
+          "recipe": "conjunction without comma",
+          "why_wrong": "When “but” joins two long independent clauses like these, a comma is conventionally placed before it."
+        },
+        "C": {
+          "recipe": "comma splice",
+          "why_wrong": "A comma alone cannot join the two independent clauses, so this choice creates a comma splice."
+        },
+        "D": {
+          "recipe": "fused sentence",
+          "why_wrong": "With no punctuation and no conjunction, the two independent clauses run together, a fused sentence."
+        }
+      },
+      "models": [
+        "083a35dc",
+        "b6560e5a",
+        "870ae7ec"
+      ],
+      "word_count": 53,
+      "sources": [],
+      "notes": "Subject: social science and infrastructure (Brazzaville and Kinshasa, capitals of the ROC and the DRC, on opposite banks of the Congo River; plans for a bridge were financed in 1991 but shelved in 1993 due to a lack of sufficient funding and turmoil in the ROC). Facts from a fetched page: https://en.wikipedia.org/wiki/Brazzaville%E2%80%93Kinshasa_Bridge (the page's closest-capitals superlative and the later revivals left out). Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Brazzaville, Kinshasa bridge, Congo River bridge: no hits (Brazzaville appears only in a Congolese rumba item). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "explanation misquoted “linking”; now “connecting” as in the passage"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S1_period.medium.w11b4_12",
+      "template": "S1_period",
+      "subtype": "Period between independent clauses; the second opens with a short prepositional phrase",
+      "tier": "medium",
+      "passage": "Seen from the right vantage point, Mother Ann, a rock formation beside the Eastern Point Lighthouse in Gloucester, Massachusetts, resembles the outline of a Puritan woman lying ______ local lore, the formation is also said to depict Anne of Denmark, mother of King Charles I and namesake of Cape Ann.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "down, in",
+        "down. In",
+        "down in",
+        "down, which in"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "“Seen from the right vantage point, Mother Ann ... resembles the outline of a Puritan woman lying down” is a complete sentence. The second sentence opens with the prepositional phrase “In local lore,” followed by its subject, “the formation,” and verb, “is ... said.” A period correctly separates the two sentences.",
+      "distractors": {
+        "A": {
+          "recipe": "comma splice",
+          "why_wrong": "A comma alone joins the two independent clauses, with “in local lore” at the start of the second, creating a comma splice."
+        },
+        "C": {
+          "recipe": "misplaced boundary (opener glued to clause 1)",
+          "why_wrong": "With no mark, “down in local lore” attaches the phrase to the first clause, and the second clause “the formation is also said ...” follows with only a comma, a comma splice."
+        },
+        "D": {
+          "recipe": "added word creates the error",
+          "why_wrong": "“Which” starts a relative clause that already has a subject, “the formation,” so the sentence becomes ungrammatical; “which” has no role in “the formation is also said to depict.”"
+        }
+      },
+      "models": [
+        "eef91a50",
+        "2c84f96a",
+        "01a32c84"
+      ],
+      "word_count": 49,
+      "sources": [],
+      "notes": "Subject: geology and local history (Mother Ann, rock formation near the Eastern Point Lighthouse, Gloucester, Massachusetts; seen at the correct angle it looks like the silhouette of a reclining Puritan woman; local belief holds that it represents Anne of Denmark, mother of King Charles I, after whom Cape Ann is named). Facts from a fetched page: https://en.wikipedia.org/wiki/Mother_Ann_(rock_formation) (Lovecraft, the 1891 naming and the buoy left out). Option set varies the 2.7 menu: no “and” option, an added “which” option instead. Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Mother Ann, Eastern Point, Gloucester (Massachusetts), Cape Ann, Anne of Denmark, rock silhouette: no hits (Gloucester hits are Gloucestershire). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S2_trailing.medium.w11b4_13",
+      "template": "S2_trailing",
+      "subtype": "Comma before a trailing sentence appositive (noun plus relative clause)",
+      "tier": "medium",
+      "passage": "The Earth Rover Program employs novel seismological techniques to measure soil characteristics that other methods struggle to capture, such as compaction and porosity. Determining how much soil a single field holds, for example, can require hundreds of core samples, so conventional measurement typically involves labor-intensive ______ process that also damages the soil structure under examination.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "digging; a",
+        "digging. A",
+        "digging, a",
+        "digging, it is a"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "“A process that also damages the soil structure under examination” is not a clause; it is a noun phrase that renames and comments on “labor-intensive digging.” A comma correctly sets off this trailing phrase from the main clause.",
+      "distractors": {
+        "A": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "“A process that also damages the soil structure under examination” is a noun phrase whose only verb, “damages,” belongs to the “that” clause, so the semicolon is followed by a fragment."
+        },
+        "B": {
+          "recipe": "period leaves a fragment",
+          "why_wrong": "The period turns “A process that also damages the soil structure under examination” into a sentence with no main verb, a fragment."
+        },
+        "D": {
+          "recipe": "added word creates the error",
+          "why_wrong": "“It is a process that also damages the soil structure under examination” is an independent clause, so joining it to the first clause with only a comma creates a comma splice."
+        }
+      },
+      "models": [
+        "3ed5ebb4",
+        "8f6d6ae6",
+        "ac5536c1"
+      ],
+      "word_count": 54,
+      "sources": [],
+      "notes": "Subject: science and agriculture (Earth Rover Program measures soil properties that are difficult to measure by other methods, using novel techniques of seismology; attempts to measure soil typically require labour-intensive digging, estimating the volume of soil in a field requires hundreds of core samples, and digging destroys the soil structure under study). Facts from a fetched page: https://en.wikipedia.org/wiki/Earth_Rover_Program (funding and the Tolhurst farm left out). Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Earth Rover, soil seismology, core samples, soil structure: no item on this program (soil hits are other studies). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames. REVIEW: “destroys the soil structure under investigation” echoed the page (“destroys the soil structure under study”); reworded (“damages the soil structure under examination”).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "“destroys the soil structure under investigation” echoed the page (“destroys the soil structure under study”); reworded to “damages the soil structure under examination”"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S2_intro_comma.medium.w11b4_14",
+      "template": "S2_intro_comma",
+      "subtype": "Comma after an introductory participial phrase",
+      "tier": "medium",
+      "passage": "Around 1981, astronomers set apart a group of asteroids with spectra like those of M-type asteroids but with albedos, or reflectivity, too low for that type. Labeled first X-type and then DM (for “dark M”) or PM (for “pseudo-M”) before receiving a class of their ______ asteroids are among the least reflective bodies in the solar system.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "own. P-type",
+        "own; P-type",
+        "own P-type",
+        "own, P-type"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "“Labeled first X-type and then DM (for “dark M”) or PM (for “pseudo-M”) before receiving a class of their own” is an introductory participial phrase that describes the sentence’s subject, “P-type asteroids.” A comma correctly separates the introductory phrase from the main clause “P-type asteroids are among the least reflective bodies in the solar system.”",
+      "distractors": {
+        "A": {
+          "recipe": "period leaves a fragment",
+          "why_wrong": "The period leaves “Labeled first X-type ... before receiving a class of their own” as a fragment with no subject or main verb."
+        },
+        "B": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "The introductory phrase is not an independent clause, so it cannot stand before a semicolon."
+        },
+        "C": {
+          "recipe": "missing required mark",
+          "why_wrong": "Without a comma, the long introductory phrase runs into the main clause, and “their own P-type asteroids” misleadingly reads as one noun phrase."
+        }
+      },
+      "models": [
+        "a427a52c",
+        "5cc85f01",
+        "9f0ac61d"
+      ],
+      "word_count": 56,
+      "sources": [],
+      "notes": "Subject: astronomy (P-type asteroids: around 1981 an offshoot of the M-type branch was made for minor planets with M-like spectra but low albedo not consistent with M; first labelled X-type, then DM (dark M) or PM (pseudo-M), before their own class P (pseudo-M); among the darkest objects in the solar system). Facts from a fetched page: https://en.wikipedia.org/wiki/P-type_asteroid (composition and member list left out). Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. P-type asteroid, pseudo-M, Tholen, asteroid taxonomy or spectral class: no item on asteroid classes (albedo hits are snow, ice and Thereus). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S4_subj_verb.medium.w11b4_15",
+      "template": "S4_subj_verb",
+      "subtype": "No punctuation between a long subject and its verb",
+      "tier": "medium",
+      "passage": "Jerf el Ahmar, a Neolithic settlement in northern Syria occupied from about 9500 to 8700 BCE, is now submerged beneath a reservoir that formed after the Tishrin Dam was built. Remains of wild barley and einkorn recovered by archaeologists at the ______ evidence of an early transition to agriculture in the region.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "site provide",
+        "site, provide",
+        "site: provide",
+        "site—provide"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The subject of the second sentence is the long noun phrase “Remains of wild barley and einkorn recovered by archaeologists at the site,” and its verb is “provide.” No punctuation is needed between a subject and its verb.",
+      "distractors": {
+        "B": {
+          "recipe": "comma intrudes into a unit",
+          "why_wrong": "The comma separates the subject “Remains of wild barley and einkorn recovered by archaeologists at the site” from its verb “provide.”"
+        },
+        "C": {
+          "recipe": "colon in the wrong place",
+          "why_wrong": "A colon must follow a complete clause; “Remains of wild barley and einkorn recovered by archaeologists at the site” is only a subject, so the colon splits it from its verb."
+        },
+        "D": {
+          "recipe": "stray dash",
+          "why_wrong": "No dash appears earlier in the sentence, so a single dash has no partner and would split the subject from its verb."
+        }
+      },
+      "models": [
+        "be34a3df",
+        "403d7bb5",
+        "f868d438"
+      ],
+      "word_count": 51,
+      "sources": [],
+      "notes": "Subject: archaeology (Jerf el Ahmar, Neolithic site in northern Syria dated between 9500 and 8700 BC; currently flooded by the Euphrates Lake following construction of the Tishrin Dam; the first transitions to agriculture in the region could be observed through the discovery of wild barley and einkorn). Facts from a fetched page: https://en.wikipedia.org/wiki/Jerf_el_Ahmar (“first transitions” softened to “an early transition”; the lentil claim left out). Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Jerf el Ahmar, Tishrin, Mureybet, einkorn, wild barley: no Jerf el Ahmar item (einkorn hits are other crops and studies). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "explanation misquoted “discovered”; now “recovered” as in the passage"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S5_series.medium.w11b4_16",
+      "template": "S5_series",
+      "subtype": "Semicolons between series items that contain commas",
+      "tier": "medium",
+      "passage": "While the 1978 New York City newspaper strike kept the city’s three major dailies off newsstands, readers could pick up the City News, one of several papers created during the ______ News World, which reached its highest-ever circulation at the time; and Not The New York Times, a parody.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "strike, the",
+        "strike; the",
+        "strike: the",
+        "strike the"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The sentence lists three things readers could pick up, and each item contains a comma (“the City News, one of several papers ...”; “the News World, which ...”; “Not The New York Times, a parody”). When list items contain commas, semicolons separate the items, as the semicolon before “and Not The New York Times” shows. A semicolon is needed after “strike.”",
+      "distractors": {
+        "A": {
+          "recipe": "series errors (commas only)",
+          "why_wrong": "A comma here cannot be told apart from the commas inside the items, and it does not match the semicolon that separates the last two items."
+        },
+        "C": {
+          "recipe": "colon in the wrong place",
+          "why_wrong": "A colon would introduce “the News World ...” as an explanation of the strike rather than as the next item in the list."
+        },
+        "D": {
+          "recipe": "missing required mark",
+          "why_wrong": "With no mark, “the strike the News World” runs the first item into the second."
+        }
+      },
+      "models": [
+        "c04e9136",
+        "a8fa749a",
+        "78b88c04"
+      ],
+      "word_count": 48,
+      "sources": [],
+      "notes": "Subject: social science and history (1978 New York City newspaper strike, 88 days, shut down the Times, the Daily News and the Post; strike papers such as The City News appeared on newsstands; The News World, launched 1976, reached its highest-ever circulation during the strike; Not The New York Times, a parody, was distributed two months in). Facts from a fetched page: https://en.wikipedia.org/wiki/1978_New_York_City_newspaper_strike (the Yankees season and the settlement terms left out). Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. newspaper strike, strike papers, pressmen, Not The New York Times, News World: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S4_object.easy.w11b4_17",
+      "template": "S4_object",
+      "subtype": "No punctuation between a verb and its object",
+      "tier": "easy",
+      "passage": "The Shree Govindajee Temple in Imphal, India, was commissioned in 1846 by Maharaja Nara Singh of the Manipur kingdom, who dedicated it to the royal deity Govindaji. After an earthquake severely damaged the temple in 1868, it was reconstructed to ______ original design and consecrated in 1876.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "reproduce: its",
+        "reproduce, its",
+        "reproduce its",
+        "reproduce; its"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "“Its original design” is the object of the verb “reproduce.” No punctuation is needed between a verb and its object.",
+      "distractors": {
+        "A": {
+          "recipe": "colon in the wrong place",
+          "why_wrong": "A colon must follow a complete clause; here it would separate the verb “reproduce” from its object."
+        },
+        "B": {
+          "recipe": "comma intrudes into a unit",
+          "why_wrong": "A comma would separate the verb “reproduce” from its object “its original design.”"
+        },
+        "D": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "A semicolon must join two independent clauses, but “it was reconstructed to reproduce” is not one; the semicolon would separate the verb from its object."
+        }
+      },
+      "models": [
+        "96499989",
+        "b1e8b87f",
+        "a466679a"
+      ],
+      "word_count": 46,
+      "sources": [],
+      "notes": "Subject: architecture and history (Shree Govindajee Temple, Imphal, Manipur; commissioned in 1846 by Maharaja Nara Singh; substantially damaged in the 1868 earthquake; rebuilt to its original design under Maharaja Chandrakriti and consecrated in 1876). Facts from a fetched page: https://en.wikipedia.org/wiki/Shree_Govindajee_Temple. Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Govindajee, Imphal, Manipur, Meitei, Nara Singh: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S6_question.easy.w11b4_18",
+      "template": "S6_question",
+      "subtype": "Embedded question: statement order and a period",
+      "tier": "easy",
+      "passage": "Chuvash, a Turkic language spoken primarily in Russia’s Chuvash Republic, is the sole living language of the Turkic family’s Oghur branch. Comparing Chuvash vocabulary such as ura (“leg”) with the corresponding Turkish word ayak helps linguists understand how ______",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "does the Oghur branch differ from other Turkic languages?",
+        "does the Oghur branch differ from other Turkic languages.",
+        "the Oghur branch differs from other Turkic languages?",
+        "the Oghur branch differs from other Turkic languages."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The sentence is a statement, not a question: “how the Oghur branch differs from other Turkic languages” is an embedded question that serves as the object of “understand.” An embedded question takes statement word order (“the Oghur branch differs”) and the sentence ends with a period.",
+      "distractors": {
+        "A": {
+          "recipe": "question errors (inverted order and question mark in a statement)",
+          "why_wrong": "The inverted order “does the Oghur branch differ” and the question mark are used for direct questions, but this sentence is a statement that contains an embedded question."
+        },
+        "B": {
+          "recipe": "question errors (inverted order in an embedded question)",
+          "why_wrong": "The period is correct, but an embedded question uses statement order, not the inverted order “does the Oghur branch differ.”"
+        },
+        "C": {
+          "recipe": "question errors (question mark on a statement)",
+          "why_wrong": "The word order is correct, but the sentence is a statement, so it should end with a period, not a question mark."
+        }
+      },
+      "models": [
+        "aab78b25",
+        "02871a0d",
+        "4b0c7b62"
+      ],
+      "word_count": 38,
+      "sources": [],
+      "notes": "Subject: linguistics (Chuvash, Turkic language of the Volga-Ural region, mainly the Chuvash Republic; only surviving member of the Oghur branch; Oghur r corresponds to Common Turkic z, e.g. Chuvash ura vs Kipchak azaq “leg”). Facts from a fetched page: https://en.wikipedia.org/wiki/Chuvash_language. Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Chuvash, Oghur, rhotacism, Volga Bulgar: no hits (Turkic hits are Navoi, Dede Korkut, Kashgari, balbals and song duels). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames. REVIEW: the page labels azaq as Kypchak, but Kipchak languages (Kazakh, Tatar) have ayaq-type forms and azaq is Siberian Turkic (WAVE: Wikipedia can be wrong); replaced by Turkish ayak, a well-known form (the page lists Oghuz ayaq).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "the page labels azaq as Kypchak, but Kipchak languages have ayaq-type forms (azaq is Siberian Turkic); replaced by Turkish ayak"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S1_comma_conj.easy.w11b4_19",
+      "template": "S1_comma_conj",
+      "subtype": "Comma plus coordinating conjunction between two independent clauses",
+      "tier": "easy",
+      "passage": "Dialium guianense, a tree native to regions extending from southeastern Mexico through Central and South America, supplied the ancient Maya with both food and timber. Its wood is valued for fence posts, house frames, and railroad ______ in the Mexican states of Tabasco and Chiapas, people use its fruit to make beverages.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "construction, and",
+        "construction and",
+        "construction,",
+        "construction"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "“Its wood is valued for fence posts, house frames, and railroad construction” and “in the Mexican states of Tabasco and Chiapas, people use its fruit to make beverages” are both independent clauses. A comma plus the coordinating conjunction “and” correctly joins them.",
+      "distractors": {
+        "B": {
+          "recipe": "conjunction without comma",
+          "why_wrong": "When “and” joins two independent clauses like these, a comma is conventionally placed before it; without it, “railroad construction and in the Mexican states” runs the second clause into the list."
+        },
+        "C": {
+          "recipe": "comma splice",
+          "why_wrong": "A comma alone cannot join the two independent clauses, so this choice creates a comma splice."
+        },
+        "D": {
+          "recipe": "fused sentence",
+          "why_wrong": "With no punctuation and no conjunction, the two independent clauses run together, a fused sentence."
+        }
+      },
+      "models": [
+        "148be4da",
+        "8b002b08",
+        "155239cf"
+      ],
+      "word_count": 51,
+      "sources": [],
+      "notes": "Subject: botany (Dialium guianense, tree of the family Fabaceae from southeastern Mexico through Central and South America; important source of food and wood for the ancient Mayans; wood valued for railroads, fence posts and house frames; in Tabasco and Chiapas its fruit is used for beverages). Facts from a fetched page: https://en.wikipedia.org/wiki/Dialium_guianense (the tamarind comparison left out; a pending boundaries item, w10b4_03, is on the tamarind). Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Dialium, guapaque, granadillo, velvet tamarind, ironwood: no hits. Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S2_intro_comma.easy.w11b4_20",
+      "template": "S2_intro_comma",
+      "subtype": "Comma after an introductory dependent clause",
+      "tier": "easy",
+      "passage": "Rock al Parque, a free festival first held in Bogotá, Colombia, in 1995, is now staged across three days in the city’s Simón Bolívar Park, and its performances are broadcast live on public television and radio. Although it was originally devoted to rock ______ festival has gradually opened its stages to punk, reggae, ska, and blues acts.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "music; the",
+        "music, the",
+        "music. The",
+        "music the"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "“Although it was originally devoted to rock music” is a dependent clause that introduces the main clause “the festival has gradually opened its stages to punk, reggae, ska, and blues acts.” A comma correctly separates an introductory dependent clause from the main clause that follows it.",
+      "distractors": {
+        "A": {
+          "recipe": "semicolon with a non-clause",
+          "why_wrong": "“Although it was originally devoted to rock music” is a dependent clause, so it cannot stand before a semicolon."
+        },
+        "C": {
+          "recipe": "period leaves a fragment",
+          "why_wrong": "The period leaves “Although it was originally devoted to rock music” as a fragment."
+        },
+        "D": {
+          "recipe": "missing required mark",
+          "why_wrong": "Without a comma, the introductory clause runs into the main clause, and “rock music the festival” is hard to read."
+        }
+      },
+      "models": [
+        "26c8c88c",
+        "b35cefb7",
+        "333b2b65"
+      ],
+      "word_count": 56,
+      "sources": [],
+      "notes": "Subject: music and culture (Rock al Parque, free rock festival in Bogotá since 1995; now over three days at Simón Bolívar Park; gradually included punk, reggae, ska and blues). Facts from a fetched page: https://en.wikipedia.org/wiki/Rock_al_Parque (the largest-festival claim and attendance figures left out). Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. Rock al Parque, rock festival, Simon Bolivar Park: no hits (Bogota hits are other subjects). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames. REVIEW: both sentences near-copied the page by synonym swaps (since 1995 / over three days at Simón Bolívar Park / gradually included other genres, such as punk, reggae, ska and blues); rewritten.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "both sentences near-copied the page by synonym swaps; rewritten, and sentence 1 no longer opens with an introductory comma (the key's pattern)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "boundaries.S5_series.easy.w11b4_21",
+      "template": "S5_series",
+      "subtype": "Commas between items of a simple series",
+      "tier": "easy",
+      "passage": "The chimaera birdwing, a butterfly named after a monster from Greek myth that combined parts of three different animals, inhabits mountainous areas of New Guinea about 1,000 meters above sea level. The male has black forewings with green ______ hindwings with large golden spots, and a bright yellow abdomen.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "areas; green",
+        "areas: green",
+        "areas, green",
+        "areas green"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The sentence lists three features of the male: “black forewings with green areas,” “green hindwings with large golden spots,” and “a bright yellow abdomen.” Items in a simple series are separated by commas, as the comma before “and a bright yellow abdomen” shows.",
+      "distractors": {
+        "A": {
+          "recipe": "series errors (semicolon in a simple list)",
+          "why_wrong": "Semicolons separate list items only when the items contain commas; these items do not, and the later comma does not match a semicolon."
+        },
+        "B": {
+          "recipe": "colon in the wrong place",
+          "why_wrong": "A colon would present the rest of the list as an explanation of “black forewings with green areas” rather than as further items."
+        },
+        "D": {
+          "recipe": "missing required mark",
+          "why_wrong": "With no comma, “green areas green hindwings” runs the first two items together."
+        }
+      },
+      "models": [
+        "6fece68e",
+        "577b09fa",
+        "a7fdf862"
+      ],
+      "word_count": 48,
+      "sources": [],
+      "notes": "Subject: biology (Ornithoptera chimaera, chimaera birdwing; found in mountain areas of New Guinea, 1000 m above sea level; male forewings black with green areas; hindwing largely green with large golden spots; abdomen bright yellow). Facts from a fetched page: https://en.wikipedia.org/wiki/Ornithoptera_chimaera (two green areas simplified to green areas; the hindwing's black edge left out). Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. chimaera birdwing, Ornithoptera, birdwing, Aristolochia: no birdwing item (the only Aristolochia-plant hit is a pipevine swallowtail sodium study). Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "boundaries.S1_semicolon.easy.w11b4_22",
+      "template": "S1_semicolon",
+      "subtype": "Semicolon between two independent clauses",
+      "tier": "easy",
+      "passage": "The golden-naped barbet, a stocky, predominantly green bird with an azure forehead and a small but distinct yellow patch on its nape, feeds primarily on fruits and berries but occasionally consumes insects. The species is endemic to ______ natural habitats are the island’s subtropical and tropical moist forests, both lowland and montane.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": [
+        "Borneo, its",
+        "Borneo its",
+        "Borneo and its",
+        "Borneo; its"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "“The species is endemic to Borneo” and “its natural habitats are the island’s subtropical and tropical moist forests, both lowland and montane” are both independent clauses. A semicolon correctly joins two independent clauses.",
+      "distractors": {
+        "A": {
+          "recipe": "comma splice",
+          "why_wrong": "A comma alone cannot join the two independent clauses, so this choice creates a comma splice."
+        },
+        "B": {
+          "recipe": "fused sentence",
+          "why_wrong": "With no punctuation, the two independent clauses run together, a fused sentence."
+        },
+        "C": {
+          "recipe": "conjunction without comma",
+          "why_wrong": "When “and” joins two independent clauses like these, a comma is conventionally placed before it."
+        }
+      },
+      "models": [
+        "1724dac2",
+        "4ba99a6f",
+        "2c9c6ca9"
+      ],
+      "word_count": 51,
+      "sources": [],
+      "notes": "Subject: biology (golden-naped barbet, Psilopogon pulcherrimus; endemic to Borneo; natural habitats moist lowland and montane forest; stocky, primarily green, small but distinct yellow nape). Facts from a fetched page: https://en.wikipedia.org/wiki/Golden-naped_barbet (nesting left out). Dup check: Python scan (unicode-folded, hyphen-insensitive regex) of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves/w1 to w11 (w4 included), round1/round2 and claims.txt, every hit read. golden-naped barbet, Psilopogon, barbet: the only barbet item is a duetting study across barbet species (inferences w7b2_18), a different premise. Own words: passage compared by script with the fetched page text; no shared 6-word run except names, titles and quoted nicknames.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

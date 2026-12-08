@@ -1,0 +1,1090 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w8b1",
+  "domain": "Craft and Structure",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      },
+      {
+        "code": "S2_hidden_assumption",
+        "name": "Agree: shared methodological assumption under a dispute"
+      },
+      {
+        "code": "S3_difference",
+        "name": "Difference: how the two authors view an object, compared on one axis"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_rival_hypothesis",
+        "name": "Respond: rival hypothesis with evidence the target does not account for"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w8b1_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nHumans tend to picture numbers along a line, with smaller values on the left and larger values on the right. To see whether this tendency requires cultural experience, Rosa Rugani and colleagues familiarized three-day-old domestic chicks with a target number of five and then let them choose between identical stimuli presented to their left and right. Shown two, the chicks went left; shown eight, they went right, though eight was linked with the left when the target was twenty. <u>The team concluded that chicks, like humans, associate smaller numbers with the left and larger numbers with the right.</u>\n\nText 2\n\nMadhur Mangalam and Shraddha Madhav Karve describe the setup that Rugani’s team used to test the chicks as innovative. Nonetheless, they raise concerns about the team’s conclusion, identifying possible loopholes both in the experimental design and in the data-analysis procedures, and they propose auxiliary experiments that could substantiate the claim.",
+      "stem": "Based on the texts, how would Mangalam and Karve (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By praising the way the chicks were tested but arguing that animals only three days old are too young to have formed any link between number and space",
+        "By rejecting the methods of Rugani’s team as unsound but agreeing that chicks most likely do order numbers from left to right as humans do",
+        "By crediting the originality of the experiment but maintaining that its findings are not yet strong enough to support the conclusion the team drew",
+        "By accepting that chicks link small numbers with the left side but objecting that the team never tested whether the link holds beyond twenty"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Rugani’s team concluded that chicks “associate smaller numbers with the left and larger numbers with the right.” Mangalam and Karve describe the team’s setup “as innovative,” but they “raise concerns about the team’s conclusion,” citing “possible loopholes” in the design and the analysis, and they suggest experiments “that could substantiate the claim.” They would therefore credit the experiment’s originality while holding that the evidence does not yet support the conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (right concession, wrong rebuttal)",
+          "why_wrong": "Text 2 praises the setup, but its concerns are about “loopholes” in the design and the data analysis, not the chicks’ age; the three-day age comes from Text 1 and Text 2 never questions it."
+        },
+        "B": {
+          "recipe": "D2 wrong side (both halves reversed)",
+          "why_wrong": "Mangalam and Karve call the setup “innovative” rather than unsound, and they “raise concerns about the team’s conclusion” rather than agreeing with it."
+        },
+        "D": {
+          "recipe": "D7 half right (wrong concession, invented rebuttal)",
+          "why_wrong": "Text 2 does not accept the conclusion; it questions it. Text 1 itself reports a test with a target number of twenty, and Text 2 never mentions numbers above twenty."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9"
+      ],
+      "word_count": 148,
+      "sources": [
+        {
+          "what": "Rugani, Vallortigara, Priftis, Regolin 2015, Science 347: 534 (abstract): 3-day-old chicks familiarized with a target number (5) associated 2 with the left and 8 with the right; 8 was associated with the left when the target was 20",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25635096/"
+        },
+        {
+          "what": "Mangalam, Karve 2015, Science 348: 1438 comment (abstract): tested chicks using an innovative experimental setup; we raise concerns regarding this conclusion by highlighting possible loopholes in the experimental design and the data analysis procedures; suggest auxiliary experiments that can substantiate the claim",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26113713/"
+        },
+        {
+          "what": "Harshaw 2015 comment: the claim assumes chicks are unbiased when choosing between identical stimuli presented to their left and right (source of the identical left and right stimuli detail)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26113714/"
+        }
+      ],
+      "notes": "Area: natural science (animal cognition). Rugani’s team answered both comments (Science 2015, aab0002) and called the concerns unfounded; Text 2 states only the commenters’ position, as an argument. The concession is the praise of the setup; the rebuttal is that the conclusion is not yet established. Full names from Crossref.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Concede-rebut with two-part options. B is the near miss (it reverses which half is conceded) and A and D keep a true first half (praise, acceptance) that fails on a second half neither text raises. The key paraphrases “innovative” and “loopholes” rather than echoing them. Band 6 (CTC hard cells are planned at 6)."
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w8b1_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nSharks shed tiny toothlike scales called denticles, which accumulate on the seafloor and can be recovered from deep-sea sediment cores. Examining denticles in cores from two widely separated sites, Elizabeth Sibert and Leah Rubin found that about 19 million years ago, sharks virtually disappeared from open-ocean sediments: denticle abundance fell by more than 90 percent and the diversity of denticle forms by more than 70 percent. <u>The researchers argue that this record reveals a previously unknown major extinction event in open-ocean sharks.</u>\n\nText 2\n\nGavin Naylor and colleagues do not dispute the loss of denticle diversity that Sibert and Rubin observed in the two cores. They maintain, however, that the pattern is not a consequence of extinction. In their view, a global reorganization of ocean currents at the time shifted the ranges of shark species, so the change in the cores reflects where sharks lived rather than whether they survived.",
+      "stem": "Based on the texts, how would Naylor and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By granting that the cores show a sharp loss in denticle variety but denying that the loss means many open-ocean shark species died out",
+        "By agreeing that many open-ocean shark species became extinct but arguing that the extinction took place far more gradually than the cores suggest",
+        "By questioning whether denticles really became scarcer in the cores but granting that ocean currents were reorganized around 19 million years ago",
+        "By granting that the drop in denticles was real but objecting that the two core sites lay too close together to be representative"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Sibert and Rubin argue that the denticle record “reveals a previously unknown major extinction event in open-ocean sharks.” Naylor’s team “do not dispute the loss of denticle diversity” in the cores but maintain that “the pattern is not a consequence of extinction”: shifting currents changed “where sharks lived rather than whether they survived.” They would accept the loss of denticle variety while denying that it shows an extinction.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 wrong side (concedes the point Text 2 rejects)",
+          "why_wrong": "Naylor’s team says the pattern “is not a consequence of extinction,” so they would not agree that many species became extinct, gradually or otherwise."
+        },
+        "C": {
+          "recipe": "D7 half right (denial where Text 2 concedes)",
+          "why_wrong": "Text 2 says the team does “not dispute the loss of denticle diversity” in the cores, so they would not question whether denticles became scarcer."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says the cores came from “two widely separated sites,” and Text 2 raises no objection about their distance; its objection concerns shifting ranges."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.13"
+      ],
+      "word_count": 148,
+      "sources": [
+        {
+          "what": "Sibert, Rubin 2021, Science 372: 1105 (abstract): previously unknown major extinction event in sharks about 19 million years ago; sharks virtually disappeared from open-ocean sediments, abundance down more than 90 percent, morphological diversity more than 70 percent",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34083491/"
+        },
+        {
+          "what": "Naylor, de Lima, Castro, Hubbell, de Pinna 2021, Science comment (abstract): report based on loss of shark denticle diversity in two widely separated deep-sea sediment cores; the pattern observed is not a consequence of extinction but results from shifting species ranges induced by global current reorganization",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34882454/"
+        }
+      ],
+      "notes": "Area: natural science (paleontology, oceanography). Sibert and Rubin replied (Science 2021, abj9522) that species-level diversity would have to fall by more than 90 percent to explain the denticle loss; Text 2 gives Naylor’s argument as an argument, not a verdict. ‘Do not dispute the loss of denticle diversity that Sibert and Rubin observed’ restates the comment’s ‘the pattern observed’.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key A now says the cores show a loss in denticle variety (Text 2 and the Naylor abstract concede the diversity loss; the old wording, a decline in denticles, also took in the abundance drop that Text 2 does not mention), and is no longer the longest option"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Concede-rebut; C mirrors the key (doubts the decline, grants the currents) and D needs the “widely separated” detail. The key now concedes exactly what Text 2 concedes. Band 6."
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w8b1_03",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nWhen journals selectively publish studies whose results support the hypotheses they tested, the available evidence for scientific claims becomes distorted: successful predictions reach print, while unsuccessful ones are far less likely to. For the past decade, psychologists have grown increasingly concerned about how severely such selective publication has distorted the literature in their field, since a published study’s results may have helped determine whether it was published at all.\n\nText 2\n\nIn a publication format called the Registered Report, peer review and the decision to publish take place before a study’s results are known. Anne Scheel, Mitchell Schijen, and Daniël Lakens compared 71 Registered Reports in psychology with 152 studies from the standard literature. In the standard studies, 96 percent of first hypotheses were supported; in the Registered Reports, only 44 percent were. The researchers suggest that a plausible factor in this gap is that Registered Reports reduce publication bias, inflated rates of false-positive results, or both.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the problem presented in Text 1?",
+      "options": [
+        "By suggesting that the distortion described in Text 1 is less serious than feared, since nearly all standard studies confirm the hypotheses they test",
+        "By acknowledging that selective publication is a concern but arguing that Registered Reports have now eliminated it from the field of psychology",
+        "By proposing that journals require researchers to report every unsuccessful attempt along with each study they submit for publication",
+        "By describing a way of publishing research that keeps results from influencing the decision to publish and that may lessen the distortion"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s problem is that results “may have helped determine whether it was published at all.” Text 2 describes a format in which “peer review and the decision to publish take place before a study’s results are known” and reports far fewer supported hypotheses in it (44 percent against 96), which the researchers tentatively link to Registered Reports’ ability to “reduce publication bias, inflated rates of false-positive results, or both.” The author would present this format as a likely remedy.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The 96 percent figure is what Text 1’s problem would predict for a distorted literature; Text 2 contrasts it with 44 percent and does not treat it as evidence that the distortion is minor."
+        },
+        "B": {
+          "recipe": "D5 overstatement (right direction, too absolute)",
+          "why_wrong": "Text 2 says only that reduced bias is “a plausible factor” in the difference; it never claims the problem has been eliminated across psychology."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text proposes requiring researchers to report every failed attempt; Text 2’s remedy is deciding publication before results are known."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7"
+      ],
+      "word_count": 147,
+      "sources": [
+        {
+          "what": "Scheel, Schijen, Lakens 2021, Advances in Methods and Practices in Psychological Science 4(2) (preprint abstract): selectively publishing positive results distorts the evidence; psychologists increasingly concerned over the past decade; in Registered Reports peer review and the decision to publish take place before results are known; 71 Registered Reports vs 152 standard studies; 96 percent vs 44 percent positive first hypotheses; plausible factor is reduction of publication bias and/or Type-1 error inflation",
+          "url": "https://doi.org/10.31234/osf.io/p6e9c"
+        },
+        {
+          "what": "Published version (Crossref record, authors and title)",
+          "url": "https://doi.org/10.1177/25152459211007467"
+        }
+      ],
+      "notes": "Area: social science (psychology, research methods). The abstract names “publication bias and/or Type-1 error inflation”; reviewer restored the second factor (as inflated false-positive rates) so Text 2 says no more than the source, with the paper’s hedge (‘a plausible factor’). Text 1’s last clause restates the abstract’s point that selective publication distorts the evidence.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "Text 2 named only publication bias as the plausible factor; the abstract says “reduction of publication bias and/or Type-1 error inflation”, so the sentence now gives both (OSF preprint abstract, fetched)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Solution mapping, a template with band-7 items, but the remedy reaches Text 1’s problem directly with no unstated link; B (eliminated) is a close overstatement and A a twisted reading of the 96 percent figure. Band 6."
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w8b1_04",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nEstimating the sex of the people buried at an ancient site helps archaeologists reconstruct the demographic structure of past societies, but cremations make the task harder, because fire damages and transforms bone. <u>Measurement standards built on unburned skeletons or on modern cremated remains are often inadequate for ancient cremations, frequently assigning a significant number of individuals to the wrong sex.</u>\n\nText 2\n\nClaudio Cavazzuti and colleagues measured 24 anatomical traits on 124 cremated individuals from Bronze Age and Iron Age Italy whose graves held goods clearly associated with one gender. Assuming that gender largely corresponded to sex, they found eight measurements—from bones including the radius, patella, and talus—that classified the individuals with an accuracy of 80 percent or more. Applying a cutoff calculated from a modern cremated sample to the same individuals, by contrast, produced a considerable number of misclassifications.",
+      "stem": "Based on the texts, how would Cavazzuti and colleagues (Text 2) most likely respond to the underlined portion of Text 1?",
+      "options": [
+        "They would argue that grave goods, rather than measurements of bone, should be the main basis for estimating the sex of individuals in ancient cremations.",
+        "They would contend that measurements derived from ancient cremations themselves can help overcome the shortcomings of existing standards.",
+        "They would claim that fire damages the radius, patella, and talus so badly that only measurements of other bones remain reliable.",
+        "They would claim that standards based on modern cremations become accurate once they are combined with measurements of unburned skeletons."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says standards “built on unburned skeletons or on modern cremated remains” often misclassify ancient cremations. Cavazzuti’s team built their measurements from ancient cremated individuals and found eight that classified them “with an accuracy of 80 percent or more,” while a cutoff “calculated from a modern cremated sample” produced “a considerable number of misclassifications.” They would see measurements drawn from ancient cremations as a way past the problem.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The team used grave goods only to sort the individuals for testing, “Assuming that gender largely corresponded to sex”; the method it found is a set of bone measurements, not a reliance on grave goods."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (reverses the role of the named bones)",
+          "why_wrong": "The radius, patella, and talus are among the bones whose measurements classified the cremated individuals “with an accuracy of 80 percent or more,” so the team would not call them too damaged to use."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on (recombines the two failed standards)",
+          "why_wrong": "Text 2 shows the modern cutoff misclassifying ancient individuals and never suggests that combining it with unburned-skeleton standards would fix it."
+        }
+      },
+      "models": [
+        "3.6"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Cavazzuti, Bresadola, d’Innocenzo, Interlando, Sperduti 2019, PLoS ONE 14(1): e0209423 (abstract): fire’s destructive/transformative effect complicates sexing cremations; standards built on unburned remains and contemporary cremated series often inadequate for ancient cremations, many misclassifications; 24 traits on 124 Bronze and Iron Age cremated individuals with clearly engendered grave goods; assuming gender largely correlated to sex; eight variables at 80 percent or more accuracy; radius, patella, mandible, talus, femur, first metatarsal, lunate, humerus; modern sample cut-off produces a considerable number of misclassifications",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30699127/"
+        }
+      ],
+      "notes": "Area: social science (archaeology, physical anthropology). The gender-sex assumption is kept in Text 2 because the paper states it, and it feeds distractor A. The key paraphrases ‘population-specific’ as ‘derived from ancient cremations themselves’.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "hardened A and C, which each fell to one absolute word (“ever can”, “no measurement”): A now makes grave goods the main basis for sexing, C reverses the role of the radius, patella and talus; why_wrong rewritten"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Solution mapping with Text 2 speaking; after the fix A and C are twisted details built from the passage’s own nouns (grave goods; radius, patella, talus) and D recombines the two failed standards. No unstated link, so band 6, a strong one."
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w8b1_05",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nHumans have two features that are rare among mammals: leg muscles dominated by fatigue-resistant fibers and an ability to shed the heat of prolonged exertion by sweating. One explanation holds that both traits evolved so that early humans could run game down by persistence. That hypothesis has faced two challenges: running is energetically costly, and accounts of such pursuits among late-twentieth-century foragers are rare. <u>Both observations appear to suggest that endurance pursuits would have been ineffective.</u>\n\nText 2\n\nAnthropologists Eugène Morin and Bruce Winterhalder used foraging theory to estimate the returns of endurance pursuits and analyzed a database of nearly 400 cases drawn from ethnographic and ethnohistoric sources and representing 272 locations around the world. They argue that, in specified contexts, the returns of such pursuits are comparable to those of other premodern hunting methods and that the strategy would probably have been available and attractive to early hominins.",
+      "stem": "Based on the texts, how would Morin and Winterhalder (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By contending that a wider historical record and a model of foraging returns show that such pursuits can be efficient",
+        "By agreeing that running is too costly to be worthwhile for hunters but arguing that early humans pursued game at a walk rather than at a run",
+        "By arguing that endurance pursuits yielded higher returns than other premodern hunting methods in the contexts the researchers specified",
+        "By pointing out that accounts of such pursuits among late-twentieth-century foragers are in fact common rather than rare"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says the cost of running and the rarity of recent accounts “appear to suggest that endurance pursuits would have been ineffective.” Morin and Winterhalder estimate returns with “foraging theory,” analyze “nearly 400 cases” from ethnographic and ethnohistoric sources, and argue that the returns are “comparable to those of other premodern hunting methods” in specified contexts. They would answer that, on fuller evidence, such hunts look efficient.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (invented rebuttal)",
+          "why_wrong": "Text 2 never concedes that running is too costly, and it says nothing about walking; it argues that endurance pursuits can be efficient."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (comparable becomes higher)",
+          "why_wrong": "Morin and Winterhalder say the returns are “comparable to those of other premodern hunting methods” in specified contexts, not higher than them."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (wrong part of the record)",
+          "why_wrong": "Text 2 does not dispute that recent accounts are rare; its nearly 400 cases come from a wider body of “ethnographic and ethnohistoric sources,” and its answer rests on that wider record and on foraging theory."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 147,
+      "sources": [
+        {
+          "what": "Morin, Winterhalder 2024, Nature Human Behaviour 8: 1065 (abstract): fatigue-resistant fibres and sweating; endurance pursuit hypothesis; two challenges, running energetically costly and accounts among late twentieth century foragers rare; both appear to suggest EPs would be ineffective; foraging theory shows EPs can be quite efficient; database of nearly 400 EP cases from 272 locations; return rates comparable to other pre-modern hunting methods in specified contexts; probably available and attractive to Plio/Pleistocene hominins",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38740986/"
+        }
+      ],
+      "notes": "Area: social science (anthropology, human evolution). 2024 is later than most official dates but the study is the one that answers the two named challenges. ‘Early hominins’ renders ‘Plio/Pleistocene hominins’. Text 1’s skeptics are unnamed.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "hardened C and D, which fell to one obvious fact (“single most productive ... in every kind of environment”; traits unrelated to hunting): C now turns “comparable” into “higher”, D claims recent accounts are common; why_wrong rewritten",
+          "key A shortened so it is not the longest option (batch key-longest rate was 7 of 18 against CB 26 percent)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Refute-data in the band-6 form (Text 2’s data overturn the inference); after the fix C (higher, not comparable) and D (recent accounts common) are close twisted details. The key needs both of Text 2’s moves. Band 6."
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.hard.w8b1_06",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nFutabatei Shimei’s Ukigumo (1887–1889), often called the first modern Japanese novel, was among the first works of Japanese fiction composed in the vernacular rather than in classical literary Japanese. Futabatei had studied Russian, and he translated Ivan Turgenev and other Russian realists. <u>The novel’s colloquial, conversational prose, then, was essentially a product of his immersion in Russian fiction.</u>\n\nText 2\n\nFutabatei’s Russian studies matter, but they are only part of the explanation. In a 1906 essay, Futabatei recalled that when he wanted to write but had no idea how to proceed, the critic Tsubouchi Shōyō reminded him of the rakugo of San’yūtei Enchō—a celebrated practitioner of this traditional spoken storytelling—and suggested he try writing exactly as Enchō performed. Futabatei followed the suggestion, and being a Tokyo native, he naturally produced a text in Tokyo dialect.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely characterize the underlined claim in Text 1?",
+      "options": [
+        "As exaggerating how much Futabatei admired the Russian novelists whose works he later translated into Japanese for readers of his own time",
+        "As correctly identifying the source of the novel’s realism but mistaken about which form of the Japanese language the novel was written in",
+        "As failing to recognize that it was Tsubouchi Shōyō, rather than Futabatei himself, who decided what the novel’s story should be about",
+        "As overlooking a homegrown tradition of oral performance that also helped shape the conversational style of Futabatei’s prose"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim treats the novel’s conversational prose as “essentially a product of his immersion in Russian fiction.” The author of Text 2 grants that the Russian studies “matter” but says they are “only part of the explanation”: Tsubouchi suggested that Futabatei try writing “exactly as Enchō performed” rakugo, “this traditional spoken storytelling,” and Futabatei “followed the suggestion.” The author would see the claim as missing this second, Japanese source.",
+      "distractors": {
+        "A": {
+          "recipe": "D6 right verdict, wrong reason",
+          "why_wrong": "Text 2 says nothing about how much Futabatei admired the Russian writers; it adds a second source for his style rather than questioning his admiration."
+        },
+        "B": {
+          "recipe": "D7 half right (invented second half)",
+          "why_wrong": "Both texts agree that the novel uses everyday speech (“the vernacular,” “Tokyo dialect”), so Text 2 does not accuse Text 1 of misidentifying the language."
+        },
+        "C": {
+          "recipe": "D8 wrong target",
+          "why_wrong": "Tsubouchi in Text 2 suggests how to write, not what the story should be about; the underlined claim concerns style, and Text 2 never discusses the novel’s subject."
+        }
+      },
+      "models": [
+        "3.8"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Futabatei Shimei, 余が言文一致の由来 (How I came to write in genbun itchi, 1906), Aozora Bunko: unable to see how to write, he asked Tsubouchi, who said “you know Encho’s rakugo; try writing it just as Encho performs”; being from Tokyo, the result was in Tokyo speech",
+          "url": "https://www.aozora.gr.jp/cards/000006/files/901_16059.html"
+        },
+        {
+          "what": "Japanese Wikipedia, 言文一致: for Ukigumo Futabatei, on Tsubouchi Shoyo’s advice, built his style on transcripts of the first San’yutei Encho’s rakugo; his translations of Turgenev and other Russian works were also a departure from the literary language",
+          "url": "https://ja.wikipedia.org/wiki/言文一致"
+        },
+        {
+          "what": "English Wikipedia, Futabatei Shimei and Genbun itchi: Ukigumo (1887) widely regarded as Japan’s first modern novel, one of the first novels in vernacular rather than classical Japanese; Futabatei studied Russian and translated Turgenev and other Russian realists; Ukigumo published in three parts, 1887 to 1889 (Ukigumo (novel))",
+          "url": "https://en.wikipedia.org/wiki/Futabatei_Shimei"
+        },
+        {
+          "what": "San’yutei Encho, rakugo performer and pioneer of the rakugo revival",
+          "url": "https://en.wikipedia.org/wiki/San%27y%C5%ABtei_Ench%C5%8D"
+        }
+      ],
+      "notes": "Area: literature (Japanese literary history). Reviewer: Text 1’s claim is now the Text 1 author’s own view rather than one attributed to unnamed literary historians, which no fetched page supports. Tsubouchi’s words in the essay (“君は圓朝の落語を知つてゐよう”) are a reminder, not a question. Text 2 paraphrases the 1906 essay, which does not name the work; Japanese Wikipedia ties the advice to Ukigumo. Rakugo is glossed as spoken storytelling, not comic, since Encho was known for serious ghost stories. Literary item with no excerpt, as all official CTC items.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "Text 1 attributed the Russian-only view to “some literary historians”, which no fetched page supports; the claim is now Text 1’s own",
+          "Tsubouchi “asked whether he knew” Encho’s rakugo became “reminded him of”: the 1906 essay (Aozora Bunko, fetched) has “you must know Encho’s rakugo”"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Second-factor item on a little-known literary history case; B and C each keep a true element (realism, Tsubouchi’s role) and fail on a second. Key paraphrases rakugo as a homegrown oral tradition. Band 6."
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_hidden_assumption.hard.w8b1_07",
+      "template": "S2_hidden_assumption",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nAt Chusang, at an elevation above 4,200 meters on the Tibetan Plateau, nineteen human handprints and footprints are preserved in travertine, a mineral deposit formed by hot springs, together with the remnant of a fireplace. In 2002 David Zhang and Sheng-Hua Li dated quartz extracted from baked and unheated travertine using optically stimulated luminescence and obtained ages of approximately 20,000 years, suggesting human habitation of the plateau around the last glacial maximum, when ice age conditions were at their most severe.\n\nText 2\n\nMichael Meyer and colleagues later reanalyzed the site’s chronology. Uranium-thorium dating of the travertine established a minimum age of approximately 7,400 years, while radiocarbon assays constrained the maximum age to between about 8,200 and 12,700 years. On this chronology, the prints date not to the last ice age but to the early Holocene, and the researchers argue that they reflect permanent, preagricultural occupation of the plateau.",
+      "stem": "Based on the texts, Zhang and Li (Text 1) and Meyer’s team (Text 2) would most likely agree with which statement?",
+      "options": [
+        "People who left the prints at Chusang were already living there around the last glacial maximum, about 20,000 years ago.",
+        "Uranium-thorium dating gives more trustworthy ages for travertine than luminescence dating does.",
+        "Determining when the travertine at Chusang formed is a reasonable way to estimate when the prints were made.",
+        "The people who made the prints at Chusang had moved to the plateau from lower elevations to farm."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The two teams disagree sharply about the prints’ age (about 20,000 years against roughly 7,400 to 12,700), but each reaches its date the same way: Zhang and Li “dated quartz extracted from baked and unheated travertine,” and Meyer’s team relied on “Uranium-thorium dating of the travertine.” Both therefore assume that the age of the rock holding the prints indicates when the prints were made.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only (Text 1)",
+          "why_wrong": "This is Zhang and Li’s conclusion; Meyer’s team dates the prints “not to the last ice age but to the early Holocene.”"
+        },
+        "B": {
+          "recipe": "D4 one text only (implied by Text 2’s choice of method), D5",
+          "why_wrong": "Zhang and Li used luminescence and would not grant that it is less trustworthy; neither text compares the reliability of the two methods."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says where the people came from, and Meyer’s team calls the occupation “preagricultural,” so farming is not part of either account."
+        }
+      },
+      "models": [
+        "3.1"
+      ],
+      "word_count": 147,
+      "sources": [
+        {
+          "what": "Zhang, Li 2002, Geophysical Research Letters 29(5), 1072 (abstract): nineteen handprints and footprints of Homo sapiens on hot spring travertine and the remnant of a fireplace at 4200 m; optically stimulated luminescence of quartz from baked and unheated travertine; ages around 20,000; humans living in this area around the last glacial maximum",
+          "url": "https://doi.org/10.1029/2001GL013749"
+        },
+        {
+          "what": "Meyer, Aldenderfer, Wang, Hoffmann et al. 2017, Science 355: 64 (abstract): reanalysis of the chronology of Chusang at about 4270 m; minimum age about 7.4 ka by thorium-230/uranium dating; maximum between about 8.20 and 12.67 cal ka from carbon-14 assays; annual, permanent, preagricultural occupation",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28059763/"
+        },
+        {
+          "what": "Zhang, Li 2017, Science comment: Meyer et al.’s chronology is based on dating the travertine and colluvium deposits that contain or are deposited near the prints (confirms that the dates are dates of the travertine)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28798104/"
+        }
+      ],
+      "notes": "Area: social science (archaeology). The dispute continued (Zhang and Li 2017 comment; Meyer et al. reply) and later work at the same site (Quesang) has reported other ages; the item rests only on the two dated studies and their shared method. ‘More than 4,200 meters’ covers both papers’ elevations (4200 m and about 4270 m). Model 3.1: the texts dispute a conclusion but share the method that produces it.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "S2_hidden_assumption has no band-7 official item. The key is an assumption neither text states, and A and B are each true of one side only. Strong band 6."
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S3_difference.hard.w8b1_08",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nBernal Díaz del Castillo, a conquistador who participated in Hernán Cortés’s conquest of the Aztec Empire, produced in his True History of the Conquest of New Spain one of only two firsthand accounts of the Aztecs’ overthrow. Yet Díaz began composing his chronicle almost thirty years after the events, relying on recollections that were by then decades old. Unsurprisingly, this otherwise vivid narrative contains numerous inaccuracies.\n\nText 2\n\nThe True History is a valuable historical artifact, but readers should consider Díaz’s motivations. He believed that Cortés’s letters to the king, and the biography by Cortés’s chaplain Francisco López de Gómara, gave Cortés most of the credit while minimizing the sacrifices of the other soldiers and their Indigenous allies. Díaz, who felt that the Spanish government had failed to acknowledge his efforts, wrote partly to correct that record, and his account reflects the resulting biases.",
+      "stem": "Which choice best describes a difference in how the authors of Text 1 and Text 2 view the True History of the Conquest of New Spain?",
+      "options": [
+        "The author of Text 1 suggests that Díaz wrote mainly to win recognition for himself, while the author of Text 2 argues that Díaz’s memory of the conquest had faded by the time he wrote.",
+        "The author of Text 1 traces the work’s flaws to the long delay between the events and their recording, while the author of Text 2 stresses the grievances that shaped Díaz’s purpose.",
+        "The author of Text 1 doubts that Díaz witnessed many of the events he describes, while the author of Text 2 considers Díaz’s account more accurate than the biography written by Gómara.",
+        "The author of Text 1 values the work chiefly for the vividness of its narrative, while the author of Text 2 dismisses it as too biased to be of real use to historians of the conquest."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The author of Text 1 explains the work’s “numerous inaccuracies” by the fact that Díaz began “almost thirty years after the events,” “relying on recollections that were by then decades old.” The author of Text 2 instead points to his motive: Díaz felt Cortés took “most of the credit” and that the government “had failed to acknowledge his efforts,” so “his account reflects the resulting biases.” One stresses the delay, the other the purpose.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 values swapped",
+          "why_wrong": "The two halves are reversed: Text 1 is the one concerned with Díaz’s fading recollections, and Text 2 is the one concerned with his wish for recognition."
+        },
+        "C": {
+          "recipe": "D7 both halves unsupported",
+          "why_wrong": "Text 1 calls the work a “firsthand” account, so it does not doubt that Díaz was present; Text 2 never ranks Díaz’s account against Gómara’s biography for accuracy."
+        },
+        "D": {
+          "recipe": "D7 half wrong on each side",
+          "why_wrong": "Text 1 values the work as one of “only two firsthand accounts,” not chiefly for its style, and Text 2 calls it “a valuable historical artifact” rather than dismissing it."
+        }
+      },
+      "models": [
+        "3.10"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "English Wikipedia, Bernal Díaz del Castillo: soldier in the conquest of the Aztec Empire under Cortés; wrote the True History in his later years as an encomendero in Guatemala; began almost thirty years after the events; revised it in response to Cortés’s letters to the king, which he saw as Cortés taking most of the credit while minimizing the efforts and sacrifices of the other Spaniards; disputed Gómara’s biography; felt the Spanish government had failed to acknowledge his efforts; written decades after the events and containing numerous inaccuracies and biases; one of only two first-hand accounts; a valuable historical artifact",
+          "url": "https://en.wikipedia.org/wiki/Bernal_D%C3%ADaz_del_Castillo"
+        }
+      ],
+      "notes": "Area: history (historiography of the conquest of Mexico). Both texts are evaluative authors’ voices built only from the source’s facts. ‘Chaplain’ for Gómara is the source’s word. Axis: source of the work’s flaws (memory over time vs motive).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "S3_difference has no band-7 official item. A swaps the two views, C and D each have a half drawn from the texts. Band 6."
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w8b1_09",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nAccording to the facial feedback hypothesis, people’s facial expressions influence how they feel: smiling, for instance, should make a person happier. In one well-known kind of experiment, participants hold a pen in their mouths in a way that draws their faces into a smile without their being told the purpose. <u>Supporters of the hypothesis have taken results from such tasks to mean that even subtle, unnoticed changes in expression can alter people’s emotions.</u>\n\nText 2\n\nBecause evidence for the facial feedback hypothesis has been mixed, researchers including both supporters and skeptics of the idea formed the Many Smiles Collaboration. In a study of 3,878 participants in 19 countries, they found that imitating smiling expressions and deliberately moving the face into a smile could both amplify and initiate feelings of happiness. When smiles were produced unobtrusively with the pen-in-mouth task, however, the evidence of an effect was less conclusive.",
+      "stem": "Based on the texts, how would the researchers in Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By suggesting that the claim is better supported for deliberate smiles than for subtle ones made without awareness",
+        "By arguing that changing one’s facial expression has no measurable effect on how happy a person feels",
+        "By noting that the pen-in-mouth task worked in some of the 19 countries studied but not in others",
+        "By recommending that future studies of facial feedback examine emotions other than happiness, such as anger or fear"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that “even subtle, unnoticed changes in expression” can alter emotions. The Many Smiles researchers found that imitating smiles and “deliberately moving the face into a smile” increased happiness, but that with the unobtrusive pen-in-mouth task “the evidence of an effect was less conclusive.” They would say the claim is better supported for deliberate smiles than for subtle ones.",
+      "distractors": {
+        "B": {
+          "recipe": "D5/D2 overstatement against the finding",
+          "why_wrong": "Text 2 reports that deliberate smiling “could both amplify and initiate feelings of happiness,” so the researchers would not deny any effect."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions 19 countries only to describe the sample; it reports no country-by-country difference for the pen task."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses anger or fear or recommends studying them; the question is whether the underlined claim about subtle expressions holds."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Coles et al. (Many Smiles Collaboration) 2022, Nature Human Behaviour 6: 1731 (abstract): facial feedback hypothesis; evidence mixed; global adversarial collaboration; 3,878 participants in 19 countries; facial mimicry and voluntary facial action tasks could both amplify and initiate feelings of happiness; evidence less conclusive when facial feedback was manipulated unobtrusively via a pen-in-mouth task",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36266452/"
+        }
+      ],
+      "notes": "Area: social science (psychology). ‘Supporters and skeptics’ renders ‘adversarial collaboration’. Text 1’s pen task is described from the Many Smiles abstract (‘manipulated unobtrusively via a pen-in-mouth task’); no classic study is named, to avoid a textbook subject.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w8b1_10",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nWatching someone scratch can make an observer start scratching too, a phenomenon called contagious itch that is ubiquitous in human society. Whether it exists in rodents was unclear until 2017, when Yao-Qing Yu and colleagues reported that normal mice scratched after observing genetically modified mice that scratch excessively. The team linked the behavior to activity in a part of the brain called the suprachiasmatic nucleus. <u>They concluded that contagious itch occurs in mice.</u>\n\nText 2\n\nJaquette Liljencrantz and colleagues set out to extend this finding using a different kind of demonstrator. Instead of genetically modified mice, they used mice given histamine, a well-established way to produce acute itch, and allowed normal mice to watch them scratch. Despite applying multiple approaches to analyzing the observers’ behavior, the team was unable to find contagious scratching.",
+      "stem": "Based on the texts, how would Liljencrantz and colleagues (Text 2) most likely respond to the conclusion in the underlined sentence in Text 1?",
+      "options": [
+        "By concluding that mice are not influenced in any way by the behavior of other mice they observe",
+        "By arguing that histamine produces more intense scratching in mice than genetic modification does",
+        "By questioning whether the suprachiasmatic nucleus plays any part in how mice experience itching",
+        "By cautioning that the effect may not appear under conditions different from those of Yu’s study"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Yu’s team saw contagious scratching when the demonstrators were “genetically modified mice that scratch excessively.” Liljencrantz’s team changed the demonstrators to histamine-treated mice and “was unable to find contagious scratching.” They would therefore caution that the conclusion may hold only under conditions like those of Yu’s study.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overgeneralization",
+          "why_wrong": "Text 2 reports one negative result about scratching; it draws no conclusion about every way mice might influence one another."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 compares nothing about how much the two kinds of demonstrators scratched; it reports only that the observers did not scratch more."
+        },
+        "C": {
+          "recipe": "D8 wrong target",
+          "why_wrong": "Text 2 never discusses the suprachiasmatic nucleus; its result concerns whether the behavior appears with a different kind of demonstrator."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.8"
+      ],
+      "word_count": 131,
+      "sources": [
+        {
+          "what": "Yu, Barry, Hao, Liu, Chen 2017, Science 355: 1072 (abstract): whether contagious itch exists in rodents was unclear; mice scratched after observing a conspecific scratching; increased activity in the suprachiasmatic nucleus; GRP-GRPR signalling necessary and sufficient",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28280205/"
+        },
+        {
+          "what": "Liljencrantz, Pitcher, Low, Bauer, Bushnell 2017, Science comment (abstract): Yu et al. state that contagious itch occurs in mice based on normal mice observing excessive scratching in genetically modified demonstrators; using multiple behavioral analysis approaches, unable to extend the findings to normal mice observing the histamine model of acute itch",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28706013/"
+        }
+      ],
+      "notes": "Area: natural science (neuroscience, animal behavior). Yu’s group replied (Science 2017, aan5000) that histamine-treated mice scratch too little for the test; Text 2 gives Liljencrantz’s result only. The underlined sentence is Liljencrantz’s own summary of Yu’s claim (‘contagious itch occurs in mice’). Medium options are short single-clause By shells.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w8b1_11",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nThe use of sticks or other probes as tools has been recorded in every long-term study population of chimpanzees across Africa except one: the chimpanzees of Budongo, Uganda. After 25 years of observation, stick-tool use remains absent there, both in natural circumstances and when researchers have set up experiments that strongly encourage it. Instead, Budongo chimpanzees employ a rich repertoire of leaves as tools for a variety of dietary and hygienic tasks.\n\nText 2\n\nIn other chimpanzee communities, one use of stick tools is feeding on aggressive army ants of the genus Dorylus, which chimpanzees consume at every long-term study site outside mid-western Uganda. In 2016, Steven Mugisha, Klaus Zuberbühler, and Catherine Hobaiter reported the first observation of army-ant feeding in Budongo: chimpanzees of the forest’s Waibira community fed on a ground swarm of the ants, using detached leaves to do so.",
+      "stem": "Based on the texts, what would the author of Text 1 most likely say about the observation described in Text 2?",
+      "options": [
+        "It shows that Budongo chimpanzees began using stick tools once they started feeding on army ants.",
+        "It indicates that leaves are a more effective tool than sticks for feeding on aggressive army ants.",
+        "It fits the pattern at Budongo, since a task often done with sticks elsewhere was done there with leaves instead.",
+        "It suggests that Budongo chimpanzees avoid stick tools because army ants are absent there."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says stick-tool use “remains absent” at Budongo and that the chimpanzees there use “a rich repertoire of leaves as tools.” Text 2 reports that army ants, which other communities eat partly with stick tools, were eaten at Budongo “using detached leaves.” The author of Text 1 would see the observation as one more case of the same pattern.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 reverses the observation",
+          "why_wrong": "Text 2 says the chimpanzees used “detached leaves,” not sticks, so the observation shows no adoption of stick tools."
+        },
+        "B": {
+          "recipe": "D1 unaddressed comparison",
+          "why_wrong": "Neither text compares how well leaves and sticks work for eating army ants; Text 2 only describes which tool was used."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 shows that army ants are present in Budongo (the chimpanzees fed on “a ground swarm”), and Text 1 says stick tools are absent even in experiments that encourage them."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Mugisha, Zuberbuhler, Hobaiter 2016, Primates 57: 133 (abstract): stick- or probe-tool use recorded in all long-term study populations except Budongo; after 25 years, absent under natural circumstances and strong experimental scaffolding; rich repertoire of leaf-tools for dietary and hygiene tasks; stick tools used in other communities to feed on aggressive Dorylus army ants, consumed at all long-term sites outside mid-Western Uganda; first observation of army-ant feeding in Budongo, Waibira community, detached leaves on a ground swarm",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27038810/"
+        }
+      ],
+      "notes": "Area: natural science (primatology). Both texts draw on one paper: Text 1 gives the general pattern (frame), Text 2 the new case. The paper asks whether leaf use here counts as tool use; the texts say only that leaves were used. Full author names from Crossref.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w8b1_12",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nVenomous animals, such as snakes and scorpions, have toxins together with a mechanism for delivering them into another animal, such as fangs or a stinger. Most amphibians produce toxic secretions in glands in their skin, which protect them against predators. <u>But because amphibians lack any means of introducing these toxins into another animal, they have been considered poisonous rather than venomous.</u>\n\nText 2\n\nCarlos Jared and colleagues studied two species of Brazilian tree frog, Corythomantis greeningi and Aparasphenodon brunoi. The frogs’ skin secretions proved more lethal than the venom of Brazilian pit vipers in the genus Bothrops. Moreover, bony spines on the frogs’ skulls pierce the skin in areas where toxin-producing glands are concentrated, so a wound made by the spines could receive the secretions. The researchers concluded that the two frogs are venomous.",
+      "stem": "Based on the texts, how would Jared and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that amphibians lack a way to deliver their toxins but arguing that some amphibian secretions are deadlier than snake venom",
+        "By pointing out that at least some amphibians do have a way to introduce their skin toxins into other animals",
+        "By noting that the frogs they studied use their skin toxins mainly to capture prey rather than to defend themselves",
+        "By arguing that a toxin should be called venom only if it is more lethal than the venom of pit vipers"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that amphibians “lack any means of introducing these toxins into another animal” and so have been considered poisonous rather than venomous. Jared’s team found that in two Brazilian frogs, “bony spines on the frogs’ skulls pierce the skin in areas where toxin-producing glands are concentrated,” so the secretions could enter a wound, and concluded that the frogs “are venomous.” They would point out that some amphibians do have a delivery mechanism.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side (concedes the point Text 2 rejects)",
+          "why_wrong": "Text 2 does report secretions more lethal than pit viper venom, but its main point is that the frogs’ skull spines deliver those secretions, so the team would not agree that amphibians lack a delivery mechanism."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about the frogs capturing prey; it describes how the spines could deliver the secretions into a wound."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The pit vipers appear only as a comparison of lethality; the team calls the frogs venomous because they have a delivery mechanism, not because of a lethality threshold."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10"
+      ],
+      "word_count": 132,
+      "sources": [
+        {
+          "what": "Jared, Mailho-Fontana, Antoniazzi, Mendes, Barbaro, Rodrigues, Brodie 2015, Current Biology 25: 2166–2170, “Venomous Frogs Use Heads as Weapons” (abstract): venomous animals have toxins with delivery mechanisms; amphibians have been considered poisonous rather than venomous because delivery mechanisms are absent; skin secretions of Brazilian hylid frogs Corythomantis greeningi and Aparasphenodon brunoi more toxic than the venoms of Bothrops pitvipers; bony spines on the skull pierce the skin in areas with concentrations of skin glands; tiny amounts introduced into a wound caused by the head spines could be dangerous; the frogs are therefore venomous",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26255851/"
+        }
+      ],
+      "notes": "Area: natural science (herpetology). Reviewer replacement: the Grotte Mandrin subject (Neronian modern humans about 54,000 years ago) is official Boundaries item 0b005ae2. Text 1’s claim restates the received view the abstract gives (“amphibians have been considered poisonous rather than venomous because delivery mechanisms are absent”). ‘Tree frog’ renders ‘hylid’. The abstract says the secretions introduced into a wound “could be dangerous”; Text 2 keeps that modal.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "replaced: Grotte Mandrin (Neronian modern humans about 54,000 years ago) repeats official Boundaries item 0b005ae2; new subject Jared et al. 2015, venomous Brazilian frogs whose skull spines deliver skin toxins (PubMed abstract fetched, claimed in claims.txt)"
+        ],
+        "status": "fixed",
+        "note": "blind solve of the replaced Mandrin item agreed (B); the new item was solved fresh by the reviewer (B, the only option Text 2 supports)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_rival_hypothesis.medium.w8b1_13",
+      "template": "S1_rival_hypothesis",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nThe May 2018 rift intrusion and eruption of Kīlauea Volcano in Hawaiʻi was one of the volcano’s most extraordinary eruptive sequences in at least 200 years, and it was preceded by several months of unusually high precipitation. Jamie Farquharson and Falk Amelung propose that rainwater infiltrating the volcano raised the pressure of water in the rock one to three kilometers down, weakening the rift zone until magma could intrude. That trigger, they argue, is consistent with the absence of swelling at the summit before the eruption.\n\nText 2\n\nMichael Poland and colleagues disagree. They argue that Kīlauea’s 2018 eruption was instead caused by significant pressurization of the volcano before it erupted, that the rainfall preceding the eruption was not extreme, and that there is no significant correlation between rain and eruptions at Kīlauea.",
+      "stem": "Based on the texts, how would Poland and colleagues (Text 2) most likely respond to the hypothesis presented in Text 1?",
+      "options": [
+        "By agreeing that heavy rain weakened the rift zone but arguing that the eruption actually began at the summit instead",
+        "By insisting that heavy rainfall makes eruptions at Kīlauea less likely rather than more likely",
+        "By recommending that groundwater beneath the volcano be monitored more closely during wet seasons",
+        "By arguing that it overstates how unusual the rain was and overlooks pressure building within the volcano"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Farquharson and Amelung attribute the eruption to “unusually high precipitation” and point to “the absence of swelling at the summit.” Poland’s team argues that the eruption “was instead caused by significant pressurization of the volcano” and that “the rainfall preceding the eruption was not extreme,” so they would say the hypothesis exaggerates the rain and misses the buildup of pressure.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (wrong concession, invented location)",
+          "why_wrong": "Poland’s team does not grant that rain weakened the volcano, and neither text says the eruption began at the summit."
+        },
+        "B": {
+          "recipe": "D5 overstatement (reverses the claim)",
+          "why_wrong": "Text 2 says there is “no significant correlation between rain and eruptions,” not that rain makes eruptions less likely."
+        },
+        "C": {
+          "recipe": "D9 generic recommendation",
+          "why_wrong": "Neither text recommends monitoring groundwater; Text 2 disputes the role of rain altogether."
+        }
+      },
+      "models": [
+        "2.5"
+      ],
+      "word_count": 131,
+      "sources": [
+        {
+          "what": "Farquharson, Amelung 2020, Nature 580: 491–495 (abstract): May 2018 rift intrusion and eruption one of the most extraordinary eruptive sequences in at least 200 years; preceded by several months of anomalously high precipitation; rainfall infiltration increased pore pressure at depths of 1 to 3 km; weakening and failure of the edifice, opportunistic dyke intrusion; consistent with the lack of precursory summit inflation",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32322079/"
+        },
+        {
+          "what": "Poland, Hurwitz, Kauahikaua et al. 2022, Nature 602: E7 (Matters Arising summary): argue that Kilauea’s 2018 eruption was instead caused by significant pre-eruptive pressurization, that pre-eruptive rainfall was not extreme, and that there is no significant correlation between rain and eruptions at Kilauea",
+          "url": "https://www.nature.com/articles/s41586-021-04163-1"
+        }
+      ],
+      "notes": "Area: natural science (volcanology). Farquharson and Amelung replied (Nature 2022, s41586-021-04164-0); Text 2 states Poland’s argument as an argument. ‘Pressure of water in the rock’ renders ‘pore pressure’. Pressurization is left unspecified because the summary does not say what was measured.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "source line gave Nature 581: 302; the paper is Nature 580: 491–495 (PubMed 32322079)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w8b1_14",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nLarge carnivores sometimes kill other carnivore species, a behavior known as intraguild killing, and theory about it is central to the study of carnivore communities. The standard view treats such killing as a product of competition: a predator eliminates rivals for its food and territory. Because the behavior is cryptic and rarely witnessed, however, that view has been difficult to evaluate with direct evidence.\n\nText 2\n\nTo get around that difficulty, Gonçalo Curveira-Santos and colleagues used a novel data source: photographs posted online that show one African carnivore attacking another. Compared with earlier reviews, their network included 10 more species and nearly twice as many interactions, and killing occurred over a wider range of body sizes than competition-based views predict. Large cats in particular attacked carnivores of many sizes, suggesting that predatory and incidental killing play a larger role than current theory allows.",
+      "stem": "Based on the texts, how would Curveira-Santos and colleagues (Text 2) most likely respond to the standard view presented in Text 1?",
+      "options": [
+        "By suggesting that competition is not the only reason large carnivores kill other carnivore species",
+        "By arguing that large cats kill other carnivores mainly so that they can eat them rather than to remove competitors",
+        "By noting that intraguild killing is less common among African carnivores than earlier reviews reported",
+        "By claiming that online photographs are less dependable than direct field observations"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says the standard view treats intraguild killing “as a product of competition.” Curveira-Santos’s team found killing “over a wider range of body sizes than competition-based views predict,” suggesting that “predatory and incidental killing play a larger role than current theory allows.” They would respond that competition is not the whole explanation.",
+      "distractors": {
+        "B": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 says predatory and incidental killing play “a larger role than current theory allows,” not that eating the victims is the main reason."
+        },
+        "C": {
+          "recipe": "D2 reverses the finding",
+          "why_wrong": "The team’s network found “nearly twice as many interactions” as earlier reviews, so the behavior appears more widespread, not less."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 introduces the photographs with “To get around that difficulty” and never ranks them below direct field observations."
+        }
+      },
+      "models": [
+        "2.7",
+        "1.15"
+      ],
+      "word_count": 141,
+      "sources": [
+        {
+          "what": "Curveira-Santos, Gigliotti, Silva, Sutherland, Foord, Santos-Reis, Swanepoel 2022, Ecology 103: e03600 (abstract): theory on intraguild killing central to carnivore community ecology; cryptic nature hinders empirical evaluation; novel data source, online photographs of interspecific aggression between African carnivores; 10 more species and nearly twice as many interactions than seminal reviews; IGK over a wider range of body-mass ratios than predicted by competition-based views; large species, particularly hypercarnivore felids, target carnivores with a wide range of body sizes; current theory incomplete, underestimating alternative competition pathways and the role of predatory and incidental killing",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34816428/"
+        }
+      ],
+      "notes": "Area: natural science (ecology). ‘Rivals for its food and territory’ glosses competition generally; the abstract’s ‘alternative competition pathways’ is left out so the key stays on the second factor the paper names (predatory and incidental killing). ‘Body sizes’ renders ‘body-mass ratios’.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "key A shortened and B lengthened (“rather than to remove competitors”) so the key is no longer the longest option; B stays wrong because Text 2 says only that predatory and incidental killing play a larger role than theory allows"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w8b1_15",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "passage": "Text 1\n\nAbout 42,000 years ago, Earth’s magnetic poles underwent a major reversal known as the Laschamps excursion. Using ancient kauri trees from New Zealand, Alan Cooper and colleagues built a detailed record of atmospheric radiocarbon across the event. Combining it with climate modeling, they argue that the weakened magnetic field, together with periods of low solar activity, altered atmospheric ozone and circulation and drove global climate shifts that caused extinctions and transformations in the archaeological record.\n\nText 2\n\nAndrea Picin and colleagues are not convinced that the geomagnetic inversion around 42,000 years ago had such sweeping consequences. Drawing on other studies of the archaeological, paleoanthropological, and genetic records, they contend that the proposal that the inversion caused major behavioral changes among prehistoric groups, as well as the extinction of humans and large animals, remains unproven.",
+      "stem": "Based on the texts, Cooper and colleagues (Text 1) and Picin and colleagues (Text 2) would most likely agree with which statement?",
+      "options": [
+        "The Laschamps excursion helped bring about the extinction of several species of large animals.",
+        "Kauri trees from New Zealand offer the only reliable record of past changes in Earth’s magnetic field.",
+        "Earth’s magnetic field underwent a major change around 42,000 years ago.",
+        "Changes in solar activity had little influence on Earth’s climate 42,000 years ago."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Cooper’s team says that “About 42,000 years ago,” the magnetic poles underwent “a major reversal,” and Picin’s team refers to “the geomagnetic inversion around 42,000 years ago” while disputing only its effects. Both texts therefore accept that the magnetic field changed markedly at that time.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only (Text 1)",
+          "why_wrong": "This is Cooper’s claim; Picin’s team says the idea that the inversion caused the extinction of large animals “remains unproven.”"
+        },
+        "B": {
+          "recipe": "D5 overstatement of a Text 1 detail",
+          "why_wrong": "Text 1 uses kauri trees for a radiocarbon record but never calls them the only reliable source, and Text 2 does not discuss them."
+        },
+        "D": {
+          "recipe": "D2 contradicts Text 1",
+          "why_wrong": "Cooper’s team says low solar activity, together with the weak field, helped drive climate shifts, so they would not agree."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3"
+      ],
+      "word_count": 132,
+      "sources": [
+        {
+          "what": "Cooper et al. 2021, Science 371: 811 (abstract): last major magnetic inversion, the Laschamps Excursion, 41 to 42 ka; ancient New Zealand kauri trees give a detailed record of atmospheric radiocarbon; global chemistry-climate modeling; geomagnetic field minima about 42 ka with Grand Solar Minima caused changes in atmospheric ozone and circulation, synchronous global climate shifts, environmental changes, extinction events and transformations in the archaeological record",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33602851/"
+        },
+        {
+          "what": "Picin, Benazzi, Blasco et al. 2021, Science comment (abstract): Cooper et al. propose that the Laschamps geomagnetic inversion about 42,000 years ago drove global climatic shifts causing behavioral changes in prehistoric groups and human and megafaunal extinction; other studies indicate the proposition is unproven from the archaeological, paleoanthropological and genetic records",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34793212/"
+        }
+      ],
+      "notes": "Area: natural science (geophysics) with archaeology. Cooper’s team replied (Science 2021, abi9756); Text 2 states Picin’s argument only. ‘Periods of low solar activity’ renders ‘Grand Solar Minima’. Shared premise: the excursion happened; the dispute is its effects (model 1.5 pattern at medium).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.medium.w8b1_16",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nFor much of the 1800s and early 1900s, musicians lacked a universally accepted frequency for the note A above middle C, the reference pitch for tuning instruments. In the 1860s France established a standard of 435 hertz, subsequently adopted by many countries and organizations; British piano tuners settled on 439 hertz in 1899; and the American music industry reached an informal standard of 440 hertz in 1926. Consequently, the identical note could be tuned differently in different countries.\n\nText 2\n\nIn May 1939, delegates from France, Germany, the Netherlands, Italy, and England convened at the BBC’s Broadcasting House in London to address the question of concert pitch and agreed on a standard of 440 hertz. The International Organization for Standardization adopted this standard in 1955 and formalized it in 1975. Even so, the standard is not universally followed: ensembles specializing in early music continue to use older, lower pitches.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the situation described in Text 1?",
+      "options": [
+        "By pointing out that France’s 435-hertz standard was eventually adopted by most other countries",
+        "By noting that an international agreement later addressed it, though not all musicians follow it",
+        "By recommending that early-music ensembles return to the pitches used in the nineteenth century",
+        "By arguing that differences in tuning matter less to listeners than musicians tend to assume"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes a time when “the identical note could be tuned differently in different countries.” Text 2 reports that delegates in 1939 “agreed on a standard of 440 hertz,” later formalized by the International Organization for Standardization, while noting that the standard “is not universally followed.” The author would present the agreement as a largely successful response to the problem.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "France’s 435-hertz standard comes from Text 1; Text 2 reports that the agreed standard was 440 hertz, not 435."
+        },
+        "C": {
+          "recipe": "D1 unaddressed recommendation",
+          "why_wrong": "Text 2 says early-music ensembles already “continue to use older, lower pitches”; it recommends nothing to them."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses how listeners perceive differences in tuning."
+        }
+      },
+      "models": [
+        "2.11"
+      ],
+      "word_count": 147,
+      "sources": [
+        {
+          "what": "English Wikipedia, A440 (pitch standard): French standard of 435 Hz in the 1860s, adopted by many countries and organizations; British piano tuners adopted A439 in 1899; American music industry informal standard of 440 Hz in 1926; May 1939 delegates from France, Germany, the Netherlands, Italy and England at Broadcasting House, London, agreed on A440; taken up by ISO in 1955 as Recommendation R 16, formalized 1975 as ISO 16; not universally adhered to, early-music ensembles continue to use older, lower pitch levels",
+          "url": "https://en.wikipedia.org/wiki/A440_(pitch_standard)"
+        },
+        {
+          "what": "Lynn Cavanagh, A brief history of the establishment of international standard pitch a = 440 hertz (cited by the Wikipedia article for the 1939 conference)",
+          "url": "https://www.wam.hr/sadrzaj/us/Cavanagh_440Hz.pdf"
+        }
+      ],
+      "notes": "Area: arts (music history). The ‘not universally followed’ caveat is kept, as the source states it. ‘The reference note for tuning instruments’ follows the source’s ‘tuning standard for the musical note of A above middle C’.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w8b1_17",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "passage": "Text 1\n\nPlants pollinated by bats or hummingbirds produce rather dilute nectar, even though these animals prefer more concentrated sugar solutions. To study this puzzle, Vladislav Nachev and colleagues let wild bats in a tropical rainforest visit computer-controlled flowers whose nectar could evolve. The flowers evolved relatively dilute nectar. The team explains the result by how bats value nectar: the strength of their preference for sweeter nectar weakens as nectar gets sweeter.\n\nText 2\n\nGraham Pyke and Nickolas Waser are not convinced by Nachev’s explanation. They argue that the team made unrealistic assumptions about the mental abilities of bats and that its explanation cannot predict the nectar concentrations actually observed in bat flowers. With realistic assumptions about how nectar evolves, they say, the dilute nectar of bat-pollinated plants is not a puzzle at all.",
+      "stem": "Based on the texts, both Nachev’s team (Text 1) and Pyke and Waser (Text 2) would most likely agree with which statement?",
+      "options": [
+        "Bats care less about sugar differences when nectar is already quite sweet.",
+        "Hummingbirds can detect smaller differences in sugar than bats can.",
+        "Computer-controlled flowers attract more bats than real flowers do.",
+        "Plants that rely on bats for pollination tend to produce relatively dilute nectar."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The texts disagree about why bat flowers have the nectar they do, but both accept the basic fact. Text 1 says such plants “produce rather dilute nectar,” and Text 2 refers to “the dilute nectar of bat-pollinated plants.” Both would agree that this nectar tends to be dilute.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only (Text 1)",
+          "why_wrong": "This is Nachev’s explanation; Pyke and Waser say it rests on “unrealistic assumptions about the mental abilities of bats.”"
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text compares how well hummingbirds and bats detect sugar."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 mentions computer-controlled flowers only as the experiment’s setup and never compares them with real flowers."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.12"
+      ],
+      "word_count": 130,
+      "sources": [
+        {
+          "what": "Nachev, Stich, Winter, Bond, Kamil, Winter 2017, Science 355: 75 (abstract): plants pollinated by hummingbirds or bats produce dilute nectars though these animals prefer more concentrated sugar solutions; lower quality nectars evolve when the strength of preferring higher qualities diminishes as magnitudes increase; virtual evolution experiment in the tropical rainforest, bats visited computer-automated flowers with simulated genomes that evolved relatively dilute nectars",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28059766/"
+        },
+        {
+          "what": "Pyke, Waser 2017, Science comment (abstract): Nachev et al. present dilute nectar in bat-pollinated plants as paradoxical; paradox disappears with realistic assumptions about nectar evolution; unrealistic assumptions about the cognitive abilities of bat pollinators; cannot predict observed nectar concentrations of bat flowers",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29217542/"
+        }
+      ],
+      "notes": "Area: natural science (pollination ecology). Nachev and Winter replied (Science 2017, aao2622). Easy agreement item: the shared fact sits under a dispute about the explanation (model 1.5). ‘Mental abilities’ renders ‘cognitive abilities’.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.easy.w8b1_18",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "passage": "Text 1\n\nEarly photographs required long exposures. The earliest known photograph needed exposures of about eight hours, so it could record only objects that did not move. By 1838 Louis Daguerre had developed a method that cut the exposure to four or five minutes, a huge improvement. Even so, people walking or riding through a scene during an exposure that long moved too much to leave an image on the plate.\n\nText 2\n\nLouis Daguerre’s Boulevard du Temple, taken from a window in Daguerre’s studio around 1838, seems at first to show an empty Paris street, though the boulevard would have been busy with people and horses. At the corner near the bottom left, however, are two figures: what appears to be a man having his boots polished, and the person polishing them. The image is widely considered the earliest surviving photograph to include a person.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the two figures in Boulevard du Temple described in Text 2?",
+      "options": [
+        "As unsurprising, because people who stayed in one place for several minutes could be recorded when moving passersby could not",
+        "As puzzling, because Daguerre’s method could record only objects that stayed perfectly still for many hours",
+        "As unusual, because photographers in the 1830s rarely pointed their cameras at busy city streets",
+        "As expected, because Daguerre asked people to pose on the street while he made his photograph"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that with exposures of “four or five minutes,” people “walking or riding through a scene” moved too much to be recorded. Text 2 describes an apparently empty busy street in which the only visible people are a man “having his boots polished” and the person polishing them, who would have stayed in place. The author of Text 1 would find the figures unsurprising.",
+      "distractors": {
+        "B": {
+          "recipe": "D6 wrong reason (twisted detail)",
+          "why_wrong": "The hours-long exposure belongs to the earliest photograph; Text 1 says Daguerre’s method needed only “four or five minutes.”"
+        },
+        "C": {
+          "recipe": "D6 wrong reason (unaddressed add-on)",
+          "why_wrong": "Neither text says how often photographers of the 1830s photographed streets."
+        },
+        "D": {
+          "recipe": "D6 wrong reason (unsupported claim)",
+          "why_wrong": "Text 2 does not say Daguerre asked anyone to pose; it presents the figures as people who happened to be there."
+        }
+      },
+      "models": [
+        "1.11"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "English Wikipedia, Boulevard du Temple (photograph): made 1838 (or possibly 1837) from a window in Daguerre’s studio; earliest known photograph (View from the Window at Le Gras) required multiple eight-hour exposures so only static objects; by 1838 Daguerre reduced exposure to four to five minutes; boulevard busy with people and horse traffic; only people recorded were two keeping still, a bootblack and his customer, at the corner at lower left; 1839 description of a man having his boots polished; widely considered the earliest surviving photograph to include an image of a human",
+          "url": "https://en.wikipedia.org/wiki/Boulevard_du_Temple_(photograph)"
+        }
+      ],
+      "notes": "Area: arts (history of photography). The source notes a suggestion that the bootblack may be a water pump; the passage keeps ‘what appears to be’ and says ‘the person polishing them’ as the main account does. Text 1’s last sentence is inferred from the source’s statement that the busy street left only the two still figures.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "replaced": [
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w8b1_12",
+      "old_subject": "Grotte Mandrin, Slimak et al. 2022",
+      "reason": "premise is official boundaries 0b005ae2 (Neronian tools, modern humans in France 54,000 years ago)"
+    }
+  ]
+}

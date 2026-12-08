@@ -1,0 +1,1187 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w13b1",
+  "domain": "Craft and Structure",
+  "done": true,
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S1_framework_critique",
+        "name": "Respond: critique of the target's framework or standard"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      },
+      {
+        "code": "S2_hidden_assumption",
+        "name": "Agree: shared methodological assumption under a dispute"
+      },
+      {
+        "code": "S3_difference",
+        "name": "Difference: how the two authors view an object, compared on one axis"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w13b1_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nOxybenzone, an ultraviolet filter found in many sunscreens, washes off swimmers and accumulates in coastal waters. In laboratory experiments, Craig Downs and colleagues exposed larvae of a reef-building coral to oxybenzone and observed deformities and mortality, with the damage intensifying under illumination. <u>Because the team also detected the chemical in seawater near reefs in Hawaii and the US Virgin Islands, they concluded that oxybenzone is a threat to efforts to conserve coral reefs.</u>\n\nText 2\n\nFew researchers dispute that oxybenzone can injure coral larvae at the concentrations used in laboratory experiments. What determines the risk to reefs, however, is how much of the chemical corals actually encounter. When Carys Mitchelmore and colleagues sampled surface seawater at 19 sites around Oahu, Hawaii, they measured less than 10 nanograms of oxybenzone per liter at most locations, hundreds of times below the concentrations that deformed larvae in Downs’s experiments.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined conclusion in Text 1?",
+      "options": [
+        "By agreeing that oxybenzone is present in seawater near Hawaiian reefs but contending that it damages coral larvae only when they are kept in darkness",
+        "By granting that oxybenzone can damage coral but doubting that corals on actual reefs are exposed to enough of the chemical to be harmed",
+        "By questioning whether the laboratory tests showed real harm to the larvae but conceding that oxybenzone reaches high levels near some Hawaiian beaches",
+        "By accepting that oxybenzone levels around Oahu are currently low but warning that they will probably rise as more swimmers visit Hawaii’s reefs"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s conclusion is that oxybenzone “is a threat to efforts to conserve coral reefs.” The author of Text 2 grants part of the basis for it: “Few researchers dispute that oxybenzone can injure coral larvae at the concentrations used in laboratory experiments.” But the author then argues that the risk depends on “how much of the chemical corals actually encounter” and reports that most sites around Oahu had levels “hundreds of times below the concentrations that deformed larvae in Downs’s experiments.” So the author would accept that the chemical can harm coral while doubting that reef corals are exposed to harmful amounts.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (light versus darkness reversed)",
+          "why_wrong": "Text 1 says the damage was intensified “under illumination,” and Text 2 never discusses light at all, so nothing suggests the author thinks the harm occurs only in darkness."
+        },
+        "C": {
+          "recipe": "D7 half right (denial where the author concedes, plus an unsupported concession)",
+          "why_wrong": "The author of Text 2 does not question the laboratory results (“Few researchers dispute” them), and Text 2 reports low levels, not high ones, at most Oahu sites."
+        },
+        "D": {
+          "recipe": "D1 add-on (a prediction neither text makes)",
+          "why_wrong": "Text 2 reports that levels are low but makes no prediction that they will rise or connect future levels to the number of swimmers."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Downs et al. 2016, Arch Environ Contam Toxicol (abstract): oxybenzone photo-toxicant, adverse effects exacerbated in light; planulae deformed, killed (LC50s), deformity EC20 6.5 ug/L in light; contamination in US Virgin Islands and Hawaii; poses a hazard to coral reef conservation",
+          "url": "https://europepmc.org/article/MED/26487337"
+        },
+        {
+          "what": "Mitchelmore et al. 2019, Sci Total Environ (abstract): 19 sites in Oahu, Hawaii; BP-3 (oxybenzone) in surface seawater below 10 ng/L at 12 of 19 sites, highest at Waikiki (10.9-136 ng/L)",
+          "url": "https://europepmc.org/article/MED/30904653"
+        }
+      ],
+      "notes": "Area: natural science (marine ecology, environmental chemistry). Concession is laboratory harm; rebuttal is field exposure. Arithmetic: Downs’s planula deformity EC20 is 6.5 ug/L = 6,500 ng/L, so 10 ng/L is about 650 times lower (“hundreds of times below” holds at the 12 of 19 sites under 10 ng/L; the passage says “at most of them” and does not claim it for Waikiki). Downs’s cultured coral cells were affected at lower levels (LC20 from 0.062 ug/L), so Text 2 compares only with the levels that “deformed larvae”. Text 2 does not attribute the concession to Mitchelmore; it is the author’s voice. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w15, claims.txt, round1/round2; all hits read): oxybenzone, benzophenone, sunscreen near coral, Downs, Mitchelmore: no item on sunscreen and corals (sunscreen hits are hippo sweat and lichen pigments).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). two-part concede/rebut options; A and D each grant a true point (presence near reefs, low Oahu levels) and fail on the second half; key paraphrases field concentrations as exposure on actual reefs"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w13b1_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nThe prelude to Richard Wagner’s opera Tristan und Isolde, composed in the late 1850s, has preoccupied musicians and theorists for more than a century and a half. A cluster of four notes sounded in its opening bars, now known as the Tristan chord, is frequently characterized as a sonority that Wagner invented. <u>On this interpretation, the chord represented a decisive break with the harmonic practice of earlier composers and inaugurated a new musical language.</u>\n\nText 2\n\nThe Tristan chord undeniably sounds startling in Wagner’s setting, and subsequent composers took notice. Yet the four notes themselves were hardly unprecedented: they appear in Beethoven’s Piano Sonata No. 18 and in compositions Chopin wrote as early as 1828, and when respelled, they form a conventional chord. What distinguishes Wagner’s chord is the unusual way it relates to the key implied by the surrounding music.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that the chord was a sound Wagner invented but arguing that Beethoven and Chopin had used similar harmonies in their own operas",
+        "By acknowledging that the chord appears in earlier piano music but insisting that Wagner borrowed it directly from works Chopin wrote in 1828",
+        "By conceding that Wagner’s harmony had little effect on later composers but maintaining that the chord relates to its key in an unusual way",
+        "By agreeing that Wagner’s passage sounds new but arguing that its novelty lies in the chord’s context rather than in the chord itself"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that the Tristan chord “represented a decisive break with the harmonic practice of earlier composers.” The author of Text 2 grants that the chord “undeniably sounds startling in Wagner’s setting” but says that “the four notes themselves were hardly unprecedented,” since they appear in works by Beethoven and Chopin. What is new, according to Text 2, is “the unusual way it relates to the key implied by the surrounding music.” So the author would agree that the passage sounds new while locating its novelty in the chord’s context, not in the chord.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (wrong concession, twisted detail)",
+          "why_wrong": "Text 2 says the notes were “hardly unprecedented,” so the author would not agree that Wagner invented the sound, and the earlier works Text 2 names are a piano sonata and compositions by Chopin, not operas."
+        },
+        "B": {
+          "recipe": "D3 twisted detail (borrowing)",
+          "why_wrong": "Text 2 says the notes appear in compositions Chopin wrote “as early as 1828” but never claims that Wagner borrowed the chord from Chopin."
+        },
+        "C": {
+          "recipe": "D2 wrong side (concession the author contradicts)",
+          "why_wrong": "Text 2 says that “subsequent composers took notice” of the chord, so the author would not concede that Wagner’s harmony had little effect on them."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "word_count": 139,
+      "sources": [
+        {
+          "what": "Tristan chord (Wikipedia): F, B, D-sharp, G-sharp; the notes could be respelled to form a common half-diminished seventh chord; what distinguishes it is its unusual relationship to the implied key of its surroundings; found in earlier works incl. Beethoven Piano Sonata No. 18 and Chopin from as early as 1828; responses and influences",
+          "url": "https://en.wikipedia.org/wiki/Tristan_chord"
+        }
+      ],
+      "notes": "Area: arts (music history). Text 1 states an unattributed common view; Text 2 is the author’s argument, every fact from the Wikipedia page (earlier occurrences in Beethoven’s Sonata No. 18 and Chopin from 1828; respelled as a common half-diminished seventh; distinguished by its relation to the implied key; later responses, e.g. the Responses and influences section). Tristan was composed 1857 to 1859. Duplicate scan (all corpora as in item 01): Tristan (hits are Tristan da Cunha and a particle collider), Wagner, half-diminished: no item on the chord or the opera.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). every option concedes then rebuts; B grants a true point (earlier piano music) and overstates borrowing; C contradicts “subsequent composers took notice”; key needs Text 2’s last two sentences together"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w13b1_03",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nSince 2012, the organization ORCID has issued researchers persistent identifiers, each a unique sixteen-character code that stays with its owner. A researcher supplies the code when submitting a manuscript, and the identifier then remains attached to the published article. In a 2016 open letter, a group of publishers committed to requiring the identifiers from authors, and by 2020 ORCID had registered its ten-millionth researcher.\n\nText 2\n\nInvestigations of scientific productivity, such as comparisons of publication rates among men and women, typically begin by compiling each researcher’s articles from bibliographic databases, a procedure that is surprisingly error-prone. Many authors share identical names, while others publish under several variants of their own: surnames may change after marriage, name order differs across cultures, and first names may be spelled out or abbreviated. As a result, articles are attributed to the wrong person or split among several.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely respond to the difficulty described in Text 2?",
+      "options": [
+        "By pointing out that an established system gives each researcher a code that links articles to that person however the name appears",
+        "By conceding that the identifiers cannot help in cases where researchers change their surnames partway through their working careers",
+        "By suggesting that the errors could be avoided if studies counted only articles from the publishers that signed the 2016 letter",
+        "By recommending that researchers who share a name agree on distinct spellings to use in all of their published articles"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 2 describes a difficulty: because authors share names or publish under “several variants of their own,” articles “are attributed to the wrong person or split among several.” Text 1 describes ORCID identifiers, each “a unique sixteen-character code that stays with its owner” and “remains attached to the published article.” Since the code belongs to the person rather than to the name, the author of Text 1 would most likely point out that this system can link articles to the right researcher however the name is written.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 wrong side (reverses what Text 1 says the code does)",
+          "why_wrong": "Text 1 says each code “stays with its owner,” so a change of surname would not break the link; the author would not concede that the identifiers fail in that case."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (the 2016 letter)",
+          "why_wrong": "Text 1 mentions the publishers’ 2016 letter only to show how widely the identifiers were adopted; it never suggests limiting studies to those publishers’ articles, and doing so would not separate authors who share a name."
+        },
+        "D": {
+          "recipe": "D1 add-on (a remedy neither text offers)",
+          "why_wrong": "Text 1 offers identifiers, not an agreement among researchers about how to spell their names; nothing in Text 1 recommends such coordination."
+        }
+      },
+      "models": [
+        "3.7",
+        "3.6",
+        "2.11"
+      ],
+      "word_count": 141,
+      "sources": [
+        {
+          "what": "ORCID (Wikipedia): introduced 16 October 2012; nonproprietary persistent identifier, 16 characters, to uniquely identify authors; addresses the problem that personal names are not unique, can change (such as with marriage), have cultural differences in name order, inconsistent first-name abbreviations; 2016 open letter, publishers committed to requiring ORCID iDs; ten-millionth registration 20 November 2020",
+          "url": "https://en.wikipedia.org/wiki/ORCID"
+        }
+      ],
+      "notes": "Area: social science (information science, research evaluation). Built like 3.7: Text 1 (the speaker) describes a practice, Text 2 a problem in studies of scientific output, and neither text names the other. The name problem in Text 2 is taken from the ORCID page’s own list (names not unique, change with marriage, name order, abbreviations); the gender-comparison example is a generic illustration of such studies, attached to no named study. Option B is a plausible-sounding concession the text rules out. Duplicate scan (all corpora as in item 01): ORCID (hits are only source notes such as “author names from ORCID”), name ambiguity, disambiguation, share a name, name changes: no item on author identification or name ambiguity.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). solution item: distractors offer other plausible remedies (2016 publishers, agreed spellings) or a false concession (surname changes, which Text 2 lists as a problem ORCID solves); key needs the link from a persistent code to name variants, which Text 1 never states; near the easy edge of 6"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w13b1_04",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn many low-income countries, primary school classrooms have few textbooks, and pupils frequently share a single copy among several classmates. Earlier research had found that schools with more textbooks tended to record higher test scores. Many education officials therefore concluded that distributing textbooks is among the most effective strategies for raising pupils’ achievement, reasoning that a book in every pupil’s hands allows an entire class to work through the curriculum.\n\nText 2\n\nEconomists Paul Glewwe, Michael Kremer, and Sylvie Moulin evaluated this reasoning in rural Kenya by providing textbooks to randomly selected schools. Average test scores did not increase. Pupils with the highest scores before the program did improve, but most others did not, probably because the textbooks were written in English, for most pupils a third language, and many pupils were unable to use them effectively.",
+      "stem": "Based on the texts, how would Glewwe, Kremer, and Moulin (Text 2) most likely respond to the officials’ conclusion in Text 1?",
+      "options": [
+        "By rejecting the idea that textbooks can help any pupils, since even those who had scored highest before the program gained little from them",
+        "By accepting that pupils had too few books but arguing that the program’s books had been written for pupils older than the ones who received them",
+        "By pointing out that the books did not raise most pupils’ scores, likely because many pupils lacked the command of English needed to use them",
+        "By questioning whether test scores are a fair measure of what pupils learn from textbooks written in a language other than their first"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The officials in Text 1 concluded that “distributing textbooks is among the most effective strategies for raising pupils’ achievement.” When Glewwe, Kremer, and Moulin tested this in Kenya, “Average test scores did not increase”; only the pupils “with the highest scores before the program” improved, probably because the books were in English and “many pupils were unable to use them effectively.” The researchers would therefore respond that the books did not raise most pupils’ scores probably because many pupils lacked the English needed to use them.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement (reverses the top pupils’ result)",
+          "why_wrong": "Text 2 says the pupils with the highest scores “did improve,” so the researchers would not claim that textbooks help no pupils."
+        },
+        "B": {
+          "recipe": "D6 right verdict, wrong reason (age instead of language)",
+          "why_wrong": "Text 2 explains the weak results by the books’ language, English, not by the books being written for older pupils; age is never mentioned."
+        },
+        "D": {
+          "recipe": "D8 wrong target (the measure rather than the conclusion)",
+          "why_wrong": "The researchers themselves judged the program by test scores and never question that measure; their point concerns whether the books raised scores, not whether scores are fair."
+        }
+      },
+      "models": [
+        "3.5",
+        "3.3"
+      ],
+      "word_count": 135,
+      "sources": [
+        {
+          "what": "Glewwe, Kremer, Moulin 2009, AEJ: Applied Economics 1(1), Many Children Left Behind? Textbooks and Test Scores in Kenya (abstract): randomized evaluation in rural Kenya, contrary to previous literature providing textbooks did not raise average test scores; increased scores of the best students (high pretest scores), little effect on others; textbooks in English, most students’ third language, many could not use them effectively",
+          "url": "https://www.aeaweb.org/articles?id=10.1257/app.1.1.112"
+        }
+      ],
+      "notes": "Area: social science (development economics, education). Text 1 states the prior view the abstract calls “the previous literature” (schools with more textbooks scoring higher, the basis for officials’ faith in textbooks), unattributed. Text 2 keeps the abstract’s hedge on the cause (“likely because”). The key paraphrases “could not use them effectively” as lacking the English to use them. Duplicate scan (all corpora as in item 01): Glewwe, Kremer (other Kremer items are school uniforms, deworming, fertilizer timing, all different studies), textbook near Kenya, providing textbooks: no item on this study or on textbook provision.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "key C kept Text 2’s hedge: “because using them required a command of English” (stated as fact, where Text 2 and the abstract say “probably”/“likely”) became “likely because many pupils lacked the command of English needed to use them”; explanation updated"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). A overstates the top-pupil result, B gives the right verdict with a wrong cause, D shifts to the measure; key links the null average result to the language barrier in two steps"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.hard.w13b1_05",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn his influential 1945 report Science, the Endless Frontier, engineer Vannevar Bush urged the US government to fund basic research, work aimed at understanding nature rather than at solving practical problems. Bush treated basic and applied science as distinct pursuits, in which discoveries made by researchers seeking understanding would later be turned into useful technologies by others, and that picture shaped the postwar relationship between the federal government and American scientists.\n\nText 2\n\nIn his 1997 book Pasteur’s Quadrant, political scientist Donald Stokes held up the work of Louis Pasteur, whose studies of microbes were at once fundamental and inspired by practical needs, and argued that such use-inspired basic research forms a category of its own. Physicists who examined the quantum effects that appeared as transistors and other semiconductor devices were made ever smaller, for instance, were pursuing deep questions that the progress of technology itself had raised.",
+      "stem": "Based on the texts, how would Stokes (Text 2) most likely respond to the view of research presented in Text 1?",
+      "options": [
+        "By conceding that basic research leads to useful technologies but arguing that the government should fund applied research in its place",
+        "By disputing the assumption that research driven by curiosity about nature and research meant to be useful are separate undertakings",
+        "By claiming that Pasteur’s studies of microbes show that the most valuable discoveries come from research pursued with no practical aim",
+        "By questioning whether the government’s funding of science after World War II resulted in any technologies of practical value"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that Bush “treated basic and applied science as distinct pursuits,” with research aimed at understanding set apart from work on practical problems. Stokes, in Text 2, points to Pasteur’s studies, which were “at once fundamental and inspired by practical needs,” and argues that “such use-inspired basic research forms a category of its own.” Stokes would therefore dispute the assumption behind Bush’s picture: that seeking understanding and seeking usefulness belong to separate kinds of research.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (plausible concession, unsupported recommendation)",
+          "why_wrong": "Text 2 never recommends funding applied research instead of basic research; Stokes’s point is that the two aims can be combined, not that one should replace the other."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (Pasteur used for the opposite point)",
+          "why_wrong": "Text 2 presents Pasteur’s studies as “inspired by practical needs,” so Stokes uses them to show research with a practical aim, not research with none."
+        },
+        "D": {
+          "recipe": "D1 add-on (a question neither text raises)",
+          "why_wrong": "Neither text questions whether postwar funding produced useful technologies; Stokes’s argument concerns how research is classified, not the results of that funding."
+        }
+      },
+      "models": [
+        "3.14",
+        "1.7"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Brookings Institution Press, Pasteur’s Quadrant: Basic Science and Technological Innovation (Donald E. Stokes, 1997), description: Bush’s report Science, the Endless Frontier asserted a dichotomy between basic and applied science, at the core of the postwar compact between government and science; Stokes challenges Bush’s view; Pasteur’s fundamental yet use-inspired studies; quantum-effects physicists probing phenomena revealed by the miniaturization of semiconductors from the transistor’s discovery; use-inspired basic research; Stokes a professor of politics and public affairs at Princeton",
+          "url": "https://www.brookings.edu/books/pasteurs-quadrant/"
+        }
+      ],
+      "notes": "Area: social science (science policy, history of science). Text 1’s description of Bush’s view follows the publisher’s summary (“asserted a dichotomy between basic and applied science”; the view at the core of the postwar compact). A by-the-way detail, “engineer” for Bush, is his well-known profession. A rejected decoy (“useful technologies come only after discoveries”) was dropped before writing because Stokes’s semiconductor example could support it. Duplicate scan (all corpora as in item 01): Pasteur (hits are Pasteurella, the Pasteur Institute and germ theory, not the quadrant), Stokes (other Stokes people), Vannevar, Endless Frontier, basic versus applied research: none on this subject.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "Text 2 said Stokes “argued that such use-inspired basic research is common”; the Brookings page never says common, so it now says he argued it “forms a category of its own” (the page: Stokes challenges Bush’s dichotomy with use-inspired basic research); explanation requoted"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). framework critique: key names Bush’s unstated assumption; A and C misuse true details (Pasteur, funding), D questions results neither text doubts"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.hard.w13b1_06",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nBetween California and Hawaii, converging ocean currents concentrate floating plastic into an expansive region known as the Great Pacific Garbage Patch. The patch is frequently depicted as a soup of tiny fragments, the degraded remains of bottles, bags, and packaging that people discarded on land and that rivers and storms transported to sea. <u>On this view, reducing the consumer waste that escapes from land is the way to prevent the patch from expanding.</u>\n\nText 2\n\nCombining measurements from multiple vessels and aircraft, Laurent Lebreton and colleagues estimated that the patch contains at least 79,000 tonnes of plastic. Microplastics, fragments smaller than five millimeters, constituted 94 percent of the estimated pieces but only 8 percent of the total mass. More than three-quarters of the mass consisted of debris larger than five centimeters, and at least 46 percent consisted of fishing nets.",
+      "stem": "Based on the texts, how would Lebreton and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that the claim is sound, since fragments smaller than five millimeters make up nearly all of the pieces floating in the patch",
+        "By arguing that reducing consumer waste would do nothing to slow the patch’s growth, since nearly all of its plastic comes from fishing",
+        "By questioning whether the patch is still growing, given that earlier surveys had reported much more plastic in it than the team found",
+        "By suggesting that the claim overlooks a source that accounts for a large share of the patch’s mass but does not come from land"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim treats consumer waste “that escapes from land” as the thing to cut. Lebreton and colleagues found that small fragments, though “94 percent of the estimated pieces,” were “only 8 percent of the total mass,” and that “at least 46 percent” of the mass “consisted of fishing nets,” gear used at sea rather than waste carried from land. The team would therefore say that the claim overlooks a major source of the patch’s plastic.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (count of pieces read as the whole story)",
+          "why_wrong": "Small fragments are 94 percent of the pieces but “only 8 percent of the total mass”; the team’s figures show that the claim leaves out the fishing nets that make up much of the mass, so the team would not call the claim sound."
+        },
+        "B": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 says fishing nets make up “at least 46 percent” of the mass, not nearly all of the plastic, so the team would not say that reducing consumer waste would do nothing."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (the comparison with earlier estimates reversed)",
+          "why_wrong": "Text 2 gives no earlier figures and no reason to doubt that the patch is growing; it simply estimates that the patch contains “at least 79,000 tonnes of plastic.” (The study in fact found more plastic than earlier reports.)"
+        }
+      },
+      "models": [
+        "3.8",
+        "1.15"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Lebreton et al. 2018, Sci Rep 8:4666, Evidence that the Great Pacific Garbage Patch is rapidly accumulating plastic (abstract): GPGP between California and Hawaii; multi-vessel and aircraft surveys; at least 79 thousand tonnes in 1.6 million km2; four to sixteen times higher than previously reported; over three-quarters of mass carried by debris larger than 5 cm; at least 46% fishing nets; microplastics 8% of total mass but 94% of the estimated 1.8 trillion pieces; increasing exponentially",
+          "url": "https://europepmc.org/article/MED/29568057"
+        }
+      ],
+      "notes": "Area: natural science (oceanography, pollution). Text 1 is an unattributed popular picture (the abstract explains its higher estimate by better counting of larger debris, i.e. earlier work centred on small pieces). The key needs two steps: nets are a large share of the mass, and nets are lost at sea, not carried from land. The key is hedged and does not say consumer waste is unimportant (option B overstates). Microplastics are under 5 mm (the standard definition). Duplicate scan (all corpora as in item 01): garbage patch, Great Pacific, Lebreton, ghost nets (one Transitions item, w3b2_07, is about ghost nets entangling animals and shedding microplastics, a different premise: the source and mass make-up of the Pacific accumulation zone is not used), fishing nets: no item on the patch.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). B is the strong trap (fishing nets overstated to “nearly all”), A uses the true 94 percent of pieces against the mass figure; key requires reading mass, not count, and inferring fishing nets are not land waste"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_hidden_assumption.hard.w13b1_07",
+      "template": "S2_hidden_assumption",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn Homer’s Odyssey, Odysseus describes his home island, Ithaca, as lying farthest out toward the sunset, with its neighboring islands toward the dawn, a description that the modern island of Ithaki, situated east of its large neighbor Kefalonia, seems to contradict. In a 2005 book, Robert Bittlestone, collaborating with classicist James Diggle and geologist John Underhill, argued that the poem’s Ithaca was instead Paliki, the westernmost peninsula of Kefalonia, which they proposed had once been a separate island.\n\nText 2\n\nScholars who place Homer’s Ithaca on Ithaki emphasize other passages of the poem. Odysseus also calls Ithaca rugged and mentions its high, forested mountain, and his son Telemachus remarks that the island is better suited to goats than to horses, descriptions that correspond well to mountainous Ithaki. Moreover, geologists have found little evidence for the hypothesis that a channel once separated Paliki from the rest of Kefalonia.",
+      "stem": "Based on the texts, both Bittlestone’s team (Text 1) and the scholars in Text 2 would most likely agree with which statement?",
+      "options": [
+        "Descriptions of Ithaca in the Odyssey can serve as evidence about which real place Homer had in mind.",
+        "Paliki was separated from the rest of Kefalonia by a channel during the period that the Odyssey describes.",
+        "Homer’s description of Ithaca as rugged rules out the possibility that the island was part of Kefalonia.",
+        "The modern island of Ithaki was known by a different name when the Odyssey was first composed."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The two sides disagree about where Homer’s Ithaca was, but each argues by matching the poem to real geography. Bittlestone’s team notes that the Odyssey places Ithaca “farthest out toward the sunset” and concludes that this fits Paliki rather than Ithaki, “situated east of” Kefalonia. The scholars in Text 2 point to the poem’s “high, forested mountain” and goat country and say these “correspond well to mountainous Ithaki.” Both, then, assume that the poem’s descriptions of Ithaca can help identify a real place.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one text only (Text 1’s proposal stated as fact)",
+          "why_wrong": "Only Bittlestone’s team proposes that Paliki was once a separate island; the scholars in Text 2 say geologists have found “little evidence” for such a channel."
+        },
+        "C": {
+          "recipe": "D4 one text only (Text 2’s side, overstated)",
+          "why_wrong": "Bittlestone’s team places Ithaca on Kefalonia’s Paliki peninsula, so they would not agree that Homer’s description rules this out; Text 2 itself says only that the description fits Ithaki well."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text discusses what Ithaki was called when the Odyssey was composed."
+        }
+      },
+      "models": [
+        "3.1"
+      ],
+      "word_count": 145,
+      "sources": [
+        {
+          "what": "Homer’s Ithaca (Wikipedia): location of Odysseus’s island a matter for debate; modern Ithaca traditionally accepted; Robert Bittlestone, James Diggle and John Underhill believe Paliki is the location, previously held that Strabo’s channel separated it from the rest of Cephalonia (Odysseus Unbound, Cambridge 2005), since recanted that part; theory not generally accepted on grounds of geology, archaeology and philology",
+          "url": "https://en.wikipedia.org/wiki/Homer%27s_Ithaca"
+        },
+        {
+          "what": "Homer, The Odyssey, Samuel Butler translation (Project Gutenberg): Book IX, Ithaca has a high mountain Neritum covered with forests; lies highest up in the sea towards the sunset, the others away from it towards dawn; a rugged island. Book IV, Telemachus: the country is more fit for goats than horses",
+          "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt"
+        }
+      ],
+      "notes": "Area: literature and history (Homeric geography). Hidden assumption, as in 3.1: both sides rest their identification on the poem’s geography (direction and landscape), the premise neither states. Text 1 keeps Bittlestone’s channel as a proposal (the team has since recanted it); Text 2’s geology sentence follows the page (“not generally accepted on grounds of geology”). Facts outside the pages: Ithaki lies northeast of Kefalonia and is mountainous (map facts). Not an authorship-by-style dispute (the w7 Arden of Faversham swap). Duplicate scan (all corpora as in item 01): Ithaca (hits are Ithaca NY currency and the Ithaca inscription network), Ithaki, Paliki, Kefalonia/Cephalonia, Bittlestone, Odysseus (one Inferences item uses an Odyssey eclipse line, a different premise): no item on Ithaca’s location.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "key A said both sides use details of Ithaca’s “landscape and position”, but Bittlestone’s team argues from position only and the Text 2 scholars from landscape only; now “Descriptions of Ithaca in the Odyssey can serve as evidence about which real place Homer had in mind” (no longer the longest option)"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). hidden assumption: B and C each take one side as given; key is the method both use, never stated in either text"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S3_difference.hard.w13b1_08",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 1919, British astronomers photographed stars close to the Sun during a total eclipse to test Albert Einstein’s prediction that the Sun’s gravity bends starlight. At Sobral, Brazil, plates from the expedition’s main telescope gave a deflection closer to the Newtonian prediction, but the leaders set them aside, citing blurred images, and announced that Einstein had been proved right. Given how much rode on the outcome, that decision invites the suspicion that the leaders discarded data they did not want.\n\nText 2\n\nHistorian Daniel Kennefick has defended the 1919 expedition’s handling of its Sobral photographs. The main telescope’s images were genuinely blurred, he notes, whereas a smaller telescope at Sobral produced the expedition’s sharpest images, which indicated a deflection slightly above Einstein’s prediction. Moreover, when plates from both Sobral instruments were remeasured in 1979 with a modern machine, the results supported the conclusions the expedition had announced.",
+      "stem": "Which choice best describes a difference in how the author of Text 1 and Kennefick (Text 2) view the 1919 expedition’s exclusion of the main-telescope plates from Sobral?",
+      "options": [
+        "The author of Text 1 believes that the plates were too blurred to be measured, whereas Kennefick believes that the 1979 remeasurement showed them to be sharp.",
+        "The author of Text 1 doubts that the Sun’s gravity bends starlight at all, whereas Kennefick accepts Einstein’s prediction of how much starlight is bent.",
+        "The author of Text 1 suspects that the plates were excluded because of the value they gave, whereas Kennefick holds that the quality of their images justified excluding them.",
+        "The author of Text 1 thinks the leaders should have announced the Newtonian value instead, whereas Kennefick considers the smaller telescope’s images unreliable as well."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The author of Text 1 notes that the excluded plates “gave a deflection closer to the Newtonian prediction” and says the decision “invites the suspicion that the leaders discarded data they did not want.” Kennefick, by contrast, argues that the main telescope’s images “were genuinely blurred,” while the smaller telescope gave the “sharpest images,” and that a 1979 remeasurement “supported the conclusions the expedition had announced.” So the author of Text 1 suspects the plates were excluded for the result they gave, whereas Kennefick thinks their poor quality justified excluding them.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (blurring and the 1979 remeasurement reassigned)",
+          "why_wrong": "Text 1 says the leaders cited blurred images but suspects that excuse; it never says the plates could not be measured. Kennefick says the images “were genuinely blurred,” and the 1979 remeasurement supported the announced conclusions rather than showing the plates were sharp."
+        },
+        "B": {
+          "recipe": "D8 wrong dimension (the physics rather than the handling of data)",
+          "why_wrong": "Text 1 questions the leaders’ handling of the plates, not whether starlight is deflected; it reports that the main telescope itself measured a deflection."
+        },
+        "D": {
+          "recipe": "D7 half right (first half plausible, second half reversed)",
+          "why_wrong": "Text 1 never says what the leaders should have announced, and Kennefick calls the smaller telescope’s images “the expedition’s sharpest,” so he does not consider them unreliable."
+        }
+      },
+      "models": [
+        "3.10"
+      ],
+      "word_count": 145,
+      "sources": [
+        {
+          "what": "Eddington experiment (Wikipedia): Dyson and Eddington 1919 expeditions to Principe and Sobral; Sobral main telescope had blurred images, discarded, its estimated deflections closer to the Newtonian-based prediction; the smaller one had the clearest images and an estimated deflection slightly above the Einsteinian prediction; later allegations of bias (Earman and Glymour 1980; Collins and Pinch); a 1979 reanalysis of the plates from the two Sobral instruments with a modern plate-measuring machine supports Eddington’s results; Kennefick",
+          "url": "https://en.wikipedia.org/wiki/Eddington_experiment"
+        },
+        {
+          "what": "Kennefick 2007, arXiv:0709.0685, Not Only Because of Theory: Dyson, Eddington and the Competing Myths of the 1919 Eclipse Expedition (abstract): increasingly alleged that the data analysis was biased in favor of Einstein, data favoring the Newtonian prediction thrown out on dubious grounds; argues the organizers had good grounds for acting as they did; draws attention to a modern re-analysis of the most important plates that strongly supports this thesis",
+          "url": "https://arxiv.org/abs/0709.0685"
+        }
+      ],
+      "notes": "Area: history of science (astronomy). Like 3.10, the authors differ on the same object (the exclusion) for different reasons. Text 1 is the author’s own suspicion, in the spirit of the bias allegations the sources report, and attributes it to no named scholar; it says the decision “invites the suspicion” rather than asserting fraud. Text 2 follows the Wikipedia account and Kennefick’s abstract (“good grounds”); the 1979 remeasurement is on the Wikipedia page. Wrong options: A misassigns the blurring and the remeasurement, B moves to a different axis, D is wrong in both halves on close reading. Duplicate scan (all corpora as in item 01): Eddington, Sobral, Kennefick, 1919 eclipse, light bending, Principe: no item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). difference item: A and D misassign true details (blur, 1979 remeasurement, smaller telescope), B overreaches; key contrasts motive vs image quality in paraphrase"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w13b1_09",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nEusociality, the most complex form of animal social organization, combines three features: overlapping generations, cooperative care of offspring, and a reproductive division of labor in which only a few members of a colony breed. <u>Many biologists have held that eusociality is limited to land animals: social insects such as ants, bees, and termites, and a few species of African mole-rats.</u>\n\nText 2\n\nIn 1996, marine biologist J. Emmett Duffy described the social organization of Synalpheus regalis, a snapping shrimp that inhabits sponges on coral reefs. A single sponge can house a colony of more than 300 shrimp, yet each colony contains only one breeding female; juveniles remain in the sponge where they were born, and larger colony members, most of which apparently never reproduce, defend the colony against intruders.",
+      "stem": "Based on the texts, how would Duffy (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By noting that snapping shrimp live inside sponges much as termites and mole-rats live in protected nests built on land",
+        "By arguing that eusociality is more widespread among animals in the ocean than among insects and mole-rats",
+        "By agreeing that shrimp colonies lack the division of labor in breeding that is found among ants and bees",
+        "By pointing out that an animal living in the ocean also appears to form colonies with the features of eusociality"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that eusociality “is limited to land animals.” Duffy describes a marine shrimp whose colonies show the features Text 1 lists: “only one breeding female” among hundreds of shrimp, young that “remain in the sponge where they were born,” and nonbreeding members that defend the colony. Duffy would therefore respond that an ocean animal also seems to be eusocial.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 add-on (a comparison neither text makes)",
+          "why_wrong": "Text 2 never compares the shrimps’ sponges with termite or mole-rat nests, and such a comparison would not answer the claim that eusociality is limited to land animals."
+        },
+        "B": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 describes a single shrimp species; nothing suggests eusociality is more widespread in the ocean than among insects."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 says each colony has “only one breeding female” while most members “apparently never reproduce,” which is exactly the division of labor in breeding that Text 1 describes."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10"
+      ],
+      "word_count": 127,
+      "sources": [
+        {
+          "what": "Duffy 1996, Nature 381:512-514, Eusociality in a coral-reef shrimp (abstract): eusociality = overlapping generations, reproductive division of labour, cooperative care of young; so far recognized only among social insects and African mole-rats; sponge-dwelling shrimp Synalpheus regalis colonies may have >300 individuals but only one reproductive female; juveniles remain in the natal sponge; larger colony members, most of whom apparently never breed, defended the colony against intruders",
+          "url": "https://www.nature.com/articles/381512a0"
+        }
+      ],
+      "notes": "Area: natural science (marine biology, animal behavior). Counterexample to an “only” claim (2.4, 2.10 pattern). Text 1 hedges the claim as a view many biologists held, which the abstract supports (“recognized only among social insects and the African mole-rats”). The key hedges (“appears to”) as Duffy’s “apparently” does. Duplicate scan (all corpora as in item 01): Synalpheus, sponge-dwelling, eusocial shrimp, eusocial (other hits: soldier castes, wasp tasks, ant pathogens, mole-rats; one FSS item on a different snapping shrimp’s eyes): no item on eusocial shrimp.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w13b1_10",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nMany migratory birds undertake their first long journey in the company of experienced adults; young cranes, for example, migrate alongside their parents and apparently learn the route along the way. <u>It seems clear that a young bird requires guidance from older members of its own species to reach its species’ wintering grounds during its first migration.</u>\n\nText 2\n\nThe common cuckoo deposits its eggs in nests built by other species, so its chicks are raised by foster parents and never encounter their own. Mercedes Vega and colleagues attached satellite transmitters to juvenile cuckoos in Finland. The young birds departed later than adult cuckoos and followed a different route, yet one tracked juvenile traveled all the way to northwestern Angola, where adult cuckoos from northern Europe regularly spend the winter.",
+      "stem": "Based on the texts, how would Vega and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By pointing out that young cuckoos can apparently find their wintering grounds without being guided by adult cuckoos",
+        "By arguing that young cuckoos learn their route by following adults of the species that raised them",
+        "By agreeing that young cuckoos depend on adults, since the juveniles left Finland later than the adults did",
+        "By claiming that young cuckoos follow the same route as adult cuckoos but complete the journey more quickly"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that a young bird “requires guidance from older members of its own species” on its first migration. Young cuckoos are raised by other species and “never encounter their own” parents, and the tagged juveniles “followed a different route” from adults; yet one reached northwestern Angola, “where adult cuckoos from northern Europe regularly spend the winter.” Vega and colleagues would therefore say that young cuckoos can apparently reach their wintering grounds without guidance from adult cuckoos.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 add-on (an unsupported mechanism)",
+          "why_wrong": "Text 2 never says the young cuckoos follow their foster species; it says only that they followed a route different from adult cuckoos’."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Leaving later than adults shows that the juveniles did not travel with adults, so this detail undercuts, rather than supports, the idea that they depend on adults."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the juveniles “followed a different route” from adult cuckoos, and it says nothing about how quickly they completed the journey."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10"
+      ],
+      "word_count": 127,
+      "sources": [
+        {
+          "what": "Vega, Willemoes, Thomson et al. 2016, PLoS ONE 11(12): e0168940, First-Time Migration in Juvenile Common Cuckoos Documented by Satellite Tracking (abstract): obligate parasite, juveniles thought to reach African wintering grounds without guidance from experienced conspecifics; satellite tracking of juveniles from Finland; initiated later than adults, directed southwest vs adults southeast; a single tag transmitted until arrival in Northwest Angola where northern adult cuckoos regularly winter; juveniles able to reach proper wintering grounds independently, guided by innate migration programme",
+          "url": "https://europepmc.org/article/MED/28005960"
+        }
+      ],
+      "notes": "Area: natural science (ornithology, animal migration). Counterexample to a “requires” claim (2.10 pattern: “It seems clear that ... requires”). Text 1’s crane clause is general background, hedged (“apparently learn”); it is not the item’s premise. Text 2 keeps that only one tag reached Angola, and the key hedges (“apparently”). Duplicate scan (all corpora as in item 01): cuckoo near migrate (no hits; cuckoo items are about egg mimicry, nest choice and chick secretions), Vega, Willemoes, satellite-tracked juveniles, first migration: no item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w13b1_11",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nShoppers who want to reduce the climate impact of their diets are frequently advised to buy food grown close to home. The reasoning seems straightforward: food shipped across oceans or trucked across continents consumes fuel along the way. <u>Buying local, on this view, is among the most effective changes a person can make to cut the greenhouse gas emissions associated with a diet.</u>\n\nText 2\n\nIn 2018, Joseph Poore and Thomas Nemecek published an analysis of data from roughly 38,000 farms in 119 countries, estimating the greenhouse gas emissions generated at each stage of producing a food. For most foods, land use and farm processes accounted for more than 80 percent of total emissions, while transport accounted for less than 10 percent. For beef from beef herds, transport accounted for only about 0.5 percent.",
+      "stem": "Based on the texts, how would Poore and Nemecek (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that buying local is highly effective, since transport produces most of the emissions associated with beef",
+        "By arguing that shipping food across oceans generates fewer emissions than trucking the same food across continents",
+        "By suggesting that buying local probably cuts emissions only slightly, since transport is a small part of most foods’ totals",
+        "By questioning whether data gathered from farms in 119 countries can reveal where any individual shopper’s food was actually grown"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim calls buying local “among the most effective changes a person can make” to cut food’s emissions. Poore and Nemecek’s data show that for most foods “transport accounted for less than 10 percent” of emissions, and for beef “only about 0.5 percent.” Buying local can only reduce the transport share, so the researchers would most likely say that it cuts emissions only slightly.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side (beef figure reversed)",
+          "why_wrong": "Text 2 says transport is “only about 0.5 percent” of beef’s emissions, so the data contradict the idea that transport produces most of them."
+        },
+        "B": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Text 2 does not compare shipping with trucking; it gives only the share of emissions from transport as a whole."
+        },
+        "D": {
+          "recipe": "D8 wrong target",
+          "why_wrong": "The researchers’ point concerns how small the transport share is, not whether their data can trace a shopper’s food; nothing in Text 2 raises that question."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9",
+        "1.10"
+      ],
+      "word_count": 132,
+      "sources": [
+        {
+          "what": "Our World in Data, Hannah Ritchie 2020, You want to reduce the carbon footprint of your food? Focus on what you eat, not whether your food is local: data from Poore and Nemecek (2018, Science), more than 38,000 commercial farms in 119 countries; land use and farm-stage emissions more than 80% of the footprint for most foods; transport less than 10% for most foods, 0.5% for beef from beef herds; eating local only slightly reduces emissions",
+          "url": "https://ourworldindata.org/food-choice-vs-eating-local"
+        }
+      ],
+      "notes": "Area: social and natural science (food systems, climate). Limit degree (2.8 pattern): buying local may help, but only a little. Figures are as Our World in Data reports them from the Poore and Nemecek data (“more than 38,000” written as “roughly 38,000”). Text 1 is the unattributed popular advice the page addresses. Duplicate scan (all corpora as in item 01): Nemecek, Poore with food, food miles, local food, transport share of emissions, eat local: no item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w13b1_12",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nOn August 15, 1977, the Big Ear radio telescope in Ohio recorded a powerful, narrowband signal that appeared to come from the constellation Sagittarius, and astronomer Jerry Ehman later wrote “Wow!” beside it on a printout. The signal’s frequency was close to 1,420 megahertz, the frequency naturally emitted by hydrogen. Some scientists have speculated that the signal may have been an extraterrestrial transmission, since physicists had proposed in 1959 that other civilizations might broadcast at that frequency.\n\nText 2\n\nNo subsequent search has ever detected the Wow! signal again. In 2024, Abel Méndez and colleagues proposed a natural explanation: clouds of cold hydrogen gas in space emit faintly at the hydrogen frequency, and a burst of radiation from a star could have made one such cloud brighten suddenly for a short time. Because events of that kind are rare, the explanation is also consistent with the signal’s failure to recur.",
+      "stem": "Based on the texts, the scientists mentioned in Text 1 and Méndez and colleagues (Text 2) would most likely agree with which statement about the Wow! signal?",
+      "options": [
+        "It was most likely produced by a natural event in space rather than by a transmitter.",
+        "Its closeness to hydrogen’s frequency is relevant to explaining where it came from.",
+        "It was probably a reflection from a piece of debris orbiting Earth.",
+        "It has since been detected again by telescopes that are more sensitive than Big Ear."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The two sides disagree about the source of the signal, but both build their explanations on its frequency. The scientists in Text 1 point out that the signal was close to “the frequency naturally emitted by hydrogen,” the frequency at which physicists thought other civilizations “might broadcast.” Méndez and colleagues explain it by clouds of hydrogen that “emit faintly at the hydrogen frequency.” Both would therefore agree that the signal’s closeness to hydrogen’s frequency matters in explaining its origin.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Only Méndez and colleagues propose a natural explanation; the scientists in Text 1 suggest the signal “may have been an extraterrestrial transmission.”"
+        },
+        "C": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text mentions debris orbiting Earth; both treat the signal as coming from space."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (contradicted by Text 2)",
+          "why_wrong": "Text 2 says no search “has ever detected the Wow! signal again.”"
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3"
+      ],
+      "word_count": 148,
+      "sources": [
+        {
+          "what": "Wow! signal (Wikipedia): strong narrowband radio signal detected August 15, 1977, by Ohio State University’s Big Ear telescope, direction of Sagittarius; Jerry R. Ehman wrote Wow! on the printout; frequency near 1420 MHz, the hydrogen line; Morrison and Cocconi 1959 proposed civilizations might use 1420 MHz; some researchers suggested an extraterrestrial transmission; never recurred; August 2024 preprint by the Planetary Habitability Laboratory (Mendez, Ortiz Ceballos, Zuluaga, arXiv:2408.08513): likely a rare astrophysical event in which stellar emissions energizing a cold hydrogen cloud caused it to surge in brightness",
+          "url": "https://en.wikipedia.org/wiki/Wow!_signal"
+        }
+      ],
+      "notes": "Area: natural science (radio astronomy). Shared premise beneath a disagreement over the source (2.1 pattern, named parties in the stem). Text 2 states the 2024 explanation as a proposal, as the page does (a preprint, “likely caused”); the last sentence is the author’s inference that rarity fits the failure to recur, not a claim attributed to the team. The year 2024 is later than most official items; kept because it is the explanation’s date. Duplicate scan (all corpora as in item 01): Wow signal, Big Ear, Ehman, 1420 megahertz, hydrogen line, SETI: no item on this signal.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "notes": "Méndez et al. is an arXiv preprint (2408.08513, submitted to ApJ, no journal reference yet); the passage only says they “proposed” the explanation, which the preprint supports (cold HI cloud brightened by a transient source such as a magnetar flare; a rare event). Kept."
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w13b1_13",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn 1571 the Mughal emperor Akbar founded a new capital, Fatehpur Sikri, near Agra in northern India, and constructed palaces, courtyards, and an immense congregational mosque there. Within fifteen years the court had departed, and by 1610 the city was entirely abandoned. The explanation most often given is that its water supply failed, leaving the city unable to sustain the population of an imperial capital.\n\nText 2\n\nAkbar departed Fatehpur Sikri in 1585 to lead a military campaign in Punjab, in the northwestern part of his empire, and the city never resumed its function as his capital. Some historians suspect that water shortages mattered less than the emperor’s own priorities: the city had been constructed entirely at his initiative, and once his attention turned elsewhere, it had little reason to remain the seat of government.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement about Fatehpur Sikri?",
+      "options": [
+        "Its water supply was inadequate for the population it had been built to hold.",
+        "Its buildings were designed to resemble those of the older city of Agra nearby.",
+        "Akbar founded it in order to prepare for his military campaign in Punjab.",
+        "It served as the capital of Akbar’s empire for only a relatively short time."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The texts disagree about why Fatehpur Sikri lost its role: Text 1 gives the usual explanation that “its water supply failed,” while Text 2 suggests that “the emperor’s own priorities” mattered more. Both, however, show that the city was a capital only briefly. Text 1 says that “Within fifteen years the court had departed,” and Text 2 says that after Akbar left in 1585, “the city never resumed its function as his capital.”",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Text 1 reports the water-failure explanation, but Text 2 suggests that “water shortages mattered less” than Akbar’s priorities, so its author would not simply agree."
+        },
+        "B": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text compares the city’s buildings with those of Agra; Agra is mentioned only to locate the city."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (the Punjab campaign moved to the founding)",
+          "why_wrong": "Text 2 says Akbar departed the city in 1585 to campaign in Punjab, not that he founded it in 1571 to prepare for that campaign."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3",
+        "1.5"
+      ],
+      "word_count": 133,
+      "sources": [
+        {
+          "what": "Fatehpur Sikri (Wikipedia): founded as the Mughal capital in 1571 by Akbar, serving this role from 1571 to 1585, when Akbar abandoned it due to a campaign in Punjab; completely abandoned in 1610; reason usually given as failure of the water supply, though Akbar’s loss of interest may also have been the reason since it was built solely on his whim; near Agra; Jama Masjid congregational mosque",
+          "url": "https://en.wikipedia.org/wiki/Fatehpur_Sikri"
+        }
+      ],
+      "notes": "Area: history (Mughal India). Shared premise beneath rival explanations (1.5 cassava pattern, medium wording). Text 2’s “Some historians suspect” keeps the page’s hedge (“may also have been the reason”). Replaces the planned Roman dodecahedra subject (withdrawn in claims.txt: an object-of-unknown-purpose twin of the live carved stone balls item). Duplicate scan (all corpora as in item 01): Fatehpur, Sikri, Akbar: one pending FSS item (w9b3_18) is about the Ibadat Khana debates held in the city; it does not concern the city’s abandonment or its time as capital. No other hit.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "notes": "Fatehpur Sikri is also the setting of pending FSS w9b3_18 (Ibadat Khana debates); different premise (why the capital was abandoned), kept."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.medium.w13b1_14",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn England in the 1640s, printers who issued pamphlets attacking the government or the church risked punishment, so many such works appeared without any printer’s name. Among them was John Milton’s Areopagitica (1644), a celebrated argument for the freedom to publish without official approval. <u>Because so many printers left no record of their involvement, historians often cannot determine who produced the era’s most daring publications.</u>\n\nText 2\n\nIn early printing, individual pieces of metal type became nicked, cracked, or bent with use, and each damaged piece left a distinctive mark wherever it was printed. Christopher Warren and colleagues examined distinctive and damaged type in 100 pamphlets from the 1640s. On that basis, they attributed the printing of Areopagitica to two London printers, Matthew Simmons and Thomas Paine, and linked the pair to several other unsigned works.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By pointing out that physical traces in the printed pages themselves can reveal who printed an unsigned work",
+        "By arguing that Milton probably printed Areopagitica himself to avoid involving other printers",
+        "By suggesting that historians search government records for printers who were punished in the 1640s",
+        "By agreeing that the printers of Areopagitica cannot be identified, since they used damaged type"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 presents a problem: because printers of daring works often left no name, historians “often cannot determine who produced” them. Text 2 explains that damaged type “left a distinctive mark wherever it was printed” and that, by examining such type, Warren and colleagues “attributed the printing of Areopagitica” to two London printers. The author of Text 2 would therefore point out that marks in the pages themselves can identify the printer of an unsigned work.",
+      "distractors": {
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 attributes the printing to Matthew Simmons and Thomas Paine, not to Milton."
+        },
+        "C": {
+          "recipe": "D1 add-on (a method neither text describes)",
+          "why_wrong": "Text 2’s method uses the type in the pamphlets, not government records of punished printers, which neither text mentions consulting."
+        },
+        "D": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 says the damaged type made identification possible; the team did identify the printers of Areopagitica."
+        }
+      },
+      "models": [
+        "2.11",
+        "3.6"
+      ],
+      "word_count": 134,
+      "sources": [
+        {
+          "what": "Warren, Williams, Rijhwani, G’Sell 2020, Milton Studies 62(1), Damaged Type and Areopagitica’s Clandestine Printers (Crossref abstract): Areopagitica (1644) one of the most significant texts in the history of the freedom of the press; its clandestine printers eluded identification for over 375 years; by examining distinctive and damaged type pieces from 100 pamphlets from the 1640s, attributes the printing to London printers Matthew Simmons and Thomas Paine, possibly Gregory Dexter; a program of clandestine printing incl. other works",
+          "url": "https://doi.org/10.5325/miltonstudies.62.1.0001"
+        }
+      ],
+      "notes": "Area: history and literature (book history). Solution to a problem (2.11 pattern). Text 1’s general sentence on unsigned 1640s pamphlets is background to the abstract’s “clandestine printers”; Areopagitica’s argument against prior licensing is its well-known subject. Text 2 does not say the team used computers or machine learning (the abstract does not), only that they examined damaged type. Duplicate scan (all corpora as in item 01): Areopagitica, damaged type, clandestine printing, printed anonymously, Milton (other Milton items: commonplace books, Milton in China, Milton Keynes): no item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w13b1_15",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn 1922, biologist J.B.S. Haldane described a pattern in the offspring of crosses between two species: when only one sex of the hybrids is absent, rare, or sterile, it is the heterogametic sex, the sex that carries two different sex chromosomes. In mammals and in fruit flies, that sex is the male, which carries an X and a Y chromosome. In birds, by contrast, it is the female that carries two different sex chromosomes, Z and W.\n\nText 2\n\nButterflies, like birds, have Z and W sex chromosomes. Richard Naisbit and colleagues crossed two butterfly species of Central and South America, Heliconius melpomene and H. cydno, which occasionally hybridize in the wild. Male hybrids had normal or only mildly reduced fertility, but female hybrids were completely sterile, either producing infertile eggs or failing to develop the structures that produce eggs.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the results reported in Text 2?",
+      "options": [
+        "As consistent with Haldane’s pattern, because the two butterfly species occasionally interbreed where they live together",
+        "As an exception to Haldane’s pattern, because the sterile hybrids were female rather than male",
+        "As consistent with Haldane’s pattern, because the sterile hybrids belonged to the sex with two different sex chromosomes",
+        "As an exception to Haldane’s pattern, because the male hybrids did not all have normal fertility"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "According to Text 1, Haldane found that when only one sex of hybrids is sterile, “it is the heterogametic sex, the sex that carries two different sex chromosomes,” and in birds that sex is the female. Text 2 says butterflies, “like birds, have Z and W sex chromosomes,” so female butterflies are the heterogametic sex, and the female hybrids “were completely sterile.” The author of Text 1 would therefore regard the results as consistent with Haldane’s pattern.",
+      "distractors": {
+        "A": {
+          "recipe": "D6 right verdict, wrong reason",
+          "why_wrong": "The results do fit the pattern, but not because the species interbreed in the wild; what matters under Haldane’s pattern is which sex of the hybrids is sterile."
+        },
+        "B": {
+          "recipe": "D2 wrong side (the mammal case applied to butterflies)",
+          "why_wrong": "Sterile males would be expected only where males are heterogametic, as in mammals; in butterflies, as in birds, the female carries two different sex chromosomes, so female sterility fits the pattern."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the males had normal or only mildly reduced fertility while the females were completely sterile; the pattern concerns which sex is sterile, and only the females were."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6",
+        "1.11"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Haldane’s rule (Wikipedia): formulated in 1922 by J. B. S. Haldane; when in hybrid offspring one sex is absent, rare, or sterile, that sex is the heterogametic sex, the one with two different sex chromosomes; XY males in mammals and Drosophila; ZW females in birds and butterflies",
+          "url": "https://en.wikipedia.org/wiki/Haldane%27s_rule"
+        },
+        {
+          "what": "Naisbit, Jiggins, Linares, Salazar, Mallet 2002, Genetics 161:1517-1526, Hybrid sterility, Haldane’s rule and speciation in Heliconius cydno and H. melpomene (abstract): female F1 hybrids completely sterile, males normal to mildly reduced fertility; sterility from infertile eggs or failure to develop ovarioles; the species are broadly sympatric and hybridize in the wild",
+          "url": "https://europepmc.org/article/MED/12196397"
+        }
+      ],
+      "notes": "Area: natural science (genetics, evolution). Text 1 speaks about Text 2’s case (2.2, 2.6 pattern); “regard” takes the As-adjective shell (1.11), with two verdicts each paired with a reason. Two steps: butterflies share birds’ ZW system, so females are heterogametic, so female sterility fits. Heliconius appears in two other items (pollen feeding, mimicry), different premises; hybrid sterility is not used. Duplicate scan (all corpora as in item 01): Haldane’s rule, hybrid sterility, hybrid females/males (one CID item mentions sterile hybrid males in passing, a different case), Naisbit, heterogametic: no item on Haldane’s rule.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)",
+        "notes": "Heliconius also in WiC w3b5_04 (pollen feeding) and w11b6_11, RS mimicry claim; hybrid sterility and Haldane’s rule appear nowhere else. Kept."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w13b1_16",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nBirths to teenagers in the United States declined sharply after 2007. Laura Lindberg, John Santelli, and Sheila Desai analyzed national survey data on adolescents’ sexual activity and contraceptive use between 2007 and 2012. Sexual activity did not change significantly over that period, but contraceptive use, especially of highly effective methods, increased. <u>The researchers concluded that improved contraceptive use was the primary direct cause of the decline.</u>\n\nText 2\n\nEconomists Melissa Kearney and Phillip Levine studied the effects of 16 and Pregnant, a widely watched MTV reality show introduced in 2009 that followed pregnant teenagers. Comparing areas where the show attracted more or fewer viewers, they estimated that the show reduced teen births by 4.3 percent. Data from Google searches and Twitter suggested that the show had increased viewers’ interest in contraception.",
+      "stem": "Based on the texts, how would Kearney and Levine (Text 2) most likely respond to the underlined conclusion in Text 1?",
+      "options": [
+        "By disputing the idea that contraceptive use played a role in the decline in teen births",
+        "By suggesting that a television show may have helped bring about the rise in teens’ contraceptive use",
+        "By arguing that the show reduced teen births mainly by persuading many teenagers to delay sexual activity",
+        "By claiming that teen births declined more in areas where fewer people watched the show"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 concludes that “improved contraceptive use was the primary direct cause of the decline.” Kearney and Levine do not reject that cause, but they add an influence behind it: the show “reduced teen births by 4.3 percent,” and online data suggested it “had increased viewers’ interest in contraception.” They would therefore suggest that the rise in contraceptive use may itself have been encouraged partly by the television show.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 links the show to greater “interest in contraception,” so Kearney and Levine would not deny that contraceptive use played a role."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 connects the show with interest in contraception, not with delayed sexual activity, and Text 1 reports that sexual activity “did not change significantly.”"
+        },
+        "D": {
+          "recipe": "D3 twisted detail (comparison reversed)",
+          "why_wrong": "Kearney and Levine’s estimate that the show reduced teen births implies a larger decline where more people watched it, not where fewer did."
+        }
+      },
+      "models": [
+        "2.7",
+        "1.15",
+        "3.8"
+      ],
+      "word_count": 129,
+      "sources": [
+        {
+          "what": "Lindberg, Santelli, Desai 2016, J Adolesc Health, Understanding the Decline in Adolescent Fertility in the United States, 2007-2012 (abstract): National Survey of Family Growth data on sexual activity and contraceptive use, ages 15-19; sexual activity did not change significantly; increases in use of any method and highly effective methods; improvements in contraceptive use appear to be the primary proximal determinants of declines in adolescent pregnancy and birth rates 2007-2012",
+          "url": "https://europepmc.org/article/MED/27595471"
+        },
+        {
+          "what": "Kearney, Levine 2015, AER 105(12), Media Influences on Social Outcomes: The Impact of MTV’s 16 and Pregnant on Teen Childbearing (abstract): geographic variation in changes in teen childbearing related to viewership; the show led to a 4.3 percent reduction in teen births; Google Trends and Twitter data suggest increased interest in contraceptive use",
+          "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20140012"
+        }
+      ],
+      "notes": "Area: social science (economics, public health). Second factor in the 3.8 sense: Text 2 adds a cause behind the one Text 1 names (“not only ... but also”), phrased in the key one step more abstractly. Text 1 keeps the abstract’s hedge (“primary proximal determinants” as “primary direct cause”). The show’s 2009 start is its well-known premiere year. The abstract also mentions abortion searches; the passage leaves this out. Duplicate scan (all corpora as in item 01): 16 and Pregnant, teen births/pregnancy, Kearney (the other Kearney item is Sesame Street and school progress, a different study), Lindberg: no item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w13b1_17",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nChicken tikka masala, pieces of roasted, marinated chicken in a creamy, spiced sauce, is one of Britain’s most popular dishes. According to a frequently repeated story, it was invented in Glasgow, Scotland, by Ali Ahmed Aslam, who owned the Shish Mahal restaurant. When a customer requested a sauce to accompany his dry chicken tikka, Aslam supposedly improvised one from canned tomato soup and spices. In 2001, Britain’s foreign secretary, Robin Cook, even called the dish “a true British national dish.”\n\nText 2\n\nChicken tikka masala has become a fixture of restaurant menus throughout Britain, but its origins probably lie farther east. The dish closely resembles butter chicken, a popular specialty of the northern Indian subcontinent in which grilled chicken is simmered in a mildly spiced sauce of tomatoes and butter. Food critic Rahul Verma has argued that the dish originated in the Punjab region rather than in a Scottish restaurant.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Chicken tikka masala has become a popular dish in Britain.",
+        "Chicken tikka masala was first made by a chef in Glasgow.",
+        "Chicken tikka masala is rarely served in restaurants in India.",
+        "Chicken tikka masala was created by adding tomato soup to butter chicken."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The authors disagree about where chicken tikka masala began, Glasgow or the Punjab region. But Text 1 calls it “one of Britain’s most popular dishes,” and Text 2 says it “has become a fixture of restaurant menus throughout Britain.” Both authors would therefore agree that the dish has become popular in Britain.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Text 1 reports the Glasgow story, but Text 2 says the dish’s origins “probably lie farther east” and cites the view that it originated in the Punjab region."
+        },
+        "C": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text says how often the dish is served in India."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (details from both texts combined)",
+          "why_wrong": "Text 1 says Aslam made a sauce from tomato soup for chicken tikka, and Text 2 says the dish resembles butter chicken; neither says that tomato soup was added to butter chicken."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.2",
+        "1.6"
+      ],
+      "word_count": 148,
+      "sources": [
+        {
+          "what": "Chicken tikka masala (Wikipedia): roasted marinated chicken in a creamy spiced sauce; thought to have been created in Britain, possibly by Ali Ahmed Aslam in Glasgow; proprietor of the Shish Mahal restaurant; improvised a sauce from a tin of condensed tomato soup and spices to please a customer who wanted a sauce for the dry chicken tikka; one of the most popular dishes in Britain; derived from butter chicken, popular in the northern Indian subcontinent; Rahul Verma, food critic for The Hindu, claimed origins in the Punjab region",
+          "url": "https://en.wikipedia.org/wiki/Chicken_tikka_masala"
+        }
+      ],
+      "notes": "Area: history and culture (food history), easy. Shared premise beneath a dispute over origin (1.5, 1.6 pattern). Text 1 keeps the story as a story (“According to a widely told story”, “supposedly”). Duplicate scan (all corpora as in item 01): tikka, butter chicken, Shish Mahal, Aslam, Glasgow restaurant: no item. Other food-origin shared-premise items (Caesar salad, fortune cookies, pizza Margherita, coffee and Kaldi) are different dishes.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.easy.w13b1_18",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nScience fiction tells stories that take scientific knowledge seriously, imagining what discoveries and inventions might make possible. <u>Many readers consider Mary Shelley’s 1818 novel Frankenstein, in which a young scientist creates a living being, to be the first work of science fiction.</u> Shelley’s scientist, Victor Frankenstein, applies his knowledge of chemistry and anatomy to animate his creature.\n\nText 2\n\nMore than two centuries before Frankenstein, German astronomer Johannes Kepler wrote Somnium (“The Dream”), a story he completed around 1608 that was published in 1634, after his death. In it, a boy and his mother learn about the Moon from a spirit, and the narrative describes in detail how Earth and the sky would appear to an observer on the Moon. Carl Sagan and Isaac Asimov both counted it among the earliest examples of science fiction.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "Kepler and Shelley both based their stories on experiments that they had carried out themselves.",
+        "Frankenstein was first published in 1634, several years after Kepler’s death.",
+        "Somnium, a story about the Moon written long before Frankenstein, has also been called science fiction.",
+        "Somnium was more popular among readers in Kepler’s time than Frankenstein was in Shelley’s."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says many readers consider Frankenstein (1818) “the first work of science fiction.” Text 2 describes Somnium, written “More than two centuries before Frankenstein,” and Sagan and Asimov “both counted it among the earliest examples of science fiction.” The author of Text 2 would therefore respond that an earlier work about the Moon has also been called science fiction.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text says that Kepler or Shelley carried out experiments to write their stories."
+        },
+        "B": {
+          "recipe": "D3 twisted detail (Somnium’s date given to Frankenstein)",
+          "why_wrong": "Text 1 dates Frankenstein to 1818; 1634 is when Somnium was published."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text compares how popular the two works were with readers."
+        }
+      },
+      "models": [
+        "1.4"
+      ],
+      "word_count": 133,
+      "sources": [
+        {
+          "what": "Somnium (novel) (Wikipedia): written in Latin by Johannes Kepler in 1608/1609, first published in 1634 by his son after his death; an Icelandic boy and his witch mother learn of Levania (the Moon) from a daemon; detailed imaginative description of how the Earth might look when viewed from the Moon; Carl Sagan and Isaac Asimov referred to it as one of the earliest works of science fiction",
+          "url": "https://en.wikipedia.org/wiki/Somnium_(novel)"
+        }
+      ],
+      "notes": "Area: literature (history of science fiction), easy. Counterexample to a “first” claim (1.4 pattern, plain-statement options). Text 1’s view is unattributed (“Many readers consider”); Frankenstein’s 1818 date and plot are well known. Text 2 keeps Sagan’s and Asimov’s sense (“among the earliest”, not “the first”), and the key says only that Somnium “has also been called science fiction.” Kepler appears in other items only for astronomy (tables, planets, the packing conjecture). Duplicate scan (all corpora as in item 01): Somnium, Frankenstein (one official Boundaries item quotes Spivak on Frankenstein; different premise), first science fiction, Levania: no item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S3_difference.easy.w13b1_19",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nDuring the last ice age, the Black Sea was a freshwater lake whose surface lay far below the level of the Mediterranean. In 1997, geologists William Ryan and Walter Pitman proposed that the rising Mediterranean eventually spilled over a rocky barrier at the Bosporus strait. Seawater then poured into the lake with tremendous force, raising its level dramatically within months and flooding vast areas of the surrounding land.\n\nText 2\n\nOther researchers argue that the Black Sea filled gradually. In their view, as the neighboring Sea of Marmara rose, water began flowing in both directions through the Bosporus about 8,000 years ago, and the Black Sea’s level increased slowly. In support, they cite an underwater delta near the Bosporus composed of Black Sea sediments, evidence that water had long been flowing outward.",
+      "stem": "Which choice best describes a difference in how Ryan and Pitman (Text 1) and the researchers in Text 2 view the filling of the Black Sea?",
+      "options": [
+        "Ryan and Pitman think the Black Sea was saltier during the ice age than the researchers in Text 2 think it was.",
+        "Ryan and Pitman think the Black Sea rose much faster than the researchers in Text 2 think it did.",
+        "Ryan and Pitman think the water level rose more recently than the researchers in Text 2 think it did.",
+        "Ryan and Pitman think less land was flooded around the Black Sea than the researchers in Text 2 think."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that, according to Ryan and Pitman, seawater “poured into the lake with tremendous force,” raising its level “dramatically within months.” The researchers in Text 2, by contrast, “argue that the Black Sea filled gradually” and that its level “increased slowly.” So the two views differ in how fast the Black Sea rose.",
+      "distractors": {
+        "A": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "Text 1 calls the ice-age Black Sea a freshwater lake, and Text 2 says nothing about its saltiness, so the texts do not differ on this point."
+        },
+        "C": {
+          "recipe": "D8 wrong dimension (timing)",
+          "why_wrong": "Text 1 gives no date for the flood, so the texts cannot be compared on when the water rose."
+        },
+        "D": {
+          "recipe": "D2 reversed",
+          "why_wrong": "Text 1 says the flood covered “vast areas of the surrounding land”; Text 2 does not discuss how much land was flooded, and nothing suggests Ryan and Pitman think less was."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.9",
+        "1.14"
+      ],
+      "word_count": 130,
+      "sources": [
+        {
+          "what": "Black Sea deluge hypothesis (Wikipedia): 1997, William Ryan, Walter Pitman and colleagues proposed a catastrophic inflow of Mediterranean seawater into the Black Sea freshwater lake; the rising Mediterranean spilled over a rocky sill at the Bosporus; flooded 100,000 km2; at full spate for at least 300 days; other authors argue for a more gradual inundation; gradual inflow model: about 8,000 years ago the Marmara Sea rose high enough for two-way flow; underwater delta in the Marmara Sea near the Bosporus composed of Black Sea sediments",
+          "url": "https://en.wikipedia.org/wiki/Black_Sea_deluge_hypothesis"
+        }
+      ],
+      "notes": "Area: natural science (geology, paleoclimate), easy. Difference on one axis, a comparative shell as in 1.8 (speed of filling). “Within months” condenses the page’s “at least 300 days” of full spate. Duplicate scan (all corpora as in item 01): Black Sea (hits are the Turkish Straits, Black Sea trade and other topics, none on the flood), Ryan and Pitman, Bosporus flood, deluge, Noah’s flood: no item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited page or abstract (Europe PMC, Crossref, AEA, arXiv, Wikipedia, Brookings)"
+      }
+    }
+  ]
+}

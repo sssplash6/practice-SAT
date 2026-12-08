@@ -1,0 +1,1875 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w9b1",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max, min, filter then extreme)"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: change over time"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w9b1_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal conclusion against a confound (temperature vs background color); the key holds the rival variable constant",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "The thermal melanism hypothesis holds that animals in colder climates tend to be darker because dark surfaces absorb the Sun’s heat more rapidly. Herpetologists have long noted that North American ratsnakes (genus Pantherophis) are especially dark in the colder, northern parts of their range. Darker coloring might instead be favored wherever a snake’s surroundings are darker, however, since a snake that matches its background is harder for predators to spot. Analyzing more than 8,000 community science photographs of three ratsnake species, Maggie M. Hantak and colleagues concluded that temperature is a key predictor of how dark the snakes are, as the thermal melanism hypothesis predicts.",
+      "stem": "Which finding, if true, would most directly support Hantak and colleagues’ conclusion about the ratsnakes’ coloring?",
+      "options": [
+        "Within each region, ratsnakes were darker in places where the ground and vegetation were darker, whether or not those places were any colder than their surroundings.",
+        "Ratsnakes from northern populations of each species were darker on average than ratsnakes from southern populations of the same species.",
+        "Northern ratsnakes of each species were darker than southern ones, even though the ground and vegetation in the northern snakes’ photographs were usually lighter.",
+        "Community scientists photographed dark ratsnakes more often in the spring than in the summer, when lighter ratsnakes were photographed more often."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text offers a rival explanation: darker snakes may simply live where “a snake’s surroundings are darker.” The long-noted pattern that ratsnakes are darkest in the “colder, northern parts” of their range fits both explanations if northern habitats are also darker. Choice C breaks that tie: if northern snakes were darker even though their surroundings were lighter, background matching would predict the opposite, so the difference in darkness follows the colder climate instead, which supports the conclusion that temperature is a key predictor.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the background-matching explanation's prediction",
+          "why_wrong": "Darkness following the color of the surroundings regardless of temperature would support background matching, the rival explanation, not the conclusion about temperature."
+        },
+        "B": {
+          "recipe": "TRAP: the confounded pattern the passage already reports",
+          "why_wrong": "Northern snakes being darker is the pattern the text already reports. It fits the conclusion, but it fits background matching equally well if northern habitats are darker, so it cannot show that temperature is what matters."
+        },
+        "D": {
+          "recipe": "off-target: when photographs were taken",
+          "why_wrong": "When community scientists happened to photograph dark or light snakes says nothing about whether snakes from colder places are darker."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.41",
+        "3.39"
+      ],
+      "sources": [
+        {
+          "what": "Hantak, Guralnick, Cameron, Griffing, Harrington, Weinell, Paluh 2022, Biology Letters 18:20220403, Colour scales with climate in North American ratsnakes: a test of the thermal melanism hypothesis using community science images: thermal melanism predicts darker animals in colder regions because of more rapid solar absorption; herpetologists have long noted ratsnakes are particularly melanistic in northern populations; colour used for concealment among other functions; alternative hypothesis of background matching also tested; over 8000 iNaturalist images of three Pantherophis species; strong support for temperature as a key predictor of darker colour",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9768630/"
+        }
+      ],
+      "notes": "Band 7. Life science (herpetology, coloration). The rival (background matching, which the paper also tests) is stated in the passage; the key holds background color constant so that only temperature varies (hidden-variable control, a difference the passage only implies). B is the confounded north-south pattern the passage already mentions, consistent with both (TRAP); A the rival's prediction (OPP); D off-target. The conclusion is worded at the paper's strength ('a key predictor').",
+      "band7_moves": [
+        "rival explanation in an earlier sentence; key controls the confounding variable",
+        "TRAP: the confounded pattern consistent with both explanations (B)",
+        "OPP: background matching's prediction (A)",
+        "at most one off-target option (D)"
+      ],
+      "word_count": 106,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "hardened: key C rewritten from a direct match (similar backgrounds, colder areas darker) to a counter-confound finding (northern snakes darker although their backgrounds were lighter), so the student must use the passage’s colder-northern link and see that background matching predicts the reverse; passage now says “colder, northern parts”",
+          "stem lengthened to name the claim (15 words)",
+          "explanation and B why_wrong rewritten"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "After review the key needs two links from the text: north means colder (an earlier sentence), and lighter northern backgrounds rule out background matching, the stated rival. B is the confounded north-south pattern consistent with both explanations (TRAP), A the rival’s prediction (OPP), D off-target. The draft key named both variables directly (“colder ... darker”, similar backgrounds) and read band 6."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w9b1_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a proposed mechanism over a rival (asymmetric response to neighbors' claps vs individual rushing); the key is a difference of differences",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "When people attempt to clap in unison, the group’s tempo characteristically accelerates. Recording university classes instructed to clap synchronously, Michael Thomson, Kennedy Murphy, and Ryan Lukeman found that once a group had synchronized, its clapping frequency increased in nearly every trial, and that larger groups accelerated more rapidly than smaller ones. One possible explanation is that individuals have an inherent tendency to rush. The researchers propose instead that the acceleration results from how clappers respond to one another: a person corrects more strongly to match a neighbor’s clap that precedes his or her own clap than to match one that follows it.",
+      "stem": "Which finding, if true, would most directly support the researchers’ proposal about why the groups sped up?",
+      "options": [
+        "When a recorded clap sounded slightly before a participant’s own clap, the participant’s next clap came earlier; when one sounded equally far after it, the next clap came later, but by a smaller amount.",
+        "Participants who kept clapping alone after a metronome was switched off gradually sped up at about the same rate as participants clapping together in small groups did.",
+        "A class of advanced music students, trained to keep a steady rhythm, showed no significant increase in tempo while clapping together.",
+        "Groups that began clapping at a relatively fast tempo sped up by about the same amount over a minute as groups that began at a slower tempo."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers propose that a person corrects more strongly to match a neighbor’s clap that “precedes” his or her own than one that “follows it.” Choice A describes that imbalance: an early clap pulled the participant’s next clap earlier by more than an equally late clap pushed it later. Because the pull toward earlier claps is the stronger one, each clapper drifts a little earlier on average, so the group speeds up, as the proposal says.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: the rival explanation's prediction",
+          "why_wrong": "If people clapping alone sped up as much as people in groups, the speedup would come from each person’s own tendency to rush, which is the explanation the researchers reject."
+        },
+        "C": {
+          "recipe": "TRAP: consistent with both explanations",
+          "why_wrong": "Rhythm training could reduce a tendency to rush or reduce the small timing differences that people correct for, so a trained class holding steady does not show which explanation is right."
+        },
+        "D": {
+          "recipe": "TRAP: starting tempo, a variable neither explanation turns on",
+          "why_wrong": "Whether the amount of speedup depends on the starting tempo says nothing about whether clappers respond more strongly to earlier claps than to later ones."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.39",
+        "3.41"
+      ],
+      "sources": [
+        {
+          "what": "Thomson, Murphy, Lukeman 2018, Scientific Reports 8:524, Groups clapping in unison undergo size-dependent error-induced frequency increase: groups from two to a few hundred instructed to clap in unison (classes of students at St. Francis Xavier University, 7 to 220 individuals); all groups increased clapping frequency after synchrony, larger groups more quickly (31 of 32 trials significant); single-person experiments with a metronome switched off, and modeling, rule out an individual tendency to rush; asymmetric sensitivity: individuals correct more strongly to match neighbour claps that precede their own than those that follow; an advanced rhythm class of music students showed no significant increase",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5770382/"
+        }
+      ],
+      "notes": "Band 7. Psychology and physics of collective behavior. The claim's mechanism is an asymmetry; the key operationalizes it as a difference of differences (earlier shift after an early clap larger than later shift after a late clap) and the student must see why that produces the speedup. B is the rival's prediction (the paper's single-person recordings found the opposite), C is a true finding of the paper consistent with both explanations, D a starting-tempo TRAP. 'Nearly every case' follows the paper (31 of 32 retained trials significant).",
+      "band7_moves": [
+        "key is a difference of differences that operationalizes the mechanism",
+        "rival explanation stated in the passage; OPP gives its prediction (B)",
+        "TRAP: a true result consistent with both explanations (C)",
+        "TRAP: variable neither explanation predicts (D)"
+      ],
+      "word_count": 102,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "key A reworded away from the passage’s “more strongly ... than” frame into two observations the student must compare",
+          "stem lengthened (17 words)",
+          "explanation rewritten"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The passage states the mechanism outright (stronger correction toward a preceding clap), so the key, even reworded as a difference of differences, tests it directly and adds no premise. Distractors are good (OPP B, TRAPs C and D), but a strong student matches A to the stated asymmetry in one step. Removing the direction from the passage would need a mirror option to test it, which the brief rules out, so it stays a strong band 6."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w9b1_03",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a historical claim whose key term is defined early (informed consent requires explanation of risks); the key supplies that missing element",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Informed consent, a patient’s voluntary agreement to a treatment after a physician has explained the treatment and its risks, is usually traced in Western accounts to the Nuremberg trials that followed World War II. Surveying Ottoman court records, Omur Sayligil and Hilmi Ozden found a document from 1524, kept in the records of the city of Bursa, in which a patient agreed to have a stone removed from his bladder and promised that if he suffered complications or died, neither he nor his relatives would sue the physician for compensation. The researchers argue that the concept of informed consent was already present in the Ottoman Empire in the sixteenth century.",
+      "stem": "Which finding about Ottoman court records, if true, would most directly support Sayligil and Ozden’s argument?",
+      "options": [
+        "The 1524 document was drawn up in the presence of several witnesses and was then entered by a qadi, or judge, into the court’s official register.",
+        "The 1524 document also records that the patient paid the physician an agreed fee for the treatment that he was to receive.",
+        "Many Ottoman consent records were drawn up only after an operation had already been performed, at the point when a patient’s relatives first threatened to take the physician to court.",
+        "Other Bursa court records from the period show that physicians told patients, before they agreed to an operation, how it would be done and that it might prove fatal."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text defines informed consent as agreement given “after a physician has explained the treatment and its risks.” The 1524 document shows that a patient agreed to an operation and gave up the right to sue, but it does not show that anything was explained to him. If physicians of the period described the operation and its danger to patients before they agreed, as choice D says, the explanation that makes consent “informed” was part of the practice, which supports the argument.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: formal permission, consistent with a mere waiver",
+          "why_wrong": "Witnesses and a judge’s register show that the agreement was formal and legally recorded, not that the patient was told what the operation involved or what risks it carried."
+        },
+        "B": {
+          "recipe": "off-target: payment",
+          "why_wrong": "Paying a fee shows a business arrangement between patient and physician, not that the patient’s agreement was informed."
+        },
+        "C": {
+          "recipe": "OPP: wrong timing (records made after the fact)",
+          "why_wrong": "Records drawn up after an operation, once relatives threatened to sue, would be protections for physicians, not patients’ agreement to treatment beforehand, so this would weaken the argument."
+        }
+      },
+      "models": [
+        "3.12",
+        "3.25",
+        "3.47"
+      ],
+      "sources": [
+        {
+          "what": "Sayligil and Ozden 2014, Annals of Saudi Medicine 34(5):433, A written consent form dating back to 1524 in Bursa Ser'iye (Sharia Court) records and a proposal of a new start date for consent forms: informed consent defined as consent voluntarily given by a patient after the physician explains the treatment; in the Western world the concept dates to the Nuremberg trials (Nuremberg Code 1949); consent form A-40 221a in the Bursa Ser'iyye records dated 24 August 1524; patient consented to the removal of a stone in his bladder; in case of complication or death, the patient and/or relatives would not sue the physician for blood money; patient paid a fee; consent confirmed before witnesses in court before the qadi; authors conclude that the concept of informed consent was already present in the Ottoman period in the 16th century",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6074556/"
+        }
+      ],
+      "notes": "Band 7. History (history of medicine, Ottoman legal records). The definition the key depends on (informed = after explanation of the treatment and its risks) is in the first sentence; the passage's document shows only agreement and a waiver, so the key must supply the missing element (disclosure before agreement). A (witnesses, register) and B (fee) are true of the paper's documents but cannot show disclosure; C is the opposite (after-the-fact records). 'Compensation' renders the paper's 'blood money'. The key is a hypothetical finding; the passage does not claim such records exist.",
+      "band7_moves": [
+        "key supplies a missing premise defined in an early sentence (explanation before agreement)",
+        "TRAP: formal, witnessed permission consistent with a mere liability waiver (A)",
+        "OPP: wrong timing, records made after the fact (C)",
+        "off-target true detail from the same document (B)"
+      ],
+      "word_count": 110,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "key D reworded (“told patients” for “explaining”) so it no longer echoes the definition’s verb",
+          "stem lengthened to 15 words"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "The key supplies the missing premise: the 1524 document shows agreement and a waiver but no disclosure, and informed consent as defined in the first sentence needs the explanation of risks first. A is a TRAP (formal, witnessed, registered consent consistent with a mere waiver), C an OPP (after-the-fact records), B a true but off-target detail. Passage 110 words; stem 15 words."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w9b1_04",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding supports one of two explanations (skin-renewal migration over feeding or calving; the key links an earlier premise about diatom films to the return trip)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Type B killer whales prey on seals and penguins in the near-freezing waters surrounding the Antarctic Peninsula, where they are often tinged yellow by a dense film of diatoms, microscopic algae whose accumulation researchers interpret as a sign that the whales’ skin is being renewed only slowly. When John W. Durban and Robert L. Pitman satellite-tagged twelve of these whales, six abruptly departed northward, and five of them reached subtropical waters off Uruguay and southern Brazil; one completed a round trip of about 9,400 kilometers in just 42 days. Long whale migrations are usually attributed to feeding or calving, but Durban and Pitman propose that the whales travel to warm water to regenerate their outer skin, which in Antarctic seas would entail excessive heat loss.",
+      "stem": "Which finding, if true, would most directly support Durban and Pitman’s proposal about the purpose of the whales’ trips?",
+      "options": [
+        "In the subtropics, the tagged whales slowed down and lingered for several weeks in waters where large schools of fish and squid gather.",
+        "Whales photographed soon after returning to the Antarctic Peninsula lacked the yellowish film that had covered them before they left.",
+        "The tagged whales all traveled north along nearly the same route, passing just east of the Falkland Islands on the way.",
+        "The diatoms that color the killer whales are species that also grow on the skin of other whales that feed in Antarctic waters."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Durban and Pitman propose that the whales go to warm water “to regenerate their outer skin.” The text explains that the yellow diatom film is interpreted “as a sign that the whales’ skin is being renewed only slowly” in Antarctic waters. If whales came back without that film, as choice B says, their skin would have been renewed while they were away in warm water, which is what the proposal predicts and what a feeding or calving trip would not explain.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the rival (feeding) explanation's prediction",
+          "why_wrong": "Lingering for weeks where fish and squid gather fits the usual explanation that the whales travel to feed, so it supports the rival account rather than skin regeneration."
+        },
+        "C": {
+          "recipe": "TRAP: consistent with every explanation",
+          "why_wrong": "A shared route says nothing about why the whales traveled; whales going north to feed, to give birth or to regenerate their skin could all take the same path."
+        },
+        "D": {
+          "recipe": "IRR: a property of the diatoms, not of the trip (keyword lure)",
+          "why_wrong": "Which whales the diatoms grow on does not show that the killer whales replaced their skin in warm water; it says nothing about what the trip accomplished."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.14",
+        "2.9"
+      ],
+      "sources": [
+        {
+          "what": "Durban and Pitman 2012, Biology Letters 8:274, Antarctic killer whales make rapid, round-trip movements to subtropical waters: evidence for physiological maintenance migrations?: 12 type B killer whales tagged near the Antarctic Peninsula (2009 to 2011), predators of ice seals and penguins; six showed an abrupt shift to rapid northward travel, five to subtropical waters (30 to 37 S) off Uruguay and southern Brazil; one non-stop round trip of almost 9,400 km in 42 days; most large whale migrations explained as feeding or breeding; authors suggest maintenance migrations, warmer waters allowing skin regeneration without the high cost of heat loss; Antarctic killer whales often coloured yellow by a thick accumulation of diatoms, taken as evidence for limited skin regeneration, while 'clean' animals are inferred to have returned from warmer waters",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3297399/"
+        }
+      ],
+      "notes": "Band 7. Life science (marine mammal behavior). Competing explanations (feeding or calving vs skin renewal). The premise the key depends on (diatom film marks slow skin renewal) sits in the first sentence, far from the claim; the key states only an observation (the film gone after the trip), and the student must link it to skin replacement. A is the rival's prediction (OPP), C fits every explanation (TRAP), D an irrelevant property of the diatoms (lure). The key is the paper's own inference from photographs of 'clean' whales, posed here as a hypothetical finding.",
+      "band7_moves": [
+        "premise (diatom film = slow skin renewal) in an early sentence, claim last",
+        "key gives an observation, not the claim's wording",
+        "OPP: the feeding explanation's prediction (A)",
+        "TRAP: route consistent with all explanations (C)",
+        "irrelevant property of the same objects (D)"
+      ],
+      "word_count": 126,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "passage said six whales reached subtropical waters; the paper says six left Antarctic waters and five reached the subtropics (fixed)",
+          "stem lengthened (18 words)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "The premise the key depends on (a diatom film marks slow skin renewal) sits in the first sentence and the key states only an observation (the film gone after the trip), so the student must bridge it to skin replacement. Discrimination: feeding predicts lingering where prey gather (A, OPP); a shared route fits every explanation (C, TRAP); D is a property of the diatoms. Passage over 100 words, stem 18 words."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w9b1_05",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part claim about a speaker's attitude (his efforts for his subjects, and their resentment in return); translated verse drama",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Boris Godunov is an 1825 play by Alexander Pushkin, translated in 1918 by Alfred Hayes. In a speech delivered alone, Tsar Boris reveals his bitterness that his subjects have answered his efforts to ease their suffering not with gratitude but with resentment: ______",
+      "stem": "Which quotation from Boris Godunov most effectively illustrates the claim?",
+      "options": [
+        "“Lately on our land / God sent a famine; perishing in torments / The people uttered moan. The granaries / I made them free of, scattered gold among them, / Found labour for them; furious for my pains / They cursed me!”",
+        "“I thought within my family to find / Solace; I thought to make my daughter happy / By wedlock. Like a tempest Death took off / Her bridegroom—and at once a stealthy rumour / Pronounced me guilty of my daughter’s grief— / Me, me, the hapless father!”",
+        "“I have attained the highest power. Six years / Already have I reigned in peace; but joy / Dwells not within my soul.”",
+        "“In vain the wizards / Promise me length of days, days of dominion / Immune from treachery—not power, not life / Gladden me; I forebode the wrath of Heaven / And woe.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Boris tried to ease his subjects’ suffering, and they answered with resentment instead of gratitude. In choice A, Boris recalls that during a famine he opened the granaries to the people, “scattered gold among them,” and, as he puts it, “Found labour for them”; yet “furious for my pains / They cursed me!” Only this quotation shows both his relief efforts for his subjects and their angry response.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong subject: effort and blame, but for his daughter, not his subjects",
+          "why_wrong": "Boris describes trying to make his daughter happy by marrying her and then being blamed by rumour for her grief; the effort concerns his family, not easing his subjects’ suffering."
+        },
+        "C": {
+          "recipe": "nearby emotion: unhappiness despite power",
+          "why_wrong": "Boris says that joy “Dwells not within my soul” despite his power, but he mentions neither his efforts for his subjects nor their response."
+        },
+        "D": {
+          "recipe": "nearby emotion: foreboding",
+          "why_wrong": "Boris says that nothing gladdens him and that he foresees “the wrath of Heaven,” which shows dread, not resentment of his subjects’ ingratitude."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.37",
+        "3.11"
+      ],
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #5089, Pushkin, Boris Godunov: a drama in verse, rendered into English verse by Alfred Hayes; the Tsar's monologue in the scene that opens 'I have attained the highest power'; all four quotations copied exactly (double hyphens rendered as em dashes)",
+          "url": "https://www.gutenberg.org/ebooks/5089"
+        },
+        {
+          "what": "Hayes translation published 1918 (London: K. Paul, Trench, Trubner; New York: Dutton)",
+          "url": "https://archive.org/details/BorisGodunov_114"
+        },
+        {
+          "what": "Boris Godunov written in 1825, published in 1831",
+          "url": "https://en.wikipedia.org/wiki/Boris_Godunov_(play)"
+        }
+      ],
+      "notes": "Band 6. Literature (translated verse drama). All four options come from the same monologue. Two-part claim (efforts for his subjects plus their resentment): B is the closest trap (effort and blame, but for his daughter), C and D are nearby emotions in the same speech (joyless power, foreboding). The text is public domain (Pushkin; Hayes 1918). No other item uses this play (Pushkin appears once elsewhere, in a Text Structure item on The Captain’s Daughter).",
+      "word_count": 42,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Band-6 cell (T2 has few band-7 models). Two-part claim; B is a close trap (effort and blame, but for his daughter) and C and D are nearby emotions from the same monologue. Fair and hard; all four quotations checked word for word against Gutenberg #5089 (the attendants exit before the Tsar enters, so the speech is delivered alone)."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w9b1_06",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: passage mechanism plus a cross-cell comparison (friction rises but energy cost falls between two models); distractors are accurate comparisons of the wrong cells",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "The earliest known ice skates, made of animal bone, lacked an edge that could grip the ice, so skaters propelled themselves by pushing a stick backward between their legs. Later skates, with wooden bases and metal blades, enabled skaters to push off with their more powerful leg muscles instead. Federico Formenti and Alberto E. Minetti had former professional short-track skaters test five skate models dating from about 1800 BCE to 2004 CE, measuring each model’s friction against the ice and the metabolic energy a skater expended per meter traveled. A student concludes that the change in propulsion, not reduced friction, explains why skating demanded considerably less energy on the 1200 CE skates than on bone skates.",
+      "stem": "Which choice best describes data from the table that support the student’s conclusion?",
+      "options": [
+        "The 1400 CE skates had a lower friction coefficient than the 1200 CE skates did, and the energy cost of skating on the 1400 CE skates was also lower.",
+        "The energy cost of skating was lower for each model in the table than for the model that preceded it, falling steadily from 4.62 for the bone skates to 1.32 for the 2004 CE skates.",
+        "Both the friction coefficient and the energy cost of skating were lower for the 2004 CE skates than for the 1700 CE skates.",
+        "The 1200 CE skates had a higher friction coefficient than the bone skates did, yet the energy cost of skating on them was only about half that on the bone skates."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Five Ice Skate Models Tested by Formenti and Minetti",
+        "columns": [
+          "Approximate date",
+          "Materials",
+          "Friction coefficient against ice",
+          "Energy cost of skating (joules per kilogram of body mass per meter)"
+        ],
+        "rows": [
+          [
+            "1800 BCE",
+            "animal bone",
+            "0.0103",
+            "4.62"
+          ],
+          [
+            "1200 CE",
+            "ash wood and iron",
+            "0.0147",
+            "2.46"
+          ],
+          [
+            "1400 CE",
+            "ash wood and iron",
+            "0.0112",
+            "2.01"
+          ],
+          [
+            "1700 CE",
+            "birch wood and steel",
+            "0.0084",
+            "1.78"
+          ],
+          [
+            "2004 CE",
+            "fiberglass, carbon fiber, Kevlar, and steel",
+            "0.0058",
+            "1.32"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student claims that the drop in energy cost from the bone skates to the 1200 CE skates came from the change in propulsion, “not reduced friction.” The table shows that friction actually rose from the bone skates (0.0103) to the 1200 CE skates (0.0147), while the energy cost fell from 4.62 to 2.46, about half. Because friction did not decrease, it cannot explain the lower cost, which leaves the switch from pushing a stick to pushing with the legs. Choice D reports exactly that pair of comparisons.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate comparison of the wrong cells (two bladed models; friction and cost fall together)",
+          "why_wrong": "It is accurate (0.0112 vs. 0.0147; 2.01 vs. 2.46), but it compares two later bladed models rather than the bone skates and the 1200 CE skates, and friction and cost falling together would, if anything, suggest that friction matters."
+        },
+        "B": {
+          "recipe": "accurate trend that cannot separate the two causes",
+          "why_wrong": "The steady fall in cost is accurate, but it says nothing about friction, so it cannot show that the bone-to-1200 CE drop happened without a reduction in friction."
+        },
+        "C": {
+          "recipe": "accurate comparison of the wrong cells (two later models)",
+          "why_wrong": "It is accurate (0.0058 vs. 0.0084; 1.32 vs. 1.78), but it concerns the 1700 CE and 2004 CE skates, not the change from bone skates to the 1200 CE skates that the student’s conclusion is about."
+        }
+      },
+      "models": [
+        "3.16",
+        "3.26",
+        "3.18"
+      ],
+      "sources": [
+        {
+          "what": "Formenti and Minetti 2007, Journal of Experimental Biology 210:1825, Human locomotion on ice: the evolution of ice-skating energetics through history: five pairs of skates from bone skates (about 1800 BC) to modern ones; Table 1: 1800 BC animal bone, dynamic friction coefficient 0.0103, cost of transport 4.62 J/kg/m; 1200 AD ash and iron 0.0147, 2.46; 1400 AD ash and iron 0.0112, 2.01; 1700 AD birch and steel 0.0084, 1.78; 2004 AD fibreglass, carbon fibre, Kevlar, steel 0.0058, 1.32; bones had no edge, propulsion by the upper limbs pushing a stick backward between the legs; wooden skates with metal blades let skaters propel themselves with their more powerful lower limbs; five ex-professional short-track skaters",
+          "url": "https://journals.biologists.com/jeb/article/210/10/1825/9485/Human-locomotion-on-ice-the-evolution-of-ice"
+        }
+      ],
+      "notes": "Band 7. History of technology and physiology. Passage gives the mechanism (no edge, stick propulsion; blades let the legs push); the display gives friction and cost. The claim is the student's, not the authors' (the paper attributes the gains to friction, technique and weight together without ranking them), so the passage does not overstate the paper. The key needs a cross-cell comparison in which friction moves the opposite way to cost (bone vs 1200 CE). A and C are accurate comparisons of the wrong cells in the key's frame; B an accurate trend that cannot separate friction from propulsion. Table values copied from Table 1 of the paper (means; standard deviations dropped).",
+      "band7_moves": [
+        "passage mechanism combined with the display (propulsion change stated in prose, friction and cost in the table)",
+        "key is a cross-cell comparison where the two measures move in opposite directions",
+        "distractors are accurate comparisons of the wrong cells in the key's frame (A, C)",
+        "accurate overall trend that cannot decide the claim (B)"
+      ],
+      "word_count": 116,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "all ten table values checked against Table 1 of the paper (archived JEB PDF); the student’s conclusion is fair to the paper, whose text says friction on the 1200 CE skates was surprisingly higher than on bone skates and that the bladed skates let skaters push with their legs; the paper also names weight among the factors and ranks none, which is why the conclusion stays the student’s and claims only that reduced friction cannot be the cause"
+        ],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Passage mechanism (stick vs leg propulsion) combined with a cross-cell comparison in which friction and energy cost move in opposite directions between two named models; A and C are accurate comparisons of the wrong cells in the key’s frame, B an accurate overall trend that cannot separate the causes. Four reads and two comparisons; passage 116 words."
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w9b1_07",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a historian supports a claim made against a dismissive view (pillars as part of a system for travelers, not mere distance markers)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Kos minars are solid brick pillars, roughly nine meters tall, that were erected at intervals of one kos (a traditional unit of distance of approximately three kilometers) along royal routes across the northern Indian subcontinent. The sixteenth-century ruler Sher Shah Suri introduced them, and in 1575 the Mughal emperor Akbar ordered one built at every kos on the road from Agra to Ajmer. Because each pillar merely marked distance, the minars could be dismissed as ordinary milestones of little historical significance. A student argues, however, that they are better understood as one piece of a wider Mughal program to make long journeys easier for travelers.",
+      "stem": "Which quotation from a work by a historian would be the most effective evidence for the student to include in support of this argument?",
+      "options": [
+        "“The pillars were milestones and nothing more. Once imperial units, and later metric ones, replaced the kos, the minars went out of use; people came to ignore them, and today only about 110 of them are left.”",
+        "“Akbar’s order called for the pillars to be built for the comfort of travelers, and many caravanserais, or roadside inns, were also built for travelers; later emperors such as Shah Jahan added to the network, which reached around 600 minars under the Mughals.”",
+        "“Some of the surviving pillars are now being cared for: conservation of the kos minars of Jalandhar district, including protective fencing, began in 2016, restoration of nine minars near Mathura started in 2018, and courts have ordered encroachments cleared away.”",
+        "“Long before Sher Shah Suri, travelers on the routes improved by the emperor Ashoka in the third century BCE were guided by landmarks such as mud pillars, trees, and wells; the brick kos minars improved on those older markers.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The student argues that the minars were part of a broader Mughal effort to make journeys easier for travelers. Choice B supports this by tying the pillars to that purpose (Akbar ordered them “for the comfort of travelers”) and to other provisions for travelers (“caravanserais, or roadside inns”), and by showing that later emperors added to the network. It treats the minars as one element of a larger system rather than as isolated distance markers.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: sides with the view the student rejects",
+          "why_wrong": "It calls the pillars “milestones and nothing more” and explains their decline, which supports the dismissive view rather than the student’s argument."
+        },
+        "C": {
+          "recipe": "off-target: modern preservation",
+          "why_wrong": "It describes how some surviving pillars are being protected today, which says nothing about what role the minars played when the Mughal state built them."
+        },
+        "D": {
+          "recipe": "TRAP: earlier origins of route markers, not the Mughal system",
+          "why_wrong": "It traces the minars back to older landmarks that guided travelers, which shows that they continued a tradition of markers, not that they belonged to a broader Mughal effort that included other provisions for travelers."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.33",
+        "1.19"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Kos Minar: medieval Indian milestones along royal routes (Agra to Ajmer, Agra to Lahore, Agra to Mandu) introduced by the 16th-century ruler Sher Shah Suri; a kos about 3.22 km; solid round brick pillars about 30 feet (9.1 m) tall plastered with lime; Abul Fazl records that in 1575 Akbar ordered a pillar at every kos from Agra to Ajmer for the comfort of travelers, and many caravanserais (roadside inns) were built for travelers; later emperors such as Shah Jahan added to the network, around 600 minars in the Mughal period; under British imperial units the kos and the minars went out of use and were ignored; only 110 left; Ashoka's third-century BC routes had landmarks of mud pillars, trees or wells; brick pillars introduced by Sher Shah Suri improved on them; conservation in Jalandhar district from 2016 (grill fencing), restoration of nine near Mathura from 2018, courts ordered encroachments cleared",
+          "url": "https://en.wikipedia.org/wiki/Kos_Minar"
+        }
+      ],
+      "notes": "Band 7. History (Mughal India, infrastructure). The claim sits inside a rebuttal of the dismissive 'plain milestones' view. Every fact inside each invented, unattributed historian quotation is on the cited page (checked clause by clause: comfort of travelers, caravanserais built for travelers, Shah Jahan and about 600 minars; British units and about 110 left; Jalandhar 2016, Mathura 2018, courts; Ashoka's landmarks). The page's line that the Archaeological Survey of India calls the minars part of a 'national communication system' was kept out of every option so that no distractor also supports the student. A is the OPP, C off-target, D a TRAP on origins.",
+      "band7_moves": [
+        "claim sits inside a rebuttal of a dismissive view",
+        "quotations of about 40 to 45 words that argue",
+        "OPP quotation that sides with the rejected view (A)",
+        "TRAP: continuity with older markers, not a system (D)"
+      ],
+      "word_count": 105,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "clause-by-clause check against the Kos Minar page: A said the British alone retired the kos (page: imperial units and later the International System) and that neglect lasted “until” 110 remained (page: disrepair; only 110 left), rewritten; B said Shah Jahan’s additions brought the network to 600 (page: later emperors added to it; around 600 in the Mughal period), rewritten; C said care “only recently” began and courts acted “since” 2018, neither on the page, rewritten; D confirmed",
+          "passage: “northern India” widened to the northern Indian subcontinent (routes reached Lahore); “are sometimes dismissed as” (an unsourced claim about real opinion) changed to the hypothetical “could be dismissed as”",
+          "explanation and C why_wrong adjusted; note: a live Rhetorical Synthesis item covers the Grand Trunk Road’s length (Sher Shah’s rest houses in its notes), a different premise from the pillars’ role, so the subject was kept"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Quotations argue and the claim sits inside a rebuttal, but the key’s “comfort of travelers” and roadside inns map straight onto “make long journeys easier for travelers,” and each wrong option fails on one plain point (A sides with the rejected view, C is modern preservation, D pre-Mughal markers). Hardening C into a half-match on the network’s size would risk a second defensible option, so it stays a strong band 6."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w9b1_08",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: condition vs comparison at the same time (busier-side vs quieter-side footpath in the morning) on two measures, only one of which differs",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Walking school buses, groups of children who walk to school together under adult supervision, frequently follow congested arterial roads. On one such route in Auckland, New Zealand, morning traffic traveling toward the city center on the south side of the main road is approximately twice as heavy as traffic traveling away from it on the north side. Kim N. Dirks and colleagues had two people walk the route simultaneously, one on each footpath, carrying monitors for two traffic-related pollutants: ultrafine particles and carbon monoxide. The researchers found that walking on the footpath farther from the heavier traffic reduced exposure to only one of the two pollutants: in the morning, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "mean carbon monoxide levels were lower on the north footpath than on the south footpath, while mean ultrafine particle counts were nearly the same on the two footpaths.",
+        "mean ultrafine particle counts and mean carbon monoxide levels on both footpaths were higher than they were on the same footpaths in the afternoon.",
+        "mean ultrafine particle counts were lower on the north footpath than on the south footpath, while mean carbon monoxide levels were the same on the two footpaths.",
+        "mean ultrafine particle counts on the south footpath were more than three times as high as they were on that footpath in the afternoon."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Mean Pollutant Exposure of Two Walkers on a Route to School in Auckland",
+        "columns": [
+          "Commute",
+          "Footpath",
+          "Mean ultrafine particles (counts per cubic centimeter)",
+          "Mean carbon monoxide (parts per million)"
+        ],
+        "rows": [
+          [
+            "Morning",
+            "South",
+            "20,100",
+            "0.73"
+          ],
+          [
+            "Morning",
+            "North",
+            "12,800",
+            "0.73"
+          ],
+          [
+            "Afternoon",
+            "South",
+            "5,800",
+            "0.42"
+          ],
+          [
+            "Afternoon",
+            "North",
+            "5,900",
+            "0.39"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "In the morning the heavier traffic is on the south side, so the north footpath is the one away from it. The table shows that in the morning the north-footpath walker’s mean ultrafine particle count (12,800) was lower than the south-footpath walker’s (20,100), while mean carbon monoxide was 0.73 parts per million on both. So exposure fell for only one of the two pollutants, as choice C states.",
+      "distractors": {
+        "A": {
+          "recipe": "reversed: swaps which pollutant differs",
+          "why_wrong": "In the morning carbon monoxide was the same on both footpaths (0.73) and ultrafine particle counts differed sharply (20,100 vs. 12,800), the reverse of what A says."
+        },
+        "B": {
+          "recipe": "accurate, wrong comparison axis (morning vs. afternoon)",
+          "why_wrong": "It is accurate, but it compares times of day rather than the two footpaths, so it says nothing about the effect of walking away from the heavier traffic."
+        },
+        "D": {
+          "recipe": "accurate, one footpath across times (no side comparison)",
+          "why_wrong": "It is accurate (20,100 vs. 5,800), but it compares the south footpath with itself at two times of day, not the two footpaths, and it concerns only one pollutant."
+        }
+      },
+      "models": [
+        "3.38",
+        "3.46",
+        "2.5"
+      ],
+      "sources": [
+        {
+          "what": "Dirks, Salmond, Talbot 2018, International Journal of Environmental Research and Public Health 15:2802, Air Pollution Exposure in Walking School Bus Routes: A New Zealand Case Study: 1.7 km route to a school in Remuera, Auckland; walking school buses are groups of children walking to school under adult supervision; in the morning about twice the traffic heads west toward the city centre on the south side compared with eastward traffic on the north side; two participants with ultrafine particle and carbon monoxide monitors walked opposite sides simultaneously; Table 3, complete route means: am south UFP 20,100 counts/cm3, CO 0.73 ppm; am north 12,800, 0.73; pm south 5,800, 0.42; pm north 5,900, 0.39; significant reductions for UFP but not CO in the morning; no significant side differences in the afternoon",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6313482/"
+        }
+      ],
+      "notes": "Band 6. Environmental health (urban air quality). Q1 completion of a condition-vs-comparison claim with a design wrinkle: two measures, only one of which differs (band-7 recipe idea of a trap built in, here at band 6). Values are the paper's complete-route means (Table 3, 'All'), as given. B and D are accurate comparisons on the wrong axis (time of day); A reverses which pollutant differs.",
+      "word_count": 109,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Band-6 cell. Two measures, only one of which differs, at the right time of day; B and D are accurate comparisons on the wrong axis and A reverses the pollutants. All values match the paper’s Table 3 (complete-route means)."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.hard.w9b1_09",
+      "template": "Q2_P5_control",
+      "subtype": "Data description: two groups compared on two measures (share of definitive conclusions and their accuracy); the key needs both",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In a black-box study, which checks experts’ judgments against cases whose correct answers are known, R. Austin Hicklin and colleagues asked 86 forensic document examiners to compare pairs of handwriting samples. For each pair, an examiner could conclude definitively that the same person did or did not write both samples, give a qualified conclusion (such as “probably written” by the same person), or reach no conclusion. Examiners in group A met professional training guidelines (at least two years under a supervising examiner); those in group B did not. The team concluded that group A examiners were more cautious than group B examiners but that the definitive conclusions they did reach were more likely to be correct.",
+      "stem": "Which choice best describes data from the table that support the team’s conclusion?",
+      "options": [
+        "Group A examiners gave qualified conclusions in a larger share of their responses than group B examiners did, and group B examiners gave definitive conclusions more often than they gave qualified ones.",
+        "Group A examiners gave definitive conclusions in a smaller share of their responses than group B examiners did, yet a greater share of group A’s definitive conclusions of both kinds were correct.",
+        "In both training groups, a greater share of definitive “different writers” conclusions than of definitive “same writer” conclusions were correct.",
+        "Group A examiners gave definitive conclusions in a smaller share of their responses than group B examiners did, and group A’s definitive “different writers” conclusions were correct less often than group B’s were."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Handwriting Comparison Conclusions by Examiner Training Group",
+        "columns": [
+          "Training group",
+          "Definitive conclusions (% of responses)",
+          "Qualified conclusions (% of responses)",
+          "Definitive “same writer” conclusions that were correct (%)",
+          "Definitive “different writers” conclusions that were correct (%)"
+        ],
+        "rows": [
+          [
+            "A",
+            "35",
+            "51",
+            "95.2",
+            "99.0"
+          ],
+          [
+            "B",
+            "60",
+            "33",
+            "89.6",
+            "95.2"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion has two parts: group A examiners were “more cautious,” and their definitive conclusions “were more likely to be correct.” The table shows that group A gave definitive conclusions in only 35% of responses, compared with 60% for group B, and that group A’s definitive conclusions were correct more often for both kinds (95.2% vs. 89.6% for “same writer” and 99.0% vs. 95.2% for “different writers”). Choice B states both parts.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: accurate, but only the caution part",
+          "why_wrong": "It is accurate (51% vs. 33% qualified; group B 60% definitive vs. 33% qualified), but it shows only that group A was more cautious and says nothing about whether group A’s definitive conclusions were more often correct."
+        },
+        "C": {
+          "recipe": "true data, wrong comparison axis (kinds of conclusion, not groups)",
+          "why_wrong": "It is accurate (99.0% vs. 95.2% for group A, 95.2% vs. 89.6% for group B), but it compares the two kinds of conclusion within each group rather than the two groups, so it cannot show that group A was more cautious or more accurate."
+        },
+        "D": {
+          "recipe": "inaccurate: second clause misreads the accuracy column",
+          "why_wrong": "Group A’s definitive “different writers” conclusions were correct 99.0% of the time, more often than group B’s 95.2%, so the second clause is false and would point against the conclusion."
+        }
+      },
+      "models": [
+        "3.43",
+        "3.5",
+        "2.25"
+      ],
+      "sources": [
+        {
+          "what": "Hicklin, Eisenhart, Richetelli et al. 2022, PNAS 119(32):e2119944119, Accuracy and reliability of forensic handwriting comparisons: black-box study, 86 forensic document examiners, open-set one-to-one comparisons; conclusion scale with definitive (Written, NotWritten), qualified (ProbWritten, ProbNot) and no conclusion; training group A (63 participants, 2+ years of training under a principal trainer, no testifying during training) vs group B (23, less than 2 years formal training, self-trained, and/or testified before completing training); group A responses 35% definitive, 51% qualified, 14% no conclusion; group B 60% definitive, 33% qualified, 7% no conclusion; group A more cautious, decisions more likely to be correct: PPV 95.2% vs 89.6%, NPV 99.0% vs 95.2% (PPV = share of Written responses correct, NPV = share of NotWritten responses correct)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9371688/"
+        }
+      ],
+      "notes": "Band 6. Social science (forensic science, expert judgment). Real figures from the paper's text. The display has two measures per group; the claim needs both (design wrinkle: two outcome measures). A is half the claim (true), C a within-group comparison (true, wrong axis), D a false reading. The paper groups examiners by the 2013 SWGDOC training recommendations and ANAB principles; the passage says group A 'met professional guidelines for training (at least two years under a supervising examiner)' and group B did not, which matches that split (group B includes the self-trained and those who testified during training). The 14% and 7% no-conclusion shares are left out of the table to keep it at five columns.",
+      "word_count": 116,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Band-6 cell. Two-part conclusion needing both measures; A is the accurate half, C an accurate within-group comparison, D a false reading. Shares and predictive values match the paper (PPV 95.2 vs 89.6, NPV 99.0 vs 95.2)."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.hard.w9b1_10",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two linked pairwise comparisons that together show a gradient; distractors use the wrong pair, the wrong direction, or the wrong measure",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Because lichens absorb much of what settles on them from the air, transplanted lichens can serve as inexpensive monitors of air pollution. Mehriban Jafarova and colleagues suspended samples of the lichen Evernia prunastri for three months at sites in four concentric zones of Milan, Italy—urban parks, the city center, the semi-periphery, and the periphery—and at a control site in the mountains about 50 kilometers north of the city. Milan’s largely pedestrian core has traffic restrictions; its periphery has none. The researchers found that the number of airborne microplastic particles the lichens accumulated increased steadily from the city center toward the periphery: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "lichens in urban parks accumulated more microplastic particles per gram (26) than lichens at the control site did (20).",
+        "lichens in the center accumulated more microplastic particles per gram than lichens in either the semi-periphery or the periphery did.",
+        "microplastic fibers in lichens from the center were longer on average (1,076 micrometers) than those in lichens from the periphery (885 micrometers).",
+        "lichens in the periphery accumulated more microplastic particles per gram (56) than those in the semi-periphery (48), which accumulated more than those in the center (44)."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Airborne Microplastics Accumulated by Lichen Transplants in and near Milan",
+        "columns": [
+          "Zone",
+          "Mean microplastic particles (per gram of dry lichen)",
+          "Fibers (% of particles)",
+          "Mean fiber length (micrometers)"
+        ],
+        "rows": [
+          [
+            "Control site",
+            "20",
+            "100",
+            "616"
+          ],
+          [
+            "Urban parks",
+            "26",
+            "91",
+            "867"
+          ],
+          [
+            "Center",
+            "44",
+            "97",
+            "1,076"
+          ],
+          [
+            "Semi-periphery",
+            "48",
+            "95",
+            "951"
+          ],
+          [
+            "Periphery",
+            "56",
+            "93",
+            "885"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement says the number of microplastic particles “increased steadily from the city center toward the periphery.” The table shows 44 particles per gram in the center, 48 in the semi-periphery, and 56 in the periphery. Choice D gives both comparisons, which together show the steady increase outward.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate, wrong pair (zones outside the center-to-periphery gradient)",
+          "why_wrong": "It is accurate, but the parks and the control site are not the zones between the center and the periphery, so the comparison cannot show the increase the statement describes."
+        },
+        "B": {
+          "recipe": "reversed direction",
+          "why_wrong": "The center’s 44 particles per gram is lower than the semi-periphery’s 48 and the periphery’s 56, so the claim is false and the reverse of the pattern."
+        },
+        "C": {
+          "recipe": "accurate, wrong measure (fiber length)",
+          "why_wrong": "The fiber lengths are accurate, but the statement concerns the number of particles the lichens accumulated, not how long the fibers were."
+        }
+      },
+      "models": [
+        "3.29",
+        "3.30",
+        "2.32"
+      ],
+      "sources": [
+        {
+          "what": "Jafarova, Contardo, Aherne, Loppi 2022, Biology 11(12):1815, Lichen Biomonitoring of Airborne Microplastics in Milan (N Italy): 3-month transplants of Evernia prunastri at 12 sites in four concentric land-use zones (urban parks, centre, semi-periphery, periphery) and a control site about 50 km north of Milan in a mountainous region; main core mostly pedestrian with traffic restrictions, periphery with no traffic restrictions; Table 1: MPs per gram dry weight control 20, urban parks 26, centre 44, semi-periphery 48, periphery 56; fibres 100, 91, 97, 95, 93 percent; fibre length 616, 867, 1076, 951, 885 micrometers; clear increasing gradient from the city centre towards the periphery",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9775011/"
+        }
+      ],
+      "notes": "Band 6. Environmental science (urban air pollution, biomonitoring). Q1 pairwise made hard by needing two linked comparisons (3.29, 3.30 type) with full-clause options: A the wrong pair (accurate), B reversed, C the wrong measure (accurate). Means as the paper gives them (standard errors dropped); zone names in American spelling ('center' for the paper's 'centre'). Passage avoids claiming a traffic cause; it reports the traffic difference as the paper does.",
+      "word_count": 103,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Band-6 cell (Q1 pairwise has no band-7 items). Two linked comparisons; wrong pair, reversed direction and wrong measure as distractors. Table values match the paper’s Table 1."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.hard.w9b1_11",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: maximum on two different measures (different rows lead on fat and on protein); options combine two region names",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In Mongolia, milk from the Bactrian camel, the two-humped camel species, is an essential source of nutrition for people in desert regions, yet few studies had examined how its composition varies geographically. Jing He and colleagues analyzed milk collected from 102 Bactrian camels in five Mongolian regions, determining the percentages of fat, protein, and lactose (milk sugar) in the samples from each region. The researchers concluded that geography strongly affects the milk’s composition, and their data show that no single region’s milk had the highest mean percentage of every component: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "milk from Hovd had the highest mean fat percentage, while milk from Tsogtovoo had the highest mean protein percentage.",
+        "milk from Tsogtovoo had the highest mean fat percentage, while milk from Hovd had the highest mean protein percentage.",
+        "milk from Hovd had the highest mean fat percentage, while milk from Bulgan had the highest mean protein percentage.",
+        "milk from Tsogtovoo had the highest mean lactose percentage, while milk from Bulgan had the highest mean fat percentage."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Mean Composition of Bactrian Camel Milk from Five Regions of Mongolia",
+        "columns": [
+          "Region",
+          "Fat (%)",
+          "Protein (%)",
+          "Lactose (%)"
+        ],
+        "rows": [
+          [
+            "Hovd",
+            "6.24",
+            "3.65",
+            "5.24"
+          ],
+          [
+            "Sharga",
+            "5.14",
+            "3.63",
+            "5.24"
+          ],
+          [
+            "Tseel",
+            "5.01",
+            "3.62",
+            "5.21"
+          ],
+          [
+            "Bulgan",
+            "5.40",
+            "3.74",
+            "5.40"
+          ],
+          [
+            "Tsogtovoo",
+            "6.01",
+            "3.82",
+            "5.50"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement says no one region’s milk had the highest mean percentage of every component, so the choice must name different regions as the leaders on two measures. The table shows that milk from Hovd had the highest mean fat percentage (6.24%), while milk from Tsogtovoo had the highest mean protein percentage (3.82%), as choice A states.",
+      "distractors": {
+        "B": {
+          "recipe": "swapped rows (reversed extremes)",
+          "why_wrong": "Tsogtovoo’s fat (6.01%) is below Hovd’s (6.24%), and Hovd’s protein (3.65%) is below Tsogtovoo’s (3.82%), so both halves are false."
+        },
+        "C": {
+          "recipe": "wrong extreme: second-highest protein",
+          "why_wrong": "Bulgan’s protein percentage (3.74%) is the second highest; Tsogtovoo’s (3.82%) is higher."
+        },
+        "D": {
+          "recipe": "half true, half false (wrong row for fat)",
+          "why_wrong": "Tsogtovoo did have the highest lactose (5.50%), but Bulgan’s fat (5.40%) is lower than both Hovd’s (6.24%) and Tsogtovoo’s (6.01%)."
+        }
+      },
+      "models": [
+        "3.44",
+        "1.23",
+        "1.34"
+      ],
+      "sources": [
+        {
+          "what": "He, Xiao, Orgoldol, Ming, Yi, Ji 2019, Animals 9(11):890, Effects of Geographic Region on the Composition of Bactrian Camel Milk in Mongolia: camel milk an essential source of nutrition for desert people; few studies on Bactrian camel milk in Mongolia; 102 camels in five regions; Table 2 means: Hovd fat 6.24, protein 3.65, lactose 5.24; Sharga 5.14, 3.63, 5.24; Tseel 5.01, 3.62, 5.21; Bulgan 5.40, 3.74, 5.40; Tsogtovoo 6.01, 3.82, 5.50 (percent, mean ± SD; SDs dropped)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6912702/"
+        }
+      ],
+      "notes": "Band 6. Life science and agriculture (animal products). Q1 extreme on two measures with different leaders (1.23 and 1.34 type, made hard by full-clause options that all pair a region with an extreme). Region names as the paper abbreviates them (Hovd, Sharga, Tseel, Bulgan, Tsogtovoo). Ties in lactose (Hovd and Sharga, 5.24) are not used by any option.",
+      "word_count": 90,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "passage attributed to the researchers a claim the paper does not make (no single region richest on every measure); it now gives their real conclusion (geography strongly affects composition) and presents the no-single-leader point as what their data show",
+          "explanation adjusted"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Band-6 cell. Two extremes in different rows with full-clause options (swapped rows, second-highest, half-true); values match Table 2 of the paper."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w9b1_12",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part (contrast) claim about a character (grown woman's dignity plus a child's simplicity)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Cousin Phillis is a novella by Elizabeth Gaskell, first published in 1863 and 1864. The narrator, Paul Manning, recalls his first visit to the farm where his cousin Phillis Holman, then seventeen, lives with her parents. Paul characterizes Phillis as combining the dignified bearing of a mature woman with the unaffected manner of a child: ______",
+      "stem": "Which quotation from Cousin Phillis most effectively illustrates the claim?",
+      "options": [
+        "“She looked me steadily in the face with large, quiet eyes, wondering, but untroubled by the sight of a stranger.”",
+        "“Inside the house sate cousin Phillis, her golden hair, her dazzling complexion, lighting up the corner of the vine-shadowed room.”",
+        "“She was a stately, gracious young woman, in the dress and with the simplicity of a child.”",
+        "“Phillis—so like him as she was both in body and mind—kept stopping at her work and looking at me, trying to fully understand all that I said.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Phillis has a grown woman’s dignified bearing, and she has a child’s unaffected manner. In choice C, Paul calls her “a stately, gracious young woman,” which conveys her dignity, and says she has “the simplicity of a child,” which conveys her unaffected manner. No other quotation shows both.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: composure only",
+          "why_wrong": "Phillis’s steady, untroubled look suggests calm self-possession, but nothing in the quotation presents her as childlike."
+        },
+        "B": {
+          "recipe": "off-target: physical appearance",
+          "why_wrong": "It describes Phillis’s golden hair and dazzling complexion, not her bearing or manner."
+        },
+        "D": {
+          "recipe": "off-target: attentiveness and likeness to her father",
+          "why_wrong": "It shows Phillis listening closely and resembling her father in body and mind, not a mix of dignity and childlike simplicity."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.13",
+        "3.34"
+      ],
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #4268, Elizabeth Gaskell, Cousin Phillis: Paul's first visit to Hope Farm and later evening scene; Phillis seventeen, Paul nearly nineteen; all four quotations copied exactly",
+          "url": "https://www.gutenberg.org/ebooks/4268"
+        },
+        {
+          "what": "Cousin Phillis published between 1863 and 1864 (Cornhill Magazine); narrator Paul Manning, 19",
+          "url": "https://en.wikipedia.org/wiki/Cousin_Phillis"
+        }
+      ],
+      "notes": "Medium. Literature (Victorian novella). Two-part contrast claim, so the main trap is a half-match (A, composure without the childlike part); B and D are off-target descriptions of Phillis from the same chapters. The pinafore sentence was left out as a distractor because it pairs her full-grown body with a child's dress and could be argued to fit.",
+      "word_count": 55,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w9b1_13",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a claim about a speaker's expectation over time (return to ordinary life, yet a lasting change)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "“The Most-Sacred Mountain” is a poem by Eunice Tietjens, from her 1917 collection Profiles from China. Having climbed to the summit of Tai Shan, a mountain in eastern China long venerated as sacred, the speaker anticipates that the experience will permanently alter the speaker’s perception of time, even after the speaker returns to ordinary life: ______",
+      "stem": "Which quotation from “The Most-Sacred Mountain” most effectively illustrates the claim?",
+      "options": [
+        "“But I shall go down from this airy space, this swift white peace, this stinging exultation; / And time will close about me, and my soul stir to the rhythm of the daily round.”",
+        "“Yet, having known, life will not press so close, and always I shall feel time ravel thin about me; / For once I stood / In the white windy presence of eternity.”",
+        "“The rhythm ceases here. Time has no place. This is the end that has no end.”",
+        "“Space, and the twelve clean winds of heaven, / And this sharp exultation, like a cry, after the slow six thousand steps of climbing!”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that the climb will permanently alter the speaker’s perception of time even after the speaker returns to ordinary life. In choice B, the speaker says that “always I shall feel time ravel thin about me” because “once I stood / In the white windy presence of eternity,” a lasting change in how time is felt, and “Yet, having known” marks it as what remains after the return.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: the return to everyday life without the lasting change",
+          "why_wrong": "The speaker foresees going down and being caught again in “the rhythm of the daily round,” but nothing here says the experience will change how the speaker feels time afterward."
+        },
+        "C": {
+          "recipe": "off-target: time on the summit, not afterward",
+          "why_wrong": "It describes the feeling of timelessness on the mountain itself, not a change that will last after the speaker returns."
+        },
+        "D": {
+          "recipe": "off-target: exultation on arrival",
+          "why_wrong": "It conveys the speaker’s excitement on reaching the summit after the long climb, not any prediction about the speaker’s sense of time later."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.36",
+        "2.10"
+      ],
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #13118, Eunice Tietjens, Profiles from China: Sketches in Free Verse of People and Things Seen in the Interior (1917), poem “The Most-Sacred Mountain” (Tai Shan); quotations copied exactly, with the book's hanging indents joined into their lines and the double hyphen not used in any option",
+          "url": "https://www.gutenberg.org/ebooks/13118"
+        },
+        {
+          "what": "Mount Tai (Tai Shan), highest point of Shandong province; the eastern mountain of the Sacred Mountains of China, a place of worship for at least 3,000 years",
+          "url": "https://en.wikipedia.org/wiki/Mount_Tai"
+        }
+      ],
+      "notes": "Medium. Literature (early modernist free verse). Claim about a stance over time (like 2.31): the key needs both the return and the lasting change; A is the half-match (return only), C and D describe the summit itself. The poem names Tai Shan and calls it 'the most holy'; the passage glosses it as a mountain in eastern China long held sacred. The speaker's gender is not given, so the passage avoids pronouns. No other item uses Tietjens.",
+      "word_count": 55,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "source line: 1917 is the collection’s date (Gutenberg #13118), not confirmed as the poem’s first appearance, so the year now goes with the collection; all four quotations confirmed word for word"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w9b1_14",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a two-part conclusion (worms do damage live plants, but seedlings are poor food for them); the key addresses the main part",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The earthworm Lumbricus terrestris feeds mostly on dead leaves, which it drags from the soil surface down into its burrow, but researchers working in the field have occasionally seen individuals of this species damaging the fresh leaves of living plants. To determine whether such herbivory is significant, Kirchberger and colleagues placed the worms in containers of soil planted with young seedlings of six species, adding a small amount of leaf litter to some containers but not to others. The team concluded that although these earthworms do sometimes damage live plants, seedlings are a poor substitute for dead leaves as food for the worms.",
+      "stem": "Which finding from the study, if true, would most directly support the team’s conclusion?",
+      "options": [
+        "Earthworms in containers with litter ate the dead leaves of legumes more readily than the dead leaves of grasses or other herbs.",
+        "The earthworms damaged the fresh leaves of some of the six plant species noticeably more often than the leaves of the others.",
+        "A few fresh leaves in the containers were torn by the earthworms, and several others were pulled partway into the worms’ burrows.",
+        "Earthworms that were given only soil and live seedlings lost more body weight than earthworms that also had leaf litter to eat."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The team concluded that “seedlings are a poor substitute for dead leaves as food for the worms.” If worms that had only live seedlings lost more weight than worms that also had litter, as choice D says, the seedlings did not nourish the worms the way dead leaves did, which directly supports that conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: a preference among kinds of litter",
+          "why_wrong": "It compares types of dead leaves with one another; it says nothing about how well live seedlings serve as food compared with dead leaves."
+        },
+        "B": {
+          "recipe": "off-target: which live plants were damaged",
+          "why_wrong": "It tells which seedlings the worms damaged more often, not whether eating seedlings nourished the worms as well as dead leaves did."
+        },
+        "C": {
+          "recipe": "half-match: supports only the concession that worms damage live plants",
+          "why_wrong": "Torn and pulled-in leaves show only that the worms “do sometimes damage live plants,” the part the team concedes; they do not show that seedlings are a poor food source."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.21",
+        "2.38"
+      ],
+      "sources": [
+        {
+          "what": "Kirchberger, Eisenhauer, Weisser, Türke 2015, PLoS ONE 10(4):e0123465, Experimental evaluation of herbivory on live plant seedlings by the earthworm Lumbricus terrestris L. in the presence and absence of soil surface litter: earthworms observed damaging fresh leaves in the field; microcosms with seedlings of six species, litter added in a subset of replicates; leaves damaged and partly pulled into burrows, rarely; no difference in seedling growth with or without worms; legume litter preferred; worms that consumed litter lost less weight than worms given soil and live plants only, so live plants are not a suitable substitute for litter in earthworm nutrition",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401770/"
+        }
+      ],
+      "notes": "Medium. Life science (soil ecology). Two-part conclusion with a concession; the key matches the main part (poor food) through an observable (weight loss), not the conclusion's words. A is a true finding of the paper that is off-target, B a hypothetical difference among the seedling species (off-target); C is the half-match (only the concession). Options are posed as hypothetical findings; A, C and D reflect the paper's results.",
+      "word_count": 103,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w9b1_15",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: compare the seasonal change in one behavior between two species (a comparison of two differences); distractors show equal changes, a level difference, or a false reading",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Serows are medium-sized ungulates (hoofed mammals) inhabiting rugged mountain forests of eastern and southeastern Asia. At Pianma, on Mt. Gaoligong in Yunnan, China, red serows (Capricornis rubidus) and Chinese serows (C. milneedwardsii milneedwardsii) coexist. Over five years, Yixin Chen and colleagues used infrared camera traps to document how frequently each species was detected and what the animals were doing, such as remaining vigilant (watchful for danger). The team found that red serows’ behavior varied less between the wet and dry seasons than Chinese serows’ behavior did: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "red serows were recorded being vigilant 22 times in the wet season and 23 times in the dry season, whereas Chinese serows were recorded being vigilant 21 times and 31 times.",
+        "red serows were detected 82 times in the wet season and 75 times in the dry season, whereas Chinese serows were detected 86 times and 93 times.",
+        "Chinese serows were detected more often than red serows were in both the wet season and the dry season.",
+        "red serows were recorded being vigilant more often than Chinese serows were in both the wet season and the dry season."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Camera-Trap Records of Two Serow Species at Pianma, 2013–2019",
+        "columns": [
+          "Category",
+          "Red serow",
+          "Chinese serow"
+        ],
+        "rows": [
+          [
+            "Detections in wet season",
+            "82",
+            "86"
+          ],
+          [
+            "Detections in dry season",
+            "75",
+            "93"
+          ],
+          [
+            "Vigilance in wet season",
+            "22",
+            "21"
+          ],
+          [
+            "Vigilance in dry season",
+            "23",
+            "31"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement says that red serows’ behavior varied less between seasons than Chinese serows’ did. The table shows that red serows were recorded being vigilant 22 times in the wet season and 23 in the dry season, a change of 1, while Chinese serows went from 21 to 31, a change of 10. Choice A gives these figures, which show the smaller seasonal change for red serows.",
+      "distractors": {
+        "B": {
+          "recipe": "accurate, but the two changes are equal",
+          "why_wrong": "The figures are accurate, but each species’ detections changed by 7 between seasons (82 to 75 and 86 to 93), so they do not show that red serows varied less."
+        },
+        "C": {
+          "recipe": "accurate level comparison, no seasonal change",
+          "why_wrong": "It is accurate (86 vs. 82, 93 vs. 75), but it compares how often the two species were detected, not how much each species changed from one season to the other."
+        },
+        "D": {
+          "recipe": "inaccurate reading",
+          "why_wrong": "In the dry season, red serows were recorded being vigilant 23 times and Chinese serows 31 times, so red serows were not more often vigilant in both seasons."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.32",
+        "2.24"
+      ],
+      "sources": [
+        {
+          "what": "Chen, Xiao, Zhang, Wang, Li, Xiang 2019, Animals 9(12):1071, Activity Rhythms of Coexisting Red Serow and Chinese Serow at Mt. Gaoligong as Identified by Camera Traps: serows are medium-sized ungulates of rugged montane forests of eastern and southeastern Asia; five years of infrared camera-trapping (November 2013 to January 2019) at Pianma, Mt. Gaoligong, Yunnan; red serow (Capricornis rubidus) and Chinese serow (C. milneedwardsii milneedwardsii); compared with Chinese serows, red serows showed less variable activity, feeding and vigilance between seasons; Table 3 independent detections wet 82 and 86, dry 75 and 93; vigilance wet 22 and 21, dry 23 and 31",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6941162/"
+        }
+      ],
+      "notes": "Medium. Life science (mammal ecology). The key compares two differences (1 vs. 10); B is a trap whose two changes are equal (7 and 7), so it cannot show 'varied less'; C a level comparison; D false in the dry season. Feeding counts (31 to 20 vs. 23 to 35) were left out of the table because the two changes are nearly equal in size and an option built on them would be arguable. Counts are independent camera-trap detections, as in the paper.",
+      "word_count": 86,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.medium.w9b1_16",
+      "template": "Q1_P4_trend",
+      "subtype": "Data completion: change over time despite year-to-year variation (endpoints of a fluctuating series); distractors claim a steady fall, a misread ratio, or a single rise",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Inaugurated in 1922, the Vasaloppet is a 90-kilometer cross-country ski race extending from the village of Berga, near Sälen, to the town of Mora in central Sweden; it is the oldest cross-country ski race in the world. Examining the men’s winning times at ten-year intervals, a student observes that the times did not decline consistently but that, across the race’s history, winners have become considerably faster: ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the statement?",
+      "options": [
+        "the winning time in 1985 was longer than the winning time in 1975, and the winning time in 1945 was longer than the winning times in both 1925 and 1935.",
+        "the winning time fell in every decade shown, from about 6 hours in 1925 to about 4 hours in 2015.",
+        "the winning time rose from about 6.1 hours in 1925 to about 6.5 hours in 1945 but was less than 4.5 hours in each year shown from 1995 onward.",
+        "the winning time in 2005 was less than half as long as the winning time in 1925."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Men’s Winning Times in the Vasaloppet, Selected Years",
+        "x_axis": "Year",
+        "y_axis": "Winning time (hours)",
+        "description": "Single line, one point per year for 1925, 1935, 1945, 1955, 1965, 1975, 1985, 1995, 2005 and 2015; y-axis 0 to 7 hours in steps of 1. Winning times: 1925 about 6.1 hours, 1935 about 6.1, 1945 about 6.5, 1955 about 5.5, 1965 about 4.6, 1975 about 4.3, 1985 about 4.8, 1995 about 4.2, 2005 about 3.9, 2015 about 4.0.",
+        "data": [
+          {
+            "series": "Men’s winning time",
+            "points": [
+              [
+                "1925",
+                6.07
+              ],
+              [
+                "1935",
+                6.15
+              ],
+              [
+                "1945",
+                6.47
+              ],
+              [
+                "1955",
+                5.46
+              ],
+              [
+                "1965",
+                4.58
+              ],
+              [
+                "1975",
+                4.34
+              ],
+              [
+                "1985",
+                4.76
+              ],
+              [
+                "1995",
+                4.19
+              ],
+              [
+                "2005",
+                3.86
+              ],
+              [
+                "2015",
+                4.03
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The student makes two observations: the times did not decline consistently, and winners have become considerably faster over the race’s history. The graph shows the winning time rising from about 6.1 hours in 1925 to about 6.5 hours in 1945, so it did not fall steadily, and later dropping below 4.5 hours in 1995 (about 4.2), 2005 (about 3.9), and 2015 (about 4.0). Choice C reports both.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate, but only the first part of the claim (rises)",
+          "why_wrong": "Both comparisons are accurate, but they show only that the times sometimes rose; they say nothing about winners having become considerably faster over the race’s history."
+        },
+        "B": {
+          "recipe": "inaccurate: claims a steady fall",
+          "why_wrong": "The time rose from 1925 to 1935 to 1945 and from 1975 to 1985, and it was higher in 2015 than in 2005, so it did not fall in every decade."
+        },
+        "D": {
+          "recipe": "inaccurate ratio",
+          "why_wrong": "The 2005 time (about 3.9 hours) is well over half of the 1925 time (about 6.1 hours, half of which is about 3.0 hours)."
+        }
+      },
+      "models": [
+        "2.40",
+        "2.34",
+        "1.14"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Vasaloppet: annual long-distance cross-country ski race, 90 km course from Berga, just south of Sälen, to Mora; oldest cross-country ski race in the world; modern competition started in 1922; men's winners table: 1925 6:03:55, 1935 6:08:55, 1945 6:27:59, 1955 5:27:28, 1965 4:35:03, 1975 4:20:29, 1985 4:45:43, 1995 4:11:09, 2005 3:51:47, 2015 4:01:48 (converted to decimal hours, rounded to 0.01)",
+          "url": "https://en.wikipedia.org/wiki/Vasaloppet"
+        }
+      ],
+      "notes": "Medium. Sports and history (social science). Real winning times from the race's winners list, plotted in decimal hours at ten-year intervals. Endpoint pattern despite variation (1.14, 2.40 type). A is accurate but shows only the non-steady part; B and D are false readings. The passage gives no cause for the year-to-year variation.",
+      "word_count": 67,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [
+          "blind solve found A and C each covered only one half of the two-part claim (A the non-steady decline, C the overall drop); C now reports a rise (1925 to 1945) and the later sub-4.5-hour times, so it alone supports both parts",
+          "explanation and A’s recipe and why_wrong rewritten; all ten winning times checked against the Vasaloppet winners list; the title says selected years",
+          "A extended (1945 longer than both 1925 and 1935, accurate) so the key is not the longest option"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.medium.w9b1_17",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description: change over time in one of three related measures (a rise that levels off); distractors are accurate trends in the wrong measure or a false extreme",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The Tour de France, a multistage bicycle race contested mostly on French roads, has varied considerably in length throughout its history. Because a shorter race can be completed in less time even at an identical pace, a student investigating the race’s history concentrates on winners’ average speeds rather than on their total times. Comparing results at intervals from 1926 to 1976, the student concludes that winners’ speeds increased dramatically during the earlier decades of this period but subsequently leveled off.",
+      "stem": "Which choice best describes data from the table that support the student’s conclusion?",
+      "options": [
+        "The distance of the race decreased from 5,745 kilometers in 1926 to 4,017 kilometers in 1976.",
+        "The winner’s average speed rose from 24.1 kilometers per hour in 1926 to 36.3 in 1956 and then remained between about 34 and 37 kilometers per hour in 1966 and 1976.",
+        "The winner’s total time decreased in each year shown, from 238.7 hours in 1926 to 116.4 hours in 1976.",
+        "The winner’s average speed was higher in 1976 than in any earlier year shown in the table."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Tour de France Winners’ Results, Selected Years",
+        "columns": [
+          "Year",
+          "Distance (kilometers)",
+          "Winner’s total time (hours)",
+          "Winner’s average speed (kilometers per hour)"
+        ],
+        "rows": [
+          [
+            "1926",
+            "5,745",
+            "238.7",
+            "24.1"
+          ],
+          [
+            "1936",
+            "4,442",
+            "142.8",
+            "31.1"
+          ],
+          [
+            "1956",
+            "4,498",
+            "124.0",
+            "36.3"
+          ],
+          [
+            "1966",
+            "4,329",
+            "117.6",
+            "36.8"
+          ],
+          [
+            "1976",
+            "4,017",
+            "116.4",
+            "34.5"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student concludes that winners’ speeds “increased dramatically during the earlier decades of this period but subsequently leveled off.” The table shows the winner’s average speed rising from 24.1 kilometers per hour in 1926 to 36.3 in 1956, then staying close to that level (36.8 in 1966 and 34.5 in 1976). Choice B describes both parts of that pattern.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate, wrong measure (distance)",
+          "why_wrong": "The distance figures are accurate, but the student’s conclusion concerns how fast winners rode, and the text notes that a shorter race does not by itself mean a faster pace."
+        },
+        "C": {
+          "recipe": "accurate, wrong measure (total time) and no leveling off",
+          "why_wrong": "The times are accurate, but total time depends on the race’s length as well as on speed, which is why the student focuses on speed; the times also say nothing about speeds leveling off."
+        },
+        "D": {
+          "recipe": "inaccurate: wrong extreme",
+          "why_wrong": "The 1976 speed (34.5) was lower than the speeds in 1956 (36.3) and 1966 (36.8)."
+        }
+      },
+      "models": [
+        "2.12",
+        "2.22",
+        "3.13"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, List of Tour de France general classification winners: distance and winner's time: 1926 Lucien Buysse 5,745 km, 238h 44′ 25″; 1936 Sylvère Maes 4,442 km, 142h 47′ 32″; 1956 Roger Walkowiak 4,498 km, 124h 01′ 16″; 1966 Lucien Aimar 4,329 km, 117h 34′ 21″; 1976 Lucien Van Impe 4,017 km, 116h 22′ 23″ (times converted to decimal hours; average speed computed as distance divided by time)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners"
+        }
+      ],
+      "notes": "Medium. Sports history (social science). Real distances and winning times; the table's total time is given in decimal hours and the speed column is computed from the list's distance and time (both stated in the sources entry). Years before the doping-era disqualifications were chosen. The passage itself explains why speed rather than time is the right measure, so A and C are accurate but answer a different question; D is a false extreme.",
+      "word_count": 80,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [
+          "all five distances and times checked against the winners list; speeds recomputed from them (24.06, 31.11, 36.27, 36.82, 34.52) and match the table; title says selected years"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.medium.w9b1_18",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding supports one view over the long-held assumption (pairs as mating partnerships vs not); the key concerns whom tagged fish spawn with",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "About half of all rabbitfish species, a family of tropical reef fishes, live as adults in stable, territorial pairs, and biologists have conventionally assumed that these partnerships exist so that the two fish can reproduce together. Using acoustic transmitters, Rebecca J. Fox and colleagues tracked paired individuals of the rabbitfish Siganus doliatus in the waters around Orpheus Island, in the Great Barrier Reef. Every tagged fish departed from its home territory for two to three days just after the new moon, migrating along the same route as other fish of its species. The researchers propose that the fish may travel to spawn in large aggregations, which raises the possibility that the pairs are not mating partnerships after all.",
+      "stem": "Which finding, if true, would most directly support the possibility raised by the researchers?",
+      "options": [
+        "Tagged fish that reached the end of the migration route were seen spawning in large groups with fish other than their partners.",
+        "Partners swam to the end of the migration route side by side and then spawned only with each other there before returning home together.",
+        "Partners worked together to drive other rabbitfish out of the areas where the pair fed on its home reef.",
+        "Tagged fish whose partners disappeared during the study formed new pairs with other fish within a few weeks."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The long-held assumption is that partners pair in order to mate with each other; the researchers raise the possibility that “the pairs are not mating partnerships after all.” If tagged fish spawned in large groups with fish other than their own partners, as choice A says, the partners would not be pairing in order to mate with each other, which supports that possibility.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: fits the assumption that pairs mate with each other",
+          "why_wrong": "Partners spawning only with each other would show that the pairs are mating partnerships, which supports the long-held assumption, not the researchers’ alternative."
+        },
+        "C": {
+          "recipe": "TRAP: consistent with both views",
+          "why_wrong": "Partners could defend a feeding area together whether or not they also mate with each other, so this does not show that the pairs are not mating partnerships."
+        },
+        "D": {
+          "recipe": "off-target: re-pairing after a loss",
+          "why_wrong": "Forming a new pair quickly says nothing about whether partners mate with each other or with other fish during the migrations."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.30",
+        "1.25"
+      ],
+      "sources": [
+        {
+          "what": "Fox, Bellwood, Jennions 2015, Royal Society Open Science 2:150252, Why pair? Evidence of aggregative mating in a socially monogamous marine fish (Siganus doliatus, Siganidae): half of extant rabbitfish species live in socially monogamous, territorial pairs; assumed that partnerships are for mating; passive acoustic telemetry at Orpheus Island, Great Barrier Reef; one individual of each of eight pairs tagged; all tagged fish migrated along the same route with multiple conspecifics, absent from home territories for 2-3 days just after the new moon; suggests spawning aggregations, offering exposure to multiple reproductive partners; raises fundamental questions about the basis of pairing; alternatives include non-mating benefits such as stronger territory defence",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4593683/"
+        }
+      ],
+      "notes": "Medium. Life science (reef fish behavior). Competing views: pairs as mating partnerships (the assumption) vs not. The key is the observable that only the alternative predicts (spawning with non-partners); B is the assumption's prediction (OPP), C a cooperative benefit consistent with both views (TRAP, chosen so that the claim is 'not mating partnerships' rather than 'pair for another reason', which C would also support), D off-target. The passage stays at the paper's strength: 'suggest ... may', 'raises the possibility'.",
+      "word_count": 118,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "“immediately after” softened to “just after” and “numerous other fish” to “other fish” (the paper: just after the new moon, with multiple conspecifics)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w9b1_19",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: reverse lookup (find the row with a given value, report its location); a near-miss row shares one of the two numbers",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Roman amphitheaters were oval, open-air arenas encircled by tiers of seating, and the remains of at least 230 of them have been identified across the territory of the former Roman Empire. A student comparing the dimensions of several of these structures is consulting the table, which gives the lengths of each amphitheater’s two external axes: the longest and shortest distances across its outer oval. According to the table, the amphitheater whose external axes measure 132 meters and 105 meters is located in ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Durrës, Albania.",
+        "Tarragona, Spain.",
+        "Arles, France.",
+        "Pula, Croatia."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "External Axes of Five Roman Amphitheaters",
+        "columns": [
+          "Location (modern city)",
+          "Century built",
+          "Long axis (meters)",
+          "Short axis (meters)"
+        ],
+        "rows": [
+          [
+            "Durrës, Albania",
+            "2nd century CE",
+            "132",
+            "113"
+          ],
+          [
+            "Pula, Croatia",
+            "1st century CE",
+            "132",
+            "105"
+          ],
+          [
+            "Tarragona, Spain",
+            "2nd century CE",
+            "130",
+            "102"
+          ],
+          [
+            "El Djem, Tunisia",
+            "3rd century CE",
+            "148",
+            "122"
+          ],
+          [
+            "Arles, France",
+            "1st century CE",
+            "136",
+            "109"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table shows that the amphitheater in Pula, Croatia, has a long axis of 132 meters and a short axis of 105 meters, so choice D completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "near-miss row (shares the 132-meter long axis)",
+          "why_wrong": "The Durrës amphitheater also has a 132-meter long axis, but its short axis is 113 meters, not 105 meters."
+        },
+        "B": {
+          "recipe": "wrong row",
+          "why_wrong": "The Tarragona amphitheater measures 130 meters by 102 meters."
+        },
+        "C": {
+          "recipe": "wrong row",
+          "why_wrong": "The Arles amphitheater measures 136 meters by 109 meters."
+        }
+      },
+      "models": [
+        "1.37",
+        "1.38",
+        "1.44"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, List of Roman amphitheatres: remains of at least 230 Roman amphitheatres; large circular or oval open-air venues with raised 360 degree seating; external axes (m) and year of construction: Durrës (Albania) 2nd century AD, 132 x 113; Pula (Croatia) 1st century AD, 132 x 105; Tarragona (Spain) 2nd century AD, 130 x 102; El Djem (Tunisia) 3rd century, 148 x 122; Arles (France) 1st century AD, 136 x 109",
+          "url": "https://en.wikipedia.org/wiki/List_of_Roman_amphitheatres"
+        }
+      ],
+      "notes": "Easy. History and archaeology (geography lookup, like 1.38 and 1.44). Reverse lookup: the student must match both numbers; Durrës shares the 132-meter long axis (near miss). Values as the list gives them (external axes in meters, century of construction).",
+      "word_count": 82,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w9b1_20",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: filter lookup (the row whose value is 100 percent), with a near-miss row and the minimum row as distractors",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Daily torpor is an energy-conserving state in which an animal lowers its metabolic rate while resting, typically accompanied by a decline in body temperature. Arndt H. J. Wellbrock and colleagues monitored the nests of a colony of common swifts (Apus apus) breeding inside a highway bridge near Olpe, Germany, searching for pronounced nighttime drops in nest temperature, the first indication that the birds resting there had entered torpor. According to the table, the only year in which every monitored nest showed at least one such drop was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "2011.",
+        "2012.",
+        "2013.",
+        "2018."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Common Swift Nests with Drops in Nest Temperature, Selected Years",
+        "columns": [
+          "Year",
+          "Nests monitored",
+          "Nests with at least one drop (%)"
+        ],
+        "rows": [
+          [
+            "2011",
+            "34",
+            "59"
+          ],
+          [
+            "2012",
+            "43",
+            "88"
+          ],
+          [
+            "2013",
+            "43",
+            "100"
+          ],
+          [
+            "2014",
+            "50",
+            "64"
+          ],
+          [
+            "2018",
+            "41",
+            "27"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "Every monitored nest showing a drop means 100% of nests. The table shows 100% only for 2013, so choice C completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row",
+          "why_wrong": "In 2011, only 59% of the monitored nests showed at least one drop."
+        },
+        "B": {
+          "recipe": "near miss (second highest)",
+          "why_wrong": "In 2012, 88% of the nests showed a drop, a high share but not every nest."
+        },
+        "D": {
+          "recipe": "wrong extreme (lowest)",
+          "why_wrong": "In 2018, only 27% of the nests showed a drop, the lowest share in the table."
+        }
+      },
+      "models": [
+        "1.12",
+        "1.40",
+        "1.30"
+      ],
+      "sources": [
+        {
+          "what": "Wellbrock, Eckhardt, Kelsey, Heldmaier, Rozman, Witte 2022, Biology Letters 18:20210675, Cool birds: first evidence of energy-saving nocturnal torpor in free-living common swifts Apus apus resting in their nests: daily torpor is energy saving by controlled lowering of metabolic rate during rest, usually with a decrease in body temperature; colony of 29 to 55 pairs in a concrete highway bridge near Olpe, Germany; nest temperature drops were the first indication of torpor; Table 1 (nests observed, percentage with at least one drop): 2011 34, 59; 2012 43, 88; 2013 43, 100; 2014 50, 64; 2018 41, 27",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9006018/"
+        }
+      ],
+      "notes": "Easy. Life science (bird physiology). Filter lookup: the 100 percent row. Five of the paper's eight seasons are shown (title says selected years); values as given in Table 1. A drop is defined in the paper as nest temperature coming within 7 degrees C of ambient temperature; the passage says 'sharp nighttime drops', as the abstract does ('drops in Tnest').",
+      "word_count": 87,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [
+          "table values checked against the paper’s Table 1 (2018: 11 of 41 nests, 27 percent); title says selected years"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w9b1_21",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal hypothesis (hormones cause rapid color change); the key is a treatment-versus-control result",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "During explosive breeding events, when large groups of male Asian common toads (Duttaphrynus melanostictus) gather to mate, the males quickly change color from brown to bright yellow. In these brief gatherings, males outnumber females and compete intensely for mates. Epinephrine and norepinephrine, hormones that animals release during “fight or flight” responses, are known to affect skin color in many animals. Susanne Stückler and colleagues hypothesized that these hormones cause the male toads’ rapid color change.",
+      "stem": "Which finding, if true, would most directly support Stückler and colleagues’ hypothesis?",
+      "options": [
+        "Male toads injected with epinephrine or norepinephrine turned yellow within minutes, while males injected with a plain salt solution did not.",
+        "Male toads that turned yellow during breeding events were larger on average than male toads that stayed brown.",
+        "Female toads at breeding events remained brown, so they were easy to tell apart from the yellow males.",
+        "The yellow color faded from the males’ skin within a few days after a breeding event had ended."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers hypothesized that epinephrine and norepinephrine cause the males’ rapid color change. Choice A supports this: males given those hormones turned yellow within minutes, but males given only a salt solution did not, which links the color change to the hormones themselves.",
+      "distractors": {
+        "B": {
+          "recipe": "off-target: body size",
+          "why_wrong": "A size difference between yellow and brown males says nothing about whether the hormones cause the color change."
+        },
+        "C": {
+          "recipe": "off-target: females' color",
+          "why_wrong": "It explains how the yellow color might help tell males from females, not what causes the males to turn yellow."
+        },
+        "D": {
+          "recipe": "off-target: how long the color lasts",
+          "why_wrong": "How quickly the color fades after breeding does not show that the hormones produce it."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.17",
+        "1.41"
+      ],
+      "sources": [
+        {
+          "what": "Stückler, Fuxjager, Preininger 2022, Biology Letters 18:20220337, Evidence that catecholaminergic systems mediate dynamic colour change during explosive breeding events in toads: explosive breeding toads (Duttaphrynus melanostictus), large groups of males gather and change colour from brown to bright yellow during reproduction; epinephrine and/or norepinephrine cause the skin to become yellow in minutes, even without social and environmental cues; treatment groups EP, NE or saline control; catecholamines are 'fight or flight' hormones whose receptors are present on most chromatophores; colour change may help males distinguish each other from females",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9580614/"
+        }
+      ],
+      "notes": "Easy. Life science (animal physiology). One-step operationalization with a control group (1.1, 1.41 type). The paper's control was saline solution ('a plain salt solution'). B, C and D are off-target features of the same toads. The common name 'Asian common toad' is the usual English name of D. melanostictus.",
+      "word_count": 76,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "“within minutes” for the natural change and “greatly outnumber” were stronger than the paper (rapid change; male-biased sex ratios); softened, which also stops the passage echoing the key’s “within minutes”"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w9b1_22",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a study participant illustrates the researchers' claim (bread makers adjust fermentation to the season)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Laxoox, known as canjeero in southern Somalia, is a spongy, slightly sour flatbread that is eaten daily, usually at breakfast, in virtually all Somali households. Its batter is left to ferment overnight before it is cooked. Erin Wolgamuth and colleagues interviewed 46 Somali women who regularly make the bread for their households in cities across Somalia, Somaliland, and Ethiopia’s Somali State. Based on the interviews, the researchers claim that many of these women change the way they ferment the batter depending on the season.",
+      "stem": "Which quotation from a participant would best illustrate the researchers’ claim?",
+      "options": [
+        "“I mix the batter in a plastic bowl and leave it overnight in my kitchen.”",
+        "“I know the batter is ready when I see bubbles on top and smell that it has turned a little sour.”",
+        "“If a clear liquid forms on top of the batter during the night, I just stir it back in before cooking.”",
+        "“When the weather is hot I use less starter, and in the cold months I let the batter ferment longer.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers claim that many of the women change how they ferment the batter “depending on the season.” In choice D, the participant uses less starter in hot weather and ferments the batter longer in cold months, which is a seasonal change in fermentation.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: where and in what the batter is made",
+          "why_wrong": "It describes the bowl and the place where the batter is left overnight, with no change from one season to another."
+        },
+        "B": {
+          "recipe": "off-target: signs that the batter is ready",
+          "why_wrong": "It tells how the participant judges when the batter is ready, not how she changes fermentation with the season."
+        },
+        "C": {
+          "recipe": "off-target: handling of a liquid layer",
+          "why_wrong": "It describes what she does when liquid forms on the batter, which has nothing to do with the season."
+        }
+      },
+      "models": [
+        "1.13",
+        "1.26",
+        "1.32"
+      ],
+      "sources": [
+        {
+          "what": "Wolgamuth, Yusuf, Hussein, Pasqualone 2022, Journal of Ethnic Foods 9:23, A survey of laxoox/canjeero, a traditional Somali flatbread: production styles: laxoox in the north, canjeero in southern Somalia; fermented flatbread with slightly sour flavor and spongy texture, consumed daily in virtually all Somali households, most commonly for breakfast; 46 informants, all adult Somali women who regularly prepare it for their households; interviews in cities in Somalia, Puntland, Somaliland and Ethiopia's Somali State; Table 1: plastic mixing container 91%; Table 2: fermentation overnight 100%, in the kitchen 86%; readiness by bubbles 100%, sour odor 49%; ethanol layer mixed back in 79%; hot season: reduced starter 36%, shorter fermentation 30%; cold season: longer fermentation 65%, increased starter 47%",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9210053/"
+        }
+      ],
+      "notes": "Easy. Social science (food culture, ethnography). Invented participant quotations, unattributed; each states a practice the survey tables report (plastic bowl and kitchen; bubbles and sour smell; stirring the ethanol layer back in; less starter in hot weather and longer fermentation in cold). Only D involves the season. The passage's 'cities across Somalia, Somaliland, and Ethiopia’s Somali State' simplifies the paper's list (Puntland locations are grouped under Somalia here, as the abstract does).",
+      "word_count": 84,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "clause-by-clause check of the invented participant quotations against the survey tables: A’s “in a corner of my kitchen” is not on the page (the paper: fermented in the kitchen), removed; B, C and D each match a reported practice (bubbles and sour odor; ethanol layer mixed back in; less starter in hot seasons and longer fermentation in cold)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.easy.w9b1_23",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two comparisons between two species, options as a full 2 x 2 factorial (higher/lower success x more/less varied diet)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The red-tailed shrike (Lanius phoenicuroides) and the red-backed shrike (Lanius collurio) are closely related birds of identical body size that hunt by scanning for prey from a perch. Studying both species in a desert habitat in Oman during their autumn migration, Artur Golawski and colleagues recorded the proportion of each species’ attacks on prey that succeeded and the diversity of each species’ diet. As the table shows, relative to the red-backed shrike, the red-tailed shrike had ______",
+      "stem": "Which choice most effectively uses data from the table to complete the comparison?",
+      "options": [
+        "a higher hunting success rate and a more varied diet.",
+        "a lower hunting success rate and a more varied diet.",
+        "a higher hunting success rate and a less varied diet.",
+        "a lower hunting success rate and a less varied diet."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Hunting Success and Diet Diversity of Two Shrike Species in Oman",
+        "columns": [
+          "Species",
+          "Hunting success (% of attacks that succeeded)",
+          "Diet diversity index"
+        ],
+        "rows": [
+          [
+            "Red-tailed shrike",
+            "46",
+            "0.40"
+          ],
+          [
+            "Red-backed shrike",
+            "61",
+            "0.19"
+          ]
+        ],
+        "note": "Higher values of the diet diversity index indicate a more varied diet."
+      },
+      "figure": null,
+      "explanation": "The table shows that the red-tailed shrike’s hunting success (46%) was lower than the red-backed shrike’s (61%), while its diet diversity index (0.40) was higher than the red-backed shrike’s (0.19), meaning a more varied diet. Choice B states both comparisons correctly.",
+      "distractors": {
+        "A": {
+          "recipe": "reversed first comparison",
+          "why_wrong": "The red-tailed shrike’s hunting success (46%) was lower than the red-backed shrike’s (61%), not higher."
+        },
+        "C": {
+          "recipe": "both comparisons reversed",
+          "why_wrong": "The red-tailed shrike had lower hunting success and a more varied diet, the opposite of both parts of this choice."
+        },
+        "D": {
+          "recipe": "reversed second comparison",
+          "why_wrong": "The red-tailed shrike’s diet diversity index (0.40) was higher than the red-backed shrike’s (0.19), so its diet was more varied, not less."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.7",
+        "1.4"
+      ],
+      "sources": [
+        {
+          "what": "Golawski, Kasprzykowski, Al Sariri 2020, Saudi Journal of Biological Sciences 27:2029, Foraging behaviour and diet in two sympatric shrike species during autumn migration across the Arabian Peninsula: Red-tailed Shrike Lanius phoenicuroides and Red-backed Shrike Lanius collurio, sit-and-wait hunters, desert habitat in Oman, September 2019 during peak migration; hunting success (successful attacks to all attacks) 46% vs 61%; Table 2 Shannon diversity index H 0.40 (L. phoenicuroides) vs 0.19 (L. collurio); same body size, closely related",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7254029/"
+        }
+      ],
+      "notes": "Easy. Life science (bird foraging ecology). Full 2 x 2 factorial options as in 1.3; the two measures point in opposite directions. The diversity index is the paper's Shannon index (named in the table as a diet diversity index, with a note on how to read it). The paper reports the success difference as not significant; the item asks only what the table shows, as 1.3 does.",
+      "word_count": 76,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.easy.w9b1_24",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a single-action claim about a speaker (imagines restoring a house and giving it away)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "“The House with Nobody in It” is a poem by Joyce Kilmer, from his 1914 book Trees and Other Poems. Walking past an abandoned farmhouse, the speaker imagines restoring the dilapidated house and then giving it to people who need a home: ______",
+      "stem": "Which quotation from “The House with Nobody in It” most effectively illustrates the claim?",
+      "options": [
+        "“Whenever I walk to Suffern along the Erie track / I go by a poor old farmhouse with its shingles broken and black.”",
+        "“This house on the road to Suffern needs a dozen panes of glass, / And somebody ought to weed the walk and take a scythe to the grass.”",
+        "“I’d buy that place and fix it up the way it used to be / And I’d find some people who wanted a home and give it to them free.”",
+        "“I know this house isn’t haunted, and I wish it were, I do; / For it wouldn’t be so lonely if it had a ghost or two.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that the speaker imagines restoring the house and giving it to people who need a home. In choice C, the speaker says “I’d buy that place and fix it up the way it used to be” and would “find some people who wanted a home and give it to them free,” which shows both actions.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: describes the house",
+          "why_wrong": "It tells where the speaker walks and what the farmhouse looks like, not any plan to restore it or give it away."
+        },
+        "B": {
+          "recipe": "half-match: repairs needed, but no plan by the speaker to give the house away",
+          "why_wrong": "It lists repairs the house needs and says “somebody ought to” do them, but the speaker does not imagine fixing it or giving it to anyone."
+        },
+        "D": {
+          "recipe": "keyword lure: a wish about the house, but for ghosts",
+          "why_wrong": "The speaker wishes the house were haunted so it would be less lonely, not that it could be repaired and given to people who need a home."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.42",
+        "1.36"
+      ],
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #263, Joyce Kilmer, Trees and Other Poems (edition of 1914), poem “The House with Nobody in It”; all four quotations copied exactly",
+          "url": "https://www.gutenberg.org/ebooks/263"
+        }
+      ],
+      "notes": "Easy. Literature (plain-language poem). Single claim, two actions in one couplet. B shares the repairs but not the speaker's plan; D shares 'I wish' with the claim's imagining. Kilmer's famous poem 'Trees' is in the same collection; this poem is far less known. No other item uses Kilmer.",
+      "word_count": 42,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "source line: 1914 is the book’s date (Gutenberg #263, edition of 1914), so the year now goes with the book; quotations confirmed word for word"
+        ],
+        "status": "fixed"
+      }
+    }
+  ],
+  "done": true
+}

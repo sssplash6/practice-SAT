@@ -1,0 +1,2256 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w15",
+  "domain": "Craft and Structure",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S2_hidden_assumption",
+        "name": "Agree: shared methodological assumption under a dispute"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      },
+      {
+        "code": "S2_joint_inference",
+        "name": "Agree: joint inference from two compatible studies"
+      },
+      {
+        "code": "S4_relate",
+        "name": "Relationship: function of each text"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_rival_hypothesis",
+        "name": "Respond: rival hypothesis with evidence the target does not account for"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S1_framework_critique",
+        "name": "Respond: critique of the target's framework or standard"
+      },
+      {
+        "code": "S1_alt_explanation",
+        "name": "Respond: the behavior might be explained without the target's interpretation"
+      },
+      {
+        "code": "S3_difference",
+        "name": "Difference: how the two authors view an object, compared on one axis"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w15b1_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nChildhood lead exposure heightens impulsivity and aggression, and economist Jessica Wolpaw Reyes exploited the staggered phase-out of leaded gasoline across US states to compare the timing of each state’s phase-out with subsequent changes in crime. She estimated that the phase-out accounted for roughly half of the decline in violent crime between 1992 and 2002. <u>Thus, diminished lead exposure, more than policing or prosperity, explains the steep fall in crime during the 1990s.</u>\n\nText 2\n\nAnthony Higney, Nick Hanley, and Mirko Moro pooled 529 estimates from 24 studies of lead and crime and, across a range of tests, detected publication bias, the preferential publication of striking results, which inflates the apparent effect. After correcting for it, the studies designed most rigorously to isolate lead’s influence yielded an average effect close to zero, and the team calculated that declining lead levels account for between none and about a third of the drop in US homicides.",
+      "stem": "Based on the texts, how would Higney, Hanley, and Moro (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By accepting that lead exposure shapes later behavior but objecting that Reyes tracked crime over too short a period for that influence to show",
+        "By allowing that reduced lead exposure may have contributed to falling crime but maintaining that most of the decline must be explained by other factors",
+        "By disputing that childhood lead exposure affects behavior at all but acknowledging that crime declined markedly in the years Reyes examined",
+        "By agreeing that the studies reporting the largest effects are likely the most carefully designed but cautioning that such studies remain too few to settle the question"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim credits the removal of lead with most of the fall in crime. Text 2 does not rule out a role for lead: its calculation leaves room for falling lead levels to account for up to “about a third of the drop in US homicides.” But because the best-designed studies “yielded an average effect close to zero” and the share explained runs from “none” to a third, the team would hold that other factors must account for the bulk of the decline. Choice B states both halves.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (add-on rebuttal)",
+          "why_wrong": "The concession fits Text 2, but Text 2 says nothing about the length of the period Reyes studied; its objection concerns publication bias and the size of the effect."
+        },
+        "C": {
+          "recipe": "D7 denial instead of concession",
+          "why_wrong": "Text 2 does not deny that lead affects behavior; it allows that lead may explain up to a third of the homicide decline. Only the second half is safe."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (reversed)",
+          "why_wrong": "Text 2 reports the opposite: the most carefully designed studies “yielded an average effect close to zero,” not the largest effects, and it does not call them too few."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9"
+      ],
+      "word_count": 155,
+      "sources": [
+        {
+          "what": "lead-crime hypothesis page: Reyes 2007 found the phase-out of lead from gasoline responsible for approximately a 56% decline in violent crime 1992-2002; childhood lead exposure raises impulsivity, aggressivity; Higney, Hanley and Moro 2022 first meta-analysis of 24 studies",
+          "url": "https://en.wikipedia.org/wiki/Lead%E2%80%93crime_hypothesis"
+        },
+        {
+          "what": "Higney, Hanley, Moro 2022, Regional Science and Urban Economics 97: 103826 (abstract): 529 estimates from 24 studies; publication bias across a range of tests overstates the effect; high-quality studies addressing endogeneity give a mean effect close to zero; fall in lead responsible for between 36% and 0% of the fall in US homicide; lead does not explain the majority of the crime drop",
+          "url": "https://doi.org/10.1016/j.regsciurbeco.2022.103826"
+        }
+      ],
+      "notes": "Area: social science (economics of crime). Reyes’s 56% is given as roughly half; the underlined conclusion is the Text 1 author’s, framed with Thus as in 3.13. Text 2 keeps the abstract’s range (0 to 36%) as none to about a third. Duplicate scan (dup2.py over satbank/rw, cb_api, transcripts, all waves, claims, round1/2; every hit read): lead crime, leaded gasoline, Higney, Reyes: none. Key letter B; the key is not the longest option.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band_note": "band 6: key paraphrased, Text 2 leaves room for a third of the decline, each wrong option fails on one later link"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w15b1_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nThe Roman poet Ovid wrote that in 8 CE the emperor Augustus banished him to Tomis, a remote settlement on the Black Sea, and the poems he sent back to Rome, the Tristia and the Epistulae ex Ponto, lament its bitter winters, hostile frontier, and inhabitants ignorant of Latin. Two later writers, Pliny the Elder and Statius, briefly mention his fate as well. <u>Together these sources make the banishment one of the better-attested episodes of Ovid’s biography.</u>\n\nText 2\n\nIn 1985 the classicist A. D. Fitton Brown contended that Ovid’s banishment was a literary invention: apart from two doubtful passages, no historian mentions it until the early fifth century, four hundred years after the supposed decree. The features of Tomis that the exile poems describe were already available in earlier Roman authors, and Ovid had long cultivated poetic voices distinct from his own circumstances, so the poems need not record anything that befell him.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By conceding that the exile poems portray Tomis convincingly but arguing that Ovid could have visited the town before his banishment rather than during it",
+        "By granting that Pliny and Statius refer to the banishment but insisting that their accounts contradict Ovid’s own in several important details",
+        "By denying that the poems were composed during Ovid’s lifetime but acknowledging that Roman readers accepted them as his work",
+        "By admitting that Ovid’s poems and two later passages refer to the banishment but contending that none of them shows that it actually took place"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 treats Ovid’s own poems and the mentions by Pliny and Statius as attestation. Text 2 does not deny that these texts exist or that they refer to a banishment; it calls the later passages “doubtful,” notes that the poems’ details “were already available in earlier Roman authors,” and concludes that “the poems need not record anything that befell him.” So the author of Text 2 would accept the sources as references but reject them as evidence, as choice D says.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (add-on rebuttal)",
+          "why_wrong": "Text 2 would accept that the poems describe Tomis, but its explanation is that the details came from earlier authors, not that Ovid saw the town on some other occasion."
+        },
+        "B": {
+          "recipe": "D7 half right (twisted rebuttal)",
+          "why_wrong": "Text 2 calls the passages by Pliny and Statius “doubtful”; it never says they contradict Ovid, and its case rests on how few sources exist, not on disagreements among them."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 argues that the exile, not the poems, was invented; it treats the poems as Ovid’s work written in an adopted voice."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.2"
+      ],
+      "word_count": 156,
+      "sources": [
+        {
+          "what": "Exile of Ovid page: banished in 8 AD to Tomis by Augustus, reasons uncertain; exile related by the poet and in brief references by Pliny the Elder and Statius; Tomis a remote town, none of its citizens spoke Latin; Fitton Brown 1985 argued the exile was fictional: except for doubtful passages in Pliny and Statius no historian mentioned it until the beginning of the 5th century, descriptions of Tomis already available in Roman authors, poet adept at projecting a persona separate from personal life",
+          "url": "https://en.wikipedia.org/wiki/Exile_of_Ovid"
+        }
+      ],
+      "notes": "Area: literature (classical philology). Text 1 is the traditional account; the underlined sentence is the Text 1 author’s evaluation. Text 2 reports Brown’s three reasons as the page lists them and states no more. The exile poems’ winters and hostile frontier follow the page’s description of Tomis as a remote town on the edge of the civilized world; kept general. Duplicate scan (all hits read): Ovid, Tomis, Fitton Brown, exile poetry: an Ovid Amores quotation (WiC) and a Judith Moore novel mention only. Key letter D; the key is not the longest option.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band_note": "band 6: key requires separating reference from evidence; A and B keep a true concession"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w15b1_03",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nInscriptions incised into stone, wood, and clay are among antiquity’s most direct records, yet weathering and centuries of handling erode shallow incisions until many are scarcely legible. Epigraphers customarily examine such surfaces under raking light, a lamp held at a low angle so that faint grooves cast shadows, but the practice has an inherent limitation: each lamp position accentuates some marks while concealing others, so the viewer must choose one angle at a time.\n\nText 2\n\nReflectance transformation imaging, devised by Tom Malzbender of HP Labs for computer graphics, photographs an object from a fixed camera position while a light source is moved through dozens of positions, and software merges the photographs into a single file in which a viewer can drag a virtual light across the surface at will. Applied to hundreds of Roman writing tablets from Vindolanda and to the Philae obelisk, it has disclosed text previously considered illegible.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the problem presented in Text 1?",
+      "options": [
+        "By noting that, because the technique records how a surface looks under many light positions, it keeps the marks that any single lamp angle would hide",
+        "By noting that the technique improves on raking light chiefly by raising the lamp to a higher angle, which throws longer shadows across shallow grooves",
+        "By acknowledging that the method depends on the same low-angle lamp as traditional viewing but adding that software can deepen worn incisions digitally",
+        "By agreeing that weathering has put many inscriptions beyond recovery but pointing out that the technique prevents further wear by replacing handling with photography"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 locates the problem in a single choice of angle: under raking light “each lamp position accentuates some marks while concealing others.” Text 2’s technique photographs the object “while a light source is moved through dozens of positions” and lets a viewer “drag a virtual light across the surface at will,” so marks visible only at particular angles are all captured. Choice A names that fit between the method and the limit Text 1 describes.",
+      "distractors": {
+        "B": {
+          "recipe": "D3 twisted detail (wrong mechanism)",
+          "why_wrong": "Text 2 describes many light positions, not a single higher one; a higher lamp would shorten shadows, and nothing in Text 2 concerns lamp height."
+        },
+        "C": {
+          "recipe": "D7 half right (invented rebuttal)",
+          "why_wrong": "The method does use moving light, but Text 2 says the software combines photographs for relighting; it does not say it alters or deepens the incisions."
+        },
+        "D": {
+          "recipe": "D7 half right (add-on)",
+          "why_wrong": "Text 1 mentions wear from handling, but Text 2 says nothing about protecting objects; its contribution is revealing text, not preventing damage."
+        }
+      },
+      "models": [
+        "3.6",
+        "2.11"
+      ],
+      "word_count": 153,
+      "sources": [
+        {
+          "what": "Polynomial texture mapping (reflectance transformation imaging) page: developed by Tom Malzbender of HP Labs for enhanced computer graphics, adopted for cultural heritage; images captured with the camera fixed and the object lit from different angles, interactive software relights the surface; used to aid the study of inscriptions and rock art; applied to hundreds of the Vindolanda tablets (Oxford and the British Museum) and to the Philae obelisk and Parian Chronicle, where scans revealed significant, previously illegible text",
+          "url": "https://en.wikipedia.org/wiki/Polynomial_texture_mapping"
+        }
+      ],
+      "notes": "Area: archaeology and imaging. Text 1’s raking-light limit is the general epigraphic practice the method replaces (one angle at a time); no figures. Text 2 keeps to the page: fixed camera, moved light, software relighting, Vindolanda tablets, Philae obelisk, previously illegible text. Duplicate scan (all hits read): polynomial texture, Malzbender, reflectance transformation, raking light, Vindolanda (a transitions item on the Claudia Severa invitation, different idea), Philae (the Rosetta lander only). Key letter A; the key is not the longest option.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band_note": "band 6 (low): B and C are mechanism twists a careful reader kills quickly; key needs the one-angle-at-a-time link"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w15b1_04",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn many low- and middle-income countries, more than one antibiotic in ten is substandard or falsified: the tablets may contain too little active ingredient, a different compound, or none whatsoever. Such products leave infections untreated and foster resistance. The authoritative detection method, high-performance liquid chromatography, identifies a tablet’s contents precisely but is slow and expensive and requires a laboratory, so only a minute fraction of the medicines on sale are ever analyzed.\n\nText 2\n\nChemist Marya Lieberman and her Notre Dame colleagues devised paper analytical devices, inexpensive test cards requiring no laboratory. A sample of crushed tablet is applied to the card, which within minutes indicates whether the expected ingredients are present. Because the cards yield an estimate rather than a precise measurement, they serve as a preliminary screen: medicines that fail can be forwarded for confirmation, while the remainder never enter a laboratory.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the problem presented in Text 1?",
+      "options": [
+        "By agreeing that laboratories and trained analysts are scarce but suggesting that the cards make laboratory confirmation of a suspect tablet entirely unnecessary",
+        "By noting that the cards measure exactly how much active ingredient a tablet contains, something that chromatography itself cannot do",
+        "By acknowledging that the cards cannot match the precision of chromatography but noting that they confine its use to tablets that fail a cheap first check",
+        "By conceding that falsified tablets often contain no active ingredient whatsoever but arguing that the cards can reliably detect only tablets containing the wrong drug"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s problem is that the accurate test “is slow and expensive and requires a laboratory, so only a minute fraction of the medicines on sale are ever analyzed.” Text 2 presents the cards as “a preliminary screen” that yields “an estimate rather than a precise measurement”: medicines that fail “can be forwarded for confirmation, while the remainder never enter a laboratory.” The cards therefore do not replace chromatography; they narrow its use to the samples that need it, as choice C says.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (overstated rebuttal)",
+          "why_wrong": "Text 2 says medicines that fail “can be forwarded for confirmation,” so the cards do not make confirmation unnecessary; they reduce how many tablets require it."
+        },
+        "B": {
+          "recipe": "D2 reversal",
+          "why_wrong": "Text 2 says the cards “yield an estimate rather than a precise measurement,” and Text 1 says chromatography identifies contents “precisely”; the option reverses both."
+        },
+        "D": {
+          "recipe": "D7 half right (twisted rebuttal)",
+          "why_wrong": "The concession matches Text 1, but Text 2 says the cards show whether the expected ingredients are present, which covers missing ingredients as well as wrong ones."
+        }
+      },
+      "models": [
+        "3.7",
+        "3.6"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Kenya case study of PADs, Medicine Access @ Point of Care 2021 (abstract): over 10% of antibiotics in low- and middle-income countries are substandard or falsified; detection by the gold-standard method, HPLC, is slow and costly; paper analytical devices developed as an inexpensive way to estimate antibiotic quality; rapid screening tools",
+          "url": "https://doi.org/10.1177/2399202620980303"
+        },
+        {
+          "what": "Notre Dame Paper Analytical Device Project: low-cost tests used outside the lab to detect low-quality medications; the paper test cards do not need a lab and allow quick detection; medicines rarely screened in a lab",
+          "url": "https://padproject.nd.edu/"
+        },
+        {
+          "what": "Weaver, Lieberman et al. 2013, Analytical Chemistry: Paper Analytical Devices for Fast Field Screening of Beta Lactam Antibiotics and Antituberculosis Pharmaceuticals (author list from the record)",
+          "url": "https://doi.org/10.1021/ac400989p"
+        }
+      ],
+      "notes": "Area: chemistry and public health. The two-tier use (screen, then confirm failures by HPLC) is the design the sources describe (screening tool, estimate of quality, gold standard HPLC); no cost or time figures are given. Lieberman is the senior author of the 2013 Analytical Chemistry paper. Duplicate scan (all hits read): Lieberman (other Liebermans), paper analytical, falsified, counterfeit medicine: none. Key letter C; the key is not the longest option.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band_note": "band 6: key needs the two-tier screening link; A and D keep a true half"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w15b1_05",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 1868 the biologist Thomas Henry Huxley reexamined Atlantic seafloor mud dredged a decade earlier and preserved in alcohol. Threading the sample was a gelatinous slime crossed by veins, which he named Bathybius haeckelii after Ernst Haeckel, proponent of the idea that all life arose from a primordial slime. Huxley soon declared that Bathybius formed a continuous living mat across the ocean floor. <u>The simplest living matter, it seemed, blankets the seabed, supplying the material from which complex organisms could have arisen.</u>\n\nText 2\n\nFrom 1872 the Challenger expedition spent three years sounding the oceans at 361 stations without finding any sign of Bathybius. In 1875 John Young Buchanan, the ship’s chemist, examined a Bathybius-like substance from an earlier sample and identified it as calcium sulfate, precipitated when the alcohol preservative reacted with seawater: a gelatinous residue that gathered around particles as though consuming them. Buchanan suspected that every specimen of Bathybius had been prepared in the same way.",
+      "stem": "Based on the texts, how would Buchanan (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By conceding that Bathybius is a living organism but denying that it is widespread enough to carpet the seabed, since the expedition’s soundings seldom encountered it",
+        "By pointing out that the substance arose in preserved samples rather than on the seabed, so it cannot show that living matter covers the deep ocean",
+        "By arguing that the slime in the stored mud was alive when it was collected but had broken down into a mineral residue during its years in storage",
+        "By agreeing that a gelatinous deposit accompanies deep-sea mud but holding that it is produced on the seabed by the action of seawater on sediment rather than by any living process"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim rests on Bathybius being living matter found on the seabed. Text 2 undercuts both parts: the Challenger expedition sounded the oceans at 361 stations “without finding any sign of Bathybius,” and Buchanan identified the substance as “calcium sulfate, precipitated when the alcohol preservative reacted with seawater,” suspecting that “every specimen of Bathybius had been prepared in the same way.” The slime, then, formed in the preserved samples, not on the ocean floor, and is not alive, so it cannot support the claim. Choice B states that response.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (concession contradicted)",
+          "why_wrong": "The second half echoes the expedition’s failure to find Bathybius, but Buchanan does not concede that it is an organism; he identifies it as a chemical precipitate, and the soundings found no sign of it at all, not merely seldom."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (reversed sequence)",
+          "why_wrong": "Text 2 says the substance was “precipitated when the alcohol preservative reacted with seawater”: it was created by storage, not a living thing destroyed by it."
+        },
+        "D": {
+          "recipe": "D7 half right (wrong location)",
+          "why_wrong": "Buchanan would agree the deposit is produced by a chemical process, but it formed in the preserved samples, and the expedition found none on the seabed; Text 2 gives no reason to think seawater acting on sediment produces it in place."
+        }
+      },
+      "models": [
+        "3.5",
+        "3.3"
+      ],
+      "word_count": 161,
+      "sources": [
+        {
+          "what": "Bathybius haeckelii page: in 1868 Huxley studied an old sample of Atlantic seafloor mud taken in 1857 and preserved in alcohol, noticed an albuminous slime criss-crossed with veins, named it Bathybius haeckelii after Haeckel, who had theorized an Urschleim (primordial slime) from which all life originated; Huxley asserted in 1870 that it formed a continuous mat of living protoplasm covering the ocean floor; Wyville Thomson examined samples in 1869 and called it a diffused formless protoplasm; the Challenger expedition began in 1872, spent three years, took soundings at 361 stations and found no sign of Bathybius; in 1875 ship’s chemist John Young Buchanan found a Bathybius-like substance from an earlier sample was a precipitate of calcium sulfate from seawater reacting with the alcohol preservative, a gelatinous ooze clinging to particles as if ingesting them, and suspected all samples had been prepared the same way",
+          "url": "https://en.wikipedia.org/wiki/Bathybius_haeckelii"
+        }
+      ],
+      "notes": "Area: history of science (marine biology). Review replacement (w15b1): the 10:1 bacteria-to-human-cell subject and its 2016 recount are widely known, so a strong student could pick the key from background; replaced with Huxley’s Bathybius, whose refutation is not. The underlined sentence is the Text 1 author’s inference; Text 2 keeps to the page (361 stations, 1875, calcium sulfate, alcohol preservative, all specimens prepared alike). Refuted-by-data pattern of 3.5 and 3.3, targeted at band 6: the key needs two links (no Bathybius in fresh soundings, precipitate formed by the preservative), A and D each keep a true half and fail on one later link, C reverses the sequence. Duplicate scan (dup2.py over satbank/rw, cb_api, all waves, claims, round1/2; every hit read): Bathybius, Huxley (Aldous Huxley excerpt and a coccolithophore only), Haeckel (Kunstformen print item, different premise), Buchanan (other people), Wyville Thomson, Challenger expedition (an azoic-hypothesis Transitions item, a different premise and era): none. Key letter B; the key is not the longest option.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "replaced the subject: the 10:1 bacteria-to-human-cell ratio and its 2016 recount are famous enough for a strong student to pick the key from background; new subject Huxley’s Bathybius refuted by the Challenger chemist Buchanan (Wikipedia page fetched), claimed in claims.txt, old claim withdrawn; blind answer refers to the original item"
+        ],
+        "status": "fixed",
+        "band_note": "band 6 by construction: two links (no Bathybius in fresh soundings, precipitate from the preservative); A and D keep a true half"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_hidden_assumption.hard.w15b1_06",
+      "template": "S2_hidden_assumption",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 430 BCE an epidemic devastated Athens in the second year of its war with Sparta. Thucydides, who lived through it, recorded its symptoms in detail but never named the disease, and physicians have since proposed typhus among other diagnoses. In 2006 Manolis Papagrigorakis and colleagues extracted DNA from the teeth of skeletons in a Kerameikos cemetery mass grave dated to the outbreak and reported sequences resembling Salmonella enterica, the agent of typhoid fever, which they identified as the cause.\n\nText 2\n\nA group of researchers including the evolutionary biologist Beth Shapiro disputed that identification, citing serious methodological flaws. The polymerase chain reaction technique used to amplify the ancient DNA is prone to false positives from contamination, and the burial site was heavily trafficked in antiquity by pigs, carriers of a different Salmonella strain. Shapiro’s group concluded that “while this DNA analysis confirms that the Athens sequence is possibly Salmonella, it demonstrates clearly that it is not typhoid.”",
+      "stem": "Based on the texts, both Papagrigorakis’s team (Text 1) and Shapiro’s group (Text 2) would most likely agree with which statement?",
+      "options": [
+        "The Kerameikos skeletons carried the Salmonella strain responsible for typhoid fever.",
+        "Thucydides’ account of the symptoms is detailed enough to identify the disease without any physical evidence from the victims.",
+        "DNA recovered from ancient burials is probably too vulnerable to contamination to serve as evidence of disease.",
+        "The DNA recovered from the Kerameikos teeth may well come from a Salmonella bacterium."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The two groups disagree about the diagnosis, but they share a reading of the DNA itself. Papagrigorakis’s team reported “sequences resembling Salmonella enterica,” and Shapiro’s group, while rejecting typhoid, allowed that the analysis “confirms that the Athens sequence is possibly Salmonella.” Both therefore accept that the material may come from a Salmonella bacterium, as choice D states; they part company only over which one.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This is Text 1’s conclusion; Text 2 says the sequence “demonstrates clearly that it is not typhoid.”"
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text claims Thucydides’ description settles the matter; Text 1 notes that physicians have proposed several diagnoses, and both groups turn to DNA."
+        },
+        "C": {
+          "recipe": "D5 overstatement of Text 2",
+          "why_wrong": "Text 2 warns that the technique is prone to contamination but still accepts the sequence as possibly Salmonella; Text 1 relies on such DNA outright."
+        }
+      },
+      "models": [
+        "3.1"
+      ],
+      "word_count": 160,
+      "sources": [
+        {
+          "what": "Plague of Athens page: epidemic of 430 BC during the Peloponnesian War, about 25% of the population killed; typhus long favored (Gomme); Papagrigorakis and colleagues (University of Athens, 2006) found DNA sequences similar to Salmonella enterica, the organism causing typhoid fever, in dental pulp from a Kerameikos mass grave; a second group including Beth Shapiro disputed the findings, citing serious methodological flaws, wrote that the analysis confirms the Athens sequence is possibly Salmonella but demonstrates clearly that it is not typhoid; PCR prone to contamination-induced false positives, burial site heavily trafficked in antiquity by hogs carrying another Salmonella serovar",
+          "url": "https://en.wikipedia.org/wiki/Plague_of_Athens"
+        }
+      ],
+      "notes": "Area: history and ancient DNA. The shared premise is the Salmonella reading of the Kerameikos DNA, which Text 1 reports and Text 2 allows as possible while rejecting typhoid (the 3.1 pattern, where both parties rely on Fletcher’s style). Thucydides’ symptom list is not reproduced; typhus is the one older diagnosis the page names as generally accepted. Duplicate scan (all hits read): Plague of Athens, Papagrigorakis, Kerameikos, Thucydides: none. Key letter D; the key is not the longest option.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "Shapiro quotation confirmed verbatim on the cited page (attributed there to the 2006 IJID letter by Shapiro, Rambaut and Gilbert, DOI 10.1016/j.ijid.2006.02.006, found via Europe PMC); the letter text itself was not fetchable",
+        "band_note": "band 6: key rests on the quoted “possibly Salmonella” against Text 1’s identification"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.hard.w15b1_07",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nAfter the catastrophic fires of 1910, the US Forest Service resolved to extinguish every wildfire as rapidly as possible, a goal later codified as a rule that fires be controlled by ten o’clock the next morning. Across many western forests, a century of suppression let dead wood and dense undergrowth accumulate. <u>The dramatic rise in forest fires across the western United States in recent decades is the legacy of that policy: forests packed with fuel now burn larger and hotter.</u>\n\nText 2\n\nJohn Abatzoglou and A. Park Williams estimated how much human-caused climate change has contributed to fire in western US forests. They found that anthropogenic warming and drying had significantly increased the aridity of forest fuels over recent decades, adding roughly nine days a year of high fire potential, and they calculate that climate change contributed an additional 4.2 million hectares of forest fire area between 1984 and 2015, nearly doubling the area expected in its absence.",
+      "stem": "Based on the texts, how would Abatzoglou and Williams (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By cautioning that the growth in fire activity cannot be attributed solely to how the forests have been managed",
+        "By arguing that accumulated fuel ceases to matter once a forest becomes dry enough to burn",
+        "By pointing out that warming has shortened the fire season even as it has intensified individual fires",
+        "By noting that the suppression policy, by preventing frequent small fires, is itself the main reason forest fuels have dried out"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim makes fuel buildup from suppression the explanation for the rise in fire. Text 2 identifies a second driver: warming and drying “significantly increased the aridity of forest fuels,” with climate change “nearly doubling the area expected in its absence.” Since that contribution is independent of how much fuel the forests hold, Abatzoglou and Williams would hold that management alone cannot account for the trend, as choice A says.",
+      "distractors": {
+        "B": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 adds fuel aridity to the picture; it never says that the amount of fuel stops mattering, and Text 1’s accumulated fuel remains part of what burns."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (reversed)",
+          "why_wrong": "Text 2 reports “roughly nine days a year” more of high fire potential, a longer season, not a shorter one."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (wrong cause)",
+          "why_wrong": "Text 2 attributes the drying of fuels to “anthropogenic warming and drying,” not to the suppression policy, which Text 1 links to fuel quantity rather than fuel moisture."
+        }
+      },
+      "models": [
+        "3.8",
+        "2.7"
+      ],
+      "word_count": 160,
+      "sources": [
+        {
+          "what": "Abatzoglou and Williams 2016, PNAS 113(42): 11770 (abstract): increased forest fire activity across the western US likely enabled by factors including the legacy of fire suppression and human-caused climate change; anthropogenic increases in temperature and vapor pressure deficit significantly enhanced fuel aridity over the past several decades; nine additional days per year of high fire potential; climate change contributed an additional 4.2 million ha of forest fire area 1984-2015, nearly doubling the forest fire area expected in its absence",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27791053/"
+        },
+        {
+          "what": "Wildfire suppression page: after the Great Fire of 1910 the Forest Service implemented the 10 o’clock rule requiring all wildfires to be suppressed by 10 am on the second day; fuel buildup can result in costly, devastating fires",
+          "url": "https://en.wikipedia.org/wiki/Wildfire_suppression"
+        }
+      ],
+      "notes": "Area: earth science (fire ecology and climate). Text 1 states the suppression-legacy view, which the Text 2 abstract itself lists as one factor; the underlined sentence makes it the sole cause, the Text 1 author’s inference. Key phrased one level above Text 2 (how the forests have been managed), as in 3.8. The 55% of fuel-aridity increase is left out. Duplicate scan (all hits read): Abatzoglou (one CTC S3 item cites a different Abatzoglou paper on climate velocity), wildfire, fire suppression, fuel buildup: none on this premise. Key letter A; the key is not the longest option.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band_note": "band 6 (low): C is reversed by one stated fact; key needs the independence of aridity from fuel load"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_joint_inference.hard.w15b1_08",
+      "template": "S2_joint_inference",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nThe malaria mosquito Anopheles gambiae feeds almost exclusively on humans, and observations of where on the body it prefers to bite led Bart Knols and Ruurd De Jong to search for the chemical cues that guide it. In laboratory tests the mosquitoes proved strongly attracted to Limburger cheese, a pungent variety whose smell is produced by the bacterium that ripens its rind, and an extract of the cheese’s fatty acids was highly attractive at low doses.\n\nText 2\n\nNiels Verhulst and colleagues investigated why some people are bitten far more than others. Because odors that attract An. gambiae derive largely from microbes on human skin, the researchers sampled bacteria from the soles of volunteers’ feet and assessed each person’s attractiveness in an olfactometer. Highly attractive individuals carried a significantly greater abundance, but a lower diversity, of skin bacteria than poorly attractive individuals, and certain genera, such as Staphylococcus, correlated with attractiveness.",
+      "stem": "Based on the texts, if Knols and De Jong (Text 1) and Verhulst and colleagues (Text 2) were aware of the findings of both experiments, they would most likely agree with which statement?",
+      "options": [
+        "People who are poorly attractive to An. gambiae likely carry fewer kinds of bacteria on the skin of their feet than highly attractive people do.",
+        "Applying Limburger cheese to the skin would make a person less attractive to the mosquito by masking the skin’s own odors.",
+        "The compounds that drew the mosquitoes to the cheese were most likely products of microbes resembling those that generate human skin odor.",
+        "The fatty acids in the cheese attract the mosquito only at concentrations higher than those present on human skin."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports that the cheese attracted the mosquitoes, that its smell “is produced by the bacterium that ripens its rind,” and that the attractive compounds were fatty acids. Text 2 establishes that the odors drawing the same mosquito to people “derive largely from microbes on human skin.” Put together, the texts imply that the cheese works on the mosquito for the reason people do: its attractive compounds are the products of microbes like those on skin. Neither text states this, but both researchers would accept it, as choice C says.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 reversal of Text 2",
+          "why_wrong": "Text 2 found that highly attractive individuals had “a lower diversity” of skin bacteria, so poorly attractive people carried more kinds, not fewer."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on (reversed)",
+          "why_wrong": "Both texts show the cheese and its compounds attract the mosquito; nothing suggests the cheese masks skin odor or reduces attractiveness."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says the acid extract “was highly attractive at low doses,” and neither text measures concentrations on skin, so no comparison of the two is supported."
+        }
+      },
+      "models": [
+        "3.4"
+      ],
+      "word_count": 153,
+      "sources": [
+        {
+          "what": "Knols and De Jong 1996, Parasitology Today 12(4): 159-161 (abstract): earlier observations on the biting behaviour of An. gambiae on humans led to the discovery of a remarkable attractant for the malaria vector, Limburger cheese",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15275226/"
+        },
+        {
+          "what": "Knols et al. 1997, Bulletin of Entomological Research 87: Limburger cheese, previously shown to attract female An. gambiae, analysed; nineteen aliphatic fatty acids C2 to C18 identified; the acid extract was repellent undiluted but highly attractive at lower doses in a windtunnel bioassay",
+          "url": "https://doi.org/10.1017/s0007485300027292"
+        },
+        {
+          "what": "Verhulst et al. 2011, PLoS ONE 6(12): e28991: An. gambiae highly anthropophilic; microbial communities on the skin play key roles in producing human body odour; composition of skin microbiota affects attractiveness; bacteria sampled from the sole of the foot, attractiveness assessed in an olfactometer; highly attractive individuals have significantly higher abundance but lower diversity of skin bacteria; Staphylococcus abundance positively correlated with attractiveness",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0028991"
+        },
+        {
+          "what": "Limburger page: strong smell caused by the bacterium Brevibacterium linens used to ferment smear-ripened cheeses",
+          "url": "https://en.wikipedia.org/wiki/Limburger"
+        }
+      ],
+      "notes": "Area: natural science (medical entomology). The joint inference is that the cheese’s attractive acids are microbial products like skin odor; Text 1 says only that a bacterium produces the smell (not that it is the same bacterium found on feet, which the Limburger page states and which is kept out of the passage so the key is derived, not stated). Attraction claims stay in the laboratory, as in the sources (Kline 1998 found no field attraction for other species). Duplicate scan (all hits read): Limburger, Knols, Verhulst, Anopheles (dolo beer, rice plots, take-off forces), foot odor: none. Key letter C; the key is the longest option (official hard rate 3 of 14).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band_note": "band 6: joint inference never stated by either text, two linked steps"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S4_relate.hard.w15b1_09",
+      "template": "S4_relate",
+      "subtype": "Relationship",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 2017 Jian Han, Simon Conway Morris, and colleagues described Saccorhytus coronarius, a wrinkled, bag-shaped animal about a millimeter long recovered from 540-million-year-old rocks in Shaanxi, China. It possessed a large mouth, a flexible cuticle, and apparently no anus. Along its body sat several pairs of conical openings, which the team interpreted as pharyngeal openings akin to the gill slits of the deuterostomes, the lineage that includes vertebrates, making Saccorhytus that lineage’s earliest known member.\n\nText 2\n\nYunhuan Liu, Philip Donoghue, and colleagues examined additional specimens of Saccorhytus. The supposed openings proved to be places where spines had broken off during burial and fossilization. Lacking any trace of cilia and bearing spines and hardened plates like those of certain molting animals, Saccorhytus more plausibly belongs to the ecdysozoans, a separate lineage whose living members include arthropods and nematodes.",
+      "stem": "Which choice best describes how Text 1 and Text 2 relate to each other?",
+      "options": [
+        "Text 1 presents two competing interpretations of a fossil’s anatomy without endorsing either, whereas Text 2 argues that the evidence favors one of them.",
+        "Text 1 describes a fossil and the interpretation its discoverers placed on a particular feature, whereas Text 2 reports evidence that the feature was misread and offers a different classification.",
+        "Text 1 reports the discovery of a fossil and doubts about its age, whereas Text 2 provides new dating that resolves those doubts.",
+        "Text 1 explains why the discoverers assigned the fossil to a group of early animals, whereas Text 2 supplies additional specimens that confirm that assignment."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes Saccorhytus and the discoverers’ reading of one feature, the conical openings they “interpreted as pharyngeal openings,” which led them to classify it as a deuterostome. Text 2 reports that in new specimens the openings “proved to be places where spines had broken off” and concludes that the animal “more plausibly belongs to the ecdysozoans.” Choice B captures both the misread feature and the alternative classification.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 misassigned function",
+          "why_wrong": "Text 1 presents only the discoverers’ interpretation, not two competing ones; the competing view appears in Text 2."
+        },
+        "C": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "Neither text questions the fossil’s age; the dispute concerns what the openings are and which lineage the animal belongs to."
+        },
+        "D": {
+          "recipe": "D2 reversed stance",
+          "why_wrong": "The first half fits Text 1, but Text 2’s additional specimens undermine the assignment rather than confirming it."
+        }
+      },
+      "models": [
+        "3.11"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Saccorhytus page: about 1.3 mm, globular body with prominent mouth, thick flexible cuticle, no evident anus; Kuanchuanpu Formation, Shaanxi, about 540 million years ago; Han, Conway Morris et al. 2017 (Nature) proposed it as the oldest deuterostome because its body cones appeared to be pharyngeal openings; Liu, Carlisle, Zhang, Donoghue et al. 2022 (Nature) determined the apparent openings were taphonomic artifacts where sclerites and spines had broken off, and that lack of cilia and scalidophoran-like sclerites and spines place it among the ecdysozoans",
+          "url": "https://en.wikipedia.org/wiki/Saccorhytus"
+        },
+        {
+          "what": "Liu, Carlisle, ... Donoghue 2022, Nature 609: 541-546 (abstract): S. coronarius interpreted as an early deuterostome on the basis of purported pharyngeal openings; new material reconstructed as a millimetric meiobenthic animal with spinose armour, terminal mouth, no anus; purported pharyngeal openings shown to be taphonomic artefacts; phylogenetic analyses place it in total-group Ecdysozoa",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35978194/"
+        }
+      ],
+      "notes": "Area: paleontology. Built on the 3.11 structure (findings plus an interpretation in Text 1, detail that undercuts it in Text 2); Text 2 names Liu and Donoghue, the first and last authors of the 2022 paper. Ecdysozoans including arthropods and nematodes is standard taxonomy. Duplicate scan (all hits read): Saccorhytus, deuterostome, ecdysozoan, Cambrian microfossil: none. Key letter B; the key is the longest option (official hard rate 3 of 14).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band_note": "band 6: relationship item, D keeps a true first half"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w15b1_10",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nOptimal foraging theory holds that natural selection favors animals that forage efficiently, maximizing the energy acquired per unit of time devoted to feeding. The theory treats a forager as evaluating a prey item’s energy content against its handling time, the interval required to capture, open, and consume it. The item worth taking is consequently not necessarily the largest available but the one that yields the highest rate of return once handling is accounted for.\n\nText 2\n\nOystercatchers, shorebirds that feed on mussels, must crack open the shells with their bills. Investigating their selections, P. M. Meire and A. Ervynck found that the birds preferred mussels 30 to 45 millimeters long even though larger mussels contained more nourishment: the thicker shells of large mussels took considerably longer to open, and once the abundance of mussels of each size was incorporated, the preferred sizes matched those that a profitability model predicted.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the findings described in Text 2?",
+      "options": [
+        "As surprising, because the theory predicts that a forager should always select the prey item containing the most energy",
+        "As inconclusive, because the oystercatchers’ apparent preference shifted once the density of mussels was considered",
+        "As puzzling, because handling time should matter less for birds, which open shells quickly, than for other foragers",
+        "As expected, because the birds’ preference reflects the balance between a mussel’s energy content and the effort required to open it"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says the item worth taking “is consequently not necessarily the largest available but the one that yields the highest rate of return once handling is accounted for.” The oystercatchers in Text 2 passed over larger mussels because “the thicker shells of large mussels took considerably longer to open,” and their choices matched a profitability model. The author of Text 1 would see the birds behaving just as the theory predicts, as choice D says.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side (misstates the frame)",
+          "why_wrong": "Text 1 explicitly says the best item is “not necessarily the largest available”; the theory does not predict choosing the most energy-rich prey regardless of handling time."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says incorporating abundance made the preferred sizes match the model; it does not say the preference shifted or that the result is unsettled."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text suggests handling time matters less for birds; Text 2 shows it matters a great deal, since thick shells “took considerably longer to open.”"
+        }
+      },
+      "models": [
+        "1.11",
+        "2.2"
+      ],
+      "word_count": 151,
+      "sources": [
+        {
+          "what": "Optimal foraging theory page: profitability as energy content over handling time; Meire and Ervynck modeled oystercatcher mussel choice, large mussels have more energy but thicker shells and longer handling time; model predicted 50-55 mm, birds preferred 30-45 mm; once prey density was accounted for the model agreed with the observed data",
+          "url": "https://en.wikipedia.org/wiki/Optimal_foraging_theory"
+        },
+        {
+          "what": "Meire and Ervynck 1986, Animal Behaviour 34: Are oystercatchers (Haematopus ostralegus) selecting the most profitable mussels (Mytilus edulis)? (author initials from the record)",
+          "url": "https://doi.org/10.1016/s0003-3472(86)80213-5"
+        }
+      ],
+      "notes": "Area: natural science (behavioral ecology). Text 1 is the frame, Text 2 the case, with Text 1 speaking (1.11, 2.2). The page gives only the authors’ initials, kept as P. M. Meire and A. Ervynck. The first model’s 50-55 mm prediction is folded into “once the density ... was taken into account” so that the case fits the frame without contradiction, as the page states. Duplicate scan (all hits read): optimal foraging, Meire, Ervynck: none; oystercatcher items concern technique specialization (boundaries w9b2_01) and rat predation, not prey-size choice. Key letter D; the key is the longest option (official medium rate 4 of 11).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w15b1_11",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "passage": "Text 1\n\nAmong the antler implements of Upper Paleolithic Europe are perforated batons: rods 15 to 20 centimeters long, frequently decorated with engraved animals and pierced by a circular hole near one end. Gabriel de Mortillet designated them bâtons de commandement, supposedly insignia of leadership, a designation that persists although it presumes a function the objects do not reveal. The prevailing interpretation now identifies them as shaft wrenches: a spear or arrow shaft was inserted through the hole and levered straight or rotated against its rough interior to taper a point.\n\nText 2\n\nIn 1965 the artist Leon Underwood rejected the classification of the batons as ceremonial wands. Comparing them with Inuit spear-throwers, he constructed wooden replicas with an appended hook that outperformed the Inuit implements with fletched spears. Subsequent experimenters dispensed with the hook altogether: with a cord threaded through the hole and fastened to a spear, a thrower achieved substantially greater range than by hand. The batons, on this interpretation, were hunting equipment.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "The batons served a practical purpose rather than signaling their owners’ rank.",
+        "The hole in a baton was shaped so that a wooden shaft passed through it could be straightened.",
+        "The animals engraved on the batons identified the leaders who owned them.",
+        "The batons performed best when a hook was appended to them."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The authors disagree about what the batons did, but both reject the idea that they were badges of rank. Text 1 says the designation bâtons de commandement “presumes a function the objects do not reveal” and reads the batons as shaft wrenches; Text 2 says Underwood “rejected the classification of the batons as ceremonial wands” and treats them as hunting equipment. Each author assigns the batons a working function, as choice A states.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Straightening shafts is Text 1’s reading; Text 2 uses the hole for a cord and treats the baton as a spear-thrower."
+        },
+        "C": {
+          "recipe": "D2 contradicts both",
+          "why_wrong": "Text 1 says the insignia designation “presumes a function the objects do not reveal,” and Text 2 rejects the ceremonial reading; neither connects the engravings to owners."
+        },
+        "D": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Only Text 2 mentions a hook, and even there subsequent experimenters “dispensed with the hook altogether”; Text 1 says nothing about throwing spears."
+        }
+      },
+      "models": [
+        "1.12",
+        "2.1"
+      ],
+      "word_count": 165,
+      "sources": [
+        {
+          "what": "Perforated baton page: antler artifacts of Upper Paleolithic Europe (Aurignacian and Magdalenian sites, 35,000 to 12,000 years ago), typically 15 to 20 cm, often engraved with horses, a round hole drilled below the swelling or joint at one end; named bâtons de commandement by Gabriel de Mortillet as a symbol of power or status, an interpretation now thought unlikely; interpretations include an arrow or spear-straightener (shaft wrench: shaft placed through the hole and levered straight, perhaps after heating, or spun so the rough hole tapers a point) and a spear thrower; in 1965 the artist Leon Underwood rejected the magic-wand classification, compared the batons with Inuit spear throwers, built two wooden models with an added hook and found them superior to Inuit designs with fletched spears; in another experiment with no hook, a cord fed through the hole and attached to the spear gave a 127% increase in range over a hand-thrown spear",
+          "url": "https://en.wikipedia.org/wiki/Perforated_baton"
+        }
+      ],
+      "notes": "Area: archaeology (Upper Paleolithic Europe). Review replacement (w15b1): the Stegosaurus plate debate is standard dinosaur-book knowledge, so a strong student could pick the key from background; replaced with perforated batons, an obscure artifact class. The visible disagreement is the function (shaft wrench vs spear-thrower); the shared premise, stated by both texts, is that the objects were tools, not insignia (the 1.12 and 2.1 pattern). Text 1 keeps to the page (size, engravings, Mortillet, shaft-wrench method); Text 2 keeps to the page (Underwood 1965, Inuit comparison, added hook, later no-hook experiment with a cord; the 127 percent figure is given as “substantially greater range”). The page’s sexual and midwife-calendar interpretations are left out. Duplicate scan (all corpora as in item 05; every hit read): perforated baton, bâton, Mortillet, Underwood (other people), Magdalenian (Montastruc plaquettes, different premise), spear-thrower (an FSS item defining the atlatl and an official CoE Clovis-point experiment, different subjects): none on this artifact. Key letter A; the key is not the longest option.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "replaced the subject: the Stegosaurus plate debate is standard background knowledge; new subject Upper Paleolithic perforated batons, shaft wrench vs spear-thrower with the shared rejection of the insignia reading (Wikipedia page fetched), claimed in claims.txt, old claim withdrawn; blind answer refers to the original item"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w15b1_12",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "passage": "Text 1\n\nMadagascar lies off the coast of East Africa, yet its first lasting settlers came from the opposite direction. Archaeologists have traditionally maintained that the earliest inhabitants arrived in successive waves of outrigger canoes from southern Borneo at some time from 350 BCE to 550 CE. The Malagasy language, the island’s rectangular dwellings with their peaked roofs and central pillar, and the bamboo tube zither called the valiha all preserve the settlers’ Southeast Asian inheritance.\n\nText 2\n\nOther scholars are cautious about any date earlier than 250 CE, holding that unequivocal evidence of permanent settlement belongs to the middle of the first millennium. Yet scattered discoveries hint at a far longer human presence: cut marks on the bones of extinct hippopotamuses from the island’s northwest and stone tools from its northeast have been interpreted as traces of foragers who visited Madagascar around 2000 BCE, long before the Austronesian voyagers who gave the island its language arrived to stay.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Madagascar’s earliest visitors arrived from East Africa rather than from Borneo.",
+        "Permanent settlement of Madagascar had begun by 350 BCE.",
+        "The people who established Madagascar’s enduring population and language came from Southeast Asia.",
+        "The stone tools found in northern Madagascar were made by the direct ancestors of the present-day Malagasy."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The texts differ on when people first reached Madagascar, but both trace the island’s lasting population to Southeast Asia. Text 1 describes settlers arriving “from southern Borneo” and preserving “the settlers’ Southeast Asian inheritance,” and Text 2 refers to “the Austronesian voyagers who gave the island its language.” Choice C states that shared point.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on (contradicted)",
+          "why_wrong": "Neither text suggests the earliest visitors came from East Africa; Text 1 says the settlers came “from the opposite direction,” and Text 2 does not say where the foragers came from."
+        },
+        "B": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Text 1 allows settlement as early as 350 BCE, but Text 2 is “cautious about any date earlier than 250 CE.”"
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 presents the tools as traces of foragers who visited “long before the Austronesian voyagers who gave the island its language,” not of the Malagasy’s ancestors; Text 1 does not mention them."
+        }
+      },
+      "models": [
+        "1.5",
+        "2.1"
+      ],
+      "word_count": 159,
+      "sources": [
+        {
+          "what": "Madagascar page: first permanently settled during or before the mid-first millennium CE by Austronesian peoples arriving on outrigger canoes; traditionally archaeologists estimated the earliest settlers arrived in successive waves in outrigger canoes from South Borneo possibly between 350 BCE and 550 CE, whereas others are cautious about dates earlier than 250 CE; scattered evidence for much earlier human visits (cut marks on bones in the northwest, stone tools in the northeast indicate foragers visited around 2000 BCE); the valiha bamboo tube zither carried by early settlers from southern Borneo; traditional houses similar to those of southern Borneo, rectangular layout with peaked roof and central support pillar",
+          "url": "https://en.wikipedia.org/wiki/Madagascar"
+        }
+      ],
+      "notes": "Area: history and archaeology. The visible disagreement is the date of first arrival; the shared premise is the Southeast Asian origin of the lasting settlement, which both texts state. Distances are left out (not on the page). Duplicate scan (all hits read): Madagascar items concern lemurs, fossa, elephant birds, fisheries, farming, toads, crayfish, forests and a RANK note that Madagascar was settled long before Mauritius; none on the settlement’s origin or date. Key letter C; the key is not the longest option.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w15b1_13",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nThe technique of grinding lenses that aid the eye originated, according to most accounts, in northern Italy during the final decades of the thirteenth century. A Dominican friar preaching in Pisa in 1306 observed that scarcely twenty years had passed since the art of making spectacles was discovered, and he claimed to have met its inventor. <u>Earlier peoples knew that a curved piece of crystal could magnify, but the fashioning of lenses of genuine optical quality began with these Italian artisans.</u>\n\nText 2\n\nAmong grave goods excavated on the Swedish island of Gotland are the Visby lenses, polished objects of rock crystal dating from the eleventh or twelfth century, some set in silver mounts as ornaments. Measurement shows that they are bi-aspheric and that two of them possess very good imaging properties; the finest, 50 millimeters across, resolves detail finer than a twentieth of a millimeter. Unfinished lenses recovered at Fröjel indicate that they were manufactured locally.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that the Visby lenses were produced by Italian craftsmen and carried north as trade goods",
+        "By pointing out that lenses of high optical quality were being made in Scandinavia a century or more before the Italian spectacles",
+        "By noting that the Visby lenses, unlike spectacles, were worn as ornaments and therefore served no optical function",
+        "By conceding that the Visby lenses magnify but maintaining that their makers could not have understood the optical principles involved"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim dates the first lenses “of genuine optical quality” to Italian artisans of the late thirteenth century. Text 2 describes lenses from “the eleventh or twelfth century,” two of which “possess very good imaging properties,” and adds that unfinished lenses “indicate that they were manufactured locally.” The Visby lenses are thus an earlier counterexample, as choice B says.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on (contradicted)",
+          "why_wrong": "Text 2 says unfinished lenses at Fröjel show local manufacture, so its author would not attribute the lenses to Italian craftsmen."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 notes that some lenses were mounted as ornaments, but it also reports their very good imaging properties, which is the point its author would press."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses what the makers understood; Text 2 is concerned with the measured quality of the lenses."
+        }
+      },
+      "models": [
+        "1.4",
+        "2.4"
+      ],
+      "word_count": 159,
+      "sources": [
+        {
+          "what": "Visby lenses page: rock crystal lens-shaped objects from Viking graves on Gotland, dating from the 11th or 12th century, some in silver mounts probably used as jewellery; excavations at Fröjel in 1999 found evidence of local manufacture with partially finished lenses; the lenses are bi-aspheric and two have very good imaging properties; the best example is 50 mm in diameter with an angular resolution of 25-30 micrometers",
+          "url": "https://en.wikipedia.org/wiki/Visby_lenses"
+        },
+        {
+          "what": "Glasses page: the first glasses developed in northern Italy in the second half of the 13th century, most likely in Pisa or Florence by about 1290; Giordano da Pisa’s 1306 sermon said it was not yet twenty years since the art of making glasses was found and that he had met the one who first discovered it",
+          "url": "https://en.wikipedia.org/wiki/Glasses"
+        }
+      ],
+      "notes": "Area: history of technology. The underlined “first” claim is the Text 1 author’s own inference from the Italian evidence; Text 2 states only what the page measures (bi-aspheric, two with very good imaging, 25-30 micrometer resolution rendered as finer than a twentieth of a millimeter, local manufacture). The lenses’ use is left open, as the page leaves it. Duplicate scan (all hits read): Visby, rock crystal lens, eyeglasses, spectacles (a photochromic-lens FSS item only): none. Key letter B; the key is not the longest option.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_rival_hypothesis.medium.w15b1_14",
+      "template": "S1_rival_hypothesis",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nThe mane of the male African lion has long been explained as protective equipment. Males fight one another, sometimes fatally, for possession of prides, and a thick collar of hair around the head and neck would cushion the bites and claws directed at the most vulnerable region of the body. On this interpretation the mane evolved as armor, and the heavier the mane, the better defended its owner in the contests that determine which males reproduce.\n\nText 2\n\nObserving lions over many years in Tanzania’s Serengeti National Park, Peyton West and Craig Packer found that manes vary in length and darkness. Dark manes signal good nutrition and high testosterone; females prefer dark-maned males, who enjoy longer reproductive lives and higher offspring survival. The mane is also costly, raising a male’s surface temperature, and males grow lighter or shorter manes in warmer seasons, warmer years, and warmer habitats. Mane length, meanwhile, signals fighting success to rivals.",
+      "stem": "Based on the texts, how would West and Packer (Text 2) most likely respond to the explanation of the mane presented in Text 1?",
+      "options": [
+        "By arguing that it does not account for the way manes vary with a male’s condition and with the heat of his surroundings",
+        "By conceding that manes shield the neck during fights but noting that the shielding is effective only for dark-maned males",
+        "By pointing out that females, which lack manes, fight as often as males do without suffering any greater injury",
+        "By insisting that manes impose no cost on the males that grow them and so require no protective function to justify their presence"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 explains the mane as armor. Text 2 presents evidence the armor account does not address: dark manes “signal good nutrition and high testosterone,” females prefer them, and males “grow lighter or shorter manes in warmer seasons, warmer years, and warmer habitats.” A mane that varies with a male’s condition and his climate is explained as a signal, not as protection, so West and Packer would respond as choice A describes.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (invented rebuttal)",
+          "why_wrong": "Text 2 never concedes a shielding role, and nothing in it links protection to mane color; darkness is tied to nutrition, testosterone, and female choice."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text compares how often females and males fight or how often they are injured."
+        },
+        "D": {
+          "recipe": "D2 reversal",
+          "why_wrong": "Text 2 says the mane is costly, raising a male’s surface temperature; it does not claim the mane is cost-free."
+        }
+      },
+      "models": [
+        "2.5"
+      ],
+      "word_count": 157,
+      "sources": [
+        {
+          "what": "West and Packer 2002, Science 297: 1339-1343 (abstract): long-term study of lions in Serengeti National Park, Tanzania; mane darkness indicates nutrition and testosterone and influences female choice and male-male competition; mane length signals fighting success and only appears to influence male-male assessment; dark-maned males enjoy longer reproductive life-spans and higher offspring survival but suffer higher surface temperatures; males have lighter and/or shorter manes in hotter seasons, years, and habitats",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12193785/"
+        },
+        {
+          "what": "Lion page: a hypothesis that the mane serves to protect the neck in fights is disputed; the neck is not targeted as much as the face, back, and hindquarters",
+          "url": "https://en.wikipedia.org/wiki/Lion"
+        }
+      ],
+      "notes": "Area: natural science (zoology). Text 1 states the protection hypothesis the Lion page records as disputed; Text 2 keeps to the 2002 abstract and leaves out the abnormal-sperm and food-intake costs and the neck-targeting detail, so the key rests on the signal and temperature findings alone. Rival hypothesis with evidence, as in 2.5. Duplicate scan (all hits read): lion mane, West and Packer, Serengeti: none (Packer and Clay is a different Packer). Key letter A; the key is not the longest option.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w15b1_15",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nBreakfast is often described as the day’s most important meal, and for schoolchildren the claim appears well founded. Children who habitually eat breakfast consume more fiber and micronutrients and are less likely to be overweight, and numerous experiments have found that a morning meal improves performance on tests of memory and attention taken later that day. <u>Schools that provide breakfast can therefore expect their pupils to learn more and behave better in class.</u>\n\nText 2\n\nKatie Adolphus, Clare Lawton, and Louise Dye reviewed 36 studies of breakfast and schooling in children and adolescents, distinguishing habitual eating, single meals, and school breakfast programs. Evidence that breakfast improves classroom attentiveness was mainly positive. For academic performance the evidence was merely suggestive, with the clearest gains in arithmetic grades among undernourished children, and the reviewers cautioned that much of the association could reflect family circumstances and the subjective manner in which behavior was observed.",
+      "stem": "Based on the texts, how would Adolphus, Lawton, and Dye (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By objecting that breakfast programs likely benefit only children who were already adequately nourished",
+        "By pointing out that the memory and attention tests cited in Text 1 were administered too soon after the meal for their results to mean much",
+        "By arguing that improvements in classroom behavior are unlikely because observers cannot judge behavior reliably",
+        "By cautioning that gains in learning are likely modest, clearest among children who are not well nourished, and partly due to factors other than the meal"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim promises more learning and better behavior from school breakfasts. Text 2 supports better behavior but limits the rest: evidence on academic performance “was merely suggestive, with the clearest gains in arithmetic grades among undernourished children,” and the association “could reflect family circumstances.” Choice D keeps each of those limits.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 reversal",
+          "why_wrong": "Text 2 found the clearest gains among undernourished children, the reverse of this claim."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 distinguishes single meals from habitual eating but says nothing about the timing of the tests Text 1 cites."
+        },
+        "C": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 calls the behavioral evidence “mainly positive”; the caution about subjective observation qualifies that evidence rather than making improvement unlikely."
+        }
+      },
+      "models": [
+        "2.8",
+        "1.10"
+      ],
+      "word_count": 153,
+      "sources": [
+        {
+          "what": "Adolphus, Lawton, Dye 2013, Frontiers in Human Neuroscience 7: 425 (abstract and introduction): breakfast consumption associated with diet quality, micronutrient intake, weight status; assertions about learning largely rest on acute effects on cognitive performance; 36 articles on in-class behavior and academic performance; mainly positive effect on on-task behavior; suggestive evidence that habitual breakfast and school breakfast programs improve academic performance, clearest effects on mathematic and arithmetic grades in undernourished children; associations attributable in part to confounders such as SES and to the subjective nature of behavior observations; habitual breakfast eaters have higher fiber intake",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3737458/"
+        }
+      ],
+      "notes": "Area: social science (nutrition and education). Text 1 builds the claim from the review’s own introduction (diet quality, weight, acute test effects) and the underlined sentence is the Text 1 author’s inference. Text 2 keeps the abstract’s hedges (mainly positive, suggestive, confounders). Duplicate scan (all hits read): breakfast (a Lewis Carroll and a Martha Finley excerpt only), Adolphus, school meals: none. Key letter D; the key is the longest option (official medium rate 4 of 11).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w15b1_16",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nFrom the late 1960s into the 1980s the Sahel, the semiarid belt bordering the southern Sahara, endured a prolonged drought that brought hardship from Senegal to Ethiopia. Explanations at the time centered on the inhabitants themselves: overgrazing by expanding herds, the cutting of trees for fuel, and poor management of farmland had stripped vegetation from the soil, and the degraded landscape, it was argued, suppressed the rains that had once sustained it.\n\nText 2\n\nClimate scientists A. Giannini, R. Saravanan, and P. Chang ran an atmospheric model driven only by the sea surface temperatures observed from 1930 to 2000. The simulations reproduced the Sahel’s rainfall history, including the late-century drying, which the team attributed to warmer-than-average tropical waters around Africa: such waters favor deep convection over the ocean and weaken the monsoon’s convergence over the continent. Interactions between the land surface and the atmosphere, they concluded, amplified a drought that the oceans initiated.",
+      "stem": "Based on the texts, how would Giannini, Saravanan, and Chang (Text 2) most likely respond to the explanation presented in Text 1?",
+      "options": [
+        "By denying that overgrazing or the clearing of trees for fuel had any bearing on how much rain fell across the Sahel during those decades",
+        "By observing that warmer ocean waters strengthened the monsoon over the continent in a way the explanation entirely overlooks",
+        "By suggesting that conditions beyond the region set the drought in motion, with the degraded land intensifying rather than initiating it",
+        "By arguing that the drought ended only once herders reduced their livestock and the region’s vegetation had recovered"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 traces the drought to the degraded landscape alone. Text 2 reproduces the drought with a model “driven only by the sea surface temperatures,” attributes the drying to “warmer-than-average tropical waters around Africa,” and concludes that land-atmosphere interactions “amplified a drought that the oceans initiated.” The land therefore played a part, but a secondary one, as choice C says.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 grants the land surface a role in amplifying the drought; it does not deny that land conditions mattered."
+        },
+        "B": {
+          "recipe": "D3 twisted detail (reversed)",
+          "why_wrong": "Text 2 says the warm waters “weaken the monsoon’s convergence over the continent,” not that they strengthened it."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text describes how the drought ended or any change in herding."
+        }
+      },
+      "models": [
+        "2.7",
+        "3.8"
+      ],
+      "word_count": 155,
+      "sources": [
+        {
+          "what": "Giannini, Saravanan, Chang 2003, Science 302: 1027-1030 (abstract): atmospheric model forced only by observed sea surface temperature 1930-2000; Sahel rainfall variability results from the monsoon’s response to oceanic forcing, amplified by land-atmosphere interaction; the recent drying trend attributed to warmer-than-average low-latitude waters around Africa, which favor deep convection over the ocean and weaken continental convergence, engendering widespread drought from Senegal to Ethiopia",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14551320/"
+        },
+        {
+          "what": "Sahel drought page: originally believed to be caused primarily by humans over-using natural resources through overgrazing, deforestation and poor land management; from the late 1990s climate model studies suggested large-scale climate changes were also triggers",
+          "url": "https://en.wikipedia.org/wiki/Sahel_drought"
+        }
+      ],
+      "notes": "Area: earth science (climate). Text 1 states the land-degradation view the page records as the original explanation; the feedback mechanism is left as “it was argued.” Text 2 follows the abstract; author given names are not in the record, so initials are used. Duplicate scan (all hits read): Sahel (drip irrigation, Great Green Wall, Nubian vaults, regeneration), Giannini, Charney, albedo items (snow algae, forests, Snowball Earth): none on the drought’s cause. Key letter C; the key is not the longest option.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.easy.w15b1_17",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "passage": "Text 1\n\nIt is widely assumed that women are far more talkative than men. The belief matches a familiar stereotype of women as the more sociable sex, and writers on communication have invoked it to explain differences in conversational style and in friendship. Such claims generally rest on impressions of speech, however, and the actual number of words spoken has rarely been measured.\n\nText 2\n\nPsychologist Matthias Mehl and colleagues equipped 396 participants with a small recorder that, over several days, switched on periodically and captured samples of the ambient sound surrounding each person. From the words recorded, the researchers extrapolated each participant’s daily total. Both groups averaged approximately 16,000 words a day, and the difference between women and men was not statistically significant.",
+      "stem": "Based on the texts, how would Mehl and colleagues (Text 2) most likely respond to the assumption discussed in Text 1?",
+      "options": [
+        "Measured directly, the number of words women and men speak in a day is about the same.",
+        "Women speak more than men in conversation but less in classroom settings.",
+        "Men talk more than women when they are recorded without their knowledge.",
+        "The gap in talkativeness is larger among college students than among older adults."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 presents the belief that women are far more talkative than men and notes that word counts have rarely been measured. Text 2 measured them: “Both groups averaged approximately 16,000 words a day,” with no significant difference. Mehl and colleagues would therefore reply that the assumed gap does not appear when speech is counted, as choice A says.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text separates conversation from classroom settings; Text 2 reports daily totals only."
+        },
+        "C": {
+          "recipe": "D2 reversal",
+          "why_wrong": "Text 2 found no significant difference in either direction; nothing supports men talking more."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text compares age groups; Text 2 reports a single comparison of women and men."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.3"
+      ],
+      "word_count": 124,
+      "sources": [
+        {
+          "what": "Mehl, Vazire, Ramírez-Esparza, Slatcher, Pennebaker 2007, Science 317: 82 (abstract): women are generally assumed to be more talkative than men; data from 396 participants who wore a voice recorder that sampled ambient sounds for several days; daily word use extrapolated from recorded words; women and men both spoke about 16,000 words per day",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17615349/"
+        }
+      ],
+      "notes": "Area: social science (psychology). Text 1 is the popular assumption the abstract names; no daily-word figures from popular books are given, since none appear on the fetched page. Text 2 keeps to the abstract (396 participants, several days, about 16,000 each); the 2025 registered report that found a small difference is not cited, and Text 2 reports only the 2007 result as the 2007 authors stated it. Duplicate scan (all hits read): Mehl, talkative (WiC option words only), word use: none. Key letter A; the key is the longest option (official easy rate 9 of 16).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "Mehl 2007 (16,000 words) is well-known popular science, but the item is easy and the key is stated outright in Text 2; kept"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.easy.w15b1_18",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "passage": "Text 1\n\nPoetry handbooks commonly define the sonnet by strict specifications: fourteen lines of iambic pentameter in a fixed rhyme scheme, most often the English arrangement of three quatrains and a closing couplet. Some teachers and editors treat these specifications as binding. A poem of thirteen or sixteen lines, or one that abandons rhyme, may be powerful, they grant, but it is not a sonnet, and calling it one blurs a distinction worth preserving.\n\nText 2\n\nThe sonnet originated in thirteenth-century Sicily. Credit for inventing it goes to Giacomo da Lentini, a poet at Frederick II’s court, and the poets surrounding him carried the form to the Italian mainland. As the sonnet was adopted across Europe it was repeatedly remade. Italian and English poets settled on different rhyme schemes, and later writers introduced numerous further variations, including abandonment of the fourteen-line limit and even of rhyme itself. Its history is one of continual transformation.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely regard the position of the teachers and editors described in Text 1?",
+      "options": [
+        "As understandable, since readers need a stable definition to recognize a sonnet when they encounter one",
+        "As outdated, since modern poets no longer write sonnets in any form",
+        "As misguided, because the form they want to fix has been changing ever since it was invented",
+        "As reasonable, because the fourteen-line limit is the one feature of the form that was never altered"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The teachers and editors in Text 1 treat the sonnet’s specifications “as binding.” Text 2 shows the form being “repeatedly remade” since its invention in Sicily, with later variations “including abandonment of the fourteen-line limit and even of rhyme itself,” and concludes that “Its history is one of continual transformation.” The author of Text 2 would therefore find a fixed definition misguided, as choice C says.",
+      "distractors": {
+        "A": {
+          "recipe": "D6 right attitude, wrong reason",
+          "why_wrong": "Text 2 says nothing about readers needing a stable definition; its emphasis on constant change argues against the position rather than excusing it."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says later writers varied the form, not that poets stopped writing sonnets."
+        },
+        "D": {
+          "recipe": "D2 contradicted",
+          "why_wrong": "Text 2 lists “abandonment of the fourteen-line limit” among the variations, so the limit was altered."
+        }
+      },
+      "models": [
+        "1.7"
+      ],
+      "word_count": 154,
+      "sources": [
+        {
+          "what": "Sonnet page: a fixed poetic form traditionally of fourteen lines adhering to a set rhyming scheme; originating in 13th-century Sicily, Giacomo da Lentini credited with its invention at the court of Frederick II in Palermo, the Sicilian School spread the form to the mainland; many formal variations introduced, including abandonment of the quatorzain limit and even of rhyme in modern times",
+          "url": "https://en.wikipedia.org/wiki/Sonnet"
+        }
+      ],
+      "notes": "Area: literature. Text 1’s purists are unnamed, as the bluegrass purists of 1.7 are; the handbook definition and the English pattern are standard. Text 2 keeps to the page (Sicily, Lentini, Frederick II, variations including the quatorzain limit and rhyme); the Italian and English schemes are mentioned without detail. Duplicate scan (all hits read): sonnet items are literary excerpts of particular sonnets; none concerns the form’s history or definition. Key letter C; the key is not the longest option.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w15b1_19",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "passage": "Text 1\n\nA persistent legend credits the English song “Greensleeves” to King Henry VIII. The attribution has been repeated for centuries, and its appeal is understandable. Henry was himself a musician, the plaintive melody addresses a lady who has treated her lover unkindly, and the tune is so familiar that it seems always to have existed. Many listeners still learn the song as a royal composition from the first half of the sixteenth century.\n\nText 2\n\nHenry cannot have been the composer. The melody is built on a ground bass, a repeating chord pattern of a kind that originated in Italy, such as the romanesca and the passamezzo antico, a style that arrived in England only after his death in 1547. What the records show is a ballad titled “A Newe Northen Dittye of ye Ladye Greene Sleves,” registered at the London Stationers’ Company in September 1580, after which the tune appears in several lute books of the period.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "The song was composed by a member of the English royal court.",
+        "“Greensleeves” was in existence by the end of the sixteenth century.",
+        "The melody’s chord pattern was devised in England.",
+        "The lyrics of “Greensleeves” describe a historical queen."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The authors disagree about who wrote the song, but both place it in the sixteenth century. Text 1 presents it as “a royal composition from the first half of the sixteenth century,” and Text 2 cites a ballad “registered at the London Stationers’ Company in September 1580.” Choice B states what both accept.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Text 1 credits a king, but Text 2 says “Henry cannot have been the composer” and offers no other courtly author."
+        },
+        "C": {
+          "recipe": "D2 contradicted",
+          "why_wrong": "Text 2 says the chord pattern “originated in Italy”; Text 1 does not discuss the pattern at all."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 1 mentions only a lady who treated her lover unkindly, and Text 2 says nothing about the lyrics’ subject; neither identifies her as a queen."
+        }
+      },
+      "models": [
+        "1.6",
+        "1.2"
+      ],
+      "word_count": 159,
+      "sources": [
+        {
+          "what": "Greensleeves page: traditional English folk song; a broadside ballad titled A Newe Northen Dittye of ye Ladye Greene Sleves registered at the London Stationers’ Company in September 1580, tune found in late 16th and early 17th century sources such as Ballet’s MS Lute Book; it is a common myth that Greensleeves was written by King Henry VIII, who could not have written it because the piece is based on an Italian style of composition that did not reach England until after his death; the melody fits ground bass progressions such as the romanesca and the passamezzo antico",
+          "url": "https://en.wikipedia.org/wiki/Greensleeves"
+        }
+      ],
+      "notes": "Area: music history. Text 1 is the legend as the page states it, without naming Anne Boleyn or any date beyond Henry’s reign; Henry’s death year is common knowledge. Text 2 keeps to the page (Italian ground-bass style, 1580 registration, lute books). The 1.6 pattern: a disputed story whose currency both texts accept. Duplicate scan (all hits read): Greensleeves: none; Henry VIII items concern the Mary Rose, the break with Rome and the musical Six. Key letter B; the key is the longest option (official easy rate 9 of 16).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w15b2_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nExcavations at Jericho uncovered a stone wall more than three meters high, a ditch quarried into bedrock outside it, and, within the wall, a tower more than eight meters tall enclosing a staircase. Kathleen Kenyon dated the structures to approximately 8000 BCE, when the settlement’s inhabitants stood on the threshold of farming. <u>Works on this scale make sense only as fortifications, so the settlement must already have faced human enemies.</u>\n\nText 2\n\nArchaeologists Roy Liran and Ran Barkai modeled the summer-solstice sunset at Jericho and found that the tower stands precisely where the shadow of a mountain to the west first touches the village. The tower, they argue, answered a different kind of fear. A sedentary community could no longer move away from danger; it had to construct solid, permanent protections and be persuaded of their necessity. The tower was a guardian against the dangers of the dark.",
+      "stem": "Based on the texts, how would Liran and Barkai (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By granting that the structures were lasting protections built by people who could no longer flee from danger but arguing that the danger was the advancing dark of the solstice, not an armed enemy",
+        "By accepting that the wall and tower were raised against attackers but noting that the attackers would have come down from the mountains to the west, the direction the tower faces",
+        "By conceding that the tower was not built against human enemies but maintaining that it probably served to mark the solstice rather than to protect the village from anything at all",
+        "By agreeing that works on this scale imply a serious threat to the settlement but identifying that threat as flooding from the slopes to the west rather than an attack by rival settlements"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim reasons from the scale of the works to fortifications and from fortifications to human enemies. Text 2 accepts the first step in its own way: a sedentary community “could no longer move away from danger; it had to construct solid, permanent protections.” It rejects the second: the tower “answered a different kind of fear,” standing “precisely where the shadow of a mountain to the west first touches the village,” and it was “a guardian against the dangers of the dark,” not against people. Choice A grants the protections and denies the enemy.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (wrong concession)",
+          "why_wrong": "Text 2 never accepts attackers: the tower “answered a different kind of fear,” and the mountain to the west matters for its shadow at the solstice, not as the source of an enemy."
+        },
+        "C": {
+          "recipe": "D7 half right (invented rebuttal)",
+          "why_wrong": "The concession fits, but the rebuttal contradicts Text 2, which says the community “had to construct solid, permanent protections” and calls the tower “a guardian against the dangers of the dark.” It protected the village, if not from enemies."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 names the threat the tower answered, “the dangers of the dark” spreading from the mountain’s shadow; flooding appears nowhere in Text 2."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Liran and Barkai, Casting a shadow on Neolithic Jericho, Antiquity 85(327), Project Gallery, 2011: the Neolithic tower, some 11,000 years old, built within a village of settled hunter-gatherers on the threshold of the transition to agriculture; on the western edge of the site, 8.25 m tall, staircase inside, connected to an adjacent wall; earlier interpretations as fortification, anti-flooding system, ritual centre, political symbol; a 3-D sunset model for 21 June shows the shadow of the Quruntul peak engulfing the tower and then the village; the tower was placed exactly where the darkness began to shade the settlement on the summer solstice; a settled community could no longer pack and leave in case of physical or metaphysical danger, so solid permanent protections had to be built and the community convinced of their necessity; the tower a guardian against the dangers in the darkness and a symbol of the community’s strength and its ability to withstand the frightening forces of nature",
+          "url": "https://www.antiquity.ac.uk/projgall/barkai327/"
+        },
+        {
+          "what": "Wikipedia, Tell es-Sultan: PPNA stone wall over 3.6 m high and 1.8 m wide at the base with a stone tower inside it on the west side, built around 8000 BCE; ditch 8.2 m wide and 2.7 m deep cut through solid bedrock; wall designed for either defensive or flood-protection purposes, its mass suggesting a defensive purpose; if a fortification, the oldest city wall known; Kenyon’s excavations 1952-1958",
+          "url": "https://en.wikipedia.org/wiki/Tell_es-Sultan"
+        },
+        {
+          "what": "Wikipedia, Tower of Jericho: 8.5 m stone tower, c. 8000 BC, discovered and excavated by Kathleen Kenyon in the 1950s, internal staircase of 22 steps; Barkai and Liran 2011 computer model, the shadow of nearby mountains first hits the tower at summer-solstice sunset and then spreads across the town",
+          "url": "https://en.wikipedia.org/wiki/Tower_of_Jericho"
+        }
+      ],
+      "notes": "Area: history and archaeology (Neolithic Levant). Reviewer replacement (w15b2 review): the original subject, the Amazon “20% of the world’s oxygen” claim and Denning’s 2019 rebuttal, was the punchline of every 2019 fact-check, so a strong student could pick the key from memory; withdrawn in claims.txt. Text 1 is the unattributed defensive reading (Garstang found the wall, Kenyon the tower, and Kenyon dated both to the Neolithic, per the Tower of Jericho page, so Kenyon is named only as the dater; wall, ditch and tower figures from the Tell es-Sultan and Tower of Jericho pages, rounded down). Text 2 keeps to Liran and Barkai’s own Antiquity text (solstice shadow model, protections a settled community had to build, guardian against the dark, monument to withstanding nature); “a different kind of fear” renders their contrast of metaphysical with physical danger. Key letter A. Band 6: the key needs both halves (protections granted, enemy denied); B reverses the concession, C keeps the concession but denies protection, D keeps the shape and swaps the threat. Duplicate scan (Python over satbank/rw, cb_api, all pending waves incl. w4, claims.txt, round1/2; every hit listed): Jericho (only the rose of Jericho plant), Bar-Yosef (Gilgal figs, another premise), Kenyon (a Ginsburg item), Barkai, Liran, solstice shadow, Neolithic tower: no item on this premise.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "replaced the subject: the Amazon 20% oxygen claim and Denning’s rebuttal are the 2019 fact-check punchline, answerable from memory; new pair is the Neolithic tower and wall of Jericho read as fortifications vs Liran and Barkai 2011 (Antiquity Project Gallery, fetched), key A kept; old claim withdrawn and new claim appended in claims.txt"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w15b2_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nAnna Komnene’s Alexiad, completed around 1148, chronicles the reign of her father, the Byzantine emperor Alexios I, three decades after his death. Anna wrote as a daughter defending a dynasty. She presents Alexios as an exemplary and specifically Christian ruler, attributes his victories to his ingenuity and to divine favor, and answers criticism of his dealings with the crusaders. <u>Historians should accordingly treat the Alexiad as dynastic advocacy rather than as a record of events.</u>\n\nText 2\n\nThat Anna idealizes Alexios is indisputable, and her panegyric tone requires allowance. Yet the Alexiad is also exceptionally well informed. Anna accompanied her father on campaigns, and for military matters she identifies her informants, men who had marched with the emperor. Her narrative of the First Crusade presents, from the Byzantine perspective, episodes that Latin chroniclers observed from the opposite side, and it remains an important source for historians of the expedition.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By denying that Anna’s portrait of her father is idealized but acknowledging that her account of the First Crusade reflects a narrowly Byzantine point of view",
+        "By accepting that the Alexiad is shaped by loyalty to Alexios but maintaining that its author was well placed to learn what happened and that historians still rely on it",
+        "By agreeing that the Alexiad is partisan advocacy but arguing that its value lies in showing how Anna’s generation remembered her father rather than in anything it records",
+        "By conceding that Anna wrote decades after the events she describes but insisting that the Latin chroniclers of the First Crusade were more biased than she was"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim sets advocacy against record. The author of Text 2 grants the advocacy, since that Anna idealizes Alexios “is indisputable,” but rejects the conclusion: Anna “accompanied her father on campaigns,” “identifies her informants,” and her narrative “remains an important source for historians of the expedition.” Choice B states that concession and that rebuttal.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (denial instead of concession)",
+          "why_wrong": "Text 2 does not deny the idealizing; it calls the idealizing “indisputable.” Nor does it call Anna’s account narrow; it presents the Byzantine perspective as a complement to the Latin chroniclers."
+        },
+        "C": {
+          "recipe": "D7 half right (invented rebuttal)",
+          "why_wrong": "The concession fits, but Text 2 values the Alexiad for what it records: the author was “exceptionally well informed,” identified her informants, and the work “remains an important source.”"
+        },
+        "D": {
+          "recipe": "D7 half right (add-on rebuttal)",
+          "why_wrong": "Text 2 does not compare the degree of bias in Latin accounts with Anna’s; it says only that they observed events “from the opposite side.”"
+        }
+      },
+      "models": [
+        "3.9",
+        "3.2"
+      ],
+      "word_count": 151,
+      "sources": [
+        {
+          "what": "Wikipedia, Alexiad: written around 1148 by Anna Komnene, daughter of Alexios I (reigned 1081-1118); idealised portrait of her father’s reign; his victories credited to his guile and to divine favor; emphasis on Alexios as a specifically Christian emperor and a model ruler; she wrote after the Second Crusade and defended her father’s actions half a century earlier in response to criticism of his dealings with the crusaders; she accompanied her father on campaigns and names her sources explicitly as those who accompanied the emperor on campaign; an important source for the history of the First Crusade",
+          "url": "https://en.wikipedia.org/wiki/Alexiad"
+        }
+      ],
+      "notes": "Area: history (Byzantine historiography). Both texts are unattributed authors’ theses; every fact in them is on the cited page (date, idealised portrait, guile and divine favor, Christian emperor, defense against critics of his crusader dealings, campaigns, named informants, First Crusade source). Key letter B. Band 6: concession plus rebuttal; A denies what Text 2 concedes, C and D carry the right concession and fail on an invented rebuttal. Duplicate scan: Komnene, Alexiad, Byzantine princess/historian; none (the live Byzantine-label item w11b2_05 is on the name of the empire).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w15b2_03",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn the early twentieth century, anthropologists recorded speech and song on wax cylinders, among them recordings of Indigenous languages of the Americas that are no longer spoken. Archives preserve numerous cylinders, but the medium is unforgiving. <u>Their contents are difficult to retrieve, because wax abrades with every pass of a stylus, and a cylinder that has cracked or fractured cannot be played at all.</u> Hearing a recording thus risks destroying it.\n\nText 2\n\nPhysicists Carl Haber and Vitaliy Fadeyev developed a system, IRENE, in which a microscope photographs a recording’s groove in minute detail as the cylinder or disc rotates beneath it. Software then traces the groove across the images and converts its undulations into audio. Nothing contacts the surface, so the groove suffers no wear, and because the sound is reconstructed from images, a cracked or fractured cylinder can be recovered as well.",
+      "stem": "Based on the texts, how would Haber and Fadeyev (Text 2) most likely respond to the underlined portion of Text 1?",
+      "options": [
+        "They would argue that the recordings are worth less than archivists assume, since the contents of a damaged cylinder cannot be fully restored by any method.",
+        "They would grant that a stylus wears the groove, as Text 1 says, but point out that their system removes only that obstacle, since a cylinder that has broken still cannot be read by any method.",
+        "They would maintain that both obstacles disappear once a recording is read by imaging rather than by contact, since nothing wears the groove and breakage no longer prevents playback.",
+        "They would acknowledge that some wear is unavoidable whenever a cylinder is played but point out that their system can physically reassemble broken cylinders so that they play again."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined portion names two obstacles: wax “abrades with every pass of a stylus,” and a cracked or fractured cylinder “cannot be played at all.” Text 2 answers each. With IRENE, “nothing contacts the surface, so the groove suffers no wear,” and because “the sound is reconstructed from images, a cracked or fractured cylinder can be recovered as well.” Choice C maps both answers onto both obstacles.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 describes recovering sound from cracked and fractured cylinders; it gives no reason to think the recordings are worth less or that damage is beyond any method."
+        },
+        "B": {
+          "recipe": "D7 half right (true first part, fails on the last link)",
+          "why_wrong": "The first half matches both texts, but the second contradicts Text 2’s closing point: “because the sound is reconstructed from images, a cracked or fractured cylinder can be recovered as well.”"
+        },
+        "D": {
+          "recipe": "D7 half right (wrong concession and twisted method)",
+          "why_wrong": "Text 2 does not grant that wear is unavoidable, since with imaging “nothing contacts the surface,” and it reconstructs sound from images rather than physically reassembling cylinders."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "Wikipedia, IRENE (technology): developed at Lawrence Berkeley National Laboratory by Carl Haber and Vitaliy Fadeyev (announced 2003); a confocal microscope follows the groove as the disc or cylinder rotates, images processed by software into sound; contactless, avoids wearing out the groove; allows reconstruction of broken or damaged media such as cracked cylinders, which cannot be played with a stylus; used on wax cylinder recordings from 1914-1916 documenting more than 78 Indigenous languages of the Americas, some no longer spoken",
+          "url": "https://en.wikipedia.org/wiki/IRENE_(technology)"
+        }
+      ],
+      "notes": "Area: natural science and humanities (physics applied to sound archives). Text 1’s problem and Text 2’s method are both on the cited page (wear from stylus playback, cracked cylinders unplayable, contactless imaging, reconstruction of broken media, the 1914-1916 Indigenous-language cylinders). Key letter C, pronoun-statement shell as in 3.6. Band 6: the key must pair each of two obstacles with the feature of the method that removes it; D carries a plausible concession and a twisted method, A reverses the stance, B adds a procedure. An earlier claim on IRENE (Bell’s Volta Lab voice, w2b1_03) was withdrawn before writing; this item is on cylinders and the Indigenous-language collection. Duplicate scan: IRENE, wax cylinder, Fadeyev, Haber, optical scan; none live.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "Text 1 kept to the IRENE page: ‘early twentieth century’ and ‘Indigenous languages ... no longer spoken’ instead of ‘1890s to 1920s’ and ‘the only recordings of certain languages’ (not on the page)",
+          "option B rebuilt as a true-first-half distractor (stylus wear granted, breakage wrongly called unrecoverable) because all three wrong options were pure inventions and the item read easier than band 6"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w15b2_04",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 1978, psychologist Philip Brickman and colleagues interviewed 22 recent winners of substantial lottery prizes and determined that the winners were no happier than a comparison group and derived less enjoyment from ordinary activities. Brickman attributed the result to adaptation: the exhilaration of winning makes everyday pleasures pale, and the novel pleasures that money purchases soon become routine. <u>A windfall, it appears, does nothing lasting for well-being.</u>\n\nText 2\n\nEconomists Erik Lindqvist, Robert Östling, and David Cesarini surveyed a large group of Swedish lottery participants and compared winners of substantial prizes with matched controls. The winners reported greater overall satisfaction with their lives, an advantage that persisted for more than a decade without diminishing. The prizes’ effects on everyday happiness and on mental health were considerably smaller, suggesting that wealth alters how people evaluate their lives more than how they feel from moment to moment.",
+      "stem": "Based on the texts, how would Lindqvist, Östling, and Cesarini (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that winners adapt to their new circumstances within a few years but noting that the adaptation affects mood more than judgments about life as a whole",
+        "By noting that Brickman’s winners were interviewed too soon after their prizes for any lasting benefit to have had time to appear",
+        "By pointing out that large prizes raised winners’ mental health as well as their happiness, effects that Brickman’s small sample could not have detected",
+        "By noting that winners of large prizes judged their lives more favorably than comparable nonwinners did and continued to do so more than ten years later"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that a windfall “does nothing lasting for well-being.” Text 2 reports the opposite for one measure: winners of substantial prizes “reported greater overall satisfaction with their lives, an advantage that persisted for more than a decade without diminishing.” Choice D states that finding against the claim, at the level of commitment Text 2 has, since it concerns life satisfaction rather than momentary happiness.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (halves reversed)",
+          "why_wrong": "Text 2 found that the gain in life satisfaction persisted “without diminishing,” so the researchers would not agree that winners adapt within a few years; and it is the effect on mood, not on judgments about life, that was small."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about when Brickman’s winners were interviewed; it reports its own results."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the effects on happiness and mental health were “considerably smaller” than the effect on life satisfaction, not that they were large; nor does it comment on Brickman’s sample size."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 147,
+      "sources": [
+        {
+          "what": "Brickman, Coates, Janoff-Bulman 1978, J Pers Soc Psychol 36: 917-927 (PubMed abstract): 22 major lottery winners vs 22 controls; winners not happier than controls and took significantly less pleasure from a series of mundane events; explained by adaptation level theory (contrast and habituation)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/690806/"
+        },
+        {
+          "what": "Lindqvist, Östling, Cesarini, Long-run Effects of Lottery Wealth on Psychological Well-being, NBER WP 24667 (2018), Review of Economic Studies 87 (2020) 2703-2726: large sample of Swedish lottery players; relative to matched controls, large-prize winners experience sustained increases in overall life satisfaction persisting over a decade with no evidence of dissipating; effects on happiness and mental health significantly smaller; wealth has greater long-run effects on evaluative than affective measures",
+          "url": "https://www.nber.org/papers/w24667"
+        }
+      ],
+      "notes": "Area: social science (economics and psychology). Both findings copied from the abstracts; Brickman’s hedonic adaptation reading is in his abstract (contrast and habituation). The underlined conclusion is the author of Text 1’s gloss, kept to what Brickman found. Key letter D. Band 6: the key must separate the measure on which the claim fails (life satisfaction) from the ones on which it partly holds (happiness, mental health); A and C exploit that split, B is an add-on. An earlier claim on the same authors’ lottery-and-health paper (w6b2_04 WiC) was withdrawn; this item is on the well-being paper. Duplicate scan: Lindqvist, Östling, Cesarini, Brickman, lottery winner; none live.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_hidden_assumption.hard.w15b2_05",
+      "template": "S2_hidden_assumption",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 1977, archaeologist Manolis Andronikos opened an unplundered tomb beneath the Great Tumulus at Vergina, in northern Greece, and identified its occupant as Philip II, the father of Alexander the Great. The sumptuous grave goods befitted a king, and the skull appeared conclusive. The bones surrounding its right eye socket exhibited what examiners interpreted as traces of an old injury, corresponding to ancient accounts that Philip lost his right eye to a wound at the siege of Methone.\n\nText 2\n\nAnthropologist Antonis Bartsiokas reexamined the skull from the burial, designated Tomb II, and found that the orbital bones display no evidence of the injury that Philip is recorded to have suffered. Other skeletal features, he argues, indicate instead Philip III Arrhidaeus, Alexander’s half brother, who reigned briefly after Alexander’s death; the tomb’s treasures would then include possessions of Alexander himself.",
+      "stem": "Based on the texts, the author of Text 1 and Bartsiokas (Text 2) would most likely agree with which statement?",
+      "options": [
+        "Injuries described by ancient writers can be used to test whether a skeleton belongs to a particular historical figure.",
+        "The bones around the right eye socket of the skull from Tomb II show signs of an injury that had healed before the man’s death.",
+        "The grave goods in Tomb II include objects that once belonged to Alexander the Great.",
+        "The grave goods in Tomb II are too modest to have accompanied a Macedonian king."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The two texts disagree about who was buried in Tomb II, but each reaches its answer the same way. In Text 1 the skull “appeared conclusive” because its eye socket corresponded to “ancient accounts that Philip lost his right eye”; in Text 2 Bartsiokas rules Philip out because the orbital bones “display no evidence of the injury that Philip is recorded to have suffered.” Both therefore treat a recorded injury as a test of identity, as choice A says.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Only Text 1 reports traces of an old injury; Bartsiokas found that the orbital bones “display no evidence of the injury.”"
+        },
+        "C": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Only Text 2 suggests that the treasures include Alexander’s possessions, and only as a consequence of its own identification; Text 1 assigns the goods to Philip II."
+        },
+        "D": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Both texts reject this: in Text 1 the “sumptuous grave goods befitted a king,” and Text 2 assigns the tomb to another king, Philip III, with “possessions of Alexander himself” among its treasures."
+        }
+      },
+      "models": [
+        "3.1"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "Bartsiokas 2000, Science 288: 511-514 (PubMed abstract): Royal Tomb II discovered at Vergina in 1977 with a male skeleton and rich grave goods; evidence of trauma supposedly in the orbital bones had been thought to correspond to the eye injury Philip II is historically known to have suffered; reexamination showed no such pathology, so the skeleton is not Philip II; new skeletal evidence points to Philip III Arrhidaeus, in which case the tomb may contain paraphernalia of Alexander the Great",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10775109/"
+        },
+        {
+          "what": "Wikipedia, Vergina (Andronikos’s 1977 excavation of the Great Tumulus, four tombs, two undisturbed, identified as royal burials; Tomb II long attributed to Philip II) and Philip II of Macedon (injured in his right eye at the siege of Methone, 355-354 BC; Arrhidaeus, later Philip III, his son by Philinna)",
+          "url": "https://en.wikipedia.org/wiki/Vergina"
+        }
+      ],
+      "notes": "Area: history and archaeology. The shared assumption is methodological, as in 3.1 (both sides read the bones against the recorded injury). Text 1 simplifies the identification to the eye-socket evidence the Bartsiokas abstract describes as the basis of the traditional view; “the father of Alexander the Great” and the Methone wound are on the Philip II page; Philip III reigned 323-317 BC (“briefly”). Key letter A. Band 6: the key is a premise neither text states; B and C are each one text’s claim, D contradicts both (an earlier D, “cannot be determined from the skeleton alone,” was replaced because both texts also use written accounts, which made it arguable). Duplicate scan: Vergina, Andronikos, Bartsiokas, Arrhidaeus, Macedon; none (the Macedon hits are a North Macedonia wedding).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.hard.w15b2_06",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nBiologists summarize a group’s diversity with the ranked categories of Linnaean classification: species belong to genera, genera to families, families to orders, and so on. Because every organism occupies the same hierarchy, its ranks function as units of comparison. Tallying the families of beetles against those of birds, for instance, is a routine method of comparing the diversity of the two groups.\n\nText 2\n\nGeneticists John Avise and Glen Johns contend that ranks above the species level convey little useful comparative information. The criteria for assigning them were never standardized and are applied inconsistently across different kinds of organisms, so that the same rank may signify quite different things in different groups. They propose instead a universal yardstick derived from the dated branch points of evolutionary trees, with each rank reserved for lineages that diverged within a fixed interval of geologic time.",
+      "stem": "Based on the texts, how would Avise and Johns (Text 2) most likely respond to the practice described in Text 1?",
+      "options": [
+        "By objecting that beetles and birds are too distantly related for any scheme of classification to compare their diversity in a meaningful way",
+        "By cautioning that a tally of families compares units that were never defined by a common standard, so the result says little about the groups’ relative diversity",
+        "By acknowledging that the comparison is sound for groups whose evolutionary trees have been dated but questioning whether it can be extended to the many groups whose trees are unknown",
+        "By recommending that families be counted only after each group’s ranks have been reassigned so that every family contains a similar number of species"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 treats ranks as “units of comparison” and tallies families to compare beetles with birds. Avise and Johns hold that ranks “convey little useful comparative information,” because their criteria “were never standardized” and “the same rank may signify quite different things in different groups.” Applied to Text 1’s tally, that view yields choice B.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Avise and Johns propose a scheme meant to make such comparisons meaningful, a “universal yardstick” derived from dated branch points; they do not say the groups are too distant to compare."
+        },
+        "C": {
+          "recipe": "D7 half right (invented concession)",
+          "why_wrong": "Text 2 does not call the current comparison sound for any group; under existing ranks “the same rank may signify quite different things.” Dated trees are the basis of the proposed replacement, not a condition under which present ranks work."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The proposed standard is a window of geologic time, not a count of species per family."
+        }
+      },
+      "models": [
+        "3.14"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Avise and Johns 1999, PNAS 96: 7358-7363 (PubMed abstract): current biological classifications are seriously flawed for conveying comparative information because they fail to standardize criteria for taxonomic ranking and to equilibrate assignments of rank across disparate kinds of organisms; proposal of a universal taxonomic yardstick based on absolute dates of nodes in evolutionary trees (temporal banding) retaining a manageable number of ranks",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10377419/"
+        }
+      ],
+      "notes": "Area: natural science (systematics). Text 1 is the standard practice, unattributed; the beetles-and-birds tally is an illustration of counting higher taxa as comparable units, the practice the abstract says fails. Text 2 keeps to the abstract (unstandardized criteria, uneven application, temporal banding). Key letter B. Band 6: the key applies Text 2’s general critique to Text 1’s specific tally; C offers a tempting concession built from the dated-tree proposal, D twists the standard, A overstates. Duplicate scan: Avise, temporal banding, Linnaean, taxonomic rank; none on this premise (Linnaean hits are profiles of botanists).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_alt_explanation.hard.w15b2_07",
+      "template": "S1_alt_explanation",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nRooks are not known to use tools in the wild, yet when Christopher Bird and Nathan Emery offered four captive rooks a tube of water on which a worm floated out of reach, every bird dropped stones in until the worm became accessible, apparently appreciating how many stones were required. Bird and Emery interpreted the behavior as evidence of a flexible capacity for tool use.\n\nText 2\n\nExperiments modeled on the fable of the crow and the pitcher have been conducted with several corvid species, with success generally interpreted as causal reasoning about displacement. Reanalyzing the trial-by-trial data, Laura Hennefield and colleagues determined that the birds improved after successful actions but not after unsuccessful ones, and that whatever they learned in one version of the task did not transfer to the next. That pattern, they conclude, is characteristic of trial-and-error learning, and the experiments cannot distinguish it from reasoning.",
+      "stem": "Based on the texts, how would Hennefield and colleagues (Text 2) most likely respond to Bird and Emery’s interpretation of the rooks’ behavior in Text 1?",
+      "options": [
+        "That behavior probably reflects the rooks’ preference for stones over other objects rather than anything they learned during the experiment.",
+        "That behavior would count as evidence of reasoning only if the rooks had succeeded on their first attempt without dropping a single ineffective stone.",
+        "That behavior could have arisen from the birds repeating whatever had just brought the worm closer, without their understanding why it did so.",
+        "That behavior shows that the rooks understood the task, since they improved with practice, but the understanding did not extend to other versions of the problem."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Bird and Emery read the rooks’ success as “evidence of a flexible capacity for tool use,” the birds “apparently appreciating how many stones were required.” Hennefield and colleagues determined that birds in such experiments “improved after successful actions but not after unsuccessful ones,” a pattern “characteristic of trial-and-error learning,” and that the experiments “cannot distinguish it from reasoning.” They would therefore say the rooks’ behavior might be explained without crediting them with understanding, as choice C does.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2’s account turns on learning during the trials; it does not attribute success to a preexisting preference for stones, and it does not deny that learning took place."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 sets no such standard; it argues that these experiments cannot distinguish learning from reasoning, not that first-trial success would prove reasoning."
+        },
+        "D": {
+          "recipe": "D7 half right",
+          "why_wrong": "The two observations (improvement with practice, no transfer) are Text 2’s, but Text 2 treats them as signs of trial-and-error learning, not as proof that the birds understood the task."
+        }
+      },
+      "models": [
+        "3.12"
+      ],
+      "word_count": 151,
+      "sources": [
+        {
+          "what": "Bird and Emery 2009, Current Biology 19: 1410-1414 (PubMed abstract): rooks do not appear to use tools in the wild; four captive rooks presented with a problem analogous to Aesop’s fable, raising the water level so a floating worm moved into reach; all four solved it with an appreciation of how many stones were needed; three also rapidly learned to use large stones over small ones and that sawdust cannot be manipulated like water; a flexible ability to use tools",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19664926/"
+        },
+        {
+          "what": "Hennefield, Hwang, Weston, Povinelli 2018, Animal Cognition 21: 735-748 (PubMed abstract): meta-analysis of Aesop’s fable experiments with rooks, crows and jays; within tasks subjects learned from successful but not unsuccessful actions, so higher-order reasoning about mass, volume and displacement is unlikely; no transfer between tasks; the studies cannot distinguish trial-and-error learning from causal reasoning",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30132156/"
+        }
+      ],
+      "notes": "Area: natural science (animal cognition). Both abstracts fetched; Text 2 is the 2018 meta-analysis, which covers Bird and Emery’s study among others, so the response is grounded. Key letter C, pronoun-statement shell as in 3.12; the key hedges (“could have arisen”) at Text 2’s level (“cannot tell it from reasoning”). Band 6: D recycles Text 2’s two findings under the wrong verdict, A twists the learning account, B invents a criterion. Duplicate scan: Aesop, rook, Emery, Hennefield, water displacement, corvid; none (crows dropping walnuts, w4b2_05, is a different premise).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S3_difference.hard.w15b2_08",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nRuth Benedict’s The Chrysanthemum and the Sword (1946) originated in wartime research for the United States government, when travel to Japan was impossible. Unable to observe Japanese society directly, Benedict constructed her account from novels, films, and newspaper clippings and from interviews with Japanese Americans. However ingenious, a study conducted at such a distance rests on evidence its author could never test against everyday experience.\n\nText 2\n\nBenedict’s portrait of Japan has reached millions of Japanese readers, and it began a debate among Japanese scholars about shame and guilt as the organizing principles of cultures. Its Japanese critics have faulted the generalizations it draws. In their assessment, Benedict mistook the outlook of one class for that of an entire people, and she mistook the extraordinary conditions of a nation at war for its unvarying norm, so that a single strained moment represents Japan itself.",
+      "stem": "Which choice best describes a difference in how the authors of Text 1 and Text 2 view The Chrysanthemum and the Sword?",
+      "options": [
+        "The author of Text 1 regards the book as an impressive achievement given its circumstances, while the author of Text 2 regards it as a failure that Japanese readers quickly set aside in favor of their own accounts of national character.",
+        "The author of Text 1 doubts that Benedict’s informants told her the truth, while the author of Text 2 doubts that any outsider could describe a culture accurately.",
+        "The author of Text 1 faults the book for relying on written and filmed sources, while the author of Text 2 praises it for capturing the outlook of ordinary Japanese people.",
+        "The author of Text 1 locates the book’s weakness in the evidence Benedict could obtain, while the author of Text 2 locates it in the generalizations she drew from a particular group and moment."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Both texts find fault with the book, on different grounds. Text 1 objects to its evidence: “a study conducted at such a distance rests on evidence its author could never test against everyday experience.” Text 2 reports critics who fault “the generalizations it draws,” Benedict having “mistook the outlook of one class for that of an entire people” and a wartime moment “for its unvarying norm.” Choice D names that difference.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right",
+          "why_wrong": "Text 1 does call the study “ingenious,” but Text 2 says the book “has reached millions of Japanese readers” and “began a debate among Japanese scholars”; it does not describe the book as set aside."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 1 questions whether Benedict could test her evidence, not whether her informants lied; Text 2 says nothing about outsiders in general."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "The first half fits Text 1, but Text 2 reports that critics accused Benedict of mistaking one class’s outlook for an entire people’s, not that she captured ordinary people’s views."
+        }
+      },
+      "models": [
+        "3.10"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Wikipedia, The Chrysanthemum and the Sword: 1946 study of Japan by Ruth Benedict from wartime analyses for the US Office of War Information; “culture at a distance,” studied through literature, newspaper clippings, films, recordings and interviews with Japanese Americans because anthropologists could not visit wartime Japan; more than 2.3 million copies sold in Japan; began a discussion among Japanese scholars about shame culture vs guilt culture; criticisms well known in Japanese scholarly circles (Lummis): it represented the ideology of a class for that of the entire culture, a state of acute social dislocation for a normal condition, and an extraordinary moment in a nation’s history as an unvarying norm",
+          "url": "https://en.wikipedia.org/wiki/The_Chrysanthemum_and_the_Sword"
+        }
+      ],
+      "notes": "Area: social science (anthropology). Two critiques on different axes, as in 3.10: Text 1 the evidence (culture at a distance), Text 2 the generalizations (Lummis’s summary of the Japanese critics). Text 1’s verdict is the author’s own thesis; Text 2 attributes its criticisms to “Japanese critics,” as the page does. Key letter D. Band 6: A and C each get one half right, B invents both halves. Duplicate scan: Benedict, Chrysanthemum and the Sword, culture at a distance; none (the Benedict hits are the Rule of Saint Benedict and a Haydn attribution).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "‘initiated a national debate’ softened to ‘began a debate among Japanese scholars’ (the page’s wording)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w15b2_09",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nIn 1972, biologist Robert Trivers proposed that courtship behavior in each sex follows from how much that sex invests in offspring. Whichever sex contributes more to each individual offspring, in producing it or in raising it, has more to lose from an unsuitable match and should therefore be the more selective, while the sex that invests less should compete for mates. In most species the female invests more, so typically males compete and display while females choose.\n\nText 2\n\nAmong spotted sandpipers, shorebirds of North America, females arrive at the breeding grounds before males and establish territories there, and competition for mates is keener among females than among males. Over a summer a female may mate successively with several males, producing a clutch of eggs for each and leaving him to incubate it and to tend the chicks after hatching. Males, for their part, arrive later and undertake the incubation and the care of the chicks.",
+      "stem": "Based on the two texts, how would the author of Text 1 most likely regard the behavior of the spotted sandpipers described in Text 2?",
+      "options": [
+        "As consistent with Trivers’s proposal, since the sex that does the rearing in this species is also the one that is courted rather than competing",
+        "As puzzling, because Trivers’s proposal predicts that the sex arriving first at a breeding site should be the one that takes on the care of the young after they hatch",
+        "As an exception to Trivers’s proposal, because female sandpipers invest less than males in each clutch yet still choose their mates",
+        "As evidence against Trivers’s proposal, because it shows that in some species neither sex is choosier than the other"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 ties courtship roles to investment “in producing it or in raising it”: the sex that “contributes more to each individual offspring” should be “the more selective,” and the sex that invests less “should compete for mates.” In Text 2 the males “undertake the incubation and the care of the chicks,” while females hold territories and “mate successively with several males.” The roles are reversed, but the rule holds, so the author of Text 1 would see the sandpipers as a case the proposal explains, as choice A says.",
+      "distractors": {
+        "B": {
+          "recipe": "D6 right attitude, wrong reason",
+          "why_wrong": "Text 1’s proposal says nothing about arrival order; it concerns investment in offspring."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Under Text 1’s rule, a sex that invests less should compete, not choose; and Text 2 shows the females holding territories and mating with several males, not choosing among suitors."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 describes a species in which one sex competes and the other provides care; it does not show both sexes equally choosy, and the pattern fits the proposal rather than counting against it."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6"
+      ],
+      "word_count": 154,
+      "sources": [
+        {
+          "what": "Wikipedia, Parental investment: Trivers 1972 parental investment theory predicts that the sex investing more in offspring will be more selective in choosing a mate and the less-investing sex will compete for access to mates; in most species the female invests more",
+          "url": "https://en.wikipedia.org/wiki/Parental_investment"
+        },
+        {
+          "what": "Wikipedia, Spotted sandpiper: females usually arrive at breeding grounds before males and establish territories; males arrive later; females may mate with and lay clutches for more than one male, leaving incubation to them (polyandry); males care for the offspring before and after hatching, incubating about 20-23 days",
+          "url": "https://en.wikipedia.org/wiki/Spotted_sandpiper"
+        }
+      ],
+      "notes": "Area: natural science (behavioral ecology). Text 1 is the general frame, Text 2 the case, Text 1 speaking, as in 2.2 and 2.6; As-adjective shell with D6 reasons as in 1.11. Key letter A. The sandpipers’ size difference is left out (not on the page). Duplicate scan: Trivers, parental investment, spotted sandpiper, polyandry, sex-role; the red phalarope sex-role line is a Transitions claim on a different species, and the jacana claim belongs to an FSS item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "added ‘competition for mates is keener among females than among males’ to Text 2 (on the Spotted sandpiper page) so the key’s ‘courted rather than competing’ is stated, not inferred"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w15b2_10",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nFamines are conventionally explained as shortages of food. The economist Amartya Sen has argued that this explanation is incomplete: famines also arise from the mechanisms by which food is distributed, when particular groups lose the means to acquire food that is available. In Sen’s analysis, a household’s command over food depends on its earnings and on prices, so that collapsing wages or soaring grain prices can starve a region whose granaries are far from empty.\n\nText 2\n\nBangladesh experienced a devastating famine in 1974. Flooding along the Brahmaputra that year afflicted the districts where the famine was most severe, and the price of rice rose steeply from March onward. Yet the country’s production of food grains in 1974 exceeded that of the years immediately before and after. Mortality fell most heavily on landless laborers, whose death rate was approximately three times that of households cultivating three or more acres.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely respond to the account of the 1974 famine in Text 2?",
+      "options": [
+        "By pointing out that the floods must have reduced the country’s harvest far more than the official figures acknowledged",
+        "By observing that the famine followed the pattern Sen describes, since the country had food but the poorest households lost their ability to obtain it",
+        "By suggesting that the famine would have been avoided if Bangladesh had imported rice to make up for the flood damage",
+        "By noting that the famine confirms that a shortage of food, rather than any failure of distribution, is what usually drives mass starvation"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 presents Sen’s view that famines can occur when “particular groups lose the means to acquire food that is available,” through “collapsing wages or soaring grain prices.” Text 2 describes a famine in which food grain production “exceeded that of the years immediately before and after,” rice prices “rose steeply,” and mortality “fell most heavily on landless laborers.” The author of Text 1 would see the case as fitting Sen’s pattern, as choice B says.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 1’s framework does not require a smaller harvest; Text 2’s larger production is precisely the kind of case Sen’s view accommodates."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses imports, and Text 2 reports that food was not scarce."
+        },
+        "D": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "This reverses Text 1, which holds that famines also arise from distribution, when groups lose the means to acquire food that is available."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6"
+      ],
+      "word_count": 151,
+      "sources": [
+        {
+          "what": "Wikipedia, Amartya Sen: in Poverty and Famines (1981) Sen argued that famine occurs not only from a lack of food but from inequalities built into mechanisms for distributing food; the Bengal famine was caused by a boom that raised food prices while rural workers’ wages did not keep up",
+          "url": "https://en.wikipedia.org/wiki/Amartya_Sen"
+        },
+        {
+          "what": "Wikipedia, Bangladesh famine of 1974 (citing Sen 1982, Poverty and Famines): famine March to December 1974; flooding along the Brahmaputra; famine concentrated in areas hit by flooding; price of rice rose sharply from March; 1974 average foodgrain production was a local peak, so scholars argue the food availability approach offers very little explanation and the famine was a failure of distribution or entitlement; wage labourers suffered the highest mortality; crude death rate among landless families three times that of families with three or more acres",
+          "url": "https://en.wikipedia.org/wiki/Bangladesh_famine_of_1974"
+        }
+      ],
+      "notes": "Area: social science (economics). Text 1 is Sen’s entitlement approach as the Amartya Sen page summarizes it (not only a lack of food but the mechanisms of distribution; prices rising while wages do not keep up); Text 2 is the 1974 case from the same page. Key letter B. The “local peak” is rendered as a harvest larger than in adjacent years. Duplicate scan: Sen, entitlement, Bangladesh famine, 1974 famine; none (the many Bangladesh claims are data items and profiles).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w15b2_11",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "passage": "Text 1\n\nThe Antonine Plague, which struck the Roman Empire in 165 CE, appeared according to ancient sources among troops besieging the Mesopotamian city of Seleucia during Lucius Verus’s campaign against Parthia. The returning army transported it westward, and by 166 it had reached Rome. The physician Galen, an eyewitness, described fever and an eruption of dark pustules, symptoms that scholars have traditionally interpreted as smallpox.\n\nText 2\n\nGalen’s observations on the Antonine Plague are brief, and the symptoms he recorded are compatible with more than one disease. Recent genetic research indicates that the most virulent form of smallpox emerged only many centuries later, and measles has been proposed instead. Whatever the pathogen, the epidemic’s trajectory is clear: it entered the empire with Verus’s legions returning from Parthia, spread to Gaul and the garrisons along the Rhine, and killed a substantial proportion of the population.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Galen’s description of the disease is detailed enough to identify it with confidence.",
+        "The disease that caused the Antonine Plague was most likely measles.",
+        "The epidemic was brought into the Roman Empire by soldiers returning from a campaign in the east.",
+        "The Antonine Plague caused fewer deaths than the epidemics that regularly struck the empire in the decades before it."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The texts differ on what the disease was, but both describe how it arrived. Text 1 says it appeared among troops in Mesopotamia and “the returning army transported it westward”; Text 2 says it “entered the empire with Verus’s legions returning from Parthia.” Choice C states that shared account.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Text 2 says Galen’s observations “are brief” and “are compatible with more than one disease,” so its author would reject this."
+        },
+        "B": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Text 1 reads the symptoms as smallpox, and even Text 2 says only that measles “has been proposed.”"
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text compares the plague with other epidemics, and Text 2 says it “killed a substantial proportion of the population.”"
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3"
+      ],
+      "word_count": 145,
+      "sources": [
+        {
+          "what": "Wikipedia, Antonine Plague: 165-180 CE; ancient sources agree it appeared during the Roman siege of Seleucia in Mesopotamia in winter 165-166 during Lucius Verus’s Parthian campaign; the soldiers carried it back to the empire in 166 and it reached Rome in 166; Galen witnessed it in Rome and among troops at Aquileia and recorded brief observations; scholars generally believed it was smallpox from the red and black skin eruptions, but recent genetic evidence suggests the most severe form of smallpox arose much later; measles has also been suggested; spread to Gaul and the Rhine legions (Ammianus); a large proportion of the population died (Eutropius)",
+          "url": "https://en.wikipedia.org/wiki/Antonine_Plague"
+        }
+      ],
+      "notes": "Area: history (Roman Empire). Text 1 keeps the “according to ancient sources” hedge the page uses, since the first documented case was at Smyrna. The disagreement (smallpox vs measles) is the page’s; the shared premise is the route of arrival. Key letter C. Duplicate scan: Antonine Plague, Plague of Galen, Galen, Seleucia; none (the Antonine Wall and lead-pollution items are different premises).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w15b2_12",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nSamuel Johnson devoted seven years to compiling his Dictionary, published in 1755, which is popularly remembered as the first dictionary of English. Johnson defined more than 42,000 words and illustrated their meanings with quotations from English authors, a method that subsequent dictionaries adopted. <u>Before Johnson, English readers who encountered an unfamiliar word possessed no reference book in their own language to consult.</u>\n\nText 2\n\nIn 1604 Robert Cawdrey published A Table Alphabeticall, a slender volume of 120 pages listing some 2,500 difficult words with brief definitions, frequently a single synonym. Cawdrey intended it, in his own words, “for the benefit and help of unskillful persons”: readers encountering the learned borrowings that printing and the English Bible had put into circulation. It passed through four editions by 1617, each more extensive than the last.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "Johnson’s practice of quoting English writers was borrowed from word lists that Cawdrey and the compilers who followed him had assembled.",
+        "Cawdrey’s definitions were too brief to be of much use to readers who did not already know a word.",
+        "Readers of Johnson’s time preferred a dictionary that explained each word with examples to one that offered a single synonym.",
+        "English readers had been able to consult a dictionary of their own language for a century and a half before Johnson’s appeared."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that before 1755 English readers “possessed no reference book in their own language to consult.” Text 2 describes one: Cawdrey’s 1604 volume listed “some 2,500 difficult words with brief definitions” for “unskillful persons” and “passed through four editions by 1617.” The author of Text 2 would therefore answer with that earlier dictionary, as choice D says.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about where Johnson’s method came from, and Cawdrey’s book offered synonyms, not quotations."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 notes the definitions were brief but presents the book as intended for and used by such readers, passing through four editions; it does not call the definitions useless."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text reports readers’ preferences between the two kinds of dictionary."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10"
+      ],
+      "word_count": 135,
+      "sources": [
+        {
+          "what": "Wikipedia, A Table Alphabeticall: first monolingual dictionary in English, by Robert Cawdrey, London 1604; 120 pages, 2,543 words with very brief, often single-word definitions, little more than a list of synonyms; claimed purpose “for the benefit and help of unskillful persons”; aimed at uncommon words circulating because of the printing press and the English Bible; fourth edition 1617 with 3,264 words",
+          "url": "https://en.wikipedia.org/wiki/A_Table_Alphabeticall"
+        },
+        {
+          "what": "Wikipedia, A Dictionary of the English Language: published 15 April 1755; Johnson contracted in June 1746 and took seven years; first edition contained a 42,773-word list; words illustrated by examples from the best writers; not the first English dictionary",
+          "url": "https://en.wikipedia.org/wiki/A_Dictionary_of_the_English_Language"
+        }
+      ],
+      "notes": "Area: humanities (history of the English language). The underlined claim is the author of Text 1’s own overstatement of a popular belief; the Johnson page itself says the Dictionary was not the first. Key letter D, plain-statement shell as in 2.4. Cawdrey’s quoted purpose is given in the page’s modernized spelling. Duplicate scan: Cawdrey, Table Alphabeticall, Johnson dictionary; none (the Diccionario de autoridades RS item compares Johnson with the Spanish academy).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_rival_hypothesis.medium.w15b2_13",
+      "template": "S1_rival_hypothesis",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nSnakes descend from lizards that lost their limbs, and some paleontologists have maintained that the loss occurred in the sea. Several of the oldest known snakes, which retain diminutive hind limbs, were recovered from marine sediments, and their elongated bodies resemble those of marine lizards of the same period. On this interpretation, snakes acquired their characteristic form as swimmers before colonizing the land.\n\nText 2\n\nThe shape of the inner ear’s central chamber, the vestibule, differs between reptiles that burrow and those that swim. Using X-ray scans, Hongyu Yi and Mark Norell modeled the inner ear of Dinilysia patagonica, a Cretaceous snake closely related to the ancestor of living snakes. Its vestibule has the enlarged spherical form characteristic of burrowing lizards and snakes today but absent in swimmers, and a predictive model derived from living species classified both Dinilysia and the ancestor of modern snakes as burrowers.",
+      "stem": "Based on the texts, how would Yi and Norell (Text 2) most likely respond to the argument presented in Text 1?",
+      "options": [
+        "By contending that the argument overlooks evidence from the inner ear linking early snakes to animals that live underground",
+        "By conceding that the earliest snakes lived in the sea but maintaining that modern snakes took up burrowing after they returned to land",
+        "By pointing out that the fossils found in marine rocks could have been washed into the sea from burrows on nearby land",
+        "By questioning whether the elongated bodies of marine lizards resemble those of snakes as closely as the argument claims"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 argues from where early snake fossils were found and what they resemble that snakes “acquired their characteristic form as swimmers.” Yi and Norell bring a different kind of evidence: the vestibule of Dinilysia “has the enlarged spherical form characteristic of burrowing lizards and snakes today but absent in swimmers,” and their model classified “the ancestor of modern snakes” as a burrower. Choice A states what Text 1’s argument leaves out.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Yi and Norell classified the ancestor of modern snakes as a burrower; they do not concede a marine origin."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about how the marine fossils came to be where they were found."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 does not discuss body shape; its evidence is the inner ear."
+        }
+      },
+      "models": [
+        "2.5"
+      ],
+      "word_count": 149,
+      "sources": [
+        {
+          "what": "Wikipedia, Pachyrhachis: Late Cretaceous snake with well-developed hind legs (hip, knee and ankle joints) from Ein Yabrud near Ramallah, apparently a marine snake; among the oldest known snakes, one of three Cenomanian genera with hindlimbs; suggested to represent a transitional form linking snakes to marine lizards (Lee and Scanlon 2002), though others place it within the modern snake radiation",
+          "url": "https://en.wikipedia.org/wiki/Pachyrhachis"
+        },
+        {
+          "what": "Yi and Norell 2015, Science Advances 1: e1500743 (PubMed abstract): it is controversial whether modern snakes were ancestrally terrestrial burrowers or marine swimmers; X-ray virtual models of the inner ear of Dinilysia patagonica, a stem snake closely related to the origin of modern snakes; modern snakes perceive substrate vibrations via the inner ear; D. patagonica and modern burrowing squamates share a unique spherical vestibule compared with swimmers and habitat generalists; predictive models of habit from vestibular shape estimate D. patagonica and the hypothetical ancestor of crown snakes as burrowers",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26702436/"
+        }
+      ],
+      "notes": "Area: natural science (paleontology). The marine hypothesis in Text 1 is the rival the abstract names; its supporting details (limbed early snakes from marine rocks, read as transitional between snakes and marine lizards) are on the Pachyrhachis page, given in general terms. Key letter A, modelled on 2.5 (fails to account for the rival’s evidence). Duplicate scan: Dinilysia, snake burrow/marine/aquatic, Yi and Norell; none.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w15b2_14",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nThat weather governs mood is a conviction most people hold without requiring a study to confirm it. Spirits lift on a brilliant morning and sag under successive days of rain, and the explanation seems straightforward, since sunlight, warmth, and fresh air all act on the body directly. On this view, the weather is among the strongest influences on how a person feels on a particular day.\n\nText 2\n\nPsychologist Jaap Denissen and colleagues had 1,233 participants record their moods in an online diary and matched each entry to measurements from nearby weather stations, including temperature, wind, sunlight, precipitation, and air pressure. Temperature, wind, and sunlight did influence negative feelings, and sunlight influenced tiredness. But the proportion of day-to-day variation in mood that weather explained was small, and sensitivity to weather differed considerably from one individual to another.",
+      "stem": "Based on the texts, how would Denissen and colleagues (Text 2) most likely respond to the view presented in Text 1?",
+      "options": [
+        "By noting that the weather influences mood only indirectly, through its effect on how tired people feel over the course of a day",
+        "By acknowledging that certain weather conditions do shift how people feel but noting that the shift is typically slight and far from uniform across individuals",
+        "By pointing out that people who keep daily diaries are unusually attentive to their moods and are therefore likely to exaggerate the weather’s effects on them",
+        "By suggesting that the view holds in some seasons but not in others, since the length of the day changes over the year"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 ranks the weather “among the strongest influences” on daily mood. Text 2 confirms an influence, since temperature, wind, and sunlight “did influence negative feelings,” but limits it: the variation in mood that weather explained “was small,” and sensitivity “differed considerably from one individual to another.” Choice B grants the effect and restricts its size, as Text 2 does.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 reports direct effects of temperature, wind, and sunlight on negative feelings, not effects routed through tiredness alone."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 used diaries as its data and raises no doubt about the diarists’ accuracy."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses seasons or the length of the day."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9"
+      ],
+      "word_count": 139,
+      "sources": [
+        {
+          "what": "Denissen, Butalid, Penke, van Aken 2008, Emotion 8: 662-667 (PubMed abstract): six weather parameters (temperature, wind power, sunlight, precipitation, air pressure, photoperiod) and mood (positive affect, negative affect, tiredness); online diary study, N = 1,233, linked to weather station data; main effects of temperature, wind power and sunlight on negative affect; sunlight on tiredness; in explained variance the average effect of weather on mood was only small, with significant random variation across individuals",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18837616/"
+        }
+      ],
+      "notes": "Area: social science (psychology). Text 1 is the unattributed popular view; Text 2 keeps to the abstract (photoperiod is dropped as a listed parameter, and D’s day-length decoy is therefore an add-on, not a twist of the passage). Key letter B, modelled on 2.8 and 1.10 (grant, then limit). Duplicate scan: Denissen, weather and mood; none.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w15b2_15",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nThe wildcat, a larger, striped relative of the domestic cat, was once widespread across Great Britain, but by 1915 it survived only in northwestern Scotland. Two pressures drove the retreat: the woodland the species requires was cleared, and gamekeepers persecuted wildcats as vermin. When the number of gamekeepers declined after the First World War and forests were replanted, the Scottish population recovered part of its former range.\n\nText 2\n\nHelen Senn and colleagues tested 295 wild-living and captive cats from Scotland with a panel of genetic markers selected to distinguish wildcat ancestry from domestic. Rather than two distinct populations with occasional hybrids, they found a continuous spectrum of hybridization, a hybrid swarm, in which wild-living cats carry every proportion of domestic ancestry. Interbreeding with free-roaming domestic cats, which also transmit infections to wildcats, is now considered a major threat to the population.",
+      "stem": "Based on the texts, how would Senn and colleagues (Text 2) most likely respond to the explanation of the wildcat’s decline offered in Text 1?",
+      "options": [
+        "By arguing that persecution by gamekeepers, rather than the clearing of woodland, was the main reason the species retreated into the Highlands",
+        "By pointing out that the recovery after the First World War proved short-lived because the replanted forests were later cleared again",
+        "By pointing out that the explanation omits a threat that now ranks among the most serious: the blending of the wildcat population into the domestic cat population",
+        "By observing that the cats now living wild in Scotland are genetically indistinguishable from domestic cats and therefore were never a separate population at all"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 attributes the wildcat’s decline to two causes, cleared woodland and persecution. Text 2 does not dispute them but adds a third: the population is “a hybrid swarm” of cats carrying “every proportion of domestic ancestry,” and interbreeding “is now considered a major threat to the population.” Choice C names that omitted factor.",
+      "distractors": {
+        "A": {
+          "recipe": "D8 wrong axis",
+          "why_wrong": "Text 2 does not weigh the two causes in Text 1 against each other; it introduces a different one."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about the fate of the replanted forests."
+        },
+        "D": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 describes a spectrum of ancestry, which includes cats with little domestic ancestry; it does not say wildcats were never distinct."
+        }
+      },
+      "models": [
+        "2.7"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Senn et al. 2019, Evolutionary Applications 12: 399-414 (PubMed abstract): 35-SNP test applied to 295 wild-living and captive cat samples from Scotland, checked with 3,097 ddRAD markers; wild-living cats show a complete genetic continuum or hybrid swarm",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30828363/"
+        },
+        {
+          "what": "Wikipedia, Scottish wildcat: declined since the turn of the 20th century due to habitat loss and persecution; by 1915 only in northwestern Scotland; population increased again after the decreasing number of gamekeepers following World War I and a reforestation programme; heavier and larger than the domestic cat with longer limbs; threatened by hybridisation with domestic cats, habitat loss and being hunted as vermin; feral domestic cats transmit disease",
+          "url": "https://en.wikipedia.org/wiki/Scottish_wildcat"
+        }
+      ],
+      "notes": "Area: natural science (conservation genetics). Text 1 is the historical account on the cited page; Text 2 is the Senn study plus the page’s statement of hybridisation as a threat. Key letter C, modelled on 2.7 (the target overlooks an aspect) and 1.15 (second factor). Duplicate scan: wildcat, Senn, hybrid swarm, Felis silvestris; none (wildcat hits are a banking term and the domestic cat’s origin).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.medium.w15b2_16",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nEncrypted manuscripts survive in numerous archives, and deciphering one manually is laborious: a scholar must guess the underlying language, determine how each symbol functions, and test a single hypothesis at a time. A 105-page volume of the 1700s known as the Copiale cipher, filled with 75,000 abstract symbols, was examined by cryptographers in the 1970s without success and remained unread for more than 260 years.\n\nText 2\n\nKevin Knight, a specialist in machine translation, approached the Copiale cipher as a foreign language awaiting translation. With linguists Beáta Megyesi and Christiane Schaefer, he applied algorithms that evaluate every conceivable pairing of symbols with letters, acquiring a few correspondences on each iteration, and compared the results against eighty languages. The text proved to be German, and within weeks the team was reading the opening pages, which describe the initiation ceremonies of a secret society.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the problem presented in Text 1?",
+      "options": [
+        "By recommending that archives first transcribe their encrypted manuscripts into type so that scholars can test their hypotheses more quickly",
+        "By arguing that the Copiale cipher resisted decipherment because its underlying language was an unusually rare one",
+        "By cautioning that computational methods can establish which language a manuscript is written in but cannot reveal what its symbols mean",
+        "By noting that the slow work of testing hypotheses can be given to a computer, which succeeded where decades of effort by hand had failed"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s problem is that manual decipherment, testing “a single hypothesis at a time,” left the Copiale cipher unread for 260 years. Text 2 describes algorithms that “evaluate every conceivable pairing of symbols with letters” and a team that “within weeks” was reading the manuscript. The author of Text 2 would answer the problem with that method, as choice D says.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about transcription; its solution is the algorithm, not a change in how archives prepare manuscripts."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The text proved to be German, hardly a rare language; Text 2 attributes the breakthrough to method, not to the language."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 reports that the team read the opening pages, so the method did reveal what the symbols meant."
+        }
+      },
+      "models": [
+        "2.11"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Wikipedia, Copiale cipher: encrypted manuscript of the 1700s, 75,000 handwritten characters on 105 pages; undeciphered for more than 260 years; examined by scientists at the German Academy of Sciences at Berlin in the 1970s; decrypted in 2011 by Kevin Knight (USC Information Sciences Institute) with Beáta Megyesi and Christiane Schaefer (Uppsala); Knight treated the cipher as a foreign language, using an expectation-maximization algorithm generating every possible match and comparing with 80 languages, which confirmed German; most of the code deciphered in a few weeks; the initial 16 pages describe an Oculist initiation ceremony; the society dated to the 1730s",
+          "url": "https://en.wikipedia.org/wiki/Copiale_cipher"
+        }
+      ],
+      "notes": "Area: humanities and computing (cryptography, computational linguistics). Text 1’s general problem is stated in the author’s voice; the Copiale facts (105 pages, 75,000 symbols, 1970s examination, 260 years) are on the page. Key letter D, modelled on 2.11. Duplicate scan: Copiale, Knight Megyesi, Oculist; none (the many “cipher” hits are other subjects).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.easy.w15b2_17",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "passage": "Text 1\n\nCoffee drinkers are often cautioned that their habit undermines their hydration. Caffeine, the warning goes, stimulates the kidneys to produce additional urine, so a cup of coffee eliminates more water from the body than it supplies. <u>Coffee therefore should not be counted toward a person’s daily fluid intake, and each cup should be balanced with a glass of water.</u>\n\nText 2\n\nSophie Killer and colleagues recruited 50 men who habitually consumed three to six cups of coffee a day. For three days the participants drank four cups of coffee daily. For another three days they drank an equivalent quantity of water instead, with diet and physical activity held constant. Measurements of the men’s total body water and of hydration indicators in their blood and urine revealed no difference between the coffee days and the water days.",
+      "stem": "Based on the texts, how would Killer and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By countering that drinking a moderate amount of coffee left people no less hydrated than drinking the same amount of water did",
+        "By suggesting that the warning applies only to people who drink more than six cups of coffee a day",
+        "By noting that the men in the study preferred coffee to water and so drank more fluid overall",
+        "By arguing that caffeine’s effect on the kidneys is stronger in people who rarely drink coffee"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that coffee should not count as fluid because it removes more water than it supplies. Text 2 tested that directly: when the participants drank four cups of coffee a day and when they drank “an equivalent quantity of water instead,” measurements of total body water and hydration indicators “revealed no difference.” Choice A applies that result to the claim.",
+      "distractors": {
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 recruited habitual drinkers of three to six cups; it does not say the warning holds above that amount."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "The men drank fixed amounts in each trial; Text 2 says nothing about their preferences."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 studied only habitual coffee drinkers and does not compare them with people who rarely drink coffee."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.16"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Killer, Blannin, Jeukendrup 2014, PLoS One 9: e84154 (PubMed abstract): it is often suggested that coffee causes dehydration; 50 male habitual coffee drinkers (3-6 cups a day), counterbalanced cross-over, two three-day trials, 4 x 200 mL coffee (4 mg/kg caffeine) or water, controlled activity, food and fluid intake; no significant changes in total body water and no differences between trials; no differences in haematological markers or 24 h urine volume",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24416202/"
+        }
+      ],
+      "notes": "Area: natural science (physiology). Text 1 is the popular warning the abstract names, unattributed; Text 2 keeps to the abstract (the urinary sodium difference is left out as a secondary detail). Key letter A, modelled on 1.1. Duplicate scan: coffee dehydration/hydration, caffeine diuretic, Killer Blannin; none.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.easy.w15b2_18",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "passage": "Text 1\n\nStudents facing a lengthy examination are sometimes advised to bring chewing gum. The advice rests on the idea that the act of chewing maintains alertness, sharpening attention and memory for as long as the gum remains in the mouth. <u>Chewing gum throughout a test is a simple way to perform better from the first question to the last.</u>\n\nText 2\n\nPsychologist Serge Onyper and colleagues administered cognitive tests to three groups of participants. One group chewed gum for five minutes before the tests began, one chewed continuously throughout the session, and one did not chew at all. The group that chewed beforehand outperformed the others on several measures. But the advantage persisted only through the first fifteen to twenty minutes and did not appear on every category of task. Chewing during the tests produced no benefit.",
+      "stem": "Based on the texts, how would Onyper and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By noting that chewing gum during a test harms performance because the noise distracts other students in the room",
+        "By suggesting that any boost from gum is brief and appears only when the gum is chewed before, not during, a test",
+        "By suggesting that gum improves performance only on tests of memory and not on tests that measure attention",
+        "By pointing out that students who chew gum before a test tend to be more confident than those who do not"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that chewing gum throughout a test improves performance “from the first question to the last.” Text 2 found a benefit only for the group that chewed beforehand, and it “persisted only through the first fifteen to twenty minutes,” while “chewing during the tests produced no benefit.” Choice B limits the claim in both respects.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 reports no benefit from chewing during the tests, not harm, and says nothing about noise or other students."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the advantage “did not appear on every category of task” but does not say which categories; it does not single out memory."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 measured performance, not confidence."
+        }
+      },
+      "models": [
+        "1.10"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Onyper, Carr, Farrar, Floyd 2011, Appetite 57: 321-328 (PubMed abstract): cognitive tasks given to participants who chewed gum before or throughout testing and to controls; performance advantages when gum was chewed for 5 minutes before, but not during, testing; benefits persisted only for the first 15-20 minutes and did not extend to all cognitive domains",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21645566/"
+        }
+      ],
+      "notes": "Area: social science (cognitive psychology). Text 1 is the unattributed folk advice. Key letter B, modelled on 1.10 (if it helps at all, only a little). The abstract’s proposed mechanism (mastication-induced arousal, resource sharing) is left out. Duplicate scan: chewing gum with attention/memory/cognition, Onyper; none (the gum hits are chicle, gum arabic and a bar-code story).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S3_difference.easy.w15b2_19",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "easy",
+      "passage": "Text 1\n\nBiologists have cataloged about 1.2 million species, but far more remain undescribed. Camilo Mora and colleagues observed that the classification of species into genera, families, and orders follows a consistent pattern. From that pattern they estimated the total number of species of animals, plants, fungi, and other organisms with complex cells at roughly 8.7 million, implying that some 86 percent of the species on Earth still await discovery.\n\nText 2\n\nEstimates like Mora’s omit most of life. Bacteria and other microorganisms are too small and too numerous to be counted directly, so Kenneth Locey and Jay Lennon compiled surveys of approximately 35,000 sites. They found that the relationships between the abundance of a community’s commonest organisms and its number of species hold for microbes as for plants and animals. Extrapolating those relationships to the entire planet, they predict upward of one trillion microbial species.",
+      "stem": "Which choice best describes a difference in how the author of Text 1 and the author of Text 2 view the number of species on Earth?",
+      "options": [
+        "The author of Text 1 believes that most species have already been cataloged, whereas the author of Text 2 believes that most remain undiscovered.",
+        "The author of Text 1 estimates that more species live in the oceans than on land, whereas the author of Text 2 estimates the reverse.",
+        "The author of Text 1 presents an estimate that counts organisms with complex cells, whereas the author of Text 2 argues that a count including microbes would be far larger.",
+        "The author of Text 1 relies on the pattern of classification, whereas the author of Text 2 argues that classification tells nothing about the number of species."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s estimate of 8.7 million covers “animals, plants, fungi, and other organisms with complex cells.” Text 2 says such estimates “omit most of life” and, counting microbes, predicts “upward of one trillion microbial species.” Choice C states that difference in scope and size.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 1 says “some 86 percent of the species on Earth still await discovery,” so its author does not believe most species have been cataloged."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text compares oceans with land."
+        },
+        "D": {
+          "recipe": "D7 half right",
+          "why_wrong": "Text 1 does rely on the pattern of classification, but Text 2 does not criticize that method; it uses a different one for organisms the first leaves out."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.14"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Mora, Tittensor, Adl, Simpson, Worm 2011, PLoS Biology 9: e1001127 (PubMed abstract): higher taxonomic classification follows a consistent, predictable pattern from which total species numbers can be estimated; about 8.7 million (± 1.3 million) eukaryotic species, 2.2 million marine; over 1.2 million species catalogued; some 86% of species on Earth await description",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21886479/"
+        },
+        {
+          "what": "Locey and Lennon 2016, PNAS 113: 5970-5975 (PubMed abstract): compilation of about 35,000 sites and 5.6 million species including high-throughput molecular data; similar scaling of commonness and rarity across microorganisms and macroscopic plants and animals; a dominance scaling law holding across 30 orders of magnitude; combined with the lognormal model, predicts Earth is home to upward of 1 trillion microbial species",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27140646/"
+        }
+      ],
+      "notes": "Area: natural science (ecology). The axis is the scope of the count (eukaryotes vs microbes) and hence its size, as in 1.8 (speed of formation). Text 2’s opening sentence is the author’s framing of Locey and Lennon’s result; “organisms with complex cells” stands in for eukaryotes. Key letter C. Duplicate scan: Mora, 8.7 million, Locey, trillion species, how many species; none on this premise.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ]
+}

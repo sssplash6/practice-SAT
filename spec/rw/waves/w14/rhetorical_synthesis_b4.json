@@ -1,0 +1,1262 @@
+{
+  "skill": "Rhetorical Synthesis",
+  "slug": "rhetorical_synthesis",
+  "part": "w14b4",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "EXPL",
+        "name": "Explain (cause, origin, advantage, mechanism, definition, significance)"
+      },
+      {
+        "code": "STUDY",
+        "name": "Research study (aim, method, results)"
+      },
+      {
+        "code": "GEN",
+        "name": "Generalization, with or without support"
+      },
+      {
+        "code": "SPEC",
+        "name": "Specify or identify a single fact"
+      },
+      {
+        "code": "DIFF",
+        "name": "Difference"
+      },
+      {
+        "code": "AUD_NEW",
+        "name": "Introduce or describe to an unfamiliar or new audience"
+      },
+      {
+        "code": "EMPH",
+        "name": "Emphasize one attribute"
+      },
+      {
+        "code": "SIM",
+        "name": "Similarity"
+      },
+      {
+        "code": "RANK",
+        "name": "Order or relative degree"
+      },
+      {
+        "code": "EXAMPLE",
+        "name": "Example, or explanation plus example"
+      },
+      {
+        "code": "AUD_FAM",
+        "name": "Present or describe to an already familiar audience"
+      },
+      {
+        "code": "DESC",
+        "name": "Describe"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "rhetorical_synthesis.EXPL.hard.w14b4_01",
+      "template": "EXPL",
+      "subtype": "Explain why (a cause built from three notes: cost, a cheaper rival dye, and the amount of dye wool needs)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Armenian cochineal (Porphyrophora hamelii) is a scale insect inhabiting the Ararat plain whose females yield a prized crimson dye.\n• In 1430s Constantinople, a kilogram of the dried insects was worth more than five grams of gold.\n• Dyeing one kilogram of silk crimson required approximately half a million insects.\n• Kermes, a scarlet dye derived from another insect, was cheaper, more plentiful, and more effective on wool.\n• Woolen textiles are heavier than silk and therefore require more dye.",
+      "stem": "The student wants to explain why European dyers prized Armenian cochineal chiefly for dyeing silk. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Armenian cochineal was so valuable that in 1430s Constantinople, a kilogram of the dried insects was worth more than five grams of gold.",
+        "Silk is heavier than wool and absorbs more dye, which is why European dyers preferred to color it with Armenian cochineal instead of kermes.",
+        "Since heavier woolen textiles require more dye, European dyers used cheaper, more plentiful kermes on wool, reserving costly Armenian cochineal for silk.",
+        "European dyers prized Armenian cochineal for silk, even though dyeing one kilogram of silk crimson required approximately half a million insects."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Three notes combine here: the insects were costly (“worth more than five grams of gold”), kermes was “cheaper, more plentiful, and more effective on wool,” and wool requires “more dye.” Choice C draws the cause out of them: dyers spent the cheap dye on wool, which needs a lot of it, and kept the expensive cochineal for silk.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (shows the dye was valuable; gives no reason it went to silk)",
+          "why_wrong": "It stresses the insects’ value but never brings in silk, wool, or kermes, so the preference for silk is left unexplained."
+        },
+        "B": {
+          "recipe": "FALSE (goal-shaped: weights of the fabrics reversed)",
+          "why_wrong": "It offers a reason, but a backward one: according to the notes, woolen textiles, not silk, are the heavier ones that need more dye."
+        },
+        "D": {
+          "recipe": "PART (the preference with no reason; a concession instead of a cause)",
+          "why_wrong": "It repeats the preference and adds how many insects the dyeing took, yet nothing in it accounts for why silk rather than wool got the cochineal."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.17",
+        "2.31"
+      ],
+      "word_count": 78,
+      "sources": [
+        {
+          "what": "Porphyrophora hamelii, scale insect of the Ararat plain and Aras valley, crimson dyestuff vordan karmir (kirmiz); in Constantinople in the 1430s one kilogram of the insects was worth more than 5 g of gold; Porphyrophora dyes especially prized in Europe for silk, as kermes was more plentiful, cheaper and more effective for dyeing woolen textiles, which are heavier than silk and require more dye; about half a million dried insects to dye 1 kg of silk crimson",
+          "url": "https://en.wikipedia.org/wiki/Armenian_cochineal"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: history of technology and natural science (insect dyes). Band 6 by plan (EXPL hard). Why-goal over a three-note chain (cost; kermes cheaper and better on wool; wool needs more dye); the key states the derived allocation, which no single note states. Distractors: OG value (A), goal-shaped FALSE with the fabric weights reversed (B), PART concession that restates the preference (D). Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Porphyrophora, hamelii, vordan, kirmiz, Ararat, kermes: no hits; the one cochineal item (RS DESC w3b1_05) describes dyeing wool with American cochineal and alum, a different premise.",
+      "band_target": 6,
+      "band7": {
+        "verdict": "band 6",
+        "why": "EXPL is band 6 by plan; a three-note why-chain with a derived allocation key and a goal-shaped reversed-weights FALSE option (B). A and D fail on the goal plainly, so it is a strong band 6, not 7."
+      },
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "note 2: \"considerably more valuable than\" narrowed to \"worth more than\" five grams of gold (the source says only \"more than\")",
+          "note 5: \"considerably more dye\" narrowed to \"more dye\" (the source says \"require more dye\")",
+          "explanation quotes updated"
+        ],
+        "status": "fixed",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.STUDY.hard.w14b4_02",
+      "template": "STUDY",
+      "subtype": "Present the findings (two numeric findings and a quality finding; the key drops the numbers and two goal-shaped false options misattach them)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Companion planting, a traditional horticultural practice, involves growing a flowering species beside a crop to attract its insect pollinators.\n• In a 2020 study, Griffiths-Lee, Nicholls, and Goulson grew strawberries either alone or alongside borage, a bee-friendly herb.\n• Strawberry plants grown with borage produced 35% more fruits, and their yield by weight increased by 32%.\n• Their fruit also received higher ratings for marketable quality.\n• Overall insect visitation did not differ significantly, although flies visited the plants grown with borage more frequently.",
+      "stem": "The student wants to present the study’s main findings. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Griffiths-Lee, Nicholls, and Goulson found that borage attracted 35% more insect visitors to strawberry plants, which then produced fruit of higher market quality.",
+        "Griffiths-Lee, Nicholls, and Goulson found that strawberries cultivated alongside borage yielded more fruit, and fruit of higher market quality, than strawberries grown alone.",
+        "Strawberries cultivated alongside borage, the researchers found, produced 32% more fruits than strawberries grown alone, though overall insect visits did not differ significantly.",
+        "To determine whether companion planting increases crop yields, Griffiths-Lee, Nicholls, and Goulson grew strawberries either alone or alongside borage, a bee-friendly herb."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Strawberries grown with borage “produced 35% more fruits,” gave a yield by weight that “increased by 32%,” and had fruit with “higher ratings for marketable quality.” Choice B reports both results, more fruit and better fruit, without attaching either figure to the wrong measure.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (goal-shaped: 35% attached to insect visits)",
+          "why_wrong": "The 35% figure belongs to the number of fruits; the notes say overall insect visits “did not differ significantly.”"
+        },
+        "C": {
+          "recipe": "FALSE (goal-shaped: 32% attached to the number of fruits)",
+          "why_wrong": "The 32% figure is the gain in yield by weight; the fruit count rose by 35%."
+        },
+        "D": {
+          "recipe": "OG (aim and method offered for findings)",
+          "why_wrong": "It covers the purpose of the borage experiment and its design, yet no outcome of the experiment appears in it."
+        }
+      },
+      "models": [
+        "5645f119",
+        "3.21",
+        "3.10"
+      ],
+      "word_count": 77,
+      "sources": [
+        {
+          "what": "Griffiths-Lee J, Nicholls E, Goulson D 2020, Ecological Entomology, Companion planting to attract pollinators increases the yield and quality of strawberry fruit in gardens and allotments (Europe PMC record, abstract): bee-friendly borage (Borago officinalis) as a companion plant to strawberry; test plants produced on average 35% more fruits and 32% increased yield by weight, and significantly more fruit of higher quality by the Marketing Standards for Strawberries; no significant difference in overall insect visits, significantly more flies visiting the test strawberries",
+          "url": "https://doi.org/10.1111/een.12880"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Named real study, so its figures were copied from the fetched abstract (WAVE.md wave-6 lesson). Subject: natural science (pollination ecology, horticulture). Band 7 moves (spec/rw/band7/rhetorical_synthesis.md section 5, STUDY): 'present the findings' with two numeric findings; the key drops the numbers; two goal-shaped FALSE options each misattach one figure (A puts 35% on insect visits, against the no-difference finding; C puts 32% on the fruit count); the third is an aim and method slot (D). Goal-only blind check: A, B and C all read as findings. Goal worded apart from 5645f119, and no 'Finding:' labels. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): borage, Borago, companion planting, Griffiths-Lee: no hits; Goulson hits are other bee studies (scent marks, parasite sharing); strawberry hits are other subjects. I first claimed a reflective-mulch study and withdrew it because a live RS STUDY hard item (w3b5_01) is a mulch-between-rows study.",
+      "band_target": 7,
+      "band7": {
+        "verdict": "band 7",
+        "why": "Follows the band-7 STUDY recipe: \"present the findings\" with two numeric findings, a key that drops the numbers, two goal-shaped FALSE options that each misattach one figure (A: 35% on visits, against the no-difference note; C: 32% on the fruit count), and one aim/method slot. Goal-only, A, B and C all read as findings."
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "note 1 no longer defines companion planting as only pollinator planting (abstract: \"a traditional practice thought to increase yield ... by planting a co-flowering species next to the crop\")",
+          "\"In a 2020 experiment\" changed to \"In a 2020 study\" (2020 is the publication year, not the year of the experiment)",
+          "figures re-checked against the Europe PMC abstract"
+        ],
+        "status": "fixed",
+        "note": "Named real study: every note figure and hedge checked against the abstract fetched from Europe PMC (DOI in sources)."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.GEN.hard.w14b4_03",
+      "template": "GEN",
+      "subtype": "Generalization one level up (how a scientist worked, abstracted from studies in two fields)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Margaret Morse Nice (1883–1974) was an American ornithologist and child psychologist.\n• For her 1915 master’s thesis, she documented how the vocabulary of her young daughter, Constance, developed over time.\n• A subsequent paper traced one child’s speech development from eighteen months to six years of age.\n• Beginning in 1929, Nice spent eight years investigating song sparrows in Columbus, Ohio, where her family had relocated.\n• Starting with two banded pairs and eventually following 69, she recorded individual birds’ behavior across many seasons.",
+      "stem": "The student wants to make a generalization about how Nice carried out her research. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Nice’s research relied on brief observations of many different subjects, as her study of 69 banded pairs of song sparrows in Columbus, Ohio, shows.",
+        "Over eight years beginning in 1929, Nice studied song sparrows in Columbus, Ohio, starting with two banded pairs and eventually following 69.",
+        "An ornithologist as well as a child psychologist, Nice studied both her daughter’s growing vocabulary and the behavior of song sparrows.",
+        "Whether she was studying a child’s speech or the behavior of song sparrows, Nice observed the same individuals closely over long periods of time."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal concerns Nice’s way of working, not her topics. One paper traced a child’s speech “from eighteen months to six years of age,” and in Columbus she “recorded individual birds’ behavior across many seasons.” Choice D names the habit common to both cases: long, close observation of the same individuals.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (goal-shaped: a generalization about her method, with the count of 69 pairs misread as breadth)",
+          "why_wrong": "It does address how she worked, but wrongly: the notes say she “recorded individual birds’ behavior across many seasons” and traced one child’s speech over years, which is long observation of the same individuals, not brief looks at many subjects."
+        },
+        "B": {
+          "recipe": "OG (one specific study, not a generalization)",
+          "why_wrong": "It summarizes the song sparrow project accurately but stays with that single case."
+        },
+        "C": {
+          "recipe": "OG (generalizes about what she studied, not how)",
+          "why_wrong": "It names the two subjects of her research; the goal asks about her method, which this choice never addresses."
+        }
+      },
+      "models": [
+        "2c61e0b9",
+        "3b02e88a",
+        "3.12"
+      ],
+      "word_count": 80,
+      "sources": [
+        {
+          "what": "Margaret Morse Nice (1883-1974), American ornithologist, ethologist and child psychologist; 1915 MA thesis, Development of a Child's Vocabulary in Relation to Environment, with her daughter Constance as subject; paper The speech development of a child from eighteen months to six years (Pedagogical Seminary 1917); song sparrow study in Columbus, Ohio, beginning 1929 for eight years, two banded pairs at first and later 69, recording the behavior of individual birds over a long period",
+          "url": "https://en.wikipedia.org/wiki/Margaret_Morse_Nice"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: natural and social science (ornithology, child psychology). Band 7 moves (GEN): the generalization climbs a level, from what she studied to how she worked, and is derived from two cases no note links; distractors are a false over-generalization with true support (A), a true single case (B) and a true generalization on the wrong dimension (C, topics rather than method). Goal-only blind check: A, C and D all read as generalizations. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Margaret Morse Nice, Morse Nice, pecking order, Schjelderup: no hits; the song sparrow hits are other studies (noise and wing waves, predator fear, nest plants), none on Nice or on long-term banding.",
+      "band_target": 7,
+      "band7": {
+        "verdict": "band 7",
+        "why": "The generalization climbs a level (from what she studied to how she worked) and is derived from two cases no note links. After the fix, A is a goal-shaped FALSE method generalization that misreads the 69 pairs as breadth, B a true single case, C a true generalization on the wrong dimension; goal-only, A, C and D all fit."
+      },
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "hardened A: the off-dimension \"mainly on birds\" option replaced with a goal-shaped false method generalization (\"brief observations of many different subjects\") that misreads the 69 pairs, so A, C and D all read as answers to the goal"
+        ],
+        "status": "fixed",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.SPEC.hard.w14b4_04",
+      "template": "SPEC",
+      "subtype": "Specify what made an honor historic (two firsts in the notes; an overclaimed first and a conflated honor as false options)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Agnes Arber (1879–1960), a British botanist, investigated the anatomy and morphology of flowering plants, particularly monocotyledons.\n• Her first book, Herbals, Their Origin and Evolution, was published in 1912.\n• In 1946, the Royal Society, Britain’s national academy of sciences, elected Arber as a Fellow.\n• Arber thus became the first female botanist so chosen, and only the third woman in any discipline.\n• Arber was also the first woman awarded the Linnean Society of London’s Gold Medal.",
+      "stem": "The student wants to specify what was historic about Arber’s election to the Royal Society. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "When the Royal Society elected her a Fellow in 1946, Arber became the first woman botanist to hold that distinction.",
+        "In 1946, Arber became the first woman in any discipline whom the Royal Society, Britain’s national academy of sciences, elected as a Fellow.",
+        "Arber, whose first book was published in 1912, was elected to the Royal Society after years of studying the anatomy of flowering plants.",
+        "In 1946, Arber became the Royal Society’s first female Gold Medal winner."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "According to the notes, the 1946 election made Arber “the first female botanist so chosen.” Choice A names that first and ties it to her election as a Fellow.",
+      "distractors": {
+        "B": {
+          "recipe": "FALSE (goal-shaped overclaim: first woman in any field)",
+          "why_wrong": "She was “only the third woman in any discipline” to be elected, so she was not the first woman Fellow."
+        },
+        "C": {
+          "recipe": "OG (background on her career)",
+          "why_wrong": "It mentions the election but fills the rest with her first book and research, never saying what made the election a first."
+        },
+        "D": {
+          "recipe": "FALSE (conflation: the Linnean Society medal credited to the Royal Society)",
+          "why_wrong": "Her Gold Medal came from the Linnean Society of London, not the Royal Society, and the notes do not date it to 1946."
+        }
+      },
+      "models": [
+        "3.19"
+      ],
+      "word_count": 74,
+      "sources": [
+        {
+          "what": "Agnes Arber FRS (1879-1960), British plant morphologist and anatomist; research focused on the monocotyledons; first book Herbals, their origin and evolution (1912); first woman botanist elected a Fellow of the Royal Society (21 March 1946) and the third woman overall; first woman to receive the Gold Medal of the Linnean Society of London",
+          "url": "https://en.wikipedia.org/wiki/Agnes_Arber"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Describing the Royal Society as Britain's national academy of sciences is the standard gloss and the one phrase not taken from the Arber page. Subject: natural science and history of science (botany). Band 6 by plan: SPEC has no band-7 official item, so the plan's band_target 7 is set to 6 as WAVE.md directs. Built as 3.19: the hardest wrong options misstate the notes (B overclaims a first among all women, D moves the Linnean medal to the Royal Society), plus one OG background option. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Agnes Arber, Arber (word), Linnean, Gold Medal, first woman botanist: no hits; other 'first woman elected' items concern an engineering institution, a mechanical engineers' society, the Brazilian Academy of Letters and a cancer society.",
+      "band_target": 6,
+      "band7": {
+        "verdict": "band 6",
+        "why": "SPEC has no band-7 official items, so it cannot be band 7. Strong band 6: two FALSE options that do the goal’s job (B overclaims first woman in any field; D moves the Linnean medal to the Royal Society) and the key paraphrases the note."
+      },
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "D reworded to stand alone (dropped a dangling \"also\"); still false (the Gold Medal was the Linnean Society’s)"
+        ],
+        "status": "fixed",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w14b4_05",
+      "template": "DIFF",
+      "subtype": "Difference on a named attribute (the figures in two tombs’ murals); shared trait, a difference on another attribute, and one side only as wrong options",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Takamatsuzuka and Kitora are small burial chambers in Asuka, Japan, constructed by the early 700s.\n• Both tombs’ murals depict guardian animals linked to the compass directions.\n• Takamatsuzuka’s murals also portray male courtiers and female attendants, most carrying tools, weapons, or instruments.\n• Kitora’s murals also portray the twelve zodiac animals as figures with human bodies and animal heads.\n• Takamatsuzuka was discovered in 1970, Kitora in 1983.",
+      "stem": "The student wants to emphasize a difference between the figures portrayed in the two tombs’ murals. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The murals in both the Takamatsuzuka and Kitora tombs depict guardian animals linked to the compass directions.",
+        "Takamatsuzuka’s murals portray human courtiers and attendants, whereas Kitora’s portray zodiac figures with animal heads.",
+        "Takamatsuzuka was discovered in 1970, whereas Kitora remained undiscovered until 1983.",
+        "The Takamatsuzuka tomb’s murals portray male courtiers and female attendants, most of them carrying tools, weapons, or instruments."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal singles out the figures. Takamatsuzuka’s murals show “male courtiers and female attendants,” and Kitora’s show zodiac animals “as figures with human bodies and animal heads.” Choice B sets the people of one tomb against the animal-headed figures of the other.",
+      "distractors": {
+        "A": {
+          "recipe": "REL (a similarity offered for a difference)",
+          "why_wrong": "The guardian animals appear in both tombs, so this choice shows what their murals share."
+        },
+        "C": {
+          "recipe": "REL (a difference on the wrong attribute)",
+          "why_wrong": "It contrasts the tombs by discovery date, which is unrelated to who or what their murals portray."
+        },
+        "D": {
+          "recipe": "PART (one side only)",
+          "why_wrong": "Only Takamatsuzuka’s figures appear; with Kitora left out, no difference is drawn."
+        }
+      },
+      "models": [
+        "2.11",
+        "2.19",
+        "2.44"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Takamatsuzuka Tomb, Asuka, Nara: discovered October 1970; built between 694 and 710; murals of groups of male courtiers and serving maidens, sun, moon, four gods (Azure Dragon on the east wall, White Tiger, Black Tortoise) and stars; with the exception of a few figures, all carry tools, weapons or musical instruments",
+          "url": "https://en.wikipedia.org/wiki/Takamatsuzuka_Tomb"
+        },
+        {
+          "what": "Kitora Tomb, Asuka, Nara: built between the 7th and early 8th centuries, discovered 1983; walls with the Black Tortoise of the North, Azure Dragon of the East, Red Phoenix of the South and White Tiger of the West; astronomical chart on the ceiling; 12 zodiac animal-headed figures with human bodies",
+          "url": "https://en.wikipedia.org/wiki/Kitora_Tomb"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: arts and history (Japanese tomb painting). Medium DIFF: the goal names the attribute (the figures), so the discovery-date contrast (C) is a difference on the wrong dimension, as in 2.44 D; A is the shared trait, D one side only. 'By the early 700s' covers Kitora's 7th to early 8th century range and Takamatsuzuka's 694 to 710. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Takamatsuzuka, Kitora, Asuka, zodiac figures, four gods, Azure Dragon: no hits; the one Kofun item (haniwa, Boundaries w5b5_18) is a different premise.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w14b4_06",
+      "template": "DIFF",
+      "subtype": "Difference between two groups of lakes (saline versus fresh); shared trait, vague statement, and background as wrong options",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Lakes of Ounianga are 18 lakes in northeastern Chad’s Sahara Desert.\n• The region receives under 2 millimeters of rain annually, and groundwater from wetter millennia feeds the lakes.\n• In the Ounianga Kebir group, intense evaporation has made the lakes saline.\n• In the Ounianga Serir group, thick reed mats limit evaporation, keeping every lake except the central one fresh.\n• UNESCO designated the lakes a World Heritage Site in 2012.",
+      "stem": "The student wants to emphasize a difference between the Ounianga Kebir lakes and the Ounianga Serir lakes. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Both the Ounianga Kebir lakes and the Ounianga Serir lakes are fed by groundwater left from wetter millennia.",
+        "Although both groups lie in northeastern Chad’s Sahara Desert, the Ounianga Kebir lakes and the Ounianga Serir lakes are not identical in every respect.",
+        "In 2012, UNESCO honored the Lakes of Ounianga, 18 lakes in northeastern Chad, with World Heritage status.",
+        "Intense evaporation has made the Ounianga Kebir lakes saline, whereas reed mats keep nearly all the Ounianga Serir lakes fresh."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "In the Kebir group “intense evaporation has made the lakes saline,” while in the Serir group reed mats keep “every lake except the central one fresh.” Choice D puts the salty Kebir lakes against the mostly fresh Serir lakes.",
+      "distractors": {
+        "A": {
+          "recipe": "REL (a similarity offered for a difference)",
+          "why_wrong": "A groundwater supply is common to both groups, so this choice tells how they are alike."
+        },
+        "B": {
+          "recipe": "VAGUE (claims a difference without naming it)",
+          "why_wrong": "It hints at some contrast between the Kebir and Serir lakes while leaving out the actual one, the saltiness of their water."
+        },
+        "C": {
+          "recipe": "OG (background on all the lakes)",
+          "why_wrong": "It gives the number, place, and World Heritage status of the lakes as a whole and treats the two groups as one."
+        }
+      },
+      "models": [
+        "2.11",
+        "2.41",
+        "1.13"
+      ],
+      "word_count": 69,
+      "sources": [
+        {
+          "what": "Lakes of Ounianga: 18 lakes in a basin in north-eastern Chad, Sahara; rainfall under 2 mm a year (UNESCO description); World Heritage 2012; lakes supplied by water that accumulated in an aquifer during wet millennia; Ounianga Kebir lakes saline because of high evaporation; in Ounianga Serir thick reed mats slow evaporation and all lakes stay fresh except the central Lake Teli",
+          "url": "https://en.wikipedia.org/wiki/Lakes_of_Ounianga"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: natural science (desert hydrology). Medium DIFF with parallel bullets for the two groups; the key says 'nearly all' because the notes except the central lake. Distractors: REL shared groundwater source, VAGUE, OG. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Ounianga, Lake Yoa, Lake Teli, Kebir, Serir: no hits; my own RANK item uses Lake Balkhash's area and volume, not saltiness, so the batch has one fresh-versus-salt premise.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w14b4_07",
+      "template": "DIFF",
+      "subtype": "Contrast what two economic indexes measure; shared method, a difference on another attribute, and one side only as wrong options",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Some economic indexes track the price of a single familiar food.\n• Since 1986, The Economist has published the Big Mac index, comparing Big Mac prices internationally.\n• It offers an informal test of whether exchange rates between currencies reflect their purchasing power.\n• Economists at Tbilisi State University’s International School of Economics developed the khachapuri index.\n• It uses the cost of preparing khachapuri, a cheese-filled bread, to measure inflation across Georgian cities.",
+      "stem": "The student wants to contrast what the two indexes are used to measure. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The Big Mac index tests currency exchange rates across countries, whereas the khachapuri index measures inflation across cities within Georgia.",
+        "The Big Mac index and the khachapuri index both track the price of a single familiar food.",
+        "Developed at Tbilisi State University, the khachapuri index uses the cost of preparing a cheese-filled bread to measure inflation across Georgian cities.",
+        "The Big Mac index has been published by The Economist since 1986, whereas the khachapuri index was developed by economists in Tbilisi."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "What each index measures is the point at issue. The Big Mac index tests “whether exchange rates between currencies reflect their purchasing power,” and the khachapuri index measures “inflation across Georgian cities.” Choice A sets those two uses against each other.",
+      "distractors": {
+        "B": {
+          "recipe": "REL (a similarity offered for a contrast)",
+          "why_wrong": "Using a single food’s price is what the indexes have in common, so nothing is contrasted."
+        },
+        "C": {
+          "recipe": "PART (one side only)",
+          "why_wrong": "The khachapuri index is explained, but the Big Mac index is missing."
+        },
+        "D": {
+          "recipe": "REL (a difference on the wrong attribute)",
+          "why_wrong": "It contrasts who produces each index and since when rather than what each one measures."
+        }
+      },
+      "models": [
+        "2.17",
+        "2.23",
+        "2.10"
+      ],
+      "word_count": 70,
+      "sources": [
+        {
+          "what": "Big Mac Index: price index published since 1986 by The Economist as an informal way of measuring the purchasing power parity between two currencies; compares the relative price of a Big Mac worldwide",
+          "url": "https://en.wikipedia.org/wiki/Big_Mac_Index"
+        },
+        {
+          "what": "Khachapuri, Georgian cheese-filled bread; the price of making khachapuri is used as a measure of inflation in different Georgian cities by the khachapuri index, developed by the International School of Economics at Tbilisi State University",
+          "url": "https://en.wikipedia.org/wiki/Khachapuri"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: social science (economics). The goal names the attribute (what each index measures) because the notes also hold a second true difference (who publishes, since when), which D uses as the wrong-dimension contrast. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): khachapuri: no hits; Big Mac index: only a w3 FSS claim that was later WITHDRAWN and listed as free in claims.txt, no live or pending item; the 'price index' and 'inflation' hits are other subjects.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w14b4_08",
+      "template": "AUD_NEW",
+      "subtype": "Describe an artist’s style to an unfamiliar audience (identity appositive plus the style)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Agegnehu Engida (1905–1950) was an Ethiopian modernist painter.\n• A government scholarship took him to Paris’s École des Beaux-Arts, where he trained from 1926 to 1933.\n• His paintings combined abstraction, expressionism, and surrealism while remaining distinctively Ethiopian.\n• After returning home, he painted church murals and portraits and designed military uniforms and currency.\n• Few of his works are known to survive.",
+      "stem": "The student wants to describe Agegnehu’s painting style to an audience unfamiliar with the artist. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Agegnehu’s paintings combined abstraction, expressionism, and surrealism while remaining distinctively Ethiopian.",
+        "From 1926 to 1933, Agegnehu Engida trained in Paris, attending the École des Beaux-Arts on a government scholarship.",
+        "Ethiopian modernist Agegnehu Engida blended abstraction, expressionism, and surrealism in paintings that stayed distinctively Ethiopian.",
+        "Few works survive by Agegnehu Engida, an Ethiopian painter who also painted church murals and designed military uniforms and currency."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Because these readers have never heard of Agegnehu, the sentence must identify him as well as describe his style. Choice C identifies him as an Ethiopian modernist and then gives the style: abstraction, expressionism, and surrealism that stayed “distinctively Ethiopian.”",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (the style with no identification)",
+          "why_wrong": "It describes the style accurately but never says who Agegnehu was, which an unfamiliar audience needs."
+        },
+        "B": {
+          "recipe": "OG (training, not style)",
+          "why_wrong": "It covers his Paris training and the scholarship behind it, which reveal nothing about his manner of painting."
+        },
+        "D": {
+          "recipe": "OG (survival of works and design commissions)",
+          "why_wrong": "It identifies him but then turns to how few works survive and to his designs, not to his painting style."
+        }
+      },
+      "models": [
+        "2.36",
+        "1.12",
+        "2.34"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Agegnehu Engida (1905-1950), Ethiopian modern painter who blended abstraction, expressionism and surrealism but kept a style that was distinctively Ethiopian; government scholarship to study at the Ecole nationale superieure des Beaux-Arts in Paris 1926-1933; after his return, commissions for military uniforms, birr currency designs, church murals and portraits; few works known to survive",
+          "url": "https://en.wikipedia.org/wiki/Agegnehu_Engida"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: arts (Ethiopian modern painting). Medium AUD_NEW: the key leads with the identifying appositive (2.36 D shape); A is the AUD option (right content, no identity), B and D are OG. Goal worded apart from 1.12 (style, not a general introduction). The page's phrase 'distinctively Ethiopian' is quoted there from a source; the notes give it unquoted as a plain description. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Agegnehu, Engida, Twelve Donkeys: no hits; the Ethiopian painters in the bank (Skunder Boghossian, Gebre Kristos Desta, Afewerk Tekle and others) are other people and premises.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w14b4_09",
+      "template": "AUD_NEW",
+      "subtype": "Present an artist’s source of inspiration to an unfamiliar audience",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Dagmar Dyck is a New Zealand artist whose heritage is Tongan and German.\n• She works primarily in printmaking and painting.\n• Her imagery frequently draws on Tongan textile traditions, including bark cloth, mats, and baskets.\n• In 1994, she earned a Bachelor of Fine Arts from the Elam School of Fine Arts.\n• In 2014, the Creative New Zealand Arts Pasifika Awards gave her its Contemporary Artist Award.",
+      "stem": "The student wants to present the inspiration behind Dyck’s work to an audience unfamiliar with the artist. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Dyck’s prints and paintings frequently draw on Tongan textile traditions, including bark cloth, mats, and baskets.",
+        "Dagmar Dyck, a New Zealand artist with Tongan and German heritage, received a Contemporary Artist Award in 2014.",
+        "In 1994, Dyck, an artist with Tongan and German heritage, earned a Bachelor of Fine Arts from the Elam School of Fine Arts.",
+        "New Zealand printmaker and painter Dagmar Dyck, whose heritage is Tongan and German, frequently draws on Tongan textile traditions such as bark cloth."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Readers new to Dyck must be told who she is along with what inspires her. Choice D presents her as a New Zealand printmaker and painter with Tongan and German heritage and names the inspiration, “Tongan textile traditions.”",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (the inspiration with no identification)",
+          "why_wrong": "It gives the right inspiration but treats Dyck as already known, never saying who she is."
+        },
+        "B": {
+          "recipe": "OG (an award, not the inspiration)",
+          "why_wrong": "It introduces Dyck but then reports a prize instead of what inspires her work."
+        },
+        "C": {
+          "recipe": "OG (education, not the inspiration)",
+          "why_wrong": "It identifies her heritage and her degree but says nothing about the sources of her art."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.34",
+        "2.36"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Dagmar Vaikalafi Dyck (born 1972), New Zealand artist of Tongan and German descent; prints and paintings often inspired by her cultural heritage and Tongan textile practices (bark cloth, mats, baskets, clothes); BFA from Elam School of Fine Arts 1994; Contemporary Artist Award, Creative New Zealand Arts Pasifika Awards 2014",
+          "url": "https://en.wikipedia.org/wiki/Dagmar_Dyck"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: arts (printmaking and painting, Pacific). Medium AUD_NEW, built like 2.8 and 2.34: one AUD option with the right content and no identity, two OG options that identify her but give other facts. Real, living artist; only facts from her page are used. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Dagmar Dyck, Dyck (the only hit is a Van Dyck attribution item), Arts Pasifika, Elam: no hits; the Tongan ngatu maker in pending Boundaries w14b5_13 is a different person and premise.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXPL.medium.w14b4_10",
+      "template": "EXPL",
+      "subtype": "Explain how (a backup water supply for a fortress under siege)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Amberd, a medieval fortress in Armenia, stands high on Mount Aragats, roughly 2,300 meters above sea level.\n• Its main water supply was a terracotta pipeline running 4 to 5 kilometers to reservoirs of spring water and snowmelt.\n• Attackers besieging the fortress would probably have destroyed this pipeline.\n• A covered passageway therefore led down through a steep, rocky cleft to the Arkashen River.\n• Mongol forces captured and destroyed Amberd in 1236.",
+      "stem": "The student wants to explain how Amberd’s inhabitants could obtain water during a siege. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Amberd’s main water supply was a terracotta pipeline running 4 to 5 kilometers to reservoirs of spring water and snowmelt.",
+        "If besiegers destroyed Amberd’s pipeline, the fortress’s inhabitants could still reach the Arkashen River through a covered passageway that descended a rocky cleft.",
+        "During a siege, attackers would probably have destroyed the terracotta pipeline that supplied Amberd with water.",
+        "Situated roughly 2,300 meters up Mount Aragats, Amberd was captured and destroyed by Mongol forces in 1236."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Besiegers “would probably have destroyed” the pipeline, so a “covered passageway” led down “through a steep, rocky cleft to the Arkashen River.” Choice B gives that backup route as the way the inhabitants could still get water.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (the ordinary supply, not the siege supply)",
+          "why_wrong": "It describes the pipeline the fortress relied on normally, which the notes say attackers would likely destroy."
+        },
+        "C": {
+          "recipe": "PART (the problem without the solution)",
+          "why_wrong": "It explains why the pipeline could fail in a siege but not how the inhabitants then got water."
+        },
+        "D": {
+          "recipe": "OG (location and history)",
+          "why_wrong": "It gives the fortress’s altitude and its fate in 1236 and says nothing about water."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.3",
+        "3.17"
+      ],
+      "word_count": 70,
+      "sources": [
+        {
+          "what": "Amberd: 10th-century fortress 2,300 m above sea level on the slopes of Mount Aragats at the confluence of the Arkashen and Amberd rivers, Aragatsotn, Armenia; primary water supply a terra cotta pipeline laid 4 to 5 km to dammed reservoirs collecting spring water from higher elevations and melting snow; under attack the pipeline would likely be destroyed, so a covered passageway led along a steep pathway down a cleft in the rocks to the Arkashen River; the Mongols captured and destroyed the fortress in 1236",
+          "url": "https://en.wikipedia.org/wiki/Amberd"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: history and technology (medieval fortification, water supply). Medium EXPL: how-goal answered by two linked notes (the pipeline would be cut; so the covered passage to the river); distractors OG ordinary supply, PART problem without solution, OG history. 'Medieval fortress' rather than 'tenth-century' because the page traces walls to the 7th century and rebuilding in the 11th. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Amberd, Aragats, Arkashen, Byurakan: no hits; the bank's hypocaust and qanat items concern other sites and premises.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.medium.w14b4_11",
+      "template": "EMPH",
+      "subtype": "Emphasize how heavily fortified an island was (number of forts set against the island’s small size)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Rapa Iti, an island in French Polynesia, has a land area of only about 40 square kilometers.\n• Polynesians probably settled the island in the 12th century.\n• Warfare is believed to have erupted as the island’s natural resources dwindled.\n• Islanders came to live in as many as 14 fortified settlements built on peaks and clifftops.\n• The oldest of these forts, Morongo Uta, is thought to date from around 1450–1550 CE.",
+      "stem": "The student wants to emphasize how heavily fortified Rapa Iti once was. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Although Rapa Iti covers only about 40 square kilometers, its inhabitants once lived in as many as 14 fortified settlements on its peaks and clifftops.",
+        "Rapa Iti, an island in French Polynesia, was probably settled by Polynesians in the 12th century.",
+        "Morongo Uta, the oldest of Rapa Iti’s forts, is thought to date from around 1450–1550 CE.",
+        "Warfare is believed to have erupted on Rapa Iti as the island’s natural resources dwindled."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The notes give the island’s small size, “only about 40 square kilometers,” and the number of strongholds, “as many as 14 fortified settlements.” Choice A pairs these facts, so the reader sees how many forts crowded so small an island.",
+      "distractors": {
+        "B": {
+          "recipe": "OG (settlement history)",
+          "why_wrong": "Its subject is the island’s first settlement, not the number of its strongholds."
+        },
+        "C": {
+          "recipe": "PART (one fort, not the extent of fortification)",
+          "why_wrong": "It dates one fort, Morongo Uta, which conveys nothing about the total of 14."
+        },
+        "D": {
+          "recipe": "OG (cause of the warfare)",
+          "why_wrong": "Resource shortages may explain why islanders fought, yet the forts themselves go unmentioned."
+        }
+      },
+      "models": [
+        "2.40",
+        "2.6",
+        "1.16"
+      ],
+      "word_count": 69,
+      "sources": [
+        {
+          "what": "Rapa Iti (Rapa), Bass Islands, French Polynesia: land area 40.5 km2 including offshore islets; first settled by Polynesians most likely in the 12th century; depletion of natural resources believed to have resulted in warfare, inhabitants living in up to 14 fortified settlements (pa) on peaks and clifftops; the oldest, Morongo Uta, developed c. 1450-1550 AD",
+          "url": "https://en.wikipedia.org/wiki/Rapa_Iti"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: history and archaeology (Polynesia). Medium EMPH: the key adds an emphatic frame by setting the count of forts against the island's size ('only about 40 square kilometers'), a small derived contrast, as 2.40 and 1.16 frame a quantity; one PART (a single fort) and two OG. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Rapa Iti, Rapa, Morongo Uta, Bass Islands, ridgetop forts, pa (Maori and Polynesian forts): no hits.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.medium.w14b4_12",
+      "template": "SIM",
+      "subtype": "Similarity between two artifacts (inscriptions thought to name the same ruler); a difference, one artifact only, and a background identification as wrong options",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Inariyama sword was excavated in 1968 from a burial mound in Saitama Prefecture, Japan.\n• In 1978, X-rays revealed a gold-inlaid inscription of at least 115 characters on it.\n• The inscription names a ruler, Waka Takiru, thought to be the emperor later known as Yūryaku.\n• The Eta Funayama sword was excavated in 1873 from a burial mound in Kumamoto Prefecture.\n• Scholars reconstruct the partly illegible ruler’s name in its inscription as Waka Takiru.",
+      "stem": "The student wants to emphasize a similarity between the Inariyama sword and the Eta Funayama sword. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The Inariyama sword was excavated in 1968, nearly a century after the Eta Funayama sword was unearthed in 1873.",
+        "In 1978, X-rays revealed that the Inariyama sword bears a gold-inlaid inscription of at least 115 characters.",
+        "Both the Inariyama and Eta Funayama swords bear inscriptions believed to name the same ruler, Waka Takiru.",
+        "Waka Takiru, the ruler named on the Inariyama sword, is thought to be the emperor later known as Yūryaku."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The Inariyama inscription “names a ruler, Waka Takiru,” and scholars read the damaged name on the Eta Funayama sword “as Waka Takiru” too. Choice C points to this common feature of the two swords.",
+      "distractors": {
+        "A": {
+          "recipe": "REL (a difference offered for a similarity)",
+          "why_wrong": "It compares when the swords were found, which shows how they differ."
+        },
+        "B": {
+          "recipe": "PART (one sword only)",
+          "why_wrong": "It describes only the Inariyama inscription, so it cannot show anything the two swords share."
+        },
+        "D": {
+          "recipe": "OG (who the ruler was; one sword only)",
+          "why_wrong": "It identifies the ruler named on the Inariyama sword but never mentions the Eta Funayama sword."
+        }
+      },
+      "models": [
+        "2.24",
+        "2.46",
+        "1.11"
+      ],
+      "word_count": 73,
+      "sources": [
+        {
+          "what": "Inariyama Sword: iron sword excavated 1968 at the Inariyama Kofun, Saitama Prefecture; in 1978 X-ray analysis revealed a gold-inlaid inscription of at least 115 Chinese characters; King Waka Takiru in the inscription thought to be Ohatsuse-wakatakeru, an alias of Emperor Yuryaku; the name is also apparently on the Eta Funayama Sword",
+          "url": "https://en.wikipedia.org/wiki/Inariyama_Sword"
+        },
+        {
+          "what": "Eta Funayama Kofun, Nagomi, Kumamoto: the Eta Funayama sword, a 5th-century iron sword excavated from the mound in 1873; portions of the inscription illegible; the ruler's name, Wakatakiru, reconstructed from evidence on the Inariyama sword",
+          "url": "https://en.wikipedia.org/wiki/Eta_Funayama_Sword"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: history (archaeology and epigraphy, Kofun-period Japan). Medium SIM: one shared trait offered (the ruler's name; the key keeps the notes' hedge, 'believed to'); REL difference in dates (A), PART one sword (B), OG who the ruler was (D). No option says both swords come from burial mounds, the one other trait they share, so only the key states a similarity. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Inariyama, Eta Funayama, Funayama, Waka Takiru, Wakatakeru, Yuryaku, inscribed sword: no hits.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.RANK.medium.w14b4_13",
+      "template": "RANK",
+      "subtype": "Relative degree with two measures pointing opposite ways (surface area versus share of water)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Covering about 16,400 square kilometers, Lake Balkhash in southeastern Kazakhstan ranks among Asia’s largest lakes.\n• A peninsula nearly divides it into western and eastern parts linked by a narrow strait.\n• The freshwater western part accounts for 58% of the lake’s surface area.\n• However, it holds only 46% of the lake’s total volume of water.\n• The saltier eastern part is much deeper.",
+      "stem": "The student wants to emphasize how much water each part of the lake holds relative to the other. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The western part of Lake Balkhash accounts for 58% of the lake’s surface area and holds 46% of its total volume of water.",
+        "A peninsula nearly divides Lake Balkhash, one of Asia’s largest lakes, into western and eastern parts linked by a narrow strait.",
+        "The western part of Lake Balkhash contains fresh water, whereas its eastern part is saltier.",
+        "Although the western part of Lake Balkhash covers more of its surface, the deeper eastern part holds more of its water."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The western part covers “58% of the lake’s surface area” but holds “only 46%” of its water, so the eastern part, which is “much deeper,” holds the larger share. Choice D states which part holds more water, in spite of the western part’s larger surface.",
+      "distractors": {
+        "A": {
+          "recipe": "LIST (figures for one part with no comparison drawn)",
+          "why_wrong": "It gives the western part’s two percentages but never says which part holds more water."
+        },
+        "B": {
+          "recipe": "OG (how the lake is divided)",
+          "why_wrong": "It explains the lake’s layout but compares nothing about the water each part holds."
+        },
+        "C": {
+          "recipe": "REL (a contrast on the wrong attribute)",
+          "why_wrong": "It contrasts how salty the two parts are, not how much water each holds."
+        }
+      },
+      "models": [
+        "3.15",
+        "2.37",
+        "2.44"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Lake Balkhash, southeastern Kazakhstan, one of the largest lakes in Asia, currently about 16,400 km2; the Saryesik peninsula divides it into two parts connected by the Uzynaral Strait; the western part is fresh water and the eastern half saline; the western lake covers 58% of the surface area but only 46% of the volume; the eastern lake is much deeper and saltier",
+          "url": "https://en.wikipedia.org/wiki/Lake_Balkhash"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: natural science (geography and limnology). Medium RANK built like 3.15 (two measures that point opposite ways): the key derives that the east holds more water (54%) without stating the figure; LIST (A), OG (B) and a REL contrast on salinity (C). Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Balkhash, Balqash, Saryesik, Uzynaral: the only hits are two CoE lake-depth tables listing Balkhash as one row; no item on its two parts.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXAMPLE.medium.w14b4_14",
+      "template": "EXAMPLE",
+      "subtype": "Provide an example of a term (a named instance; definition, a neighboring term, and a vague mention as wrong options)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A pseudo-anglicism is a term built from English elements that English itself does not use with the same meaning.\n• Pseudo-anglicisms occur in nearly all European languages.\n• German speakers, for instance, call a mobile phone a “Handy.”\n• A false friend, by contrast, resembles a word in another language but differs in its principal meaning.\n• Linguists also refer to pseudo-anglicisms as “false anglicisms” or “secondary anglicisms.”",
+      "stem": "The student wants to provide an example of a pseudo-anglicism. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "A pseudo-anglicism is a term built from English elements that English itself does not use with the same meaning.",
+        "One pseudo-anglicism is “Handy,” the German word for a mobile phone.",
+        "Unlike a pseudo-anglicism, a false friend resembles a word in another language but differs in its principal meaning.",
+        "Pseudo-anglicisms, which linguists also call false anglicisms, occur in nearly all European languages, including German."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The notes give one instance: German speakers use “Handy” for a mobile phone. Choice B presents that word as a pseudo-anglicism.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (definition, no instance)",
+          "why_wrong": "It is a definition; no actual pseudo-anglicism is named."
+        },
+        "C": {
+          "recipe": "OG (a neighboring term)",
+          "why_wrong": "It explains how a false friend differs from a pseudo-anglicism and names no pseudo-anglicism."
+        },
+        "D": {
+          "recipe": "VAGUE (names a language, not a word)",
+          "why_wrong": "It says pseudo-anglicisms occur in German but never gives an actual word."
+        }
+      },
+      "models": [
+        "2.25",
+        "2.42",
+        "1.19"
+      ],
+      "word_count": 64,
+      "sources": [
+        {
+          "what": "Pseudo-anglicism: a word in another language formed from English elements that may appear English but does not exist as an English word with the same meaning; different from a false friend (a word with a cognate that has a different main meaning); also called secondary anglicisms, false anglicisms or pseudo-English; attested in nearly all European languages; German Handy for a mobile phone",
+          "url": "https://en.wikipedia.org/wiki/Pseudo-anglicism"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: social science (linguistics). Medium EXAMPLE, built like 2.25 (the notes name the instance with 'for instance' and the key frames it with the category); OG definition (A), OG neighboring term (C), VAGUE (D). Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): pseudo-anglicism, false anglicism, Handy (the only hits are a novel title and a watch brand), tennisman, wasei: no hits; the bank's loanword items (calque gratte-ciel, Indonesian borrowings, Gullah, Malay rattan) concern real borrowings, a different premise.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.STUDY.medium.w14b4_15",
+      "template": "STUDY",
+      "subtype": "Present the results (aim, method, and background offered as wrong slots)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Older adults often walk less when their routes offer nowhere to rest.\n• A research team hoped to see whether adding benches to city streets would change this.\n• They installed benches with backrests and armrests every 200 meters along several residential streets.\n• They then counted older pedestrians on those streets and on similar streets lacking benches.\n• Older adults were seen walking more often on the streets with new benches.",
+      "stem": "The student wants to summarize what the researchers found. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Older adults were seen walking more often on streets where the researchers had installed benches than on similar streets lacking them.",
+        "The researchers hoped to discover whether adding benches to city streets would lead older adults to walk more.",
+        "The researchers installed benches with backrests and armrests every 200 meters along several residential streets.",
+        "Because older adults often walk less when their routes offer nowhere to rest, the researchers counted pedestrians on streets with and without benches."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The finding is in the last note: older adults “were seen walking more often on the streets with new benches.” Choice A reports that result and the comparison behind it.",
+      "distractors": {
+        "B": {
+          "recipe": "OG (aim offered for results)",
+          "why_wrong": "It states the question the team set out to answer, not what they found."
+        },
+        "C": {
+          "recipe": "OG (method offered for results)",
+          "why_wrong": "Bench placement every 200 meters belongs to the study’s design, not its outcome."
+        },
+        "D": {
+          "recipe": "OG (background and method offered for results)",
+          "why_wrong": "It gives the reason for the study and what was counted but leaves out the outcome."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.2",
+        "2.21"
+      ],
+      "word_count": 68,
+      "sources": [],
+      "notes": "Rhetorical Synthesis, no fact-checking (WAVE.md): an unnamed, plainly generic study (no researcher, place or figures beyond the bench spacing), as WAVE.md asks for invented content; no real study is described or resembled by name. Subject: social science (urban planning and aging). Medium STUDY with three slot-swap distractors (aim, method, background plus method), the 2.5 pattern. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): benches for older adults, bench spacing, pedestrian counts, walkability: no item on benches and walking; the bench hits are a woonerf layout, the Friendship Bench therapy program and grammar items.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "Unnamed generic study (no researcher, place or figures beyond the 200-meter spacing); reads as a plausible urban-aging intervention and makes no claim about a real, identifiable study. Notes and key checked: every word of A follows from notes 4 and 5."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_FAM.medium.w14b4_16",
+      "template": "AUD_FAM",
+      "subtype": "Present a study’s findings to an audience already familiar with a term (stridulation)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Male katydids stridulate, rubbing a scraper on one forewing across a toothed file on the other.\n• Nastonotus foreli, a Neotropical katydid, produces fairly pure-toned calls at about 20 kHz.\n• In a 2019 study, Baker and colleagues examined the wing mechanics of seven calling males.\n• Their measurements suggested that the scraper deforms considerably as it moves along the file, a sign of an elastic mechanism.\n• Such elastic energy may allow the insect to double the duration of its call.",
+      "stem": "The student wants to present the findings of Baker and colleagues to an audience already familiar with how katydids stridulate. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Stridulation, in which a katydid rubs a scraper on one forewing across a toothed file on the other, involves considerable bending of the scraper in Nastonotus foreli.",
+        "Katydids such as Nastonotus foreli, which produces fairly pure-toned calls at about 20 kHz, stridulate by rubbing a scraper across a toothed file.",
+        "Baker and colleagues’ measurements suggest that the scraper of Nastonotus foreli deforms considerably along the file, a sign of an elastic mechanism that may let the insect double its call’s length.",
+        "In a 2019 study, Baker and colleagues examined the wing mechanics of seven calling males of Nastonotus foreli, a Neotropical katydid species."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Because these readers already understand stridulation, the best choice reports the team’s results without explaining the term: the scraper “deforms considerably,” and the elastic energy may let the insect “double the duration of its call.” Choice C reports both points and does not stop to explain stridulation.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (re-explains the familiar term)",
+          "why_wrong": "Part of the finding is here, but the sentence pauses to explain stridulation for readers who already understand it."
+        },
+        "B": {
+          "recipe": "AUD (re-explains the term; no finding)",
+          "why_wrong": "It explains stridulation again and describes the species’ call, while the team’s results are missing."
+        },
+        "D": {
+          "recipe": "PART (the study without its findings)",
+          "why_wrong": "It names the study’s subject, the wing mechanics of seven males, and stops before the results."
+        }
+      },
+      "models": [
+        "2.1",
+        "3.7",
+        "2.18"
+      ],
+      "word_count": 72,
+      "sources": [
+        {
+          "what": "Baker AA, Jonsson T, Aldridge S, Montealegre-Z F 2019, Journal of Insect Physiology, Complex wing motion during stridulation in the katydid Nastonotus foreli (Europe PMC abstract): male katydids rub a scraper on the right forewing across a tooth-covered file on the left forewing; N. foreli, a Neotropical katydid, produces relatively narrowband calls at about 20 kHz; calling behaviour and wing mechanics of seven males studied; pronounced distinction between wing and scraper velocity suggests considerable scraper deformation, characteristic of the elastic scraper mechanism; N. foreli might employ elastic energy to double the duration of the call",
+          "url": "https://doi.org/10.1016/j.jinsphys.2019.03.005"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Named real study; nothing beyond the abstract is used and its hedges are kept ('indicating', 'may'). Subject: natural science (insect bioacoustics). Medium AUD_FAM, built like 2.1: two AUD options re-explain stridulation (A also carries part of the finding, the cleanest test of the audience rule, as 2.1 D), one PART. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Nastonotus, Baker and Montealegre, elastic scraper, stridulation in katydids: no item on this study; the Montealegre hit is a pending TSP item on a fossil katydid's reconstructed song (Woodrow et al. 2022), a different premise.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "note 4 and key softened from \"found that the scraper deformed\" to \"measurements suggested\" (the abstract says the velocities were \"suggesting that the scraper experiences considerable deformation\")",
+          "key no longer adds \"storing\" energy; every part now follows from notes 4 and 5",
+          "note 3 and D: \"In 2019\" to \"In a 2019 study\"; D appositive fixed (males of the species)"
+        ],
+        "status": "fixed",
+        "note": "Named real study: every note figure and hedge checked against the abstract fetched from Europe PMC (DOI in sources)."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DESC.medium.w14b4_17",
+      "template": "DESC",
+      "subtype": "Describe a physical form (the shape of a mountain); height, location, and rock type as wrong options",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A dormant volcano, Mount Kazbek lies in Georgia, near its northern border with Russia.\n• At 5,054 meters, it is eastern Georgia’s tallest mountain.\n• It is composed of trachyte, a volcanic rock, sheathed with lava.\n• The mountain is shaped like a double cone, and its base lies at about 1,770 meters.\n• Its slopes are so steep that its glaciers are relatively small.",
+      "stem": "The student wants to describe the shape of Mount Kazbek. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "At 5,054 meters above sea level, Mount Kazbek is the tallest peak in the eastern part of Georgia.",
+        "Mount Kazbek is located in northern Georgia, close to the Russian border.",
+        "Mount Kazbek is composed of trachyte, a volcanic rock, which is sheathed with lava.",
+        "Mount Kazbek is a steep-sided double cone rising from a base about 1,770 meters above sea level."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Two notes bear on the mountain’s form: it “is shaped like a double cone,” and its “slopes are so steep” that its glaciers stay small. Choice D combines them into a description of the shape.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (height and rank, not shape)",
+          "why_wrong": "It reports the mountain’s height and its rank in eastern Georgia, neither of which concerns its form."
+        },
+        "B": {
+          "recipe": "OG (location)",
+          "why_wrong": "It places the mountain on the map without describing its form."
+        },
+        "C": {
+          "recipe": "OG (rock type)",
+          "why_wrong": "It tells what the mountain is made of rather than how it is shaped."
+        }
+      },
+      "models": [
+        "2.4",
+        "1.8",
+        "1.18"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Mount Kazbek: dormant stratovolcano in Georgia just south of the border with Russia; 5,054 m, highest mountain in Eastern Georgia; built up of trachyte and sheathed with lava; shape of a double cone whose base lies at 1,770 m; owing to the steepness of its slopes its glaciers are not very large",
+          "url": "https://en.wikipedia.org/wiki/Mount_Kazbek"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: natural science (geology, volcanoes). Medium DESC: the key merges two notes (double cone, steep slopes), as 1.8 merges base and sides; three OG options (height, location, rock). 'Dormant volcano' rather than the page's 'stratovolcano', since that word implies a conical shape and would blur the location option. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Kazbek, Kazbegi, Mqinvartsveri, trachyte, double cone: the only Kazbek hit is a live SIM item placing Gergeti Trinity Church beneath the mountain, a different subject; no item on the mountain itself.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SPEC.easy.w14b4_18",
+      "template": "SPEC",
+      "subtype": "Specify the material of a sculpture",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Ojārs Feldbergs, a Latvian sculptor, graduated from the Latvian Academy of Fine Arts in 1976.\n• In January 1991, four massive granite blocks from his studio barricaded a street in Old Riga, intended to stop Soviet tanks.\n• In 1992, Feldbergs established the Pedvāle Open-Air Art Museum.\n• In 2005, he transformed the same four blocks into a sculpture titled Swell.\n• The blocks are currently housed at Pedvāle.",
+      "stem": "The student wants to specify what Feldbergs used to create his sculpture Swell. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Ojārs Feldbergs, a Latvian sculptor, established the Pedvāle Open-Air Art Museum in 1992.",
+        "In January 1991, four massive granite blocks from Feldbergs’s studio barricaded a street in Old Riga.",
+        "Feldbergs created Swell from the four granite blocks that had barricaded a street in Old Riga in 1991.",
+        "The four granite blocks from Feldbergs’s studio are currently housed at the Pedvāle Open-Air Art Museum."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The notes say that in 2005 Feldbergs “transformed the same four blocks into a sculpture titled Swell.” Choice C names those granite blocks, the ones from the 1991 barricade, as the material of Swell.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (the museum he founded)",
+          "why_wrong": "It identifies Feldbergs and the museum he established, not what Swell is made of."
+        },
+        "B": {
+          "recipe": "PART (the blocks with no link to Swell)",
+          "why_wrong": "It describes the blocks’ use in 1991 but never says they became Swell."
+        },
+        "D": {
+          "recipe": "OG (where the blocks are kept)",
+          "why_wrong": "It tells where the blocks are now, not that Feldbergs made Swell from them."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.3",
+        "1.5"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Ojars Arvids Feldbergs (born 10 October 1947, Riga), Latvian sculptor; graduated from the Department of Sculpture at the Latvian Academy of Fine Arts in 1976; founded the Pedvale Open Air Museum in 1992; in January 1991 four large granite blocks from his studio formed the political artwork Barricade, blocking a street in Old Riga to prevent entry of Soviet tanks; the blocks were used in 2005 to form the sculpture Swell and now rest at the Pedvale Open Air Art Museum",
+          "url": "https://en.wikipedia.org/wiki/Oj%C4%81rs_Arv%C4%ABds_Feldbergs"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: arts and history (sculpture, Latvia 1991). Easy SPEC: one note answers the wh-question; two OG and one PART. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Feldbergs, Pedvale, Swell (sculpture), Riga barricades: no hits.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.easy.w14b4_19",
+      "template": "EMPH",
+      "subtype": "Emphasize one attribute (age)",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Cypress of Abarkuh is a Persian cypress in Yazd Province, Iran.\n• It stands about 25 meters tall.\n• Its trunk has a circumference of approximately 11.5 meters.\n• It is estimated to be more than four thousand years old.\n• It is probably the oldest living thing in Asia.\n• It is protected as a national natural monument.",
+      "stem": "The student wants to emphasize the age of the Cypress of Abarkuh. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Estimated to be more than four thousand years old, the Cypress of Abarkuh is probably the oldest living thing in Asia.",
+        "The Cypress of Abarkuh stands about 25 meters tall, and its trunk has a circumference of approximately 11.5 meters.",
+        "The Cypress of Abarkuh, a Persian cypress, grows in Iran’s Yazd Province.",
+        "The Cypress of Abarkuh is protected as a national natural monument."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The notes say the tree “is estimated to be more than four thousand years old” and “is probably the oldest living thing in Asia.” Choice A combines the estimate with the superlative.",
+      "distractors": {
+        "B": {
+          "recipe": "OG (size, not age)",
+          "why_wrong": "It stresses how big the tree is, not how old it is."
+        },
+        "C": {
+          "recipe": "OG (species and location)",
+          "why_wrong": "It says what kind of tree it is and where it grows."
+        },
+        "D": {
+          "recipe": "OG (legal protection)",
+          "why_wrong": "It reports the tree’s protected status, which says nothing about its age."
+        }
+      },
+      "models": [
+        "1.16",
+        "1.15",
+        "1.7"
+      ],
+      "word_count": 55,
+      "sources": [
+        {
+          "what": "Cypress of Abarkuh (Sarv-e Abarkuh), Persian cypress (Cupressus sempervirens) in Abarkuh, Yazd Province, Iran; protected by the Cultural Heritage Organization of Iran as a national natural monument; height 25 m, trunk perimeter 11.5 m; estimated to be over four millennia old and likely the oldest living lifeform in Asia",
+          "url": "https://en.wikipedia.org/wiki/Cypress_of_Abarkuh"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. The page's legend that Zoroaster planted the tree is left out, since a legend about a founder would itself suggest age and blur the distractors. Subject: natural science (botany) with history. Easy EMPH: the key joins the age and the superlative; three OG options. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Abarkuh, Abarqu, Sarv, Zoroastrian Sarv, oldest living thing: no hits; the 'oldest living' hits are a Takakia moss genome item and a TSP fossil-leaves item, different premises.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.easy.w14b4_20",
+      "template": "SIM",
+      "subtype": "Similarity between two breeds (a shared coat trait); a contrast and one side only as wrong options",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Komondor and the Puli are both Hungarian dog breeds.\n• The Komondor is a large, white breed traditionally employed to guard livestock.\n• Hungary has declared the breed a national treasure.\n• Its distinctive white coat hangs in long cords.\n• The Puli is a smaller herding breed, typically black.\n• Its coat forms tight, rope-like cords that can eventually reach the ground.",
+      "stem": "The student wants to emphasize a similarity between the Komondor and the Puli. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The Komondor is a large, white guardian of livestock, whereas the Puli is a smaller herding dog that is typically black.",
+        "Both the Komondor and the Puli have coats that form cords.",
+        "The Puli is a smaller herding breed from Hungary that is typically black.",
+        "Hungary has declared the Komondor, a large breed traditionally employed to guard livestock, a national treasure."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Each breed’s coat forms cords, according to the notes: the Komondor’s “hangs in long cords,” and the Puli’s “forms tight, rope-like cords.” Choice B names this trait common to both breeds.",
+      "distractors": {
+        "A": {
+          "recipe": "REL (a contrast offered for a similarity)",
+          "why_wrong": "It sets out how the breeds differ in size, color, and work."
+        },
+        "C": {
+          "recipe": "PART (one breed only)",
+          "why_wrong": "It describes only the Puli."
+        },
+        "D": {
+          "recipe": "PART (one breed only)",
+          "why_wrong": "It describes only the Komondor and its status in Hungary."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.22"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Komondor: large, white-coloured Hungarian breed of livestock guardian dog with a long, corded coat; declared one of Hungary's national treasures",
+          "url": "https://en.wikipedia.org/wiki/Komondor"
+        },
+        {
+          "what": "Puli: small-medium breed of Hungarian herding dog known for its long, corded coat (tight curls like dreadlocks; thin, rope-like cords); usually black; with age the coat can become quite long, even reaching the ground",
+          "url": "https://en.wikipedia.org/wiki/Puli_dog"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: natural science (animals, dog breeds). Easy SIM with parallel bullets; no option states the other shared trait (both are Hungarian breeds), so only the key gives a similarity. Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): Komondor, Puli, corded coat: no hits; the dog-breed items in the bank (herding dogs in a problem-solving task, breed groups in a hospital table, guarding dogs on farms) are other premises.",
+      "band_target": null,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.easy.w14b4_21",
+      "template": "DIFF",
+      "subtype": "Difference between two categories (whose actions each kind of honorific describes)",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Keigo, the Japanese system of honorific speech, is used especially in formal settings.\n• Two of its main types are sonkeigo and kenjōgo.\n• Sonkeigo, or respectful language, is used when speaking about the actions of superiors or customers.\n• It is never used for the speaker’s own actions.\n• Kenjōgo, or humble language, is used for the speaker’s own actions or those of the speaker’s group.",
+      "stem": "The student wants to emphasize a difference between sonkeigo and kenjōgo. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Sonkeigo and kenjōgo are both main categories of keigo, the Japanese system of honorific speech.",
+        "Sonkeigo, or respectful language, is never used for the speaker’s own actions.",
+        "Sonkeigo is used for the actions of superiors or customers, whereas kenjōgo is used for the speaker’s own actions or those of the speaker’s group.",
+        "Sonkeigo and kenjōgo are two categories of Japanese honorific speech that are used in different situations."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The notes say sonkeigo is used “when speaking about the actions of superiors or customers,” while kenjōgo is used for “the speaker’s own actions or those of the speaker’s group.” Choice C joins these opposite uses with “whereas.”",
+      "distractors": {
+        "A": {
+          "recipe": "REL (a similarity offered for a difference)",
+          "why_wrong": "It tells what the two categories have in common."
+        },
+        "B": {
+          "recipe": "PART (one category only)",
+          "why_wrong": "It describes only sonkeigo, so nothing is contrasted."
+        },
+        "D": {
+          "recipe": "VAGUE (says they differ without saying how)",
+          "why_wrong": "It says the two are used in different situations but not which situations."
+        }
+      },
+      "models": [
+        "1.2",
+        "1.13"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Honorific speech in Japanese: keigo; three main categories teineigo, sonkeigo and kenjogo; respectful language (sonkeigo) used when talking about superiors and customers, not used to talk about oneself; humble language (kenjogo) used when referring to one's own actions or the actions of a group member",
+          "url": "https://en.wikipedia.org/wiki/Honorific_speech_in_Japanese"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page(s) in sources and reworded; notes, options and explanation checked by script for 6-word runs against the page and against every live, pending and official item. Subject: social science (linguistics). Easy DIFF with a clean parallel pair and the usual mix (REL, PART, VAGUE). Idea check (Python scan of satbank/rw, material/rw/cb_api and transcripts, every wave file incl. w4 and w6 to w15, claims.txt, round1/round2; every hit read): keigo, sonkeigo, kenjogo, teineigo, honorific speech: no hits (the only 'Keigo' hit is a researcher's given name; the 'honorific' hits are street names and Ottoman titles).",
+      "band_target": null,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "note": "No-fact-checking skill: no invented finding is attributed to a real person or organisation; real subjects only, no invented names. Key checked word by word against the notes; no wrong option is a second true answer to the goal."
+      }
+    }
+  ]
+}

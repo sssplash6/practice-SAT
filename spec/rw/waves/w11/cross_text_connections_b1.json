@@ -1,0 +1,1094 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w11b1",
+  "domain": "Craft and Structure",
+  "done": true,
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      },
+      {
+        "code": "S2_hidden_assumption",
+        "name": "Agree: shared methodological assumption under a dispute"
+      },
+      {
+        "code": "S3_difference",
+        "name": "Difference: how the two authors view an object, compared on one axis"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w11b1_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIt is often assumed that thinking hard about right and wrong makes a person more likely to do right. Professional ethicists offer a natural test of that assumption, since they spend their working lives analyzing moral questions. <u>Having reflected on morality far more than most people, ethicists should hold themselves to more demanding moral standards than other people do and should also behave better.</u>\n\nText 2\n\nEric Schwitzgebel and Joshua Rust surveyed nearly 600 professors, comparing ethicists with philosophers in other specialties and with professors outside philosophy. Participants reported their views and their own conduct on matters such as voting, donating blood, giving to charity, and replying to students’ emails, and some reports were checked against direct records. Ethicists held somewhat stricter views on certain issues, such as eating meat and giving to charity. Yet on no issue did they act significantly better than either comparison group.",
+      "stem": "Based on the texts, how would Schwitzgebel and Rust (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that ethicists live up to their own moral standards more consistently than other professors do but denying that those standards are stricter than other people’s",
+        "By granting that ethicists may endorse somewhat more demanding views on some moral questions but disputing that those views lead them to behave better",
+        "By accepting that reflecting on morality improves the conduct of ethicists but arguing that the improvement appears only in matters such as voting and blood donation",
+        "By conceding that ethicists behave no better than other professors do but maintaining that their stricter standards make them more reliable judges of how others behave"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim has two parts: ethicists should hold more demanding standards, and they should behave better than others. Schwitzgebel and Rust found that ethicists “held somewhat stricter views on certain issues,” which grants the first part, but “on no issue did they act significantly better than either comparison group,” which rejects the second. Choice B states both halves.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (halves reversed)",
+          "why_wrong": "Text 2 reports that ethicists “held somewhat stricter views on certain issues,” so it would not deny that their standards are stricter, and it never says they live up to their standards more consistently."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Voting and blood donation are among the issues surveyed, but Text 2 says that on no issue did ethicists act significantly better, so it reports no improvement on those matters."
+        },
+        "D": {
+          "recipe": "D7 half right (add-on rebuttal)",
+          "why_wrong": "The concession fits Text 2, but Text 2 says nothing about ethicists judging other people’s conduct."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9"
+      ],
+      "word_count": 145,
+      "sources": [
+        {
+          "what": "Schwitzgebel and Rust 2014, Philosophical Psychology 27: 293-327 (author's abstract page): 198 ethicists, 208 other philosophers, 167 other professors; eight issues incl. voting, blood donation, charity, student emails; some direct behavioral measures; ethicists expressed somewhat more stringent attitudes on some issues such as vegetarianism and charitable donation; on no issue did ethicists show significantly better behavior",
+          "url": "https://faculty.ucr.edu/~eschwitz/SchwitzAbs/EthSelfRep.htm"
+        }
+      ],
+      "notes": "Area: philosophy (moral psychology, experimental philosophy). Text 1’s view is unattributed. 198 + 208 + 167 = 573, given as nearly 600. The mixed attitude-behavior consistency result (strongest for voting, weakest for charity) is left out; it does not bear on whether ethicists behave better. Concession plus rebuttal needs both of Text 2’s results. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): schwitzgebel, ethicist, ethics professor, moral behavior; no item on this subject.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "underlined claim’s second half “meet those standards more reliably” (readable as attitude-behavior consistency, a result the abstract calls mixed and Text 2 omits) changed to “behave better,” which Text 2’s “on no issue did they act significantly better” answers directly",
+          "Text 2 plainer: “held somewhat stricter views on certain issues, such as eating meat and giving to charity”; explanation and A why_wrong requoted",
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Schwitzgebel, Rust, ethicist, moral behavior; none"
+        ],
+        "status": "fixed",
+        "band": "band 6: the key needs both of Text 2’s results mapped onto the claim’s two halves; D carries the right concession and fails on an add-on, A reverses the halves, C twists the issue list."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w11b1_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nA large share of voters remain undecided until late in an election campaign, just when televised debates are usually held. Political commentators therefore treat debates as possible turning points, spending days judging each candidate’s performance. On this view, <u>the opportunity to watch rival candidates respond to one another directly gives debates special influence over how voters ultimately decide</u>.\n\nText 2\n\nCaroline Le Pennec and Vincent Pons analyzed surveys from 62 elections held in ten countries since 1952, in which people reported how they intended to vote before an election and how they actually voted afterward. Between 17 and 29 percent of voters settled on a candidate during a campaign’s final two months, and these late decisions produced large shifts in vote shares. Their analysis of 56 televised debates, however, detected no effect on how voters’ choices formed.",
+      "stem": "Based on the texts, how would Le Pennec and Pons (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that debates give voters a direct view of the candidates but arguing that few voters change their minds once a campaign is under way",
+        "By accepting that debates help undecided voters choose but noting that their influence is limited to elections in which the leading candidates are closely matched",
+        "By conceding that most of a campaign does little to alter voters’ choices but insisting that debates are an exception because voters see the candidates directly",
+        "By granting that a substantial share of voters decide during a campaign’s last stretch but doubting that debates are what shape those decisions"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim credits debates with “special influence over how voters ultimately decide,” a power that rests on the many late deciders mentioned in Text 1. Le Pennec and Pons confirm the late decisions: “Between 17 and 29 percent of voters settled on a candidate during a campaign’s final two months.” But their analysis “detected no effect on how voters’ choices formed.” So they would grant the late decisions while doubting that debates drive them, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (wrong rebuttal)",
+          "why_wrong": "Text 2 says late decisions “produced large shifts in vote shares,” so it does not claim that few voters change their minds during a campaign."
+        },
+        "B": {
+          "recipe": "D2 wrong side, D1 add-on",
+          "why_wrong": "Text 2 found no effect of debates on vote choice and says nothing about closely matched candidates."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 reports that late decisions produced large shifts in vote shares, and it detected no special effect of debates."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.13"
+      ],
+      "word_count": 135,
+      "sources": [
+        {
+          "what": "Le Pennec and Pons, How Do Campaigns Shape Vote Choice? Multi-Country Evidence from 62 Elections and 56 TV Debates (NBER w26572; QJE 2023): two-round surveys from 62 elections in ten countries since 1952; 17% to 29% of voters make up their mind in the final two months; changes generate sizeable swings in vote shares; no effect of TV debates on vote choice formation",
+          "url": "https://www.nber.org/papers/w26572"
+        }
+      ],
+      "notes": "Area: political science. Text 1 is an unattributed commentators’ view. The source adds that information from media, activists and other citizens is likely more influential; left out for length, and it does not weigh against Text 2’s position. The event-study design is described only as an analysis of 56 debates. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Le Pennec, Pons, televised/TV debate, presidential debate (official transitions 1960 poll item is a different premise); no item on this subject.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Le Pennec, Pons, televised debates, undecided or late voters; only the official 1960 debate-poll Transitions item, a different premise"
+        ],
+        "status": "pass",
+        "band": "band 6: the key needs Text 2’s late-decider figure and the null debate effect; A, B and C each start from a true point (debates show candidates, late decisions) and fail on the second link."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w11b1_03",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nWhy did industrialization begin in Britain in the late eighteenth century? According to economic historian Robert Allen’s influential explanation, British labor was unusually expensive relative to capital and fuel. Those costs gave inventors and manufacturers a strong incentive to develop and adopt labor-saving machines, such as the spinning machines that would transform British textile production.\n\nText 2\n\nJane Humphries and Benjamin Schneider compiled evidence on the output and earnings of hand spinners between the sixteenth and early nineteenth centuries. These workers, mostly women and children, are often overlooked, although the textile industry depended on them and spinning was one of the sectors that led industrialization. The evidence portrays spinning as a widespread, poorly paid, and unproductive occupation whose pay showed no substantial increase before the spinning jenny and the water frame were introduced.",
+      "stem": "Based on the texts, how would Humphries and Schneider (Text 2) most likely describe the account presented in Text 1?",
+      "options": [
+        "It may seem persuasive, but it is undercut by evidence from one of the very industries it is meant to explain.",
+        "It is largely sound, but it should be broadened to include the women and children who did much of the spinning.",
+        "It holds for the decades before the spinning jenny appeared but not for the period after the water frame was introduced.",
+        "It cannot yet be tested, because too few records survive of what hand spinners earned before the 1800s."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that costly British labor gave inventors and manufacturers an incentive to adopt labor-saving machines such as spinning machines. Text 2 reports that spinning, one of “the sectors that led industrialization,” was “poorly paid” and that its pay “showed no substantial increase before the spinning jenny and the water frame were introduced.” The account therefore fails in a central case it is supposed to explain, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 does note that spinners were often overlooked, but its evidence shows spinners’ labor was cheap, which contradicts the account rather than extending it."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says spinners’ pay showed no substantial increase before the jenny and water frame, so the account does not hold for the earlier decades either."
+        },
+        "D": {
+          "recipe": "D5 contradicted by method",
+          "why_wrong": "Humphries and Schneider compiled evidence on spinners’ earnings from the sixteenth century on, so they could and did test the account."
+        }
+      },
+      "models": [
+        "3.5",
+        "3.3"
+      ],
+      "word_count": 131,
+      "sources": [
+        {
+          "what": "Humphries and Schneider 2019, Spinning the industrial revolution, Economic History Review 72(1): 126-155 (RePEc abstract): Allen's high wage economy view, high cost of labour relative to capital and fuel incentivized innovation; new evidence on hand spinning, female and child spinners, late 16th to early 19th century; widespread, low-productivity, low-wage employment; wages did not rise substantially before the jenny and water frame",
+          "url": "https://ideas.repec.org/a/bla/ehsrev/v72y2019i1p126-155.html"
+        }
+      ],
+      "notes": "Area: economic history. Allen replied in the same journal (2020); the item reports only Humphries and Schneider’s position, and the passage says no more than their abstract. Shell follows 3.5 (It-statements with a describe stem). Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Humphries, Schneider, Allen high wage, spinning jenny, hand spinners, cotton spinning (WIC Juhasz blockade item differs); no item on this subject.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "register eased in Text 1 (“labor-saving machines”, Allen named as economic historian) and Text 2 (“are often overlooked”, “one of the sectors”, “poorly paid, and unproductive”); a 6-word run shared with live Boundaries w10b6_19 (“from the late 1500s to the early 1900s”) avoided; explanation requoted",
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Humphries, Schneider, Allen high wage, spinning jenny, water frame, hand spinners; none"
+        ],
+        "status": "fixed",
+        "band": "band 6: the key is abstract (undercut by one of the industries it explains) and needs the link from low, flat spinners’ pay to the labor-cost incentive; B and C each start from a true detail."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w11b1_04",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nMuseum models and illustrations usually show large theropod dinosaurs such as Tyrannosaurus rex with the rows of teeth along their jaws exposed even with the mouth closed. Two considerations support that image. These predators’ teeth were enormous, seemingly too large to be hidden, and theropods are related to crocodylians, reptiles whose teeth remain visible when their jaws are shut.\n\nText 2\n\nThomas Cullen and colleagues compared skull length with tooth size across many theropods and living monitor lizards, whose sizable teeth are covered by gums and scaly lips. The comparison indicated that such tissues could have fully covered even very large theropod teeth. The team also examined the microscopic structure of tooth enamel in crocodylians and theropods, including T. rex, and concluded that the theropods’ teeth were most likely covered whenever their mouths were closed.",
+      "stem": "Based on the texts, how would Cullen and colleagues (Text 2) most likely respond to the depiction of theropods described in Text 1?",
+      "options": [
+        "By arguing that theropod teeth were smaller in proportion to their skulls than museum models suggest, which is why lips could cover them",
+        "By suggesting that the depiction suits T. rex, whose teeth were the largest, but not smaller theropods whose teeth fit more easily inside the mouth",
+        "By indicating that the reasons offered for the depiction fail, since even teeth this large could have been concealed by lips and gums",
+        "By pointing out that monitor lizards are more closely related to theropods than crocodylians are, so lizards make a better model for how theropods looked"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 gives two reasons for showing exposed teeth: the teeth were enormous, and theropods are related to crocodylians. Text 2 finds that lips and gums “could have fully covered even very large theropod teeth” and that enamel evidence suggests the teeth “were most likely covered whenever their mouths were closed.” So the team would say neither reason justifies the usual depiction, as C states.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Cullen’s team compared skull length with tooth size, but Text 2 says tissues could cover “even very large” teeth; it does not say the teeth were smaller than shown."
+        },
+        "B": {
+          "recipe": "D8 wrong scope",
+          "why_wrong": "T. rex is one of the theropods the team examined, and their conclusion that the teeth were covered includes it."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 uses monitor lizards for comparison of skull and tooth proportions; it makes no claim about how closely lizards are related to theropods."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 133,
+      "sources": [
+        {
+          "what": "Cullen, Larson, Witton, Scott, Maho, Brink, Evans, Reisz 2023, Science 379: 1348-1352 (PubMed abstract): large theropods often reconstructed with marginal dentition exposed because of enormous tooth size and association with crocodylians; regressions of skull length and tooth size for theropods and extant varanid lizards show complete coverage by extraoral tissues (gingiva and labial scales) plausible; dental histology of crocodylians and theropods incl. T. rex indicates complete coverage when the mouth was closed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36996202/"
+        }
+      ],
+      "notes": "Area: paleontology. The passage avoids calling crocodylians theropods’ closest relatives (birds are). Wrong options each keep a real detail (skull-tooth comparison, T. rex, monitor lizards) and fail on the claim built from it. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Cullen, theropod lips, Tyrannosaurus teeth, monitor lizard; no item on this subject.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Cullen, theropod, Tyrannosaurus, lips, gingiva, extraoral, enamel, monitor lizard; only unrelated T. rex items (bite force, forelimbs, size) and enamel isotope items"
+        ],
+        "status": "pass",
+        "band": "band 6: the key generalises over both of Text 1’s reasons; A, B and D each reuse a real detail (skull-tooth comparison, T. rex, monitor lizards) and fail on the claim built from it."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w11b1_05",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nStein 2051 B, a white dwarf relatively near the Sun, has a stellar companion, and astronomers ordinarily determine such a star’s mass by measuring the orbit the two partners trace. Photographic observations dating to 1908 appeared to reveal orbital motion and implied a mass so low that the white dwarf would require an unusual iron core. <u>Subsequent measurements detected no such motion, suggesting an orbital period exceeding a thousand years and leaving the star’s mass uncertain.</u>\n\nText 2\n\nWhen a massive object passes in front of a more distant star, its gravity slightly displaces that star’s apparent position, as general relativity predicts. Using the Hubble Space Telescope, Kailash Sahu and colleagues measured such a displacement on eight occasions between 2013 and 2015 as Stein 2051 B passed near a background star. From the deflection they calculated a mass roughly two-thirds that of the Sun, consistent with conventional theories of white dwarf evolution.",
+      "stem": "Based on the texts, how would Sahu and colleagues (Text 2) most likely respond to the underlined portion of Text 1?",
+      "options": [
+        "They would argue that the photographs taken from 1908 onward recorded the pair’s orbit accurately once their measurements were corrected.",
+        "They would recommend that astronomers continue tracking the pair until enough of the orbit has been observed to settle the question.",
+        "They would contend that the white dwarf’s low mass shows that it does in fact have the unusual core that Text 1 describes.",
+        "They would point out that the star’s mass can be found from its effect on light from another star, without relying on its orbit."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined sentence says that because the orbit is too long to measure, the white dwarf’s mass remains uncertain. Sahu’s team found the mass another way: by measuring how the white dwarf’s gravity shifted the apparent position of a background star. So they would answer the problem by noting that the mass can be determined from that deflection rather than from the orbit, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 1 says later measurements found no orbital motion, and Sahu’s team did not use the old photographs at all; they measured the deflection of a background star."
+        },
+        "B": {
+          "recipe": "D9 wrong remedy",
+          "why_wrong": "With an orbit of more than a thousand years, tracking it is the obstacle; Text 2 offers a method that avoids the orbit."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Sahu’s team found a mass of about two-thirds the Sun’s, consistent with standard theory, not the low mass that would require an iron core."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7"
+      ],
+      "word_count": 150,
+      "sources": [
+        {
+          "what": "Sahu et al. 2017, Science 356: 1046-1050 (PubMed abstract): astrometric microlensing by the white dwarf Stein 2051 B measured with HST; deflection at multiple epochs gives 0.675 +/- 0.051 solar masses; sixth-nearest white dwarf; confirms degenerate-matter physics and supports white dwarf evolutionary theory",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28592430/"
+        },
+        {
+          "what": "Sahu et al. 2017 preprint (arXiv 1706.02037), full text: Stein 2051 is a visual binary; mass of B a matter of debate; photographic observations back to 1908 claimed orbital motion, giving 0.50 solar masses, which would require an iron core in conflict with normal evolution; later measurements did not confirm the motion, implying a period over about 1000 yr; HST imaging at eight epochs, October 2013 to October 2015",
+          "url": "https://arxiv.org/abs/1706.02037"
+        }
+      ],
+      "notes": "Area: astronomy. 0.675 solar masses given as about two-thirds. Text 1’s problem and Text 2’s method both come from the paper; Text 2 never mentions Text 1. Text 1’s “usually weigh such a star by tracking how it and its partner orbit” restates the paper’s framing of the earlier orbital estimate. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Sahu, Stein 2051, microlensing, white dwarf mass (other white dwarf items are on van Maanen 2 and planetary debris); no item on this subject.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Sahu, Stein 2051, microlensing, white dwarf mass, deflection of starlight; other white dwarf items (van Maanen, Chandrasekhar, WD 1856 b) differ"
+        ],
+        "status": "pass",
+        "band": "band 6: the student must see that the deflection method sidesteps the orbit problem stated in the underlined sentence; B is a tempting wrong remedy, C reverses the mass result."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.hard.w11b1_06",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nFor roughly five centuries the Hittite Empire, centered in Anatolia, ranked among the great powers of the ancient world, but around 1200 BCE it collapsed, and no later Hittite rulers are recorded. Its fall has traditionally been attributed to political turmoil: the empire confronted rival claimants to the throne, rebellious subject states, and raiders, and an Egyptian inscription lists the Hittites among the peoples overwhelmed by invaders known as the Sea Peoples.\n\nText 2\n\nSturt Manning and colleagues analyzed growth rings and chemical signatures in junipers that grew in central Anatolia during that period. The trees record an exceptionally severe dry spell from about 1198 to 1196 BCE. Noting that the empire had survived many earlier crises, the researchers propose that consecutive years of drought, by exhausting the grain that sustained the Hittite heartland, could have pushed an already strained state beyond its capacity to recover.",
+      "stem": "Based on the texts, how would Manning and colleagues (Text 2) most likely respond to the explanation of the Hittite Empire’s fall in Text 1?",
+      "options": [
+        "By suggesting that the explanation may be incomplete, since a run of extreme dry years could have compounded the strains it describes",
+        "By arguing that the conflicts described in Text 1 arose only after drought had already weakened the empire, so they were effects rather than causes",
+        "By agreeing that raiders brought down the empire but noting that the raids themselves were most likely provoked by the shortage of grain",
+        "By questioning whether the Egyptian inscription can be dated precisely enough to show that the empire fell during the years of drought"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 attributes the empire’s collapse to political turmoil: rival claimants, rebellious subject states, raiders and invaders. Text 2 does not reject those pressures; it calls the empire “an already strained state” and proposes that a severe drought from about 1198 to 1196 BCE “could have pushed” it beyond recovery. So the researchers would treat drought as a further cause that worked alongside the ones Text 1 names, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "D3 twisted sequence",
+          "why_wrong": "Text 2 notes that the empire “had survived many earlier crises” and calls it “already strained,” so the conflicts were under way before the drought, not caused by it."
+        },
+        "C": {
+          "recipe": "D7 half right (unsupported link)",
+          "why_wrong": "Text 2 links drought to the grain that sustained the heartland, but it never says the drought provoked raids or that raiders alone ended the empire."
+        },
+        "D": {
+          "recipe": "D8 wrong target",
+          "why_wrong": "Text 2 dates the drought from tree rings and raises no doubt about the Egyptian inscription."
+        }
+      },
+      "models": [
+        "3.8",
+        "1.15"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Manning, Kocik, Lorentzen, Sparks 2023, Nature 614: 719-724 (PubMed abstract): juniper ring-width and stable isotope records from central Anatolia; unusually severe continuous dry period from around 1198 to 1196 (+/-3) BC; Hittites a great power across five centuries; long resilient despite sociopolitical, economic and environmental challenges",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36755095/"
+        },
+        {
+          "what": "Manning et al. 2023 full text (PMC9946833): no further Hittite rulers recorded; Ramesses III inscription lists the Hittites among those swept away by the Sea Peoples; Hattusa long considered a victim of attack; earlier crises incl. Kaska invaders, tensions among constituent states, rivals and usurpers to the Great King; heartland forced to survive on local resources through consecutive drought years; drought would further stress political fault lines; climate does not by itself cause collapse",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9946833/"
+        }
+      ],
+      "notes": "Area: history and archaeology (Bronze Age Anatolia, paleoclimate). The source stresses that climate by itself does not cause collapse; Text 2 keeps that by calling the state already strained, and the key keeps drought as an added cause. Juniper isotopes rendered as chemical signatures. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Hittite, Hattusa (FSS archive item differs), Gordion, Sea Peoples, Bronze Age collapse, juniper; no item on this subject.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "register eased slightly (“collapsed”, “no later Hittite rulers”, “many earlier crises”); B why_wrong requoted",
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Hittite, Hattusa, Sea Peoples, Bronze Age collapse, juniper, drought with collapse, empire or decline; the nearest is pending Inferences w10b2_09 (Otrar oasis canals abandoned in droughts rather than after the Mongol invasion), a different place, era and conclusion (replacement, not an added cause)"
+        ],
+        "status": "fixed",
+        "band": "band 6: the key needs “already strained” plus “could have pushed” to read drought as an added cause; B (effects not causes) and C (raids provoked by drought) are close causal twists."
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_hidden_assumption.hard.w11b1_07",
+      "template": "S2_hidden_assumption",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nEconomic historian Robert Fogel set out to test the common belief that railroads were essential to American economic growth in the 1800s. In his 1964 book, he compared the economy as it actually developed with a hypothetical economy in which the railroads’ freight traveled by other means, concluding that railroads were not truly necessary: their contribution to the growth of national output was less than 3 percent.\n\nText 2\n\nDave Donaldson and Richard Hornbeck measured how the expanding rail network improved each county’s access to markets between 1870 and 1890, finding that farmland rose in value where access improved. Using that relationship, they estimated that eliminating every railroad in 1890 would have reduced the total value of American farmland by 60 percent, and that feasible extensions of the canal system or improved country roads could have offset relatively little of that loss.",
+      "stem": "Based on the texts, Fogel (Text 1) and Donaldson and Hornbeck (Text 2) would most likely agree with which statement?",
+      "options": [
+        "Canals, rivers, and wagons could have carried most of the railroads’ freight.",
+        "Changes in the value of farmland are the most reliable indicator of how much railroads contributed to the economy.",
+        "The importance of railroads to the economy can be judged by estimating how the economy would have fared without any railroads.",
+        "Railroads contributed more to the growth of the US economy before 1870 than they did in the decades that followed."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Both texts reason from an economy without railroads. Fogel “compared the economy as it actually developed with a hypothetical economy in which the railroads’ freight traveled by other means,” and Donaldson and Hornbeck estimated what “eliminating every railroad in 1890” would have done to farmland values. Though they reach different verdicts, each judges the railroads’ importance by that kind of comparison, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Fogel’s conclusion suggests other means of transport could largely substitute, but Donaldson and Hornbeck find that canals and roads “could have offset relatively little” of the loss, so they would reject it."
+        },
+        "B": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Donaldson and Hornbeck measure railroads’ effect through farmland values, but Fogel measured the contribution to national output, and neither text calls farmland the most reliable indicator."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text compares the railroads’ contribution before and after 1870; Text 2’s figures run from 1870 to 1890."
+        }
+      },
+      "models": [
+        "3.1"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Nobel Prize in Economic Sciences 1993 press release: Fogel's 1964 book on the role of the railways; counterfactual comparison of actual events with a hypothetical alternative; railways not absolutely necessary; effect on the growth of GNP less than three per cent; Fogel and North described as economic historians",
+          "url": "https://www.nobelprize.org/prizes/economic-sciences/1993/press-release/"
+        },
+        {
+          "what": "Donaldson and Hornbeck 2016, Railroads and American Economic Growth: A Market Access Approach, QJE 131(2): 799-858 (RePEc abstract): county market access via railroads and waterways; land values increased with market access as the network expanded 1870-1890; removing all railroads in 1890 decreases total value of US agricultural land by 60%; limited potential for mitigation through feasible canal extensions or improved country roads",
+          "url": "https://ideas.repec.org/a/oup/qjecon/v131y2016i2p799-858..html"
+        }
+      ],
+      "notes": "Area: economic history. Hidden assumption as in 3.1: under a disagreement about how much railroads mattered, both texts use a counterfactual economy without railroads. Text 2 is not presented as refuting Fogel (its GNP figure is not given); it differs on substitutes and on the measure. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Fogel, Donaldson, Hornbeck, railroads and GNP (Burgess and Donaldson India item differs); no item on this subject.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "register eased in Text 1 (“the common belief that railroads were essential to American economic growth in the 1800s”, “not truly necessary”)",
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Fogel, Donaldson, Hornbeck, railroads and growth, counterfactual; Burgess and Donaldson India famine WIC item and Hornbeck and Naidu flood WIC item differ"
+        ],
+        "status": "fixed",
+        "band": "band 6: the shared premise is a method hidden under opposed verdicts; A and B each hold for one text only, which needs both texts read closely."
+      }
+    },
+    {
+      "id": "cross_text_connections.S3_difference.hard.w11b1_08",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nBecause no sound recordings exist from before the late nineteenth century, musicians who want to know how earlier music sounded must reconstruct it from other evidence: treatises on technique, surviving instruments, and the scores themselves. Ensembles that play on period instruments and follow those sources closely are not simply offering one more interpretation of Bach or Handel. They bring listeners closer to the sound that the composers themselves expected to hear.\n\nText 2\n\nRichard Taruskin came to doubt that performances billed as historically authentic re-create any actual past practice. Performers who claim to follow the historical evidence, he argued, select from it in an opportunistic way, and the results embody a set of modern, even modernist, values. In his account, the movement reveals more about late-twentieth-century taste than about the musical habits of the past.",
+      "stem": "Which choice best describes a difference in how the author of Text 1 and Taruskin (Text 2) view performances on period instruments?",
+      "options": [
+        "The author of Text 1 thinks period ensembles should follow the historical sources more closely than they now do, whereas Taruskin thinks those ensembles follow the sources too rigidly.",
+        "The author of Text 1 regards such performances as approaching the sound of the music’s own era, whereas Taruskin sees them as reflecting the tastes of the era that produces them.",
+        "The author of Text 1 thinks the surviving written sources on earlier performance are too scarce to rely on, whereas Taruskin thinks those sources are dependable when they are read with care.",
+        "The author of Text 1 believes that performers should rely mainly on the surviving scores, whereas Taruskin believes that treatises and old instruments reveal more about a work than its score does."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The author of Text 1 says that ensembles using period instruments “bring listeners closer to the sound that the composers themselves expected to hear.” Taruskin argues instead that such performances “embody a set of modern, even modernist, values” and reveal more “about late-twentieth-century taste than about the musical habits of the past.” The two disagree about whose time the performances reflect, as B states.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (both halves misread)",
+          "why_wrong": "Text 1 says period ensembles already “follow those sources closely,” and Taruskin faults them for selecting from the evidence “in an opportunistic way,” not for following it too rigidly."
+        },
+        "C": {
+          "recipe": "D3 twisted, D2 swapped",
+          "why_wrong": "Text 1 relies on the written sources, and Taruskin faults performers for selecting from the evidence opportunistically; neither claims what C assigns."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 lists scores alongside treatises and instruments without ranking them, and Taruskin does not compare kinds of evidence."
+        }
+      },
+      "models": [
+        "3.10",
+        "1.9"
+      ],
+      "word_count": 133,
+      "sources": [
+        {
+          "what": "Wikipedia, Historically informed performance (raw page fetched 2026-11-09): no sound recordings before the late 19th century, so HIP derives from musicological analysis of texts; aims to be faithful to the style of the era; period instruments; Richard Taruskin's thesis that HIP is a 20th-century practice influenced by modernism; quotation from Text and Act (1995) that 'historically authentic' performances embodied modern(ist) values, validated by an eclectic, opportunistic reading of historical evidence, and say more about the values of the late twentieth century than any earlier era",
+          "url": "https://en.wikipedia.org/wiki/Historically_informed_performance"
+        },
+        {
+          "what": "Taruskin’s own words as quoted with page reference on the same page: “Last Thoughts First,” Text and Act (Oxford University Press, 1995), p. 5: “historically authentic” performances represented neither any determinable historical prototype nor any coherent revival of practices; they embodied a wish list of modern(ist) values validated by an eclectic, opportunistic reading of historical evidence; historical performers pick and choose from history’s wares in a manner that says more about the values of the late twentieth century than about those of any earlier era (no fuller page could be fetched: Guardian, NYT, OUP and archive.org lending copy blocked)",
+          "url": "https://en.wikipedia.org/w/index.php?title=Historically_informed_performance&action=raw"
+        }
+      ],
+      "notes": "Area: music (musicology, performance practice). Text 1 is an unattributed author’s thesis stating the movement’s stated aim; Text 2 reports Taruskin’s published view in paraphrase, with no quotation. Two-sided whereas options as in 3.10; each wrong option invents or swaps a view on another axis. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): historically informed, period instrument, Taruskin, authentic performance; no item on this subject.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "Text 2 “reveals far more about” softened to “reveals more about” (Taruskin: “says more about the values of the late twentieth century”); explanation requoted",
+          "stronger source sought: the Guardian, NYT, OUP and the archive.org copy of Text and Act were blocked or lending-only; Taruskin’s own words (Text and Act, 1995, p. 5) as quoted with page reference are now recorded as a second source; Text 2 states his position fairly (opportunistic selection, modern(ist) values, more about late-twentieth-century values)",
+          "option A (both halves invented, killed at a glance) replaced by a misreading of both texts on how closely ensembles follow the sources, so it needs both texts to rule out",
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Taruskin, historically informed, period instrument, authentic performance, early music; w8 CTC concert-pitch item and Early Music journal CID items differ"
+        ],
+        "status": "fixed",
+        "band": "band 6 after the A rewrite: every wrong option now names a view on the evidence or the instruments that a student must check against both texts; the key paraphrases (the music’s own era vs the era that produces the performances)."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w11b1_09",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nIn 1869, the first territorial legislature of Wyoming enacted a law allowing women both to vote and to serve in public office. The territory retained the law even when it jeopardized Wyoming’s application for statehood, and in 1890 Wyoming entered the Union with women’s suffrage intact. <u>Wyoming thus became the first place in the United States where women possessed a legal right to vote.</u>\n\nText 2\n\nNew Jersey’s 1776 constitution extended the vote to any adult who had lived in New Jersey for at least a year and possessed property worth fifty pounds. Because a married woman’s property legally belonged to her husband, the provision applied primarily to unmarried women and widows. Historians Judith Apter Klinghoffer and Lois Elkis argue that legislators intended this outcome. Women participated in elections until 1807, when legislation restricted voting to adult white male taxpayers.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By pointing out that certain women in another state could legally vote nearly a century earlier",
+        "By arguing that Wyoming’s law, like New Jersey’s constitution, extended the vote only to women who owned property",
+        "By noting that New Jersey permitted married women to vote several decades before Wyoming did",
+        "By suggesting that Wyoming’s legislators modeled their law on the constitution of New Jersey"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 claims that Wyoming was “the first place in the United States where women possessed a legal right to vote,” starting in 1869. Text 2 describes New Jersey’s constitution of 1776, under which unmarried women and widows who met the property requirement could vote until 1807. So the author of Text 2 would point to an earlier case, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "D3 detail transferred",
+          "why_wrong": "The property requirement belongs to New Jersey’s constitution; Text 2 says nothing about who could vote under Wyoming’s law."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the New Jersey provision applied primarily to unmarried women and widows, because a married woman’s property belonged to her husband."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text says that Wyoming’s legislators knew of or drew on New Jersey’s constitution."
+        }
+      },
+      "models": [
+        "1.4",
+        "2.4"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Wikipedia, Women's suffrage in Wyoming (raw page fetched 2026-11-09): in 1869 Wyoming's first territorial legislature voted to give women the right to vote and hold office; the territory retained the law even when it could have jeopardized statehood; in 1890 Wyoming became the first U.S. state allowing women to vote; other jurisdictions had earlier given limited suffrage to women meeting property qualifications",
+          "url": "https://en.wikipedia.org/wiki/Women%27s_suffrage_in_Wyoming"
+        },
+        {
+          "what": "JSTOR Daily (Matthew Wills, 2020) on Klinghoffer and Elkis 1992, Journal of the Early Republic: the 1776 constitution defined voters as adult inhabitants resident a year and worth fifty pounds, which for women meant essentially the unmarried; Klinghoffer and Elkis argue legislators knew exactly what they were doing; 1807 restriction to adult white male taxpaying citizens; archival research confirms women voted",
+          "url": "https://daily.jstor.org/new-jersey-let-some-women-vote-from-1776-to-1807/"
+        },
+        {
+          "what": "Wikipedia, Women's suffrage in New Jersey: widows and unmarried women with property could vote; married women could not",
+          "url": "https://en.wikipedia.org/wiki/Women%27s_suffrage_in_New_Jersey"
+        }
+      ],
+      "notes": "Area: history and politics. Text 1’s underlined claim is the author’s own (false) inference, as in model 1.4; the Wyoming page itself notes earlier limited suffrage. 1776 to 1869 is 93 years, given as nearly a century. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): New Jersey 1776/1807, Klinghoffer, Wyoming suffrage, women vote; no item on this subject.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: New Jersey 1776 and 1807, Klinghoffer, Elkis, Wyoming suffrage; pending RS w7b1_13 orders Wyoming (1869) and Utah (1870) suffrage, a different subject (here Wyoming is only the foil for New Jersey’s earlier franchise)"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w11b1_10",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nVertebrates detect sugars using a taste receptor made of two protein subunits, and one of them, T1R2, is absent in birds generally. In 2014, Maude Baldwin and colleagues explained how hummingbirds, which depend on nectar, made up for that absence: a receptor that ancestrally sensed savory umami flavors had been modified to respond to sugars. <u>Sensitivity to sugar, it appeared, was something only specialized nectar feeders among birds had acquired.</u>\n\nText 2\n\nIn 2021, a team including Baldwin examined the umami receptor in songbirds, a group that makes up nearly half of all living bird species. The researchers identified a single modification, early in songbird evolution, that made the receptor responsive to sugars, and they detected sugar responses in songbird species with remarkably varied diets. Hummingbirds, which are not songbirds, had evolved a comparable solution independently.",
+      "stem": "Based on the texts, how would the researchers in Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By noting that hummingbirds respond to a considerably wider range of sugars than songbirds do",
+        "By arguing that many songbirds kept the T1R2 subunit that most other birds lost",
+        "By suggesting that songbirds began feeding on nectar long before hummingbirds did",
+        "By observing that sugar sensing arose in an enormous group of birds with varied diets"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim limits sensitivity to sugar to “specialized nectar feeders” such as hummingbirds. Text 2 reports that a change early in songbird evolution made the umami receptor sensitive to sugars and that songbirds “with remarkably varied diets” respond to sugar. Since songbirds make up nearly half of all bird species, the researchers would point to them as a counterexample, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Text 2 compares the two groups only in saying they evolved a comparable solution independently; it says nothing about which sugars each detects."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says songbirds’ sugar sensing came from a change to the umami receptor, not from keeping T1R2."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the songbird change happened early in their evolution and that songbirds have remarkably varied diets; it does not say they began eating nectar."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.4"
+      ],
+      "word_count": 134,
+      "sources": [
+        {
+          "what": "Baldwin et al. 2014, Science 345: 929-933 (PubMed abstract): widespread absence in birds of T1R2, an essential subunit of the only known vertebrate sweet receptor; ancestral umami receptor (T1R1-T1R3) repurposed in hummingbirds as a carbohydrate receptor",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25146290/"
+        },
+        {
+          "what": "Toda et al. 2021, Science 373: 226-231 (PubMed abstract; Baldwin senior author): single early sensory shift of the umami receptor conferred sweet sensing in songbirds, a radiation containing nearly half of all living birds; sugar responses across species with diverse diets; sensory convergence between songbirds and nectar-specialist hummingbirds",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34244416/"
+        }
+      ],
+      "notes": "Area: biology (sensory evolution). The underlined claim is an unattributed inference (hedged with “it seemed”), not a claim by Baldwin’s 2014 team. “Independently” renders the abstract’s convergence. Hummingbirds are not passerines. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Toda, Baldwin, umami, T1R2, sweet taste, songbird sugar (an early-run TSP claim on Baldwin 2014 has no item in the bank); no item on this subject.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Baldwin, Toda, umami, T1R2, sweet taste, songbird sugar; WIC de Araujo mice and Transitions cat T1R2 items differ; the early TSP Baldwin claim was withdrawn without an item"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w11b1_11",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nIn 1964, economists Armen Alchian and William Allen identified a counterintuitive consequence of transportation costs. Suppose premium apples cost twice as much as ordinary apples. Adding an identical shipping charge to every pound increases the price of both varieties, but the premium variety then costs less than twice as much as the ordinary one. Consequently, consumers located far from where a product originates should purchase its superior, more expensive grades more frequently than nearby consumers do.\n\nText 2\n\nDavid Hummels and Alexandre Skiba analyzed records of international trade among numerous countries, data that documented the price, quantity, and shipping cost of each category of product separately. Even within narrowly defined product categories, exporters did not charge uniform prices: the more expensive it was to transport a product to a particular destination, the higher the price exporters charged for it there.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the pattern described in Text 2?",
+      "options": [
+        "As surprising, because higher shipping costs should discourage buyers from purchasing expensive goods",
+        "As unrelated to the effect, because Text 2 concerns trade between countries rather than shipments within a single country",
+        "As consistent with the effect, because the higher prices suggest that better grades made up a larger share of the goods sent to costly destinations",
+        "As incomplete, because the effect also predicts that taxes on imported goods should raise the prices exporters charge"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 argues that an identical shipping charge makes superior grades relatively cheaper, so distant consumers “should purchase its superior, more expensive grades more frequently.” Text 2 finds that within narrow product categories, “the more expensive it was to transport a product to a particular destination, the higher the price exporters charged for it there.” Higher prices for the same kind of product point to a larger share of better grades, which is what the effect predicts, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 1 argues the opposite: an identical shipping charge makes the pricier grade relatively cheaper, so distant consumers buy it more often."
+        },
+        "B": {
+          "recipe": "D8 wrong scope",
+          "why_wrong": "Text 1 concerns any consumers “located far from where a product originates,” which includes buyers in other countries."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Text 1 says nothing about taxes on imports; its effect concerns an identical charge such as shipping."
+        }
+      },
+      "models": [
+        "1.11",
+        "2.2"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Hummels and Skiba 2004, Shipping the Good Apples Out? An Empirical Confirmation of the Alchian-Allen Conjecture, Journal of Political Economy 112(6): 1384-1402 (RePEc abstract): detailed data on traded goods’ prices, quantities and shipping costs for many importers and exporters; strong confirmation of the Alchian Allen hypothesis; within a narrowly defined commodity classification, exporters charge destination-varying prices that co-vary positively with shipping costs and negatively with tariffs",
+          "url": "https://ideas.repec.org/a/ucp/jpolec/v112y2004i6p1384-1402.html"
+        },
+        {
+          "what": "Hummels and Skiba, NBER Working Paper 9023 (2002), introduction: a per-unit transactions cost lowers the relative price of high quality goods, a point made by Alchian and Allen (shipping the good apples out); shares of high and low quality goods, and so the average observed import price, positively co-vary with shipping costs",
+          "url": "https://www.nber.org/system/files/working_papers/w9023/w9023.pdf"
+        },
+        {
+          "what": "Wikipedia, Alchian-Allen effect (raw page fetched 2026-11-09): described in 1964 by Armen Alchian and William R. Allen in University Economics; a fixed per-unit amount such as a transportation cost added to high and low grades lowers the relative price of the higher grade and shifts consumption toward it; distant buyers choose a higher ratio of high to low grade",
+          "url": "https://en.wikipedia.org/wiki/Alchian%E2%80%93Allen_effect"
+        }
+      ],
+      "notes": "Area: economics (international trade). Reviewer replacement: the Caillebotte draft framed Text 1 on Zajonc’s mere-exposure effect, a round-1 boundaries draft judged a textbook finding. Text 1 states the 1964 conjecture with its own apple example (the colloquial name, shipping the good apples out); Text 2 gives only the price pattern from the abstract, so the student must link higher prices to better grades. The tariff result is used only as decoy D (Text 1 is silent on taxes). Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11 incl. w4, claims, round1/round2; Python regex scan, all hits read): Alchian, good apples, Hummels, Skiba (only an unrelated Rafal Skiba), shipping cost and quality, iron law of prohibition, potency, blockade runners, per-unit cost or tax, third law of demand; no item on this subject or idea.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced: the Caillebotte draft framed Text 1 on Zajonc’s mere-exposure effect, the subject of a round-1 Boundaries draft that blind judges called a textbook psychology finding (the live Boundaries S1_adverb item was rewritten away from it)",
+          "new subject: the Alchian-Allen effect and Hummels and Skiba 2004 (RePEc abstract and NBER working paper introduction), written in own words and script-checked for 6-word runs against both pages and Wikipedia; claimed in claims.txt (old claim withdrawn)",
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Alchian, good apples, Hummels, Skiba, shipping cost and quality, iron law of prohibition, potency, blockade runners, third law of demand; none"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w11b1_12",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nAccording to the superstar model in economics, technological change that expands the market a performer can reach tends to generate winner-take-all outcomes. When a single performer can serve an enormous audience almost as easily as a small one, demand concentrates on the few considered the best, whose incomes rise dramatically. Meanwhile, others working in the same profession may benefit little from the expanded market and can even lose ground.\n\nText 2\n\nFelix Koenig investigated how entertainers’ earnings changed as television spread across the United States, one local station at a time. He found that once a local station began broadcasting, the distribution of entertainers’ wages in the surrounding area shifted sharply toward the top, with the largest increases among the highest earners. Entertainers below the level of stars, by contrast, experienced declining earnings.",
+      "stem": "Based on the texts, what would the author of Text 1 most likely say about Koenig’s findings in Text 2?",
+      "options": [
+        "They show that the model applies to performers who appear on television but not to entertainers who perform live.",
+        "They fit the model, since a technology that let top entertainers reach far larger audiences concentrated earnings among those performers.",
+        "They challenge the model, since most entertainers did not share in the gains that followed the arrival of television.",
+        "They are incomplete, since the model predicts that every performer’s income should rise when audiences grow larger."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s model predicts that technology enlarging a performer’s market concentrates income among the top performers while others gain little or lose ground. Koenig found that local television shifted entertainers’ wages “sharply toward the top” while entertainers below the star level “experienced declining earnings.” The author of Text 1 would treat these findings as a case of the model, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "D8 wrong scope",
+          "why_wrong": "Text 2 reports effects on entertainers’ wages in general and makes no distinction between television and live performers."
+        },
+        "C": {
+          "recipe": "D6 wrong verdict",
+          "why_wrong": "Text 1 says that others in the profession “may benefit little ... and can even lose ground,” so losses below the star level fit the model rather than challenge it."
+        },
+        "D": {
+          "recipe": "D2 contradicts the frame",
+          "why_wrong": "Text 1’s model does not predict that every performer gains; it predicts gains concentrated among the best."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6"
+      ],
+      "word_count": 131,
+      "sources": [
+        {
+          "what": "Koenig 2023, Technical Change and Superstar Effects: Evidence from the Rollout of Television, AER: Insights 5(2): 207-223 (AEA abstract): technical change extending market scale can generate winner-take-all dynamics with large income growth among top earners; rollout of television as a natural experiment; launch of a local TV station skews the entertainer wage distribution sharply right, biggest impact at the very top, negative impact on workers below the star level",
+          "url": "https://www.aeaweb.org/articles?id=10.1257/aeri.20210539"
+        },
+        {
+          "what": "Koenig, CEP Discussion Paper 1663 (revised June 2020), full text: superstar model predicts that during scale-related technical change the most talented attract a larger share of customers at the expense of lower-ranked talents, earnings skew to the top, and employment and returns of lower-level talents decline; launch of a local TV station raised the top percentile’s income share by about 50 percent; employment and incomes declined sharply below the star level; rollout in the 1940s and early 1950s",
+          "url": "https://cep.lse.ac.uk/pubs/download/dp1663.pdf"
+        }
+      ],
+      "notes": "Area: economics (labor economics, media). The model is stated as the source describes it, without attributing details to Sherwin Rosen’s 1981 paper, which could not be fetched. Dates of the rollout are left out because the abstract gives none. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Koenig, superstar, Sherwin Rosen, television entertainers; no item on this subject.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "stronger source added: Koenig’s CEP Discussion Paper 1663 full text, which states the model’s prediction for lower-ranked performers (their employment and returns decline) and the result (employment and incomes declined sharply below the star level); Text 1’s “can even lose ground” and Text 2’s “declining earnings” say no more than it",
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Koenig, superstar, winner-take-all, Sherwin Rosen, television entertainers; only the withdrawn Tiger Woods claim"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w11b1_13",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nIn a famous 1960s study, Robert Rosenthal and Lenore Jacobson told teachers at a California elementary school that certain students, who had in fact been picked at random, were likely to bloom intellectually that year. When the children were retested, those in the first and second grades who had been singled out showed larger IQ gains than their classmates. Such results helped spread the idea that <u>teachers’ expectations act as powerful self-fulfilling prophecies that can transform what students achieve</u>.\n\nText 2\n\nSurveying thirty-five years of studies of teachers’ expectations, Lee Jussim and Kent Harber concluded that self-fulfilling prophecies do occur in classrooms, but that their effects are typically small and do not accumulate much over time; they may even be more likely to fade. Strong effects may occur selectively among students from stigmatized groups. Teachers’ expectations may also predict students’ outcomes mainly because those expectations are accurate.",
+      "stem": "Based on the texts, how would Jussim and Harber (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By suggesting that the influence it describes is real but usually far weaker than the claim implies",
+        "By arguing that teachers’ expectations have no effect on students from stigmatized groups",
+        "By noting that the effects of teachers’ expectations tend to grow as students move up through school",
+        "By questioning whether the IQ test used in the 1960s study measured intelligence accurately"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim calls teachers’ expectations “powerful self-fulfilling prophecies that can transform what students achieve.” Jussim and Harber agree that such prophecies “do occur in classrooms” but find their effects “typically small” and not accumulating much over time. They would accept the effect while limiting its strength, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 reversed detail",
+          "why_wrong": "Text 2 says strong effects may occur “selectively among students from stigmatized groups,” the opposite of no effect."
+        },
+        "C": {
+          "recipe": "D2 contradicts finding",
+          "why_wrong": "Text 2 says the effects “do not accumulate much over time” and may be more likely to fade."
+        },
+        "D": {
+          "recipe": "D9 unaddressed critique",
+          "why_wrong": "Text 2 does not discuss the test used in Rosenthal and Jacobson’s study."
+        }
+      },
+      "models": [
+        "2.8",
+        "1.10"
+      ],
+      "word_count": 145,
+      "sources": [
+        {
+          "what": "Wikipedia, Pygmalion effect (raw page fetched 2026-11-09): psychologists Robert Rosenthal and Lenore Jacobson; all students in one California elementary school given a disguised IQ test; teachers told about 20% chosen at random were 'intellectual bloomers'; retested at the end; first- and second-graders showed statistically significant gains favoring the bloomers",
+          "url": "https://en.wikipedia.org/wiki/Pygmalion_effect"
+        },
+        {
+          "what": "Jussim and Harber 2005, Personality and Social Psychology Review 9(2): 131-155 (PubMed abstract): 35 years of research; self-fulfilling prophecies in the classroom occur but effects typically small, do not accumulate greatly across perceivers or over time, may be more likely to dissipate; powerful effects may selectively occur among students from stigmatized groups; expectations may predict outcomes because they are accurate",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15869379/"
+        }
+      ],
+      "notes": "Area: psychology (education). Text 1 keeps the original study’s limit (gains significant in grades one and two). The study is dated only as the 1960s because the page dates the book 1968 and its review 1969. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Jussim, Harber, Pygmalion, Rosenthal, teacher expectations, self-fulfilling; no item on this subject.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Jussim, Harber, Pygmalion, Rosenthal, Jacobson, self-fulfilling, teacher expectations; only an official FSS item that names self-fulfilling prophecies as an example term, a different subject. Note for the lead: Rosenthal and Jacobson is a textbook study, though the item turns on the Jussim and Harber review"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w11b1_14",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "passage": "Text 1\n\nBetween 2012 and 2015, the MARSIS radar instrument aboard the Mars Express spacecraft probed beneath the thick ice covering Mars’s south pole. Roberto Orosei and colleagues found a zone about 20 kilometers wide that reflected radar signals far more intensely than the surrounding terrain. Its electrical properties resembled those of materials containing water, and the researchers interpreted the zone as a persistent body of liquid water.\n\nText 2\n\nMaintaining liquid water beneath Mars’s polar ice would require implausible quantities of salt and heat, argue Isaac Smith and colleagues. They measured the electrical properties of smectites, a type of clay common on Mars, after cooling them to temperatures like those beneath the ice, then modeled how radar waves would interact with them. The frozen clays proved capable of producing the bright reflections, and the team also detected spectral evidence of such clays at the south pole.",
+      "stem": "Based on the texts, Orosei and colleagues (Text 1) and Smith and colleagues (Text 2) would most likely agree with which statement?",
+      "options": [
+        "Liquid water beneath Mars’s polar ice would need a great deal of salt.",
+        "Clays at Mars’s south pole formed when water flowed on the surface.",
+        "Something lying beneath the ice at Mars’s south pole returns radar signals with unusual strength.",
+        "The bright zone is too small for instruments other than MARSIS to detect."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Orosei’s team found a zone beneath the south polar ice that “reflected radar signals far more intensely than the surrounding terrain.” Smith’s team set out to explain those “bright reflections” with frozen clays instead of water. Though they disagree about the cause, both treat the strong reflections as real, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Smith’s team argues that liquid water would need implausible amounts of salt, but Text 1 never discusses salt."
+        },
+        "B": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text says when or how the clays formed."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text compares MARSIS with other instruments or says the zone could be detected only by it."
+        }
+      },
+      "models": [
+        "2.1",
+        "1.6"
+      ],
+      "word_count": 143,
+      "sources": [
+        {
+          "what": "Orosei et al. 2018, Science 361: 490-493 (PubMed abstract): MARSIS on Mars Express surveyed Planum Australe; radar profiles May 2012 to December 2015; anomalously bright subsurface reflections within a 20-km-wide zone; relative dielectric permittivity matching water-bearing materials; interpreted as a stable body of liquid water",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30045881/"
+        },
+        {
+          "what": "Smith et al. 2021, Geophysical Research Letters (Crossref abstract): salt and heat needed for liquid water implausible; hydrated cold clay-rich deposits at the base of the south polar layered deposits; smectites cooled to 230 K have permittivity large enough to cause the bright reflections; absorptions attributable to these minerals in south polar spectra; more viable than liquid water",
+          "url": "https://doi.org/10.1029/2021GL093618"
+        },
+        {
+          "what": "York University release on Smith et al. 2021: smectites cover about half of Mars; experiments froze clays to simulate conditions beneath the polar cap",
+          "url": "https://news.yorku.ca/2021/07/29/study-york-u-planetary-scientist-puts-mars-lake-theory-on-ice-with-new-study-that-offers-alternate-explanation/"
+        }
+      ],
+      "notes": "Area: planetary science. Each side is given its own evidence: Orosei’s permittivity match, Smith’s lab measurements and spectral detection. The release’s “puts that theory to rest” is not used; Text 2 keeps the paper’s “more viable” stance as argue. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Orosei, MARSIS, smectite, Mars south pole radar, subglacial; no item on this subject.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Orosei, MARSIS, Mars Express, smectite, Mars radar, subglacial water; w7 CTC Venus resurfacing and w2 CTC Mars gullies items differ"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w11b1_15",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nOver recent decades, yields of cereal crops in many European countries have increased far more slowly than they once did, and French wheat yields have nearly stalled. One explanation points to climate. As temperatures have risen, wheat has more often faced heat while its grains are filling and drought while its stems are lengthening, conditions that hold down harvests no matter how productive the planted varieties are.\n\nText 2\n\nNadine Brisson and colleagues examined national and regional statistics, results from scattered field trials, and crop models for France. They concluded that breeders had continued to improve wheat varieties, but that beginning in 1990, the changing climate had offset part of those gains. For the period after 2000, however, the researchers could not exclude changes in farming, particularly the replacement of legumes in crop rotations with oilseed rape and reduced use of nitrogen fertilizer.",
+      "stem": "Based on the texts, how would Brisson and colleagues (Text 2) most likely respond to the explanation in Text 1?",
+      "options": [
+        "By arguing that heat and drought have done comparatively little to hold down French wheat yields since 1990",
+        "By pointing out that the slowdown reflects a decline in the progress made by wheat breeders",
+        "By noting that farmers applied more nitrogen fertilizer to make up for years of poor weather",
+        "By suggesting that changes in how farmers manage their fields may also have restrained yields"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 attributes the stall in wheat yields to heat and drought. Brisson’s team agrees that from 1990 the climate “offset part of” breeders’ gains, but for the years after 2000 they “could not exclude changes in farming,” such as fewer legumes in rotations and less nitrogen fertilizer. So they would say farming practices may have played a part too, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 contradicts finding",
+          "why_wrong": "Text 2 says the changing climate offset part of breeders’ gains beginning in 1990."
+        },
+        "B": {
+          "recipe": "D2 contradicts finding",
+          "why_wrong": "Text 2 says that breeders “had continued to improve wheat varieties.”"
+        },
+        "C": {
+          "recipe": "D3 reversed detail",
+          "why_wrong": "Text 2 mentions reduced use of nitrogen fertilizer, not increased use."
+        }
+      },
+      "models": [
+        "1.15",
+        "2.7"
+      ],
+      "word_count": 141,
+      "sources": [
+        {
+          "what": "Brisson, Gate, Gouache, Charmet, Oury, Huard 2010, Why are wheat yields stagnating in Europe? A comprehensive data analysis for France, Field Crops Research 119: 201-212 (Europe PMC abstract): decline in growth trend of cereal yields in many European countries; national and regional statistics, scattered trials, agroclimatic models; genetic progress not declined but partly counteracted from 1990 by climate change (heat stress during grain filling, drought during stem elongation); from 2000 agronomic causes cannot be ruled out: decline of legumes in rotations replaced by oilseed rape, decrease in nitrogen fertilization",
+          "url": "https://doi.org/10.1016/j.fcr.2010.07.012"
+        }
+      ],
+      "notes": "Area: agricultural science. Text 1’s climate explanation is unattributed; Text 2 adds practices as a possible second cause while keeping the study’s hedge (could not exclude). The source’s “stagnating” rendered as nearly stalled. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Brisson, wheat yields, stagnating, oilseed rape, legumes rotation; no item on this subject.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Brisson, wheat yields, stagnation, oilseed rape, legume rotation; none"
+        ],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w11b1_16",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "passage": "Text 1\n\nSmall carved figures of women, many with large bellies, breasts, and hips, were produced throughout Europe between about 38,000 and 14,000 years ago. Several apparently represent pregnant women. Carved from materials such as stone and mammoth ivory, most were small enough to be held in one hand. Because they place so much emphasis on the female body, they have traditionally been interpreted as emblems of fertility and beauty, which is why they came to be called “Venus” figurines.\n\nText 2\n\nRichard Johnson and colleagues note that Venus figurines were made during one of the harshest periods in human history, when glaciers were advancing, temperatures were dropping, and food was frequently scarce. The team found that figurines of women with obesity from sites nearer the glaciers showed heavier bodies than those from sites farther away. They propose that a well-nourished woman became an ideal of survival in times of hunger.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Venus figurines were made mostly by people who lived close to glaciers.",
+        "Many Venus figurines depict women with large, heavy bodies.",
+        "Venus figurines were originally intended to represent goddesses.",
+        "Fewer Venus figurines were made as the climate grew colder."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes figures of women “with large bellies, breasts, and hips,” and Text 2 discusses “figurines of women with obesity.” The authors interpret the figures differently, as fertility symbols or as survival ideals, but both say that many of them show women with heavy bodies, as B states.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 compares figurines from sites nearer the glaciers with those from sites farther away; neither text says most were made near glaciers."
+        },
+        "C": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text says the figurines represented goddesses."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 links heavier figurines to sites near glaciers but says nothing about how many figurines were made as the climate cooled."
+        }
+      },
+      "models": [
+        "1.6",
+        "1.5"
+      ],
+      "word_count": 147,
+      "sources": [
+        {
+          "what": "Johnson, Lanaspa, Fox 2021, Obesity 29(1): 11-15 (PubMed abstract and PMC full text): Venus figurines of women with obesity or pregnancy from Upper Paleolithic Europe, 38,000 to 14,000 BP, an arduous climatic period with advancing glaciers, falling temperatures, nutritional stress; figurines less obese as distance from glaciers increases; hypothesis that the overnourished woman became an ideal symbol of survival and beauty; long-standing interpretation as symbols of fertility or beauty, hence the name Venus",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33258218/"
+        }
+      ],
+      "notes": "Area: archaeology and art history. Both views come from the same paper’s account (the traditional reading and the authors’ hypothesis). The Venus of Willendorf is not named (a live Inferences item concerns its stone). “Heavier” renders the source’s “more obese.” Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Venus figurine, Johnson Lanaspa, Paleolithic figurine, obesity (Willendorf stone-source item differs and is not named); no item on this subject.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "register raised slightly to CB’s easy figures after the item 17 replacement (“produced throughout Europe”, “apparently”, “traditionally been interpreted”, “well-nourished”)",
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Venus figurine, Willendorf, Hohle Fels, Paleolithic figurine, Johnson, Lanaspa; Willendorf stone-source Inferences item and Hohle Fels flute RS item differ"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.easy.w11b1_17",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "passage": "Text 1\n\nFurious people are frequently advised to release their anger by screaming into a pillow or pounding a punching bag. Behind this advice lies a long-standing idea known as catharsis: anger accumulates inside a person like steam in a kettle, and discharging it through physical activity leaves the person calmer and less likely to behave aggressively toward others.\n\nText 2\n\nPsychologist Brad Bushman tested this idea with participants who had just been angered by another person. Some then struck a punching bag while thinking about that person, others struck the bag while thinking about becoming physically fit, and a third group never used the bag. Afterward, participants had an opportunity to punish that person with blasts of loud noise. Those who had pictured that person while punching reported the most anger and behaved most aggressively, whereas those who never used the bag were the least aggressive.",
+      "stem": "Based on the texts, how would Bushman (Text 2) most likely respond to the idea described in Text 1?",
+      "options": [
+        "Hitting a punching bag does not make angry people less aggressive and may even make them more aggressive.",
+        "Hitting a punching bag works better for releasing anger than screaming into a pillow does.",
+        "Exercising regularly makes people less likely to become angry in the first place.",
+        "Most people who are angry prefer to be left alone rather than to talk about their feelings."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes the belief that discharging anger through physical activity leaves a person “calmer and less likely to behave aggressively toward others.” In Bushman’s study, people who pictured the person who angered them while punching “reported the most anger and behaved most aggressively,” and “those who never used the bag were the least aggressive.” So Bushman would reply that hitting a punching bag does not reduce aggression and may increase it, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Text 2 tests hitting a punching bag only; it never compares it with screaming into a pillow, and it finds that hitting the bag did not reduce aggression."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "One group thought about becoming physically fit while hitting the bag, but Text 2 says nothing about whether regular exercise prevents anger."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Text 2 does not report what angry people prefer to do; it measures how angry and aggressive they were after each activity."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.3"
+      ],
+      "word_count": 143,
+      "sources": [
+        {
+          "what": "Bushman 2002, Does Venting Anger Feed or Extinguish the Flame? Catharsis, Rumination, Distraction, Anger, and Aggressive Responding, Personality and Social Psychology Bulletin 28(6): 724-731 (Crossref abstract): angered participants hit a punching bag and thought about the person who had angered them (rumination) or about becoming physically fit (distraction); a no punching bag control group; afterward they could administer loud blasts of noise to the person who had angered them; rumination group felt angrier than distraction or control groups and was most aggressive, followed by distraction and control groups; doing nothing at all was more effective than venting anger; results directly contradict catharsis theory",
+          "url": "https://doi.org/10.1177/0146167202289002"
+        }
+      ],
+      "notes": "Area: psychology (emotion, aggression). Reviewer replacement: the Flynn and Adams gift-price draft repeated the giver-recipient appreciation gap of official Inferences 6b8a7c74 (Reshadi, Givi, Das) and rested on a business-school summary. Text 1’s belief is unattributed (catharsis, as the abstract names it); Text 2 keeps to the abstract: the angering manipulation is described only as by another person, and anger is compared only for the rumination group. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11 incl. w4, claims, round1/round2; Python regex scan, all hits read): venting, catharsis, Bushman (only Kalahari Bushman hits), punching bag (official CID item on Jeffrey Gibson’s beaded punching bags, a different subject), anger and aggression; no item on this subject or idea.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced: the Flynn and Adams gift-price draft repeated the giver-recipient appreciation gap of official Inferences 6b8a7c74 (Reshadi, Givi and Das, gift cards), beside the withdrawn Waldfogel claim and live gift items, and rested on a business-school summary",
+          "new subject: Bushman 2002 venting study (Crossref abstract), own words and script-checked for 6-word runs; claimed in claims.txt (old claim withdrawn)",
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: venting, catharsis, Bushman, punching bag (official CID Jeffrey Gibson beaded punching bags differs), anger and aggression; none"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S3_difference.easy.w11b1_18",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "easy",
+      "passage": "Text 1\n\nIn the 1980s, restorers led by Gianluigi Colalucci cleaned the frescoes Michelangelo painted across the Sistine Chapel’s ceiling in Rome. They removed centuries of candle soot, along with wax and layers of glue varnish that earlier restorers had applied to brighten the colors. Beneath these coatings were vivid, brilliant colors. The cleaning showed the ceiling as Michelangelo intended it to be seen.\n\nText 2\n\nSome art historians, including James Beck, sharply criticized the cleaning, arguing that the restorers misjudged Michelangelo’s intentions. Critics pointed to evidence that he painted some passages after the plaster had dried. The restorers, however, treated all of the dark layers on the ceiling as dirt or later additions and set out to remove them. In doing so, critics charged, they may have removed those finishing touches along with the grime, leaving colors that one writer described as “pretty but flavourless.”",
+      "stem": "Which choice best describes a difference in how the author of Text 1 and the critics in Text 2 view the cleaning of the Sistine Chapel ceiling?",
+      "options": [
+        "The author of Text 1 thinks the cleaning took too long, whereas the critics in Text 2 think it was done too hastily.",
+        "The author of Text 1 credits earlier restorers with protecting the frescoes, whereas the critics in Text 2 blame them for the damage.",
+        "The author of Text 1 believes the cleaning revealed the colors Michelangelo intended, whereas the critics in Text 2 believe it may have removed some of his own work.",
+        "The author of Text 1 focuses on the chapel’s history, whereas the critics in Text 2 focus on its architecture."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The author of Text 1 says the cleaning “showed the ceiling as Michelangelo intended it to be seen.” The critics in Text 2 argue that the restorers “may have removed those finishing touches” Michelangelo added after the plaster dried. The two differ on whether the cleaning revealed or removed Michelangelo’s work, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 both halves invented",
+          "why_wrong": "Neither text discusses how long the cleaning took."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says earlier restorers applied glue varnish that the cleaning removed, and Text 2 does not discuss earlier restorers at all."
+        },
+        "D": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "Both texts discuss the paint and its colors; neither is about the chapel’s architecture."
+        }
+      },
+      "models": [
+        "1.14",
+        "1.9"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "Wikipedia, Restoration of the Sistine Chapel frescoes (raw page fetched 2026-11-09): restoration 1980-1994, lunettes 1980-1984, ceiling completed December 1989; Gianluigi Colalucci head restorer; removal of candle soot, wax, glue varnish applied by earlier restorers (Lagi, Mazzuoli) to revive colors; bright colors revealed; James Beck of ArtWatch International sharply critical, said restorers had not realised the artist's intentions; Andrew Wordsworth (The Independent): ceiling partly painted a secco, radical cleaning, washed-out look, 'pretty but flavourless colouring'",
+          "url": "https://en.wikipedia.org/wiki/Restoration_of_the_Sistine_Chapel_frescoes"
+        },
+        {
+          "what": "Andrew Wordsworth, Have Italy’s art restorers cleaned up their act?, The Independent, 20 June 2000 (archived copy): little doubt the Sistine ceiling was in part painted a secco; restorers nonetheless decided radical cleaning was necessary because of candle-smoke dirt; ceiling now has a washed-out look with pretty but flavourless colouring",
+          "url": "https://web.archive.org/web/20181210064801/https://www.independent.co.uk/incoming/have-italys-art-restorers-cleaned-up-their-act-5370823.html"
+        }
+      ],
+      "notes": "Area: art history (conservation). The quoted phrase is Andrew Wordsworth’s (The Independent), attributed to “one writer” and kept in his British spelling. Text 1’s last sentence is the author’s own verdict, echoing the restorers’ position. Duplicate scan (satbank/rw, cb_api, transcripts, waves w2 to w11, claims, round1/round2; command-grep regex script, all hits read): Sistine, Colalucci, James Beck, Michelangelo restoration; no item on this subject.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "Text 2 stated the critics’ charge as fact in the author’s voice and added an unsupported detail (“chose a solvent to strip it all away”; the restorers used several solvents and distilled water): now “The restorers, however, treated all of the dark layers on the ceiling as dirt or later additions and set out to remove them. In doing so, critics charged, they may have removed...”",
+          "stronger source added: Andrew Wordsworth’s 2000 Independent article (archived), which confirms the a secco point and the quoted “pretty but flavourless colouring”; Beck’s position (restorers had not realised the artist’s intentions) is as both Wikipedia pages give it, no fuller page fetchable (NYT, Guardian blocked)",
+          "Duplicates: Python regex scan of satbank/rw, material/rw/cb_api and transcripts, spec/rw/waves (w2 to w11, incl. paused w4), claims.txt and round1/round2, all hits read, by subject words, idea words and author surnames: Sistine, Colalucci, James Beck, ArtWatch, Michelangelo restoration, a secco; RS buon fresco vs secco item differs"
+        ],
+        "status": "fixed"
+      }
+    }
+  ]
+}

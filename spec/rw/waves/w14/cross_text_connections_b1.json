@@ -1,0 +1,1220 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w14b1",
+  "domain": "Craft and Structure",
+  "done": true,
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S2_hidden_assumption",
+        "name": "Agree: shared methodological assumption under a dispute"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      },
+      {
+        "code": "S2_joint_inference",
+        "name": "Agree: joint inference from two compatible studies"
+      },
+      {
+        "code": "S4_relate",
+        "name": "Relationship: function of each text"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_rival_hypothesis",
+        "name": "Respond: rival hypothesis with evidence the target does not account for"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S1_framework_critique",
+        "name": "Respond: critique of the target's framework or standard"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w14b1_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nThe European rabbit’s colonization of Australia ranks among the most destructive biological invasions ever documented: within decades of their arrival, rabbits had overrun vast stretches of the continent. <u>Explanations for the invasion’s success have generally emphasized ecological circumstances, such as the conditions the animals encountered in their new environment.</u>\n\nText 2\n\nJoel Alves and colleagues acknowledge that ecological factors largely determine whether an invasion succeeds. But combining genomic data with historical records, they found that although rabbits were introduced to Australia repeatedly over a 70-year period, the invasion began with just one release: a few English rabbits that a settler named Thomas Austin brought over in 1859. The earlier releases, made up largely of domestic rabbits, never spread far, whereas Austin’s rabbits had wild ancestry, which the researchers argue left them better suited to life in the wild.",
+      "stem": "Based on the texts, how would Alves and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By granting that ecological conditions matter but arguing that the rabbits’ ancestry helps explain why one introduction spread when others did not",
+        "By agreeing that Australia’s environment favored rabbits but arguing that Thomas Austin released far more animals into the wild than earlier settlers had done",
+        "By disputing that ecological conditions affect invasions but conceding that domestic rabbits were well suited to Australia’s natural environment",
+        "By accepting that rabbits spread across much of Australia but questioning whether historical accounts of Austin’s release can be trusted"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says explanations of the invasion “have generally emphasized ecological circumstances.” Alves and colleagues “acknowledge that ecological factors largely determine whether an invasion succeeds,” but they found that only one of many introductions triggered the invasion and that, unlike the earlier, mostly domestic rabbits, “Austin’s rabbits had wild ancestry,” which left them “better suited to life in the wild.” They would therefore grant the role of ecology while arguing that the rabbits’ genetic makeup explains why one release succeeded where others failed.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (acceptable concession, twisted detail)",
+          "why_wrong": "Text 2 says Austin imported “a few English rabbits”; the difference it stresses is the animals’ wild ancestry, not their number."
+        },
+        "C": {
+          "recipe": "D2 wrong side on both halves",
+          "why_wrong": "The team acknowledges that “ecological factors largely determine whether an invasion succeeds,” and it says the domestic rabbits of earlier introductions did not spread."
+        },
+        "D": {
+          "recipe": "D7 half right (true first clause, unsupported doubt)",
+          "why_wrong": "Text 2 combines genomic data with historical records and identifies Austin’s 1859 release as the source; it does not cast doubt on that account."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "sources": [
+        {
+          "what": "Alves et al. 2022 PNAS (abstract): ecological factors are key determinants of invasion success, the role of genetics harder to demonstrate; rabbit colonization of Australia among the most iconic and devastating invasions; despite numerous introductions over a 70-y period, triggered by a single release of a few animals that spread thousands of kilometers; genetic support for historical accounts of English rabbits imported in 1859 by settler Thomas Austin; additional introductions established local populations but did not spread; earlier introductions mostly domestic, invasive rabbits had wild ancestry; new genotype better adapted to the natural environment",
+          "url": "https://europepmc.org/article/MED/35994668"
+        }
+      ],
+      "notes": "Area: natural science (invasion biology, population genomics). Concede and rebut: ecology granted, genetics (wild ancestry) added as the decisive difference. Text 1 states the usual emphasis without naming anyone or listing specific ecological factors the source does not give. Text 2 attributes the concession to the team as the abstract does (“While ecological factors are key determinants of their success”). Duplicate scan (all corpora, all hits read): rabbit (Kerguelen fungi, Andalusian grazing, Menorca giant rabbit, Easter bilby items, none on the Australian invasion), Thomas Austin, Barwon: no repeat.",
+      "word_count": 136,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). band 6: two-part concede-rebut options; B and D each grant a true point (Australia favored rabbits; the rabbits spread) and fail on the second half; key paraphrases wild ancestry as why one introduction spread"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w14b1_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nHistorical demographic records indicate that mothers who bore twins had, on average, more births than mothers who did not. Researchers have commonly interpreted this pattern as evidence that <u>mothers of twins possessed higher intrinsic fertility—an inclination to conceive readily whatever their age or circumstances</u>, and the interpretation has shaped theories of why twinning persists in human populations as well as how medical research on female fertility is designed.\n\nText 2\n\nAnalyzing records of more than 20,000 mothers in pre-industrial Europe, Ian Rickard and colleagues found that mothers of twins did have more births. Yet the pattern, they argue, reflects exposure rather than fertility: a woman who gives birth many times simply has more opportunities to produce twins. Once that difference in exposure was taken into account, mothers with a greater physiological predisposition to twinning actually had fewer births and, where twins frequently died, fewer offspring surviving to adulthood.",
+      "stem": "Based on the texts, how would Rickard and colleagues (Text 2) most likely respond to the interpretation presented in the underlined portion of Text 1?",
+      "options": [
+        "By denying that mothers of twins gave birth more often than other mothers did, while agreeing that twinning persists in human populations because it raises a mother’s fertility",
+        "By acknowledging that mothers of twins tended to be unusually fertile but arguing that their twins were less likely than other children to reach adulthood",
+        "By accepting that mothers of twins had more births on average but arguing that the births account for the twins rather than the reverse",
+        "By agreeing that a predisposition to twinning makes conception easier but questioning whether pre-industrial records are complete enough to demonstrate it"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined interpretation is that mothers of twins “possessed higher intrinsic fertility.” Rickard and colleagues grant the pattern behind it (“mothers of twins did have more births”) but argue that it “reflects exposure rather than fertility,” since “a woman who gives birth many times simply has more opportunities to produce twins.” They would therefore accept the higher average number of births while arguing that more births explain the twins, not the reverse.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side on both halves",
+          "why_wrong": "The team found that mothers of twins “did have more births,” so they would not deny it, and their findings tie a predisposition to twinning to fewer births, not higher fertility."
+        },
+        "B": {
+          "recipe": "D7 half right (concession the team rejects, second clause twisted)",
+          "why_wrong": "Rickard and colleagues reject the idea that these mothers were intrinsically more fertile, and Text 2 links twin deaths to fewer surviving offspring only where twins frequently died, not to twins in general."
+        },
+        "D": {
+          "recipe": "D7 half right (concession the team rejects, plus an unsupported doubt about the records)",
+          "why_wrong": "Text 2 reports that a greater predisposition to twinning went with fewer births, and the team relies on the historical records rather than questioning them."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "sources": [
+        {
+          "what": "Rickard et al. 2022 Nat Commun (abstract): historically, twinning mothers gave birth more often than non-twinners; interpreted as higher intrinsic fertility (conceiving easily irrespective of age and other factors), which shaped hypotheses about twinning persistence and the design of fertility studies; >20k pre-industrial European mothers; ecological fallacy: twinners had more births because more births meant more opportunities for twins; controlling for exposure, mothers with higher twinning propensity had fewer births and, when twin mortality was high, fewer offspring reaching adulthood",
+          "url": "https://europepmc.org/article/MED/35610216"
+        }
+      ],
+      "notes": "Area: social science (historical demography, human biology). Concede and rebut: the team accepts the descriptive pattern and rejects the causal reading (3.2 and 3.13 shells). Text 1's view is the received interpretation the abstract itself describes, left unattributed. Duplicate scan (all corpora, all hits read): twinning and fertility or births (one unrelated freemartin cattle item), Rickard, ecological fallacy, mothers of twins: no repeat.",
+      "word_count": 146,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "key C reworded away from Text 2's wording (“more opportunities to produce twins”) to “the births account for the twins rather than the reverse”, which needs the reversal step; explanation already states it"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). band 6 after the key rewrite: the key now states the reversed causal direction rather than echoing Text 2; B and D concede the fertility reading the team rejects, A denies the pattern it accepts"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w14b1_03",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nSauropods, long-necked herbivorous dinosaurs, include the largest animals ever to walk on land. Their much smaller ancestors stood on their toes, without the heel touching the ground, and sauropod foot skeletons retained elements of that posture. <u>Explaining how such feet withstood the forces generated by enormous bodies poses one of the most difficult biomechanical problems in the evolution of land vertebrates.</u>\n\nText 2\n\nAndréas Jannel and colleagues constructed computer models of sauropodomorph feet and calculated the stresses on the bones in a range of skeletal postures, with and without a pad of soft tissue beneath the foot. Without a pad, none of the models kept bone stresses within safe limits. A cushioned heel, the team suggests, would have let a skeleton raised on its toes function like a flat foot, and the pad’s appearance by the Late Triassic or Early Jurassic may have been a key adaptation for gigantism.",
+      "stem": "Based on the texts, how would Jannel and colleagues (Text 2) most likely respond to the problem presented in the underlined portion of Text 1?",
+      "options": [
+        "They would argue that sauropods solved the problem by gradually lowering their foot bones until the skeleton rested flat on the ground.",
+        "They would contend that a structure made of soft tissue rather than bone helps explain how sauropod feet could bear such loads.",
+        "They would suggest that the problem cannot be investigated until fossilized soft tissue from a sauropod foot has been discovered.",
+        "They would claim that sauropod foot bones were strong enough to carry the animals’ weight, so that a cushioning pad was unnecessary."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 presents the problem of explaining “how such feet withstood the forces generated by enormous bodies.” Jannel and colleagues found that without “a pad of soft tissue beneath the foot,” none of their models “kept bone stresses within safe limits,” and they suggest that a cushioned heel let a toe-raised skeleton “function like a flat foot.” They would therefore say that a soft tissue structure, not the bones alone, largely explains how sauropod feet bore their loads.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (flat foot read as skeletal)",
+          "why_wrong": "Text 2 says the pad let a skeleton “raised on its toes” function like a flat foot; it does not say the bones themselves were lowered to rest flat."
+        },
+        "C": {
+          "recipe": "D9 generic research move, contradicted by the method",
+          "why_wrong": "The team investigated the problem with computer models and did not need fossilized soft tissue to draw its conclusion."
+        },
+        "D": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 reports that without a pad none of the models kept bone stresses “within safe limits,” the opposite of saying the bones were strong enough alone."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7",
+        "2.11"
+      ],
+      "sources": [
+        {
+          "what": "Jannel, Salisbury, Panagiotopoulou 2022 Sci Adv (abstract and full text, PMC9365286): how sauropods withstood the forces of their immense size is one of the most challenging biomechanical scenarios in tetrapod evolution; finite element analyses of foot postures with and without a soft tissue pad; no model keeps bone stresses within optimal safety factors without a pad; pad combines a functionally plantigrade foot with the skeletally digitigrade saurischian condition; pad acquired by the Late Triassic-Early Jurassic, a key adaptation for gigantism; precursors digitigrade (standing on the toes, heel off the ground); soft tissue pads are not preserved in the fossil record",
+          "url": "https://europepmc.org/article/MED/35947665"
+        }
+      ],
+      "notes": "Area: natural science (paleontology, biomechanics). Problem and solution (3.6 pattern): Text 1 states the biomechanical problem; Text 2's modeling supplies the answer. Official Inferences 123bd312 is on sauropod gigantism and carbon dioxide; this item's premise (foot biomechanics, soft heel pad) is different. Duplicate scan (all corpora, all hits read): sauropod foot or pad (a pending Inferences item on swimming-track claims, w7b3_14), Jannel, soft tissue pad: no repeat.",
+      "word_count": 147,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "key B “largely explains” softened to “helps explain” (the source says the pad “may represent one of the key adaptations”)"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). band 6: key paraphrases the heel pad as a soft-tissue structure; C trades on a real limit (soft tissue rarely fossilizes) and A on the digitigrade-to-flat contrast; judged distinct from official INF 123bd312 (CO2 and plant growth as a cause of size) and from live CTC sauropod items (gastroliths, neck posture)"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w14b1_04",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nEach year blue whales migrate thousands of kilometers between feeding and breeding waters, and the population’s fitness depends on timing those journeys to the seasonal abundance of krill. Yet <u>determining when a dispersed whale population shifts from foraging to migrating has proved remarkably difficult</u>. Tags attached to individual whales document the behavior of only a handful of animals, while underwater microphones monitoring a region indicate whether whales are present but not what they are doing.\n\nText 2\n\nWilliam Oestreich and colleagues integrated data from tags attached to individual blue whales in the northeast Pacific, which revealed each animal’s behavior, with continuous recordings of song from a regional hydrophone. They discovered that whales that were still foraging sang predominantly at night, whereas whales that had begun migrating sang predominantly during the day. A shift in the daily timing of song in such recordings, the researchers conclude, can therefore signal a population’s transition to migration.",
+      "stem": "Based on the texts, how would Oestreich and colleagues (Text 2) most likely respond to the problem presented in the underlined portion of Text 1?",
+      "options": [
+        "By noting that the daily timing of song lets regional recordings reveal a change in behavior that tags alone could document for only a few whales",
+        "By arguing that tags should be attached to many more whales so that the timing of the population’s migration can be measured directly",
+        "By suggesting that blue whales sing far more often while migrating than while foraging, so that the overall amount of song recorded in a region reveals migration",
+        "By claiming that the krill blue whales consume are most abundant at night, which explains why foraging whales are more active after dark"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says it is hard to determine “when a dispersed whale population shifts from foraging to migrating,” because tags cover only a few whales and regional microphones show only whether whales are present. Oestreich and colleagues found that foraging whales “sang predominantly at night” while migrating whales sang “predominantly during the day,” so “a shift in the daily timing of song” in regional recordings can signal the transition. They would therefore point out that song timing lets broad recordings reveal the behavioral change for a whole population.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 add-on (a recommendation)",
+          "why_wrong": "The team’s point is that regional recordings, read through song timing, can reveal migration without tagging every whale; Text 2 does not call for more tags."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (timing read as amount)",
+          "why_wrong": "Text 2 reports when whales sing (at night or during the day), not that migrating whales sing more."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text says when krill are most abundant or explains whale activity at night by the krill."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7",
+        "2.11"
+      ],
+      "sources": [
+        {
+          "what": "Oestreich et al. 2020 Curr Biol (abstract): blue whales migrate vast distances between foraging and breeding grounds, population fitness depends on synchrony of migration with prey phenology; research limited by observational scale; bio-logging of individuals and passive acoustic monitoring of population presence, but detecting the foraging-to-migration transition remains challenging; integrating tag data and continuous regional song monitoring in the Northeast Pacific, foraging whales sing primarily at night, migratory whales primarily during the day; acoustic detection of population-level transitions",
+          "url": "https://europepmc.org/article/MED/33007246"
+        }
+      ],
+      "notes": "Area: natural science (marine ecology, bioacoustics). Problem and solution (3.6/3.7 pattern, By-gerund shell as in 3.7). Text 1's problem statement is drawn from the paper's own framing of the knowledge gap; “krill” names the prey (blue whales feed almost entirely on krill; the abstract says “prey populations”). Duplicate scan (all corpora, all hits read): blue whale (heart rate, pygmy blue whale genetics, earthquake-calling items), day versus night calling or diel song: no repeat.",
+      "word_count": 151,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). band 6: C is a close near-miss (amount of song rather than its timing), B extends Text 1's own complaint about tags; key needs the link from diel timing to population scale"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w14b1_05",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nFragments of large eggshells bearing distinctive burn patterns have been recovered at more than 200 sites across Australia. Geologist Gifford Miller and colleagues attributed the eggs to Genyornis newtoni, a giant flightless bird, and argued that people cooking the eggs roughly 50,000 years ago reduced the bird’s reproductive success, contributing to its extinction. According to a competing hypothesis, however, <u>the eggs were laid by an extinct giant megapode, a mound-building bird, so the burned shells reveal nothing about the fate of Genyornis</u>.\n\nText 2\n\nBeatrice Demarchi and colleagues reconstructed ancient protein sequences preserved in the disputed eggshell and assessed how closely related they are to the proteins of living birds. The analysis rejected a megapode as the source of the eggs. The team was unable to confirm authentic ancient DNA in the badly degraded samples, but morphometric data—measurements of the shells’ form—also supported identifying the bird as Genyornis.",
+      "stem": "Based on the texts, how would Demarchi and colleagues (Text 2) most likely respond to the hypothesis presented in the underlined portion of Text 1?",
+      "options": [
+        "By contending that it misidentifies the bird that laid the eggs, which means the burned shells may still bear on the extinction of Genyornis",
+        "By accepting that the shells were burned by people but arguing that the protein evidence cannot determine whether a megapode or Genyornis laid them",
+        "By noting that the hypothesis could be confirmed or rejected only with ancient DNA, which the degraded eggshell samples failed to yield",
+        "By acknowledging that the eggs came from a large mound-building bird but disputing that the shells are as old as Miller’s team claimed"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined hypothesis holds that “the eggs were laid by an extinct giant megapode,” so the burned shells say nothing about Genyornis. Text 2 reports that the protein analysis “rejected a megapode as the source of the eggs” and that morphometric data “also supported identifying the bird as Genyornis.” Demarchi and colleagues would therefore say the hypothesis misidentifies the bird, which leaves the burned shells relevant to how Genyornis became extinct.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (acceptable first clause, second clause reverses the finding)",
+          "why_wrong": "Text 2 says the protein analysis “rejected a megapode,” so the team would not say the evidence cannot decide between the two birds."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (DNA)",
+          "why_wrong": "Text 2 says the team could not confirm ancient DNA, but it tested the hypothesis anyway with proteins and shell measurements; it never claims that only DNA could settle the question."
+        },
+        "D": {
+          "recipe": "D2 wrong side plus D1 add-on",
+          "why_wrong": "The team rejected a megapode as the source, so they would not acknowledge that a mound-building bird laid the eggs, and Text 2 says nothing about the shells’ age."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "sources": [
+        {
+          "what": "Demarchi et al. 2022 PNAS (abstract): eggs exploited by Australia's Indigenous people, originally attributed to Genyornis newtoni and dated to before 50 +/- 5 ka by Miller et al. 2016, taken to imply a human role in its demise; contrasting hypothesis that a large mound-builder megapode laid them would acquit humans; ancient protein sequences reject the megapode hypothesis; authentic aDNA could not be confirmed; morphometric data also support Genyornis",
+          "url": "https://europepmc.org/article/MED/35609205"
+        },
+        {
+          "what": "Miller et al. 2016 Nat Commun (abstract): diagnostic burn patterns on Genyornis eggshell at more than 200 sites across Australia, made by humans, presumably cooking eggs; 53.9-43.4 ka, likely before 47 ka; egg harvesting decreased reproductive success, contributing to extinction",
+          "url": "https://europepmc.org/article/MED/26823193"
+        }
+      ],
+      "notes": "Area: natural science (paleontology, paleoproteomics). The megapode hypothesis is Grellet-Tinner, Spooner and Worthy 2016 (Quaternary Science Reviews); Text 1 leaves it unattributed. “Roughly 50,000 years ago” rounds Miller's 53.9-43.4 ka. Gifford Miller is a geologist and paleoclimatologist at the University of Colorado. Duplicate scan (all corpora, all hits read): Genyornis, megapode (one live transitions item on megapode mound incubation, a different idea), Progura, eggshell (29 hits, none on burned eggs, megafauna or Australian extinction), mihirung: no repeat.",
+      "word_count": 146,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). band 6: C builds on the true aDNA failure and B on the human burning, each failing on the protein result; key needs the step from rejecting the megapode to the shells still bearing on Genyornis"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_hidden_assumption.hard.w14b1_06",
+      "template": "S2_hidden_assumption",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nAndrea Ravignani and colleagues played squirrel monkeys sequences of tones in which a tone of one pitch class was followed by one to three tones of a second class and then by another tone of the first class. After the monkeys grew accustomed to such sequences, the researchers tested their reactions to novel sequences, some following the pattern and some violating it. The monkeys distinguished the two kinds and generalized to unheard pitches and longer gaps, so the team concluded that the species can detect dependencies between nonadjacent sounds.\n\nText 2\n\nReanalyzing those data, biologist Stefano Ghirlanda found that the result’s statistical significance hinges on analytical choices, such as omitting certain data points. He also found little evidence that the monkeys generalized to sequences with longer gaps. Moreover, many of the test sequences closely resembled the familiar ones in sound, so the monkeys may have reacted to similarity rather than to the pattern itself.",
+      "stem": "Based on the texts, both Ravignani and colleagues (Text 1) and Ghirlanda (Text 2) would most likely agree with which statement?",
+      "options": [
+        "Squirrel monkeys can recognize a pattern in tone sequences even when the gap between related tones is longer than any they heard before.",
+        "Test sequences that closely resemble familiar sequences are especially likely to be treated by monkeys as violations of a pattern.",
+        "Differences in how the monkeys reacted to the test sequences can reveal which sequences the monkeys perceived as unfamiliar.",
+        "Squirrel monkeys are more sensitive than other primates to relationships between sounds that are separated by other sounds."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s conclusion rests on the monkeys’ “reactions to novel sequences”: because the monkeys reacted differently to sequences that followed or violated the pattern, the team inferred what the monkeys detected. Ghirlanda disputes what those reactions show, but he relies on the same logic, suggesting that “the monkeys may have reacted to similarity rather than to the pattern itself.” Both, then, treat the monkeys’ reactions as evidence of which sequences they perceived as new or different.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only (the conflict point stated as fact)",
+          "why_wrong": "Text 1 says the monkeys “generalized to unheard pitches and longer gaps,” but Ghirlanda found “little evidence that the monkeys generalized to sequences with longer gaps.”"
+        },
+        "B": {
+          "recipe": "D3 twisted detail (similarity reversed)",
+          "why_wrong": "Ghirlanda’s point implies the opposite: sequences similar to familiar ones would be treated as familiar, so reactions may reflect similarity; neither text says similar sequences are treated as violations."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text compares squirrel monkeys with other primates."
+        }
+      },
+      "models": [
+        "3.1"
+      ],
+      "sources": [
+        {
+          "what": "Ravignani, Sonnweber, Stobbe, Fitch 2013 Biol Lett (abstract): squirrel monkeys detect abstract non-adjacent dependencies in auditory stimuli; discriminated tone sequences with and without a dependency; generalized to unheard pitch classes and novel dependency distances",
+          "url": "https://europepmc.org/article/MED/24227047"
+        },
+        {
+          "what": "Ghirlanda 2017 PeerJ (abstract): habituated to ABnA sequences (n = 1, 2, 3), tested for reactions to novel grammatical and non-grammatical sequences; significance depends on dichotomizing the response and omitting specific data points; little evidence of generalization to n = 4, 5; many test sequences perceptually similar to habituation sequences, so monkeys may have generalized on perceptual similarity rather than grammaticality",
+          "url": "https://europepmc.org/article/MED/28948102"
+        }
+      ],
+      "notes": "Area: natural science (animal cognition, language evolution). Shared methodological assumption under a dispute (3.1 pattern: both sides rely on the same kind of evidence, here habituation-test reactions, while disagreeing on what it shows). The structure of the sequences (A, then one to three B tones, then A) is from Ghirlanda's description (ABnA, n = 1, 2, 3); “pitch class” is Ravignani's term. Ghirlanda is at Brooklyn College (biologist). Duplicate scan (all corpora, all hits read): Ravignani, Ghirlanda (one harbour-seal rhythm item by Ravignani's group, a different study), squirrel monkey sound or sequence learning (a pending TSP item on squirrel monkey color vision), non-adjacent dependencies, habituation to tone sequences: no repeat.",
+      "word_count": 152,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). band 6: shared assumption beneath a dispute needs abstraction from both methods; A is true for Text 1 only, B inverts Ghirlanda's similarity point"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.hard.w14b1_07",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nAfter Julius Caesar’s assassination in 44 BCE, Rome endured severe food shortages. Much of the responsibility lies with Sextus Pompey, who made Sicily the base of a formidable navy and used it to blockade Italy, preventing provisions from reaching the peninsula. <u>The hunger Romans experienced in this period, in other words, was a product of the struggle for political supremacy.</u>\n\nText 2\n\nAnalyzing volcanic fallout preserved in six Arctic ice cores, Joseph McConnell and colleagues identified one of the most massive eruptions of the last 2,500 years: the eruption of Okmok, a volcano in Alaska, early in 43 BCE. Climate records indicate that the years 43 and 42 BCE ranked among the coldest in the Northern Hemisphere in recent millennia, and the team’s modeling suggests that parts of the Mediterranean region were exceptionally cold and wet for two years afterward, conditions that probably caused crop failures and famine across the region.",
+      "stem": "Based on the texts, how would McConnell and colleagues (Text 2) most likely characterize the underlined claim in Text 1?",
+      "options": [
+        "As overstating the effect of the blockade, because the eruption intensified the conflict that led rival leaders to fight for control of Sicily",
+        "As correct about the blockade’s effects but mistaken about its timing, because the coldest years ended before Sextus Pompey assembled his navy",
+        "As failing to consider that an environmental disturbance probably also contributed to food scarcity around the Mediterranean at that time",
+        "As plausible, because cold and wet conditions after the eruption would have made it harder for ships to carry grain to Italy from Sicily"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim says the hunger in Rome “was a product of the struggle for political supremacy.” Text 2 reports that the Okmok eruption early in 43 BCE made parts of the Mediterranean region “exceptionally cold and wet for two years afterward,” conditions that “probably caused crop failures and famine across the region.” McConnell and colleagues would therefore see the claim as incomplete: it leaves out an environmental cause that probably also made food scarce.",
+      "distractors": {
+        "A": {
+          "recipe": "D6 right verdict, wrong reason",
+          "why_wrong": "Text 2 links the eruption to cold, wet weather and crop failures, not to any intensified conflict or fighting over Sicily."
+        },
+        "B": {
+          "recipe": "D7 half right (accepts part of the claim, adds an unsupported timing objection)",
+          "why_wrong": "Neither text compares the timing of the cold years with the building of Sextus Pompey’s navy; Text 2’s point is that the weather itself probably caused famine."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (weather and shipping)",
+          "why_wrong": "Text 2 connects the cold, wet conditions to “crop failures and famine,” not to difficulties in shipping grain, and it does not treat the political explanation as sufficient."
+        }
+      },
+      "models": [
+        "3.8",
+        "1.15",
+        "2.7"
+      ],
+      "sources": [
+        {
+          "what": "McConnell et al. 2020 PNAS (abstract): six Arctic ice cores; one of the largest eruptions of the past 2,500 y in early 43 BCE, tephra geochemistry identifies Okmok, Alaska; 43 and 42 BCE among the coldest years of recent millennia in the Northern Hemisphere; modeling: specific Mediterranean regions up to 7 C below normal during the 2 y after the eruption and unusually wet; probably resulted in crop failures, famine and disease throughout the Mediterranean",
+          "url": "https://europepmc.org/article/MED/32571905"
+        },
+        {
+          "what": "Sextus Pompey (Wikipedia): son of Pompey the Great, opponent of Caesar; independent state in Sicily, strong navy; blockade around Italy preventing food from reaching the peninsula; 39 BC Pact of Misenum to keep Rome's grain supply open",
+          "url": "https://en.wikipedia.org/wiki/Sextus_Pompey"
+        }
+      ],
+      "notes": "Area: history and climate science. Text 1 is an unattributed author's thesis (no real historian is credited with it); its facts are on the Sextus Pompey page. Text 2 keeps McConnell's hedge (“probably”) and says “parts of the Mediterranean region”, as the abstract's “specific Mediterranean regions”. The second-factor key mirrors 1.15 and 3.8: the political cause is not denied, only shown not to be the only one. Duplicate scan (all corpora, all hits read): Okmok, 43 BCE, Roman Republic (one unrelated FSS-style inferences item on the centuriate assembly), Sextus Pompey, volcano near Rome/Caesar: no repeat.",
+      "word_count": 149,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). band 6: second-factor key paraphrased (environmental disturbance, food scarcity); A and D tie the eruption to the blockade in plausible but unsupported ways, B invents a timing conflict"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_joint_inference.hard.w14b1_08",
+      "template": "S2_joint_inference",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn Africa, the arboreal weaver ant Oecophylla longinoda dominates many mango trees. In 2009 Paul Van Mele and colleagues offered two major mango-infesting fruit fly species a choice between mangoes that ants had previously occupied and mangoes that had never been exposed to ants, with no ants present during the trials. The flies hesitated to land on fruit the ants had occupied and often left without laying eggs, and roughly eight times as many fly pupae emerged from unexposed mangoes.\n\nText 2\n\nInvestigating a related species, Oecophylla smaragdina, Vivek Kempraj and colleagues identified 16 compounds among the volatiles the ants emit and tested them on the Queensland fruit fly. Only one, 1-octanol, provoked an electrophysiological response from the flies’ antennae, and flies laid far fewer eggs when it was present than when exposed to a blend of the ants’ other volatiles that lacked it.",
+      "stem": "Based on the texts, if Van Mele and colleagues (Text 1) and Kempraj and colleagues (Text 2) were aware of the findings of both studies, they would most likely agree with which statement?",
+      "options": [
+        "Fruit flies avoid ant-exposed fruit only when the ants that occupied it belong to the species Oecophylla smaragdina.",
+        "A volatile compound left by the ants, possibly one like 1-octanol, may help explain why the flies avoided ant-exposed mangoes.",
+        "Weaver ants protect mangoes chiefly by capturing the adult fruit flies that land on fruit while the ants are present.",
+        "Of the compounds emitted by weaver ants, 1-octanol is the one that guides the ants toward fruit flies on nearby fruit."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 shows that fruit flies avoided mangoes that ants had occupied even “with no ants present during the trials,” so something the ants left on the fruit deterred them. Text 2 shows that a compound weaver ants emit, 1-octanol, makes fruit flies lay “far fewer eggs.” Together, the findings suggest that a volatile ant compound, possibly one like 1-octanol, may help explain the avoidance seen in Text 1; neither text alone makes that connection.",
+      "distractors": {
+        "A": {
+          "recipe": "D5 overstatement plus D3 (species detail)",
+          "why_wrong": "The ants in Text 1 were Oecophylla longinoda, and flies still avoided the fruit they had occupied, so avoidance is not limited to O. smaragdina."
+        },
+        "C": {
+          "recipe": "D2 contradicted by Text 1",
+          "why_wrong": "In Text 1 the flies avoided ant-exposed fruit “with no ants present,” so capture by ants cannot explain the result."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says 1-octanol acts on the flies, which avoid it; neither text says it guides the ants."
+        }
+      },
+      "models": [
+        "3.4"
+      ],
+      "sources": [
+        {
+          "what": "Van Mele, Vayssieres, Adandonon, Sinzogan 2009 Physiological Entomology (abstract): oviposition of the two main mango fruit fly species (Ceratitis cosyra, Bactrocera invadens) affected by secretions of the dominant arboreal ant Oecophylla longinoda; offered ant-exposed and unexposed mangoes in the absence of the ants, flies reluctant to land on ant-exposed fruits, often take off quickly and fail to oviposit; about eight-fold more puparia from unexposed mangoes; repellence by ant cues rather than direct predation",
+          "url": "https://doi.org/10.1111/j.1365-3032.2009.00685.x"
+        },
+        {
+          "what": "Kempraj, Park, Cameron, Taylor 2022 Sci Rep (abstract): weaver ants used as biocontrol agents in orchards for centuries; 16 compounds in O. smaragdina headspace, only 1-octanol evoked an electrophysiological response from Bactrocera tryoni antennae; greatly reduced oviposition with 1-octanol or a blend containing it, not with a blend lacking it",
+          "url": "https://europepmc.org/article/MED/36130986"
+        }
+      ],
+      "notes": "Area: natural science (chemical ecology). Joint inference from two compatible studies (3.4 pattern, same stem): Text 1 shows avoidance of ant-exposed fruit without ants; Text 2 identifies a deterrent ant volatile in a related ant and fly; the key, hedged (“possibly”, “may”), links the two. Neither passage states the link; Kempraj's abstract notes that earlier work attributed weaver-ant effectiveness in part to deterrent kairomones, but the passage leaves that out so the inference stays the student's. Text 1 does not reproduce Van Mele's own conclusion that cues outweighed predation, so option C is ruled out by the no-ants design. Duplicate scan (all corpora, all hits read): weaver ants (one FSS item on larval silk nests), Oecophylla, fruit fly oviposition near ants, 1-octanol: no repeat.",
+      "word_count": 142,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). band 6: joint inference across two species and designs; A misreads the species, C ignores Text 1's no-ants design, D reverses who the volatile acts on; key hedged as both studies allow"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S4_relate.hard.w14b1_09",
+      "template": "S4_relate",
+      "subtype": "Relationship",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nPaleoanthropologist Wu Liu and colleagues reported in 2015 that Fuyan Cave in southern China had yielded 47 human teeth. The teeth were embedded in sediment beneath flowstone, a mineral crust precipitated by dripping water, and uranium-thorium dating of that crust indicated that the teeth were older than 80,000 years. Given the teeth’s fully modern morphology, Liu’s team concluded that Homo sapiens inhabited southern China tens of thousands of years before reaching Europe.\n\nText 2\n\nAt Fuyan and other caves in the region, Xue-Feng Sun and colleagues applied radiocarbon dating directly to human teeth and analyzed their ancient DNA. The Fuyan teeth proved to originate in the Holocene, approximately the last 12,000 years. Ages obtained from sediments, charcoal, and animal teeth diverged from the ages of the overlying flowstone, frequently by a factor of ten or more, indicating that material in such caves can be eroded and redeposited long after a crust has formed.",
+      "stem": "Which choice best describes how Text 1 and Text 2 relate to each other?",
+      "options": [
+        "Text 1 describes a debate about the age of some fossil teeth, whereas Text 2 explains why researchers on one side of that debate eventually changed their position.",
+        "Text 1 reports a discovery and a conclusion based on how it was dated, whereas Text 2 presents findings suggesting that this dating may not show the age of the remains.",
+        "Text 1 presents evidence that modern humans reached southern China early, whereas Text 2 argues that the flowstone in Fuyan Cave was dated incorrectly by Liu’s team.",
+        "Text 1 draws a conclusion from the modern form of some teeth, whereas Text 2 presents genetic evidence that the teeth did not actually belong to members of the species Homo sapiens."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports that Fuyan Cave “had yielded 47 human teeth” and that Liu’s team concluded that Homo sapiens lived in southern China very early, a conclusion that depends on dating the flowstone above the teeth. Text 2 reports that the Fuyan teeth, dated directly, “proved to originate in the Holocene” and that other ages “diverged from the ages of the overlying flowstone,” because material “can be eroded and redeposited long after a crust has formed.” So Text 2 presents findings suggesting that the flowstone’s age may not show the age of the remains beneath it.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (a debate and a change of position neither text reports)",
+          "why_wrong": "Text 1 presents one team’s discovery and conclusion, not a debate, and Text 2 never says that any researchers changed their position."
+        },
+        "C": {
+          "recipe": "D7 half right (right Text 1 function, wrong Text 2 function)",
+          "why_wrong": "Text 2 does not claim the flowstone was dated incorrectly; it says the ages of other material “diverged from the ages of the overlying flowstone,” so the crust’s age does not reveal the age of what lies beneath it."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (DNA used to deny the species)",
+          "why_wrong": "Text 2 mentions ancient DNA, but the finding it reports concerns the teeth’s age (they “proved to originate in the Holocene”), not whether they belonged to modern humans."
+        }
+      },
+      "models": [
+        "3.11"
+      ],
+      "sources": [
+        {
+          "what": "Sun et al. 2021 PNAS (abstract): claims that Huanglong, Zhiren, Luna and Fuyan fossils show dispersal as early as ca. 120 ka; U-Th dating of capping flowstones ca. 168-70 ka; aDNA and direct AMS 14C on human teeth from Fuyan and Yangjiapo show Holocene age; OSL of sediments and 14C on mammal teeth and charcoal differ from flowstone ages by an order of magnitude or more at most localities; erosion and redeposition or intrusion as recently as the late Holocene",
+          "url": "https://europepmc.org/article/MED/33558418"
+        },
+        {
+          "what": "Liu et al. 2015 Nature (abstract): 47 human teeth from Fuyan Cave, Daoxian, southern China, dated to more than 80,000 years; unequivocally H. sapiens; fully modern morphologies in southern China 30,000-70,000 years earlier than in the Levant and Europe",
+          "url": "https://europepmc.org/article/MED/26466566"
+        }
+      ],
+      "notes": "Area: natural science (paleoanthropology, geochronology). Relation: Text 1 finding plus the inference drawn from its dating; Text 2 new data that undercut the dating basis (3.11 pattern). Text 2 says Sun's team dated “human teeth from Fuyan” and does not claim they dated Liu's 47 specimens (Martinon-Torres et al. 2021 PNAS letter says the teeth Sun dated were new finds, so the passage avoids saying they were the same). “Often by a factor of ten or more” renders the abstract's “an order of magnitude or more at most of these localities”. Duplicate scan (Python regex over satbank/rw, cb_api, transcripts, all spec/rw/waves incl. w4 and w6 to w15, claims.txt, round1/round2; all hits read): Fuyan, Daoxian, flowstone (two unrelated cave-climate items), earliest modern humans in China or East Asia: no item on this subject.",
+      "word_count": 151,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). band 6: C (flowstone misdated) is the strongest trap, since Text 2 says the remains are younger than the flowstone, not that the flowstone dates are wrong; D misreads the DNA result"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w14b1_10",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nScientific instruments are usually designed to answer a particular question. Yet some of the most important results in science have come from instruments that recorded something their builders never set out to look for. Because a sensitive detector registers whatever reaches it, data gathered for one purpose can reveal phenomena that no one had predicted, provided someone takes the unexplained signals seriously.\n\nText 2\n\nThe United States built the Vela satellites to detect the gamma radiation released by nuclear explosions in space, which a 1963 treaty had banned. Beginning in 1967, the satellites recorded flashes of gamma radiation unlike the signature of any known weapon. A team at Los Alamos National Laboratory led by Ray Klebesadel compared when the flashes reached different satellites, estimated where in the sky they had originated, and concluded in 1973 that the bursts came neither from Earth nor from the Sun but from deep space.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely regard the discovery described in Text 2?",
+      "options": [
+        "As unexpected, because satellites built to watch for weapons tests had been considered too insensitive to detect radiation from deep space",
+        "As a warning, because the Los Alamos team at first mistook natural flashes of gamma radiation for evidence of secret weapons tests",
+        "As an illustration of its point, because detectors meant to monitor weapons tests captured a phenomenon unrelated to their purpose",
+        "As an exception, because the Vela satellites answered the question they were designed to answer rather than revealing something new"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 argues that “some of the most important results in science have come from instruments that recorded something their builders never set out to look for.” Text 2 describes satellites built “to detect the gamma radiation released by nuclear explosions in space” that instead recorded “flashes of gamma radiation unlike the signature of any known weapon,” which Klebesadel’s team traced to “deep space.” The author of Text 1 would therefore regard the discovery as an illustration of that point.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 add-on (plausible attitude, invented reason)",
+          "why_wrong": "Neither text says the satellites were thought too insensitive for such radiation; Text 1 stresses that “a sensitive detector registers whatever reaches it.”"
+        },
+        "B": {
+          "recipe": "D1 add-on (detail neither text gives)",
+          "why_wrong": "Text 2 says only that the flashes were “unlike the signature of any known weapon”; it never says the team took them for secret tests, and Text 1 treats such signals as an opportunity, not a danger."
+        },
+        "D": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "The satellites recorded bursts from “deep space,” not weapons tests, so the discovery is the kind of unpredicted result Text 1 describes, not an exception to it."
+        }
+      },
+      "models": [
+        "1.11",
+        "2.2",
+        "2.6"
+      ],
+      "sources": [
+        {
+          "what": "Gamma-ray burst (Wikipedia), History: first observed in the late 1960s by the U.S. Vela satellites, built to detect gamma radiation pulses from nuclear weapons tested in space (concern about secret tests after the 1963 Nuclear Test Ban Treaty); July 2, 1967 flash unlike any known nuclear weapons signature; Los Alamos team led by Ray Klebesadel; arrival times at different satellites gave rough sky positions of 16 bursts and ruled out a terrestrial or solar origin; published 1973 in the Astrophysical Journal as “Observations of Gamma-Ray Bursts of Cosmic Origin”",
+          "url": "https://en.wikipedia.org/wiki/Gamma-ray_burst"
+        }
+      ],
+      "notes": "Area: natural science (astronomy, history of science). Replaced in review: the Dmanisi subject repeated the premise of pending boundaries.S2_intro_comma.medium.w6b5_14 (five varied skulls suggesting several species are one). Case fits frame with Text 1 speaking (1.11 pattern, As-adjective shell): Text 1 is the author's general claim, unattributed; Text 2 the Vela case. “Deep space” renders “cosmic origin”; “concluded in 1973” is the 1973 publication. Duplicate scan (Python regex over satbank/rw, cb_api, all spec/rw/waves incl. w4 and w6 to w15, claims.txt, round1/round2; all hits read): Vela satellite, gamma-ray burst, Klebesadel, Kamiokande, instruments finding what they were not built for: no repeat (a pending boundaries item on the Vela pulsar is unrelated).",
+      "word_count": 148,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "subject replaced: the Dmanisi premise (five varied skulls suggesting several species are one) repeats pending boundaries.S2_intro_comma.medium.w6b5_14, which the writer's scan misread; new case is the Vela satellites recording gamma-ray bursts (Wikipedia, Gamma-ray burst), same template, stem shell and key letter; claimed in claims.txt and Dmanisi withdrawn there; passage 148 words; own-words script check run"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)",
+        "blind_answer_original": "C",
+        "notes": "original Dmanisi item blind-solved C, agreed; replacement written in review, checked for one defensible answer"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w14b1_11",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nAccording to the Nihon Shoki, an eighth-century chronicle, lightning set fire to Hōryū-ji, a Buddhist temple near Nara, Japan, in 670. Excavations in 1939 uncovered the remains of that original temple, known today as Wakakusa-garan, a short distance southwest of the present buildings, which stand on a slightly different alignment. The present complex is therefore generally regarded as a reconstruction that was begun after the fire and completed around 711.\n\nText 2\n\nTree-ring dating has complicated the standard account of Hōryū-ji’s present buildings. A 2001 study determined that the central pillar of the temple’s five-story pagoda came from a tree felled in 594, and timbers from the main hall, or Kondō, that were preserved during repairs in the 1950s have also proved to be older than 670. Such dates raise the possibility that construction of the Kondō had already begun when fire destroyed Wakakusa-garan.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Some of the timber in the present Kondō was salvaged from the ruins of Wakakusa-garan after the fire.",
+        "Work on the present buildings at Hōryū-ji did not begin until after the fire of 670.",
+        "The five-story pagoda is the oldest of the buildings now standing at Hōryū-ji.",
+        "Wakakusa-garan, the first temple at Hōryū-ji, was destroyed by fire in the seventh century."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports that lightning set fire to Hōryū-ji in 670 and that excavations found “the remains of that original temple, known today as Wakakusa-garan.” Text 2 disagrees about when the present Kondō was begun, but it also refers to the time “when fire destroyed Wakakusa-garan.” Both authors therefore accept that the first temple was destroyed by fire in the seventh century.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (pre-670 timber read as salvage)",
+          "why_wrong": "Neither text says any timber was taken from the ruins; Text 2 explains the early dates instead by the possibility that “construction of the Kondō had already begun” before the fire."
+        },
+        "B": {
+          "recipe": "D4 one text only (the conflict point stated as fact)",
+          "why_wrong": "This is Text 1’s view (a reconstruction “begun after the fire”), but Text 2 raises the possibility that the Kondō was under construction before the fire."
+        },
+        "C": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Text 2 says only that the pagoda’s central pillar came from a tree felled in 594; neither text compares the ages of the buildings."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3"
+      ],
+      "sources": [
+        {
+          "what": "Hōryū-ji (Wikipedia): founded by Prince Shotoku, first temple called Wakakusadera; Nihon Shoki: in 670 all buildings burned by lightning; 1939 excavations found ruins of a temple complex southwest of the prince's palace, not completely within the present complex (Wakakusa-garan), probably burned in 670; temple reconstructed slightly reoriented, completed by around 711; 2001 tree-ring survey: pagoda shinbashira felled in 594; dendrochronology of materials preserved in the 1950s restorations shows some felled before 670, suggesting the current Kondo was already under construction when the 670 fire burned Wakakusa-garan",
+          "url": "https://en.wikipedia.org/wiki/H%C5%8Dry%C5%AB-ji"
+        }
+      ],
+      "notes": "Area: history (Japanese architecture, dendrochronology). Shared premise under a dispute about timing (2.1 pattern: same base, different conclusions). The Nihon Shoki was completed in 720 (eighth-century chronicle). “A short distance southwest of the present buildings” renders the page's “southwest of the prince's palace and not completely within the present temple complex”; “slightly different alignment” renders “slightly reoriented”. Duplicate scan (all corpora, all hits read): Horyu-ji (a pagoda table in CoE w2b1_18 lists its height and date only), Wakakusa, Nihon Shoki (an unrelated boundaries item), Shotoku, shinbashira: no repeat of the rebuilding question.",
+      "word_count": 142,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w14b1_12",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nThe Rhynie chert of Scotland, formed roughly 400 million years ago, preserves some of the earliest communities of animals on land. In 2004 entomologists Michael Engel and David Grimaldi reexamined Rhyniognatha hirsti, a fragmentary fossil from the chert, and concluded that it is the oldest known true insect. The fossil even shares derived characteristics with winged insects, they argued, suggesting that wings may have originated earlier than previously believed.\n\nText 2\n\nUsing three-dimensional imaging techniques, Carolin Haug and Joachim Haug reexamined the specimen of Rhyniognatha hirsti, which consists predominantly of fragments of the head. The jaws that had been the main argument for classifying the animal as an insect, they note, are in fact difficult to interpret. Newly observed structures, including part of the head capsule and a further pair of mouthparts, instead make it more likely that the animal was a myriapod, possibly an early centipede.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "The Rhyniognatha hirsti fossil preserves only a portion of the animal’s body.",
+        "Rhyniognatha hirsti had wings, though none have survived in the fossil.",
+        "Centipedes were the most common animals living in the Rhynie chert ecosystem.",
+        "The jaws of Rhyniognatha hirsti clearly identify the animal as an insect."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The texts disagree about what Rhyniognatha hirsti was: Text 1 calls it “the oldest known true insect,” while Text 2 says it was more likely “a myriapod, possibly an early centipede.” But Text 1 describes the specimen as “a fragmentary fossil,” and Text 2 says it “consists predominantly of fragments of the head.” Both, then, would agree that the fossil preserves only part of the animal.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one text only (overstated)",
+          "why_wrong": "Text 1 suggests only that the fossil shares characteristics with winged insects, and Text 2 doubts that the animal was an insect at all."
+        },
+        "C": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text compares how common different animals were in the Rhynie chert."
+        },
+        "D": {
+          "recipe": "D4 one text only (the conflict point)",
+          "why_wrong": "Text 2 says the jaws “are in fact difficult to interpret,” so the Haugs would reject this statement."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3"
+      ],
+      "sources": [
+        {
+          "what": "Engel, Grimaldi 2004 Nature (abstract): Rhynie chert, Scotland, Pragian, about 396-407 million years ago; fragmentary fossil Rhyniognatha hirsti is the earliest true insect; derived characters shared with winged insects suggest wings originated earlier than previously believed",
+          "url": "https://europepmc.org/article/MED/14961119"
+        },
+        {
+          "what": "Haug, Haug 2017 PeerJ (abstract): Rhyniognatha hirsti interpreted as one of the earliest flying insects; specimen mainly preserves remains of the head; mandible structures used as main argument for an insect, but less easy to interpret; new head capsule remains and an additional pair of mouthparts do not support an insect; more likely a myriapod, possibly a centipede",
+          "url": "https://europepmc.org/article/MED/28584727"
+        }
+      ],
+      "notes": "Area: natural science (paleoentomology). Shared premise beneath a dispute over identity (2.1 pattern). Engel is a paleoentomologist and Grimaldi an entomologist at the American Museum of Natural History. “Roughly 400 million years ago” rounds 396-407 Ma. Duplicate scan (all corpora, all hits read): Rhyniognatha, Rhynie chert, oldest (flying) insect, Haug, Engel and Grimaldi: no repeat.",
+      "word_count": 145,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w14b1_13",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nResearchers have generally assumed that Pleistocene hunter-gatherers had only a modest effect on the ecosystems they lived in. Their populations were small and scattered, and their impact, whatever it was, would be hard to detect in the archaeological record. <u>It is therefore unlikely that people living before the spread of farming reshaped the vegetation of an entire landscape for any length of time.</u>\n\nText 2\n\nAt Neumark-Nord, a lake landscape in Germany, archaeologist Wil Roebroeks and colleagues combined high-resolution records of past vegetation with archaeological evidence from about 125,000 years ago, when Neanderthals lived in the area. During a span of roughly 2,000 years in which hominins were present almost continuously, the vegetation around the lakes was notably open, and the team detected unmistakable ecological traces of hominin activity, including the use of fire, among the factors shaping it.",
+      "stem": "Based on the texts, how would Roebroeks and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "Neanderthals at Neumark-Nord most likely set fires to drive large animals toward hunters.",
+        "Hominins altered vegetation only in regions where their populations were unusually dense.",
+        "The open vegetation at Neumark-Nord resulted from climate rather than from hominin activity.",
+        "Some hominins appear to have helped keep a landscape’s vegetation open over a long period."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that people living before farming are unlikely to have “reshaped the vegetation of an entire landscape for any length of time.” Roebroeks and colleagues found that around the lakes at Neumark-Nord the vegetation was “notably open” during “a span of roughly 2,000 years” of hominin presence, and they detected “unmistakable ecological traces of hominin activity.” Their findings are a counterexample: some hominins long before farming appear to have helped keep a landscape open for a long time.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 add-on (a purpose for the fires)",
+          "why_wrong": "Text 2 mentions fire use but says nothing about why the Neanderthals used fire or about hunting."
+        },
+        "B": {
+          "recipe": "D3 twisted detail (population density)",
+          "why_wrong": "Text 1 mentions sparse populations, but Text 2 never says that hominins at Neumark-Nord were unusually numerous or that impact required dense populations."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 reports “unmistakable ecological traces of hominin activity” among the factors shaping the vegetation, so the team would not credit climate alone."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10"
+      ],
+      "sources": [
+        {
+          "what": "Roebroeks et al. 2021 Sci Adv (abstract): Pleistocene hunter-gatherer impact on ecosystems likely limited, mainly because of low population densities, and hard to detect; Neumark-Nord (Germany), Last Interglacial lake landscape; distinct ecological footprint of hominin activities, including fire use, among factors shaping vegetation; notably open vegetation coincides with a virtually continuous c. 2000-year hominin presence; age c. 125,000 years; title: Landscape modification by Last Interglacial Neanderthals",
+          "url": "https://europepmc.org/article/MED/34910514"
+        }
+      ],
+      "notes": "Area: natural science (Paleolithic archaeology, paleoecology). Counterexample to a received generalization (2.4 and 2.10 pattern), in a plain-statement option shell. Text 1 restates the expectation the abstract itself describes (impact likely limited, low population densities, hard to detect) and draws the author's own conclusion from it. Text 2 keeps the source's hedge: hominins were one contributing factor, not the only one. Duplicate scan (all corpora, all hits read): Neumark-Nord, Neanderthals and vegetation or landscape, hunter-gatherer burning of landscapes, Roebroeks: no repeat.",
+      "word_count": 137,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_rival_hypothesis.medium.w14b1_14",
+      "template": "S1_rival_hypothesis",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nPaleolithic sites at high latitudes in Russia have generally been attributed to modern humans. But when archaeologist Ludovic Slimak and colleagues reexamined stone tools from Byzovaya, a site on the western flank of the Polar Urals, they found the tools’ manufacturing techniques directly comparable to Mousterian industries, which in Europe have been attributed exclusively to Neanderthals. Because dating places the site’s occupation roughly 31,000 to 34,000 years ago, the team concluded that Byzovaya may have been a late northern refuge for Neanderthals.\n\nText 2\n\nNicolas Zwyns and colleagues maintain that the Byzovaya tools fall within the range of variation found at Early Upper Paleolithic sites, which are associated with modern humans—the interpretation archaeologists accepted before Slimak’s reanalysis. They add that no Neanderthal fossils have been found at Byzovaya. Until such remains are discovered, Zwyns and colleagues argue, there is no evidence that Neanderthals lived at such high latitudes.",
+      "stem": "Based on the texts, how would Zwyns and colleagues (Text 2) most likely respond to the conclusion presented in Text 1?",
+      "options": [
+        "By suggesting that the site is considerably older than the team’s dates indicate, since Neanderthals were widespread in Europe at an earlier time",
+        "By agreeing that Neanderthals reached high latitudes in Russia during this period but questioning whether they were the ones who made the stone tools found at Byzovaya",
+        "By arguing that the tools can be explained as the work of modern humans and that the conclusion lacks support from any human remains at the site",
+        "By pointing out that tools similar to those at Byzovaya have been found at many other sites near the Arctic Circle"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 concludes that Byzovaya “may have been a late northern refuge for Neanderthals” because its tools resemble Mousterian tools. Zwyns and colleagues offer a rival account: the tools “fall within the range of variation found at Early Upper Paleolithic sites, which are associated with modern humans,” and “no Neanderthal fossils have been found at Byzovaya.” They would therefore say that modern humans could have made the tools and that no human remains support the Neanderthal conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 add-on (a dating objection neither text raises)",
+          "why_wrong": "Text 2 does not question the site’s dates; its objection concerns who made the tools."
+        },
+        "B": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Zwyns and colleagues say there is “no evidence that Neanderthals lived at such high latitudes,” so they would not agree that Neanderthals reached them."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Neither text says that similar tools occur at many other Arctic sites; Text 1 says other high-latitude sites have been attributed to modern humans."
+        }
+      },
+      "models": [
+        "2.5"
+      ],
+      "sources": [
+        {
+          "what": "Slimak et al. 2011 Science (abstract): high-latitude Russian Palaeolithic sites considered Upper Palaeolithic (modern humans); Byzovaya, western foothills of the Polar Urals, lithic technology directly comparable with Mousterian industries exclusively attributed to Neandertals; radiocarbon and OSL dates about 28,500 14C BP (about 31,000 to 34,000 cal BP); may represent a late northern refuge for Neandertals",
+          "url": "https://europepmc.org/article/MED/21566192"
+        },
+        {
+          "what": "Zwyns et al. 2012 Science comment (abstract): previous interpretation of Byzovaya as within Early Upper Paleolithic variability remains most parsimonious; pending additional fossil discoveries, no evidence of Neandertals at these high latitudes",
+          "url": "https://europepmc.org/article/MED/22246757"
+        }
+      ],
+      "notes": "Area: natural science (Paleolithic archaeology). Rival hypothesis (2.5 pattern): modern-human makers plus the missing fossils the target does not account for. The link between the Early Upper Paleolithic and modern humans is stated in Slimak's own abstract (“considered as Upper Palaeolithic and thus representing an Arctic expansion of modern humans”). Duplicate scan (all corpora, all hits read): Byzovaya, Mousterian near the Arctic, Slimak, Zwyns: no item on this site (Neanderthal items in the bank concern fire, El Sidron growth, Iberian cave art and Spy-type dating, not a northern refuge).",
+      "word_count": 146,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w14b1_15",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nAlthough dinosaurs were dominant land animals of the Mesozoic era, relatively few dinosaur species lived together at any one time. Biologist Katlin Schroeder and colleagues analyzed 43 dinosaur communities spanning seven continents and 136 million years and found that communities containing megatheropods—carnivores such as tyrannosaurs that weighed over 1,000 kilograms—lacked carnivores weighing 100 to 1,000 kilograms. <u>Juvenile megatheropods, the team concluded, probably occupied that middle-sized predator niche, reducing the number of species in those communities.</u>\n\nText 2\n\nPaleontologist Roger Benson and colleagues contend that the dataset Schroeder’s team relied on is heavily weighted toward communities from Late Cretaceous North America. In most other regions and periods, Benson’s team argues, the gap in carnivore body sizes was probably absent, and the team urges that the hypothesis be tested more broadly, with methods that account for biases in which animals were preserved as fossils.",
+      "stem": "Based on the texts, how would Benson and colleagues (Text 2) most likely respond to the underlined conclusion in Text 1?",
+      "options": [
+        "By arguing that juvenile megatheropods hunted the same prey as adults and therefore could not have filled a separate niche",
+        "By suggesting that the pattern behind the conclusion may hold for certain times and places but not for dinosaur communities in general",
+        "By questioning whether dinosaurs were in fact less diverse than other groups of animals that lived during the Mesozoic era",
+        "By agreeing that the size gap appeared in every region but attributing it to the poor preservation of mid-sized carnivores"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined conclusion is that juvenile megatheropods “probably occupied that middle-sized predator niche,” an explanation for the missing 100- to 1,000-kilogram carnivores. Benson and colleagues say the data are “heavily weighted toward communities from Late Cretaceous North America,” adding that “in most other regions and periods” the gap “was probably absent.” They would therefore limit the conclusion’s scope: the pattern may hold in some times and places but not for dinosaur communities generally.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Text 2 says nothing about what juvenile megatheropods ate; its objection concerns where and when the size gap appears."
+        },
+        "C": {
+          "recipe": "D8 wrong target",
+          "why_wrong": "Benson’s team questions the evidence for the size gap, not whether dinosaurs were less species-rich than other animals."
+        },
+        "D": {
+          "recipe": "D2 wrong side plus D3 twisted detail (preservation bias)",
+          "why_wrong": "Text 2 says the gap “was probably absent” in most other regions, so the team would not agree that it appeared everywhere; preservation bias is something they want tested, not an explanation they offer."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9"
+      ],
+      "sources": [
+        {
+          "what": "Schroeder, Lyons, Smith 2021 Science (abstract): dinosaurs dominated Mesozoic biodiversity but were not speciose; 43 communities across 136 million years and seven continents; communities with megatheropods (more than 1000 kg) lacked carnivores of 100 to 1000 kg; juvenile megatheropods likely filled the mesocarnivore niche, reducing overall taxonomic diversity",
+          "url": "https://europepmc.org/article/MED/33632845"
+        },
+        {
+          "what": "Benson et al. 2022 Science comment (abstract): dataset skewed toward Late Cretaceous North America; the gap was likely absent during other intervals in most geographic regions; urge broader consideration with quantitative evaluation of preservational and dataset biases",
+          "url": "https://europepmc.org/article/MED/35050649"
+        }
+      ],
+      "notes": "Area: natural science (paleoecology). Limit of scope (2.9 pattern: a general conclusion held to apply only locally). Schroeder's reply (Science 2022) says Benson's reanalysis strengthens her conclusions; the item presents only Benson's position as Text 2 and does not claim it is settled. Duplicate scan (all corpora, all hits read): juvenile megatheropods or tyrannosaurs, size gap, mesocarnivore niche (two unrelated mammal-carnivore guild items), Schroeder, Benson: no repeat (a trial CTC item on Nanotyrannus concerns whether a skull is a juvenile T. rex, a different question).",
+      "word_count": 140,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w14b1_16",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nAndean condors, enormous scavenging birds of South America, compete intensely at carcasses, and their feeding is governed by a rigid hierarchy. Because males can weigh up to 50 percent more than females, this hierarchy has been explained chiefly in terms of sex and age: adult males dominate the other birds, and juvenile females are the most subordinate. <u>A condor’s sex and age, it would seem, are sufficient to predict whether it will prevail in a confrontation over food.</u>\n\nText 2\n\nAnalyzing video recordings of condors foraging at experimental feeding stations, biologist Nancy Marinero and colleagues confirmed that adult males behaved despotically toward the other birds. But the team also examined a trait not previously studied in this context: the pigmentation of the birds’ faces. The most pigmented condors also dominated, and when two condors of the same sex and age confronted each other, the individual with more extensive facial pigmentation prevailed.",
+      "stem": "Based on the texts, how would Marinero and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By disputing that adult male condors dominate other condors when the birds gather to feed at a carcass",
+        "By noting that facial pigmentation can decide which of two condors wins even when they are of the same sex and age",
+        "By suggesting that juvenile female condors usually win their contests against heavily pigmented adult males",
+        "By arguing that condors compete less intensely for food at experimental feeding stations than at natural carcasses"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that sex and age “are sufficient to predict whether it will prevail.” Marinero and colleagues agree that adult males dominate, but they found that “when two condors of the same sex and age confronted each other, the individual with more extensive facial pigmentation prevailed.” They would therefore point out that facial pigmentation is a second factor: it can decide a contest that sex and age alone cannot.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "The team “confirmed that adult males behaved despotically toward the other birds,” so it would not dispute their dominance."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 calls juvenile females “the most subordinate,” and nothing in Text 2 says they beat adult males."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text compares competition at experimental stations with competition at natural carcasses."
+        }
+      },
+      "models": [
+        "2.7",
+        "1.15",
+        "3.8"
+      ],
+      "sources": [
+        {
+          "what": "Marinero, Cailly-Arnulphi, Lambertucci, Borghi 2018 PLoS ONE (abstract): Andean condor, extreme sexual dimorphism, males up to 50% heavier; strong hierarchy in foraging; video recordings of agonistic interactions at experimental stations; strong despotism by adult males; despotism also expressed by most pigmented birds, juvenile females completely subordinated and unpigmented; when condors of equal sex and age category fought, the more pigmented individuals were successful; face pigmentation studied for the first time",
+          "url": "https://europepmc.org/article/MED/30356333"
+        }
+      ],
+      "notes": "Area: natural science (animal behavior). Second factor (1.15 and 2.7 pattern): sex and age are not the only determinants of status. Text 1's sufficiency claim is the author's inference from the received sex-and-age account, not attributed to a named researcher. Duplicate scan (all corpora, all hits read): Andean condor (wingspan ranking, puma-kill scavenging, Patagonian marine diet items, different premises), pigmentation and dominance, Marinero: no repeat.",
+      "word_count": 149,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.easy.w14b1_17",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nSnakes possess neither external ears nor eardrums, the structures that enable most terrestrial animals to collect sound traveling through the air and transmit it to the inner ear. Instead, a bone of a snake’s middle ear is connected to its jaw, which frequently rests against the ground. Consequently, <u>snakes have often been described as deaf to airborne sound, able to sense only vibrations passing through the ground</u>.\n\nText 2\n\nBiologist Christian Bech Christensen and colleagues measured brain activity in 11 royal pythons while playing sounds to them through the air. The snakes’ brains responded to low-frequency sounds, particularly those between 80 and 160 hertz. When the researchers measured the snakes’ heads, they discovered that these sounds made the heads vibrate, and they concluded that the inner ear detects these vibrations, enabling pythons to perceive fairly loud airborne sounds.",
+      "stem": "Based on the texts, how would Christensen and colleagues (Text 2) most likely respond to the claim in the underlined portion of Text 1?",
+      "options": [
+        "Snakes are not completely unable to detect sounds that travel through the air.",
+        "Snakes rely more on airborne sounds than on ground vibrations to find their prey.",
+        "Pythons are better at hearing high-frequency sounds than low-frequency sounds.",
+        "Snakes that live in trees have developed eardrums to help them hear sounds."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that snakes are “deaf to airborne sound.” Text 2 reports that the pythons’ brains “responded to low-frequency sounds” played through the air, because the sounds “made the heads vibrate” and the inner ear detected those vibrations. Christensen and colleagues would therefore say that snakes are not completely unable to detect airborne sound.",
+      "distractors": {
+        "B": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 shows that pythons can sense some airborne sounds, but it never compares the importance of airborne sound and ground vibration for finding prey."
+        },
+        "C": {
+          "recipe": "D2 reverses the finding",
+          "why_wrong": "Text 2 says the pythons responded to “low-frequency sounds,” not high-frequency ones."
+        },
+        "D": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text discusses snakes that live in trees, and Text 1 says snakes have no eardrums."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.3"
+      ],
+      "sources": [
+        {
+          "what": "Christensen, Christensen-Dalsgaard, Brandt, Madsen 2012 J Exp Biol (abstract): snakes lack an outer ear and a tympanic middle ear and would be expected to be insensitive to airborne sound; middle ear bone connected to the jaw bones; brainstem evoked potentials in 11 royal pythons; greatest sensitivity 80-160 Hz, sound-pressure threshold 78 dB re 20 uPa; sound-induced head vibrations explain sound-pressure sensitivity; pythons lost effective pressure hearing",
+          "url": "https://europepmc.org/article/MED/22189777"
+        }
+      ],
+      "notes": "Area: natural science (sensory biology). Easy refutation by new data. The key is worded at the source's strength: the pythons sense airborne sound through head vibration, at fairly loud levels (78 dB thresholds), so the key says only that snakes are not completely unable to detect it, and Text 2 says “fairly loud”. “Which often rests on the ground” is the author's gloss on the jaw connection (substrate vibration). Duplicate scan (all corpora, all hits read): snake hearing, deaf, airborne, royal or ball python (official FSS 3a1239d2 is a snake mirror-test item; a pending WiC item measures sea snake hearing sensitivity, a different finding): no repeat.",
+      "word_count": 136,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.easy.w14b1_18",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nSome sushi enthusiasts insist that a dish deserves the name sushi only if it features raw seafood. To these purists, rolls constructed around cooked fillings or vegetables are imitations at best. In their view, the freshness of uncooked fish is what has always defined sushi, and any version that omits it diminishes one of Japan’s most celebrated culinary traditions.\n\nText 2\n\nThe word sushi derives from an archaic Japanese adjective meaning “sour,” a reference to the flavor of the dish’s original form. Narezushi, an early variety of sushi, was prepared by packing fish in salt and rice and allowing it to ferment, sometimes for months, after which the rice was usually discarded. Nigiri, slices of seafood placed on hand-pressed rice, appeared in Edo, present-day Tokyo, only in the 1820s. Today, what defines sushi is not raw fish but rice seasoned with vinegar.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely regard the standard that the purists in Text 1 apply to sushi?",
+      "options": [
+        "As understandable, because raw seafood is still the ingredient that most diners expect to find in sushi",
+        "As unrealistic, because few restaurants outside Japan can obtain seafood fresh enough to be served raw",
+        "As inconsistent, because many of the purists themselves prefer sushi made with cooked eel or shrimp",
+        "As mistaken, because it is based on a misunderstanding of what sushi was like in its earliest forms"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The purists claim that “the freshness of uncooked fish is what has always defined sushi.” The author of Text 2 explains that the original form of sushi was narezushi, fish left to “ferment, sometimes for months,” and that nigiri with fresh seafood appeared “only in the 1820s.” So the author would regard the purists’ standard as mistaken, because it misunderstands what sushi was originally like.",
+      "distractors": {
+        "A": {
+          "recipe": "D6 right attitude is not the author's, wrong reason",
+          "why_wrong": "Text 2 does not discuss what diners expect, and it rejects the idea that raw fish defines sushi."
+        },
+        "B": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text mentions restaurants outside Japan or the difficulty of obtaining fresh seafood."
+        },
+        "C": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text says anything about the purists’ own preferences for cooked fillings."
+        }
+      },
+      "models": [
+        "1.7"
+      ],
+      "sources": [
+        {
+          "what": "Sushi (Wikipedia): vinegared rice is the current defining component; word derived from an archaic adjective meaning sour, referring to the original dish of fish fermented in rice; narezushi stored in fermented rice for possibly months, fish fermented with salt and rice, after which the rice was discarded; nigirizushi (seafood on hand-pressed vinegared rice) invented around 1824 by Hanaya Yohei in Edo, popular in Edo in the 1820s or 1830s",
+          "url": "https://en.wikipedia.org/wiki/Sushi"
+        }
+      ],
+      "notes": "Area: arts and culture (food history). Framework critique on the 1.7 pattern (a purist standard rests on a wrong account of the form's origin), with different wording: the key verdict is “mistaken” and the reason concerns earliest forms. The page also says narezushi fish was fermented “with rice vinegar, salt, and rice”; Text 2 says only salt and rice, and “usually thrown away” softens “discarded”. Text 1 is an unattributed view. Duplicate scan (all corpora, all hits read): sushi (hits are kaiten-zushi, display food models, ateji, an Edo ranking list), narezushi, nigiri, Hanaya Yohei, fermented fish (garum and rakfisk items, not sushi): no repeat.",
+      "word_count": 140,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w14b1_19",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nFootprints preserved in rock at Trachilos, in western Crete, Greece, were described in 2017 as possibly made by an early relative of humans. Geologist Uwe Kirscher and colleagues then set out to work out how old the rock layers holding the prints are. Using foraminifera—microscopic fossils of single-celled marine organisms—together with other evidence from the sediments, they concluded that the footprints are about 6.05 million years old.\n\nText 2\n\nWillem Jan Zachariasse and Lucas Lourens disagree with that date. Their own analysis of the foraminifera in the Trachilos sediments, along with a study of the region’s geology, indicates that the rock layers are much younger, only about 3 million years old. At that time, they point out, Crete was an island separated from the nearest European mainland by roughly 100 kilometers of open sea, which would have placed it out of reach of early humans.",
+      "stem": "Based on the texts, Kirscher and colleagues and Zachariasse and Lourens would most likely agree with which statement?",
+      "options": [
+        "The Trachilos footprints were made by an early relative of humans.",
+        "Crete was joined to the European mainland when the footprints formed.",
+        "The Trachilos footprints are the oldest footprints ever found in Europe.",
+        "Tiny fossils in the rock can help show how old the Trachilos footprints are."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The two teams disagree about the footprints’ age, but both rely on the same kind of evidence. Kirscher and colleagues used “foraminifera—microscopic fossils of single-celled marine organisms,” and Zachariasse and Lourens based their date on “their own analysis of the foraminifera in the Trachilos sediments.” Both would therefore agree that tiny fossils in the rock can help show how old the footprints are.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "Text 1 reports only that the prints were described as “possibly” made by an early human relative, and Zachariasse and Lourens argue that Crete was “out of reach of early humans.”"
+        },
+        "B": {
+          "recipe": "D2 contradicted by Text 2",
+          "why_wrong": "Zachariasse and Lourens say Crete was “an island separated from the nearest European mainland” at that time."
+        },
+        "C": {
+          "recipe": "D1 add-on",
+          "why_wrong": "Neither text compares the Trachilos footprints with other footprints found in Europe."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.12",
+        "2.1"
+      ],
+      "sources": [
+        {
+          "what": "Kirscher et al. 2021 Sci Rep (abstract): updated time frame for the Trachilos section on Crete with the potentially oldest hominin footprints; foraminifera biostratigraphy, calcareous nannoplankton, magnetic polarity and cyclostratigraphy; footprints about 6.05 Ma",
+          "url": "https://europepmc.org/article/MED/34635686"
+        },
+        {
+          "what": "Zachariasse, Lourens 2022 Sci Rep (abstract): hominin-like footprints described by Gierlinski et al. 2017; new foraminifer data show the published 6.05 Ma shallow-marine interpretation is incorrect; Trachilos succession Late Pliocene, exposed some 3 million years ago; Crete then an island separated by about 100 km of open sea from the nearest European mainland, out of reach of Late Pliocene hominins",
+          "url": "https://europepmc.org/article/MED/36323766"
+        }
+      ],
+      "notes": "Area: natural science (geology, paleoanthropology). Easy shared premise under a dated dispute (1.5 and 1.12 pattern: rival conclusions, common ground). Foraminifera are glossed in Text 1 so the key's “tiny fossils” paraphrase is fair at the easy tier. Text 2 says “early humans” for the abstract's “Late Pliocene hominins”. Duplicate scan (all corpora, all hits read): Trachilos, Crete footprints, Gierlinski, Kirscher, Zachariasse: no repeat.",
+      "word_count": 143,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "Text 1 and Text 2 made plainer for the easy tier (“other evidence from the sediments” for fossils plus the magnetic record; “only about 3 million years old” for “belonging to the Late Pliocene”), with a plain clause added to each text to keep length at the models’ median (check_rw)"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against the cited abstract (Europe PMC REST) or page (Wikipedia API)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1473 @@
+{
+  "skill": "Transitions",
+  "slug": "transitions",
+  "part": "w12b2",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "K1_grant_turn",
+        "name": "Concession: grant, then the main claim resumes (but / Still)"
+      },
+      {
+        "code": "K2_qualification",
+        "name": "Concession: supported claim, then a fact that qualifies it"
+      },
+      {
+        "code": "U1_culmination_alt",
+        "name": "Culmination, alternative and place (ultimately, alternatively, there)"
+      },
+      {
+        "code": "P1_purpose_aptness",
+        "name": "Purpose and aptness: goal then deliberate act, or a fitting echo"
+      },
+      {
+        "code": "C3_limiting_fact",
+        "name": "Contrast: positive claim, then a limiting fact about the same subject"
+      },
+      {
+        "code": "C1_two_subject",
+        "name": "Contrast: two subjects, opposite values"
+      },
+      {
+        "code": "A1_addition",
+        "name": "Addition/similarity: a further item of the same kind"
+      },
+      {
+        "code": "S1_spec_restate",
+        "name": "Specification/restatement: exact content or plain rewording"
+      },
+      {
+        "code": "C2_belief_finding",
+        "name": "Contrast: established view or appearance, then a finding that breaks it"
+      },
+      {
+        "code": "E1_consequence",
+        "name": "Cause/effect: condition, principle or evidence, then its consequence"
+      },
+      {
+        "code": "T1_sequence_time",
+        "name": "Sequence/time: next step, earlier or later event, end of a long effort"
+      },
+      {
+        "code": "X1_example",
+        "name": "Example: general claim, then one named instance"
+      },
+      {
+        "code": "E2_motive_action",
+        "name": "Cause/effect: need or judgment, then the action it motivates"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "transitions.K1_grant_turn.hard.w12b2_01",
+      "template": "K1_grant_turn",
+      "subtype": "Concession: grant, then the main claim resumes (but)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Researchers measured the daily energy expenditure of Campbell and grey-headed albatrosses, two seabirds that breed in the same locality, as the parents foraged at sea for their chicks. The species turned out to have similar foraging costs. ______ the species have contrasting life histories and different strategies for exploiting wind while foraging, but those differences did not yield different energy budgets.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For instance,",
+        "Therefore,",
+        "Of course,",
+        "In addition,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text’s main point is that the two albatross species “turned out to have similar foraging costs.” The blank sentence first grants a point that might seem to cut against that finding (“the species have contrasting life histories and different strategies for exploiting wind while foraging”) and then, with “but,” returns to the main point: those differences “did not yield different energy budgets.” “Of course” fits, because it introduces a point the writer concedes before the main claim resumes.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The species’ differences are not an instance of their similar foraging costs; they are a point conceded against that finding, as the “but” that follows shows."
+        },
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "Similar foraging costs did not cause the species to differ in life history or wind use; the sentence concedes those differences rather than drawing them as a conclusion."
+        },
+        "D": {
+          "recipe": "additive decoy",
+          "why_wrong": "The differences are not a further finding pointing the same way as the similar costs; they cut against that finding, which is why the sentence turns with “but.”"
+        }
+      },
+      "models": [
+        "3.17",
+        "3.19"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "species and sexes had similar foraging costs (daily energy expenditure measured with doubly labeled water) in two sympatrically breeding seabirds, Campbell and grey-headed albatrosses, during early chick rearing, despite contrasting life histories and wind-mediated foraging strategies",
+          "url": "https://europepmc.org/article/MED/33268565"
+        }
+      ],
+      "notes": "Subject area: biology (seabird energetics). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "K1_grant_turn has no band-7 official items (spec/rw/band7/transitions.md section 5), so it stays a strong band 6: the 974b5a8c frame (Of course ... but) with an additive, a causal and an example decoy, none killed by a single stated fact."
+      },
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed the passage from 67 to 61 words (dropped the measuring method and \"young\"; \"did not yield different energy budgets\") toward CB's hard median; explanation quote updated"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.K2_qualification.hard.w12b2_02",
+      "template": "K2_qualification",
+      "subtype": "Concession: supported finding, then a fact that qualifies it",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Velvet worms, soft-bodied relatives of arthropods, have two simple eyes. By exploiting the animals’ attraction to dark objects, researchers showed in 2018 that the species Euperipatoides rowelli can resolve visual stimuli whose average brightness matches that of their background. ______ with an estimated spatial resolution of just 15 to 40 degrees, the worms probably cannot spot prey more than a few centimeters away.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "That said,",
+        "Consequently,",
+        "In other words,",
+        "In addition,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text first reports a supported finding: velvet worms “can resolve visual stimuli whose average brightness matches that of their background.” The blank sentence then qualifies that finding without overturning it: the worms “probably cannot spot prey more than a few centimeters away,” given an estimated spatial resolution of “just 15 to 40 degrees.” “That said” fits, because it introduces a limitation on the claim just made.",
+      "distractors": {
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "The worms’ ability to resolve such stimuli is not what limits how far away they can spot prey; the sentence restricts the finding instead of following from it."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence adds a new fact (the estimated resolution and its limits); it does not reword the finding that the worms can resolve stimuli."
+        },
+        "D": {
+          "recipe": "additive decoy",
+          "why_wrong": "The coarse resolution is not a further point in favor of the worms’ visual ability; it restricts that ability, so the sentence qualifies rather than adds."
+        }
+      },
+      "models": [
+        "ecb31049",
+        "3.8"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "velvet worm (onychophoran) Euperipatoides rowelli, pair of simple lateral eyes, spontaneous attraction to dark objects used to show it resolves stimuli with the same average luminance as the background, spatial resolution 15-40 degrees, likely cannot spot prey beyond a few centimetres",
+          "url": "https://europepmc.org/article/MED/29626113"
+        }
+      ],
+      "notes": "Subject area: biology (invertebrate vision). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "Built on ecb31049 (a supported claim, then a record that limits it, key That said), but the limit reads as a limit once B is read, and the decoys (Consequently, In other words, Moreover) carry no strong first-read misreading. Hardening by making B sound positive would let Moreover or a specification reading in, so it is left a strong band 6."
+      },
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 69 to 63 words and rebuilt the last sentence so the limit is stated as a fact (\"with an estimated spatial resolution of just 15 to 40 degrees, the worms probably cannot spot prey more than a few centimeters away\"); \"Taking advantage of\" dangling opener changed to \"By exploiting ..., researchers showed\"; explanation and the Consequently why_wrong updated",
+          "replaced the decoy \"Moreover,\" with \"In addition,\" (same additive recipe): the set matched official 335bbe3e, keyed That said, in three of four options"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.U1_culmination_alt.hard.w12b2_03",
+      "template": "U1_culmination_alt",
+      "subtype": "Culmination: long effort, then its final outcome (ultimately)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In the 1920s, German chemist Fritz Haber set out to extract gold from seawater to help pay his country’s war reparations, since published estimates of 2 to 64 parts per billion made recovery look feasible. He spent years searching for a workable method. ______ he abandoned the project: his analyses of some 4,000 samples found an average of only 0.004 parts per billion.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "To that end,",
+        "In addition,",
+        "Specifically,",
+        "Ultimately,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text describes a long effort: Haber “spent years searching for a workable method” after published estimates had made recovery “look feasible.” The blank sentence gives the final outcome of that effort: “he abandoned the project” because the samples held far less gold than reported. “Ultimately” fits, because it introduces what finally happened after the long search.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned purpose",
+          "why_wrong": "Abandoning the project did not serve Haber’s goal of extracting gold; it ended the attempt."
+        },
+        "B": {
+          "recipe": "additive decoy",
+          "why_wrong": "Giving up the project is not one more step in the search the previous sentence describes; it is the end of that search."
+        },
+        "C": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The blank sentence does not spell out the details of Haber’s exhaustive search; it reports how the search finally ended."
+        }
+      },
+      "models": [
+        "332e75bf",
+        "3.2"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Haber in the 1920s searched exhaustively for a method to extract gold from sea water, published a number of papers, concluded after years of research that the concentration was much lower than reported by earlier researchers and extraction uneconomic",
+          "url": "https://en.wikipedia.org/wiki/Fritz_Haber"
+        },
+        {
+          "what": "research to help pay Germany's reparations after WWI; published values of 2 to 64 ppb made commercial extraction seem possible; after analysis of 4,000 samples averaging 0.004 ppb, Haber stopped the project",
+          "url": "https://en.wikipedia.org/wiki/Brine_mining"
+        }
+      ],
+      "notes": "Subject area: history of science (chemistry). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "Culmination keyed Ultimately as in 332e75bf, but \"he abandoned the project\" names the end of the effort plainly, where 332e75bf's resolution is abstract; the decoys fail on a first look. Offering Hence and Moreover as in the recipe would copy three of 332e75bf's four options, so the set stays."
+      },
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 71 to 63 words (\"spent years searching\" in place of \"searched exhaustively ... and published several papers\", which also states the long effort Ultimately needs); explanation quote updated"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.P1_purpose_aptness.hard.w12b2_04",
+      "template": "P1_purpose_aptness",
+      "subtype": "Purpose: a stated goal, then the deliberate act serving it (to that end)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Between 1847 and 1854, the regents of the University of Deseret, led by Brigham Young, developed the Deseret alphabet, a phonemic script for writing English. Young wanted the alphabet taught thoroughly in Utah Territory’s schools, arguing that it would bring uniformity to English spelling. ______ in 1868 and 1869, four books were printed in the new letters, including two school primers.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In other words,",
+        "To that end,",
+        "By contrast,",
+        "Likewise,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence states a goal: Young “wanted the alphabet taught thoroughly in Utah Territory’s schools.” The blank sentence describes a deliberate step toward that goal: four books, “including two school primers,” were printed in the new letters. “To that end” fits, because it introduces an action taken to serve the stated aim.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence adds new facts (books printed in 1868 and 1869); it does not reword Young’s wish to have the alphabet taught in schools."
+        },
+        "C": {
+          "recipe": "false opposition",
+          "why_wrong": "Printing school primers in the new letters does not contrast with the aim of teaching the alphabet in schools; it supports that aim."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The printing of the books is not a similar, separate case alongside Young’s wish; it is an act carried out in service of that wish."
+        }
+      },
+      "models": [
+        "3.15",
+        "f5149550"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Deseret alphabet: phonemic English-language spelling reform developed 1847-1854 by the board of regents of the University of Deseret under Brigham Young; Young testified before the Utah territorial legislature that the alphabet should 'be thoroughly and extensively taught in all the schools' and said it would introduce uniformity in orthography; in 1868-9 four books were printed (two school primers, the Book of Mormon and a portion of it)",
+          "url": "https://en.wikipedia.org/wiki/Deseret_alphabet"
+        }
+      ],
+      "notes": "Subject area: history (writing systems). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "P1_purpose_aptness has no band-7 official items; a strong band 6 on the f5149550 pattern (goal stated, then To that end before the deliberate act), with restatement, contrast and parallel decoys."
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 64 to 61 words (\"the regents of the University of Deseret\"; \"in Utah Territory's schools\" names the territory, which the old text left unnamed); explanation quote updated"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.C3_limiting_fact.hard.w12b2_05",
+      "template": "C3_limiting_fact",
+      "subtype": "Contrast: a habit, then a one-off exception with a purpose (nevertheless)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Up to a tenth of the Hubble Space Telescope’s observing time is reserved for the director of the Space Telescope Science Institute to allocate. Directors have generally granted this time to astronomers investigating unexpected, short-lived phenomena, such as supernovae. ______ in 1995, Robert Williams, then the director, devoted much of his discretionary time to observing distant galaxies, producing the Hubble Deep Field image.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Nevertheless,",
+        "For this reason,",
+        "Similarly,",
+        "Specifically,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence describes the usual practice: directors “have generally granted this time to astronomers investigating unexpected, short-lived phenomena, such as supernovae.” The blank sentence describes an exception: Williams used much of that time not for a short-lived phenomenon but for “observing distant galaxies.” “Nevertheless” fits, because it signals that this use of the time departed from the practice just described.",
+      "distractors": {
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "The usual practice of granting the time for short-lived events is not a reason for Williams to spend it on distant galaxies; his choice departed from that practice."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "Observing distant galaxies is not a similar case of capturing sudden, short-lived events; it is a different use of the time."
+        },
+        "D": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The blank sentence does not give the details of the usual grants for short-lived events; it describes a use that differed from them."
+        }
+      },
+      "models": [
+        "fc95a352",
+        "3.7"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "up to 10% of HST observation time is Director's Discretionary time, typically awarded to astronomers who wish to study unexpected transient phenomena such as supernovae; Robert Williams, then director of the Space Telescope Science Institute, devoted a substantial fraction of his DD time during 1995 to the study of distant galaxies; result the Hubble Deep Field",
+          "url": "https://en.wikipedia.org/wiki/Hubble_Deep_Field"
+        }
+      ],
+      "notes": "Subject area: astronomy. Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "band7": {
+        "verdict": "band 7",
+        "why": "The fc95a352 frame: a habit (directors grant the time for short-lived phenomena), then a one-off exception keyed Nevertheless with no other adversative on offer; Specifically and Similarly pull because B names one use of that same time, and the student must see Nevertheless used for an exception rather than \"despite that\"."
+      },
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 69 to about 63 words (\"then the director\"; \"the Hubble Deep Field image\") and raised the register toward the band-7 level (\"investigating unexpected, short-lived phenomena\"); explanation updated"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.C1_two_subject.medium.w12b2_06",
+      "template": "C1_two_subject",
+      "subtype": "Contrast: two subjects with opposite values (interrupter after the subject)",
+      "tier": "medium",
+      "passage": "Kyushu Island, the western half of Japan’s southwestern volcanic arc, has thirteen Quaternary volcanoes; the Chugoku district, the eastern half, has only two. According to one research team, old, cold lithosphere subducting beneath Kyushu releases abundant fluids 90 to 100 kilometers down, feeding the region where magma originates. The younger crust beneath Chugoku, ______ gives up most of its fluids at shallower depths, beneath a region without volcanoes.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "for example,",
+        "by contrast,",
+        "moreover,",
+        "therefore,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text compares two subjects. The old lithosphere beneath Kyushu “releases abundant fluids 90 to 100 kilometers down,” feeding the region where magma originates, while the younger crust beneath Chugoku “gives up most of its fluids at shallower depths, beneath a region without volcanoes.” “By contrast” fits, because it marks the second subject as differing from the first.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The sentence about Chugoku’s crust is not an instance of the claim about Kyushu’s lithosphere; it describes a different subject that behaves in a different way."
+        },
+        "C": {
+          "recipe": "additive decoy",
+          "why_wrong": "The sentence does not add another point in the same direction as the one about Kyushu; it describes crust that behaves in the opposite way."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "What happens beneath Kyushu does not cause the crust beneath Chugoku to release its fluids at shallower depths; the two subjects simply behave in opposite ways."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.4"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "SW Japan arc: thirteen Quaternary composite volcanoes in the western half (Kyushu Island), only two in the eastern half (Chugoku district); fluids discharged actively at depths of 90-100 km from old (>50 Ma), cold lithosphere beneath Kyushu; young (15-25 Ma) crust beneath Chugoku releases fluids largely at shallower depths beneath the non-volcanic forearc; more fluid to the magma source region builds more volcanoes",
+          "url": "https://europepmc.org/article/MED/32929150"
+        }
+      ],
+      "notes": "Subject area: earth science (volcanism). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 74 to 68 words (\"According to one research team\", \"90 to 100 kilometers down\", dropped \"descending\"); explanation quote updated"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.C1_two_subject.medium.w12b2_07",
+      "template": "C1_two_subject",
+      "subtype": "Contrast: two subjects with opposite values (two models)",
+      "tier": "medium",
+      "passage": "The hypodermic needle model of mass communication holds that media messages directly influence the individuals who receive them. ______ the two-step flow model, introduced by sociologist Paul Lazarsfeld and colleagues in 1944, holds that most people’s opinions are shaped chiefly by opinion leaders, who absorb media content first and then pass along their own interpretations of it.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Similarly,",
+        "For instance,",
+        "Accordingly,",
+        "However,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text compares two models of mass communication. In the hypodermic needle model, “media messages directly influence the individuals who receive them”; in the two-step flow model, people’s opinions “are shaped chiefly by opinion leaders,” who pass along their own interpretations of media content. “However” fits, because it marks the second model as opposing the first.",
+      "distractors": {
+        "A": {
+          "recipe": "false parallel",
+          "why_wrong": "The two-step flow model does not resemble the hypodermic needle model; it denies that media influence most people directly."
+        },
+        "B": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The two-step flow model is not an instance of the hypodermic needle model; it is a competing model."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "The hypodermic needle model does not lead to the two-step flow model’s claims; the second model departs from the first."
+        }
+      },
+      "models": [
+        "1.17",
+        "2.18"
+      ],
+      "word_count": 57,
+      "sources": [
+        {
+          "what": "two-step flow model: most people form their opinions under the influence of opinion leaders, who in turn are influenced by the mass media; in contrast to the one-step flow of the hypodermic needle (magic bullet) model, in which people are directly influenced by mass media; introduced by Paul Lazarsfeld et al. in 1944; opinion leaders pass on their own interpretation",
+          "url": "https://en.wikipedia.org/wiki/Two-step_flow_of_communication"
+        }
+      ],
+      "notes": "Subject area: social science (communication theory). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "merged the last two sentences (\"opinion leaders, who absorb ...\"), 59 to 57 words"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.A1_addition.medium.w12b2_08",
+      "template": "A1_addition",
+      "subtype": "Addition: a second test of the same method",
+      "tier": "medium",
+      "passage": "Researchers have developed a method for detecting cartels—groups of firms that secretly coordinate prices—by analyzing which firms bid against one another for public contracts. Tested on a school-milk market, the method identified a known cartel. ______ among nearly 150,000 public contracts awarded in the country of Georgia between 2011 and 2016, the groups it flagged were significantly more likely to exhibit classic warning signs of cartel behavior.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In contrast,",
+        "Thus,",
+        "Additionally,",
+        "For example,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text describes a method for detecting cartels and reports one result: in a school-milk market, “the method identified a known cartel.” The blank sentence reports a second, separate result pointing the same way: in Georgia’s contracts, the groups the method flagged “were significantly more likely to exhibit classic warning signs of cartel behavior.” “Additionally” fits, because it adds a further piece of evidence for the method.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "The Georgian result does not oppose the school-milk result; both support the method."
+        },
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "Detecting a known school-milk cartel did not cause the Georgian groups to show signs of cartel behavior; the second finding is a separate test, not a consequence of the first."
+        },
+        "D": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The Georgian study is not an instance of the school-milk result; it is a second, independent application of the method."
+        }
+      },
+      "models": [
+        "2.11",
+        "2.10"
+      ],
+      "word_count": 67,
+      "sources": [
+        {
+          "what": "cartels: firms setting prices collectively, secretive and hard to detect; network of firms built from co-bidding behavior; applied to a market for school milk, the method detects a known cartel; in nearly 150,000 public contracts awarded by the Republic of Georgia 2011-2016, groups with high cohesion and exclusivity significantly more likely to display traditional markers of cartel behavior",
+          "url": "https://europepmc.org/article/MED/31346221"
+        }
+      ],
+      "notes": "Subject area: economics (antitrust, network analysis). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 68 to 67 words (\"awarded in the country of Georgia\", \"the groups it flagged\")"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.S1_spec_restate.medium.w12b2_09",
+      "template": "S1_spec_restate",
+      "subtype": "Specification: a general statement, then its exact content",
+      "tier": "medium",
+      "passage": "The Pioneer plaques are gold-anodized aluminum plates carried by the Pioneer 10 and 11 spacecraft. Among their symbols is a radial pattern that uses pulsars to indicate the spacecraft’s origin. ______ fourteen of the pattern’s lines are labeled with lengthy binary numbers representing the periods of individual pulsars, and the lines’ lengths indicate those pulsars’ relative distances from the Sun.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Specifically,",
+        "In contrast,",
+        "Meanwhile,",
+        "Similarly,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence makes a general statement: the plaques’ radial pattern “uses pulsars to indicate the spacecraft’s origin.” The blank sentence explains exactly how: fourteen lines carry “binary numbers representing the periods of individual pulsars,” and their lengths show the pulsars’ relative distances from the Sun. “Specifically” fits, because it introduces the precise content of the general statement.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "The details of the lines do not contrast with the pattern’s purpose; they explain how the pattern serves it."
+        },
+        "C": {
+          "recipe": "phantom time",
+          "why_wrong": "Nothing is happening at the same time as something else; the sentence describes the same pattern in detail."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The sentence does not describe a second, similar feature; it describes the same radial pattern more precisely."
+        }
+      },
+      "models": [
+        "2.12",
+        "1.19"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "Pioneer plaques: gold-anodized aluminium plaques on Pioneer 10 (1972) and Pioneer 11 (1973), symbols designed to provide information about the origin of the spacecraft; radial pattern of 15 lines, fourteen with long binary numbers standing for the periods of pulsars; lengths of the lines show the relative distances of the pulsars to the Sun",
+          "url": "https://en.wikipedia.org/wiki/Pioneer_plaque"
+        }
+      ],
+      "notes": "Subject area: space exploration. Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 62 to 60 words (\"the lines' lengths\")"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.S1_spec_restate.medium.w12b2_10",
+      "template": "S1_spec_restate",
+      "subtype": "Specification: a general finding, then its exact figure",
+      "tier": "medium",
+      "passage": "A research team analyzed millions of reactions recorded in Reaxys, an extensive chemistry database, and found that the number of new chemical compounds reported each year grew exponentially between 1800 and 2015. ______ that growth proceeded at a stable annual rate of approximately 4.4 percent, a rate that, over the long term, was unaffected by both world wars and by the introduction of new chemical theories.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "On the other hand,",
+        "Previously,",
+        "Likewise,",
+        "Specifically,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence states a general finding: the yearly number of new compounds “grew exponentially between 1800 and 2015.” The blank sentence gives the exact form of that growth: “a stable annual rate of approximately 4.4 percent.” “Specifically” fits, because it introduces the precise detail of the claim just made.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "A stable 4.4 percent rate does not present a contrasting side to exponential growth; it is the exact measure of that growth."
+        },
+        "B": {
+          "recipe": "phantom time",
+          "why_wrong": "The 4.4 percent rate describes the same period, 1800 to 2015, not an earlier one."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "The sentence does not describe a second, similar finding; it gives the precise figure for the finding just stated."
+        }
+      },
+      "models": [
+        "2.12",
+        "2.3"
+      ],
+      "word_count": 66,
+      "sources": [
+        {
+          "what": "millions of reactions in the Reaxys database; chemists have reported new compounds in an exponential fashion from 1800 to 2015 with a stable 4.4% annual growth rate, in the long run neither affected by World Wars nor by the introduction of new theories",
+          "url": "https://europepmc.org/article/MED/31186353"
+        }
+      ],
+      "notes": "Subject area: chemistry (history of science). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "merged the first two sentences, 67 to 66 words"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.C2_belief_finding.medium.w12b2_11",
+      "template": "C2_belief_finding",
+      "subtype": "Contrast: established assumption, then a finding against it (after an introductory phrase)",
+      "tier": "medium",
+      "passage": "Because Venus has a surface temperature of about 450°C and extensive volcanic flows that show no signs of erosion, planetary scientists have generally assumed that erosion by flowing water never shaped its landscape. In a 2020 study, ______ researchers reported valley patterns in Venus’s oldest, most complex terrain units, the tesserae, that resemble patterns produced by such erosion on Earth.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "accordingly,",
+        "however,",
+        "in other words,",
+        "moreover,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence gives the usual assumption: erosion by flowing water “never shaped” Venus’s landscape. The blank sentence reports a finding that cuts against it: valley patterns on Venus “resemble patterns produced by such erosion on Earth.” “However” fits, because it introduces a finding that challenges the established view.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "The assumption that water never shaped Venus does not lead to the discovery of water-like valley patterns; the finding runs against that assumption."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The study’s finding is new information that challenges the assumption; it is not a rewording of it."
+        },
+        "D": {
+          "recipe": "additive decoy",
+          "why_wrong": "The 2020 finding does not add support to the assumption that water never shaped Venus; it points the opposite way."
+        }
+      },
+      "models": [
+        "2.1",
+        "1.1"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "fluvial erosion usually assumed absent on Venus, precluded by a surface temperature of ~450 C and supported by extensive uneroded volcanic flows; the stratigraphically oldest, geologically most complex units, tesserae, exhibit valley patterns morphologically similar to patterns resulting from fluvial erosion on Earth",
+          "url": "https://europepmc.org/article/MED/33188168"
+        }
+      ],
+      "notes": "Subject area: planetary science. Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 61 to 60 words (\"terrain units, the tesserae,\")",
+          "replaced the decoy \"similarly,\" with \"moreover,\": the set matched official c4f7f726, keyed However, in three of four options"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.E1_consequence.medium.w12b2_12",
+      "template": "E1_consequence",
+      "subtype": "Cause/effect: a finding, then the conclusion it licenses (hence)",
+      "tier": "medium",
+      "passage": "In southern Africa, wildlife is often privately owned and sold at game auctions, mostly for use in tourism. Analyzing these auctions, two researchers found that the prices paid for species were not correlated with how much each species contributes to phylogenetic or functional diversity, two measures of biological variety. ______ the researchers questioned whether the game tourism market contributes to biodiversity conservation.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Nevertheless,",
+        "For instance,",
+        "Hence,",
+        "Meanwhile,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text reports that auction prices “were not correlated with how much each species contributes to phylogenetic or functional diversity.” The blank sentence draws a conclusion from that finding: the researchers “questioned whether the game tourism market contributes to biodiversity conservation.” “Hence” fits, because it introduces a conclusion that follows from the evidence just described.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "Doubting the market’s value for conservation does not go against the finding that prices ignore biological variety; it follows from that finding."
+        },
+        "B": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The researchers’ doubt is not an instance of the price finding; it is a conclusion drawn from it."
+        },
+        "D": {
+          "recipe": "phantom time",
+          "why_wrong": "The sentence does not describe something happening at the same time as the analysis; it states what the researchers concluded from it."
+        }
+      },
+      "models": [
+        "2.14",
+        "2.9"
+      ],
+      "word_count": 62,
+      "sources": [
+        {
+          "what": "wildlife in southern Africa often privately owned and traded at game auctions, mostly for tourism; prices were not correlated with species contributions to phylogenetic or functional diversity; the authors question whether the game tourism market contributes towards biodiversity conservation in southern Africa",
+          "url": "https://europepmc.org/article/MED/26911226"
+        }
+      ],
+      "notes": "Subject area: ecology and economics (conservation). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 65 to 62 words (\"were not correlated with\", dropped \"in the region\"); explanation quote updated"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.medium.w12b2_13",
+      "template": "T1_sequence_time",
+      "subtype": "Time: reverse order (previously)",
+      "tier": "medium",
+      "passage": "In 1992, a cargo ship lost 28,800 bath toys in the North Pacific. Using a simulation of ocean surface currents, oceanographers Curtis Ebbesmeyer and James Ingraham correctly predicted that some of the toys would wash ashore in Washington State in 1996. ______ the researchers had entered into that simulation the landing locations of hundreds of toys found along the Gulf of Alaska coast by August 1993.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Previously,",
+        "Similarly,",
+        "Consequently,",
+        "In contrast,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence describes a prediction made with a simulation about toys reaching Washington State in 1996. The blank sentence describes something that happened before then: the researchers “had entered into that simulation” the landing locations of toys found by August 1993. “Previously” fits, because it signals that the third sentence describes an earlier step.",
+      "distractors": {
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "Entering the Alaska landings into the simulation is not a second prediction like the first; it is the earlier work the prediction relied on."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "The prediction about Washington State did not cause the researchers to log the Alaska landings; the logging came first, as “had entered” shows."
+        },
+        "D": {
+          "recipe": "false opposition",
+          "why_wrong": "Logging the landings does not contrast with the prediction; it is the earlier step that made the prediction possible."
+        }
+      },
+      "models": [
+        "2.2",
+        "1.12"
+      ],
+      "word_count": 66,
+      "sources": [
+        {
+          "what": "Floatees (28,800) lost in the North Pacific on 10 January 1992 from the container ship; Seattle oceanographers Curtis Ebbesmeyer and James Ingraham working on an ocean surface current model; 400 toys found along the eastern Gulf of Alaska coast up to August 1993; landfalls logged in Ingraham's computer model OSCUR; using the models they correctly predicted further landfalls in Washington state in 1996",
+          "url": "https://en.wikipedia.org/wiki/Friendly_Floatees_spill"
+        }
+      ],
+      "notes": "Subject area: oceanography. Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 67 to 66 words (dropped \"plastic\", \"landing locations\")"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.P1_purpose_aptness.medium.w12b2_14",
+      "template": "P1_purpose_aptness",
+      "subtype": "Aptness: a fitting echo (fittingly)",
+      "tier": "medium",
+      "passage": "Finnish painter Hugo Simberg’s 1903 work The Wounded Angel shows two boys transporting an injured angel through a park in Helsinki. The angel’s forehead is bandaged, and she clutches a bouquet of snowdrops, flowers that symbolize healing and rebirth. ______ the painting became a source of strength for Simberg, who had been suffering from meningitis, during his own recovery.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In other words,",
+        "By contrast,",
+        "For instance,",
+        "Fittingly,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence describes signs of healing in the painting, such as the snowdrops that “symbolize healing and rebirth.” The blank sentence adds that the painting became a source of strength for Simberg “during his own recovery” from illness. “Fittingly” fits, because the painting’s theme of healing suits the role it played in the painter’s own recovery.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence adds new facts about Simberg’s illness and recovery; it does not reword the description of the painting."
+        },
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "The painting giving Simberg strength during his recovery does not contrast with its imagery of healing; it matches it."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Simberg’s recovery is not an instance of anything the earlier sentences describe; it is a separate fact that suits the painting’s theme."
+        }
+      },
+      "models": [
+        "2.5",
+        "3.13"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "The Wounded Angel (1903) by Finnish symbolist painter Hugo Simberg depicts two boys carrying an injured angel, forehead bandaged; landscape of Elaintarha, Helsinki (a park); she clutches a bunch of snowdrops, symbolic of healing and rebirth; Simberg had been suffering from meningitis, and the painting was a source of strength during his recovery",
+          "url": "https://en.wikipedia.org/wiki/The_Wounded_Angel"
+        }
+      ],
+      "notes": "Subject area: art history (Finnish painting). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w12b2_15",
+      "template": "T1_sequence_time",
+      "subtype": "Time: dated events in order (later)",
+      "tier": "easy",
+      "passage": "In 1931, Moscow’s Cathedral of Christ the Saviour was demolished to make way for the Palace of the Soviets, but work on the palace was abandoned in 1941, during World War II. In 1958, the empty foundation became the Moskva Pool, a huge heated outdoor pool that operated until 1994. ______ between 1995 and 2000, a new cathedral was built on the site.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Specifically,",
+        "Later,",
+        "Similarly,",
+        "In other words,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text follows the site through time: the cathedral was demolished in 1931, the pool opened in 1958, and it operated until 1994. The blank sentence describes the next stage, from 1995 to 2000. “Later” fits, because it signals that the construction of the new cathedral came after the events already described.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The construction of the new cathedral does not give details of the pool described in the previous sentence; it is the next event in the site’s history."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "Building a new cathedral is not similar to converting the foundation into a pool; it is a later and different event."
+        },
+        "D": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence adds a new event; it does not reword the information about the pool."
+        }
+      },
+      "models": [
+        "1.18",
+        "1.12"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Moskva Pool, for a time the world's largest open-air swimming pool, built in 1958 on the foundation of the abandoned Palace of the Soviets; construction of the palace abandoned in 1941 during World War II; pool existed from 1958 until 1994; Cathedral of Christ the Saviour demolished in 1931 to make way for the palace",
+          "url": "https://en.wikipedia.org/wiki/Moskva_Pool"
+        },
+        {
+          "what": "the current cathedral was constructed on the site between 1995 and 2000",
+          "url": "https://en.wikipedia.org/wiki/Cathedral_of_Christ_the_Saviour"
+        }
+      ],
+      "notes": "Subject area: history and architecture (Moscow). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 70 to 63 words (\"to make way for\", \"work on the palace\", \"the empty foundation became\")",
+          "replaced the decoy \"For example,\" with \"Specifically,\": the set matched official 6036ad0e, keyed Later, in three of four options"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w12b2_16",
+      "template": "T1_sequence_time",
+      "subtype": "Time: end of a sequence of efforts (eventually)",
+      "tier": "easy",
+      "passage": "In 1589, English inventor William Lee built the stocking frame, a knitting machine that mimicked the motions of knitting by hand. Lee demonstrated his invention at the English royal court and requested a patent for it. ______ he moved his machines and workmen to France, where King Henry IV granted him a patent and Lee set up stocking manufacturing in Rouen.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In conclusion,",
+        "For instance,",
+        "Eventually,",
+        "Specifically,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text describes Lee’s efforts in order: he built the machine, demonstrated it at the English royal court, and requested a patent. The blank sentence describes what happened after those efforts: he moved to France, where he finally received a patent. “Eventually” fits, because it introduces a later development that came after a period of trying.",
+      "distractors": {
+        "A": {
+          "recipe": "premature summary",
+          "why_wrong": "The blank sentence does not sum up the text; it adds a new event, Lee’s move to France."
+        },
+        "B": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Lee’s move to France is not an instance of his demonstrating the machine or requesting a patent in England; it is a later event."
+        },
+        "D": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The blank sentence does not give details of Lee’s demonstration at the English royal court; it describes what happened afterward."
+        }
+      },
+      "models": [
+        "1.35",
+        "1.29"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "William Lee invented the stocking frame (Four Centuries of Machine Knitting commemorates his invention of the stocking frame in 1589); eventually moved to France with workmen and frames; Henry IV of France granted him a patent; Lee began stocking manufacture in Rouen",
+          "url": "https://en.wikipedia.org/wiki/William_Lee_(inventor)"
+        },
+        {
+          "what": "the machine imitated the movements of hand knitters; Lee demonstrated the device at court and sought a patent; he later took machines and workmen to France",
+          "url": "https://en.wikipedia.org/wiki/Stocking_frame"
+        }
+      ],
+      "notes": "Subject area: history of technology. Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 64 to 61 words (\"a knitting machine\", \"set up stocking manufacturing in Rouen\")"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.X1_example.easy.w12b2_17",
+      "template": "X1_example",
+      "subtype": "Example: general claim, then one concrete instance",
+      "tier": "easy",
+      "passage": "Samuel Butler’s 1872 novel Erewhon satirizes Victorian society. It describes a fictional country whose customs reverse those of Western societies. ______ in Erewhon, people are imprisoned for physical illnesses or misfortunes, while those who commit crimes such as theft are regarded as suffering from a moral ailment and are sent to a “straightener” for treatment.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For example,",
+        "Nevertheless,",
+        "Afterward,",
+        "Similarly,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence makes a general claim: Erewhon’s customs “reverse those of Western societies.” The blank sentence gives one concrete case of this: people are punished for illness, while thieves receive treatment. “For example” fits, because it introduces an instance of the general claim.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "Punishing illness and treating crime does not go against the claim that Erewhon’s customs reverse Western ones; it illustrates that claim."
+        },
+        "C": {
+          "recipe": "phantom sequence",
+          "why_wrong": "The blank sentence does not describe something that happens later; it describes one of the reversed customs that the previous sentence mentions."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The sentence does not describe a second, similar country or novel; it describes Erewhon itself."
+        }
+      },
+      "models": [
+        "1.25",
+        "1.2"
+      ],
+      "word_count": 55,
+      "sources": [
+        {
+          "what": "Erewhon (1872) by Samuel Butler, satire on Victorian society set in a fictional country; illness is crime and crime is illness; citizens imprisoned for physical ailments and misfortune, while those who commit crimes like fraud or theft are seen sympathetically as having moral afflictions and prescribed sessions with a 'straightener'; a satirical inversion of the pattern in western society",
+          "url": "https://en.wikipedia.org/wiki/Erewhon"
+        }
+      ],
+      "notes": "Subject area: literature (Victorian satire). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "replaced the decoy \"Instead,\" with \"Afterward,\": \"Instead\" can be heard as \"instead of what Western societies do\", which fits a passage about reversed customs (second-sense risk, WAVE.md)"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.X1_example.easy.w12b2_18",
+      "template": "X1_example",
+      "subtype": "Example: general claim, then one concrete instance",
+      "tier": "easy",
+      "passage": "In 1698, Russia’s Tsar Peter I introduced a tax on beards in a bid to bring Russian society closer to Western European models. The amount a bearded man was required to pay depended on his social position. ______ wealthy merchants owed 100 rubles annually, whereas peasants paid two half-kopeks upon each entry into a city.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Similarly,",
+        "In other words,",
+        "Nevertheless,",
+        "For instance,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence makes a general claim: the tax a man paid “depended on his social position.” The blank sentence gives a concrete case: wealthy merchants paid 100 rubles a year, but peasants paid only small sums when entering a city. “For instance” fits, because it introduces an example of the general claim.",
+      "distractors": {
+        "A": {
+          "recipe": "false parallel",
+          "why_wrong": "The sentence does not describe a second tax like the beard tax; it shows how the beard tax itself varied."
+        },
+        "B": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence adds specific amounts that the previous sentence did not give; it is not a rewording of that sentence."
+        },
+        "C": {
+          "recipe": "false opposition",
+          "why_wrong": "The different charges for merchants and peasants support the claim that the tax depended on status; they do not go against it."
+        }
+      },
+      "models": [
+        "1.2",
+        "1.26"
+      ],
+      "word_count": 55,
+      "sources": [
+        {
+          "what": "in 1698 Tsar Peter I of Russia instituted a beard tax as part of an effort to bring Russian society in line with Western European models; tax depended on the status of the bearded man; wealthy merchants charged 100 rubles per year; peasants charged two half-kopeks every time they entered a city",
+          "url": "https://en.wikipedia.org/wiki/Beard_tax"
+        }
+      ],
+      "notes": "Subject area: history (Russia). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.C3_limiting_fact.easy.w12b2_19",
+      "template": "C3_limiting_fact",
+      "subtype": "Contrast: a claim about one stage, then a limiting fact about another",
+      "tier": "easy",
+      "passage": "Kinemacolor was a two-color motion picture process first presented publicly in 1909. To shoot films in Kinemacolor, camera operators selected from an assortment of filters, some red-orange and some blue-green, depending on their subject. ______ the finished films were all projected through an identical pair of red and green filters.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Therefore,",
+        "However,",
+        "In addition,",
+        "Similarly,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence says that filming in Kinemacolor involved selecting from “an assortment of” filters depending on the subject. The blank sentence gives a contrasting fact about projection: every film used “an identical pair” of filters. “However” fits, because it introduces a fact that differs from what the previous sentence describes.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "Choosing among many filters during filming does not explain why all films were projected through a single pair; the two facts contrast."
+        },
+        "C": {
+          "recipe": "additive decoy",
+          "why_wrong": "The single pair of projection filters is not another example of variety in filters; it is the opposite of the variety described."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "Projecting every film through one identical pair of filters is not like choosing among an assortment of filters; it is the opposite of that variety."
+        }
+      },
+      "models": [
+        "1.33",
+        "1.10"
+      ],
+      "word_count": 50,
+      "sources": [
+        {
+          "what": "Kinemacolor: two-colour additive process, first shown to the public in 1909; to shoot Kinemacolor films, cameramen had to choose between a variety of red/orange and blue/green filters depending on the subject; despite this, the films were projected through a single set of red and green filters",
+          "url": "https://en.wikipedia.org/wiki/Kinemacolor"
+        }
+      ],
+      "notes": "Subject area: film history. Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "replaced the decoy \"For instance,\" with \"Similarly,\": the set matched official af89fa02, keyed however, in three of four options"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.E1_consequence.easy.w12b2_20",
+      "template": "E1_consequence",
+      "subtype": "Cause/effect: a change, then its consequence",
+      "tier": "easy",
+      "passage": "Soybeans can fix nitrogen, obtaining it from the air, whereas crops such as wheat, corn, and rice demand large amounts of nitrogen. A 2018 study found that in soybean-importing countries such as China, much farmland that once grew soybeans has been converted to these nitrogen-hungry crops. ______ nitrogen pollution has increased in those countries.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Nevertheless,",
+        "For example,",
+        "Consequently,",
+        "Similarly,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that soybeans need little added nitrogen while wheat, corn, and rice “demand large amounts of nitrogen,” and that importing countries have converted soybean land to those crops. The blank sentence gives the result: “nitrogen pollution has increased.” “Consequently” fits, because it introduces an effect of the change just described.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "Rising nitrogen pollution does not go against the switch to nitrogen-hungry crops; it follows from that switch."
+        },
+        "B": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Increased nitrogen pollution is not an instance of farmland being converted; it is a result of that conversion."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The pollution is not a similar, separate change alongside the conversion of farmland; it is caused by the conversion."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.5"
+      ],
+      "word_count": 54,
+      "sources": [
+        {
+          "what": "increased nitrogen (N) pollution after much farmland for domestically cultivated N-fixing soybeans in importing countries was converted to grow high N-demanding crops (wheat, corn, rice, and vegetables); verified at the regional level in China, the largest soybean-importing country",
+          "url": "https://europepmc.org/article/MED/29735661"
+        }
+      ],
+      "notes": "Subject area: agriculture and environment. Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 59 to 54 words (\"in soybean-importing countries such as China\", \"in those countries\")"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.E1_consequence.easy.w12b2_21",
+      "template": "E1_consequence",
+      "subtype": "Cause/effect: a belief, then its consequence (a name)",
+      "tier": "easy",
+      "passage": "First minted in 1741, the Maria Theresa thaler, a silver coin bearing the portrait of the Austrian ruler Maria Theresa, eventually circulated widely throughout the Arab world. Initially, the coin was mistakenly assumed to be French in origin. ______ it acquired the Arabic name al-riyal al-fransi, meaning “the French riyal.”",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In contrast,",
+        "Earlier,",
+        "For instance,",
+        "As a result,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says that the coin “was mistakenly assumed to be French in origin.” The blank sentence gives a result of that belief: the coin was named “the French riyal” in Arabic. “As a result” fits, because the coin’s name followed from the mistaken idea about where it came from.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "The coin’s Arabic name does not contrast with the belief that it was French; it reflects that belief."
+        },
+        "B": {
+          "recipe": "wrong time",
+          "why_wrong": "The naming did not happen before the coin was thought to be French; it came from that belief."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The coin’s name is not an instance of the belief about its origin; it is a consequence of that belief."
+        }
+      },
+      "models": [
+        "1.15",
+        "1.36"
+      ],
+      "word_count": 50,
+      "sources": [
+        {
+          "what": "Maria Theresa thaler, silver bullion coin used in world trade since first minted in 1741, named after Maria Theresa, who ruled Austria (and is depicted on the coin); found throughout the Arab world; initially thought to be of French origin, it acquired the Arab name al-riyal al-fransi, literally the 'French riyal'",
+          "url": "https://en.wikipedia.org/wiki/Maria_Theresa_thaler"
+        }
+      ],
+      "notes": "Subject area: history (money and trade). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.E2_motive_action.easy.w12b2_22",
+      "template": "E2_motive_action",
+      "subtype": "Cause/effect: a problem, then the action it motivates",
+      "tier": "easy",
+      "passage": "Pedestrian crossings marked with Belisha beacons, striped poles topped with yellow globe lamps, had existed in the United Kingdom since the 1930s. As automobile traffic increased, however, the beacons lost their effect: pedestrians and motorists alike had begun to disregard the crossings. ______ from 1949 to 1951, the Ministry of Transport experimented with new designs meant to make the crossings more visible.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For this reason,",
+        "Likewise,",
+        "For example,",
+        "On the other hand,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text describes a problem: as traffic grew, people “had begun to disregard the crossings.” The blank sentence describes the action taken in response: the Ministry of Transport “experimented with new designs meant to make the crossings more visible.” “For this reason” fits, because the problem motivated the action.",
+      "distractors": {
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "Experimenting with new designs is not a second case like pedestrians and drivers ignoring the crossings; it is a response to that problem."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The ministry’s experiments are not an instance of the beacons losing effectiveness; they were a response to it."
+        },
+        "D": {
+          "recipe": "false opposition",
+          "why_wrong": "The ministry’s experiments do not present a contrasting side to the problem; they were a response to it."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.13"
+      ],
+      "word_count": 62,
+      "sources": [
+        {
+          "what": "pedestrian crossings with Belisha beacons in use in the UK since the 1930s (Road Traffic Act 1934); with an increase of car traffic, effectiveness of the beacons was waning, both pedestrians and drivers ignoring the crossing; from 1949 to 1951 the Ministry of Transport experimented with designs to improve visibility and increase usage",
+          "url": "https://en.wikipedia.org/wiki/Zebra_crossing"
+        },
+        {
+          "what": "Belisha beacon: yellow-coloured globe lamp atop a tall black and white striped pole marking pedestrian crossings",
+          "url": "https://en.wikipedia.org/wiki/Belisha_beacon"
+        }
+      ],
+      "notes": "Subject area: history (road safety, UK). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 66 to 62 words (\"the beacons lost their effect\", \"meant to make the crossings more visible\"); explanation quote updated"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    },
+    {
+      "id": "transitions.C1_two_subject.easy.w12b2_23",
+      "template": "C1_two_subject",
+      "subtype": "Contrast: two subjects with opposite values",
+      "tier": "easy",
+      "passage": "English punch engraver William Caslon designed serif typefaces in London. At body-text sizes, his typefaces display only modest contrast between thick and thin strokes. ______ the typefaces Firmin Didot cut in Paris between 1784 and 1811 have high contrast between thick and thin strokes, which helped give them a refined, neoclassical appearance.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Therefore,",
+        "Likewise,",
+        "By contrast,",
+        "In other words,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text compares two sets of typefaces. Caslon’s typefaces “display only modest contrast between thick and thin strokes,” while Didot’s “have high contrast between thick and thin strokes.” “By contrast” fits, because it marks the second subject as differing from the first.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "The modest contrast in Caslon’s typefaces does not cause the high contrast in Didot’s; the two are simply different."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "Didot’s typefaces are not like Caslon’s in this respect; they have high stroke contrast rather than modest contrast."
+        },
+        "D": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The blank sentence describes a different designer’s typefaces; it does not reword the sentences about Caslon."
+        }
+      },
+      "models": [
+        "1.17",
+        "1.14"
+      ],
+      "word_count": 52,
+      "sources": [
+        {
+          "what": "Caslon: serif typefaces designed by William Caslon I in London; level of stroke contrast is modest in body text sizes",
+          "url": "https://en.wikipedia.org/wiki/Caslon"
+        },
+        {
+          "what": "Didot typefaces developed 1784-1811, Firmin Didot cut the letters in Paris; high contrast typeface; calculated construction and thin appearance appealing to the refined tastes of the neoclassical community",
+          "url": "https://en.wikipedia.org/wiki/Didot_(typeface)"
+        }
+      ],
+      "notes": "Subject area: design (typography). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "trimmed 57 to 52 words (\"At body-text sizes\", \"which helped give them\"); explanation quote updated",
+          "replaced the decoy \"Accordingly,\" with \"Therefore,\" (same unearned-cause recipe): the set matched official 0205e563, keyed by contrast, in three of four options"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.P1_purpose_aptness.easy.w12b2_24",
+      "template": "P1_purpose_aptness",
+      "subtype": "Purpose: a goal, then the deliberate act serving it (with this in mind)",
+      "tier": "easy",
+      "passage": "For her 1826 novel The Last Man, which is set in the late twenty-first century and portrays Britain as a republic, Mary Shelley wanted insight into how the British political system of her own era actually operated. ______ she attended meetings of the House of Commons.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "However,",
+        "With this in mind,",
+        "For example,",
+        "Similarly,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence states Shelley’s goal: she “wanted insight into how the British political system of her own era actually operated.” The blank sentence describes what she did to reach that goal: she “attended meetings of the House of Commons.” “With this in mind” fits, because it introduces an action taken to serve the stated aim.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "Attending meetings of the House of Commons does not go against Shelley’s wish to understand government; it serves that wish."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Shelley’s visits to the House of Commons are not an instance of her portraying Britain as a republic; they are a step she took to understand government."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "Attending the meetings is not a second, similar act alongside her wish; it is how she pursued that wish."
+        }
+      },
+      "models": [
+        "1.21"
+      ],
+      "word_count": 46,
+      "sources": [
+        {
+          "what": "The Last Man (1826) by Mary Shelley, set in Europe in the late 21st century; includes discussion of the British state as a republic, for which Shelley sat in meetings of the House of Commons to gain insight into the governmental system of the Romantic era",
+          "url": "https://en.wikipedia.org/wiki/The_Last_Man"
+        }
+      ],
+      "notes": "Subject area: literature (Mary Shelley). Real subject, real names only (no invented people or institutions). Every fact taken from the fetched page(s) in sources (no-fact-check skill, but facts fetched per the wave-9 lesson); passage written in own words and checked by script for 6-word runs shared with the source (only names remain). Duplicate scan (dup.py over satbank/rw, cb_api, waves w4 and w6-w12, claims.txt, round1/round2): no other item on this subject. Option set compared with the same-template official items: no 3-of-4 match; rw_options passes.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "merged the first two sentences (\"For her 1826 novel The Last Man, which is set ... and portrays Britain as a republic, Mary Shelley wanted ...\"), 45 to 46 words, to hold the easy tier's words per sentence after the other easy trims"
+        ],
+        "status": "fixed",
+        "notes": "Transitions: no fact-checking (WAVE.md); every named person (if any) is real and the finding is the one on the writer's fetched source, nothing invented attributed to a real person or body. rw_options and check_rw pass."
+      }
+    }
+  ],
+  "done": true
+}

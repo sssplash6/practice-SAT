@@ -1,0 +1,1159 @@
+{
+  "skill": "Rhetorical Synthesis",
+  "slug": "rhetorical_synthesis",
+  "part": "w11b3",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "EXPL",
+        "name": "Explain (cause, origin, advantage, mechanism, definition, significance)"
+      },
+      {
+        "code": "DIFF",
+        "name": "Difference"
+      },
+      {
+        "code": "AUD_FAM",
+        "name": "Present or describe to an already familiar audience"
+      },
+      {
+        "code": "DESC",
+        "name": "Describe"
+      },
+      {
+        "code": "AUD_NEW",
+        "name": "Introduce or describe to an unfamiliar or new audience"
+      },
+      {
+        "code": "EMPH",
+        "name": "Emphasize one attribute"
+      },
+      {
+        "code": "RANK",
+        "name": "Order or relative degree"
+      },
+      {
+        "code": "EXAMPLE",
+        "name": "Example, or explanation plus example"
+      },
+      {
+        "code": "STUDY",
+        "name": "Research study (aim, method, results)"
+      },
+      {
+        "code": "GEN",
+        "name": "Generalization, with or without support"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "rhetorical_synthesis.EXPL.hard.w11b3_01",
+      "template": "EXPL",
+      "subtype": "Explain why (chain of bullets)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A shot tower is a tall structure built for manufacturing lead shot, the pellets discharged by shotguns.\n• Molten lead is poured through a perforated copper sieve atop the tower.\n• Surface tension draws each falling droplet into a sphere, which solidifies during its descent toward a water-filled basin.\n• Larger droplets must fall farther before solidifying.\n• A 40-meter fall can produce shot up to approximately 2.4 millimeters in diameter; an 80-meter fall, approximately 3.8 millimeters.",
+      "stem": "The student wants to explain why a shot tower’s height limited the size of the shot it could produce. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Because surface tension takes longer to round large droplets than small ones, taller towers were needed to produce larger shot.",
+        "A tower’s height limited the size of its shot because doubling the fall from 40 to 80 meters doubled the diameter of the shot it could produce.",
+        "Because a droplet’s size determines how far it must fall before hardening, a tower could make only shot small enough to solidify within its drop.",
+        "In a shot tower, molten lead poured through a perforated copper sieve descends freely, and surface tension draws each droplet into a sphere as it falls."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to explain why a tower’s height limited the size of its shot. The notes say that each droplet “solidifies during its descent” and that “larger droplets must fall farther before solidifying.” Choice C links these facts: a droplet too large to harden within the tower’s drop could not become shot there, so the height set the largest size.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (goal-shaped: wrong link in the chain)",
+          "why_wrong": "It ties the limit to height, but for the wrong reason: the notes connect the longer fall to solidifying (“larger droplets must fall farther before solidifying”), and they never say that surface tension takes longer to round a large droplet."
+        },
+        "B": {
+          "recipe": "FALSE (goal-shaped: misread numbers)",
+          "why_wrong": "It rests on a doubling the notes do not support: doubling the fall from 40 to 80 meters raises the diameter of the shot from about 2.4 to about 3.8 millimeters, which is less than double."
+        },
+        "D": {
+          "recipe": "OG (describes the process, not the height limit)",
+          "why_wrong": "It accurately describes how the droplets fall and become round, but it says nothing about why the tower’s height limited the size of the shot."
+        }
+      },
+      "models": [
+        "3.13",
+        "3.17",
+        "ee51ad04",
+        "3fa48bf3"
+      ],
+      "word_count": 78,
+      "sources": [
+        {
+          "what": "Wikipedia, Shot tower (fetched): molten lead dropped through a copper sieve high in the tower; surface tension forms tiny spherical balls that solidify as they fall; caught in a water-filled basin; maximum size limited by tower height because larger shot sizes must fall further to solidify; a 40 m drop gives up to #6 shot (2.4 mm), an 80 m drop #2 shot (3.8 mm)",
+          "url": "https://en.wikipedia.org/wiki/Shot_tower"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: science and technology (history of manufacturing). Band 7 moves: a why-goal over a chain (droplets must harden in the fall; larger ones need a longer fall; so height caps the size); two goal-shaped FALSE options (a reversed link; a doubling misread from 2.4 and 3.8 mm, ratio 1.58) and one OG process description; the key states the derived relation without the raw numbers. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no shot tower, lead shot or molten-lead item; the only falling-drop item is the Plateau-Rayleigh boundaries item w11b2_02 (a water jet breaking into drops), a different premise.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "notes: \"a 40-meter drop yields shot approximately 2.4 mm\" narrowed to \"a 40-meter fall can produce shot up to approximately 2.4 millimeters\", as the page says (\"can produce up to #6 shot\")",
+          "eased the hard register a little (perforated sieve \"positioned near the tower’s summit\" and \"lengthier descent\" replaced with plainer words)",
+          "key paraphrased away from the bullet it echoed (\"larger droplets require a longer descent to solidify\")",
+          "A rewritten from a plain reversal into a wrong-link reason (rounding time instead of solidifying), so it is not killed by restating one bullet"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Matches the EXPL band-7 recipe and 3.17: a why-goal over a three-bullet chain (droplets harden in the fall, bigger ones need a longer fall, so height caps size); the key states the derived relation in its own words without the numbers; two goal-shaped false options (a wrong link that still blames height, a doubling misread from 2.4 and 3.8 mm that needs arithmetic to reject) and one OG process description."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.hard.w11b3_02",
+      "template": "DIFF",
+      "subtype": "Contrast on a named dimension",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• In 1889, Ethiopia’s ruler Menelik II and Pietro Antonelli, representing Italy, signed the Treaty of Wuchale.\n• Its Amharic and Italian versions were meant to convey identical information.\n• The Amharic version of Article 17 stated that the emperor could use the Italian government in its relations with foreign powers.\n• The Italian version declared that Ethiopia must handle all of its foreign affairs through Italian authorities.\n• Citing its version, Italy told other European governments that Ethiopia had become an Italian protectorate.",
+      "stem": "The student wants to compare what the two versions of Article 17 required of Ethiopia. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Whereas the Amharic version of Article 17 merely permitted the emperor to use Italy in foreign dealings, the Italian version made doing so mandatory.",
+        "The treaty’s Amharic and Italian versions, including Article 17, were meant to convey identical information.",
+        "While the Italian version of Article 17 left the decision about using Italy for foreign dealings to the emperor, the Amharic version made it obligatory.",
+        "Citing the Italian version of Article 17, Italy told other European governments that Ethiopia had become an Italian protectorate."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to compare what the two versions of Article 17 required of Ethiopia. According to the notes, the Amharic version said the emperor “could use the Italian government,” while the Italian version said Ethiopia “must handle all of its foreign affairs through Italian authorities.” Choice A sets these side by side: one version offered a choice, and the other imposed a duty.",
+      "distractors": {
+        "B": {
+          "recipe": "REL (similarity instead of difference)",
+          "why_wrong": "It states what the versions were meant to have in common rather than how their requirements differed."
+        },
+        "C": {
+          "recipe": "FALSE (goal-shaped: versions swapped)",
+          "why_wrong": "It makes the right kind of contrast but swaps the versions: the notes give the permissive wording (“could use”) to the Amharic version and the obligation (“must handle”) to the Italian version."
+        },
+        "D": {
+          "recipe": "PART (one version and its use)",
+          "why_wrong": "It reports how Italy used its version but never mentions the Amharic version, so it compares nothing."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.14",
+        "e98b1690",
+        "de01ccef"
+      ],
+      "word_count": 79,
+      "sources": [
+        {
+          "what": "Wikipedia, Treaty of Wuchale (fetched): signed 2 May 1889 by Menelik II and Count Pietro Antonelli representing Italy; written in Amharic and Italian, Article 19 saying both versions present the same information; Amharic Article 17: the emperor 'can use' the Italian government for all business with other powers; the Italian version obliged Ethiopia to conduct all foreign affairs through Italian authorities; in October 1889 Italy told the other European governments that Ethiopia was an Italian protectorate",
+          "url": "https://en.wikipedia.org/wiki/Treaty_of_Wuchale"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: history (Ethiopia and Italy, 1889). Band 6 (planned): the compared dimension is the duty each version placed on Ethiopia, not the languages or the signers; distractors REL, a goal-shaped swap, and PART. Menelik II is called the ruler, since the page says he signed as king of Shewa acting as emperor; Antonelli is given no job title (the page says only that he represented Italy). Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no Wuchale (also Ucciale, Uccialli) or treaty-translation item; the only Menelik item concerns eucalyptus for Addis Ababa firewood (transitions w1b2_12).",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "eased the hard register: bullet 3 “could employ the Italian government in diplomatic dealings with foreign powers” became “could use the Italian government in its relations with foreign powers”; “intended” became “meant” and “informed” became “told” (also in B and D)",
+          "explanation and C rationale requoted to the new wording"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Planned band 6. The compared dimension (what each version required) is not the obvious one (languages, signers), and C is a goal-shaped swap that needs the notes to reject; but B and D fail on the goal type alone, so it reads as a strong band 6, not 7."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_FAM.hard.w11b3_03",
+      "template": "AUD_FAM",
+      "subtype": "Present findings to a familiar audience",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The carcass ratio of an elephant population is the number of dead elephants counted divided by the total number counted, living and dead.\n• The ratio is a measure of recent mortality.\n• Schlossberg and colleagues analyzed data from the Great Elephant Census, a 2014–2015 aerial survey of savannah elephants in 19 countries.\n• Across survey areas, carcass ratios were lower where vegetation was greener and where countries received more international development aid.\n• Across larger ecosystems, carcass ratios were higher where droughts were more frequent.",
+      "stem": "The student wants to present the study’s findings to an audience already familiar with carcass ratios. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Schlossberg and colleagues found that carcass ratios (the share of counted elephants that were dead, a measure of recent mortality) were lower in greener areas and higher where droughts were frequent.",
+        "Schlossberg and colleagues examined carcass ratios using Great Elephant Census data, which an aerial survey of savannah elephants in 19 countries gathered in 2014 and 2015.",
+        "Schlossberg and colleagues found that carcass ratios were higher where vegetation was greener and where countries received more development aid.",
+        "Schlossberg and colleagues found that carcass ratios were lower in greener areas and in countries receiving more development aid but higher in ecosystems with frequent droughts."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to present the findings to readers who already know what a carcass ratio is. Choice D gives the findings in the notes: ratios “were lower where vegetation was greener and where countries received more international development aid” and “were higher where droughts were more frequent.” It uses the term without defining it, which suits an audience already familiar with it.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (re-defines the familiar term)",
+          "why_wrong": "Its findings are accurate, but it stops to explain what a carcass ratio is, which this audience already knows."
+        },
+        "B": {
+          "recipe": "OG (data and method, no findings)",
+          "why_wrong": "It describes the data the team used but reports none of the study’s findings."
+        },
+        "C": {
+          "recipe": "FALSE (goal-shaped: reversed direction)",
+          "why_wrong": "It presents findings without re-defining the term, but it reverses them: the notes say carcass ratios were lower, not higher, where vegetation was greener and aid was greater."
+        }
+      },
+      "models": [
+        "3.7",
+        "2.1",
+        "39ccb463"
+      ],
+      "word_count": 83,
+      "sources": [
+        {
+          "what": "Schlossberg, Gobush, Chase, Elkan, Grossmann, Kohi 2020, Ecological Applications, 'Understanding the drivers of mortality in African savannah elephants', abstract (fetched via Europe PMC; authors from the Crossref record): Great Elephant Census, a 19-country aerial survey of savannah elephants in 2014 and 2015; carcass ratio = dead to live plus dead elephants, an index of recent mortality; at survey-stratum scale strong negative associations with vegetation greenness, overseas development aid and distance to the nearest border; at ecosystem scale carcass ratios increased with drought frequency and decreased with human density and aid",
+          "url": "https://doi.org/10.1002/eap.2131"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: science (conservation ecology). Named, real study: no figures beyond those in the abstract (19 countries, 2014–2015); the Crossref record gives only the lead author’s initial, so no first name or job title is used. Band 6 (AUD_FAM has no band-7 official item): the 2.1 D pattern (complete but re-defines the term), a goal-shaped reversal and a method-only option. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no carcass-ratio, Great Elephant Census or elephant-mortality item (also searched Schlossberg); elephant items concern TP53 copies, tusklessness and forest elephant rumbles.",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "drought bullet changed from \"climbed as droughts grew more frequent\" (a change over time) to \"were higher where droughts were more frequent\", as the abstract reports a cross-ecosystem association",
+          "eased the register slightly (“indicates recent mortality” to “is a measure of recent mortality”, “drew on” to “analyzed data from”, “overseas” to “international” development aid), and bullet 1 kept from opening with “An” (a 6-word overlap with the RS intro of w2b4_15)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "AUD_FAM has no band-7 official items, so it cannot be band 7. A strong band 6: A is complete and accurate but re-defines the term (the 2.1 pattern), C is a goal-shaped reversal, B gives method only."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DESC.hard.w11b3_04",
+      "template": "DESC",
+      "subtype": "Describe a process in labelled steps",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The patio process, a technique for extracting silver from ore, is generally credited to Bartolomé de Medina, who established a demonstration refinery in Mexico in 1554.\n• Step 1: Pulverized ore is heaped with salt, water, mercury, and magistral, an impure copper sulfate.\n• Step 2: Laborers or mules mix the heaps, which are distributed across an open patio.\n• Step 3: Over six to eight weeks of sunlight, a chemical reaction liberates the silver, which combines with mercury to form an amalgam.\n• Step 4: The amalgam is washed, strained, and subsequently heated in an oven, vaporizing the mercury and leaving the silver.",
+      "stem": "The student wants to describe how the patio process separates silver from ore. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In the patio process, pulverized ore mixed with mercury and other ingredients is heated in an oven to form an amalgam, which is then spread on a patio until sunlight drives off the mercury.",
+        "In the patio process, pulverized ore mixed with mercury and other ingredients is spread on a patio until the liberated silver forms an amalgam, which is then heated to drive off the mercury.",
+        "In the patio process, pulverized ore is combined with salt, magistral, and mercury, and the silver is separated when laborers wash and strain the heaps across an open patio.",
+        "In the patio process, silver combines with salt and magistral to form an amalgam, which is heated by the sun for six to eight weeks until only the silver remains."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to describe how the process separates silver from ore. Choice B follows the steps in order: the pulverized ore is mixed with mercury and spread on a patio, the liberated silver “combines with mercury to form an amalgam,” and the amalgam is heated, “vaporizing the mercury and leaving the silver.”",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (goal-shaped: oven and patio stages swapped)",
+          "why_wrong": "It has the right ingredients and the right products but swaps the stages: in the notes the amalgam forms on the patio over six to eight weeks of sunlight, and the oven comes last, “vaporizing the mercury and leaving the silver.”"
+        },
+        "C": {
+          "recipe": "FALSE (goal-shaped: wrong separating step)",
+          "why_wrong": "It says the silver is separated by washing and straining the heaps on the patio. In the notes the heaps are only mixed and spread on the patio; the silver is separated when the amalgam is heated in an oven."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: wrong agent and wrong heat)",
+          "why_wrong": "It says silver forms the amalgam with salt and magistral and that the sun’s heat finishes the process; the notes say the silver combines with mercury and the amalgam is heated in an oven."
+        }
+      },
+      "models": [
+        "3.24",
+        "b07a7634",
+        "cfade68d",
+        "2.4"
+      ],
+      "word_count": 100,
+      "sources": [
+        {
+          "what": "Wikipedia, Patio process (fetched): extracts silver from ore by mercury amalgamation; Bartolomé de Medina, a successful Spanish merchant, established a model patio refinery in New Spain (Mexico) in 1554 and is generally credited with the invention; ore ground to fine sand (harina), heaped and combined with salt, water, magistral (an impure copper sulfate) and mercury; mixed by laborers or by horses or mules and spread on a patio (a shallow-walled, open enclosure); after six to eight weeks of mixing and soaking in the sun the silver forms an amalgam with the mercury; washed and strained, then heated in a hooded oven, vaporizing the mercury and leaving the silver",
+          "url": "https://en.wikipedia.org/wiki/Patio_process"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: history and technology (colonial silver refining, Mexico). The page’s “first used at scale” claim is left out (WAVE.md priority lesson); Medina is only “credited” with the process, as the page says. Band 7 moves (b07a7634 pattern): four labelled steps; all three distractors are goal-shaped FALSE versions, each swapping an order, a step or an agent. Passage length sits between the labelled-step models (125 words) and the other DESC models. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no patio-process or silver-amalgamation item (also amalgam, quicksilver, Pachuca, Medina); mercury items concern artisanal gold mining, cinnabar pigment, mercury delay lines and thermometers.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "A rewritten: it put the oven first and spread vaporized mercury on the patio, an order a reader rejects at a glance; it now swaps the patio and oven stages while keeping the right ingredients and products",
+          "bullet 1 now says the process is \"generally credited\" to Medina (the page’s wording) and bullet 3 says \"to form\" for \"forming\"; explanation requoted"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "The b07a7634 shape: four labelled steps and three goal-shaped false descriptions, each changing one stage or agent (patio and oven swapped; washing and straining as the separating step; silver bonding with salt and magistral and the sun finishing the job). Each has the right vocabulary, so rejecting it means tracing the order of the steps; the key paraphrases (liberated silver forms an amalgam, heated to drive off the mercury)."
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w11b3_05",
+      "template": "DIFF",
+      "subtype": "Contrast on a named attribute",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• European countries formed several monetary unions in the nineteenth century, establishing common standards for their currencies.\n• Belgium, France, Italy, and Switzerland established the Latin Monetary Union in 1865.\n• Its coinage was based on both gold and silver, exchanged at a fixed 15.5-to-1 ratio.\n• Denmark and Sweden established the Scandinavian Monetary Union in 1873, and Norway joined in 1875.\n• Its currency unit, the krone, was based on the gold standard.",
+      "stem": "The student wants to emphasize a difference in the metals on which the two unions based their money. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The Latin Monetary Union was established in 1865, eight years before Denmark and Sweden established the Scandinavian Monetary Union.",
+        "The Latin Monetary Union’s coinage was based on both gold and silver, which were exchanged at a fixed 15.5-to-1 ratio.",
+        "Like the Latin Monetary Union, the Scandinavian Monetary Union established common standards for its members’ currencies during the nineteenth century.",
+        "The Latin Monetary Union based its coinage on gold and silver, whereas the Scandinavian union’s krone was based on gold."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize a difference in the metals behind each union’s money. The notes say the Latin union’s coinage “was based on both gold and silver,” while the Scandinavian union’s krone “was based on the gold standard.” Choice D contrasts the two unions on exactly this point.",
+      "distractors": {
+        "A": {
+          "recipe": "REL (difference on the wrong dimension)",
+          "why_wrong": "It contrasts the unions’ founding dates, not the metals their money was based on."
+        },
+        "B": {
+          "recipe": "PART (one union only)",
+          "why_wrong": "It describes the Latin union’s metals but says nothing about the Scandinavian union, so it shows no difference."
+        },
+        "C": {
+          "recipe": "REL (similarity instead of difference)",
+          "why_wrong": "It states what the two unions had in common rather than how their metals differed."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.23",
+        "1.2"
+      ],
+      "word_count": 69,
+      "sources": [
+        {
+          "what": "Wikipedia, Latin Monetary Union (fetched): Belgium, France, Italy and Switzerland, treaty of 23 December 1865; combined gold and silver standard (bimetallism) with a gold-to-silver ratio of 15.5 to 1",
+          "url": "https://en.wikipedia.org/wiki/Latin_Monetary_Union"
+        },
+        {
+          "what": "Wikipedia, Scandinavian Monetary Union (fetched): formed by Denmark and Sweden on 5 May 1873, Norway joining in 1875; common currency unit, the krone/krona, based on the gold standard",
+          "url": "https://en.wikipedia.org/wiki/Scandinavian_Monetary_Union"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: social science (economic history). The goal names the attribute (metals), so the founding-date contrast in A is a difference on the wrong dimension; exactly one shared trait (nineteenth-century unions with common standards) feeds the REL option C. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no monetary-union item in any skill (also currency union, common currency, bimetallism, krone).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w11b3_06",
+      "template": "DIFF",
+      "subtype": "Contrast on a named attribute",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The tachi and the katana are traditional Japanese swords, each with a curved, single-edged blade.\n• The tachi, the earlier design, was particularly effective for warriors fighting on horseback.\n• It was suspended from the belt with its cutting edge facing downward.\n• The katana was used by foot soldiers during the large-scale conflicts of the late fifteenth century.\n• It was inserted through the belt with its cutting edge facing upward.",
+      "stem": "The student wants to emphasize a difference in how the two swords were worn. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Whereas the tachi was suspended from the belt with its edge facing downward, the katana was inserted through the belt with its edge facing upward.",
+        "Both the tachi and the katana are traditional Japanese swords with curved, single-edged blades.",
+        "The tachi was particularly effective for warriors on horseback, whereas the katana was used by foot soldiers.",
+        "The katana, a traditional Japanese sword with a curved, single-edged blade, was inserted through the belt with its cutting edge facing upward."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize a difference in how the swords were worn. The notes say the tachi “was suspended from the belt with its cutting edge facing downward” and the katana “was inserted through the belt with its cutting edge facing upward.” Choice A contrasts these two ways of wearing the swords.",
+      "distractors": {
+        "B": {
+          "recipe": "REL (similarity instead of difference)",
+          "why_wrong": "It names a feature the two swords share, their curved, single-edged blades, rather than a difference in how they were worn."
+        },
+        "C": {
+          "recipe": "REL (difference on the wrong dimension)",
+          "why_wrong": "It contrasts who used the swords, not how they were worn."
+        },
+        "D": {
+          "recipe": "PART (one sword only)",
+          "why_wrong": "It describes how the katana was worn but leaves out the tachi, so it shows no difference."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.11",
+        "1.13"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "Wikipedia, Tachi (fetched): gently curved single-edged blade; the tachi style preceded the katana; most effective used by cavalry; worn hung from the belt with the cutting edge down, as against the scabbard thrust through the belt with the edge upward",
+          "url": "https://en.wikipedia.org/wiki/Tachi"
+        },
+        {
+          "what": "Wikipedia, Katana (fetched): curved, single-edged blade; developed later than the tachi; worn with the edge facing upward; in the large-scale Onin War of the late 15th century, ashigaru (foot soldiers) fought on foot using katana",
+          "url": "https://en.wikipedia.org/wiki/Katana"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: history and material culture (Japan). Exactly one shared trait (curved, single-edged blade) for REL option B; the users contrast in C is a real difference but on the wrong dimension. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no tachi or katana item; the only hit is a katanakake sword-rack source note in an inferences item on another premise.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w11b3_07",
+      "template": "AUD_NEW",
+      "subtype": "Introduce a person to a new audience",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Ignacy Łukasiewicz (1822–1882) was a Polish pharmacist and inventor.\n• In the early 1850s, he developed a method for distilling kerosene from crude petroleum.\n• In 1853, he designed a lamp that burned kerosene.\n• In 1854, he opened an oil mine near Krosno, at Bóbrka.\n• The Bóbrka mine was still operating in 2020.",
+      "stem": "The student wants to introduce Łukasiewicz and his work with kerosene to an audience unfamiliar with him. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In 1853, Łukasiewicz designed a lamp fueled by kerosene, a substance he had previously learned to distill from crude petroleum.",
+        "The oil mine that opened at Bóbrka in 1854 was still operating in 2020, more than 160 years later.",
+        "Polish pharmacist and inventor Ignacy Łukasiewicz developed a method for distilling kerosene from crude petroleum and designed a kerosene lamp in 1853.",
+        "Ignacy Łukasiewicz, who lived from 1822 to 1882, was a pharmacist and inventor from Poland."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to introduce Łukasiewicz and his kerosene work to readers who do not know him. Choice C first identifies him as a “Polish pharmacist and inventor” and then gives his work with kerosene: a method for distilling it from crude petroleum and a lamp that burned it.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (no identifying context)",
+          "why_wrong": "It describes his kerosene work but uses only his surname and never says who he was, which an unfamiliar audience would need."
+        },
+        "B": {
+          "recipe": "OG (a later venture, no introduction)",
+          "why_wrong": "It describes the Bóbrka mine without introducing Łukasiewicz or mentioning kerosene."
+        },
+        "D": {
+          "recipe": "PART (identity without the work)",
+          "why_wrong": "It identifies him but says nothing about his work with kerosene, which the goal asks for."
+        }
+      },
+      "models": [
+        "1.12",
+        "2.8",
+        "2.36"
+      ],
+      "word_count": 51,
+      "sources": [
+        {
+          "what": "Wikipedia, Ignacy Łukasiewicz (fetched): 1822–1882, Polish pharmacist, engineer, businessman, inventor; discovered how to distill kerosene from seep crude oil (work with colleagues from autumn 1852); invented the modern kerosene lamp in 1853; in 1854 opened an oil mine at Bóbrka near Krosno, still operational as of 2020",
+          "url": "https://en.wikipedia.org/wiki/Ignacy_%C5%81ukasiewicz"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: history of science and technology (Poland). The page’s many “world’s first” claims (refinery, oil well, street lamp, modern lamp) are left out (WAVE.md priority lesson); the notes keep only what he did. Job titles (pharmacist, inventor) from the fetched page. B’s “more than 160 years” is derived (1854 to 2020). Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no hit for Łukasiewicz (with and without the Polish letter), Bóbrka, Krosno or kerosene lamps; kerosene appears only as a fuel in data items.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w11b3_08",
+      "template": "AUD_NEW",
+      "subtype": "Introduce to an audience unfamiliar with a concept",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A cabinet of curiosities was a collection of natural specimens and human-made artifacts, of a kind kept by many European rulers.\n• Peter the Great of Russia visited several such collections while traveling through Europe in 1697 and 1698.\n• His own collection, the Kunstkamera, was first exhibited publicly in Saint Petersburg in 1714.\n• Its name derives from a German word meaning “art chamber.”\n• The museum now holds nearly two million items.",
+      "stem": "The student wants to introduce the Kunstkamera to an audience unfamiliar with cabinets of curiosities. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Peter the Great’s Kunstkamera, whose name derives from a German word meaning “art chamber,” was first exhibited publicly in 1714.",
+        "The Kunstkamera began as Peter the Great’s cabinet of curiosities, a collection of natural specimens and human-made artifacts, first exhibited publicly in 1714.",
+        "While traveling through Europe in 1697 and 1698, Peter the Great of Russia visited several collections known as cabinets of curiosities.",
+        "The Kunstkamera in Saint Petersburg, which Peter the Great first exhibited publicly in 1714, now holds nearly two million items."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to introduce the Kunstkamera to readers who do not know what a cabinet of curiosities is. Choice B says the museum began as Peter the Great’s cabinet of curiosities and explains the term as “a collection of natural specimens and human-made artifacts,” so the audience learns both what the Kunstkamera was and what kind of collection that was.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (name and date, no concept)",
+          "why_wrong": "It gives the museum’s name and opening date but never says what kind of collection it was, which this audience needs."
+        },
+        "C": {
+          "recipe": "OG (background, no Kunstkamera)",
+          "why_wrong": "It mentions cabinets of curiosities without explaining them, and it never mentions the Kunstkamera."
+        },
+        "D": {
+          "recipe": "AUD (size and date, no concept)",
+          "why_wrong": "It gives the museum’s location, date and size but not that it began as a cabinet of curiosities or what such a collection was."
+        }
+      },
+      "models": [
+        "2.43",
+        "2.26",
+        "2.35"
+      ],
+      "word_count": 71,
+      "sources": [
+        {
+          "what": "Wikipedia, Kunstkamera (fetched): public museum in Saint Petersburg; name from German Kunstkammer ('art chamber'), a cabinet of curiosities, a collection of natural or cultural artifacts kept by many European rulers; Peter the Great observed such cabinets during the Grand Embassy of 1697–1698; his collection first exhibited to the public at the Summer Palace in 1714 (the museum's founding date); nearly 2,000,000 items",
+          "url": "https://en.wikipedia.org/wiki/Kunstkamera"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: history and culture (museums, Russia). The page’s “Russia’s first public museum” claim is left out (priority lesson), as is the collection of malformed specimens. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no hit for Kunstkamera, Kunstkammer, cabinet of curiosities or Wunderkammer, and no Peter the Great item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "bullet 1: \"assembled by a ruler or wealthy collector\" changed to \"of a kind kept by many European rulers\", as the page says"
+        ],
+        "status": "fixed",
+        "note": "close call with pending WiC w11b2_13 (Johann Daniel Major on arranging collections) judged distinct: a different subject (a Russian museum, not a Kiel professor) and premise (what the museum began as, not a theory of arrangement)"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.medium.w11b3_09",
+      "template": "EMPH",
+      "subtype": "Emphasize a quantity",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Sabah, a Malaysian state on the island of Borneo, is home to Mount Kinabalu, which lies inside Kinabalu Park, listed as a World Heritage Site.\n• The mountain’s vegetation ranges from lowland forest to subalpine scrub at higher elevations.\n• A botanical survey put the number of plant species there at between 5,000 and 6,000.\n• These include more than 600 fern species, compared with approximately 500 throughout Africa.\n• Approximately 50 of Kinabalu’s fern species exist nowhere else.",
+      "stem": "The student wants to emphasize how many species of ferns grow on Mount Kinabalu. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "More than 600 fern species grow on Mount Kinabalu, exceeding the approximately 500 found throughout Africa.",
+        "A botanical survey put the number of plant species on Mount Kinabalu, from lowland forest trees to subalpine scrub, at between 5,000 and 6,000.",
+        "Approximately 50 of the fern species growing on Mount Kinabalu exist nowhere else in the world.",
+        "Mount Kinabalu, in the Malaysian state of Sabah, lies inside Kinabalu Park, which is listed as a World Heritage Site."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize how many fern species grow on the mountain. Choice A gives the number, “more than 600 fern species,” and stresses how large it is by noting that it exceeds the “approximately 500” found throughout Africa.",
+      "distractors": {
+        "B": {
+          "recipe": "OG (all plants, not ferns)",
+          "why_wrong": "It gives the number of plant species in general, not the number of fern species."
+        },
+        "C": {
+          "recipe": "OG (uniqueness, not number)",
+          "why_wrong": "It stresses that some ferns grow only on Kinabalu, which concerns uniqueness rather than how many fern species there are."
+        },
+        "D": {
+          "recipe": "OG (protection)",
+          "why_wrong": "It says how the mountain is protected, not how many ferns grow there."
+        }
+      },
+      "models": [
+        "1.16",
+        "2.40",
+        "2.33"
+      ],
+      "word_count": 77,
+      "sources": [
+        {
+          "what": "Wikipedia, Mount Kinabalu (fetched): in Sabah, Malaysia, on Borneo; protected as Kinabalu Park, a World Heritage Site; flora from lowland forest through montane forest to sub-alpine scrub; a botanical survey estimated 5,000 to 6,000 plant species; over 600 species of ferns, more than the whole of Africa's 500, of which 50 are found nowhere else",
+          "url": "https://en.wikipedia.org/wiki/Mount_Kinabalu"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: science (botany and biodiversity, Borneo). The mountain’s height is left out because the page reports a 1997 re-survey that changed it. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no Kinabalu or Sabah item; fern items concern other premises.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "bullet 2: \"subalpine scrub near the summit\" changed to \"at higher elevations\" (the page puts subalpine scrub at 2,600 to 3,200 m, below a treeless summit zone)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXPL.medium.w11b3_10",
+      "template": "EXPL",
+      "subtype": "Explain why (cause)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Ink traps are small notches that type designers cut into the corners and details of letters in some typefaces.\n• During printing, ink tends to spread into these notches.\n• Without ink traps, the spreading ink would blur the crisp edges of letters printed at small sizes.\n• Matthew Carter gave his typeface Bell Centennial deep ink traps because it was made for AT&T’s telephone directories, which were printed on newsprint.\n• At large sizes or on coated paper, too little ink spreads to fill the traps, so their shapes remain visible.",
+      "stem": "The student wants to explain why some typefaces include ink traps. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Matthew Carter designed the typeface Bell Centennial, which has deep ink traps, for the telephone directories of AT&T.",
+        "At large sizes or on coated paper, the notches in typefaces with ink traps stay visible because too little ink spreads to fill them.",
+        "Ink traps are small notches that type designers cut into the corners and details of letters in some typefaces.",
+        "Some typefaces include ink traps so that spreading ink fills these notches instead of blurring the edges of small printed letters."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to explain why some typefaces include ink traps. The notes say that ink “tends to spread into these notches” and that without them “the spreading ink would blur the crisp edges of letters printed at small sizes.” Choice D joins these facts into the reason: the notches give the spreading ink somewhere to go.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (an example, no reason)",
+          "why_wrong": "It names a typeface that has ink traps and the job it was made for, but it does not say what the traps do or why they are included."
+        },
+        "B": {
+          "recipe": "REL (a reason for a neighboring fact)",
+          "why_wrong": "It explains why the traps remain visible at large sizes or on coated paper, not why designers include them."
+        },
+        "C": {
+          "recipe": "OG (definition)",
+          "why_wrong": "It says what ink traps are but not why typefaces include them."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.3",
+        "3.17"
+      ],
+      "word_count": 89,
+      "sources": [
+        {
+          "what": "Wikipedia, Ink trap (fetched via archive.org, Wikipedia rate-limited): a feature of some typefaces for printing at small sizes; corners or details removed from the letterforms; ink spreads into the removed area when printed; without traps the excess ink would ruin the crisp edge; needed only at small sizes, usually on type for newsprint (classifieds, telephone books); Bell Centennial is an example",
+          "url": "https://en.wikipedia.org/wiki/Ink_trap"
+        },
+        {
+          "what": "Wikipedia, Bell Centennial (fetched via archive.org): sans-serif typeface by Matthew Carter, 1975–1978, commissioned by AT&T for telephone directories; printing at high speed on newsprint; Carter drew deep ink traps that fill in as ink spreads; at larger sizes and on coated paper there is not enough ink spread to fill them and their shapes remain noticeable",
+          "url": "https://en.wikipedia.org/wiki/Bell_Centennial"
+        }
+      ],
+      "notes": "Review replacement for a Mond-process item (nickel separated as a carbonyl gas), which made a second metal-separation process in this batch beside the patio process (w11b3_04). Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the two fetched pages and written in my own words. Subject: arts and technology (typography). Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w4 and w6 to w11, claims.txt and round1/round2): no hit for ink trap, Bell Centennial, Matthew Carter, newsprint, ink spread or phone books (one unrelated Binion phone-book collage); typeface items concern Clearview, Kinneir and Calvert, Bodoni, Atkinson Hyperlegible, Sans Forgetica and OpenDyslexic, other premises.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "item replaced: the Mond process (nickel separated from impurities) twinned the patio process (silver separated from ore) in the same batch; new subject ink traps, claimed in claims.txt, facts from the fetched Ink trap and Bell Centennial pages"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXPL.medium.w11b3_11",
+      "template": "EXPL",
+      "subtype": "Explain how (mechanism)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Spanish engineer Juan de la Cierva invented a rotorcraft called the autogiro around 1920.\n• An autogiro is supported in flight by a large rotor that is not powered by its engine.\n• Instead, the engine drives a conventional propeller, which pulls the aircraft forward.\n• As the autogiro advances, air flowing through the rotor keeps the blades rotating, a phenomenon called autorotation.\n• De la Cierva’s first successful autogiro flew at Getafe, Spain, in 1923.",
+      "stem": "The student wants to explain how an autogiro’s rotor keeps turning even though it is not powered by the engine. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Spanish engineer Juan de la Cierva invented the autogiro around 1920, and his first successful autogiro flew at Getafe, Spain, in 1923.",
+        "Because an engine-driven propeller pulls the autogiro forward, air flows through the rotor and keeps its blades rotating without engine power.",
+        "An autogiro is supported in flight by a large rotor that, unlike its conventional propeller, is not powered by the engine.",
+        "The phenomenon that keeps an autogiro’s rotor turning is called autorotation, and it was used in an aircraft invented by Juan de la Cierva."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to explain how the rotor keeps turning without engine power. The notes say the engine drives “a conventional propeller, which pulls the aircraft forward,” and that “air flowing through the rotor keeps the blades rotating.” Choice B joins these facts into a cause and its effect.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (history of the invention)",
+          "why_wrong": "It gives who invented the autogiro and when it first flew, not how its rotor keeps turning."
+        },
+        "C": {
+          "recipe": "PART (restates the puzzle)",
+          "why_wrong": "It repeats that the rotor is not powered by the engine but gives no explanation of what keeps it turning."
+        },
+        "D": {
+          "recipe": "VAGUE (names the phenomenon without the mechanism)",
+          "why_wrong": "It names autorotation but does not say what it involves: the forward motion and the air flowing through the rotor."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.3",
+        "2.7"
+      ],
+      "word_count": 72,
+      "sources": [
+        {
+          "what": "Wikipedia, Juan de la Cierva (fetched): Spanish civil engineer, pilot and self-taught aeronautical engineer; invented the Autogiro, a rotorcraft, in 1920; a lifting rotor autorotates, continuing to rotate without mechanical drive; the rotor was drawn through the air by a conventional propeller and generated lift; first successful autogyro flown at Getafe aerodrome, Spain, in 1923",
+          "url": "https://en.wikipedia.org/wiki/Juan_de_la_Cierva"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: science and technology (aviation). Job title (engineer) from the fetched page; nothing about his politics is used, and the page’s “world’s first” flight claim is left out. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no hit for autogiro, autogyro, gyroplane, autorotation or de la Cierva; the only spinning-rotor premise is the maple-seed versus dandelion-seed DIFF item, a different subject and goal.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "bullet 5 and option A: \"De la Cierva achieved his first successful autogiro flight\" changed to \"De la Cierva’s first successful autogiro flew\"; the page says it was flown at Getafe by Lt. Gomez Spencer, not by de la Cierva"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.RANK.medium.w11b3_12",
+      "template": "RANK",
+      "subtype": "Order of two events",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Droste effect occurs when a picture contains a smaller copy of itself, which contains a still smaller copy.\n• It is named for a 1904 image on Droste cocoa packaging showing a nurse carrying a box of the same cocoa.\n• Art historians call the technique mise en abyme.\n• Early in the fourteenth century, Giotto’s Stefaneschi Triptych depicted a cardinal offering that same triptych to Saint Peter.\n• Print Gallery, a 1956 lithograph by M. C. Escher, shows a gallery that holds a print of itself.",
+      "stem": "The student wants to emphasize the order in which the Stefaneschi Triptych and the Droste cocoa image were created. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The Droste effect, which art historians call mise en abyme, occurs when a picture contains a smaller copy of itself.",
+        "Print Gallery, a 1956 lithograph by M. C. Escher that shows a gallery holding a print of itself, appeared more than fifty years after the Droste cocoa image.",
+        "Giotto used the effect in his Stefaneschi Triptych nearly six centuries before the 1904 Droste cocoa image that gave the effect its name.",
+        "The Stefaneschi Triptych shows a cardinal offering the triptych to Saint Peter, and the Droste cocoa image shows a nurse carrying a box of the same cocoa."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize which of the two works came first. The notes date the Stefaneschi Triptych to “early in the fourteenth century” and the Droste image to 1904. Choice C states the order and the gap between them: Giotto used the effect nearly six centuries before the image that named it.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (definition)",
+          "why_wrong": "It defines the effect but says nothing about when either work was made."
+        },
+        "B": {
+          "recipe": "REL (order of the wrong works)",
+          "why_wrong": "It compares the dates of Escher’s lithograph and the Droste image, not of the Stefaneschi Triptych and the Droste image."
+        },
+        "D": {
+          "recipe": "LIST (both works, no order)",
+          "why_wrong": "It describes both works side by side but never says which came first."
+        }
+      },
+      "models": [
+        "2.27",
+        "2.44",
+        "2.37"
+      ],
+      "word_count": 84,
+      "sources": [
+        {
+          "what": "Wikipedia, Droste effect (fetched): a picture recursively appearing within itself; named after the image on Droste cocoa packaging designed by Jan Misset in 1904, a nurse carrying a serving tray with a cup of hot chocolate and a box with the same image; known in art history as mise en abyme; anticipated by Giotto early in the 14th century in his Stefaneschi Triptych, whose centre panel shows Cardinal Stefaneschi offering the triptych itself to St. Peter; M. C. Escher's 1956 lithograph Print Gallery portrays a gallery that depicts itself",
+          "url": "https://en.wikipedia.org/wiki/Droste_effect"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: arts (visual art and advertising). Order rests on undisputed dates (early 14th century against 1904); “nearly six centuries” is derived (about 1300 to 1904). Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no hit for the Droste effect, mise en abyme, Stefaneschi or Jan Misset; Giotto appears only in a pigment item and a comet-probe table, and Escher only as part of Escherichia; the Droste-Hulshoff hit is a poet.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXAMPLE.medium.w11b3_13",
+      "template": "EXAMPLE",
+      "subtype": "Explanation and an example",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A clerestory is an upper portion of a wall, set above eye level and fitted with windows.\n• Its purpose is to let in light, air, or both.\n• In Roman basilicas and many Gothic churches, clerestory walls rose above the roofs of the lower side aisles.\n• Clerestories also appear in some buses and trains.\n• An ancient clerestory lit Egypt’s Great Hypostyle Hall, a temple hall of columns: light entered through gaps in stone slabs above the roofs of the adjoining aisles.",
+      "stem": "The student wants to provide an explanation and an example of a clerestory. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "A clerestory, an upper portion of a wall with openings above eye level, lets in light or air; in Egypt’s Great Hypostyle Hall, light entered through such openings above the aisles.",
+        "A clerestory is an upper portion of a wall, set above eye level and fitted with windows, whose purpose is to let in light, air, or both.",
+        "In Egypt’s Great Hypostyle Hall, an ancient temple hall of columns, light entered through gaps in stone slabs above the roofs of the adjoining aisles.",
+        "Clerestories appear not only in Roman basilicas and Gothic churches but also in some buses and trains."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal calls for both an explanation and an example. Choice A explains what a clerestory is, “an upper portion of a wall” with openings “above eye level” that lets in light or air, and then gives the Great Hypostyle Hall, where “light entered through gaps in stone slabs above the roofs of the adjoining aisles,” as an example.",
+      "distractors": {
+        "B": {
+          "recipe": "PART (explanation only)",
+          "why_wrong": "It explains what a clerestory is but gives no example."
+        },
+        "C": {
+          "recipe": "PART (example only)",
+          "why_wrong": "It describes the lighting of the Great Hypostyle Hall but never explains what a clerestory is."
+        },
+        "D": {
+          "recipe": "PART (places without the explanation)",
+          "why_wrong": "It lists kinds of buildings and vehicles with clerestories but does not explain what a clerestory is or does."
+        }
+      },
+      "models": [
+        "2.16",
+        "3.4",
+        "1.19"
+      ],
+      "word_count": 80,
+      "sources": [
+        {
+          "what": "Wikipedia, Clerestory (fetched): a high section of wall that contains windows above eye level, to admit light, fresh air, or both; the upper level of a Roman basilica or of the nave of a Romanesque or Gothic church, rising above the rooflines of the lower aisles; also used in buses and trains; in Egyptian temples such as the Great Hypostyle Hall the hall of columns was lit over the stone roofs of the adjoining aisles through gaps left in the vertical slabs of stone",
+          "url": "https://en.wikipedia.org/wiki/Clerestory"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: arts (architecture). The page’s claim that clerestories originated in Egyptian temples is left out (priority lesson); the hall is used only as an example. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no clerestory or hypostyle item; Karnak appears only in an obelisk table item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.STUDY.medium.w11b3_14",
+      "template": "STUDY",
+      "subtype": "Present the study and its findings",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Enhanced weathering, the spreading of crushed rock such as basalt on farmland, is being studied as a way to draw carbon dioxide out of the air.\n• Its supporters say that the rock may also improve the soil.\n• In 2022, Kirstine Skov and colleagues grew spring oats on farm plots in northeastern England, some with crushed basalt mixed into the soil and some without.\n• Oat yields were significantly higher on the plots that had received basalt.\n• No buildup of potentially toxic elements, such as arsenic, was found in the grain.",
+      "stem": "The student wants to present the study and its findings. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Enhanced weathering, the spreading of crushed rock such as basalt on farmland, may draw carbon dioxide out of the air and improve the soil.",
+        "Kirstine Skov and colleagues grew spring oats on farm plots in northeastern England, some with crushed basalt mixed into the soil and some without.",
+        "Spring oats grown with crushed basalt had significantly higher yields, and no buildup of potentially toxic elements was found in their grain.",
+        "Kirstine Skov and colleagues found that oats grown on English farm plots with crushed basalt yielded significantly more than oats grown without it."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to present both the study and its findings. Choice D says who did the study and what they compared (oats grown on farm plots with and without crushed basalt) and then gives the finding that “oat yields were significantly higher” with basalt.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (background, no study)",
+          "why_wrong": "It explains what enhanced weathering is and what its supporters hope for, but it presents neither the study nor its findings."
+        },
+        "B": {
+          "recipe": "PART (method without findings)",
+          "why_wrong": "It describes how the study was done but gives none of its findings."
+        },
+        "C": {
+          "recipe": "PART (findings without the study)",
+          "why_wrong": "It reports the results but never says who did the study or how it was set up, so the study itself is not presented."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.5"
+      ],
+      "word_count": 89,
+      "sources": [
+        {
+          "what": "Skov, Wardman, Healey, McBride, Bierowiec, Cooper, Edeh, George, Kelland, Mann, Manning, Murphy, Pape, Teh, Turner, Wade, Liu 2024, PLoS One 19(3): e0295031, \"Initial agronomic benefits of enhanced weathering using basalt: A study of spring oat in a temperate climate\", abstract (fetched via Europe PMC; first name Kirstine from the Crossref record): enhanced weathering with crushed basalt can enhance soil health and sequester carbon dioxide; spring oat, 2022 growing season, NE England; control and basalt-amended plots; significantly higher yields (20.5% and 9.3% in direct-drill and ploughed plots); no accumulation of potentially toxic elements (arsenic, cadmium, chromium, nickel) in the grain",
+          "url": "https://doi.org/10.1371/journal.pone.0295031"
+        }
+      ],
+      "notes": "Review replacement for a Korean temple kimchi item (25 samples, greater bacterial diversity), which repeated the idea of the pending RS STUDY w10b3_14 (microbial communities of 500 sourdough starters): a second fermented-food microbe study on the same template. Named, real study: facts from the fetched abstract only, no figures beyond it (the yield percentages are left out, since they differ by tillage); no job title for Skov. Subject: science (agriculture and soil). Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w4 and w6 to w11, claims.txt and round1/round2): no hit for enhanced weathering, crushed basalt or rock dust on soil, Skov (two hits are other people), Kelland or Beerling; the only CO2-in-basalt item is the CarbFix boundaries item (CO2 injected into basalt underground in Iceland), a different premise; oat items concern cover crops and grain prices.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "item replaced: the temple-kimchi study repeated the pending RS STUDY w10b3_14 (sourdough starters), a second fermented-food microbial-diversity study; new subject an enhanced-weathering oat trial (Skov et al. 2024), claimed in claims.txt, facts from the fetched abstract"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_FAM.medium.w11b3_15",
+      "template": "AUD_FAM",
+      "subtype": "Describe a work to a familiar audience",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The botanical atlas Flora Danica depicts every wild plant native to Denmark.\n• Published in installments from 1761 to 1883, it contains 3,240 copper-engraved illustrations.\n• In 1790, Denmark’s Crown Prince Frederik commissioned a dinner service decorated with exact reproductions of the atlas’s illustrations.\n• It was meant as a present for Catherine II, empress of Russia, but she died in 1796 before it reached her.\n• The Danish royal family still uses the service on special occasions.",
+      "stem": "The student wants to describe the Flora Danica dinner service to an audience already familiar with the Flora Danica atlas. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Commissioned in 1790, the Flora Danica dinner service is decorated with reproductions of illustrations from an atlas depicting every wild plant native to Denmark.",
+        "Commissioned in 1790 as a present for Catherine II, who died before it reached her, the Flora Danica dinner service reproduces the atlas’s illustrations.",
+        "The Flora Danica dinner service reproduces illustrations from a botanical atlas that was published in installments from 1761 to 1883 and contains 3,240 copper engravings.",
+        "Published in installments from 1761 to 1883, Flora Danica contains 3,240 copper-engraved illustrations of Denmark’s wild plants."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to describe the dinner service for readers who already know the atlas. Choice B tells them about the service itself, commissioned in 1790 as a present for Catherine II and decorated with reproductions of “the atlas’s illustrations,” and it refers to the atlas without explaining it.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (re-explains the atlas)",
+          "why_wrong": "It describes the service but stops to explain what the atlas depicts, which this audience already knows."
+        },
+        "C": {
+          "recipe": "AUD (re-explains the atlas)",
+          "why_wrong": "Most of it describes the atlas’s publication and number of engravings, details this audience already knows, and it tells little about the service."
+        },
+        "D": {
+          "recipe": "OG (the atlas, not the service)",
+          "why_wrong": "It describes the atlas only and never mentions the dinner service."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.1",
+        "3.16"
+      ],
+      "word_count": 74,
+      "sources": [
+        {
+          "what": "Wikipedia, Flora Danica (fetched): atlas with pictures of all the wild plants native to Denmark, 1761 to 1883; 3,240 copper engraved plates; in 1790 Crown Prince Frederik ordered a dinner set decorated with exact copies of the plates, meant as a gift for Catherine II, who died in 1796 before receiving it; still in use for special occasions in the Danish royal family",
+          "url": "https://en.wikipedia.org/wiki/Flora_Danica"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: arts and science (botanical illustration and porcelain, Denmark). Two AUD options (A re-explains the atlas inside an otherwise complete sentence, as 2.18 A does) and one atlas-only OG. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no hit for Flora Danica, Royal Copenhagen, botanical atlas or dinner service.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.GEN.medium.w11b3_16",
+      "template": "GEN",
+      "subtype": "Make and support a generalization",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Tonewoods are wood species selected for musical instruments, partly for their acoustic qualities.\n• A soundboard is the surface of an instrument that carries a string’s vibrations into the surrounding air.\n• Stiff but lightweight softwoods, which come from coniferous trees, are generally favored for soundboards.\n• Spruce, for instance, is used in the soundboards of many lutes, ouds, guitars, and pianos.\n• Hardwoods, which come from deciduous trees, are generally favored for an instrument’s body or frame.",
+      "stem": "The student wants to make and support a generalization about the woods favored for soundboards. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Spruce is used in the soundboards of many lutes, ouds, guitars, and pianos.",
+        "Hardwoods, which come from deciduous trees, are generally favored for the bodies and frames of musical instruments.",
+        "Stiff but lightweight softwoods are generally favored for soundboards, as the use of spruce in many guitars and pianos demonstrates.",
+        "A soundboard, the surface that carries a string’s vibrations into the air, is typically made from a tonewood."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal calls for a generalization and support for it. Choice C makes the general claim from the notes, that “stiff but lightweight softwoods” are “generally favored for soundboards,” and supports it with the case of spruce, which is used in the soundboards of many guitars and pianos.",
+      "distractors": {
+        "A": {
+          "recipe": "PART (support without the generalization)",
+          "why_wrong": "It gives the spruce example but never states the general claim about softwoods."
+        },
+        "B": {
+          "recipe": "OG (a generalization about the wrong part)",
+          "why_wrong": "It makes a generalization about the woods used for bodies and frames, not soundboards, and offers no example."
+        },
+        "D": {
+          "recipe": "VAGUE (empty claim)",
+          "why_wrong": "It defines a soundboard and says only that it is made from a tonewood, without saying which kind of wood is favored or giving support."
+        }
+      },
+      "models": [
+        "2.22",
+        "2.12",
+        "3.20"
+      ],
+      "word_count": 74,
+      "sources": [
+        {
+          "what": "Wikipedia, Tonewood (fetched): wood varieties used for instruments, chosen partly for acoustic qualities (aesthetics and availability also count); as a rough generalization stiff-but-light softwoods (from coniferous trees) are favored for soundboards, which transmit the vibrations of the strings to the air, and hardwoods (from deciduous trees) for the body or framing; spruce is used in the soundboards of the lute, oud, violin, viol, mandolin, guitar and harpsichord families and the piano",
+          "url": "https://en.wikipedia.org/wiki/Tonewood"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: arts and science (instrument making). Violins are left out on purpose: an official inferences item (b1fab3e1) concerns Cremonese violins of maple and spruce. The pending CoE item w11b2_10 measures varnish on spruce tonewood as a moisture barrier, a different premise; no item generalizes about soundboard woods. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no hit for tonewood generalizations or soundboard woods.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "note": "close call with pending CoE w11b2_10 (varnish layers as moisture barriers on spruce samples) judged distinct: that item measures finishes, this one generalizes about which woods suit soundboards"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DESC.medium.w11b3_17",
+      "template": "DESC",
+      "subtype": "Describe how something is made",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Imigongo, a Rwandan art form, is traditionally practiced by women.\n• Its panels are fashioned from cow dung mixed with ash, which eliminates bacteria and odor.\n• Artists mold the mixture on a flat surface into geometric patterns, such as spirals.\n• Once the mixture hardens, it is painted with pigments derived from organic materials, frequently black, white, and red.\n• A women’s cooperative in eastern Rwanda revived the tradition after the necessary skills had nearly disappeared.",
+      "stem": "The student wants to describe how imigongo panels are made. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Imigongo artists mold cow dung mixed with ash into geometric patterns, allow it to harden, and then paint it with organic pigments.",
+        "Imigongo, a Rwandan art form traditionally practiced by women, was revived by a women’s cooperative after the necessary skills had nearly disappeared.",
+        "Imigongo panels are painted with pigments derived from organic materials, frequently black, white, and red.",
+        "Ash is added to the cow dung used in imigongo panels because it eliminates bacteria and odor."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to describe how the panels are made. Choice A gives the steps in order from the notes: artists “mold the mixture on a flat surface into geometric patterns,” the mixture hardens, and it is then painted with “pigments derived from organic materials.”",
+      "distractors": {
+        "B": {
+          "recipe": "OG (history of the art form)",
+          "why_wrong": "It tells who practices imigongo and how it was revived, not how the panels are made."
+        },
+        "C": {
+          "recipe": "PART (last step only)",
+          "why_wrong": "It gives only the painting step and leaves out the molding and hardening of the mixture."
+        },
+        "D": {
+          "recipe": "OG (explains an ingredient)",
+          "why_wrong": "It explains why ash is used rather than describing how the panels are made."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.18",
+        "2.4"
+      ],
+      "word_count": 73,
+      "sources": [
+        {
+          "what": "Wikipedia, Imigongo (fetched): Rwandan art form traditionally made by women using cow dung; mixture of cow dung and ash, which kills bacteria and removes odour, molded on a flat surface in geometric patterns (spirals and geometric designs); left to harden and decorated using colors made from organic material, often black, white and red; skills almost disappeared in 1994, revived by a women's cooperative near Kirehe in the Eastern Province",
+          "url": "https://en.wikipedia.org/wiki/Imigongo"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: arts (craft, Rwanda). The 1994 events are referred to only as the skills having nearly disappeared. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no imigongo item; the closest premise is the Tiebele house-painting FSS item (w5b1_11: mud-and-dung plaster painted on house walls in Burkina Faso), a different object and technique (painted walls, not molded panels).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "bullet 2 and the key reworded (\"a mixture of cow dung and ash, which\" matched the source page word for word)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.easy.w11b3_18",
+      "template": "EMPH",
+      "subtype": "Emphasize a size",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The marvelous spatuletail is a hummingbird confined to a small region of the Andes in northern Peru.\n• Males measure 15 to 17 centimeters in length, including the tail.\n• A male’s tail alone measures 11 to 13 centimeters.\n• Its two outer tail feathers end in large, purplish-black, paddle-shaped tips called spatules.\n• Females measure 9 to 10 centimeters and lack the spatules.",
+      "stem": "The student wants to emphasize how long the male spatuletail’s tail is. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The marvelous spatuletail is a species of hummingbird confined to a small region of the Andes Mountains in northern Peru.",
+        "Female marvelous spatuletails measure 9 to 10 centimeters and lack spatules.",
+        "The male spatuletail’s two outer tail feathers end in large, purplish-black, paddle-shaped tips.",
+        "A male spatuletail’s tail measures 11 to 13 centimeters, most of the bird’s total length of 15 to 17 centimeters."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize the length of the male’s tail. Choice D gives the tail’s length, “11 to 13 centimeters,” and stresses it by pointing out that this is most of the bird’s total length of 15 to 17 centimeters.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (range)",
+          "why_wrong": "It tells where the bird lives, not how long the male’s tail is."
+        },
+        "B": {
+          "recipe": "OG (the female)",
+          "why_wrong": "It gives the female’s length, not the male’s tail length."
+        },
+        "C": {
+          "recipe": "OG (shape of the tail, not its length)",
+          "why_wrong": "It describes the tips of the tail feathers but says nothing about how long the tail is."
+        }
+      },
+      "models": [
+        "1.15",
+        "1.16",
+        "1.7"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "Wikipedia, Marvelous spatuletail (fetched): hummingbird endemic to northern Peru, found only in a small area of the Andes; male 15 to 17 cm including its 11 to 13 cm tail; two outer tail feathers with bare shafts ending in large purplish black racquets or 'spatules'; females 9 to 10 cm, outer tail feathers without the racquets",
+          "url": "https://en.wikipedia.org/wiki/Marvelous_spatuletail"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: science (ornithology, Peru). “Paddle-shaped” paraphrases the page’s “racquets.” Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no spatuletail or Loddigesia item; hummingbird items concern torpor, a tail-feather dive sound and traplining, other premises.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.easy.w11b3_19",
+      "template": "DIFF",
+      "subtype": "Contrast on a named attribute",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Buchaechum and seungmu are two Korean dances.\n• Buchaechum, created in 1954, is typically danced by groups of women.\n• Its dancers carry large fans decorated with pink peonies.\n• Professional dancers have turned seungmu, a dance associated with Buddhist monks, into a solo performance.\n• Its dancer wears a robe with long white sleeves and performs with a drum.",
+      "stem": "The student wants to emphasize a difference in the number of performers each dance usually has. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Buchaechum and seungmu are both Korean dances.",
+        "Buchaechum is typically danced by groups of women, whereas seungmu has become a solo performance.",
+        "Buchaechum dancers carry large decorated fans, while the seungmu dancer wears long white sleeves and performs with a drum.",
+        "Created in 1954, buchaechum is typically danced by groups of women carrying fans."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize a difference in how many people perform each dance. The notes say buchaechum “is typically danced by groups of women,” while professional dancers have turned seungmu “into a solo performance.” Choice B contrasts the two on this point.",
+      "distractors": {
+        "A": {
+          "recipe": "REL (similarity instead of difference)",
+          "why_wrong": "It states what the dances have in common rather than how they differ."
+        },
+        "C": {
+          "recipe": "REL (difference on the wrong dimension)",
+          "why_wrong": "It contrasts what the dancers hold or wear, not how many perform."
+        },
+        "D": {
+          "recipe": "PART (one dance only)",
+          "why_wrong": "It describes buchaechum alone, so it shows no difference."
+        }
+      },
+      "models": [
+        "1.2",
+        "1.13"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "Wikipedia, Buchaechum (fetched): Korean fan dance usually performed by groups of female dancers; created in 1954 by dancer Kim Baek-bong; dancers use large fans painted with pink peony blossoms",
+          "url": "https://en.wikipedia.org/wiki/Buchaechum"
+        },
+        {
+          "what": "Wikipedia, Seungmu (fetched): Korean dance performed by Buddhist monks, developed into a solo dance by professional dancers; the dancer wears a robe with long sleeves and a white hood, white elongated sleeves; the drum (bubgo) is the most important part of seungmu",
+          "url": "https://en.wikipedia.org/wiki/Seungmu"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: arts (dance, Korea). The goal names the attribute (number of performers), so C’s contrast of props is on the wrong dimension. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no hit for buchaechum, seungmu, fan dance or Korean dance.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "bullet 5 and option C: \"plays a drum\" softened to \"performs with a drum\" (the page says the drum is the most important part of seungmu, not who strikes it)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXPL.easy.w11b3_20",
+      "template": "EXPL",
+      "subtype": "Explain the origin of a name",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The bat-eared fox is a small fox of the dry grasslands of eastern and southern Africa.\n• It feeds mainly on insects, especially harvester termites.\n• Its very large ears measure 11 to 13 centimeters long.\n• Its common name probably refers to the Egyptian slit-faced bat, which shares the fox’s range and also has very large ears.\n• Its scientific name, Otocyon megalotis, comes from Greek words meaning “ear dog” and “large ear.”",
+      "stem": "The student wants to explain the origin of the bat-eared fox’s common name. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The bat-eared fox, a small fox of eastern and southern Africa, feeds mainly on insects such as harvester termites.",
+        "The bat-eared fox’s scientific name, Otocyon megalotis, comes from Greek words meaning “ear dog” and “large ear.”",
+        "The bat-eared fox is probably named for the Egyptian slit-faced bat, which also has very large ears and lives in the same region.",
+        "The bat-eared fox has very large ears, which measure 11 to 13 centimeters long."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to explain where the fox’s common name comes from. The notes say the name “probably refers to the Egyptian slit-faced bat, which shares the fox’s range and also has very large ears.” Choice C gives this origin and the reason for it, the large ears the two animals share.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (range and diet)",
+          "why_wrong": "It tells where the fox lives and what it eats, not where its name comes from."
+        },
+        "B": {
+          "recipe": "OG (the other name)",
+          "why_wrong": "It explains the fox’s scientific name, not its common name."
+        },
+        "D": {
+          "recipe": "PART (feature without the link)",
+          "why_wrong": "It describes the fox’s large ears but never connects them to a bat or to the name."
+        }
+      },
+      "models": [
+        "1.6",
+        "2.13"
+      ],
+      "word_count": 70,
+      "sources": [
+        {
+          "what": "Wikipedia, Bat-eared fox (fetched): small canid of the African savanna, Southern and East Africa, arid and semi-arid regions; diet mainly insects, chiefly harvester termites; ears 11–13 cm long; common name likely taken from the Egyptian slit-faced bat (Nycteris thebaica), with similarly large ears and abundant in the fox's range; Otocyon from Greek otus (ear) and cyon (dog), megalotis from megas (large) and otus (ear)",
+          "url": "https://en.wikipedia.org/wiki/Bat-eared_fox"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking (WAVE.md), but every real-subject fact here was taken from the fetched page in sources, and the notes were written in my own words (script check for shared runs of 6+ words against the fetched text). Subject: science (zoology, Africa). Replaces a yerba mate draft (a pending CoE item, w11b2_18, uses yerba mate). The page’s hedge (“likely”) is kept as “probably.” The insect diet is kept as a neutral fact; the bank’s aardwolf item (termite-eating relative of hyenas, peglike teeth) and the animals-that-never-drink items concern other premises, so diet and water are not used as goals. Idea check (Python scan of satbank/rw, material/rw/cb_api, transcripts, waves w1 to w11, claims.txt and round1/round2, accents folded): no bat-eared fox, Otocyon or slit-faced bat item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

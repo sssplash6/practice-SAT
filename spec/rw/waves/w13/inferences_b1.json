@@ -1,0 +1,1429 @@
+{
+  "skill": "Inferences",
+  "slug": "inferences",
+  "part": "w13b1",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1",
+        "name": "Controlled comparison of two groups"
+      },
+      {
+        "code": "S2",
+        "name": "Principle plus case leads to consequence (S10 trade-off folded in)"
+      },
+      {
+        "code": "S3",
+        "name": "Rule or timeline plus observation rejects a premise"
+      },
+      {
+        "code": "S5",
+        "name": "Undercut leads to a hedged conclusion"
+      },
+      {
+        "code": "S6",
+        "name": "X but not Y, so Z"
+      },
+      {
+        "code": "S7",
+        "name": "Two cases or two accounts lead to a conditional or a common ground"
+      },
+      {
+        "code": "S8",
+        "name": "Co-occurrence or repeated pattern leads to a link"
+      },
+      {
+        "code": "S9",
+        "name": "Behaviour, design or content reveals a motive or belief (S12 example folded in)"
+      },
+      {
+        "code": "S11",
+        "name": "Received view plus counterevidence leads to revision"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "inferences.S2.hard.w13b1_01",
+      "template": "S2",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "T3 consequence: frequency-dependent transmission applied to a stipulated cull that leaves the infected proportion unchanged, so each healthy fox's risk stays about the same",
+      "passage": "Epidemiological models of wildlife disease often assume density-dependent transmission, in which infection spreads more readily as the number of animals in an area increases, so that reducing a population’s density should slow an outbreak. Analyzing long-term records of sarcoptic mange, a highly contagious skin disease, in a population of red foxes, Eleanor Devenish-Nelson and colleagues found that its dynamics were better explained by frequency-dependent transmission, in which the rate of new infections depends on the proportion of foxes already infected rather than on population density. Therefore, culling foxes in this population without altering the proportion carrying mange would most likely ______",
+      "options": [
+        "slow the spread of mange among the remaining foxes, since each fox would then encounter fewer infected neighbors in its area.",
+        "do little to lower the chance that any given healthy fox in the population would catch the disease.",
+        "eliminate mange from the population, since the disease cannot persist once a population falls below a certain size.",
+        "speed the spread of mange, since foxes in a thinned population would roam farther and meet more of the foxes that remained."
+      ],
+      "answer_letter": "B",
+      "explanation": "The study found that mange spread by frequency-dependent transmission, in which “the rate of new infections depends on the proportion of foxes already infected rather than on population density.” The cull described leaves that proportion unchanged and lowers only the density, so a healthy fox would face about the same risk of infection as before, as B says. Slowing an outbreak by “reducing a population’s density” is what the density-dependent models assume, not what the study found.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV): applies the rejected density-dependent model",
+          "why_wrong": "Thinning a population slows an outbreak only under density-dependent transmission, and the study found that mange dynamics were “better explained by frequency-dependent transmission,” which does not depend on “population density.”"
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text never says mange needs a minimum population size to persist; a threshold of that kind is a density effect, which the study found did not explain the disease’s spread."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE): contact behaviour the text never reports",
+          "why_wrong": "The text says nothing about how foxes move after a cull, and the study tied the rate of new infections to “the proportion of foxes already infected,” which this cull leaves unchanged."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.16",
+        "3.33"
+      ],
+      "sources": [
+        {
+          "what": "Devenish-Nelson, Richards, Harris, Soulsbury, Stephens 2014, Biology Letters 10: 20140524 (abstract via Europe PMC; authors via Crossref): long-term data on sarcoptic mange in a red fox population; tested long-held assumptions of density- and frequency-dependent transmission; contrary to assumptions typical of epidemiological models, mange dynamics better explained by frequency-dependent than density-dependent transmission; highly contagious disease",
+          "url": "https://doi.org/10.1098/rsbl.2014.0524"
+        }
+      ],
+      "notes": "Area: natural science (wildlife epidemiology). S2 hard, T3 consequence: principle (frequency-dependent transmission) applied to a stipulated case (a cull that leaves the infected share unchanged). Two links: the study’s model, and recognizing that the cull changes only density. The definitions of the two transmission modes are standard and stated in the passage; the cull is a hypothetical the passage stipulates, not a claim of the paper. Distractors: REV (density logic), CAUSE (a population-size threshold), REV of the stipulated case. Idea check (scan of satbank/rw, cb_api, transcripts, waves w4 and w6 to w15, claims, round1/round2): mange, sarcoptic, Devenish, frequency-dependent: no mange or fox-disease item; the only density/disease items concern other hosts.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 101,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "D rebuilt: the old D (culling raises the infected share) was ruled out by the stipulation alone (\"without altering the proportion\"); new D is a rival contact mechanism the text never supports"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Two links (transmission tracks the infected share; the stipulated cull leaves that share unchanged) and the key is worded away from the passage; A applies the rejected density model, C and D are rival mechanisms that the text never supports rather than ones a single stated fact kills."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w13b1_02",
+      "template": "S2",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "T3 consequence: midges use sound to tell which lights lie seaward; masking that sound sends them seaward, so a noisy shore would draw them away from egg-laying sites",
+      "passage": "Adult marine midges (Pontomyia oceana), insects that skim the sea surface off southern Taiwan, survive only an hour or two, during which they must locate hard substrates just above the waterline in shallow areas on which to deposit their eggs. Chun-Gin Chang and colleagues found that the midges aggregated at illuminated spots only if the light did not lie in the direction of the open sea, that temperature and carbon dioxide gradients did not influence their movements, and that they preferred certain low-frequency sounds. When background sounds were masked with white noise, however, the midges became significantly likelier to cluster at seaward lights. A shoreline where intense human-generated noise obscured natural sounds would therefore likely ______",
+      "options": [
+        "help the midges reach their egg-laying sites sooner, since the added sound would give them a stronger cue to follow toward land.",
+        "cause the midges to rely on light alone, which would still lead them dependably toward the hard substrates near shore.",
+        "affect the midges only by hiding the low-frequency sounds they prefer, leaving their response to light unchanged.",
+        "lead some midges away from the shore and toward places where they could not lay their eggs."
+      ],
+      "answer_letter": "D",
+      "explanation": "Normally the midges aggregate at lights only if the light does “not lie in the direction of the open sea,” but once background sounds were masked, they “became significantly likelier to cluster at seaward lights.” Noise that obscured natural sounds would have the same effect, drawing midges out over the sea, away from the “hard substrates just above the waterline” they need for their eggs, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Added sound that masks the background did not guide the midges toward land; when background sounds were masked, the midges went more often to “seaward lights.”"
+        },
+        "B": {
+          "recipe": "half the evidence (PART)",
+          "why_wrong": "Light alone is what the midges were left with under white noise, and then they gathered at “seaward lights,” so light by itself does not lead them toward shore."
+        },
+        "C": {
+          "recipe": "half the evidence (PART): the masking without its effect on light choice",
+          "why_wrong": "Masking the background sounds did change how the midges responded to light: they became “significantly likelier to cluster at seaward lights.”"
+        }
+      },
+      "models": [
+        "3.2",
+        "3.11",
+        "3.18"
+      ],
+      "sources": [
+        {
+          "what": "Chang, Hsu, Soong 2021, PLOS ONE 16(1): e0246060 (abstract via Europe PMC; authors via Crossref): adult Pontomyia oceana need hard substrates above water in shallow water to deposit eggs, within 1-2 h of adult life in the evenings; in containers midges aggregated at bright spots only if the light was not in the direction of the sea; experiments in the intertidal zone in southern Taiwan; no effect of temperature and CO2 gradients; preference for 75 Hz sounds (all at or below 300 Hz); with background noise masked by white noise, midges significantly more likely to aggregate at bright spots in the direction of the sea; noise at shore may affect critical reproductive stages",
+          "url": "https://doi.org/10.1371/journal.pone.0246060"
+        }
+      ],
+      "notes": "Area: natural science (insect behaviour, marine ecology). S2 hard, T3 consequence (3.2 pattern): the cue mechanism (sound tells midges which lights are seaward) applied to a stipulated noisy shore. Two links: masking sound sends midges to seaward lights, and seaward is away from the egg-laying surfaces. The paper itself raises shore noise as a risk; the passage does not state it, so the key is the student's step. Distractors: REV (noise as a stronger cue), PART (light alone, which is what the white-noise trial left them with), CAUSE (the temperature and CO2 gradients the text rules out). Idea check: Pontomyia, marine midge, chironomid, egg-laying substrate, white noise: no hit; noise items in the bank concern birdsong, fish and whales.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 116,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "\"far likelier\" softened to \"significantly likelier\" (abstract: \"significantly more likely\")",
+          "C rebuilt: the old C (temperature and CO2 guide them) was killed by one stated fact; new C keeps the true masking step and fails on its effect on light choice"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key chains masking to seaward lights to lost egg sites and treats human noise as masking; B and C now start from true results (light still used, sound masked) and fail on the link to light choice."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w13b1_03",
+      "template": "S2",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "T3 prediction: if specialist foraging fixes routes, route consistency should appear only in the season when the birds feed on migration (spring for honey buzzards)",
+      "passage": "Most migratory birds tracked across several years show greater consistency in the timing of their journeys than in their routes, but certain dietary specialists exhibit the opposite pattern, possibly because their dependence on particular foods restricts the routes available to them. If so, Shoko Sugasawa and Hiroyoshi Higuchi reasoned, this effect should emerge only when birds actually forage during migration rather than fasting and flying continuously. Since the oriental honey buzzard, a raptor specializing in bees and wasps, makes extended foraging stopovers in Southeast Asia during spring migration but not during autumn migration, the researchers anticipated that individual birds’ ______",
+      "options": [
+        "routes and stopover sites would vary less from one year to the next in spring than in autumn.",
+        "timing would be more consistent in autumn than in spring, since fasting birds fly without stopping.",
+        "routes would be equally consistent in both seasons, since the birds eat the same foods in spring and autumn.",
+        "spring stopover sites would shift from year to year as the birds searched for new supplies of bees and wasps."
+      ],
+      "answer_letter": "A",
+      "explanation": "The explanation being tested is that dependence on particular foods “restricts the routes available,” an effect that “should emerge only when birds actually forage during migration.” Honey buzzards make foraging stopovers “during spring migration but not during autumn migration,” so the researchers would expect each bird to keep to the same routes and stopover sites more closely in spring than in autumn, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "swap (MIX): timing for place",
+          "why_wrong": "The explanation concerns routes, the spatial side of migration; it makes no prediction about timing, and the text never links fasting to consistent timing."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The diet may be the same in both seasons, but the effect is expected “only when birds actually forage during migration,” and the buzzards forage on migration only in spring, so the seasons should differ."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Dependence on particular foods is said to restrict “the routes available,” which would make spring stopovers more fixed from year to year, not more changeable."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.16",
+        "3.4"
+      ],
+      "sources": [
+        {
+          "what": "Sugasawa, Higuchi 2019, Biology Letters 15: 20190131 (abstract via Europe PMC; authors via Crossref): most studies find birds more consistent in timing than in routes or stopovers, but some specialists show the opposite; possible explanation: specialists rely on particular food or habitat, restricting routes; if so, the effect should become apparent only when birds forage, not when fasting and flying continuously; oriental honey buzzard, specialist raptor feeding on honeybees and wasps; extended foraging stopovers in spring but not autumn, so spatial consistency should be higher in spring; result: highly consistent in routes and stopover sites in Southeast Asia only in spring",
+          "url": "https://doi.org/10.1098/rsbl.2019.0131"
+        }
+      ],
+      "notes": "Area: natural science (bird migration). S2 hard, T3 prediction like 3.2 (the researchers' anticipated result): principle (food restricts routes, but only when birds feed en route) plus case (feeding stopovers in spring only) gives the seasonal prediction. Key paraphrased (vary less from one year to the next) away from 'consistency'. Distractors: MIX (timing for place), REV (equal seasons, from the true same-diet premise), REV (spring sites shift). Idea check: honey buzzard, Pernis, Sugasawa, Higuchi, migratory consistency, stopover: no item on route consistency; migration items concern other species and other premises.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 100,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key applies a conditional principle (route limits appear only when birds forage) to a seasonal case; C starts from the true same-diet premise and fails on when foraging happens, B and D concern timing or reverse the case."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w13b1_04",
+      "template": "S2",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "T3 consequence: voters punish the legislative majority, not the governor's party, so in a state where the governor's party is the legislative minority a late budget hurts the other party's incumbents more",
+      "passage": "Political scientists have proposed competing accounts of whom voters blame when a state legislature fails to pass its budget on time: members of the majority party, members of the governor’s party, or all incumbent legislators equally. Analyzing two decades of budget records from US states, Asger Lau Andersen, David Dreyer Lassen, and Lasse Holbøll Westh Nielsen found that late budgets lowered majority-party incumbents’ reelection rates by a few percentage points without harming minority-party incumbents, and that the effect did not differ significantly between members and nonmembers of the governor’s party. In a state where the governor’s party holds a minority of legislative seats, a late budget would thus most likely ______",
+      "options": [
+        "hurt legislators from the governor’s party most, since voters would hold the governor’s party responsible for the delay.",
+        "lower the reelection chances of every incumbent legislator by about the same amount, regardless of party.",
+        "do less harm to the reelection chances of legislators from the governor’s party than to those of legislators from the other party.",
+        "cost the governor more votes in the next election than it would cost any member of the legislature."
+      ],
+      "answer_letter": "C",
+      "explanation": "Late budgets “lowered majority-party incumbents’ reelection rates” but did so “without harming minority-party incumbents,” and membership in the governor’s party made no significant difference. In the state described, the governor’s party is the minority, so its legislators would be largely spared, while the other party, which holds the majority, would bear the cost, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival account (MIX): the governor-blame account",
+          "why_wrong": "The study found that the effect “did not differ significantly between members and nonmembers of the governor’s party,” and here the governor’s party is the minority, whose incumbents late budgets did not harm."
+        },
+        "B": {
+          "recipe": "reversal (REV): the all-incumbents account",
+          "why_wrong": "This is the third account the text lists, and the study rejects it: late budgets reduced reelection chances “without harming minority-party incumbents.”"
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study measured the reelection chances of legislators; the text gives no information about how a late budget affects a governor’s own election."
+        }
+      },
+      "models": [
+        "3.16",
+        "3.2",
+        "3.12"
+      ],
+      "sources": [
+        {
+          "what": "Andersen, Lassen, Nielsen 2020, PLOS ONE 15(3): e0229789 (abstract and PMC full text PMC7051087; authors via Crossref): budget gridlock (failure to pass the budget on time) in US state governments, twenty years of budget enactment data; three hypotheses, voters punish majority-party members (H1), the governor's party (H2), or all incumbents (H3); reelection probability of majority-party incumbents 2-4 percentage points lower after budget gridlock, no such difference for minority-party incumbents; no significant difference between members and nonmembers of the governor's party; strong support for collective accountability of the majority party",
+          "url": "https://doi.org/10.1371/journal.pone.0229789"
+        }
+      ],
+      "notes": "Area: social science (political science, US state legislatures). S2 hard, T3 consequence (3.16 pattern): the finding (majority, not governor's party, is punished) applied to a stipulated divided-government case. Two links: the governor's party is the minority here, and minority status, not the governor's party, decides who is hurt. Distractors: MIX (H2, the governor-blame account), REV (H3, all incumbents), OUT (the governor's own vote, unstudied). Two-party framing ('the other party') simplifies; the paper models majority vs minority. Idea check: gridlock, late budget, legislature, reelection, incumbent, Andersen, Lassen: no item on budget delays and voting; the Aird fact-checking item concerns voters and misinformation, another premise.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 112,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "\"odds of reelection\" changed to \"reelection rates\" (paper: reelection rate 2 to 4 percentage points lower)",
+          "A rebuilt: the old A was the word-for-word mirror of the key; new A is the rejected governor-blame account"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Two steps: only majority status mattered, and in this state the governor's party is the minority; A (rebuilt from a mirror of the key) is the rejected governor-blame account and B the rejected all-incumbents account."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w13b1_05",
+      "template": "S2",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "T3 consequence: a deep maternal split between Indian and southeast African cheetahs means a reintroduction from southeastern Africa would bring in only distant relatives of the lost cats",
+      "passage": "Wiped out by hunting by the mid-twentieth century, India’s cheetahs belonged to the Asiatic subspecies, but because earlier genetic analyses examined only short sequences of mitochondrial DNA—which is inherited maternally—relationships among cheetah populations remained uncertain. Sequencing longer fragments from a museum specimen of an Indian cheetah and from African cheetahs, Niraj Rai and colleagues estimated that the mitochondrial lineages of Indian and southeast African cheetahs diverged approximately 72,000 years ago, an unexpectedly ancient split. If these estimates are accurate, a program to reestablish cheetahs in India using animals from southeastern Africa would ______",
+      "options": [
+        "restore a population closely matching the one that was lost, since the two groups shared a recent common ancestor.",
+        "be the only possible way to bring cheetahs back to India, since no Asiatic cheetahs survive anywhere.",
+        "reintroduce the same subspecies of cheetah that lived in India until the mid-twentieth century.",
+        "involve cats that, through their mothers’ lines, are less closely related to India’s former cheetahs than had been assumed."
+      ],
+      "answer_letter": "D",
+      "explanation": "Mitochondrial DNA “is inherited maternally,” and Rai and colleagues found that the lineages of Indian and southeast African cheetahs “diverged approximately 72,000 years ago, an unexpectedly ancient split.” Cats from southeastern Africa would therefore be more distant relatives, on their mothers’ side, of the cheetahs India lost than had been assumed, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The study found “an unexpectedly ancient split” of about 72,000 years, not a recent common ancestor, so the African cats would not closely match the lost population."
+        },
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says only that India’s cheetahs were wiped out by hunting; it says nothing about whether Asiatic cheetahs survive elsewhere or what other options a plan might have."
+        },
+        "C": {
+          "recipe": "swap (MIX): wrong subspecies",
+          "why_wrong": "India’s cheetahs “belonged to the Asiatic subspecies,” while the cats in the plan would come from southeastern Africa, a lineage that “diverged approximately 72,000 years ago” from India’s; they would not be the same subspecies."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.11",
+        "3.33"
+      ],
+      "sources": [
+        {
+          "what": "Rai, Verma, Gaur, Iliescu et al. 2020, Scientific Reports 10 (abstract via Europe PMC; authors via Crossref): Indian cheetah hunted to extinction by the mid-20th century; earlier 139 bp of mtDNA confirmed it was part of the Asiatic subspecies (Acinonyx jubatus venaticus), but relationships unclear due to limited genetic data; larger mtDNA fragments from an Indian cheetah museum specimen and two African cheetahs; Indian and Southeast African (A. j. jubatus) mtDNA diverged approximately 72 kya; title: unexpectedly deep divergence from African cheetahs; implications for potential reintroduction of cheetahs into India",
+          "url": "https://doi.org/10.1038/s41598-020-60751-7"
+        }
+      ],
+      "notes": "Area: natural science (conservation genetics) with history (extinction in India). S2 hard, T3 consequence: the finding (deep maternal split) applied to a stipulated reintroduction plan. Two links: mtDNA traces mothers' lines, and southeastern Africa is the population compared. The plan is hypothetical; the paper says only that the result has implications for reintroduction. Distractors: REV (recent common ancestor), OUT (no Asiatic cheetahs anywhere, which the text never says), MIX (the African cats taken for the Asiatic subspecies). Key worded as 'less closely related ... than had been assumed' so it rests on 'unexpectedly ancient', not on a judgment of what counts as distant. Idea check: cheetah, Acinonyx, Asiatic cheetah, reintroduction, Kuno: cheetah items concern overheating on chases and Namibian guard dogs; no item on the Indian cheetah or its genetics.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 93,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key needs two links (an unexpectedly old split means a weaker tie than assumed; mitochondrial DNA traces mothers) and is paraphrased; A is a reversal that the 'unexpectedly ancient' result rules out, so this is a low band 6."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w13b1_06",
+      "template": "S2",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "T4 explanation: European mitochondrial DNA but Eastern Mediterranean ancestry in a whole genome, so the eastern ancestry came mainly through fathers",
+      "passage": "Whereas most of a person’s genome is inherited from both parents, mitochondrial DNA passes exclusively from mother to child. Ibiza was permanently settled in the seventh century BCE by Phoenicians, a seafaring people from the eastern Mediterranean coast who founded colonies across the western Mediterranean. Analyzing human remains from two burial sites of the island’s Punic period, Pierre Zalloua and colleagues found that the mitochondrial DNA consisted mostly of lineages long present in western Europe, including Iberia. Yet the genome of one of these individuals, whose own mitochondrial lineage was of this western European kind, revealed a substantial Eastern Mediterranean component. These findings suggest that ______",
+      "options": [
+        "the Eastern Mediterranean ancestry in Ibiza’s Punic population probably came mostly through men.",
+        "most of the island’s Punic-era inhabitants had little western European ancestry, since the settlers had come from the eastern Mediterranean.",
+        "the island’s Punic population descended mainly from women of Eastern Mediterranean origin and men from western Europe.",
+        "mitochondrial DNA is a less reliable guide to a person’s ancestry than the rest of the genome is."
+      ],
+      "answer_letter": "A",
+      "explanation": "Mitochondrial DNA “passes exclusively from mother to child,” and in the Punic remains it “consisted mostly of lineages long present in western Europe,” so the mothers’ lines were largely western European. Yet one individual whose own mitochondrial lineage was western European had a genome, which is “inherited from both parents,” that “revealed a substantial Eastern Mediterranean component.” That eastern ancestry cannot have come down the individual’s maternal line, so it most likely entered through fathers, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "half the evidence (PART): the settlers’ origin without the maternal lines",
+          "why_wrong": "The settlers did come from the east, but the mitochondrial DNA of the Punic remains “consisted mostly of lineages long present in western Europe,” so the population had a great deal of western European ancestry."
+        },
+        "C": {
+          "recipe": "reversal (REV): the sexes swapped",
+          "why_wrong": "Women of Eastern Mediterranean origin would have passed on eastern mitochondrial lineages, but the lineages found were mostly western European."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The two kinds of DNA trace different lines of descent, mother to child and both parents, so a difference between them reveals where each line came from; it does not show that either one is unreliable."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.4",
+        "3.16"
+      ],
+      "sources": [
+        {
+          "what": "Zalloua, Collins, Gosling et al. 2018, Scientific Reports 8 (abstract and PMC full text; authors via Crossref): Ibiza permanently settled around the 7th century BCE by founders from west Phoenicia; nine complete mitogenomes from two Punic necropoli in Ibiza and a Bronze Age site; low-coverage genome of one individual, dated 361-178 cal BCE, from the Cas Moli site on Ibiza; ancient mitogenomes indicate predominantly European maternal ancestry, founding female population primarily derived from a mainland Iberian source; whole genome shows a significant Eastern Mediterranean/Levantine component; Eastern or North African influence in the Punic population primarily male dominated",
+          "url": "https://doi.org/10.1038/s41598-018-35667-y"
+        }
+      ],
+      "notes": "Area: history and archaeology (ancient DNA, Phoenician colonization). S2 hard, T4 explanation: the inheritance principle (mtDNA from mothers only, genome from both) applied to two results, giving male-mediated eastern ancestry, the paper's own (hedged) reading. Two links: European mtDNA means Iberian mothers, and an eastern component in a whole genome must then come from fathers. 'Phoenicians ... homeland on the eastern Mediterranean coast' is background; the paper says the founders came from west Phoenicia, so the passage does not say where the ships sailed from. The genome is from Cas Moli, a third site, as the passage says. Distractors: REV (female settlers), EXT (no eastern ancestry, from mtDNA alone), MIX (wrong period). Idea check: Ibiza, Punic, Phoenician, Zalloua, Gadir, mitochondrial, female integration: Ibiza items concern a whip snake and a novel; Phoenician items concern purple dye, alphabet and trade, not ancient DNA.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 98,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "passage corrected: the genome came from one of the two Punic burial sites (Cas Molí; Table 1 of the paper), not from \"a third Punic-era site\"; added that this individual's own mitochondrial lineage (T2b) was of the western European kind, as the paper states, so the key follows within one person",
+          "\"consistent with mothers of mainland Iberian origin\" replaced by \"lineages long present in western Europe, including Iberia\" (paper: haplogroups found in western Europe including Iberia); settlers described as colonists from the eastern Mediterranean who founded western colonies (paper: they sailed from Gadir)",
+          "options B, C, D rebuilt: old C and D were each killed by one stated fact (the genome; the Punic date)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key needs the maternal-inheritance rule applied to one individual whose mitochondrial line and nuclear ancestry differ; B starts from the true eastern origin of the settlers, C swaps the sexes and D misreads the difference as unreliability."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S9.hard.w13b1_07",
+      "template": "S9",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "T2 reason behind behaviour: costly release call, little loss for non-breeding males from being held, so males call only when being held costs them mating chances",
+      "passage": "A male cane toad that mistakenly clasps another male in a mating embrace can usually be induced to release him by a male-specific call, an exchange that benefits both toads. In standardized tests, however, Crystal Kelehear and Richard Shine found that roughly a third of the males they tested remained silent when clasped; most silent males were small, with relatively small testes and poorly developed secondary sexual characteristics. Calling may be costly—it could attract predators, for instance—and other cues soon prompt a clasping male to dismount anyway, whereas a nonbreeding male loses little by being held. This pattern suggests that male cane toads ______",
+      "options": [
+        "stay silent when clasped mainly because small males are physically unable to produce the call.",
+        "use the same call to attract females as well as to identify themselves to other males.",
+        "may reveal their sex to a rival only when being held would cost them chances to mate.",
+        "stop calling once they have been clasped several times, since they learn that other cues will soon make the clasping male let go."
+      ],
+      "answer_letter": "C",
+      "explanation": "The silent males were mostly small, “with relatively small testes and poorly developed secondary sexual characteristics,” that is, males not ready to breed. Calling “may be costly,” and “a nonbreeding male loses little by being held,” since other cues soon end the embrace. Males that gain little from calling stay quiet, so males probably give the call only when being held would cost them chances to mate, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text gives no evidence that small males cannot call; it explains their silence by the costs of calling and the little they lose by being held."
+        },
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The call is described only as a way to make a clasping male “release him”; the text never links it to attracting females."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE): learning from experience",
+          "why_wrong": "The text never says the silent males had been clasped before; what set them apart was their state, small and not ready to breed, which is why being held cost them little."
+        }
+      },
+      "models": [
+        "3.7",
+        "3.22",
+        "3.6"
+      ],
+      "sources": [
+        {
+          "what": "Kelehear, Shine 2019, Biology Letters 15: 20190462 (abstract via Europe PMC; authors via Crossref): a male cane toad that mistakenly clasps another male in amplexus can be induced to dismount by a male-specific release call, benefiting both males; in standardized tests one-third of male cane toads did not emit release calls when grasped; most silent males small, with small testes relative to body mass and poorly developed secondary sexual characteristics; if calling is costly (e.g. attracting predators), a non-reproductive male may benefit by remaining silent, since other cues such as skin rugosity soon induce dismounting and the opportunity cost of being amplexed is minimal; males may inform others of their sexual identity only when it is beneficial",
+          "url": "https://doi.org/10.1098/rsbl.2019.0462"
+        }
+      ],
+      "notes": "Area: natural science (animal communication). S9 hard, T2: the silent males' traits plus the cost-benefit facts reveal when calling pays. Two links: the silent males are non-breeders, and non-breeders lose little by being held, so the call is given when holding is costly. Key paraphrased ('reveal their sex to a rival', 'cost them chances to mate') away from 'inform ... only when beneficial'. 'Skin rugosity' generalized to 'other cues'. Distractors: CAUSE (inability), OUT (attracting females), REV (deliberate clasping). Idea check: cane toad, Rhinella, release call, amplexus, Kelehear: cane toad items concern invasion and predators; release call appears only in a frog item on females escaping males (another premise).",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 104,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "D rebuilt: the old D (deliberate clasping) was killed by the one word \"mistakenly\"; new D starts from the true fact that other cues end the embrace and fails on the link to the males' breeding state"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key synthesizes four stated points (who stays silent, cost of calling, other cues, little loss) into a conditional motive in new words; A and D are rival causes that start from true details."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S3.hard.w13b1_08",
+      "template": "S3",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "T1 rejection by timeline: natural colonization possible only before Doggerland flooded about 7,800 years ago; population split within the last 1,200 years, so the fish was introduced",
+      "passage": "Freshwater fish could colonize England naturally only while Doggerland, a land bridge whose rivers connected southeast England with continental Europe, remained above sea level; after rising seas inundated it about 7,800 years ago, human introduction became the only realistic means of arrival. The threatened crucian carp has long been considered native to England, though largely on anecdotal grounds. Using genetic data and simulations of alternative colonization histories, Daniel Jeffries and colleagues estimated that English and continental populations diverged only about 600 years ago; even their most conservative estimate placed the split thousands of years after Doggerland was submerged. The team therefore concluded that ______",
+      "options": [
+        "crucian carp colonized England unaided but did not spread beyond the southeast until about 600 years ago.",
+        "crucian carp most likely reached England through human activity rather than by colonizing it unaided.",
+        "Doggerland must have stayed above water thousands of years longer than geologists had believed.",
+        "efforts to conserve crucian carp in England are not worth continuing, since the species is not native there."
+      ],
+      "answer_letter": "B",
+      "explanation": "Fish could “colonize England naturally” only before Doggerland was inundated “about 7,800 years ago”; after that, “human introduction became the only realistic means of arrival.” The English and continental populations diverged “only about 600 years ago,” and even the most conservative estimate “placed the split thousands of years after Doggerland was submerged,” so the carp most likely came to England through people, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX): the split read as a spread",
+          "why_wrong": "The estimate concerns when the English and continental populations diverged, and even the most conservative estimate came thousands of years after Doggerland was submerged, far too late for natural colonization, which the text says was possible only while the land bridge remained."
+        },
+        "C": {
+          "recipe": "reversal (REV): keeps the old view by rejecting the rule",
+          "why_wrong": "The text states the date of the inundation as fact; nothing in it suggests the land bridge lasted longer, so the team had no reason to revise it."
+        },
+        "D": {
+          "recipe": "recommendation (REC)",
+          "why_wrong": "The text says nothing about whether conservation should continue; it concerns only how the fish reached England."
+        }
+      },
+      "models": [
+        "3.27",
+        "3.5",
+        "3.32"
+      ],
+      "sources": [
+        {
+          "what": "Jeffries, Copp, Maes, Lawson Handley, Sayer, Hanfling 2017, Ecology and Evolution 7 (abstract and PMC full text PMC5415527; authors via Crossref): crucian carp, threatened, thought native to much of Europe; native status in England based only on anecdotal evidence; freshwater fish could recolonize via Doggerland, the land bridge between southeast England and continental Europe, inundated around 7,800 YBP; afterwards the only means would have been human-mediated introduction (waterfowl transport very unlikely); microsatellites and ABC; English/continental split estimated at 576 YBP (95% CI 226-1,126); oldest possible arrival circa 1126 YBP; strong support for human-mediated introduction during the 15th century",
+          "url": "https://doi.org/10.1002/ece3.2831"
+        }
+      ],
+      "notes": "Area: natural science with history (biogeography, species introductions). S3 hard: the timeline rule (natural arrival only before the flooding) plus the split date rejects the native-status premise. Two links: the split is thousands of years after the flooding, and after the flooding only people could carry fish. Figures rounded from 576 YBP and an upper bound of 1,126 YBP. Distractors: MIX (split read as spread), REV (rejects the rule to save the premise, the 2.5 D move), REC (conservation, which the paper discusses but the text does not). Idea check: crucian carp, Carassius, Doggerland, Jeffries, introduced species England: crucian carp appears only in a CID item on anoxia tolerance (another premise); Doggerland only in a Transitions item on trawler finds.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 97,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "\"almost certainly within the past 1,200 years\" (a 95% interval, 226 to 1,126 years) replaced by the paper's conservative check: even the most conservative estimate (2,815 years) fell thousands of years after the flooding"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Modus tollens on a dated rule with the key paraphrased (human activity, not 'introduction'); A misreads the split as a spread and C rejects the rule, each needing the dating link to rule out."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S6.hard.w13b1_09",
+      "template": "S6",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "T2 belief vs fact: liking peaks at moderate contrast, memory at high contrast, and confidence follows liking, so viewers feel surest about paintings they do not remember best",
+      "passage": "Increasing the visual contrast of a painting tends to heighten viewers’ appreciation of it, up to a point. Katinka Dijkstra and Noah van Dongen digitally manipulated the contrast of abstract paintings and asked participants first to rate their appreciation of each one and later to identify the paintings they had previously seen. Appreciation was highest for paintings with a moderate increase in contrast, but recognition was most accurate for those with a high increase. Moreover, participants’ confidence in their recognition judgments corresponded to their appreciation ratings rather than to their actual accuracy. These results suggest that viewers ______",
+      "options": [
+        "may feel surest about remembering the paintings they liked most, though those are not the ones they recognize best.",
+        "remember best the paintings they found most appealing, since their confidence in recognizing paintings matched their appreciation ratings.",
+        "are most confident about recognizing paintings with a high increase in contrast, since those are the paintings they recognize most accurately.",
+        "like abstract paintings more than realistic paintings once the contrast of each has been increased."
+      ],
+      "answer_letter": "A",
+      "explanation": "Confidence “corresponded to their appreciation ratings rather than to their actual accuracy.” Appreciation was highest for paintings with “a moderate increase in contrast,” but recognition was most accurate “for those with a high increase.” So viewers would feel most confident about the paintings they liked, which are not the ones they recognize best, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "confidence read as accuracy (MIX)",
+          "why_wrong": "Confidence did match appreciation, but it did not match “their actual accuracy”: recognition was most accurate for paintings with “a high increase” in contrast, not for the most liked ones."
+        },
+        "C": {
+          "recipe": "swap (MIX): confidence tied to accuracy",
+          "why_wrong": "Recognition was indeed most accurate for a high increase in contrast, but confidence “corresponded to their appreciation ratings rather than to their actual accuracy,” and appreciation peaked at a moderate increase."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "Only abstract paintings were used, so the text gives no basis for comparing them with realistic ones."
+        }
+      },
+      "models": [
+        "3.20",
+        "3.25",
+        "3.29"
+      ],
+      "sources": [
+        {
+          "what": "Dijkstra, van Dongen 2017, Frontiers in Psychology 8: 1507 (abstract via Europe PMC; authors via Crossref): participants evaluated abstract digitized paintings manipulated in contrast in an appreciation task, then a memory task; moderate increase in contrast gave the highest appreciation, recognition memory better for a higher increase in contrast; results replicate earlier findings on contrast in aesthetic perception; confidence of memory decisions in line with appreciation, not memory performance",
+          "url": "https://doi.org/10.3389/fpsyg.2017.01507"
+        }
+      ],
+      "notes": "Area: humanities and arts (perception of painting) with psychology. S6 hard (X but not Y): the contrast level that wins liking is not the one that wins memory, and confidence tracks liking. Two links: confidence follows liking, and liking and accuracy peak at different contrast levels, so confidence and accuracy part ways (a belief vs fact key, as in 3.34). Register kept plain to balance the batch. Distractors: REV plus CAUSE (moderate best for memory, looking time), MIX (one level best on both), CMP (realistic paintings never tested). Idea check: contrast, painting, recognition memory, appreciation, Dijkstra, van Dongen: no item on contrast and memory; aesthetic items in the bank concern lighting, framing, museum labels and price.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 98,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "B and C rebuilt: each was killed by one stated result; each now starts from a true result and fails on the confidence-accuracy link"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key joins three results (liking peaks at moderate contrast, accuracy at high, confidence tracks liking); B and C (rebuilt) each start from a true result and fail on the confidence-accuracy link."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.hard.w13b1_10",
+      "template": "S11",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "T1 revision: reputation models predict more help with an audience, kin models no effect; marmosets help more alone, so reputation is unlikely to drive their helping",
+      "passage": "Two models of cooperative breeding, known as pay-to-stay and social prestige, hold that animals that help raise others’ young do so partly to win standing in their group, so helpers should help more when other group members can see them; other models, such as kin selection, predict no such audience effect. A team including Judith Burkart measured how readily adult common marmosets living in family groups shared food with the group’s young when other adults were present and when they were absent. Contrary to both predictions, the marmosets shared more food when no audience was present. This finding suggests that ______",
+      "options": [
+        "marmoset helpers share food mainly so that the other adults in their group will regard them as generous.",
+        "marmosets pay less attention to what the group’s young need when no other adults are nearby.",
+        "kin selection fully explains helping in marmosets, since that model predicted the effect the team observed.",
+        "food sharing by marmoset helpers, at least in family groups, is probably not driven mainly by concern for their reputations."
+      ],
+      "answer_letter": "D",
+      "explanation": "The pay-to-stay and social prestige models say helpers act “partly to win standing in their group,” so they “should help more when other group members can see them.” The marmosets instead “shared more food when no audience was present.” Helping that increases when no one is watching is unlikely to be aimed at impressing others, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Helpers seeking to look generous would share more when watched, but the marmosets “shared more food when no audience was present.”"
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "When other adults were absent, the marmosets shared more food with the young, not less, so they did not neglect the young."
+        },
+        "C": {
+          "recipe": "swap (MIX): wrong model's prediction",
+          "why_wrong": "Kin selection is among the models that “predict no such audience effect,” and the result was “contrary to both predictions,” so kin selection did not predict it."
+        }
+      },
+      "models": [
+        "3.10",
+        "3.24",
+        "3.26"
+      ],
+      "sources": [
+        {
+          "what": "Brugger, Kappeler-Schmalzriedt, Burkart 2018, Biology Letters 14: 20180030 (abstract via Europe PMC; authors via Crossref): pay-to-stay and social prestige models attribute variation in helping to audience effects, helpers helping more if group members can witness their interactions with immatures; kin selection, group augmentation and parenting-experience models predict no audience effects; adult marmosets' readiness to share food in the presence or absence of other group members; contrary to both predictions, a reverse audience effect: more food shared with immatures when no audience was present; helping in related family groups does not support pay-to-stay or social prestige, helpers do not use the opportunity for reputation management",
+          "url": "https://doi.org/10.1098/rsbl.2018.0030"
+        }
+      ],
+      "notes": "Area: natural science (primate behaviour). S11 hard: two received predictions (audience effect, no effect) plus counterevidence (reverse effect) gives the revision for the reputation models. Two links: what the reputation models predict, and that a reverse effect undercuts them; the 'family groups' hedge follows the paper. Judith Burkart is the last author (Crossref J. M. Burkart; Judith Burkart, University of Zurich), so the passage says 'a team including'. Distractors: REV (help to look generous), REV (neglect when alone), MIX (kin selection credited with a prediction it did not make). Idea check: marmoset, audience effect, pay-to-stay, social prestige, Burkart, cooperative breeding: marmoset items concern vocal development and gum feeding; no audience-effect item.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 101,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key turns a reverse audience effect into a hedged rejection of reputation motives; C starts from the true kin-selection contrast and fails because that model predicted no audience effect."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S1.hard.w13b1_11",
+      "template": "S1",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "T1 two-step comparison: earlier work showed head direction matters; eyes covered vs uncovered on the same models also changes feeding and calling, so visible eyes are a separate cue",
+      "passage": "Earlier research established that Carolina chickadees and tufted titmice take fewer seeds from a feeder when a model of a predatory bird has its head oriented toward the feeder than when its head is oriented away. To determine whether these birds also attend to a predator’s eyes, Steven Kyle presented wild flocks with plastic owl models whose eyes were either covered or uncovered, recording how many seeds the birds took and how they called. Both species took fewer seeds from the feeder when the owls’ eyes were uncovered, and chickadees also produced more introductory notes—call elements often associated with predators or risk—when the eyes were visible. These results suggest that ______",
+      "options": [
+        "the birds judge a predator’s danger by whether its eyes are visible rather than by the direction its head faces.",
+        "the birds treat a predator’s visible eyes, and not only the direction its head faces, as a sign of danger.",
+        "only chickadees use a predator’s eyes to judge risk, since titmice did not change their calls when the eyes were visible.",
+        "chickadees give more introductory notes in order to let an owl know that it has been spotted."
+      ],
+      "answer_letter": "B",
+      "explanation": "Earlier work showed that the birds respond to the way a predator’s head is oriented. In Kyle’s test, the owl models differed in whether their eyes “were either covered or uncovered,” and “both species took fewer seeds from the feeder when the owls’ eyes were uncovered,” while chickadees produced more of the notes associated with “predators or risk.” The birds therefore seem to treat visible eyes as a further cue to danger, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT): replaces the earlier cue instead of adding to it",
+          "why_wrong": "Visible eyes did matter, but earlier research had “established” that the birds also respond to head orientation, and Kyle’s test did not set the two cues against each other."
+        },
+        "C": {
+          "recipe": "half the evidence (PART)",
+          "why_wrong": "Only chickadees are said to have changed their calls, but “both species took fewer seeds” when the eyes were uncovered, so titmice also responded to the eyes."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text says only that introductory notes are “often associated with predators or risk”; it never says they are aimed at the owl."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.21"
+      ],
+      "sources": [
+        {
+          "what": "Kyle 2021, Animal Cognition 24 (abstract via Europe PMC; author via Crossref, Steven C. Kyle): previous studies found Carolina chickadees and tufted titmice use a predator's head orientation, taking fewer seeds from a feeder when an avian predator model's head faces the feeder; plastic owl models with eyes covered or uncovered presented to wild flocks; chickadees and titmice took fewer seeds when eyes were uncovered; chickadees gave significantly more introductory notes, often used in association with predators or risk, when eyes were visible; birds can use presence of eyes to determine predation risk",
+          "url": "https://doi.org/10.1007/s10071-020-01449-1"
+        }
+      ],
+      "notes": "Area: natural science (bird behaviour). S1 hard: a controlled comparison (eyes covered vs uncovered on the same owl models) read against an earlier result (head direction). Two links: the earlier head-direction result, and the new eyes result, so eyes are a cue beyond head direction. Distractors: REV (eyes make no difference), PART (titmice also took fewer seeds), CAUSE (notes as a message to the owl). Idea check: chickadee, titmouse, owl model, predator eyes, gaze, Kyle: chickadee items concern alarm-call encoding, caching and nuthatch eavesdropping; no item on predator eyes.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 111,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "A rebuilt: the old A (eyes make little difference) was killed by one stated result; new A takes the true eye effect and fails on the head-orientation link"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key adds a second cue to an established one; A (rebuilt) takes the true eye effect but drops the head-orientation cue, C stretches the call data to the seed data."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S7.hard.w13b1_12",
+      "template": "S7",
+      "tier": "hard",
+      "band_target": 6,
+      "subtype": "T1 conditional from two opposite cases: larger nestlings favored in small broods, smaller ones in large broods, so the favored nestling depends on brood size",
+      "passage": "Nestlings of many bird species solicit food by begging, and theory predicts that parents should respond to begging in whatever way maximizes the return on their investment. Observing wild prothonotary warblers, Madison Brode and colleagues found that larger nestlings begged less frequently than their smaller siblings did. Nevertheless, in nests containing fewer young than average, the larger nestlings received a disproportionate share of the food that parents delivered, whereas in nests containing more young than average, the smaller nestlings were disproportionately fed. These findings suggest that which nestlings warbler parents favor ______",
+      "options": [
+        "depends mainly on how often each nestling begs, since parents give the most food to the nestlings that beg most.",
+        "is nearly always the largest nestlings, since they have the best chance of surviving to leave the nest.",
+        "may shift with the number of young in a nest rather than staying the same in every nest.",
+        "depends on whether the mother or the father is the parent delivering the food."
+      ],
+      "answer_letter": "C",
+      "explanation": "In nests “containing fewer young than average,” the larger nestlings got a disproportionate share of food, but in nests “containing more young than average,” the smaller nestlings did. Since the favored nestlings change from one kind of nest to the other, which young are favored appears to depend on how many young the nest holds, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX): begging rate for brood size",
+          "why_wrong": "Larger nestlings “begged less frequently” yet were favored in nests with few young, so food did not simply go to the nestlings that begged most."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "In nests with more young than average, “the smaller nestlings were disproportionately fed,” so larger nestlings were not favored in nearly every case."
+        },
+        "D": {
+          "recipe": "wrong variable (VAR)",
+          "why_wrong": "The text never compares mothers and fathers; the difference it reports is between nests with fewer and more young than average."
+        }
+      },
+      "models": [
+        "3.14",
+        "3.15"
+      ],
+      "sources": [
+        {
+          "what": "Brode, Miller, Atkins Coleman, O'Neil, Poole, Bowers 2021, Animal Cognition 24 (abstract via Europe PMC; authors via Crossref): theory posits that parents' response to begging should vary with the likelihood of a return on investment; wild prothonotary warblers; larger siblings less likely to solicit food than smaller siblings but received a disproportionate share in nests with fewer-than-average young, whereas smaller-than-average nestlings were disproportionately fed in broods with a greater-than-average number of young",
+          "url": "https://doi.org/10.1007/s10071-020-01463-3"
+        }
+      ],
+      "notes": "Area: natural science (parental care). S7 hard (3.14 pattern): two cases with opposite outcomes give a 'depends on' key. Hard drivers: the begging-rate fact invites the A misreading, and B is the familiar 'favor the strongest' idea that holds only in small broods. Distractors: MIX (begging rate), EXT (largest nearly always), VAR (parent's sex, never measured). Idea check: prothonotary warbler, Protonotaria, brood size, begging, parental favoritism, runt: the one prothonotary warbler item is the cowbird-retaliation study (Hoover and Robinson), a different premise; begging items concern other species and signals.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 92,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Two opposite cases give a 'depends on' key in new words (shift with brood size); A starts from the true begging-rate fact and B from the true small-brood result, each failing on the large-brood case."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.medium.w13b1_13",
+      "template": "S11",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "T1 revision: lighting expected to matter a great deal, yet changing color temperature had almost no effect on appraisals",
+      "passage": "Lighting would presumably play a fundamental role in how visitors experience works of art, yet its effects had received little empirical assessment in realistic gallery settings. In a gallery-like room, Matthew Pelowski and colleagues exhibited original representational and abstract artworks under one of three color temperatures of illumination, selected after investigating how art museums in the Vienna area light their collections, and asked participants to appraise the works and describe their emotional experiences. Variations in lighting had almost no effect on these appraisals or emotional experiences, suggesting that ______",
+      "options": [
+        "the influence of gallery lighting on how viewers respond to art may be weaker than is commonly expected.",
+        "viewers respond more strongly to abstract artworks than to representational artworks under most kinds of lighting.",
+        "museums in the Vienna area should change the color temperature of their lighting to suit visitors’ preferences.",
+        "viewers’ emotional responses to art depend more on lighting than on the artworks themselves."
+      ],
+      "answer_letter": "A",
+      "explanation": "Lighting “would presumably play a fundamental role,” but when the researchers varied it in a realistic setting, the variations “had almost no effect on these appraisals or emotional experiences.” The finding therefore suggests that lighting matters less to viewers’ responses than people tend to expect, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "Both kinds of artwork were shown, but the text reports nothing about which kind drew stronger responses."
+        },
+        "C": {
+          "recipe": "recommendation (REC)",
+          "why_wrong": "The lighting conditions were based on Vienna museums, but since lighting “had almost no effect,” the text gives no reason to recommend changing it."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Variations in lighting “had almost no effect” on emotional experiences, so lighting cannot be what those responses mainly depend on."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.13",
+        "2.15"
+      ],
+      "sources": [
+        {
+          "what": "Pelowski, Graser, Specker, Forster, von Hinuber, Leder 2019, Frontiers in Psychology 10: 2148 (abstract via Europe PMC; authors via Crossref): lighting would be expected to play a fundamental role in art appreciation but has received little empirical assessment, almost no ecologically valid gallery analyses; gallery-like setting, original representational and abstract art under three correlated color temperature conditions between participants; temperatures chosen from an investigation of art museums in the Vienna area; participants reported artwork appraisal and emotional experience; results showed almost no effects from lighting changes",
+          "url": "https://doi.org/10.3389/fpsyg.2019.02148"
+        }
+      ],
+      "notes": "Area: humanities and arts (museum display) with psychology. S11 medium: a received expectation plus counterevidence gives the hedged revision (2.13 pattern: 'more X than it may seem'). Distractors: CMP (abstract vs representational, untested), REC (change Vienna lighting), REV (lighting dominates). Idea check: gallery lighting, color temperature, museum lighting, Pelowski: one CoE item by Spee, Pelowski and colleagues concerns price judgments and observers (another premise); no item on gallery lighting and appreciation.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 89,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S1.medium.w13b1_14",
+      "template": "S1",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "T1 controlled comparison: shares with pronounceable vs unpronounceable ticker codes; the pronounceable ones did better after a day of trading, so ease of processing may sway how investors value shares, briefly",
+      "passage": "People tend to prefer information that is easy to process, a tendency that psychologists call processing fluency. Adam Alter and Daniel Oppenheimer wondered whether this preference might reach even into financial markets, where companies are often identified by ticker codes, short abbreviations that stand in for their names on scrolling displays of share prices. Examining shares that entered the New York Stock Exchange between 1990 and 2004, they compared companies whose three-letter ticker codes could be pronounced as words, such as KAR, with companies whose codes could not, such as RDO. After one day of trading, shares with pronounceable codes had outperformed those with unpronounceable codes, suggesting that ______",
+      "options": [
+        "shares with pronounceable ticker codes go on to earn more than other shares for many years after they first enter the market.",
+        "companies choose pronounceable ticker codes mainly because they expect such codes to raise the price of their shares.",
+        "the ease of pronouncing a share’s ticker code may affect how investors value that share, at least briefly.",
+        "investors rely more on a company’s ticker code than on its financial records when deciding which shares to buy."
+      ],
+      "answer_letter": "C",
+      "explanation": "The two groups of shares differed in whether their ticker codes “could be pronounced as words,” and “shares with pronounceable codes had outperformed those with unpronounceable codes.” Since people “tend to prefer information that is easy to process,” the result suggests that how easily a code can be said may sway how investors value a share, at least in the short term, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach in time (EXT)",
+          "why_wrong": "The text reports performance only “after one day of trading,” so it gives no basis for saying the advantage lasts for many years."
+        },
+        "B": {
+          "recipe": "off-topic motive (OUT)",
+          "why_wrong": "The study compared how shares performed; the text says nothing about how or why companies choose their ticker codes."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The study compared shares with pronounceable and unpronounceable codes; it did not weigh ticker codes against financial records, so it cannot show that investors rely more on one than the other."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.10"
+      ],
+      "sources": [
+        {
+          "what": "Alter, Oppenheimer 2006, Predicting short-term stock fluctuations by using processing fluency, PNAS 103(24):9369 (PMC1482615, full text): people tend to prefer easily processed information; study 3 compared shares with pronounceable ticker codes (e.g., KAR) and unpronounceable ones (e.g., RDO); pronounceable shares outperformed after 1 day of trading in the NYSE and AMEX; Fig. 1: NYSE shares entering the market 1990 to 2004; difference not significant beyond 1 day; ticker codes often replace share names on scrolling displays",
+          "url": "https://doi.org/10.1073/pnas.0601071103"
+        }
+      ],
+      "notes": "Area: social science (behavioral finance, psychology). Reviewer replacement for the free-range chicken and great tit alarm-call item, which repeated the heterospecific alarm-call premise of pending w7 inferences (nuthatches and chickadee calls) and w8 words in context (cardinals and titmouse calls), and to ease the batch's natural-science lean. S1 medium: two groups of shares that differ in one feature (pronounceable code); the key generalizes, hedged, and keeps the paper's short-term limit. Distractors: EXT in time (the effect was not significant beyond one day), OUT (companies' motives), EXT (codes outweigh financial records). Idea check (Python scan of satbank/rw, cb_api, transcripts, waves w4 and w6 to w15, claims, round1/round2): ticker, pronounceab, processing fluency, Oppenheimer, Alter, stock exchange, stock market, share price: no ticker or fluency item; the nearest is a live words-in-context item on sunshine and stock returns (Hirshleifer and Shumway), a different premise (weather and mood).",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 109,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "subject replaced (reviewer): the free-range chicken and great tit alarm-call item repeated the heterospecific alarm-call premise of pending w7 inferences_b1 (nuthatches eavesdrop on chickadee calls) and w8 words_in_context_b3 (cardinals and titmouse calls), and the batch leaned to natural science (13 of 23 by the writer's tags, 14 by subject); new subject Alter and Oppenheimer 2006 ticker-code pronounceability (social science), grepped across all skills, official items, w4 and w6 to w15, claims and round1/round2, claimed in claims.txt (old claim withdrawn); key kept at C"
+        ],
+        "status": "fixed",
+        "note": "replacement item written by the reviewer and blind-checked after writing; the original chicken item's blind answer (C) agreed with its key"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.medium.w13b1_15",
+      "template": "S2",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "T2 what a buyer paid for: tronies were market pictures sold without naming the sitter, unlike commissioned portraits, so buyers paid for the type, expression or costume",
+      "passage": "In the Dutch Golden Age, a portrait was typically commissioned by its sitter, who then retained the finished painting. Tronies—depictions of a face or a half-length figure, frequently in exotic costume or with an exaggerated expression—operated differently. Painters such as Jan Lievens, who began producing them in Leiden, created them as independent works for the open market, and the paintings were typically sold without any identification of the person who had modeled for them. A seventeenth-century collector purchasing a tronie was therefore most likely paying for ______",
+      "options": [
+        "a record of the appearance of someone in the collector’s own family.",
+        "the painter’s depiction of a character, expression, or costume rather than the likeness of a particular person.",
+        "the right to have the painter later portray the collector in the same costume.",
+        "a painting that the painter had created specifically to hang in the collector’s home."
+      ],
+      "answer_letter": "B",
+      "explanation": "Unlike portraits, tronies were made “for the open market” and “typically sold without any identification of the person who had modeled for them.” What they offered was a face or figure “in exotic costume or with an exaggerated expression,” so a buyer was paying for that depiction, not for a likeness of a known person, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV): describes a portrait",
+          "why_wrong": "Tronies were sold “without any identification of the person who had modeled for them,” so a buyer could not have been buying a record of a family member’s appearance."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text never mentions buyers arranging later portraits of themselves; it describes tronies as finished works sold on the market."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Tronies were “independent works for the open market,” not paintings made to order for a particular buyer, which is how the text describes portraits."
+        }
+      },
+      "models": [
+        "2.12",
+        "2.3",
+        "2.22"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Tronie (fetched 2026-11-12): Dutch Golden Age and Flemish Baroque paintings of an exaggerated facial expression or people in costume, not intended as portraits; not commissioned, typically sold on the art market without identification of the sitter, unlike portraits, which a sitter commissioned and kept; produced as independent works for the free market; half-length figures in exotic costume common; Jan Lievens initiated tronie production in Leiden",
+          "url": "https://en.wikipedia.org/wiki/Tronie"
+        }
+      ],
+      "notes": "Area: humanities and arts (Dutch painting, art market). S2 medium: principle (portraits commissioned and kept; tronies market works with unnamed sitters) applied to a case (a buyer). Vermeer and Rembrandt left out to avoid topic fame. Key is the longest option (one of the batch's few). Distractors: REV (family likeness), OUT (later portrait commission), REV (made to order). Idea check: tronie, Lievens, Leiden, head study, Dutch portrait market: no tronie item; Dutch painting items concern lemons and cheese in still lifes and other premises.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 87,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "\"pioneered the genre in Leiden\" changed to \"began producing them in Leiden\" (Wikipedia: Lievens \"initiated tronie production in Leiden\"; the genre itself began in the 16th century)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S5.medium.w13b1_16",
+      "template": "S5",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "T5 evidential status: natural stranding favored, but possible cut marks leave human transport open, so the find is not conclusive evidence of an unaided swim",
+      "passage": "Southern elephant seals live in the Southern Hemisphere, but during construction near the Wabash River in Lafayette, Indiana, workers once unearthed part of the snout of a male of the species, subsequently dated to roughly 1,260 years ago. Ana Valenzuela-Toro and colleagues concluded that the evidence mostly suggests the seal crossed the equator, entered the Mississippi River system, and became stranded far upriver, as lost marine mammals sometimes do. However, possible cut marks on the bone mean that transport or scavenging by Indigenous people cannot be ruled out. Therefore, the bone’s discovery in Indiana ______",
+      "options": [
+        "shows that Indigenous people in North America traded with communities in the Southern Hemisphere.",
+        "proves that southern elephant seals once lived year-round in North American rivers.",
+        "would be difficult to explain unless the seal had been carried to Indiana by people.",
+        "is not conclusive evidence that the seal swam all the way to Indiana on its own."
+      ],
+      "answer_letter": "D",
+      "explanation": "The researchers think the seal most likely swam up the Mississippi River system and became stranded, but “possible cut marks” mean that “transport or scavenging by Indigenous people cannot be ruled out.” With a second explanation still open, the find cannot by itself establish that the seal made the journey unaided, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Human transport is only something that “cannot be ruled out”; the text gives no evidence of trade, let alone trade with the Southern Hemisphere."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text describes a single lost seal that “became stranded far upriver,” not a population living in North American rivers."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The researchers found that the evidence “mostly suggests” the seal swam there and became stranded, so the find is easy to explain without people carrying it."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.11",
+        "2.20"
+      ],
+      "sources": [
+        {
+          "what": "Valenzuela-Toro, Zicos, Pyenson 2020, PeerJ 8: e9665 (abstract via Europe PMC; authors via Crossref): incomplete Holocene Southern elephant seal (Mirounga leonina) rostrum from a construction excavation close to the Wabash River near Lafayette, Indiana; radiometric age 1,260 +/- 90 years before present; prevalent evidence suggests this male crossed the equator and the Gulf of Mexico, entered the Mississippi River system and stranded far upriver, like other lost marine mammals in freshwater; based on potential cut marks, human-mediated transportation or scavenging by Indigenous peoples cannot be excluded",
+          "url": "https://doi.org/10.7717/peerj.9665"
+        }
+      ],
+      "notes": "Area: natural science with archaeology (paleontology, marine mammals). S5 medium (2.18 pattern): a favored explanation plus a rival that cannot be excluded gives 'not conclusive'. Gulf of Mexico and the casts (the original was mostly destroyed for dating) left out. Distractors: EXT (trade with the Southern Hemisphere), EXT (seals living in rivers), REV ('difficult to explain unless', the 2.18 D move, reworded). Idea check: elephant seal, Mirounga, Wabash, Indiana, stranded marine mammal, Valenzuela-Toro, Pyenson: elephant seal items concern harems and paternity; Pyenson items concern sea cows, whales and ichthyosaurs; no inland-seal item.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 95,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S3.medium.w13b1_17",
+      "template": "S3",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "T1 rejection by dated fossils: a group thought extinct worldwide by the mid-Eocene is found in later Australian rocks, so it did not vanish everywhere then",
+      "passage": "Presbyornithids, long-legged relatives of ducks and geese with skeletons resembling those of wading birds, were dominant members of Northern Hemisphere lake bird communities during the Paleogene period, but they are thought to have died out worldwide by the middle of the Eocene epoch. Reexamining fossils from South Australia that had long been assigned to a stone-curlew, Vanesa De Pietri and colleagues found that the bones, which date to the late Oligocene, the epoch that followed the Eocene, in fact belong to a presbyornithid. They also described a second, larger species from rocks about 22 million years old. These findings suggest that ______",
+      "options": [
+        "the South Australian bones more likely belonged to stone-curlews than to presbyornithids.",
+        "presbyornithids first evolved in Australia and only later spread to lakes in the Northern Hemisphere.",
+        "presbyornithids did not die out everywhere by the middle of the Eocene.",
+        "presbyornithids survived on every continent until about 22 million years ago."
+      ],
+      "answer_letter": "C",
+      "explanation": "Presbyornithids “are thought to have died out worldwide by the middle of the Eocene,” but De Pietri’s team showed that bones from “the late Oligocene, the epoch that followed the Eocene,” belong to a presbyornithid, and they found another species in rocks “about 22 million years old.” Presbyornithids therefore lived on in Australia after the middle of the Eocene, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The bones had “long been assigned to a stone-curlew,” but the team found that they “in fact belong to a presbyornithid.”"
+        },
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about where presbyornithids first evolved; it reports only that some lived in Australia later than expected."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The late fossils come only from South Australia, so they show survival there, not on every continent."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.16"
+      ],
+      "sources": [
+        {
+          "what": "De Pietri, Scofield, Zelenkov, Boles, Worthy 2016, Royal Society Open Science 3: 150635 (abstract via Europe PMC; authors via Crossref): presbyornithids dominant birds in Palaeogene lacustrine assemblages, especially in the Northern Hemisphere, thought to have disappeared worldwide by the mid-Eocene; anseriforms (screamers, ducks, swans and geese) with wader-like skeletons; late Oligocene South Australian Wilaru tedfordi, long considered a stone-curlew (Burhinidae), is a presbyornithid; larger Wilaru prideauxi from the early Miocene of South Australia; presbyornithids survived in Australia until at least about 22 Ma",
+          "url": "https://doi.org/10.1098/rsos.150635"
+        }
+      ],
+      "notes": "Area: natural science (paleontology). S3 medium: a dated observation rejects the premise of worldwide extinction by the mid-Eocene (2.5 pattern). The passage says the Oligocene followed the Eocene so no outside knowledge is needed. Distractors: REV (bones are stone-curlews), OUT (origin in Australia), EXT (every continent). Idea check: presbyornithid, Presbyornis, Wilaru, stone-curlew, anseriform, De Pietri, Worthy: no hit; Lazarus-taxon items in the bank concern other groups.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 102,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S7.medium.w13b1_18",
+      "template": "S7",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "T1 conditional: splitting towns into more villages lowered smallpox risk but raised measles risk, so the effect depends on the disease",
+      "passage": "Living in larger groups is often considered to increase susceptibility to infectious disease, but the way a population is spatially structured may matter as well. Using records covering almost all of Finland from 1800 to 1850, a period before modern health care was available, Tarmo Ketola and colleagues found that the likelihood of death from smallpox, pertussis (whooping cough), and measles rose with a town’s population. Dividing a town’s population among a larger number of villages, however, lowered smallpox mortality while slightly raising measles mortality. The results indicate that the consequences of dividing a population into separate settlements ______",
+      "options": [
+        "may differ from one disease to another.",
+        "are identical for every disease, since all three diseases became deadlier as towns grew larger.",
+        "were more pronounced in the early 1800s than they are in Finland today.",
+        "depend mainly on how many households each village contains."
+      ],
+      "answer_letter": "A",
+      "explanation": "Dividing towns among more villages “lowered smallpox mortality while slightly raising measles mortality.” Because the same change helped against one disease and hurt against another, its consequences seem to depend on the disease, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "half the evidence (PART)",
+          "why_wrong": "All three diseases did become deadlier in larger towns, but dividing towns into villages had opposite effects on smallpox and measles, so its consequences were not identical for every disease."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The records cover only 1800 to 1850; the text gives no information about Finland today."
+        },
+        "D": {
+          "recipe": "wrong variable (VAR)",
+          "why_wrong": "The text reports the number of villages a town was divided into, not the number of households, so it gives no basis for this claim."
+        }
+      },
+      "models": [
+        "2.14",
+        "2.8"
+      ],
+      "sources": [
+        {
+          "what": "Ketola, Briga, Honkola, Lummaa 2021, Proceedings of the Royal Society B 288: 20210356 (abstract via Europe PMC; authors via Crossref): social life often considered to raise pathogen risk; novel dataset covering almost all of Finland in the pre-healthcare era (1800-1850); risk of dying from smallpox, pertussis and measles increased with local population size; division of towns into a larger number of villages decreased the risk of dying from smallpox (and to some extent pertussis) but slightly increased the risk for measles; effect of population structure varies between pathogens",
+          "url": "https://doi.org/10.1098/rspb.2021.0356"
+        }
+      ],
+      "notes": "Area: history (historical demography and epidemiology). S7 medium: opposite outcomes for two diseases under one change give a 'differs by disease' conditional (2.14 pattern of a shared implication, here a depends-on key). Pertussis's partial village effect and the household results are left out. Distractors: PART (true population-size result, wrong conclusion), CMP (today), VAR (households, not in the text). Idea check: smallpox, measles, pertussis, Finland, villages, Ketola, Lummaa: smallpox items concern inoculation and vaccination history; no item on settlement structure and disease.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 99,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S9.medium.w13b1_19",
+      "template": "S9",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "T2 purpose of a behaviour: females look out less when the male's song signals a coming delivery, and begging has no effect, so looking out tracks the mate",
+      "passage": "Among house wrens, the female broods the nestlings to keep them warm while the male provisions the family, passing food to her to distribute to the young. A brooding female frequently looks out from the nest, and Jonathan Jenkins and colleagues hypothesized that she does so to monitor whether her mate is close by and about to bring food. Observing wild wrens, the researchers found that females looked out less often when their mates were singing nearby, especially when a male’s singing typically preceded his deliveries, and that females then also departed to forage less often. The nestlings’ begging affected neither behavior. These results suggest that a brooding female looks out mainly to ______",
+      "options": [
+        "find food sources close to the nest in response to her nestlings’ begging.",
+        "track whether her mate is about to bring food, so she can judge whether to go foraging herself.",
+        "watch for predators, which are most likely to approach the nest while her mate is singing.",
+        "see whether other males are singing nearby so that she can choose a new partner for her next brood."
+      ],
+      "answer_letter": "B",
+      "explanation": "Females “looked out less often when their mates were singing nearby,” especially when the male’s singing “typically preceded his deliveries,” and in those situations they “also departed to forage less often.” Looking out thus seems to tell a female whether food is coming from her mate, which bears on whether she needs to leave and find food herself, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says “the nestlings’ begging affected neither behavior,” so looking out was not a response to begging."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text never mentions predators, and females looked out less, not more, while their mates were singing."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text concerns the female’s own mate and his food deliveries; it says nothing about other males or choosing a new partner."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.1"
+      ],
+      "sources": [
+        {
+          "what": "Jenkins, Mueller, Thompson, Sakaluk, Bowers 2021, Animal Cognition 24 (abstract via Europe PMC; authors via Crossref): only one parent, typically the female, broods young to keep them warm; wild house wren population; males pass food to brooding females, which pass it to nestlings; hypothesis that looking out helps a female determine whether her mate is nearby and likely to deliver food; females looked out less often when the partner was singing nearby and when his singing and provisioning were temporally linked; females left to forage less often when the mate was nearby and likely to deliver food; nestling begging did not affect these behaviours",
+          "url": "https://doi.org/10.1007/s10071-020-01453-5"
+        }
+      ],
+      "notes": "Area: natural science (bird behaviour). S9 medium: the pattern of a behaviour (looking out) reveals its purpose (tracking the mate's deliveries). The experimental feeding of nestlings and the divorce result are left out (D is therefore OUT, not ECHO). Distractors: REV (begging, ruled out), CAUSE (predators), OUT (new mate). Idea check: house wren, brooding, mate monitoring, provisioning, Jenkins, Bowers: Bowers appears as last author on the batch's prothonotary warbler item too (a different study and species, on begging and brood size); no other house wren item.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 114,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S6.medium.w13b1_20",
+      "template": "S6",
+      "tier": "medium",
+      "band_target": null,
+      "subtype": "T1 X but not Y: the warm-glow message raised giving, the recipient-benefit message did not, so self-focused appeals worked better",
+      "passage": "Economists distinguish two principal motives for charitable giving: concern for recipients’ welfare and the “warm glow,” or personal satisfaction, that donors derive from giving. Partnering with Pick.Click.Give., a statewide charitable giving program in Alaska, John List and colleagues designed an experiment involving approximately 540,000 Alaskans. People who received a message emphasizing how giving would benefit themselves were 6.6% likelier to donate, and gave 23% more, than people in a control group, but a message emphasizing benefits to recipients had no significant effect on donations. These results suggest that ______",
+      "options": [
+        "most Alaskans in the study donated simply because they were reminded to, whatever a message said.",
+        "people who give to charity care little about the people their donations help.",
+        "messages about benefits to recipients discouraged donations by making people feel pressured.",
+        "appeals to how donors will feel may raise giving more effectively than appeals to how recipients will benefit."
+      ],
+      "answer_letter": "D",
+      "explanation": "The message about benefits to donors themselves made people “6.6% likelier to donate” and led them to give “23% more,” while the message about benefits to recipients “had no significant effect on donations.” In this program, then, appealing to donors’ own good feelings worked better than appealing to what recipients would gain, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The two messages had different effects, one raising giving and the other having “no significant effect,” so what a message said did matter."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The study measured responses to two messages; that one message worked better does not show that donors care little about recipients."
+        },
+        "C": {
+          "recipe": "reversal (REV) with a rival mechanism",
+          "why_wrong": "The recipient-benefit message “had no significant effect,” which means it did not reduce donations, and the text never mentions pressure."
+        }
+      },
+      "models": [
+        "2.7"
+      ],
+      "sources": [
+        {
+          "what": "List, Murphy, Price, James 2021, Nature Human Behaviour 5 (abstract via Europe PMC; authors via Crossref): partnered with Alaska's Pick.Click.Give. programme, statewide natural field experiment with 540,000 Alaskans; two motivations, benefits to self (impure altruism or warm glow) and benefits to others (pure altruism); individuals who received an appeal to self were 6.6% more likely to give and gave 23% more than the control group; a message appealing to recipient benefits had no statistically significant effect on average donations relative to the control group",
+          "url": "https://doi.org/10.1038/s41562-021-01095-8"
+        }
+      ],
+      "notes": "Area: social science (behavioral economics, charitable giving). S6 medium (X but not Y, as 2.7): one appeal worked and the other did not, so donors responded more to the warm-glow appeal. The key is hedged and limited to the comparison the study made. Distractors: REV (reminder alone, against the null recipient result), EXT (donors do not care), REV plus CAUSE (pressure, discouragement). Idea check: warm glow, Pick.Click.Give, Permanent Fund, fundraising appeal, John List, altruism: List items concern teacher incentives, matching grants and the Hawthorne data; the Alaska dividend item concerns employment.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 89,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "single quotes around warm glow changed to double curly quotes (house style)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S9.easy.w13b1_21",
+      "template": "S9",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "T6 purpose from design: privately commissioned, small runs, costly techniques and members' poems, so surimono were keepsakes for a small group",
+      "passage": "Most Japanese woodblock prints from the late 1700s and early 1800s were commercial prints made to be sold, but surimono were different. These small prints were privately commissioned, often by poetry clubs, to mark special events such as the New Year. Each surimono combined a picture with short poems, such as the winning entry in a club’s poetry contest. Surimono were made in small numbers for an educated audience, and printers often used costly techniques for them, such as pressing raised patterns into the paper and imitating gold and silver dust. These practices suggest that surimono were meant to ______",
+      "options": [
+        "be sold cheaply to as many buyers as possible.",
+        "teach beginning artists how to carve woodblocks.",
+        "serve as special keepsakes for a small group rather than as everyday prints for the public.",
+        "replace printed books of poetry, which most readers in Japan at the time could not afford to buy."
+      ],
+      "answer_letter": "C",
+      "explanation": "Surimono were “privately commissioned,” made “to mark special events,” produced “in small numbers for an educated audience,” and printed with “costly techniques.” Prints made this way were meant as special items for a small circle, not as ordinary prints for sale to many people, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Surimono were made “in small numbers” with “costly techniques,” the opposite of cheap prints for many buyers."
+        },
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text never mentions teaching artists; it describes prints made for poetry clubs and special events."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about the price of poetry books or about surimono taking their place."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.8",
+        "1.6"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Surimono (fetched 2026-11-12): genre of Japanese woodblock print, privately commissioned for special occasions such as the New Year; commissioned mainly by poetry societies to illustrate the winning poem of a contest, also by kabuki actors; more extravagant than commercial prints, with karazuri (blind embossing) and imitated gold and silver dust; printed with short poems by contemporary literati; small format; produced in small numbers for a mostly educated audience; most popular from the 1790s to the 1830s",
+          "url": "https://en.wikipedia.org/wiki/Surimono"
+        }
+      ],
+      "notes": "Area: humanities and arts (Japanese printmaking). S9 easy: the way surimono were made reveals their purpose. Short sentences for the easy tier. 'Blind embossing' paraphrased as 'pressing raised patterns into the paper'. Distractors: REV (cheap mass sale), OUT (teaching), OUT (replacing books). Idea check: surimono, karazuri, kyoka poetry club, Japanese woodblock privately commissioned: woodblock items in the bank concern ukiyo-e vs sosaku hanga and other premises; no surimono item.",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 100,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S3.easy.w13b1_22",
+      "template": "S3",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "T1 rule-out: sticks were plentiful yet no raccoon used one, so a lack of sticks cannot explain the absence of tool use",
+      "passage": "Some animals, including certain crows and chimpanzees, use sticks as tools to reach food. Raccoons have many traits associated with tool use in other animals, such as skilled hands and fairly large brains, but they have never been seen using tools in the wild. F. Blake Morton tested wild raccoons at 20 locations in a national forest in North Carolina with a task that required using a stick to pull food out of a pipe. Suitable sticks were easy to find at every location, but none of the raccoons solved the task. This finding suggests that ______",
+      "options": [
+        "a shortage of suitable sticks does not explain why these raccoons did not use tools.",
+        "raccoons in the forest use sticks to get food when no researchers are watching.",
+        "raccoons have smaller brains than other animals that use tools.",
+        "raccoons that live in forests are better at solving problems than raccoons that live in cities are."
+      ],
+      "answer_letter": "A",
+      "explanation": "If the raccoons failed only because they had no sticks, they should have solved the task where sticks were available. But “suitable sticks were easy to find at every location,” and still “none of the raccoons solved the task.” So a lack of sticks cannot be the reason, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says raccoons “have never been seen using tools in the wild,” and none used a stick in the test, so nothing supports hidden tool use."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text lists “fairly large brains” among the raccoons’ traits linked to tool use, so it does not suggest their brains are smaller."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "Only forest raccoons were tested, so the text gives no basis for comparing them with city raccoons."
+        }
+      },
+      "models": [
+        "1.5"
+      ],
+      "sources": [
+        {
+          "what": "Morton 2021, Animal Cognition 24 (abstract via Europe PMC; author via Crossref, F. Blake Morton): raccoons possess characteristics linked to tool use in other species (manual dexterity, tactile exploration, relatively large brains, extractive foraging, sociality); not observed using tools outside experimental captive conditions; wild raccoons at 20 locations in the Croatan National Forest, USA; task required using a stick to extract food from a pipe; none solved the task despite natural sticks suitable for the task being widely available across testing locations; limited tactile exploration, not tool availability, may be a factor",
+          "url": "https://doi.org/10.1007/s10071-020-01430-y"
+        }
+      ],
+      "notes": "Area: natural science (animal cognition). S3 easy: rule (if sticks were lacking, available sticks would let raccoons succeed) plus observation (sticks everywhere, no success) rejects the premise that stick shortage explains it. Croatan National Forest is in North Carolina (general fact). Crows and chimpanzees as general background. Distractors: REV (hidden tool use), REV (smaller brains), CMP (city raccoons). Idea check: raccoon with tool, stick, pipe, Croatan, Morton: raccoon items concern urban problem solving and other premises; no raccoon tool-use item (Python scan of raccoon within 150 characters of tool, stick, Croatan or Morton returned nothing).",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 97,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S8.easy.w13b1_23",
+      "template": "S8",
+      "tier": "easy",
+      "band_target": null,
+      "subtype": "T1 co-occurrence to link: abandoned Native American settlement sites were among the first colonial land grants, so earlier land use shaped colonial settlement",
+      "passage": "When European colonists began settling the Piedmont region of South Carolina in the mid-1700s, did they find a mostly wild landscape, or one that Native Americans had already shaped? Researchers Michael Coughlan and Donald Nelson studied this question by comparing the locations of earlier Native American settlements with records of land grants given to colonists between 1749 and 1775. The researchers found that the sites of abandoned Native American settlements were some of the earliest places colonists claimed and made their homes. This pattern suggests that ______",
+      "options": [
+        "colonists avoided land that Native Americans had used before.",
+        "earlier Native American land use helped shape where colonists chose to settle.",
+        "Native American settlements in the region were larger than colonial farms.",
+        "most colonists in the region had moved there from other parts of South Carolina."
+      ],
+      "answer_letter": "B",
+      "explanation": "The sites of “abandoned Native American settlements were some of the earliest places colonists claimed.” Since colonists went first to places that Native Americans had already used, that earlier use seems to have influenced where colonists settled, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Former Native American settlements were “some of the earliest places colonists claimed,” so colonists did not avoid such land."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text compares locations, not sizes; it gives no information about how large the settlements or farms were."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text never says where the colonists came from."
+        }
+      },
+      "models": [
+        "1.7"
+      ],
+      "sources": [
+        {
+          "what": "Coughlan, Nelson 2018, PLOS ONE 13(3): e0195036 (abstract via Europe PMC; authors via Crossref): tests whether prehistoric Native American land use influenced Euro-American settlement in a South Carolina Piedmont landscape; debate over whether colonists settled a mostly wild or an already humanized landscape; statistical event analysis of prehistoric Native American settlement and the rate of Colonial land grants (1749-1775); abandoned Native American settlements among the first areas claimed and homesteaded by Euro-Americans; prehistoric land use legacies served as key focal nodes in Colonial settlement",
+          "url": "https://doi.org/10.1371/journal.pone.0195036"
+        }
+      ],
+      "notes": "Area: history and archaeology (colonial settlement, land-use legacies). S8 easy (1.7 pattern): two things line up (former Native American sites and early land grants), so one is linked to the other. Easy register with a framing question as the opener. Distractors: REV (avoidance), CMP (sizes), OUT (colonists' origins). Idea check: Piedmont, land grant, Native American settlement, humanized landscape, Coughlan: no item on colonial land grants; Native American land-use items concern burning, forests and earthworks (other premises).",
+      "stem": "Which choice most logically completes the text?",
+      "table": null,
+      "figure": null,
+      "word_count": 87,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

@@ -1,0 +1,1695 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w10b3",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one)"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w10b3_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a mechanism claim (the higher fares came from overcharging, not from longer routes); the key pairs equal GPS distances with a larger gap over the official rate",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Taxi passengers who are new to a city cannot readily judge the service they receive, so a dishonest driver can either overtreat (take an unnecessary detour) or overcharge (add unjustified surcharges or apply the wrong tariff). In a field experiment in Vienna, Austria, Parampreet Christopher Bindra and Graeme Pearce had testers posing as unfamiliar visitors take 600 taxi rides while carrying GPS loggers. On some rides, testers mentioned a study reporting that most drivers take passengers on the cheapest route; fares on those rides averaged about 5.5% higher than on rides without the remark. Bindra and Pearce concluded that the remark prompted drivers to overcharge rather than overtreat.",
+      "stem": "Which finding from Bindra and Pearce’s experiment, if true, would most directly support their conclusion?",
+      "options": [
+        "Rides on which the testers mentioned the study covered more distance, on average, than rides with no remark, even when the rides started and ended at the same places.",
+        "Rides on which the testers mentioned the study were about as long as rides with no remark, according to the GPS loggers, but their fares exceeded the official rate for the distance by more.",
+        "On nearly every ride in the experiment, whether or not the study was mentioned, the fare was higher than the official price list set for the distance traveled.",
+        "Rides on which the testers instead mentioned that some drivers take passengers on needlessly long routes cost about the same as rides with no remark."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text defines overtreating as taking “an unnecessary detour” and overcharging as adding “unjustified surcharges” or applying “the wrong tariff.” To show that the remark produced overcharging rather than overtreating, the rides after the remark must be no longer than the others while costing more for the same distance. Choice B gives exactly that: the GPS loggers show similar distances, but the fares on those rides were further above the official rate, so the extra 5.5% came from the charges, not from detours.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the rival mechanism (longer routes after the remark)",
+          "why_wrong": "Longer rides between the same start and end points would mean the drivers took detours, which is overtreating; this would point away from the conclusion that the remark led to overcharging instead."
+        },
+        "C": {
+          "recipe": "TRAP: affects both groups equally",
+          "why_wrong": "If drivers charged above the official rate on nearly every ride with or without the remark, this overcharging cannot explain why fares were higher after the remark; it says nothing about how the remark changed the drivers’ behavior."
+        },
+        "D": {
+          "recipe": "TRAP: a result for a different remark",
+          "why_wrong": "How fares responded to a different remark does not show whether the higher fares after the honesty remark came from detours or from extra charges."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.39",
+        "3.36"
+      ],
+      "sources": [
+        {
+          "what": "Bindra, Pearce 2022, Economic Inquiry 60:1854, The effect of priming on fraud: Evidence from a natural field experiment: 40 testers took 600 taxi journeys in Vienna; testers signaled they were foreign and did not know the way; honesty script cites a study in which about 80% of drivers behaved honestly, always taking passengers on the cheapest route; honesty prime increased fares by 5.5% relative to baseline, the result of overcharging rather than overtreatment; GPS loggers show no treatment effects on journey distances; overcharging measured as fare minus the fair price from the official tariff for the GPS distance; overtreatment = extended detours, overcharging = unjustifiable surcharges or wrongful manipulation of the variable fee",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540625/"
+        }
+      ],
+      "notes": "Band 7 moves: the conclusion (overcharge rather than overtreat) needs a comparison the passage only implies: equal distance plus a larger gap above the official rate; the key supplies both halves. A is OPP (detours); C is the paper's own finding that almost every journey in every treatment was overcharged (TRAP, both groups equally); D is the paper's dishonesty treatment (no effect), a TRAP that does not bear on the mechanism. Economics, field experiment; the paper reports 98 to 100% of journeys with some overcharging in every treatment. Review: opening reworded to drop the term 'credence goods', which opens live inferences.S2.hard.w5b1_02 (Vienna computer-repair credence-goods experiment).",
+      "word_count": 106,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "opening reworded to drop 'credence goods', the opening term of live inferences.S2.hard.w5b1_02 (Vienna repair-shop credence-goods experiment)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Recipe matches (OPP A, TRAPs C and D) and the stem names the study, but the key states both observables the conclusion needs (same GPS distance, larger gap above the official rate) and A is ruled out by the passage's own definition of overtreating; two steps, not three. No hardening found that keeps one defensible answer (a half key with equal distance only made A its mirror)."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w10b3_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim through a reversal: when the forest briefly regrew, the moss that spread after clearing declined",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Pawski Ług, a peatland in western Poland, lies near Łagów, a settlement granted to the Knights of St. John in 1350. Analyzing pollen, charcoal, and plant remains preserved in a dated peat core, Mariusz Lamentowicz and colleagues reconstructed the mire’s history across 1,500 years, finding that dense forest surrounded the mire until the fourteenth century, when the Knights’ agricultural villages cleared much of it. During the same period, the mire was transformed from a wet fen containing patches of open water into a drier, acidic bog dominated by Sphagnum moss. The researchers argue that deforestation of the surrounding landscape was responsible for this transformation of the mire.",
+      "stem": "Which finding from Lamentowicz and colleagues’ analysis of the core, if true, would most directly support their argument?",
+      "options": [
+        "Charcoal from fires burning close to the mire, which had been common for centuries, became rare in the peat after 1350, when far less wood remained nearby.",
+        "Pollen from cereal crops appears in small amounts in peat that formed long before 1350, when much of the forest around the mire was still standing.",
+        "Remains of water lilies, which grow only in open water, are found throughout the layers of peat that formed before the fourteenth century.",
+        "In peat from a short interval after 1350 when hornbeam trees briefly spread again around the mire, Sphagnum became less abundant than in the layers just below."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers argue that clearing the forest drove the mire’s shift to a Sphagnum bog. Both changes happened during the same period, so the timing alone could be a coincidence. Choice D adds a test: when trees briefly returned around the mire, Sphagnum declined. A change in the mire that follows the forest in both directions, first with clearing and then with regrowth, is strong evidence that the forest was driving it.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: shows the clearing happened, not that it changed the mire",
+          "why_wrong": "The decline in nearby fires is a sign that the forest was cut down, but the passage already establishes that; it says nothing about whether the loss of forest is what changed the mire."
+        },
+        "B": {
+          "recipe": "TRAP: wrong time window",
+          "why_wrong": "A little farming before 1350, while the forest still stood, concerns the period before the change and does not link the mire’s shift to the clearing."
+        },
+        "C": {
+          "recipe": "OFF: restates the mire’s earlier condition",
+          "why_wrong": "Water lily remains confirm that the early mire had open water, a fact the passage already gives; they do not show what caused the later change."
+        }
+      },
+      "models": [
+        "3.25",
+        "3.12",
+        "3.45"
+      ],
+      "sources": [
+        {
+          "what": "Lamentowicz, Marcisz, Guzowski, Gałka, Diaconu, Kołaczek 2020, Scientific Reports 10:18775, How Joannites’ economy eradicated primeval forest and created anthroecosystems in medieval Central Europe: Pawski Ług peatland in western Poland near Łagów, Joannites (Knights of St. John) granted Łagów and 21 settlements in 1350; 1,500-year multi-proxy peat record (pollen, charcoal, testate amoebae, plant macrofossils); dense forest until the critical land-use transition after ca. 1300-1350, with increasing cereal pollen and deforestation; no local fires after ca. 1350 (lower local wood availability); Nymphaea alba sclereids in the earlier phase indicating open water; wetland switched from alkaline wet fen to acidic, drier Sphagnum-dominated peatland; negative correlation between deforestation events and mire acidification; even a short event of Carpinus betulus (hornbeam) regeneration ca. 580-520 BP is reflected in a Sphagnum decrease",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7677315/"
+        }
+      ],
+      "notes": "Band 7 moves: the claim is causal and the passage gives only co-occurrence; the key supplies the missing test (a reversal, Sphagnum falls when trees return), so the student must see why covariation in both directions matters. A and B are TRAPs about the clearing and its timing rather than its effect on the mire; C restates the earlier state. All four are true in the paper (the key is the paper's own hornbeam observation, about 580-520 years before present, i.e. the fifteenth century). The paper says the wetland change 'correlates' and the deforestation link 'might be related to humic acid pulses'; the passage says only 'argue'. History and earth science, paleoecology.",
+      "word_count": 107,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Causal claim with only co-occurrence in the passage; the key supplies an unstated test (a reversal: Sphagnum falls when hornbeam briefly returns), and A (fires stop as wood runs out) and B (early cereal pollen) are TRAPs about the clearing and its timing, C restates the earlier state; three steps, 107 words, narrowed stem."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w10b3_03",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim about infant feeding through an isotope method the passage explains (new bone vs older bone); TRAPs that fit any feeding pattern",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "A breastfed infant feeds one trophic level above its mother, so its newly formed tissue becomes enriched in the heavy isotope nitrogen-15. Because children’s long bones lengthen at their extremities, bone near the ends documents recent diet, whereas the shaft, mineralized earlier, primarily reflects conditions before birth. Andrea L. Waters-Rist and colleagues compared nitrogen isotope ratios in these two regions of the long bones of children buried in Beemster, a nineteenth-century dairy-farming community in the Netherlands. They concluded that most Beemster infants were never breastfed, or breastfed only very briefly, and were instead given cow’s milk and pap, a porridge prepared from flour or bread.",
+      "stem": "Which finding, if true, would most directly support Waters-Rist and colleagues’ conclusion?",
+      "options": [
+        "In most of the children who died between one and eleven months of age, bone near the ends of the long bones was no richer in nitrogen-15 than bone from the shafts.",
+        "In the bone from the shafts of infants’ long bones, the proportion of nitrogen-15 was close to that found in the bones of adult women from the village.",
+        "Among children who died between three and six years of age, bone near the ends of the long bones was no richer in nitrogen-15 than bone from the shafts.",
+        "In most of the children who died between one and eleven months of age, bone near the ends of the long bones was markedly richer in nitrogen-15 than the bones of adult women from the village."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that breastfeeding enriches new tissue in nitrogen-15 and that bone near the ends of a long bone is formed most recently. If most infants had been breastfed, that newer bone should be richer in nitrogen-15 than the older shaft. Choice A reports that, in most infants, the newer bone was no richer than the shaft, which is the pattern expected if they were fed something other than breast milk, such as cow’s milk and pap.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: fits any feeding pattern (bone formed before birth)",
+          "why_wrong": "The shaft records mainly conditions before birth, when every infant shared its mother’s diet, so a similarity to adult women is expected whether or not the infants were later breastfed."
+        },
+        "C": {
+          "recipe": "TRAP: wrong time window (fits any feeding pattern)",
+          "why_wrong": "Bone that formed when children were three to six years old records a diet long after the age at which infants are fed breast milk, so it would show no breast-milk enrichment whether or not these children were breastfed as infants; the finding cannot test the conclusion."
+        },
+        "D": {
+          "recipe": "OPP: the breastfeeding signal, through the mother comparison",
+          "why_wrong": "The text says a breastfed infant feeds one trophic level above its mother, so newly formed infant bone that is markedly richer in nitrogen-15 than adult women’s bone is the sign of breastfeeding; this finding would weaken the conclusion."
+        }
+      },
+      "models": [
+        "3.45",
+        "3.7",
+        "3.25"
+      ],
+      "sources": [
+        {
+          "what": "Waters-Rist, de Groot, Hoogland 2022, PLoS ONE 17:e0265821, Isotopic reconstruction of short to absent breastfeeding in a 19th century rural Dutch community: 277 nineteenth-century individuals from Beemster, a rural, mainly Protestant, dairy-farming community; breastfeeding infant's nitrogen isotope ratio rises about 3 permil above its mother's; intra-individual comparison of newer metaphyseal with older diaphyseal long-bone collagen in children six and under; diaphysis mineralizes first, metaphyses contain tissue formed most recently before death; few infants have isotopic evidence for breastfeeding, and if present it was short; from a few weeks to months of age infants were fed cow's milk and paps with sugar; no sex differences; 15 of 20 young infants (1-11 months) lacked isotopic evidence of breastfeeding under method 1, 18 of 20 under method 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9007374/"
+        }
+      ],
+      "notes": "Band 7 moves: the passage gives the general premise (breastfeeding enriches new tissue; ends record recent diet) in early sentences, and the key applies it to the comparison the conclusion needs (new bone vs old bone in the same infants). B and C are TRAPs that hold whatever the infants were fed (prenatal bone, sex comparison); D is OPP. The passage simplifies 'metaphysis' and 'diaphysis' to the ends and the shaft and says 'reflects mainly conditions before birth' (the paper: the diaphysis contains tissue formed at an earlier age, mineralizing first, from fetal week 7 to 8). Bioarchaeology and social history. Review: the old D (ends markedly richer than shafts) mirrored the key word for word, and the old C (boys vs girls) was a weak off-target; replaced with a wrong-age-window TRAP (three to six years, same frame as the key) and an OPP that reaches the breastfeeding signal through the mother comparison in the passage's first sentence.",
+      "word_count": 105,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "replaced D, which mirrored the key word for word, with an OPP through the mother comparison (ends markedly richer than adult women's bone)",
+          "replaced off-target C (boys vs girls) with a wrong-age-window TRAP (children aged three to six, key's frame)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "After review: the key applies the passage's premise to the within-infant comparison (new ends vs old shaft); B (shaft like adult women) and the new C (same comparison in three-to-six-year-olds) are TRAPs that hold whatever the feeding, D reaches the breastfeeding signal through the mother comparison rather than mirroring the key; three steps."
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w10b3_04",
+      "template": "T1_compete",
+      "subtype": "Competing explanations for an ancient lamp’s smoke control: the neck alone vs a gap between parts; the key is a result only the gap explanation predicts; a TRAP that holds in every version of the model",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Cast in China during the Western Han dynasty (206 BCE–25 CE), the bronze goose-and-fish lamp has long been celebrated for an apparently environmentally conscious design: smoke from the burning animal fat supposedly traveled into the hollow fish held in the goose’s beak, descended through the elongated neck, and was absorbed by water stored in the goose’s belly. Most interpretations assumed that the neck alone conducted the smoke downward. However, chemical engineers Jie Xiao, Qian Shen, and Xiao Dong Chen, who simulated airflow through a detailed computational model, argue that smoke reaches the water only because of a narrow gap between the goose’s body and the lamp tray, where detachable components connect.",
+      "stem": "Which finding from the simulations, if true, would most directly support Xiao and colleagues’ argument?",
+      "options": [
+        "In both the model with the gap and the model without it, most of the smoke released by the flame escaped into the room rather than being absorbed by the water.",
+        "Air carrying smoke flowed down the neck and over the water at about the same rate in the model without the gap as in the model with the gap.",
+        "Without the gap, smoke that rose into the fish turned back partway down the neck, but with the gap, air flowed steadily down the neck into the belly.",
+        "Because the lamp could be taken apart into its separate pieces, soot could be cleaned out of the neck and the belly could easily be refilled with water."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The common view is that the neck alone carries smoke to the water; Xiao and colleagues argue that the smoke gets there only because of the small gap between the body and the tray. Choice C shows the difference the gap makes: without it, smoke turns back partway down the neck, and with it, air flows down into the belly. That is the result the gap explanation predicts and the neck-alone explanation does not.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: holds in both versions of the model",
+          "why_wrong": "If most smoke escaped with or without the gap, this result is the same in both models, so it cannot show that the gap is what lets smoke reach the water."
+        },
+        "B": {
+          "recipe": "OPP: fits the neck-alone view",
+          "why_wrong": "If smoke reached the water just as well without the gap, the neck alone would be enough, which is the view Xiao and colleagues reject."
+        },
+        "D": {
+          "recipe": "OFF: another property of the separate parts",
+          "why_wrong": "Ease of cleaning and refilling is a practical benefit of the lamp’s separate parts, but it says nothing about how smoke moves through the lamp."
+        }
+      },
+      "models": [
+        "3.15",
+        "3.6",
+        "3.10"
+      ],
+      "sources": [
+        {
+          "what": "Xiao, Shen, Chen 2022, PNAS 119:e2202037119, Uncovering eco-friendly design in the ancient bronze goose-and-fish lamp: an unnoticeable gap boosts ventilation: Western Han dynasty (206 BCE to 25 CE) oil lamp; widely believed that smoke flows into the goose belly through the long neck and is absorbed by prefilled water; hypotheses of natural convection and siphon effect proposed; multiphysics simulation; without a gap, air streams reaching the top of the neck turned back halfway down the neck and protection efficiency was 0.08%; a 2 mm gap between lamp tray and goose body made air flow unidirectionally into the belly through the neck, efficiency 16.89%, with 83% of smoke still leaking; the gap is an intrinsic feature of the multicompartmental, dismountable design, which also allows easy cleaning; authors Jie Xiao, Qian Shen, Xiao Dong Chen, School of Chemical and Environmental Engineering, Soochow University",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388108/"
+        }
+      ],
+      "notes": "Band 6: competing explanations (neck alone vs gap); the key reports the with/without contrast only the gap view predicts; B is OPP (the rival's prediction), A is a TRAP true in both simulations (83% and 99.9% leaked), D is an irrelevant property of the same parts (the paper notes easy cleaning). The passage omits the siphon hypothesis to keep two views. Technology and history.",
+      "word_count": 111,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w10b3_05",
+      "template": "Q2_P8_multipart",
+      "subtype": "Two-part claim (better retention, equal transfer) with a baseline row; distractors are accurate statements about the wrong pairs of cells, in the key's frame",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Escape room games, in which players solve a chain of puzzles to “escape” before time runs out, are increasingly used in classrooms, but researchers disagree about whether learners benefit more from playing before or after formal instruction. Josef Buchner, Martina Rüter, and Michael Kerres had participants, most of them university students, learn about copyright and media law with a digital escape room game, either after receiving explicit instruction or before it. The team then tested each participant’s recall of the material (retention) and ability to apply it to unfamiliar cases (transfer). The researchers found that instruction before the game improved retention but did not improve transfer.",
+      "stem": "Which choice best describes data from the table that support the researchers’ finding?",
+      "options": [
+        "The group that received instruction before the game scored higher in self-efficacy than the other group did, and the two groups scored about the same in prior knowledge.",
+        "The group that received instruction before the game scored higher than the other group did in both retention and self-efficacy.",
+        "The group that received instruction before the game scored higher than the other group did in retention, but the two groups scored about the same in transfer.",
+        "The two groups scored about the same in both prior knowledge and transfer, and the group that played the game first scored lower in self-efficacy."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Mean Scores of Two Groups of Participants in an Escape Room Study",
+        "columns": [
+          "Measure",
+          "Instruction before game",
+          "Game before instruction"
+        ],
+        "rows": [
+          [
+            "Prior knowledge",
+            "3.27",
+            "3.16"
+          ],
+          [
+            "Retention",
+            "5.25",
+            "4.05"
+          ],
+          [
+            "Transfer",
+            "16.25",
+            "15.95"
+          ],
+          [
+            "Self-efficacy",
+            "5.30",
+            "4.66"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The finding has two parts: instruction before the game improved retention, and it did not improve transfer. Choice C covers both: the instruction-first group scored higher in retention (5.25 versus 4.05), while the two groups scored about the same in transfer (16.25 versus 15.95).",
+      "distractors": {
+        "A": {
+          "recipe": "accurate, wrong cells (self-efficacy and prior knowledge)",
+          "why_wrong": "Both comparisons are accurate, but neither involves retention or transfer, the two measures the finding is about."
+        },
+        "B": {
+          "recipe": "half-match: retention without transfer",
+          "why_wrong": "The retention difference supports the first part of the finding, but self-efficacy says nothing about whether instruction failed to improve transfer."
+        },
+        "D": {
+          "recipe": "half-match: transfer without retention",
+          "why_wrong": "Similar transfer scores fit the second part of the finding, but the option says nothing about retention, so it cannot show that instruction improved recall."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.26",
+        "3.19"
+      ],
+      "sources": [
+        {
+          "what": "Buchner, Rüter, Kerres 2022, Research and Practice in Technology Enhanced Learning 17:10, Learning with a digital escape room game: before or after instruction?: instruction-first group (N=20) vs problem-solving-first group (N=21) learning copyright and media law with a digital escape room game; participants mostly students aged 21 to 29, attendees of a university course or interested persons; Table 1 means, IF vs PSF: prior knowledge 3.27 vs 3.16, retention 5.25 vs 4.05, transfer 16.25 vs 15.95, self-efficacy 5.30 vs 4.66; retention and self-efficacy significantly higher for IF, no difference in transfer ('both groups scored equally high on transfer tasks'); authors Josef Buchner, Martina Rüter, Michael Kerres",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8920572/"
+        }
+      ],
+      "notes": "Band 6: a two-part claim (difference on one measure, sameness on another) with a baseline row; every wrong option is accurate about the wrong cells in the key's frame (A wrong measures, B and D half-matches). Table shows the paper's Table 1 means as given (four of six measures; cognitive load rows omitted). The passage's 'researchers disagree' reflects the paper's framing of cognitive load theory vs productive failure. Education.",
+      "word_count": 106,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w10b3_06",
+      "template": "T2_lit_quote",
+      "subtype": "Two-part claim with an indirect verb (a distance that cannot be crossed, yet does not divide them); half-match lure of the lovers still together across a narrow stream",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "“Divided” is an 1863 poem by Jean Ingelow. In the poem, the speaker and the man she loves follow a tiny stream that gradually widens into an immense river, eventually leaving them on opposite banks. The speaker intimates that the distance between them, though permanently uncrossable, does not genuinely separate them: ______",
+      "stem": "Which quotation from “Divided” most effectively illustrates the claim?",
+      "options": [
+        "“Sing on! we sing in the glorious weather / Till one steps over the tiny strand, / So narrow, in sooth, that still together / On either brink we go hand in hand.”",
+        "“Farther, farther—I see it—know it— / My eyes brim over, it melts away: / Only my heart to my heart shall show it / As I walk desolate day by day.”",
+        "“And as I walk by the vast calm river, / The awful river so dread to see, / I say, ‘Thy breadth and thy depth forever / Are bridged by his thoughts that cross to me.’”",
+        "“He prays, ‘Come over’—I may not follow; / I cry, ‘Return’—but he cannot come: / We speak, we laugh, but with voices hollow; / Our hands are hanging, our hearts are numb.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: the distance can never be crossed, yet it does not truly separate the lovers. In choice C, the speaker faces a “vast” and “awful” river whose “breadth” and “depth” last “forever,” but she says they are “bridged by his thoughts that cross to me.” The river cannot be crossed, yet his thoughts still reach her, so the quotation shows both parts of the claim.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: still together, but the stream can still be stepped over",
+          "why_wrong": "The lovers are on opposite brinks but still hand in hand because the stream is “so narrow” that one can step over it; the distance here can be crossed, so the quotation does not show a gap that can never be crossed."
+        },
+        "B": {
+          "recipe": "same speaker, nearby emotion (grief at losing sight of him)",
+          "why_wrong": "The speaker weeps as her beloved “melts away” and she walks “desolate,” which shows the separation but not any sense that the two remain connected."
+        },
+        "D": {
+          "recipe": "half-match: the gap cannot be crossed, and the bond seems lost",
+          "why_wrong": "Neither lover can cross, which fits the first part of the claim, but their voices are “hollow” and their hearts “numb,” so the quotation suggests the distance is breaking the bond rather than failing to."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.34",
+        "3.11"
+      ],
+      "sources": [
+        {
+          "what": "Jean Ingelow, “Divided,” text in Poems by Jean Ingelow, vol. 1 (Roberts Brothers, Boston, 1896 author's complete edition; dedication dated Kensington, June 1863), sections III, VII and the final section; all four quotations copied from this text, with -- rendered as closed em dashes and inner double quotation marks as single",
+          "url": "https://www.gutenberg.org/ebooks/13223"
+        },
+        {
+          "what": "Ingelow's Poems published 1863; Divided among her best-known poems",
+          "url": "https://en.wikipedia.org/wiki/Jean_Ingelow"
+        }
+      ],
+      "notes": "Band 7 moves: indirect claim verb (intimates) and a two-part claim; A is the strongest lure (together on either brink) but the stream is still crossable; D matches the first half only; B is the same speaker in grief. Poem first published in Ingelow's Poems (1863). Literature, Victorian verse. Review: 'Divided' is the opening poem of the first edition of Ingelow's Poems (London: Longman, Green, Longman, Roberts and Green, 1863; archive.org poems03ingegoog, title page dated 1863, dedication Kensington June 1863), with no note of earlier periodical printing (the volume marks its Portfolio Society poems); the four quotations match the 1863 text except 'for ever' there vs 'forever' in the cited 1896 Roberts edition, which the item copies.",
+      "word_count": 51,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Pre-1929 verse, indirect verb (intimates), two-part claim; A is a strong lure (on either brink yet hand in hand, but the stream is still crossable), D matches only the uncrossable half, B is the same speaker in grief; the key needs reading 'bridged by his thoughts' against 'breadth and depth forever'."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w10b3_07",
+      "template": "T2_lit_quote",
+      "subtype": "Claim with an indirect verb about how a character presents his own act (as something that happened to him, not a choice); distractors give his motive, his restitution and his calculation",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Justice is a 1910 play by John Galsworthy. William Falder, a junior clerk employed by a firm of solicitors, is prosecuted for altering a check to obtain money to rescue a woman he loves from her violent husband. Testifying at his trial, Falder intimates that the idea of the forgery overwhelmed him rather than being something he deliberately planned: ______",
+      "stem": "Which quotation from Justice most effectively illustrates the claim?",
+      "options": [
+        "“Then when I had it in my hand—I don’t know how it came, but it just flashed across me that if I put the ‘ty’ and the nought there would be the money to get her away.”",
+        "“I was having my breakfast when she came. Her dress was all torn, and she was gasping and couldn’t seem to get her breath at all; there were the marks of his fingers round her throat; her arm was bruised, and the blood had got into her eyes dreadfully.”",
+        "“Of course the tickets I took for the passage and the little I gave her’s been wasted, and all, except what I was obliged to spend myself, I’ve restored.”",
+        "“I knew he was a long way off, your lordship. I thought there’d be time. I didn’t think they’d find it out so soon.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Falder presents the idea of the forgery as something that came over him, not something he decided on. In choice A, he says “I don’t know how it came” and that the idea “just flashed across me.” Both phrases make the idea something that arrived on its own, which is exactly how the claim describes his account.",
+      "distractors": {
+        "B": {
+          "recipe": "same speaker, nearby content (his motive)",
+          "why_wrong": "Falder describes the injuries that made him want to help the woman; this explains why he needed the money but says nothing about how the idea of the forgery came to him."
+        },
+        "C": {
+          "recipe": "same speaker, nearby stance (making amends)",
+          "why_wrong": "Falder explains that he has paid back the money he could, which shows his wish to make amends, not his sense that the idea was not his own choice."
+        },
+        "D": {
+          "recipe": "opposite stance (deliberate reasoning)",
+          "why_wrong": "Here Falder describes thinking ahead about the other clerk’s distance and about being found out, which presents him as reasoning about his actions rather than as overtaken by an idea."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.37",
+        "3.11"
+      ],
+      "sources": [
+        {
+          "what": "John Galsworthy, Justice: A Tragedy in Four Acts (first produced at the Duke of York's Theatre, February 21, 1910), Act II, Falder's testimony at his trial; all four quotations copied from this text, with -- rendered as closed em dashes and the inner quotation marks around 'ty' as single",
+          "url": "https://www.gutenberg.org/ebooks/2911"
+        }
+      ],
+      "notes": "Band 7 moves: indirect claim verb (intimates) about the character's framing of his own act; all four options are Falder's own words from the same scene; B (motive) and C (restitution) are nearby content, D is the opposite stance (calculation). Excluded from the option set: Falder's lines 'It was an accident' and 'When I found I'd done a thing like that', which could also fit the claim. The passage says 'check' in American spelling; the quotations keep the play's wording. Galsworthy's Strife is live on the medium tier of this template; this is a different work and tier. Literature, drama.",
+      "word_count": 59,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Indirect verb and same-speaker distractors (motive, restitution, calculation) follow the recipe, but the key's 'I don't know how it came ... it just flashed across me' is plain prose close to the claim's wording, so a strong student settles it in one step; the other lines that fit the claim were already excluded, and a subtler key risked a second fit."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.hard.w10b3_08",
+      "template": "Q2_P5_control",
+      "subtype": "Condition vs control with two outcome measures (time and distance); the claim needs the time saving in cruising plus no real change in distance; IRREL single-condition and both-condition statements and one false comparison",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Delivery drivers in congested cities frequently cannot locate an available curb space near their next stop, so they spend additional time and distance cruising for parking: circulating in search of a space. Giacomo Dalla Chiara and colleagues had drivers in Seattle, Washington, complete delivery routes sometimes with and sometimes without OpenPark, a mobile application displaying real-time curb availability. For each trip between stops, the team measured total driving time and distance and estimated the portion of each attributable to cruising. A student concludes that the application shortened trips primarily by reducing the time drivers spent searching for parking, not by having them travel shorter distances.",
+      "stem": "Which choice best describes data from the table that support the student’s conclusion?",
+      "options": [
+        "Without the app, the median cruising time per trip was more than a third of the median total trip time.",
+        "With the app, the median total trip time fell by more than the median cruising time did.",
+        "Both without and with the app, the median cruising time per trip was less than half of the median total time that drivers took per trip.",
+        "With the app, the median cruising time per trip fell from 1.15 to 0.37 minutes, while the median trip distance barely changed."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Median Values per Trip for Delivery Drivers with and without the OpenPark App",
+        "columns": [
+          "Measure",
+          "Without app",
+          "With app"
+        ],
+        "rows": [
+          [
+            "Total trip time (minutes)",
+            "3.22",
+            "2.69"
+          ],
+          [
+            "Total trip distance (kilometers)",
+            "0.49",
+            "0.48"
+          ],
+          [
+            "Cruising time (minutes)",
+            "1.15",
+            "0.37"
+          ],
+          [
+            "Cruising distance (kilometers)",
+            "0.05",
+            "0.02"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student’s conclusion has two parts: the app cut the time spent searching for parking, and it did not shorten the distance drivers drove. Choice D covers both: median cruising time fell from 1.15 to 0.37 minutes with the app, while median trip distance stayed at about half a kilometer (0.49 versus 0.48). The time saved came from cruising, not from shorter trips.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: true, one condition only (no comparison)",
+          "why_wrong": "It is true that 1.15 is more than a third of 3.22, but this describes only trips without the app, so it cannot show what the app changed."
+        },
+        "B": {
+          "recipe": "INACC: false comparison of the two drops",
+          "why_wrong": "Median trip time fell by about 0.53 minutes (3.22 to 2.69), while median cruising time fell by about 0.78 minutes (1.15 to 0.37), so trip time did not fall by more."
+        },
+        "C": {
+          "recipe": "IRREL: true in both conditions (no difference shown)",
+          "why_wrong": "Cruising took less than half of the trip time both without the app (1.15 of 3.22 minutes) and with it (0.37 of 2.69 minutes), but a statement that holds in both conditions does not show what the app changed."
+        }
+      },
+      "models": [
+        "3.43",
+        "3.5",
+        "3.1"
+      ],
+      "sources": [
+        {
+          "what": "Dalla Chiara, Krutein, Ranjbari, Goodchild 2022, Scientific Reports 12:19355, Providing curb availability information to delivery drivers reduces cruising for parking: controlled experiment in a Seattle study area, routes with and without the OpenPark app showing real-time curb availability; cruising time and distance estimated as the difference between real trip time/distance (GPS) and expected driving time/distance (Google Maps); Table 2 medians without vs with app: trip time 3.22 vs 2.69 min, trip distance 0.49 vs 0.48 km, cruise time 1.15 vs 0.37 min, cruise distance 0.05 vs 0.02 km; text: median trip time decreased by 0.5 min (16.5%), trip distance by 2%, median cruising time and distance by 68 and 60 percent; regression: cruising time down 27.9%, cruising distance down 12.4%, route distance not significantly different from zero",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9652335/"
+        }
+      ],
+      "notes": "Band 7 moves: two outcome measures (time and distance) where the claim needs one to change and the other not; the key pairs the right cells; A is single-condition (IRREL), C holds in both conditions (IRREL), B is a false reading of the two drops (0.53 vs 0.78). Table values are the medians in the paper's Table 2 as given; the claim is a student's, consistent with the paper's text (median trip distance down 2%, regression shows no significant change in route distance). Technology and transportation. Review: old C (cruising distance under a tenth of a kilometer in both conditions) could be read as support for the 'not shorter distances' half; replaced with a both-condition statement about time.",
+      "word_count": 105,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "replaced C (cruising distance under a tenth of a kilometer in both conditions), which could be read as support for the 'not shorter distances' half, with a both-condition statement about cruising time"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Two outcome measures with only one bearing on the claim; the key pairs the cruising-time drop with the unchanged trip distance; A (one condition) and C (true in both conditions) are accurate IRREL readings, B is false only after subtracting both drops (0.53 vs 0.78); four operations."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w10b3_09",
+      "template": "Q2_P8_quantifier",
+      "subtype": "Quantified claim (in each region, even artisanal bread exceeded a threshold) answered by the minimum; true statements about the wrong column, the wrong threshold and a single region",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Because Moroccan adults consume roughly 500 grams of bread daily, the salt content of bread has considerable consequences for public health. Meryem Bouhamida and colleagues measured salt concentrations in white bread from artisanal and industrial bakeries throughout Morocco’s regions and compared the results with two benchmarks. The Moroccan Federation of Bakeries recommends adding no more than 18 grams of salt per kilogram of bread, whereas at 10 grams per kilogram, 500 grams of bread would supply the World Health Organization’s entire recommended daily salt intake. A student examining the measurements from five regions claims that in each of them, even bread from artisanal bakeries averaged more than 10 grams of salt per kilogram.",
+      "stem": "Which choice best describes data from the table that support the student’s claim?",
+      "options": [
+        "In Casablanca-Settat, bread from artisanal bakeries averaged 12.2 grams of salt per kilogram, the highest artisanal average in the table.",
+        "The lowest average salt content shown for bread from artisanal bakeries is 10.1 grams per kilogram, in Draa-Tafilalt.",
+        "Even the lowest industrial average in the table, 16.8 grams per kilogram in Tangier-Tetouan, was well above 10 grams per kilogram.",
+        "In each of the five regions, bread from artisanal bakeries averaged less than the federation’s recommended maximum of 18 grams per kilogram."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Average Salt Content of White Bread in Five Moroccan Regions (grams per kilogram)",
+        "columns": [
+          "Region",
+          "Artisanal bakeries",
+          "Industrial bakeries"
+        ],
+        "rows": [
+          [
+            "Tangier-Tetouan",
+            "11.0",
+            "16.8"
+          ],
+          [
+            "Casablanca-Settat",
+            "12.2",
+            "17.8"
+          ],
+          [
+            "Oriental",
+            "10.5",
+            "18.7"
+          ],
+          [
+            "Marrakech-Safi",
+            "10.9",
+            "18.8"
+          ],
+          [
+            "Draa-Tafilalt",
+            "10.1",
+            "17.6"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student claims that in every one of the five regions, artisanal bread averaged more than 10 grams of salt per kilogram. Choice B gives the lowest artisanal average in the table, 10.1 grams per kilogram in Draa-Tafilalt. Since even the lowest value is above 10, every region’s artisanal average is above 10, which is what the claim requires.",
+      "distractors": {
+        "A": {
+          "recipe": "PARTIAL: one region only (cherry-picked high value)",
+          "why_wrong": "The value for Casablanca-Settat is accurate and above 10, but one region cannot show that the same is true in each of the five."
+        },
+        "C": {
+          "recipe": "IRREL: accurate minimum of the wrong column, in the key's frame",
+          "why_wrong": "The value is accurate, but it concerns bread from industrial bakeries; the claim is that even artisanal bread averaged more than 10 grams per kilogram in each region, and the industrial minimum says nothing about the artisanal values."
+        },
+        "D": {
+          "recipe": "IRREL: true statement about the wrong benchmark",
+          "why_wrong": "Artisanal bread was below 18 grams per kilogram in every region, but the claim concerns the 10-gram benchmark, and being below 18 does not show being above 10."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.20",
+        "3.23"
+      ],
+      "sources": [
+        {
+          "what": "Bouhamida, Lazrak, Lahmam et al. 2022, Pan African Medical Journal 42:79, Determination of salt content in traditional and industrial Moroccan white bread by inductively coupled plasma mass spectrometry: white bread from 5 artisanal and 5 industrial bakeries in each of the 12 regions (N=120), June to September 2020; Moroccan Federation of Bakeries recommends adding no more than 18 g salt per kg of bread; WHO recommends 5 g salt per day, equivalent to 10 g per kg of bread at 500 g bread a day; bread consumption about 500 g per person per day; Table 1 artisanal salt (g/kg): Tangier-Tetouan 11.0, Casablanca-Settat 12.2, Oriental 10.5, Marrakech-Safi 10.9, Draa-Tafilalt 10.1; Table 2 industrial: Tangier-Tetouan 16.8, Casablanca-Settat 17.8, Oriental 18.7, Marrakech-Safi 18.8, Draa-Tafilalt 17.6",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9379441/"
+        }
+      ],
+      "notes": "Band 7 moves: a quantified claim ('in each of them') met by the minimum, as in official 3.24 B; every wrong option is an accurate statement about the wrong cells (one region, the other column, the other benchmark), all in the key's frame. Five of the twelve regions shown, with the paper's region labels and means (g/kg); the student's claim is limited to the five regions in the table. Social science and public health. Review: C rewritten from an industrial-vs-artisanal comparison to the industrial minimum, so the key and C share a frame and only the column decides.",
+      "word_count": 113,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "C rewritten as the industrial minimum (16.8 g/kg, above 10) in the key's frame, so only the column decides"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Quantified claim ('in each') met by the minimum against a passage threshold, with the wrong benchmark (18) and, after review, the wrong column's minimum in the key's frame; still a single-quantifier claim with no second part or proxy, which the band-7 analysis requires for this template (official 3.24 pairs 'each region' with an overall majority)."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.hard.w10b3_10",
+      "template": "Q2_P4_trend",
+      "subtype": "Trend that matters only through a passage fact (the move to secondary school at seventh grade); distractors give the trends of the other measures and a single peak value",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In Japan, students attend primary school through sixth grade and transfer to secondary school in seventh grade. Kanzo Okazaki, Yuzo Koyama, and Kazunori Ohkawara equipped 55 children with accelerometers, devices that record body movement, once annually from fourth through eighth grade and calculated each child’s daily minutes of moderate-to-vigorous physical activity (MVPA), light activity, and sedentary behavior. Analyzing the averages, the researchers concluded that the children’s MVPA, which had remained relatively stable throughout primary school, began declining once they entered secondary school.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Sedentary time increased every year of the study, from 418 minutes a day in fourth grade to 512 minutes a day in eighth grade.",
+        "MVPA stayed between 67 and 71 minutes a day from fourth grade through sixth grade, then fell to 65 minutes in seventh grade and 53 minutes in eighth grade.",
+        "Light activity fell between fourth and fifth grade and fell again between sixth and seventh grade, ending at 271 minutes a day in eighth grade.",
+        "MVPA reached 71 minutes a day in sixth grade, a higher daily average than the children recorded in any other grade of the study."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Average Daily Minutes of Activity and Sedentary Behavior, Grades 4 to 8",
+        "columns": [
+          "Grade",
+          "MVPA",
+          "Light activity",
+          "Sedentary behavior"
+        ],
+        "rows": [
+          [
+            "4th",
+            "67",
+            "325",
+            "418"
+          ],
+          [
+            "5th",
+            "67",
+            "296",
+            "453"
+          ],
+          [
+            "6th",
+            "71",
+            "321",
+            "455"
+          ],
+          [
+            "7th",
+            "65",
+            "286",
+            "502"
+          ],
+          [
+            "8th",
+            "53",
+            "271",
+            "512"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion is that MVPA was fairly stable during primary school (through sixth grade) and began to drop once the children entered secondary school (seventh grade). Choice B shows exactly that pattern: MVPA stayed between 67 and 71 minutes a day from fourth through sixth grade and then fell, to 65 minutes in seventh grade and 53 in eighth.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: true trend of a different measure, with no break at the transition",
+          "why_wrong": "The rise in sedentary time is accurate, but the conclusion concerns MVPA, and a steady rise in every year says nothing about a change that begins with secondary school."
+        },
+        "C": {
+          "recipe": "IRREL: true changes in a different measure, including a drop during primary school",
+          "why_wrong": "These changes in light activity are accurate, but they concern a different measure, and the drop between fourth and fifth grade happened during primary school."
+        },
+        "D": {
+          "recipe": "PARTIAL: a single peak value instead of the change",
+          "why_wrong": "It is true that MVPA peaked in sixth grade, but one grade’s value does not show that MVPA was stable through primary school and then declined."
+        }
+      },
+      "models": [
+        "3.40",
+        "3.13",
+        "2.22"
+      ],
+      "sources": [
+        {
+          "what": "Okazaki, Koyama, Ohkawara 2022, Scientific Reports 12:11312, Changes in physical activity patterns of students from primary to secondary school: a 5-year longitudinal study: in Japan, students study in primary school until sixth grade and move to secondary school from the seventh grade; 55 participants with complete data, accelerometry annually from fourth (9-10 y) to eighth grade (13-14 y); MVPA, LPA and SB in min/day; Table 2 means: MVPA 67, 67, 71, 65, 53; LPA 325, 296, 321, 286, 271; SB 418, 453, 455, 502, 512 (grades 4 to 8); significant nonlinear decline in MVPA, changes accelerated in seventh grade",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9253109/"
+        }
+      ],
+      "notes": "Band 6: the trend matters through the passage fact (secondary school begins in seventh grade); A and C are true trends of other measures, D a single cell. Table values are the paper's Table 2 means (rounded minutes per day as given). The paper also reports sex differences (boys' decline after sixth grade) that the passage does not raise; 'began to drop once they entered secondary school' follows the paper's 'changes in MVPA ... were accelerated in seventh grade' and the data. Physiology and education.",
+      "word_count": 82,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.hard.w10b3_11",
+      "template": "Q1_P2_extreme",
+      "subtype": "Filter then extreme: the filter is a numeric age criterion that cuts across school levels; distractors are the overall maximum, the maximum within the wrong category and the wrong column",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "For each of 148 classrooms in Edo State, Nigeria, Onyekachukwu M. Amiebenomo and colleagues calculated the classroom’s distance visual acuity demand: the sharpness of vision required to read the smallest characters written on the board from the farthest seat. Measuring students’ eyesight, they then determined the percentage of students in each class whose distance vision fell short of that demand. Nigerian students progress from primary school to junior secondary school (JSS) and subsequently to senior secondary school (SSS). Considering only the classes in the table whose students averaged younger than 12 years, a student observes that the class with the largest percentage of students whose distance vision fell short of the demand was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Primary 5, where 3.90% of students had distance vision poorer than the demand.",
+        "JSS 1, where 5.05% of students had distance vision poorer than the demand.",
+        "SSS 2, where 7.79% of students had distance vision poorer than the demand.",
+        "Primary 6, whose students had the highest mean age of the classes younger than 12."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Students Whose Distance Vision Was Poorer Than Their Classroom’s Demand, Selected Classes in Edo State, Nigeria",
+        "columns": [
+          "Class",
+          "School level",
+          "Mean age (years)",
+          "Students with distance vision poorer than demand (%)"
+        ],
+        "rows": [
+          [
+            "Primary 5",
+            "primary",
+            "10.77",
+            "3.90"
+          ],
+          [
+            "Primary 6",
+            "primary",
+            "11.63",
+            "2.19"
+          ],
+          [
+            "JSS 1",
+            "junior secondary",
+            "11.13",
+            "5.05"
+          ],
+          [
+            "JSS 3",
+            "junior secondary",
+            "12.95",
+            "6.28"
+          ],
+          [
+            "SSS 2",
+            "senior secondary",
+            "15.05",
+            "7.79"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement considers only classes whose students averaged younger than 12: Primary 5 (10.77), Primary 6 (11.63), and JSS 1 (11.13). Of those three, JSS 1 has the largest percentage of students whose distance vision was poorer than the classroom demand, 5.05%, compared with 3.90% for Primary 5 and 2.19% for Primary 6.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong filter: the largest value among primary classes",
+          "why_wrong": "Primary 5 has the largest percentage among the primary classes, but JSS 1 also averages younger than 12, and its 5.05% is larger than Primary 5’s 3.90%."
+        },
+        "C": {
+          "recipe": "filter ignored: the overall maximum",
+          "why_wrong": "SSS 2 has the largest percentage in the table, but its students averaged 15.05 years old, so it is not one of the classes the statement considers."
+        },
+        "D": {
+          "recipe": "wrong column: the oldest class under 12",
+          "why_wrong": "Primary 6 does have the highest mean age among the classes under 12, but the statement asks about the percentage of students whose vision fell short, and Primary 6 has the smallest such percentage, 2.19%."
+        }
+      },
+      "models": [
+        "3.44",
+        "1.23",
+        "1.34"
+      ],
+      "sources": [
+        {
+          "what": "Amiebenomo, Isong, Edosa, Woodhouse 2022, Scientific Reports 12:17816, Habitual visual acuity and visual acuity threshold demands in Nigerian school classrooms: 148 primary and secondary classrooms in Edo State, Nigeria, over 2,000 students; distance VA demand calculated from distance to the furthest seat and the smallest text size on the board; school levels primary 1 to 6, Junior Secondary School (JSS) 1 to 3, Senior Secondary School (SSS) 1 to 3; Table 5 (mean age in years; % with VA poorer than mean maximum distance VA demand): Primary 5 10.77, 3.90; Primary 6 11.63, 2.19; JSS 1 11.13, 5.05; JSS 3 12.95, 6.28; SSS 2 15.05, 7.79",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9592605/"
+        }
+      ],
+      "notes": "Band 7 moves: a filter on a numeric column (mean age under 12) that cuts across the categorical column, so JSS 1 (11.13) qualifies while Primary 6 (11.63) is older; distractors are the maximum within the wrong category (A), the overall maximum (C) and the wrong column (D). Five of the paper's twelve class rows, values as given in its Table 5 (the paper's column is 'VA poorer than mean maximum distance VA demand (%)'; the passage paraphrases the demand as the acuity needed to read the smallest board text from the farthest seat). Education and health.",
+      "word_count": 113,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Filter on a numeric column that cuts across the school-level categories (JSS 1 at 11.13 years qualifies, as in official 3.44's filter by data type); A is the maximum within the category a student might equate with the filter, C the overall maximum, D the wrong column."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w10b3_12",
+      "template": "T2_lit_quote",
+      "subtype": "Two-part claim (inexpensive belongings, a sense of luxury); half-match lures with cheap things and no luxury, or pleasure in something other than belongings",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The Making of a Marchioness is a 1901 novel by Frances Hodgson Burnett. Emily Fox-Seton, a woman from a respectable family but with a very limited income, rents a modest room in London and supports herself by running errands for wealthy households. Burnett suggests that Emily’s inexpensive possessions provide her with a feeling of genuine luxury: ______",
+      "stem": "Which quotation from The Making of a Marchioness most effectively illustrates the claim?",
+      "options": [
+        "“A lacquered tea-tray and a tea-set of a single cup and saucer, a plate and a teapot, made her feel herself almost sumptuous.”",
+        "“Over her cheap white muslin curtains (eight and eleven a pair at Robson’s) she hung Turkey-red draperies.”",
+        "“Emily wept for gratitude, and ever afterward enthroned old Mrs. Maytham on an altar as a princely and sainted benefactor, though after she had invested her legacy she got only twenty pounds a year from it.”",
+        "“She had been thinking a good deal about her dress—this particular faithful one which she had already worn through a twelvemonth.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Emily’s inexpensive belongings give her a sense of luxury. In choice A, a tea-tray and a tea-set of only “a single cup and saucer, a plate and a teapot” are humble things, yet they make her “feel herself almost sumptuous,” that is, almost luxurious. The quotation shows both the modest belongings and the feeling of luxury.",
+      "distractors": {
+        "B": {
+          "recipe": "half-match: cheap belongings, no sense of luxury",
+          "why_wrong": "The curtains are clearly inexpensive, but the quotation only describes how Emily decorated her room; it does not say how the curtains made her feel."
+        },
+        "C": {
+          "recipe": "keyword-adjacent: deep feeling about something of small value that is not a belonging",
+          "why_wrong": "Emily’s gratitude is for a legacy that pays her a small income, not for belongings, and gratitude is not a sense of luxury."
+        },
+        "D": {
+          "recipe": "half-match: a belonging she has had to make last, with worry rather than luxury",
+          "why_wrong": "Emily’s long-worn dress shows that she has to make her things last, but she is thinking about it with concern, not feeling that it makes her life luxurious."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.36",
+        "2.13"
+      ],
+      "sources": [
+        {
+          "what": "Frances Hodgson Burnett, The Making of a Marchioness (copyright 1901, The Century Company), Part One, Chapter One; all four quotations copied from the Gutenberg text of Emily Fox-Seton (which reprints The Making of a Marchioness), with -- rendered as closed em dashes",
+          "url": "https://www.gutenberg.org/ebooks/17226"
+        }
+      ],
+      "notes": "Medium: a two-part claim with half-match distractors (B, D) and a keyword-adjacent one (C). Excluded: 'A little kindness from any one, a little pleasure or a little comfort, made her glow' (could be read as fitting). Burnett's The Lost Prince is live on the easy tier of this template; this is a different work and tier. Literature, novel.",
+      "word_count": 56,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w10b3_13",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a moderation claim (a foreign accent lowers perceived irony only for the rarer form); OPP shows the effect for both forms",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Verbal irony typically involves expressing the opposite of what one intends. Ironic criticism (“You’re such a great chef!” after a burned dinner) is considerably more common than ironic praise (“You’re such a horrible chef!” to a friend who has just received a prestigious culinary award). Sendy Caffarra, Elissa Michell, and Clara Martin had native Spanish speakers listen to brief stories in Spanish, narrated either by native speakers or by British speakers with a noticeable foreign accent, and rate how ironic each story’s concluding remark seemed. The researchers concluded that a foreign accent diminished listeners’ perception of irony, but only for the less frequent form.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Listeners judged the stories told by British speakers to be more strongly accented than those told by native speakers, for both forms of irony.",
+        "Listeners rated ironic criticism as more ironic than ironic praise, whether the speaker had a native accent or a foreign one.",
+        "Listeners rated both ironic praise and ironic criticism as less ironic when they were spoken with a foreign accent than when they were spoken with a native Spanish accent.",
+        "Listeners rated ironic praise as less ironic when it was spoken with a foreign accent than with a native one, but rated ironic criticism about the same in either accent."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that a foreign accent reduced listeners’ perception of irony “but only for the less frequent form,” which the text identifies as ironic praise. Choice D shows exactly this pattern: ironic praise was rated less ironic with a foreign accent, while ratings of ironic criticism did not change with the accent.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: confirms the accent was noticed, not its effect on irony",
+          "why_wrong": "This only shows that listeners heard the British speakers’ accent; it says nothing about whether the accent changed how ironic the remarks seemed."
+        },
+        "B": {
+          "recipe": "OFF: the difference between the two forms, not the accent",
+          "why_wrong": "A difference between ironic criticism and ironic praise that appears with either accent says nothing about the effect of a foreign accent."
+        },
+        "C": {
+          "recipe": "OPP: the effect in both forms (contradicts “only”)",
+          "why_wrong": "If a foreign accent lowered ratings for both forms, the effect would not be limited to the less common form, as the conclusion states."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.7",
+        "2.43"
+      ],
+      "sources": [
+        {
+          "what": "Caffarra, Michell, Martin 2018, PLoS ONE 13:e0200939, The impact of foreign accent on irony interpretation: native Spanish listeners heard ironic and literal Spanish stories in a native (Spanish) or foreign (British English) accent and rated each on irony; ironic criticism (frequent; example 'You're such a great chef!') vs ironic praise (less frequent; 'You're such a horrible chef!' to a friend just awarded a third Michelin star); impact of foreign accent evident in the less frequent ironic praise, with foreign-accented utterances considered less ironic; foreign-accented stories rated as more accented",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6082519/"
+        }
+      ],
+      "notes": "Medium: a group-by-condition claim with 'only'; C is OPP (effect in both), A and B are off-target true-sounding results (A is the study's own accent check). The passage simplifies the Michelin-star example to 'a major cooking award'. Linguistics and psychology.",
+      "word_count": 104,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w10b3_14",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a classification claim (a fossil animal was a mollusk) through the feature that defines the group; off-target findings about diet and swimming, and one that would weaken",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Typhloesus wellsi, preserved in approximately 330-million-year-old fossils from Montana’s Bear Gulch Limestone, possesses a body plan unlike that of any living animal, and paleontologists have long disagreed about its classification. Mollusks such as snails feed using a radula, a ribbon-like organ lined with rows of small teeth that scrape up food. After reexamining specimens of Typhloesus, Simon Conway Morris and Jean-Bernard Caron proposed that it was a mollusk, possibly an early swimming relative of snails.",
+      "stem": "Which finding, if true, would most directly support Conway Morris and Caron’s proposal?",
+      "options": [
+        "Near the front of the gut, the specimens preserve a ribbon-shaped structure that bears two rows of small, backward-curving teeth.",
+        "The gut of Typhloesus contains the remains of many small animals, showing that it actively hunted prey in the water.",
+        "Typhloesus had a flexible body ending in a prominent fin, which it likely used to propel itself through the water.",
+        "Unlike living swimming snails, which have shells, Typhloesus shows no trace of a shell in any of the specimens."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that mollusks feed with a radula, “a ribbon-like organ lined with rows of small teeth.” Choice A describes exactly such a structure in Typhloesus: a ribbon-shaped organ with two rows of small teeth near the front of the gut. Finding the feeding organ that marks mollusks would support the proposal that Typhloesus was one.",
+      "distractors": {
+        "B": {
+          "recipe": "OFF: diet, shared by many unrelated predators",
+          "why_wrong": "Hunting prey in the water shows how Typhloesus lived, but predators of many kinds do this, so it does not show that Typhloesus was a mollusk."
+        },
+        "C": {
+          "recipe": "OFF: a way of swimming found in many groups",
+          "why_wrong": "A fin for swimming fits many kinds of animals, such as fish, and is not a feature that identifies mollusks."
+        },
+        "D": {
+          "recipe": "OPP: a difference from the proposed relatives",
+          "why_wrong": "A missing shell would make Typhloesus less like the swimming snails it is compared to, so this finding would, if anything, weaken the proposal."
+        }
+      },
+      "models": [
+        "2.33",
+        "2.4",
+        "2.21"
+      ],
+      "sources": [
+        {
+          "what": "Conway Morris, Caron 2022, Biology Letters 18:20220179, A possible home for a bizarre Carboniferous animal: is Typhloesus a pelagic gastropod?: Upper Mississippian (ca 330 Myr) Bear Gulch Limestone, Montana; Typhloesus has defied phylogenetic placement; newly recognized feeding apparatus with two sets of ca 20 spinose, posteriorly recurved teeth whose closest similarities lie with the molluscan radula, a ribbon-like structure; gut contents mostly conodonts show an active predator; flexible body and prominent posterior fin; affinity as a pelagic mollusc may lie with the gastropods; heteropod gastropods possess aragonitic shells",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9489302/"
+        }
+      ],
+      "notes": "Medium: the key operationalizes the claim through the defining feature the passage glosses (radula); B and C are true features that do not identify mollusks; D would weaken. The paper calls the affinity 'problematic' and gastropod placement possible; the passage says 'proposed ... possibly'. Earth science, paleontology.",
+      "word_count": 75,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w10b3_15",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Pairwise comparison of two columns in a second row that reverses the first row's relation; distractors swap the values, take another row's values, or give a true but unrelated count",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Many marine invertebrates inhabit the seafloor as adults but drift in the plankton as larvae. Using DNA barcodes, Svetlana Maslakova and colleagues classified nemerteans (ribbon worms) collected in three regions into operational taxonomic units (OTUs), groupings that approximately correspond to species, and recorded whether each OTU had been collected as adults, as larvae, or both. The results differed considerably by region: in Oregon, more OTUs were found only as larvae than only as adults, whereas in Bocas del Toro, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "23 OTUs were found only as adults, while 123 OTUs were found only as larvae.",
+        "123 OTUs were found only as adults and 23 were found only as larvae.",
+        "30 OTUs were found only as adults and 38 were found only as larvae.",
+        "only 3 OTUs were found as both adults and larvae."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Nemertean OTUs by Life Stage Collected in Three Regions",
+        "columns": [
+          "Region",
+          "OTUs found only as adults",
+          "OTUs found only as larvae",
+          "OTUs found as both"
+        ],
+        "rows": [
+          [
+            "Oregon",
+            "30",
+            "38",
+            "33"
+          ],
+          [
+            "Bocas del Toro",
+            "123",
+            "23",
+            "3"
+          ],
+          [
+            "Bay of Panama",
+            "41",
+            "17",
+            "3"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement contrasts Oregon, where more OTUs were found only as larvae than only as adults, with Bocas del Toro. According to the table, Bocas del Toro had 123 OTUs found only as adults and 23 found only as larvae, the reverse of Oregon’s pattern, so choice B completes the contrast.",
+      "distractors": {
+        "A": {
+          "recipe": "misplaced values (columns swapped)",
+          "why_wrong": "The table shows 123 OTUs found only as adults and 23 found only as larvae in Bocas del Toro, not the reverse."
+        },
+        "C": {
+          "recipe": "wrong row (Oregon's values)",
+          "why_wrong": "These are the values for Oregon, not Bocas del Toro, and they show the same pattern the statement attributes to Oregon rather than a contrast."
+        },
+        "D": {
+          "recipe": "accurate but irrelevant (the third column)",
+          "why_wrong": "Bocas del Toro did have 3 OTUs found as both, but this does not compare adult-only and larva-only OTUs, which is the contrast the statement sets up."
+        }
+      },
+      "models": [
+        "2.28",
+        "2.32",
+        "2.18"
+      ],
+      "sources": [
+        {
+          "what": "Maslakova, Ellison, Hiebert, Conable, Heaphy et al. 2022, Biology Letters 18:20210596, Sampling multiple life stages significantly increases estimates of marine biodiversity: DNA barcodes of nemertean worms (1,384 sequences, 308 OTUs) from the Northeastern Pacific (Oregon), the Caribbean (Bocas del Toro) and the Eastern Tropical Pacific (Bay of Panama), benthic adults and planktonic larvae; Table 1 OTUs adults only / larvae only / mixed: Oregon 30 / 38 / 33, Bocas del Toro 123 / 23 / 3, Bay of Panama 41 / 17 / 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9039783/"
+        }
+      ],
+      "notes": "Medium: a two-column comparison in the row the statement names, set against the reverse pattern in another row. Values are the paper's Table 1 totals (not the counts in parentheses that exclude single-individual OTUs). Life science, marine biodiversity.",
+      "word_count": 79,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w10b3_16",
+      "template": "Q1_P5_control",
+      "subtype": "Condition vs control on two outcome measures: the treatment lowers one and not the other; distractors give only the fruit result, misplace the values, or reverse the fruit result",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The olive moth (Prays oleae) has three generations a year, one whose larvae feed on olive flowers and another whose larvae bore into the young fruit. Mating disruption fills an orchard with synthetic female sex pheromone so that males cannot find mates. Antonio Ortiz and colleagues tested pheromone dispensers in olive groves in Andalusia, Spain, comparing plots with one or two dispensers per hectare with an untreated control plot. At one grove in 2019, mating disruption protected the fruit but not the flowers: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "infested fruits fell from about 33% of fruits in the control plot to less than 9% in both treated plots.",
+        "damaged flower clusters fell from about 36% in the control plot to less than 9% in both treated plots, while infested fruits remained at about 33% in every plot.",
+        "infested fruits fell from about 33% in the control plot to less than 9% in the treated plots, while about 36% of flower clusters were damaged in every plot.",
+        "infested fruits were about as common in the treated plots as in the control plot, while damaged flower clusters fell to less than 9%."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Olive Moth Damage at One Grove with and without Mating Disruption, 2019",
+        "columns": [
+          "Plot",
+          "Damaged flower clusters (%)",
+          "Infested fruits (%)"
+        ],
+        "rows": [
+          [
+            "Control (no dispensers)",
+            "35.83",
+            "32.83"
+          ],
+          [
+            "One dispenser per hectare",
+            "36.67",
+            "8.58"
+          ],
+          [
+            "Two dispensers per hectare",
+            "36.67",
+            "5.56"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement says mating disruption protected the fruit but not the flowers, so the completion needs both results. Choice C gives them: infested fruits fell from about 33% in the control plot to 8.58% and 5.56% in the treated plots, while damaged flower clusters stayed at about 36% in all three plots.",
+      "distractors": {
+        "A": {
+          "recipe": "partial: only the fruit result",
+          "why_wrong": "The fruit values are accurate, but the option says nothing about the flowers, so it does not show that the flowers were left unprotected."
+        },
+        "B": {
+          "recipe": "misplaced values (flowers and fruits swapped)",
+          "why_wrong": "In the table, it is the infested fruits, not the damaged flower clusters, that fell below 9% in the treated plots, and flower damage stayed at about 36%."
+        },
+        "D": {
+          "recipe": "reversed: the opposite of the table's pattern",
+          "why_wrong": "Infested fruits were far less common in the treated plots (8.58% and 5.56%) than in the control plot (32.83%), and flower damage did not fall."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.14",
+        "2.19"
+      ],
+      "sources": [
+        {
+          "what": "Ortiz, Porras, Marti, Tudela, Rodríguez-González et al. 2021, Insects 12:1113, Mating Disruption of the Olive Moth Prays oleae (Bernard) in Olive Groves Using Aerosol Dispensers: three olive groves in Andalucía, southern Spain, 2019 and 2020; control plot vs one or two aerosol dispensers per ha; P. oleae has three generations per year (phyllophagous, anthophagous feeding on buds and flowers, carpophagous boring into developing fruits); Table 6, 2019, Location C: damaged inflorescences control 35.83%, one aerosol 36.67%, two aerosols 36.67%; infested fruits 32.83%, 8.58%, 5.56%",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8708720/"
+        }
+      ],
+      "notes": "Medium: condition vs control on two measures; the completion must show both the drop in fruit damage and the unchanged flower damage. Values are the paper's Table 6 means for Location C in 2019; 'flower clusters' renders the paper's 'inflorescences'. The passage simplifies the pheromone method (the dispensers release the female sex pheromone so males cannot locate females). Life science, agriculture.",
+      "word_count": 83,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.medium.w10b3_17",
+      "template": "T1_compete",
+      "subtype": "Competing views of who removes seeds in Australian deserts (ants dominant vs an artifact of lost mammals); the key compares mammal-only and ant-only access where the mammals have returned",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Ecologists have traditionally regarded ants as the principal seed predators in Australia’s arid regions and native mammals as unimportant. Charlotte H. Mills and Mike Letnic suspected that this view reflects the disappearance of many native mammals rather than how desert ecosystems originally functioned. At Scotia Sanctuary, a fenced reserve in New South Wales where the woylie (a small seed-eating marsupial) has been reintroduced, they positioned trays of shrub seeds that only mammals could reach, trays that only ants could reach, and trays accessible to both groups, then compared how many seeds disappeared from each.",
+      "stem": "Which finding from the experiment, if true, would most directly support Mills and Letnic’s view?",
+      "options": [
+        "Trays that only mammals could reach lost at least as many seeds as trays that only ants could reach.",
+        "Trays that both mammals and ants could reach lost more seeds than trays that only one of the groups could reach.",
+        "Trays that only ants could reach lost many more seeds than trays that only mammals could reach.",
+        "The seeds of one of the shrub species carry a fatty structure that attracts ants, which carry the seeds away."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Mills and Letnic suspect that ants seem dominant only because native seed-eating mammals have disappeared. Where the woylie has returned, then, mammals should remove seeds at least as heavily as ants do. Choice A shows this: trays open only to mammals lost at least as many seeds as trays open only to ants.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: fits both views",
+          "why_wrong": "Trays open to both groups would lose the most seeds whether or not mammals matter as much as ants, so this result does not favor either view."
+        },
+        "C": {
+          "recipe": "OPP: the established view's prediction",
+          "why_wrong": "If ants removed far more seeds even where the woylie lives, ants would still be the main seed eaters, which supports the long-held view rather than Mills and Letnic’s."
+        },
+        "D": {
+          "recipe": "OFF: a property of the seeds",
+          "why_wrong": "A seed feature that attracts ants explains why ants take these seeds, but it says nothing about how many seeds mammals remove."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.30",
+        "1.25"
+      ],
+      "sources": [
+        {
+          "what": "Mills, Letnic 2018, Royal Society Open Science 5:171977, Reversing functional extinction of mammals prompts a rethink of paradigms about seed fate in arid Australia: current paradigm that ants are dominant granivores and mammals unimportant seed predators in Australian deserts; asked whether these paradigms are artefacts of mammal extinction; Scotia Wildlife Sanctuary, southwest New South Wales, predator-proof exclosure with reintroduced woylie (Bettongia penicillata ogilbyi); foraging trays with mammal exclusion, ant exclusion, procedural controls and full access; seeds of Acacia ligulata (large elaiosome attracting ants) and Dodonaea viscosa; woylie at least as important as ants in seed removal; authors Charlotte H. Mills and Mike Letnic, UNSW",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792954/"
+        }
+      ],
+      "notes": "Medium: competing explanations; C is the established view's prediction (OPP), B fits both, D is a true seed property (the paper: A. ligulata has a large elaiosome attracting ants). 'Since European settlement' is softened background (the paper: functional extinction of once abundant mammals; rewilding reserves recreate assemblages as they may have existed 200 years ago). Life science, ecology.",
+      "word_count": 94,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.medium.w10b3_18",
+      "template": "Q2_P5_control",
+      "subtype": "Condition vs control at two time points: the treatment's effect reverses between them; distractors use the other measure, compare one group across time, or misread the comparison",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Cheesemakers have begun experimenting with adding small quantities of donkey milk, which reportedly reduces certain manufacturing defects, to cheeses produced from cow’s milk. Carlo Cosentino and colleagues prepared Caciotta, a soft Italian cheese, using cow’s milk exclusively and with 5% donkey milk added, and asked 80 regular cheese consumers to evaluate samples on a 9-point scale after 10 days and after 45 days of ripening. A student concludes that adding donkey milk made the cheese better liked overall, but only after the longer ripening period.",
+      "stem": "Which choice best describes data from the table that support the student’s conclusion?",
+      "options": [
+        "At both ripening times, consumers gave the cheese with donkey milk slightly higher texture scores than they gave the cheese made from cow’s milk only.",
+        "The overall liking score for the cheese made from cow’s milk only fell from 7.29 after 10 days of ripening to 6.87 after 45 days.",
+        "After 10 days, the cheese with donkey milk received a lower overall liking score than the cow’s-milk cheese did, but after 45 days it received a higher one.",
+        "At both ripening times, the cheese with donkey milk received a higher overall liking score than the cheese made from cow’s milk only did."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Consumer Liking Scores for Caciotta Cheese with and without Donkey Milk (9-point scale)",
+        "columns": [
+          "Score and ripening time",
+          "Cow’s milk only",
+          "With 5% donkey milk"
+        ],
+        "rows": [
+          [
+            "Overall liking, 10 days",
+            "7.29",
+            "6.71"
+          ],
+          [
+            "Overall liking, 45 days",
+            "6.87",
+            "7.56"
+          ],
+          [
+            "Texture, 10 days",
+            "6.78",
+            "6.89"
+          ],
+          [
+            "Texture, 45 days",
+            "7.00",
+            "7.24"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student concludes that donkey milk made the cheese better liked overall only after the longer ripening period. Choice C shows this: after 10 days, the cheese with donkey milk scored lower in overall liking than the cow’s-milk cheese (6.71 versus 7.29), but after 45 days it scored higher (7.56 versus 6.87).",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: the other measure (texture, not overall liking)",
+          "why_wrong": "The texture scores are accurate, but the conclusion is about overall liking, and a small advantage at both times would not show an effect that appears only after longer ripening."
+        },
+        "B": {
+          "recipe": "IRREL: one cheese across time, no comparison with the donkey-milk cheese",
+          "why_wrong": "This change in the cow’s-milk cheese is accurate, but it does not compare the two cheeses, so it cannot show what adding donkey milk did."
+        },
+        "D": {
+          "recipe": "INACC: false comparison",
+          "why_wrong": "After 10 days, the cheese with donkey milk scored lower in overall liking than the cow’s-milk cheese (6.71 versus 7.29), not higher."
+        }
+      },
+      "models": [
+        "2.25",
+        "2.3",
+        "1.22"
+      ],
+      "sources": [
+        {
+          "what": "Cosentino, Paolino, Rubino, Freschi 2022, Animals 12:1444, Effect of the Addition of Donkey Milk on the Acceptability of Caciotta Cow Cheese: control cheese with cow's milk only vs experimental cheese with 5% donkey milk, 10 and 45 days of ripening; 80 habitual cheese consumers, 9-point hedonic scale; Table 2 means, cow vs mixed: overall liking 10 days 7.29 vs 6.71, 45 days 6.87 vs 7.56; texture 10 days 6.78 vs 6.89, 45 days 7.00 vs 7.24; at 10 days control higher for aroma, flavor and overall liking, at 45 days experimental higher for color, aroma, flavor and overall liking; known benefits of donkey milk in cheesemaking include reduction of blowing defects; first author Carlo Cosentino, University of Basilicata",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9179282/"
+        }
+      ],
+      "notes": "Medium: condition vs control at two time points with the effect reversing; A uses the other measure, B one cheese across time (both accurate), D a false comparison. Values are the paper's Table 2 means. 'Soft Italian cheese' and 'reduce certain defects' (blowing defects) are kept general. Life science, food science.",
+      "word_count": 85,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w10b3_19",
+      "template": "Q1_P1_lookup",
+      "subtype": "Single-cell lookup with value-only options drawn from the other cells and the total",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In several fish species, the father carries the fertilized eggs in his mouth until they hatch, going without food for weeks. Janine E. Abecia and colleagues used genetic analysis to identify the parents of 15 broods carried by males of the mouth almighty (Glossamia aprion), a fish of northern Australian rivers. In most broods, the brooding male and a single female were the parents of all the offspring. But other patterns also appeared: the number of broods to which two different females had contributed was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "11.",
+        "2.",
+        "1.",
+        "15."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Parentage of 15 Broods Carried by Male Mouth Almighty Fish",
+        "columns": [
+          "Parentage of brood",
+          "Number of broods"
+        ],
+        "rows": [
+          [
+            "Brooding male and one female",
+            "11"
+          ],
+          [
+            "Brooding male and two females",
+            "2"
+          ],
+          [
+            "More than one male",
+            "1"
+          ],
+          [
+            "Not related to the brooding male",
+            "1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement asks how many broods had young from two different females. In the table, the row “Brooding male and two females” shows 2 broods, so choice B completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row (the most common pattern)",
+          "why_wrong": "Eleven is the number of broods whose young all came from the brooding male and one female, the pattern the statement says was most common."
+        },
+        "C": {
+          "recipe": "wrong row",
+          "why_wrong": "One is the number of broods fathered by more than one male, and also the number unrelated to the brooding male, not the number with two females."
+        },
+        "D": {
+          "recipe": "number from elsewhere (the total)",
+          "why_wrong": "Fifteen is the total number of broods studied, not the number to which two females contributed."
+        }
+      },
+      "models": [
+        "1.37",
+        "1.30",
+        "1.12"
+      ],
+      "sources": [
+        {
+          "what": "Abecia, King, Luiz, Crook, Wedd, Banks 2022, Biology Letters 18:20210576, Diverse parentage relationships in paternal mouthbrooding fishes: SNP parentage analysis of broods of mouth almighty Glossamia aprion and blue catfish Neoarius graeffei from northern Australian rivers (Northern Territory); paternal mouthbrooding costs the male feeding; G. aprion: 11 of 15 broods (73%) full siblings with the brooder male as the sire, two broods (13%) had two females contributing, one brood (6%) genetically unrelated to the brooder male, another brood (6%) fathered by more than one male; first author Janine E. Abecia",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9065974/"
+        }
+      ],
+      "notes": "Easy: a single-cell lookup with value-only options (official 1.43, 1.44 pattern). Counts are the paper's for the 15 analysed G. aprion broods; row labels paraphrase its categories ('two females contributing', 'fathered by more than one male', 'genetically unrelated to the brooder male'). 'Going without food for weeks' simplifies the paper's 'brooder is typically unable to feed' with incubation of two to three weeks for this species. Life science, fish behavior.",
+      "word_count": 85,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w10b3_20",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a one-step comparison claim (achievement-themed problems solved better than neutral ones); off-target measures and themes",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Many students lose interest in mathematics as they move through school. Bettina Scheidemann and colleagues wondered whether word problems built around themes people care about would help. They wrote versions of the same problems framed around achievement (for example, an apprentice painter trusted with an important job because she is top of her class), friendship, or power, plus neutral versions, and had adults, mostly university students, solve them. The researchers hypothesized that problems framed around achievement would be solved more successfully than neutral ones.",
+      "stem": "Which finding, if true, would most directly support the researchers’ hypothesis?",
+      "options": [
+        "Participants said they enjoyed working on the friendship problems more than they enjoyed working on the neutral problems.",
+        "Participants expected to do about as well on the achievement problems as on the neutral problems before they began.",
+        "Participants answered the achievement problems correctly more often than they answered the neutral versions of the same problems.",
+        "Participants took about the same amount of time to read the power problems as they took to read the neutral problems."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The hypothesis is that problems framed around achievement would be solved more successfully than neutral ones. Choice C reports exactly that: participants answered the achievement versions correctly more often than the neutral versions of the same problems.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: a different theme and a different measure (enjoyment)",
+          "why_wrong": "This concerns the friendship problems and how much participants enjoyed them, not how successfully they solved the achievement problems."
+        },
+        "B": {
+          "recipe": "off-target: expectations, not results",
+          "why_wrong": "What participants expected before starting says nothing about whether they actually solved the achievement problems more successfully."
+        },
+        "D": {
+          "recipe": "off-target: reading time for a different theme",
+          "why_wrong": "Reading times for the power problems do not show how well participants solved the achievement problems."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.17",
+        "1.41"
+      ],
+      "sources": [
+        {
+          "what": "Scheidemann, Gasteiger, Puca 2022, PLoS ONE 17:e0270116, Effects of affiliation-, achievement-, and power-related topics in mathematical word problems on students' performance, task-related values, and expectancies: motivational downturn in mathematics during secondary school; word problems contextualized with affiliation, achievement or power imagery vs neutral; sample achievement task about Sabine, a hardworking painter trainee top of her vocational school class, given the responsible task of painting a customer's room by herself; three experiments (N = 56, 63, 62), participants mostly or all students at a German university; positive effects of motive imagery on task performance, particularly achievement-related vs neutral tasks; success expectancies not influenced by motive imagery",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246239/"
+        }
+      ],
+      "notes": "Easy: one-step operationalization; distractors are off-target measures or themes. 'Friendship' renders the paper's 'affiliation' (its sample is flatmates painting together). Education and psychology.",
+      "word_count": 84,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w10b3_21",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a perception claim (birds see the eyespots as rounded) through a trained-choice test; off-target and opposite findings",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "During courtship, a male great argus pheasant spreads his long wing feathers, which bear rows of eyespots. More than 150 years ago, Charles Darwin observed that the eyespots are shaded so that, to human viewers, they resemble rounded, three-dimensional domes. James M. E. Firkins and Laura A. Kelley trained chickens to select pictures of either bumps or hollows, shapes that differ only in their shading, and then showed the chickens pictures of the eyespots. The researchers hypothesized that birds, like humans, perceive the eyespots as bumps.",
+      "stem": "Which finding, if true, would most directly support Firkins and Kelley’s hypothesis?",
+      "options": [
+        "The chickens needed only a few training sessions to learn to tell pictures of bumps from pictures of hollows.",
+        "Female great argus pheasants spend more time watching males whose wing feathers have more eyespots.",
+        "The chickens trained to choose bumps treated the pictures of the eyespots the way they treated pictures of hollows.",
+        "The chickens trained to choose bumps treated the pictures of the eyespots the way they treated pictures of bumps."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers hypothesized that birds see the eyespots as bumps. Choice D reports that chickens trained to pick bumps responded to the eyespot pictures as they did to pictures of bumps, which suggests that the chickens, like people, saw the eyespots as rounded domes.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: training succeeded, but no test of the eyespots",
+          "why_wrong": "Learning to tell bumps from hollows shows that the training worked, but it does not show how the chickens saw the eyespots."
+        },
+        "B": {
+          "recipe": "off-target: a different question (female preference)",
+          "why_wrong": "Female interest in males with more eyespots concerns mate choice, not whether birds see the eyespots as three-dimensional."
+        },
+        "C": {
+          "recipe": "opposite: the eyespots seen as hollows",
+          "why_wrong": "If the chickens treated the eyespots like hollows, they would be seeing them as sunken rather than rounded, which would not support the hypothesis."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.8",
+        "1.29"
+      ],
+      "sources": [
+        {
+          "what": "Firkins, Kelley 2022, Biology Letters 18:20220393, Does shading on great argus Argusianus argus feathers create a three-dimensional illusion?: over 150 years ago Darwin noted that the ocelli (eyespots) on great argus feathers, held vertically during courtship displays to females, were shaded to resemble 3D hemispheres to human viewers; chickens trained to select images of convex or concave shapes using shading cues, then shown images of great argus ocelli; chickens learned the discrimination and treated the ocelli in the same way as convex training stimuli; authors James M. E. Firkins and Laura A. Kelley",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9653262/"
+        }
+      ],
+      "notes": "Easy: one-step operationalization (convex-trained chickens treat eyespots as convex); A and B off-target, C opposite. 'Bumps' and 'hollows' render convex and concave. Life science, animal perception.",
+      "word_count": 86,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w10b3_22",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an interviewee supports a researchers' claim (the trees also helped people cope with summer heat); off-target quotations about wind, timber and dye",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Fukugi (Garcinia subelliptica), an evergreen tree with thick, glossy leaves, has long been planted in rows around homes on Japan’s Ryukyu Islands to shield them from typhoons and the strong north wind. Bixia Chen and Hikaru Akamine interviewed 26 residents, most of them over 60, about how they have used the trees. Every person interviewed mentioned the trees’ role as windbreaks, but the researchers claim that the trees have also helped residents cope with the islands’ hot summers.",
+      "stem": "Which quotation from a resident would best illustrate the researchers’ claim?",
+      "options": [
+        "“In summer, it is cool under the trees as it provides shade from strong sunshine.”",
+        "“If the rows of trees were not there, the winter wind from the north would batter our houses.”",
+        "“Just after the war, when there was little of anything, some of the oldest trees were cut down for their wood.”",
+        "“We dried the bark to color cloth yellow, and that cloth went into the costumes for our festivals.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers claim that the trees have helped residents cope with hot summers. Choice A says that “in summer, it is cool under the trees” because they give “shade from strong sunshine,” which shows the trees making the summer heat easier to bear.",
+      "distractors": {
+        "B": {
+          "recipe": "off-target: the windbreak use the passage already names",
+          "why_wrong": "This quotation describes the trees as protection from the north wind, the windbreak role every resident mentioned, not as help with summer heat."
+        },
+        "C": {
+          "recipe": "off-target: timber",
+          "why_wrong": "Cutting old trees for wood after the war is another use of the trees, but it has nothing to do with summer heat."
+        },
+        "D": {
+          "recipe": "off-target: dye",
+          "why_wrong": "Using the bark to dye festival cloth is a traditional use of the trees, but it does not show them helping people cope with hot summers."
+        }
+      },
+      "models": [
+        "1.13",
+        "1.19",
+        "1.26"
+      ],
+      "sources": [
+        {
+          "what": "Chen, Akamine 2021, Journal of Ethnobiology and Ethnomedicine 17:11, Distribution and utilization of homestead windbreak Fukugi (Garcinia subelliptica Merr.) trees: an ethnobotanical approach: Fukugi planted as homestead windbreaks on the Ryukyu Archipelago; Okinawa affected by typhoons and strong winter wind from the north; semi-structured interviews with 26 respondents, 20 of them over 60; all respondents commented on the windbreak use; leaves thick and glossy; a 66-year-old Bise resident: 'In summer, it is cool under the trees as it provides shade from strong sunshine'; a 68-year-old Bise resident: 'without Fukugi trees, we would not be able to live in Bise (hamlet) ... The north wind is very strong'; old-growth trees important timber sources on remote islands immediately after WWII; bark dried as dyeing material, yellow dyes for textiles, especially costume fabrics for traditional festivals; authors Bixia Chen and Hikaru Akamine",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898781/"
+        }
+      ],
+      "notes": "Easy: the key is a real interviewee quotation from the paper (first sentence only); B paraphrases another real quotation; C and D are written from facts on the page (timber after WWII on remote islands; dried bark for yellow festival-costume dye). The claim is the researchers' (the paper lists shade for breaks in hot summers and cooling the air inside the homestead among uses). Social science, ethnobotany. Review: B nearly reproduced a real interviewee's words on the page ('without Fukugi trees, we would not be able to live in Bise ... The north wind is very strong'); B, C and D rewritten in new words, each fact still on the page (winter wind from the north; old trees as timber right after WWII when materials were depleted; dried bark as dye, yellow dyes for festival costume fabric). Exact-phrase searches for each new quotation found no published match.",
+      "word_count": 78,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "B nearly reproduced a real interviewee's words on the page; B, C and D rewritten in new words with page facts only; exact-phrase web searches for all three new quotations found no published match"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.easy.w10b3_23",
+      "template": "T2_lit_quote",
+      "subtype": "Single-trait claim (the dragon is embarrassed about his poetry); off-target lines from the same scene and a keyword lure",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "“The Reluctant Dragon” is an 1898 short story by Kenneth Grahame. In the story, a bookish shepherd’s son pays an evening visit to a dragon that has recently taken up residence in a cave on the hills above the family’s cottage. Grahame shows that the dragon feels embarrassed about revealing his enthusiasm for composing poetry: ______",
+      "stem": "Which quotation from “The Reluctant Dragon” most effectively illustrates the claim?",
+      "options": [
+        "“No, no, don’t go off in a huff,” said the dragon, hastily; “fact is,—I’m as happy up here as the day’s long; never without an occupation, dear fellow, never without an occupation!”",
+        "“It seems a nice place enough—but I’ve only been here a short time, and one must look about and reflect and consider before settling down.”",
+        "“Character’ll bear the strictest investigation. And now, there’s a little sonnet-thing I was working on when you appeared on the scene—”",
+        "“The dragon coloured slightly and looked away. Presently he said bashfully: ‘Did you ever—just for fun—try to make up poetry—verses, you know?’”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that the dragon feels embarrassed about revealing his enthusiasm for poetry. In choice D, before he asks the boy whether he has ever tried “to make up poetry,” the dragon “coloured slightly and looked away” and then speaks “bashfully,” so the quotation shows his embarrassment in raising the subject.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: contentment with his new home",
+          "why_wrong": "The dragon says he is happy and always busy, but the quotation does not mention poetry or show any embarrassment."
+        },
+        "B": {
+          "recipe": "off-target: caution about settling down",
+          "why_wrong": "The dragon explains that he wants to think before settling in the area; this concerns his plans, not his poetry or any embarrassment."
+        },
+        "C": {
+          "recipe": "keyword lure: poetry, but offered eagerly",
+          "why_wrong": "The dragon mentions a sonnet he has been writing, but he brings it up readily and is about to share it, which shows eagerness rather than embarrassment."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.16",
+        "1.39"
+      ],
+      "sources": [
+        {
+          "what": "Kenneth Grahame, Dream Days (1898), chapter 'The Reluctant Dragon': the boy's first evening visit to the dragon's cave on the Downs; all four quotations copied from this text, with -- rendered as closed em dashes, the dragon's inner question in single quotation marks, A and B trimmed at sentence ends (A before 'And yet', B after the opening attribution), C from the dragon's reply to 'a baneful monster'",
+          "url": "https://www.gutenberg.org/ebooks/270"
+        },
+        {
+          "what": "'The Reluctant Dragon' is an 1898 children's story by Kenneth Grahame, first published as a chapter of Dream Days",
+          "url": "https://en.wikipedia.org/wiki/The_Reluctant_Dragon_(short_story)"
+        }
+      ],
+      "notes": "Easy: single-trait claim; the key shows the trait plainly (coloured, looked away, bashfully), as in official 1.11 and 1.39; A and B are off-target lines of the dragon from the same scene, C a keyword lure (poetry without shyness). Review replacement: the earlier Understood Betsy draft repeated a work live in text_structure_and_purpose__b (P_lit.easy). Duplicate scan (Python over satbank/rw, cb_api, waves w6 to w10, claims, round1/round2, then command grep): no item uses Dream Days or The Reluctant Dragon; Grahame's The Golden Age is live in TSP w2b2_21 (different work) and The Wind in the Willows appears only in a round-1 set. Literature, short story.",
+      "word_count": 56,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "replaced: Understood Betsy is live in text_structure_and_purpose__b (P_lit.easy); new work Kenneth Grahame, 'The Reluctant Dragon' (Dream Days, 1898), all four quotations checked verbatim against Gutenberg #270, date from Wikipedia; zero hits for the work across all files (Python scan and command grep); claim appended"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.easy.w10b3_24",
+      "template": "Q2_P5_control",
+      "subtype": "Condition vs control: cooled rice against freshly cooked rice; distractors compare two cooled conditions, give one value, or reverse the comparison",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Cooked starch that is left to cool undergoes retrogradation, a process known to increase its content of resistant starch. To see how this works in an everyday food, a team of nutrition researchers at Universitas Indonesia measured the resistant starch in white rice prepared three ways: freshly cooked, cooled for 10 hours at room temperature after cooking, and cooled for 24 hours at 4°C after cooking and then reheated. The researchers concluded that cooling cooked white rice increases its resistant starch content.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Rice cooled for 24 hours at 4°C and then reheated contained more resistant starch than rice cooled for 10 hours at room temperature did.",
+        "Rice cooled for 24 hours at 4°C and then reheated contained 1.65 grams of resistant starch per 100 grams of rice.",
+        "Freshly cooked rice contained more resistant starch than rice cooled for 10 hours at room temperature did.",
+        "Freshly cooked rice contained only 0.64 grams of resistant starch per 100 grams, less than either kind of cooled rice did."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Resistant Starch Content of White Rice Prepared Three Ways",
+        "columns": [
+          "Rice preparation",
+          "Resistant starch (grams per 100 grams of rice)"
+        ],
+        "rows": [
+          [
+            "Freshly cooked",
+            "0.64"
+          ],
+          [
+            "Cooled 10 hours at room temperature",
+            "1.30"
+          ],
+          [
+            "Cooled 24 hours at 4°C, then reheated",
+            "1.65"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "To show that cooling increases resistant starch, the data must compare cooled rice with rice that was not cooled. Choice D does this: freshly cooked rice contained only 0.64 grams of resistant starch per 100 grams, less than the rice cooled at room temperature (1.30 grams) and the rice cooled at 4°C and reheated (1.65 grams).",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: two cooled conditions compared, no uncooled control",
+          "why_wrong": "This comparison is accurate, but both kinds of rice were cooled, so it cannot show what cooling adds compared with freshly cooked rice."
+        },
+        "B": {
+          "recipe": "PART: one condition only, no comparison",
+          "why_wrong": "The value is accurate, but a single amount for one kind of rice does not show that cooling raised the resistant starch content."
+        },
+        "C": {
+          "recipe": "INACC: reversed comparison",
+          "why_wrong": "Freshly cooked rice contained less resistant starch (0.64 grams per 100 grams) than rice cooled at room temperature (1.30 grams), not more."
+        }
+      },
+      "models": [
+        "1.22",
+        "1.28",
+        "2.25"
+      ],
+      "sources": [
+        {
+          "what": "Sonia, Witjaksono, Ridwan 2015, Asia Pacific Journal of Clinical Nutrition 24(4):620-625, Effect of cooling of cooked white rice on resistant starch content and glycemic response (PubMed abstract): Department of Nutrition, Faculty of Medicine, Universitas Indonesia; cooling of cooked starch is known to cause starch retrogradation, which increases resistant starch content; resistant starch in freshly cooked white rice (control), cooked rice cooled 10 hours at room temperature (test rice I) and cooked rice cooled 24 hours at 4 C then reheated (test rice II): 0.64, 1.30 and 1.65 g/100 g; conclusion: cooling of cooked white rice increased resistant starch content",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26693746/"
+        }
+      ],
+      "notes": "Easy: condition vs control with one clean comparison (official 1.22, 1.28 pattern); A compares two cooled conditions without the fresh control, B gives one value, C reverses the comparison. Table values are the abstract's three resistant-starch means; the glycemic-response trial (15 adults) is left out. The team is unnamed because the abstract gives only the authors' initials. Review replacement: the earlier dill pollination draft (caged without insects vs honeybees vs open) repeated the pollinator-exclusion yield premise of live command_of_evidence items w3b4_07 (common bean), w4b2_08 (tomatillo) and pending w6b6_04 and w8b3_15. Duplicate scan (Python and command grep over satbank/rw, cb_api, waves w6 to w10, claims, round1/round2) for resistant starch, retrogradation, cooled or reheated rice, Universitas Indonesia: no item. Life science, food and nutrition.",
+      "word_count": 82,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "replaced: dill pollinator-exclusion seed yield repeats live CoE pollinator-exclusion items (w3b4_07 common bean, w4b2_08 tomatillo) and pending w6b6_04, w8b3_15; new subject cooled vs fresh white rice resistant starch (Sonia et al. 2015, PubMed abstract fetched, values copied); zero hits across all files; claim appended"
+        ],
+        "status": "fixed"
+      }
+    }
+  ]
+}

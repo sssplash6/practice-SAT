@@ -1,0 +1,1949 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w7b5",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one)"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P67_criterion",
+        "name": "Data completion: passage criterion or presence/absence combined with the display"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: change over time"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w7b5_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a mechanism claim (selection, not relaxed selection) through a rate prediction stated earlier in the passage",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "When animals colonize caves, certain traits become more elaborate, such as the elongated legs and sensory hairs that help a crab locate food in darkness, while others, such as eyes, are reduced. Elaborated traits are generally attributed to natural selection. Eye reduction is more contested: if eyes shrink merely because, in perpetual darkness, mutations that damage them are no longer eliminated, eyes should diminish more slowly than useful traits develop. Comparing cave-dwelling and surface-dwelling populations of freshwater crabs on Bohol Island in the Philippines, Sebastian Klaus and colleagues concluded that the cave crabs’ eye reduction, too, was most likely driven by selection.",
+      "stem": "Which finding from Klaus and colleagues’ study, if true, would most directly support their conclusion?",
+      "options": [
+        "The cave populations that had been separated from surface populations the longest had both the longest legs and the shortest eyestalks of all the crabs studied.",
+        "Measured against the genetic distance between cave and surface crabs, the cave crabs’ eyestalks shortened at about the same rate as their legs lengthened.",
+        "In the cave crabs, the eyes began to shrink only after the legs and sensory hairs had already grown to nearly their full length.",
+        "Crabs living near cave entrances, where some daylight reaches, had larger eyes than crabs of the same species living deep inside the caves."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that if eyes shrank only because damaging mutations were “no longer eliminated,” eyes “should diminish more slowly than useful traits develop,” while elaborated traits such as long legs are attributed to selection. Choice B reports that eyestalks shortened at about the same rate as legs lengthened. Eye reduction that keeps pace with a selected trait does not show the slower pace the rival view predicts, so it supports the conclusion that selection most likely drove it.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: consistent with both views (more time, more change)",
+          "why_wrong": "Under either explanation, populations that have spent longer in caves should have changed more, so longer legs and shorter eyestalks in the oldest cave populations do not show which process shrank the eyes."
+        },
+        "C": {
+          "recipe": "OPP: the lag the rival view predicts",
+          "why_wrong": "Eyes that began shrinking only after the useful traits had grown would point to eye reduction lagging behind, which fits the view that eyes shrank because damaging mutations piled up, not the researchers’ conclusion."
+        },
+        "D": {
+          "recipe": "TRAP: consistent with both views (light near entrances)",
+          "why_wrong": "Where some light reaches, eyes can still be useful and damaging mutations would still be weeded out, so larger eyes near entrances are expected under either explanation."
+        }
+      },
+      "models": [
+        "3.28",
+        "3.36",
+        "3.42"
+      ],
+      "sources": [
+        {
+          "what": "Klaus, Mendoza, Liew, Plath, Meier, Yeo 2013, Biology Letters 9:20121098, Rapid evolution of troglomorphic characters suggests selection rather than neutral mutation as a driver of eye reduction in cave crabs: 11 subterranean and 7 surface populations of Sundathelphusa on Bohol Island, Philippines; constructive traits (leg and setae length) and reductive traits (cornea size, eyestalk length); slower reductive change would suggest neutral evolution under relaxed selection; character change against genetic distance indistinguishable for both kinds of trait; reduction most likely driven by directional selection",
+          "url": "https://europepmc.org/article/MED/23345534"
+        }
+      ],
+      "notes": "Band 7. Life science (evolution). The premise the key needs (the rival view predicts slower eye reduction) sits in the third sentence, not the claim; the key paraphrases the paper's result (change against genetic distance). C is the rival's prediction without mirroring the key's frame; A and D fit both views. Full text was not downloadable (publisher block); the passage keeps to the abstract. Writer blind-solved with the key hidden: B.",
+      "band7_moves": [
+        "key needs a premise stated earlier (the rate the rival view predicts)",
+        "OPP: the lag the rival predicts",
+        "two TRAPs consistent with both views (time in caves, light near entrances)"
+      ],
+      "word_count": 100,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "softened the conclusion to the abstract's wording (“propose ... most likely driven by strong directional selection”): “claim that ... was itself driven by selection” to “concluded that ... too, was most likely driven by selection”; stem “claim” to “conclusion”"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Premise the key needs (the rival view predicts slower eye loss) sits in the third sentence, not the claim; key paraphrases the paper’s rate-against-genetic-distance result; A and D are TRAPs that fit both views, C the rival’s lag."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w7b5_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a function claim from an experiment that sets two signals against each other",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Many songbirds can communicate aggression toward a territorial rival by matching the rival’s song type. In species whose mated pairs sing duets, partners also follow pair-specific codes: when one partner sings a particular song type, the other responds with the type that their code associates with it. To determine what female happy wrens do when these two signals conflict, Christopher Templeton and colleagues temporarily removed males from their territories and used two loudspeakers to broadcast songs of an intruding female and of the absent male, selecting song types that a pair knew but did not ordinarily combine. The researchers concluded that females’ duets probably function primarily to signal commitment to their mates.",
+      "stem": "Which finding from Templeton and colleagues’ experiment, if true, would most directly support their conclusion?",
+      "options": [
+        "Females approached the speaker playing the intruder’s songs and often began singing before those songs had ended, overlapping them.",
+        "Females sang the same song type as the intruder more often than they gave the reply that their duet code called for when the male’s speaker played.",
+        "Females whose mates had been removed for the experiment sang more songs in total, and sang them at a faster rate, than they had sung while their mates were present.",
+        "Females replied to each song from the male’s speaker with the song type that normally answers it in the pair’s duets, ignoring the type the intruder was singing."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text sets up a choice: a female can signal aggression by matching the intruder’s song type or signal commitment by giving her mate the reply that their duet code calls for. If, as choice D says, females answered the male’s songs with the paired type and ignored the intruder’s type, they chose the commitment signal over the aggressive one, which supports the conclusion that their duets serve mainly to signal commitment to their mates.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: aggression shown by a behavior that does not decide what the duets signal",
+          "why_wrong": "Approaching and overlapping the intruder shows that females were aggressive toward her, but it says nothing about which song types the females chose, which is what shows what their duets signal."
+        },
+        "B": {
+          "recipe": "OPP: matching the rival wins out",
+          "why_wrong": "Matching the intruder’s song type is the aggressive signal described in the text; choosing it over the mate’s reply would suggest that the songs serve mainly to confront rivals."
+        },
+        "C": {
+          "recipe": "OFF: amount of singing",
+          "why_wrong": "Singing more after the male’s removal does not show whether the females’ songs were aimed at their mates or at rivals."
+        }
+      },
+      "models": [
+        "3.28",
+        "3.31",
+        "3.42"
+      ],
+      "sources": [
+        {
+          "what": "Templeton, Rios-Chelen, Quiros-Guerrero, Mann, Slater 2013, Biology Letters 9:20120863, Female happy wrens select songs to cooperate with their mates rather than confront intruders: singers signal aggression by matching rivals' song types; pairs use duet codes; males temporarily removed, two loudspeakers simulated an intruding female and the removed mate using song types the pair possessed but did not naturally combine; females approached and overlapped the intruder but replied appropriately to the mate; duetting functions primarily to demonstrate pair commitment",
+          "url": "https://europepmc.org/article/MED/23097462"
+        }
+      ],
+      "notes": "Band 7. Life science (animal behavior). The key needs the two signal types defined in the first two sentences and the conflict built into the design. A is the paper's true side result (aggression by overlapping), a TRAP that does not decide the claim; B is the rival function; C off-target. Passage keeps to the abstract (no study location given). Writer blind-solved with the key hidden: D.",
+      "band7_moves": [
+        "key operationalizes the claim through definitions given two sentences earlier",
+        "TRAP: true aggression behavior that cannot decide the function",
+        "OPP: rival function wins"
+      ],
+      "word_count": 111,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "softened “concluded that females’ duets function primarily” to “probably function primarily” (abstract: “suggesting that duetting functions primarily to demonstrate pair commitment”)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Key needs both signal definitions from the first two sentences and the conflict built into the design; A is a true aggression result that cannot decide what the duets signal (TRAP); B the rival function."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w7b5_03",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding discriminates a natural cause (founder event) from a human one (whaling) for low genetic diversity",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Unusually low genetic diversity in an animal population can be a warning sign of harm caused by humans, such as overhunting, but it can also have natural origins in events that shaped a population long before people could have affected it. Pygmy blue whales, a subspecies inhabiting waters off Australia, have comparatively low genetic diversity. Analyzing 297 tissue samples from blue whales off Australia, Antarctica, and Chile, all collected after the whaling era, Catherine Attard and colleagues concluded that natural history rather than whaling explains the pygmy blue whales’ low diversity.",
+      "stem": "Which finding, if true, would most directly support Attard and colleagues’ conclusion?",
+      "options": [
+        "Pygmy blue whale bones preserved in museums since before the whaling era carry noticeably more genetic variety than tissue samples taken from pygmy blue whales alive today.",
+        "Genetic diversity is lower among pygmy blue whales off Australia than among blue whales off Chile, which in turn have less diversity than Antarctic blue whales.",
+        "The genetic data indicate that pygmy blue whales descend from a small group of Antarctic blue whales that branched off roughly 20,000 years ago, near the peak of the last ice age.",
+        "Pygmy blue whales off Australia spend much of the year feeding where cold, nutrient-rich water rises from the deep along the edge of the continental shelf."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text gives two possible causes of low diversity: harm by humans such as overhunting, or natural events in a population’s distant past. Choice C says the pygmy blue whales descend from a small group of Antarctic blue whales that branched off about 20,000 years ago. A population started by only a few animals can carry only the genetic variety those few had, so its diversity would be low from the start, and that founding took place thousands of years before any whaling. The finding therefore supports the conclusion that natural history, not whaling, explains the low diversity.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the rival’s prediction (diversity fell with whaling)",
+          "why_wrong": "More variety in whales from before the whaling era than in whales today would mean diversity dropped during or after whaling, which points to whaling as the cause."
+        },
+        "B": {
+          "recipe": "TRAP: consistent with both explanations",
+          "why_wrong": "This ranks the populations by diversity, which the text already says is low for pygmy blue whales, but it does not show whether a founding long ago or whaling made it low."
+        },
+        "D": {
+          "recipe": "OFF: an irrelevant property of the same whales",
+          "why_wrong": "Where the whales feed says nothing about why their genetic diversity is low."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.10",
+        "3.8"
+      ],
+      "sources": [
+        {
+          "what": "Attard, Beheregaray, Jenner, Gill, Jenner, Morrice, Teske, Moller 2015, Biology Letters 11:20141037, Low genetic diversity in pygmy blue whales is due to climate-induced diversification rather than anthropogenic impacts: low diversity may reflect overexploitation or natural causes such as recent divergence or a small founding population; 297 samples collected after whaling from Australia, Antarctica and Chile; low diversity in Australia due to a natural founder event from Antarctic blue whales around the Last Glacial Maximum, followed by divergence",
+          "url": "https://europepmc.org/article/MED/25948571"
+        }
+      ],
+      "notes": "Band 7. Life science (population genetics). Two named explanations; the key is the founder event, and the student must link “a small group” to the first sentence and “20,000 years ago” to a time long before whaling. A is the whaling prediction, B fits both (it restates that the diversity is low), D irrelevant. The Last Glacial Maximum is rendered as roughly 20,000 years ago, near the peak of the last ice age. Writer blind-solved with the key hidden: C. Reviewer: the first sentence no longer spells out the founder example, so the student must supply the link from a small founding group to low diversity (band-7 hidden premise); C stays the only option that bears on the cause in the conclusion’s direction.",
+      "band7_moves": [
+        "two named causes; key predicted only by the natural one",
+        "key needs two links the passage does not state (few founders means low diversity; the date precedes whaling)",
+        "OPP: rival’s prediction; TRAP: consistent with both; OFF: irrelevant property"
+      ],
+      "word_count": 97,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "hardened: the first sentence no longer states the founder example, so the key needs the unstated link from a small founding group to low diversity; explanation rewritten"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "After the fix the key needs two unstated links (a small founding group leaves little diversity; 20,000 years ago precedes whaling); OPP, TRAP and OFF distractors as the T1_compete recipe."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w7b5_04",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding discriminates task castes from social competition as the source of size variation",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In some insect societies, workers specialized for different tasks, such as foraging or defending the nest, develop along separate paths, so their body sizes fall into distinct classes. Some biologists have proposed that the considerable variation in size among nonbreeding Damaraland mole-rats, African rodents that inhabit cooperative underground colonies, likewise reflects specialization for different cooperative tasks. Others suspect that it reflects differences in the social and physical conditions that individual animals experience. After monitoring the growth of nonbreeding mole-rats over time, Markus Zöttl and colleagues argued that the evidence favors the latter view.",
+      "stem": "Which finding, if true, would most directly support Zöttl and colleagues’ argument?",
+      "options": [
+        "In every colony studied, the breeding female was larger than any of the nonbreeders in her colony, whatever the size of the colony.",
+        "Nonbreeders that were heavier than their littermates early in life were generally still heavier than those littermates a year later.",
+        "Nonbreeders that spent the most time digging new tunnels as adults had already been growing faster than their littermates before they began to dig.",
+        "The nonbreeders’ growth rates formed one continuous range with no separate clusters, and nonbreeders in large colonies grew more slowly than those in small ones."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that specialization for tasks makes body sizes “fall into distinct classes,” while the rival view traces size to the “social and physical conditions” each animal experiences. Choice D says growth rates formed one continuous range with no clusters, which is not what separate developmental paths would produce, and that animals in large colonies grew more slowly, which ties growth to a social condition. Both parts support the second explanation.",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: wrong subject (the breeders)",
+          "why_wrong": "The two explanations concern variation among nonbreeders; how breeding females compare with nonbreeders does not bear on them."
+        },
+        "B": {
+          "recipe": "TRAP: consistent with both explanations",
+          "why_wrong": "Animals that start out larger could stay larger whether they are on a separate developmental path or simply grow up in better conditions, so this does not favor either view."
+        },
+        "C": {
+          "recipe": "OPP: the rival’s prediction (growth set early along a task-linked path)",
+          "why_wrong": "Faster growth that began before these animals took up digging, in the very animals that went on to dig the most, would suggest that they developed along a separate path suited to that task, which fits the specialization view rather than Zöttl and colleagues’ argument."
+        }
+      },
+      "models": [
+        "3.15",
+        "3.10",
+        "3.8"
+      ],
+      "sources": [
+        {
+          "what": "Zottl, Thorley, Gaynor, Bennett, Clutton-Brock 2016, Biology Letters 12:20160820, Variation in growth of Damaraland mole-rats is explained by competition rather than by functional specialization for different tasks: in eusocial insects division of labour gives multimodal size variation; suggested that size variation among non-breeding mole-rats reflects specialization for cooperative tasks; alternative is differences in social and physical environment; growth trajectories of non-breeders vary widely and are unimodal; growth rates and age-specific size reduced in large social groups",
+          "url": "https://europepmc.org/article/MED/27974493"
+        }
+      ],
+      "notes": "Band 7. Life science (animal behavior and development). The key needs the definition of the specialization pattern from the first sentence (distinct classes) and links group size to the social-conditions view. C is the specialization prediction, B fits both, A is about breeders. Writer blind-solved with the key hidden: D. Reviewer: C was the mirror of the key (two growth groups against one continuous range), which let a student narrow to two; it now gives the specialization view’s prediction by another route (early growth tied to the later task).",
+      "band7_moves": [
+        "two named views; key predicted only by one, needing the pattern defined in the first sentence",
+        "OPP by a different route (no mirror of the key); TRAP: consistent with both; OFF: wrong subject"
+      ],
+      "word_count": 93,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "hardened: replaced C, the mirror of the key (fast and slow growth groups against one continuous range), with the specialization prediction by another route (early faster growth in the animals that later dig most)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Key needs the distinct-classes pattern defined in the first sentence plus colony size as a social condition; after the fix no option mirrors the key; B fits both views."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w7b5_05",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description, a passage-defined relation between two measures applied to two years and four countries",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "A country’s territorial carbon dioxide emissions are those released within its borders. Its consumption-based emissions instead count the emissions generated in manufacturing the goods its population consumes: emissions embodied in imported goods are added, and those embodied in exported goods are subtracted. A country whose consumption-based emissions exceed its territorial emissions is therefore a net importer of emissions, and one whose consumption-based emissions are lower is a net exporter. Using estimates from the Global Carbon Budget, a student concludes that between 2000 and 2020, Thailand went from being a net exporter of emissions to being a net importer, unlike the other three countries in the table.",
+      "stem": "Which choice best describes data from the table that support the student’s conclusion?",
+      "options": [
+        "Thailand’s territorial emissions exceeded its consumption-based emissions in 2000 but not in 2020, whereas the other countries’ territorial emissions exceeded their consumption-based emissions in both years.",
+        "Thailand’s consumption-based emissions doubled between 2000 and 2020, rising from 150 million metric tons to 300 million metric tons, while its territorial emissions rose by a smaller amount.",
+        "Vietnam’s consumption-based emissions were lower than its territorial emissions in both 2000 and 2020, which shows that Vietnam was a net importer of emissions in each of those years.",
+        "Vietnam’s territorial emissions rose more than sixfold between 2000 and 2020, from 54 million metric tons to 363 million metric tons, while Thailand’s territorial emissions did not even double over that period."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Territorial and Consumption-Based Carbon Dioxide Emissions in Four Countries (million metric tons)",
+        "columns": [
+          "Country",
+          "Territorial, 2000",
+          "Consumption-based, 2000",
+          "Territorial, 2020",
+          "Consumption-based, 2020"
+        ],
+        "rows": [
+          [
+            "Kazakhstan",
+            "142",
+            "103",
+            "282",
+            "219"
+          ],
+          [
+            "South Africa",
+            "378",
+            "287",
+            "435",
+            "335"
+          ],
+          [
+            "Thailand",
+            "167",
+            "150",
+            "272",
+            "300"
+          ],
+          [
+            "Vietnam",
+            "54",
+            "37",
+            "363",
+            "260"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "By the text’s definition, a country is a net exporter when its consumption-based emissions are lower than its territorial emissions and a net importer when they are higher. Thailand’s consumption-based emissions were lower than its territorial emissions in 2000 (150 against 167 million metric tons) and higher in 2020 (300 against 272), so it switched from exporter to importer. In Kazakhstan, South Africa, and Vietnam, territorial emissions exceeded consumption-based emissions in both years, so each stayed a net exporter. Choice A states both parts.",
+      "distractors": {
+        "B": {
+          "recipe": "accurate but partial: one measure’s change, not the comparison that defines the switch",
+          "why_wrong": "These figures are accurate, but the text defines a net importer by comparing the two measures in the same year; this option never says that Thailand’s consumption-based emissions were lower than its territorial emissions in 2000 and higher in 2020, and it says nothing about the other countries."
+        },
+        "C": {
+          "recipe": "relation applied in the wrong direction",
+          "why_wrong": "Vietnam’s consumption-based emissions were indeed lower than its territorial emissions in both years, but by the text’s definition that makes Vietnam a net exporter, not a net importer."
+        },
+        "D": {
+          "recipe": "accurate but irrelevant (growth of one measure)",
+          "why_wrong": "This is accurate, but how fast territorial emissions grew does not show whether either country was a net importer or a net exporter of emissions."
+        }
+      },
+      "models": [
+        "3.16",
+        "3.18",
+        "3.19"
+      ],
+      "sources": [
+        {
+          "what": "Our World in Data, Territorial and consumption-based CO2 emissions (Global Carbon Budget), 2000 and 2020, in tonnes, rounded to million metric tons: Kazakhstan 142/103, 282/219; South Africa 378/287, 435/335; Thailand 167/150, 272/300; Vietnam 54/37, 363/260",
+          "url": "https://ourworldindata.org/grapher/production-vs-consumption-co2-emissions"
+        },
+        {
+          "what": "OWID explainer: consumption-based emissions add emissions embodied in imported goods and subtract those in exports; net importers import more CO2 embedded in goods than they export, net exporters the reverse",
+          "url": "https://ourworldindata.org/consumption-based-co2"
+        }
+      ],
+      "notes": "Band 6. Economics and earth science. The passage gives the relation the table must be read through (a proxy), and the key needs it applied to two years in Thailand and both years in three other countries. C applies the relation the wrong way; B and D are accurate readings that do not use the relation. Values from the OWID grapher CSV (fetched 2026-11-07), rounded. Writer blind-solved with the key hidden: A.",
+      "word_count": 106,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 17,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w7b5_06",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part claim (his own ruin would not break him; his wife's distress does)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Venice Preserved is a 1682 play by Thomas Otway. Jaffier, a young Venetian who married Belvidera against the wishes of her father, a senator, has fallen deeply into debt, and his friend Pierre reports that, by legal order, all of Jaffier’s possessions have been confiscated. Jaffier suggests that his own ruin alone would not have broken his composure and that what unmans him is the contemplation of his wife’s distress: ______",
+      "stem": "Which quotation from Venice Preserved most effectively illustrates the claim?",
+      "options": [
+        "“Canst thou bear cold and hunger? Can these limbs, / Fram’d for the tender offices of love, / Endure the bitter gripes of smarting poverty?”",
+        "“I have a heart that could have borne / The roughest wrong my fortune could have done me; / But when I think what Belvidera feels, / The bitterness her tender spirit tastes of, / I own myself a coward.”",
+        "“I’ve now not fifty ducats in the world, / Yet still I am in love, and pleas’d with ruin. / Oh! Belvidera! Oh! she is my wife— / And we will bear our wayward fate together, / But ne’er know comfort more.”",
+        "“Tell me why, good heaven, / Thou mad’st me, what I am, with all the spirit, / Aspiring thoughts, and elegant desires, / That fill the happiest man? Ah, rather, why / Didst thou not form me sordid as my fate, / Base-minded, dull, and fit to carry burthens?”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Jaffier could have withstood his own ruin, and the thought of Belvidera’s suffering is what overcomes him. In choice B he says his heart “could have borne / The roughest wrong my fortune could have done me,” which is the first part, and that “when I think what Belvidera feels” he must “own myself a coward,” which is the second.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: fear for his wife’s hardship, with nothing about his own endurance",
+          "why_wrong": "Jaffier worries whether Belvidera can “Endure the bitter gripes of smarting poverty” but he says nothing about being able to bear his own ruin or about being overcome himself."
+        },
+        "C": {
+          "recipe": "half-match: he can bear his ruin and names his wife, but her distress is not what overcomes him",
+          "why_wrong": "Jaffier says he is “pleas’d with ruin” and that he and Belvidera “will bear our wayward fate together,” but nothing in these lines says that the thought of her suffering is what breaks his composure."
+        },
+        "D": {
+          "recipe": "nearby emotion: resentment of his own nature",
+          "why_wrong": "Jaffier complains that heaven gave him “Aspiring thoughts, and elegant desires” rather than a nature as “sordid as my fate”; the lines concern his own suffering, not his wife’s distress."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.37",
+        "3.11"
+      ],
+      "sources": [
+        {
+          "what": "Thomas Otway, Venice Preserved: A Tragedy (acting edition, Project Gutenberg eBook #30934), Act I: Jaffier and Priuli, the creditors, Pierre's report of the seizure of Jaffier's goods by sentence of the law, Jaffier's replies; all four quotations from Act I",
+          "url": "https://www.gutenberg.org/ebooks/30934"
+        },
+        {
+          "what": "Venice Preserv'd, Restoration tragedy by Thomas Otway, first staged in 1682",
+          "url": "https://en.wikipedia.org/wiki/Venice_Preserv%27d"
+        }
+      ],
+      "notes": "Band 7. Literature (Restoration verse drama). All four quotations are Jaffier’s own lines from Act I, copied from the Gutenberg text; the key ends at “coward” with the source’s colon set as a period. The claim paraphrases (“his own ruin alone would not have broken him”, “unmans him”) so the key does not echo it. A is the close half-match (sympathy for his wife without the contrast with his own endurance); C and D are the same speaker in nearby emotions. Writer blind-solved with the key hidden: B. Reviewer: C (“This proud, this swelling heart”, a nearby emotion) replaced by the lines that follow it in the same speech, checked against Gutenberg #30934 (double hyphen set as a closed em dash): a half-match on the first part of the claim, mirroring A, which matches only the second.",
+      "band7_moves": [
+        "pre-1929 verse drama, claim on an indirect stance (what breaks him and what does not)",
+        "two opposed half-matches: A has only the wife’s hardship, C only his bearing of ruin with his wife named",
+        "same speaker in a nearby emotion (resentment of fate)"
+      ],
+      "word_count": 70,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "hardened: replaced C (pride and shame at his debts) with the lines that follow it in the same Act I speech (“I’ve now not fifty ducats ... But ne’er know comfort more”), a half-match on the first part of the claim; copied from Gutenberg #30934"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Pre-1929 verse drama, two-part indirect claim; after the fix two opposed half-matches by the same speaker (A only the wife’s hardship, C only bearing ruin with his wife named), D a nearby emotion; the claim paraphrases the key."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w7b5_07",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from study participants supports a claim about what earning means to them beyond what it buys",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In Chile’s Araucanía region, many Mapuche women weave textiles at home for sale, fitting the work around housework, farming, and child care. To understand the occupational health risks of this work, researchers Gabriela Gracia, Alison Guzman, and Linda Forst visited ten Mapuche weavers in their homes, observed them weaving, and interviewed them about their daily routines. When asked why they weave, all ten cited the income it provides. Drawing on the interviews, a student claims that for some of the weavers, earning that income matters not only for what it pays for but also for the sense of personal worth it gives them.",
+      "stem": "Which quotation from the interviews best supports the student’s claim?",
+      "options": [
+        "“It’s like you’re closed off, you’re not worried about the chickens or sheep, making lunch, nothing. I turn the radio on and I focus on my weaving.”",
+        "“It also helps [to pay for] education, to give my daughter an education...I always tell my daughters that I couldn’t study.”",
+        "“I can help pay so it’s a joy and it’s like someone who didn’t have anything, she leaps and suddenly, she finds a job and she values herself.”",
+        "“Every time you have to pass the wool through you have to lift the wool strands and it’s like the most difficult thing to constantly be lifting strands.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The student claims that earning matters to some weavers both for what the money pays for and for the sense of personal worth it gives them. In choice C the weaver says that being able to “help pay” is “a joy” and that a woman who finds such work “values herself,” which joins the money’s use with a new sense of her own worth.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: enjoyment of quiet work, not earning",
+          "why_wrong": "This weaver describes how focused she feels weaving without chores to worry about; she says nothing about earning money or how it makes her see herself."
+        },
+        "B": {
+          "recipe": "half-match: what the money pays for, without the sense of worth",
+          "why_wrong": "This shows that the income pays for a daughter’s education, which is what the money buys, but it says nothing about earning giving the weaver a sense of her own worth."
+        },
+        "D": {
+          "recipe": "off-target: the physical difficulty of the work",
+          "why_wrong": "This describes the hardest part of the weaving itself, not what earning money means to the weaver."
+        }
+      },
+      "models": [
+        "3.32",
+        "3.33",
+        "3.3"
+      ],
+      "sources": [
+        {
+          "what": "Gracia, Guzman, Forst 2022, PLOS Global Public Health 2(4):e0000353, A day in the life: Using contextual interviews to understand the health of home-based Mapuche weavers: ten Mapuche weavers in the Araucania region interviewed and observed at home; housework, farm work and childcare beside weaving; all respondents named economic or financial opportunities as their main motivation; the four quotations are participants' words as printed in the Results section",
+          "url": "https://europepmc.org/article/PMC/PMC10021899"
+        }
+      ],
+      "notes": "Band 6. Sociology and occupational health. All four options are real participant quotations printed in the paper (spacing before commas normalized; B is trimmed at a comma and A after its second sentence), so no words are put in a real person’s mouth. B is the half-match (what the money buys); its next clause (seeing herself reflected in her daughters) is cut so that it cannot be read as a sense of worth. Writer blind-solved with the key hidden: C.",
+      "word_count": 103,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w7b5_08",
+      "template": "Q2_P8_quantifier",
+      "subtype": "Data description, a quantified two-part claim (at least tripled in every country; below half in two of four) with near-miss values",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Skilled health staff are personnel trained to supervise and care for women during pregnancy and labor, to conduct deliveries independently, and to care for newborns. In many low-income countries, the proportion of births attended by such staff increased substantially after 2000, though progress was uneven across countries. Reviewing national estimates compiled by UNICEF, a public health researcher claims that between 2000 and 2019 the share of births attended by skilled health staff at least tripled in every country in the table, yet in half of these countries skilled staff still attended fewer than half of all births in 2019.",
+      "stem": "Which choice best describes data from the table that support the researcher’s claim?",
+      "options": [
+        "In 2019, skilled health staff attended 47.2% of births in Chad and 49.8% in Ethiopia, compared with 59.0% in Bangladesh and 77.2% in Nepal, the highest share of the four countries.",
+        "In each of the four countries, the 2019 share was more than three times the 2000 share, and the 2019 shares in Chad and Ethiopia were both below 50%.",
+        "The share rose by more than 40 percentage points in Bangladesh, Ethiopia, and Nepal, and by 2019 skilled health staff attended a majority of births in Ethiopia.",
+        "Nepal’s share rose more than sixfold, from 11.9% in 2000 to 77.2% in 2019, and Ethiopia’s rose almost ninefold, from 5.6% in 2000 to 49.8% in 2019."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Births Attended by Skilled Health Staff in Four Countries, 2000 and 2019",
+        "columns": [
+          "Country",
+          "2000 (% of births)",
+          "2019 (% of births)"
+        ],
+        "rows": [
+          [
+            "Bangladesh",
+            "12.1",
+            "59.0"
+          ],
+          [
+            "Chad",
+            "13.7",
+            "47.2"
+          ],
+          [
+            "Ethiopia",
+            "5.6",
+            "49.8"
+          ],
+          [
+            "Nepal",
+            "11.9",
+            "77.2"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The claim has two parts: the share at least tripled in every country, and it was still below half in two of them in 2019. Each 2019 share is more than three times the 2000 share (Bangladesh 59.0 against 12.1, Chad 47.2 against 13.7, Ethiopia 49.8 against 5.6, Nepal 77.2 against 11.9), and Chad and Ethiopia were both below 50% in 2019. Choice B states both parts.",
+      "distractors": {
+        "A": {
+          "recipe": "half of a two-part claim (the 2019 levels only)",
+          "why_wrong": "These 2019 values are accurate and show two countries below half, but the option gives no 2000 values, so it cannot show that the share at least tripled in each country."
+        },
+        "C": {
+          "recipe": "near-miss threshold (Ethiopia at 49.8%)",
+          "why_wrong": "The share did rise by more than 40 points in those three countries, but Ethiopia’s 49.8% in 2019 is just under half, not a majority, and the option leaves out Chad."
+        },
+        "D": {
+          "recipe": "accurate but partial (two of four countries)",
+          "why_wrong": "These figures are accurate, but they cover only Nepal and Ethiopia, so they cannot show that the share tripled in every country or that two countries stayed below half."
+        }
+      },
+      "models": [
+        "3.20",
+        "3.24",
+        "3.23"
+      ],
+      "sources": [
+        {
+          "what": "World Bank World Development Indicators, Births attended by skilled health staff (% of total), SH.STA.BRTC.ZS (UNICEF State of the World's Children and Demographic and Health Surveys), 2000 and 2019: Bangladesh 12.1, 59.0; Chad 13.7, 47.2; Ethiopia 5.6, 49.8; Nepal 11.9, 77.2; definition: personnel trained to give the necessary supervision, care and advice to women during pregnancy, labor and the postpartum period, to conduct deliveries on their own, and to care for newborns",
+          "url": "https://data.worldbank.org/indicator/SH.STA.BRTC.ZS"
+        }
+      ],
+      "notes": "Band 7. Public health. Values from the World Bank API (fetched 2026-11-07), survey-based. Quantified claim on every row plus a count below a threshold; Chad (47.2 against 3 x 13.7 = 41.1) is the near-miss for tripling and Ethiopia (49.8) for the 50% line. A is the half-match, D partial, C the near-miss misreading. Writer blind-solved with the key hidden: B.",
+      "band7_moves": [
+        "quantifier over every row plus a count below a threshold",
+        "near-miss values on both parts (Chad's ratio, Ethiopia's 49.8%)",
+        "accurate distractors on the wrong cells (half-match, partial)"
+      ],
+      "word_count": 99,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Quantifier over every row plus a count below a threshold, with near-miss values on both parts (Chad 47.2 against 3 x 13.7 = 41.1; Ethiopia 49.8); accurate partial and half-match distractors."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.hard.w7b5_09",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion, two linked pairwise comparisons across two measures (a counterexample to a monotonic pattern)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Astronomers using NASA’s Kepler space telescope have identified six planets orbiting the star Kepler-11, every one of them larger than Earth. Because a planet farther from its star travels a longer path at a slower speed, its orbital period, the duration of a single revolution around the star, is longer, so the planets can be ordered by distance from the star simply by comparing their orbital periods. Examining measurements of the six planets, a student claims that in this system a planet’s size neither consistently increases nor consistently decreases with its distance from the star. As evidence, the student notes that ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Kepler-11 e, which takes longer to orbit the star than Kepler-11 d does, has a larger radius than d, whereas Kepler-11 f, which takes longer to orbit than e does, has a smaller radius than e.",
+        "Kepler-11 c, which takes longer to orbit the star than Kepler-11 b does, has a larger radius than b, and Kepler-11 d, which takes longer to orbit than c does, has a larger radius than c.",
+        "Kepler-11 g, which takes longer to orbit the star than any of the other five planets in the system does, also has the largest radius of the six planets, about 3.3 times that of Earth.",
+        "Kepler-11 f, which takes longer to orbit the star than Kepler-11 e does, has a larger radius than e, whereas Kepler-11 g, which takes even longer to orbit than f does, has a smaller radius than f."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Orbital Periods and Radii of the Six Known Planets of Kepler-11",
+        "columns": [
+          "Planet",
+          "Orbital period (days)",
+          "Radius (Earth radii)"
+        ],
+        "rows": [
+          [
+            "Kepler-11 b",
+            "10.3",
+            "1.80"
+          ],
+          [
+            "Kepler-11 c",
+            "13.0",
+            "2.87"
+          ],
+          [
+            "Kepler-11 d",
+            "22.7",
+            "3.12"
+          ],
+          [
+            "Kepler-11 e",
+            "32.0",
+            "4.19"
+          ],
+          [
+            "Kepler-11 f",
+            "46.7",
+            "2.49"
+          ],
+          [
+            "Kepler-11 g",
+            "118.4",
+            "3.33"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "To show that size neither consistently increases nor consistently decreases with distance, the student needs one step outward where the radius grows and another where it shrinks. Kepler-11 e (32.0 days) is larger than d (22.7 days), 4.19 against 3.12 Earth radii, but f (46.7 days) is smaller than e, 2.49 against 4.19. Choice A gives both comparisons.",
+      "distractors": {
+        "B": {
+          "recipe": "accurate but consistent with a steady increase",
+          "why_wrong": "These comparisons are accurate, but both show the radius growing with distance, which is the kind of consistent pattern the student says does not hold."
+        },
+        "C": {
+          "recipe": "inaccurate: wrong extreme",
+          "why_wrong": "Kepler-11 g does have the longest orbital period, but its radius (3.33) is smaller than that of Kepler-11 e (4.19), so it is not the largest planet."
+        },
+        "D": {
+          "recipe": "inaccurate: both comparisons reversed",
+          "why_wrong": "This has the right shape of evidence, but the values contradict it: f’s radius (2.49) is smaller than e’s (4.19), and g’s (3.33) is larger than f’s."
+        }
+      },
+      "models": [
+        "3.29",
+        "3.30"
+      ],
+      "sources": [
+        {
+          "what": "NASA Exoplanet Archive, Planetary Systems Composite Parameters, host Kepler-11 (discovery facility Kepler): orbital periods 10.30, 13.02, 22.68, 31.99, 46.69, 118.38 days; radii 1.80, 2.87, 3.12, 4.19, 2.49, 3.33 Earth radii for b, c, d, e, f, g",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-11"
+        }
+      ],
+      "notes": "Band 6. Earth and space science. Values from the archive's TAP service (pscomppars, fetched 2026-11-07), rounded. The passage supplies the relation that orbital period orders the planets by distance; options are long compound comparisons in one frame, as in 3.30. D has the key’s shape with reversed facts; B is accurate but monotonic. Writer blind-solved with the key hidden: A.",
+      "word_count": 101,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 12,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P67_criterion.hard.w7b5_10",
+      "template": "Q1_P67_criterion",
+      "subtype": "Data completion, a threshold stated in the passage applied to the sum of two columns (near-miss and wrong-application distractors)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Health workforce planners often evaluate countries against a benchmark associated with the United Nations Sustainable Development Goals: at least 4.45 doctors, nurses, and midwives per 1,000 people. The benchmark applies to all three categories of health workers combined, not to physicians alone or to nurses and midwives alone. The table presents, for five Latin American countries in 2020, the number of physicians and the number of nurses and midwives per 1,000 people. Applying the benchmark to these figures, a student concludes that ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Mexico met the benchmark in 2020 even though neither its physicians alone nor its nurses and midwives alone reached 4.45 per 1,000 people, whereas Colombia and Peru fell short of it.",
+        "only Chile met the benchmark in 2020, since Chile was the only one of the five countries in which the number of nurses and midwives alone came close to 4.45 per 1,000 people.",
+        "Costa Rica and Mexico both met the benchmark in 2020, and Colombia would have met it as well if it had had as many physicians per 1,000 people as Costa Rica had.",
+        "Peru fell short of the benchmark in 2020 because most of its health workers were concentrated in large cities, leaving many rural areas with far fewer than 4.45 per 1,000 people."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Physicians and Nurses and Midwives per 1,000 People in Five Countries, 2020",
+        "columns": [
+          "Country",
+          "Physicians per 1,000 people",
+          "Nurses and midwives per 1,000 people"
+        ],
+        "rows": [
+          [
+            "Chile",
+            "2.8",
+            "4.3"
+          ],
+          [
+            "Colombia",
+            "2.4",
+            "1.4"
+          ],
+          [
+            "Costa Rica",
+            "2.5",
+            "3.1"
+          ],
+          [
+            "Mexico",
+            "2.4",
+            "2.9"
+          ],
+          [
+            "Peru",
+            "1.4",
+            "2.3"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The benchmark is at least 4.45 doctors, nurses, and midwives together per 1,000 people, so the two columns must be added. Mexico has 2.4 + 2.9 = 5.3, which meets the benchmark even though each number alone is below 4.45. Colombia has 2.4 + 1.4 = 3.8 and Peru 1.4 + 2.3 = 3.7, both short of it. Choice A states this.",
+      "distractors": {
+        "B": {
+          "recipe": "benchmark applied to one column only",
+          "why_wrong": "This applies the benchmark to nurses and midwives alone; added together with physicians, Costa Rica (5.6) and Mexico (5.3) also meet it, so Chile was not the only one."
+        },
+        "C": {
+          "recipe": "compound with one false clause (a hypothetical sum that falls short)",
+          "why_wrong": "Costa Rica (5.6) and Mexico (5.3) did meet the benchmark, but Colombia with Costa Rica’s 2.5 physicians would have 2.5 + 1.4 = 3.9, still below 4.45."
+        },
+        "D": {
+          "recipe": "outside the data (urban and rural distribution)",
+          "why_wrong": "Peru did fall short (3.7), but the table gives only national figures, so it cannot show how health workers were spread between cities and rural areas."
+        }
+      },
+      "models": [
+        "3.22",
+        "3.27"
+      ],
+      "sources": [
+        {
+          "what": "World Bank World Development Indicators, Physicians (per 1,000 people), SH.MED.PHYS.ZS, and Nurses and midwives (per 1,000 people), SH.MED.NUMW.P3 (WHO), 2020: Chile 2.798, 4.289; Colombia 2.394, 1.414; Costa Rica 2.494, 3.064; Mexico 2.425, 2.937; Peru 1.436, 2.348",
+          "url": "https://data.worldbank.org/indicator/SH.MED.NUMW.P3"
+        },
+        {
+          "what": "Benchmark: the Sustainable Development Goals target of 4.45 doctors, nurses, and midwives per 1000 population (abstract of a 2025 framework paper on the health workforce for universal health coverage)",
+          "url": "https://europepmc.org/article/PMC/PMC12160123"
+        },
+        {
+          "what": "Okoroafor et al. 2022, Human Resources for Health, Kenya health labour market analysis (WHO country office authors): the SDG index threshold of 44.5 doctors, nurses and midwives per 10 000 population (4.45 per 1000), considered necessary to make good progress on the SDG 3 tracer indicators. The WHO Global Strategy on Human Resources for Health: Workforce 2030 (the primary source) could not be fetched: WHO IRIS timed out on 2026-11-07",
+          "url": "https://europepmc.org/article/PMC/PMC9422806"
+        }
+      ],
+      "notes": "Band 7. Public health and economics. The criterion lives only in the passage and must be applied to the sum of two columns; Mexico passes although each column alone is below the line, and Colombia (3.8) and Peru (3.7) are near-misses. B applies the line to one column, C is a compound whose hypothetical sum (3.9) falls short, D cannot be settled by the table. Values from the World Bank API (fetched 2026-11-07), rounded to one decimal; sums computed on the rounded figures match the unrounded ones in every case. Writer blind-solved with the key hidden: A.",
+      "band7_moves": [
+        "passage criterion applied to a sum of two columns (proxy)",
+        "compound options of 25 to 35 words",
+        "WDIR-style misapplication (one column only), OUTS (data cannot settle), INACC compound with one false clause"
+      ],
+      "word_count": 82,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [
+          "added a fetched source for the 4.45 benchmark (WHO primary unreachable; a WHO-authored peer-reviewed paper states the SDG index threshold of 44.5 per 10,000)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Criterion only in the passage, applied to the sum of two columns; Mexico passes though neither column does; compound options of 25 to 35 words; WDIR, OUTS and one-false-clause distractors; five sums needed."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w7b5_11",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part contrast claim (a vow of pure devotion, daydreams of riches and glamour)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Maurice Guest is a 1908 novel by Henry Handel Richardson. Maurice, a young man from a provincial English town, has just arrived in Leipzig, Germany, to study music. Although Maurice vows to devote himself exclusively to his art, the narrator suggests that his daydreams about the future are also colored by a longing for the material rewards and social prestige that success would bring: ______",
+      "stem": "Which quotation from Maurice Guest most effectively illustrates the claim?",
+      "options": [
+        "“He felt so ready for work, so fresh and unworn; the fervour of a deep enthusiasm was rampant in him. What a single-minded devotion to art, he promised himself his should be!”",
+        "“[A]s is usual with active-brained dreamers, he had little or no eye for the real life about him; he was not struck by the air of comfortable prosperity, of thriving content, which marked the great commercial centre.”",
+        "“[T]he world should stand to him for a symbol, as it were, of the easeful and luxurious side of a life dedicated to art—of a world-wide fame; the society of princes, kings; the gloss of velvet; the dull glow of gold.”",
+        "“As he looked about, eager to discover beauty in the strip of landscape that stretched before him...he was instinctively filled with a desire for something grander, for a feature in the scene that would answer to his mood.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim says that Maurice’s daydreams about a life given to art are also colored by a longing for material rewards and social prestige. In choice C, the world of music stands for Maurice as a symbol of “the easeful and luxurious side of a life dedicated to art”: fame, “the society of princes, kings,” velvet, and gold. The quotation thus joins his devotion to art with the worldly rewards he imagines it bringing.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: the vow of devotion only",
+          "why_wrong": "This shows Maurice’s eagerness and his promise of “single-minded devotion to art,” but nothing in it suggests a longing for wealth or prestige."
+        },
+        "B": {
+          "recipe": "keyword lure: prosperity he fails to notice",
+          "why_wrong": "The “comfortable prosperity” here belongs to the city, and the narrator says Maurice was “not struck by” it, so the quotation shows no longing on his part for wealth."
+        },
+        "D": {
+          "recipe": "off-target: a wish for grander scenery",
+          "why_wrong": "Maurice’s “desire for something grander” concerns the landscape in front of him, which he wishes had mountains, not the rewards of success."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.10",
+        "2.36"
+      ],
+      "sources": [
+        {
+          "what": "Henry Handel Richardson, Maurice Guest, Project Gutenberg eBook #3727, Part I chapter I: Maurice's first day in Leipzig after the Gewandhaus rehearsal; he belongs to a provincial English town; all four quotations from this chapter",
+          "url": "https://www.gutenberg.org/ebooks/3727"
+        },
+        {
+          "what": "Maurice Guest (1908), debut novel by Henry Handel Richardson",
+          "url": "https://en.wikipedia.org/wiki/Maurice_Guest_(novel)"
+        }
+      ],
+      "notes": "Medium. Literature (novel). Two-part claim; A is the half-match (devotion without riches), B the keyword lure (prosperity, but the city’s and unnoticed), D off-target. Quotations copied from the Gutenberg text with CB-style brackets for capitals, an ellipsis in D for a dash-set aside, the source’s double hyphen as a closed em dash, and B and C trimmed at clause ends. Writer blind-solved with the key hidden: C.",
+      "word_count": 64,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w7b5_12",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part claim (more money than at home, but more worry)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "“Corrymeela” is a poem by Moira O’Neill, published in her 1900 collection Songs of the Glens of Antrim. Its speaker, an agricultural laborer from Ireland’s Glens of Antrim who has traveled to England for the harvest, observes that the English possess more money than people back home but are considerably more burdened by anxiety: ______",
+      "stem": "Which quotation from “Corrymeela” most effectively illustrates the claim?",
+      "options": [
+        "“Over here in England I’m helpin’ wi’ the hay, / An’ I wisht I was in Ireland the livelong day; / Weary on the English hay, an’ sorra take the wheat!”",
+        "“I’d give the pipe between me teeth to see a barefut child, / Och! Corrymeela an’ the low south wind.”",
+        "“D’ye mind me now, the song at night is mortial hard to raise, / The girls are heavy goin’ here, the boys are ill to plase.”",
+        "“Here’s hands so full o’ money an’ hearts so full o’ care, / By the luck o’ love! I’d still go light for all I did go bare.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: the English have more money, and they are more burdened by anxiety. Choice D gives both: the people around the speaker have “hands so full o’ money” but “hearts so full o’ care,” while the speaker, who went “bare” at home, still went “light.”",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: homesickness",
+          "why_wrong": "These lines show the speaker’s longing for Ireland and weariness of the English harvest, but they say nothing about the money or the worries of the English."
+        },
+        "B": {
+          "recipe": "half-match at most: a hint that English children are better off, with no worry",
+          "why_wrong": "Wishing to see a barefoot child suggests longing for home, and perhaps that English children all have shoes, but nothing here says the English are weighed down by worry."
+        },
+        "C": {
+          "recipe": "half-match: English gloom without the money",
+          "why_wrong": "The speaker finds the English hard to please and slow to sing, which touches their spirits, but these lines do not mention their wealth."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.10",
+        "2.31"
+      ],
+      "sources": [
+        {
+          "what": "Moira O'Neill, Songs of the Glens of Antrim (Macmillan, 1904 impression), Project Gutenberg eBook #53075: the poem Corrymeela, quoted from stanzas 1, 3, 4 and 5",
+          "url": "https://www.gutenberg.org/ebooks/53075"
+        },
+        {
+          "what": "Moira O'Neill (pseudonym of Agnes Shakespear Higginson) published Songs of the Glens of Antrim in 1900",
+          "url": "https://en.wikipedia.org/wiki/Moira_O%27Neill"
+        }
+      ],
+      "notes": "Medium. Literature (poem in Antrim dialect). Two-part claim; C is the half-match on the worry part, B at most a hint of the money part, A off-target. Quotations copied from the Gutenberg text; C ends at the stanza’s semicolon, set as a period. The stanza with the line comparing the English to Jews is not quoted. Writer blind-solved with the key hidden: D.",
+      "word_count": 54,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w7b5_13",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim that needs a before-and-after change against a comparison group",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Each year during the Hindu month of Magh (mid-January to mid-February), hundreds of thousands of pilgrims known as Kalpwasis spend an entire month at the Magh Mela, a religious festival held at the confluence of the Ganges and Yamuna Rivers in northern India. Unheated tents, near-freezing nights, dense crowds, and loudspeakers whose noise rarely falls below 75 decibels would seem detrimental to anyone’s physical and mental health. Yet social psychologist Shruti Tewari and her colleagues, who surveyed villagers one month before and one month after the 2011 festival, claim that participating in the festival actually improved pilgrims’ well-being.",
+      "stem": "Which finding, if true, would most directly support Tewari and her colleagues’ claim?",
+      "options": [
+        "Kalpwasis rated their well-being higher after the gathering than before it, while comparable villagers who did not attend reported no such change.",
+        "Kalpwasis and comparable villagers who did not attend rated their well-being about equally one month before the gathering began.",
+        "Most Kalpwasis said that the cold nights and the crowds on the busiest bathing days were the hardest parts of the month.",
+        "Villagers who did not attend the gathering reported fewer symptoms of illness one month after it ended than they had reported one month before it began."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers claim that taking part in the gathering “actually improved pilgrims’ well-being.” To support that, the pilgrims’ well-being must rise from before the gathering to after it, and the rise must not also appear in similar people who stayed home, since that would point to some other cause. Choice A gives both parts: the Kalpwasis’ ratings went up, and comparable villagers who did not attend showed no such change.",
+      "distractors": {
+        "B": {
+          "recipe": "partial: the baseline alone, with no change over time",
+          "why_wrong": "Equal ratings before the gathering only show that the two groups started out alike; this says nothing about whether the pilgrims’ well-being changed after they took part."
+        },
+        "C": {
+          "recipe": "off-target: describes the hardships, not well-being",
+          "why_wrong": "Knowing which conditions the pilgrims found hardest does not show whether taking part improved their well-being."
+        },
+        "D": {
+          "recipe": "wrong subject: the group that did not attend",
+          "why_wrong": "This describes a change among villagers who stayed home, not among the pilgrims, so it cannot show that taking part in the gathering helped the pilgrims."
+        }
+      },
+      "models": [
+        "2.7",
+        "2.6",
+        "2.43"
+      ],
+      "sources": [
+        {
+          "what": "Tewari, Khan, Hopkins, Srinivasan, Reicher 2012, PLoS ONE 7(10):e47291, Participation in mass gatherings can benefit well-being: 416 Kalpwasis who stayed the whole month of the 2011 Magh Mela at Allahabad and 127 controls who did not attend, questioned a month before and a month after; Kalpwasis' well-being rose relative to controls; unheated tents, near-zero night temperatures, crowding, noise rarely below 75 dB",
+          "url": "https://europepmc.org/article/PMC/PMC3474838"
+        }
+      ],
+      "notes": "Medium. Psychology and behavior. The key needs the change over time and the comparison group (as in 2.7 and 2.43). The real result matches the key (well-being 3.35 to 3.62 for Kalpwasis, 3.30 to 3.30 for controls); the passage states only the claim. Writer blind-solved with the key hidden: A.",
+      "word_count": 98,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w7b5_14",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion, one comparison in each of two years (order reverses between years)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Tax revenue expressed as a percentage of gross domestic product (GDP) indicates how much a government collects in taxes relative to the size of its economy. Between 2008 and 2020, the four Latin American countries in the table followed different trajectories: some governments collected a larger share of GDP in taxes at the end of the period, while others collected a smaller share. Consequently, certain countries exchanged positions; for example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "Mexico collected a smaller share of GDP in taxes than Costa Rica did in 2008 but a larger share than Costa Rica did in 2020.",
+        "Colombia collected a smaller share of GDP in taxes than Peru did in 2008 and a smaller share than Peru did in 2020.",
+        "Peru collected a larger share of GDP in taxes than Costa Rica did in 2008, and it again collected a larger share than Costa Rica did in 2020.",
+        "Costa Rica collected a larger share of GDP in taxes than Mexico did in 2008 and a larger share than Mexico did in 2020."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Tax Revenue as a Percentage of GDP in Four Countries, 2008–2020",
+        "columns": [
+          "Country",
+          "2008 (%)",
+          "2014 (%)",
+          "2020 (%)"
+        ],
+        "rows": [
+          [
+            "Colombia",
+            "13.0",
+            "15.7",
+            "14.0"
+          ],
+          [
+            "Costa Rica",
+            "15.2",
+            "13.0",
+            "12.2"
+          ],
+          [
+            "Mexico",
+            "9.6",
+            "10.2",
+            "13.9"
+          ],
+          [
+            "Peru",
+            "16.5",
+            "16.7",
+            "13.2"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example must show two countries trading places between 2008 and 2020. Mexico’s tax revenue was 9.6% of GDP in 2008, below Costa Rica’s 15.2%, but 13.9% in 2020, above Costa Rica’s 12.2%. Choice A describes this reversal.",
+      "distractors": {
+        "B": {
+          "recipe": "inaccurate: the 2020 comparison is wrong",
+          "why_wrong": "Colombia’s share (13.0%) was smaller than Peru’s (16.5%) in 2008, but in 2020 Colombia’s 14.0% was larger than Peru’s 13.2%, so the second comparison is false."
+        },
+        "C": {
+          "recipe": "accurate but no change of order",
+          "why_wrong": "Peru’s share was larger than Costa Rica’s in both years (16.5% vs 15.2%, 13.2% vs 12.2%), so these two countries did not trade places."
+        },
+        "D": {
+          "recipe": "inaccurate: the 2020 comparison is wrong",
+          "why_wrong": "Costa Rica’s share was larger than Mexico’s in 2008, but in 2020 Costa Rica’s 12.2% was smaller than Mexico’s 13.9%."
+        }
+      },
+      "models": [
+        "2.32",
+        "2.28",
+        "2.27"
+      ],
+      "sources": [
+        {
+          "what": "World Bank World Development Indicators, Tax revenue (% of GDP), GC.TAX.TOTL.GD.ZS (IMF), 2008, 2014, 2020: Colombia 13.0, 15.7, 14.0; Costa Rica 15.2, 13.0, 12.2; Mexico 9.6, 10.2, 13.9; Peru 16.5, 16.7, 13.2",
+          "url": "https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS"
+        }
+      ],
+      "notes": "Medium. Economics. Values from the World Bank API (fetched 2026-11-07), one decimal. Several pairs traded places (Mexico overtook Costa Rica and Peru; Colombia overtook Costa Rica and Peru); only Mexico and Costa Rica are offered correctly, B states the Colombia and Peru pair wrongly, C is a pair that did not trade places. Writer blind-solved with the key hidden: A.",
+      "word_count": 70,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 12,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.medium.w7b5_15",
+      "template": "Q1_P4_trend",
+      "subtype": "Data completion, change over time: the one line that rises before it falls (wrong-line and steady-decline distractors)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Malaria incidence is the number of new malaria cases reported annually for every 1,000 people living in areas where the disease is transmitted. Cambodia, Lao PDR, and Myanmar, three neighboring countries in mainland Southeast Asia, all recorded dramatically lower incidence in 2020 than in 2010, as the graph shows. Yet the decline was not uniform: it proceeded at different rates and, in some cases, with interruptions. In ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the text?",
+      "options": [
+        "Cambodia, incidence fell from about 34 cases per 1,000 people at risk in 2010 to about 1 in 2020, dropping between each pair of years shown.",
+        "Cambodia, incidence rose from about 13 cases per 1,000 people at risk in 2010 to about 25 in 2014 before falling to about 1 in 2020.",
+        "Lao PDR, incidence rose from about 13 cases per 1,000 people at risk in 2010 to about 25 in 2014 before falling to about 1.5 in 2020.",
+        "Myanmar, incidence rose from about 35 cases per 1,000 people at risk in 2010 to about 40 in 2012 and kept rising until 2016."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Malaria Incidence in Three Southeast Asian Countries, 2010–2020",
+        "x_axis": "Year",
+        "y_axis": "New cases per 1,000 people at risk",
+        "description": "A line graph shows malaria incidence (new cases per 1,000 people at risk) in Cambodia, Lao PDR, and Myanmar for 2010, 2012, 2014, 2016, 2018, and 2020; the y-axis runs from 0 to 45 in steps of 5. Cambodia: about 34, 24.5, 22, 11, 6, 1, falling at every point. Lao PDR: about 13, 24, 25, 7.5, 4, 1.5, rising to 2014 and then falling. Myanmar: about 35, 40, 9, 3.5, 2.5, 2, rising to 2012 and then falling.",
+        "data": [
+          {
+            "series": "Cambodia",
+            "points": [
+              [
+                "2010",
+                34.2
+              ],
+              [
+                "2012",
+                24.5
+              ],
+              [
+                "2014",
+                21.9
+              ],
+              [
+                "2016",
+                11.0
+              ],
+              [
+                "2018",
+                6.0
+              ],
+              [
+                "2020",
+                0.9
+              ]
+            ]
+          },
+          {
+            "series": "Lao PDR",
+            "points": [
+              [
+                "2010",
+                13.3
+              ],
+              [
+                "2012",
+                23.6
+              ],
+              [
+                "2014",
+                25.2
+              ],
+              [
+                "2016",
+                7.5
+              ],
+              [
+                "2018",
+                4.2
+              ],
+              [
+                "2020",
+                1.5
+              ]
+            ]
+          },
+          {
+            "series": "Myanmar",
+            "points": [
+              [
+                "2010",
+                35.3
+              ],
+              [
+                "2012",
+                40.4
+              ],
+              [
+                "2014",
+                8.7
+              ],
+              [
+                "2016",
+                3.6
+              ],
+              [
+                "2018",
+                2.4
+              ],
+              [
+                "2020",
+                1.8
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The text says that the decline “was not uniform,” so the completion must describe a country whose incidence rose for a time before falling. The graph shows that in Lao PDR incidence rose from about 13 cases per 1,000 people at risk in 2010 to about 25 in 2014 and then fell to about 1.5 by 2020, as choice C states.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but a steady decline",
+          "why_wrong": "Cambodia’s incidence did fall from about 34 to about 1, but it dropped at every point shown, so it is not an example of an uneven decline."
+        },
+        "B": {
+          "recipe": "wrong line (Lao PDR's values given to Cambodia)",
+          "why_wrong": "These values belong to Lao PDR; Cambodia’s incidence was about 34 in 2010 and fell at every point shown."
+        },
+        "D": {
+          "recipe": "inaccurate: Myanmar fell sharply after 2012",
+          "why_wrong": "Myanmar’s incidence did rise from about 35 to about 40 between 2010 and 2012, but it then fell to about 9 by 2014, so it did not keep rising until 2016."
+        }
+      },
+      "models": [
+        "2.15",
+        "2.34",
+        "2.40"
+      ],
+      "sources": [
+        {
+          "what": "World Bank World Development Indicators, Incidence of malaria (per 1,000 population at risk), SH.MLR.INCD.P3 (WHO World Malaria Report), 2010-2020: Cambodia 34.2, 24.5, 21.9, 11.0, 6.0, 0.9; Lao PDR 13.3, 23.6, 25.2, 7.5, 4.2, 1.5; Myanmar 35.3, 40.4, 8.7, 3.6, 2.4, 1.8 (even years)",
+          "url": "https://data.worldbank.org/indicator/SH.MLR.INCD.P3"
+        }
+      ],
+      "notes": "Medium. Public health. Values from the World Bank API (fetched 2026-11-07), even years only. Myanmar also rose briefly (2010 to 2012); D describes that rise but adds a false continuation, so no option other than C is both accurate and an uneven decline. Writer blind-solved with the key hidden: C.",
+      "word_count": 67,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 18,
+        "fixes": [
+          "option C and explanation: Lao PDR 2020 “about 2” to “about 1.5” (World Bank 1.48)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.medium.w7b5_16",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description, timing of the steepest decline differs between lines",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Africa’s population of black rhinoceroses plummeted from an estimated 65,000 animals in 1970 to fewer than 2,500 by the mid-1990s. Examining national estimates compiled by the African Rhino Specialist Group, a conservation researcher observes that the most precipitous losses did not occur everywhere simultaneously: in Tanzania and Kenya, the sharpest declines came during the early and mid-1980s, whereas Zimbabwe’s population remained relatively high throughout that decade and collapsed only in the early 1990s.",
+      "stem": "Which choice best describes data from the graph that support the researcher’s observation?",
+      "options": [
+        "Kenya’s black rhino population fell from about 1,500 in 1980 to about 550 in 1984, and after 1987 it stayed between about 350 and 450 animals through the rest of the period shown in the graph.",
+        "Tanzania’s black rhino population fell from about 3,100 in 1984 to about 300 in 1987, while Zimbabwe’s did not fall sharply until 1991 to 1993, when it went from about 1,400 to about 400.",
+        "Zimbabwe’s black rhino population was smaller than Kenya’s in both 1984 and 1987, and it began to grow only after Kenya’s population had stopped falling in the late 1980s.",
+        "In 1980 Tanzania had more black rhinos than Kenya and Zimbabwe combined, but by 1997 it had fewer black rhinos than either of those two countries had in that year."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Estimated Black Rhinoceros Populations in Three Countries, 1980–1997",
+        "x_axis": "Year",
+        "y_axis": "Number of black rhinos",
+        "description": "A line graph shows estimated numbers of black rhinos in Tanzania, Kenya, and Zimbabwe in 1980, 1984, 1987, 1991, 1993, and 1997; the y-axis runs from 0 to 4,000 in steps of 500. Tanzania: about 3,800, 3,100, 300, 200, 150, 50, with its steepest fall between 1984 and 1987. Kenya: about 1,500, 550, 400, 400, 400, 400. Zimbabwe: about 1,400, 1,700, 1,800, 1,400, 400, 350, with its steepest fall between 1991 and 1993.",
+        "data": [
+          {
+            "series": "Tanzania",
+            "points": [
+              [
+                "1980",
+                3795
+              ],
+              [
+                "1984",
+                3130
+              ],
+              [
+                "1987",
+                275
+              ],
+              [
+                "1991",
+                185
+              ],
+              [
+                "1993",
+                132
+              ],
+              [
+                "1997",
+                46
+              ]
+            ]
+          },
+          {
+            "series": "Kenya",
+            "points": [
+              [
+                "1980",
+                1500
+              ],
+              [
+                "1984",
+                550
+              ],
+              [
+                "1987",
+                381
+              ],
+              [
+                "1991",
+                398
+              ],
+              [
+                "1993",
+                417
+              ],
+              [
+                "1997",
+                424
+              ]
+            ]
+          },
+          {
+            "series": "Zimbabwe",
+            "points": [
+              [
+                "1980",
+                1400
+              ],
+              [
+                "1984",
+                1680
+              ],
+              [
+                "1987",
+                1775
+              ],
+              [
+                "1991",
+                1400
+              ],
+              [
+                "1993",
+                381
+              ],
+              [
+                "1997",
+                339
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The researcher observes that the sharpest declines came in the 1980s in Tanzania and Kenya but only in the early 1990s in Zimbabwe. Choice B gives both sides of that contrast: Tanzania’s population plunged from about 3,100 to about 300 between 1984 and 1987, while Zimbabwe’s dropped sharply only between 1991 and 1993, from about 1,400 to about 400.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but one country only",
+          "why_wrong": "This accurately describes Kenya’s early decline, but it says nothing about Zimbabwe, so it cannot show that the timing differed."
+        },
+        "C": {
+          "recipe": "inaccurate: comparison reversed",
+          "why_wrong": "Zimbabwe had far more black rhinos than Kenya in 1984 (about 1,700 against about 550) and in 1987 (about 1,800 against about 400), and Zimbabwe’s population was already growing between 1980 and 1987."
+        },
+        "D": {
+          "recipe": "accurate but irrelevant (levels, not timing)",
+          "why_wrong": "This is accurate, but comparing the countries’ totals in 1980 and 1997 does not show when each country’s steepest decline took place."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.12",
+        "2.22"
+      ],
+      "sources": [
+        {
+          "what": "Our World in Data, Black rhino population (African and Asian Rhino Specialist Groups and other sources), by country and world: world 65,000 (1970), 2,410 (1995); Tanzania 3,795, 3,130, 275, 185, 132, 46; Kenya 1,500, 550, 381, 398, 417, 424; Zimbabwe 1,400, 1,680, 1,775, 1,400, 381, 339 (1980, 1984, 1987, 1991, 1993, 1997)",
+          "url": "https://ourworldindata.org/grapher/black-rhinos"
+        }
+      ],
+      "notes": "Medium. Life science (conservation). Values from the OWID grapher CSV (fetched 2026-11-07). The researcher is unnamed and makes no causal claim. A is true but one-sided, D true but about levels, C false. Writer blind-solved with the key hidden: B.",
+      "word_count": 73,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 20,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.medium.w7b5_17",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description, a three-part claim across three countries and three years (fall, recovery, and where each ended)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Trained teachers are those who have completed at least the minimum organized teacher training that a country requires for instruction at a given level. In several West African countries, the proportion of primary school teachers with such training declined during the 2000s. Examining data from the UNESCO Institute for Statistics, an education researcher concludes that in all three countries listed this proportion subsequently recovered but that by 2020 it had surpassed its 2003 level in only two of the three.",
+      "stem": "Which choice best describes data from the table that support the researcher’s conclusion?",
+      "options": [
+        "In 2020, Benin had the largest share of trained primary teachers of the three countries, at 77.0%, compared with 67.3% in Ghana and 75.1% in Senegal.",
+        "Benin’s share of trained primary teachers fell from 78.0% in 2003 to 42.6% in 2010, a much larger drop than either Ghana’s or Senegal’s over the same seven years.",
+        "Each country’s share was higher in 2020 than in 2010, and Benin’s 2020 share (77.0%) was below its 2003 share, while Ghana’s and Senegal’s 2020 shares were above theirs.",
+        "Ghana’s and Senegal’s shares of trained primary teachers were both higher in 2020 than in 2003, and Benin’s share was also higher in 2020 than in 2003."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Trained Teachers as a Percentage of All Primary School Teachers in Three Countries",
+        "columns": [
+          "Country",
+          "2003 (%)",
+          "2010 (%)",
+          "2020 (%)"
+        ],
+        "rows": [
+          [
+            "Benin",
+            "78.0",
+            "42.6",
+            "77.0"
+          ],
+          [
+            "Ghana",
+            "62.1",
+            "50.6",
+            "67.3"
+          ],
+          [
+            "Senegal",
+            "55.4",
+            "47.9",
+            "75.1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion has two parts: the share recovered in every country, and by 2020 it was above its 2003 level in only two countries. Choice C covers both: each country’s 2020 share was higher than its 2010 share, and only Benin’s 2020 share (77.0%) fell short of its 2003 share (78.0%), while Ghana (67.3% vs 62.1%) and Senegal (75.1% vs 55.4%) ended above theirs.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but irrelevant (one year’s ranking)",
+          "why_wrong": "This is accurate, but comparing the three countries in 2020 says nothing about whether each country’s share recovered or how it compared with that country’s own 2003 level."
+        },
+        "B": {
+          "recipe": "accurate but partial (the decline in one country)",
+          "why_wrong": "This accurately describes Benin’s decline, but it does not show that the shares recovered or which countries ended above their 2003 levels."
+        },
+        "D": {
+          "recipe": "inaccurate: one clause false",
+          "why_wrong": "Ghana’s and Senegal’s shares were higher in 2020 than in 2003, but Benin’s 77.0% in 2020 was lower than its 78.0% in 2003."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.42"
+      ],
+      "sources": [
+        {
+          "what": "World Bank World Development Indicators, Trained teachers in primary education (% of total teachers), SE.PRM.TCAQ.ZS (UNESCO Institute for Statistics), 2003, 2010, 2020: Benin 78.0, 42.6, 77.0; Ghana 62.1, 50.6, 67.3; Senegal 55.4, 47.9, 75.1; definition: teachers who have received the minimum organized teacher training (pre-service or in-service) required for teaching at the relevant level in a given country",
+          "url": "https://data.worldbank.org/indicator/SE.PRM.TCAQ.ZS"
+        }
+      ],
+      "notes": "Medium. Education. Values from the World Bank API (fetched 2026-11-07), one decimal. Benin’s near-miss (77.0 against 78.0) is the detail the key turns on; D gets it wrong. Writer blind-solved with the key hidden: C.",
+      "word_count": 80,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w7b5_18",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion, one named cell (value-only options from the same column)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Agricultural land includes cropland as well as the permanent pastures where livestock graze. Some of this land is irrigated, meaning that farmers supply it with water on purpose, for example through canals or by controlled flooding, instead of relying on rain alone. For four countries of the Caucasus and Central Asia, the table shows how much of the agricultural land was irrigated in 2019. In the Kyrgyz Republic, the share of agricultural land that was irrigated was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "9.3%.",
+        "9.7%.",
+        "14.6%.",
+        "30.0%."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Irrigated Share of Agricultural Land in Four Countries, 2019",
+        "columns": [
+          "Country",
+          "Agricultural land that is irrigated (%)"
+        ],
+        "rows": [
+          [
+            "Armenia",
+            "9.3"
+          ],
+          [
+            "Azerbaijan",
+            "30.0"
+          ],
+          [
+            "Kyrgyz Republic",
+            "9.7"
+          ],
+          [
+            "Uzbekistan",
+            "14.6"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table’s row for the Kyrgyz Republic shows 9.7 in the column for agricultural land that is irrigated. Choice B gives that value.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row (Armenia, the closest value)",
+          "why_wrong": "9.3% is the irrigated share of agricultural land in Armenia, not the Kyrgyz Republic."
+        },
+        "C": {
+          "recipe": "wrong row (Uzbekistan)",
+          "why_wrong": "14.6% is the irrigated share of agricultural land in Uzbekistan, not the Kyrgyz Republic."
+        },
+        "D": {
+          "recipe": "wrong row (Azerbaijan)",
+          "why_wrong": "30.0% is the irrigated share of agricultural land in Azerbaijan, not the Kyrgyz Republic."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.43",
+        "1.44"
+      ],
+      "sources": [
+        {
+          "what": "World Bank World Development Indicators, Agricultural irrigated land (% of total agricultural land), AG.LND.IRIG.AG.ZS (FAO), 2019: Armenia 9.3, Azerbaijan 30.0, Kyrgyz Republic 9.7, Uzbekistan 14.6; definition: agricultural areas purposely provided with water, including land irrigated by controlled flooding; agricultural land includes arable land, permanent crops and permanent pastures",
+          "url": "https://data.worldbank.org/indicator/AG.LND.IRIG.AG.ZS"
+        }
+      ],
+      "notes": "Easy. Geography and agriculture. Values from the World Bank API (fetched 2026-11-07), one decimal. Distractors are the other rows of the same column, as in 1.30 and 1.43. Writer blind-solved with the key hidden: B.",
+      "word_count": 77,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w7b5_19",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion, one named cell in a two-year table (distractors from the wrong year and wrong rows)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Countries earn money not only by exporting goods but also by exporting services, such as tourism, transportation, and information and communications technology (ICT) services, which include telecommunications, computer, and information services sold to foreign customers. For four countries, the table gives the share of service exports that came from ICT services in 2009 and in 2019. According to the table, in 2009 the ICT share of Ukraine’s service exports was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "24.8%.",
+        "14.7%.",
+        "41.2%.",
+        "3.9%."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "ICT Services as a Share of Service Exports in Four Countries, 2009 and 2019",
+        "columns": [
+          "Country",
+          "ICT services, 2009 (% of service exports)",
+          "ICT services, 2019 (% of service exports)"
+        ],
+        "rows": [
+          [
+            "India",
+            "52.1",
+            "44.0"
+          ],
+          [
+            "Ireland",
+            "41.2",
+            "49.6"
+          ],
+          [
+            "Romania",
+            "14.7",
+            "20.7"
+          ],
+          [
+            "Ukraine",
+            "3.9",
+            "24.8"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "In the table’s row for Ukraine, the 2009 column shows 3.9. Choice D gives that value.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong year (Ukraine, 2019)",
+          "why_wrong": "24.8% is Ukraine’s value for 2019, not 2009."
+        },
+        "B": {
+          "recipe": "wrong row (Romania, 2009)",
+          "why_wrong": "14.7% is Romania’s value for 2009, not Ukraine’s."
+        },
+        "C": {
+          "recipe": "wrong row (Ireland, 2009)",
+          "why_wrong": "41.2% is Ireland’s value for 2009, not Ukraine’s."
+        }
+      },
+      "models": [
+        "1.24",
+        "1.37",
+        "1.30"
+      ],
+      "sources": [
+        {
+          "what": "World Bank World Development Indicators, ICT service exports (% of service exports, BoP), BX.GSR.CCIS.ZS (IMF Balance of Payments), 2009 and 2019: India 52.1, 44.0; Ireland 41.2, 49.6; Romania 14.7, 20.7; Ukraine 3.9, 24.8; ICT services include computer and communications services (telecommunications, postal and courier) and information services",
+          "url": "https://data.worldbank.org/indicator/BX.GSR.CCIS.ZS"
+        }
+      ],
+      "notes": "Easy. Economics and technology. Values from the World Bank API (fetched 2026-11-07), one decimal. Writer blind-solved with the key hidden: D.",
+      "word_count": 70,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w7b5_20",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports an existence claim (a fixed eight-year life cycle with mass emergence)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "From the 1920s to the 1980s, swarms of millipedes crawling across railroad tracks in the mountains of central Japan repeatedly obstructed trains. Biologists Keiko Niijima, Momoka Nii, and Jin Yoshimura studied one of these “train millipedes,” Parafontaria laminata armigera. The researchers claim that, like the periodical cicadas of North America, which have fixed life cycles of 13 or 17 years, this millipede has a fixed life cycle that produces mass emergences of adults once every eight years.",
+      "stem": "Which finding, if true, would most directly support the researchers’ claim?",
+      "options": [
+        "The swarms that blocked trains were reported mostly along three rail lines that pass through the mountains of central Japan.",
+        "Adults of Parafontaria laminata armigera are larger, on average, than adults of several related millipede species found in the same mountain region.",
+        "Swarms of the millipedes appeared on railroad tracks more often in the autumn than in any other season of the year.",
+        "At each site the researchers surveyed, large numbers of adults appeared in one year and again eight years later, with almost none appearing in between."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers claim that the millipede’s life cycle “produces mass emergences of adults once every eight years.” Choice D supports this directly: at each site, many adults appeared in one year and again eight years later, with almost none in the years between.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: where the swarms occurred",
+          "why_wrong": "Where the swarms were reported says nothing about how often the adults appear."
+        },
+        "B": {
+          "recipe": "off-target: body size",
+          "why_wrong": "The size of the adults compared with other species has nothing to do with an eight-year life cycle."
+        },
+        "C": {
+          "recipe": "off-target: season within a year, not the cycle across years",
+          "why_wrong": "Knowing the season in which swarms appeared does not show that adults appear once every eight years."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.1",
+        "1.5"
+      ],
+      "sources": [
+        {
+          "what": "Niijima, Nii, Yoshimura 2021, Royal Society Open Science 8:201399, Eight-year periodical outbreaks of the train millipede: Parafontaria laminata armigera, endemic to Japan, frequently obstructed trains in central Honshu (train obstructions 1920-1984); 8-year periodicity confirmed by surveys; periodical cicadas have 17- and 13-year cycles",
+          "url": "https://europepmc.org/article/PMC/PMC7890500"
+        }
+      ],
+      "notes": "Easy. Life science. One-step operationalization of the claim; the three wrong options are off-target facts about the same animal (place, size, season), as in 1.1 and 1.8. Writer blind-solved with the key hidden: D.",
+      "word_count": 77,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w7b5_21",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion, maximum of one bar series (value-only options naming the bars)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "To compare road safety in countries with very different populations, public health researchers often express traffic deaths as a rate: the estimated number of people killed in road crashes in a year for every 100,000 people living in the country. Such rates vary widely, even among neighboring countries. Of the five Southeast Asian nations in the graph, the one with the highest rate of road traffic deaths in 2019 was ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the statement?",
+      "options": [
+        "Malaysia.",
+        "Cambodia.",
+        "Thailand.",
+        "Indonesia."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": {
+        "kind": "bar graph",
+        "title": "Road Traffic Deaths in Five Southeast Asian Countries, 2019",
+        "x_axis": "Country",
+        "y_axis": "Deaths per 100,000 people",
+        "description": "A bar graph shows road traffic deaths per 100,000 people in 2019 for five countries; the y-axis runs from 0 to 35 in steps of 5. Thailand, about 32 (the highest); Malaysia, about 22.5; Cambodia, about 20; Philippines, about 12; Indonesia, about 11 (the lowest).",
+        "data": [
+          {
+            "series": "Deaths per 100,000 people",
+            "points": [
+              [
+                "Thailand",
+                32.2
+              ],
+              [
+                "Malaysia",
+                22.5
+              ],
+              [
+                "Cambodia",
+                19.6
+              ],
+              [
+                "Philippines",
+                12.0
+              ],
+              [
+                "Indonesia",
+                11.3
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The graph shows that Thailand had about 32 road traffic deaths per 100,000 people in 2019, the tallest bar of the five. Each of the other countries had fewer than 23. Choice C is therefore correct.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong bar (second highest)",
+          "why_wrong": "Malaysia had about 22.5 deaths per 100,000 people, fewer than Thailand’s about 32."
+        },
+        "B": {
+          "recipe": "wrong bar",
+          "why_wrong": "Cambodia had about 20 deaths per 100,000 people, fewer than Thailand."
+        },
+        "D": {
+          "recipe": "wrong extreme (the lowest)",
+          "why_wrong": "Indonesia had the lowest rate of the five, about 11 deaths per 100,000 people, not the highest."
+        }
+      },
+      "models": [
+        "1.21",
+        "1.9",
+        "1.18"
+      ],
+      "sources": [
+        {
+          "what": "World Bank World Development Indicators, Mortality caused by road traffic injury (per 100,000 population), SH.STA.TRAF.P5 (WHO), 2019: Thailand 32.2, Malaysia 22.5, Cambodia 19.6, Philippines 12.0, Indonesia 11.3",
+          "url": "https://data.worldbank.org/indicator/SH.STA.TRAF.P5"
+        }
+      ],
+      "notes": "Easy. Public health and transportation. Values from the World Bank API (fetched 2026-11-07). Writer blind-solved with the key hidden: C.",
+      "word_count": 70,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.easy.w7b5_22",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion, two comparisons between two rows (full 2x2 option set)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Nauru and Tuvalu are two of the smallest island nations in the Pacific Ocean, each covering no more than a few dozen square kilometers of land. A student comparing them looked at World Bank figures, shown in the table, on the territory and population of four Pacific island nations in 2020. The figures show that in comparison with Tuvalu, Nauru had ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "a smaller land area and a smaller population.",
+        "a larger land area and a smaller population.",
+        "a larger land area and a larger population.",
+        "a smaller land area and a larger population."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Land Area and Population of Four Pacific Island Nations, 2020",
+        "columns": [
+          "Country",
+          "Land area (square kilometers)",
+          "Population"
+        ],
+        "rows": [
+          [
+            "Marshall Islands",
+            "180",
+            "42,706"
+          ],
+          [
+            "Nauru",
+            "20",
+            "11,643"
+          ],
+          [
+            "Palau",
+            "459",
+            "17,792"
+          ],
+          [
+            "Tuvalu",
+            "30",
+            "10,399"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table shows that Nauru’s land area was 20 square kilometers and Tuvalu’s was 30, so Nauru’s was smaller. Nauru’s population was 11,643 and Tuvalu’s was 10,399, so Nauru’s was larger. Choice D states both comparisons correctly.",
+      "distractors": {
+        "A": {
+          "recipe": "one comparison reversed (population)",
+          "why_wrong": "Nauru’s land area was smaller, but its population (11,643) was larger than Tuvalu’s (10,399), not smaller."
+        },
+        "B": {
+          "recipe": "both comparisons reversed",
+          "why_wrong": "Nauru’s land area (20 square kilometers) was smaller than Tuvalu’s (30), and its population was larger, not smaller."
+        },
+        "C": {
+          "recipe": "one comparison reversed (land area)",
+          "why_wrong": "Nauru’s population was larger, but its land area (20 square kilometers) was smaller than Tuvalu’s (30), not larger."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.27",
+        "1.4"
+      ],
+      "sources": [
+        {
+          "what": "World Bank World Development Indicators, Land area (sq. km), AG.LND.TOTL.K2, and Population, total, SP.POP.TOTL, 2020: Marshall Islands 180, 42,706; Nauru 20, 11,643; Palau 459, 17,792; Tuvalu 30, 10,399",
+          "url": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2"
+        }
+      ],
+      "notes": "Easy. Geography. Values from the World Bank API (fetched 2026-11-07). The four options form the full 2x2 set, as in 1.3. Writer blind-solved with the key hidden: D.",
+      "word_count": 61,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.easy.w7b5_23",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a single-trait claim (running for the enjoyment of it)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "“The Song of the Ungirt Runners” is a 1916 poem by Charles Hamilton Sorley. The poem describes a group of runners out in a rainstorm, and the speaker, one of the runners, suggests that they run purely for the pleasure of running: ______",
+      "stem": "Which quotation from “The Song of the Ungirt Runners” most effectively illustrates the claim?",
+      "options": [
+        "“The waters of the seas / Are troubled as by storm. / The tempest strips the trees / And does not leave them warm.”",
+        "“The winds arise and strike it / And scatter it like sand, / And we run because we like it / Through the broad bright land.”",
+        "“We know not whom we trust / Nor whitherward we fare, / But we run because we must / Through the great wide air.”",
+        "“Does the tearing tempest pause? / Do the tree-tops ask it why?”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that the runners run purely for the pleasure of running. In choice B the speaker says, “we run because we like it,” which states that enjoyment is the reason.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: describes the storm",
+          "why_wrong": "These lines describe the storm’s effect on the seas and trees, not why the runners run."
+        },
+        "C": {
+          "recipe": "keyword lure, opposite reason: running because they must",
+          "why_wrong": "The speaker says the runners run “because we must,” which presents running as something they are driven to do, not something they do for enjoyment."
+        },
+        "D": {
+          "recipe": "off-target: questions about the storm",
+          "why_wrong": "These questions are about the storm and the trees; they say nothing about the runners enjoying themselves."
+        }
+      },
+      "models": [
+        "1.36",
+        "1.11",
+        "1.39"
+      ],
+      "sources": [
+        {
+          "what": "Charles Hamilton Sorley, Marlborough and Other Poems (third edition, 1916), Project Gutenberg eBook #67791: poem XIII, The Song of the Ungirt Runners",
+          "url": "https://www.gutenberg.org/ebooks/67791"
+        },
+        {
+          "what": "Marlborough and Other Poems published posthumously in January 1916",
+          "url": "https://en.wikipedia.org/wiki/Charles_Sorley"
+        }
+      ],
+      "notes": "Easy. Literature (poem). Single-trait claim; C repeats the key’s frame (“we run because”) with the opposite reason, A and D are off-target lines about the storm. The lines “We do not run for prize” and “So we run without a cause” are left out so that no second option could be read as the reason for running. Quotations copied from the Gutenberg text. Writer blind-solved with the key hidden: B.",
+      "word_count": 42,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.easy.w7b5_24",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding supports one of two named causes (introduced predators over rainfall)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In central Australia’s Simpson Desert, populations of small native rodents fluctuate considerably from year to year. Rainfall and wildfire, both of which climate change is expected to alter, affect the vegetation on which the rodents depend, but the rodents are also hunted by red foxes and feral cats, predators that people introduced to Australia. Analyzing roughly two decades of data, ecologist Aaron Greenville and his colleagues concluded that these introduced predators, more than changes in climate, have the strongest effect on the rodents’ numbers.",
+      "stem": "Which finding, if true, would most directly support Greenville and his colleagues’ conclusion?",
+      "options": [
+        "Rodent numbers stayed low in places where foxes and cats were common, even in years when heavy rains produced plenty of plant food.",
+        "Rodent numbers rose sharply after years of heavy rain and fell after dry years, whether foxes and cats in an area were common or rare.",
+        "Foxes and cats in the Simpson Desert were found to eat lizards and birds as well as rodents.",
+        "The amount of plant cover in the Simpson Desert varied widely from one year to the next."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that introduced predators affect rodent numbers more than climate does. Choice A supports this: where foxes and cats were common, rodent numbers stayed low even when rain brought plenty of food, so the predators mattered more than the rainfall.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: the rival explanation (rainfall drives numbers)",
+          "why_wrong": "Numbers that follow the rain no matter how many predators are present would show that climate, not the predators, has the stronger effect."
+        },
+        "C": {
+          "recipe": "off-target: the predators’ other prey",
+          "why_wrong": "Knowing that foxes and cats also eat lizards and birds does not show how strongly they affect rodent numbers compared with climate."
+        },
+        "D": {
+          "recipe": "off-target: plant cover alone",
+          "why_wrong": "Changes in plant cover do not show whether the predators or the climate has the stronger effect on the rodents."
+        }
+      },
+      "models": [
+        "1.25"
+      ],
+      "sources": [
+        {
+          "what": "Greenville, Wardle, Dickman 2017, Royal Society Open Science 4:170384, Desert mammal populations are limited by introduced predators rather than future climate change: Simpson Desert, central Australia; 17-22 years of regional data; rainfall and wildfire as abiotic drivers of vegetation; introduced feral cat and red fox monitored; strongest negative effect on rodent prey is top-down suppression from introduced predators",
+          "url": "https://europepmc.org/article/PMC/PMC5717625"
+        }
+      ],
+      "notes": "Easy. Life science (ecology). Two named causes; the key holds rainfall high and shows predators still mattering; B is the rival’s prediction; C and D off-target. Writer blind-solved with the key hidden: A.",
+      "word_count": 84,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ]
+}

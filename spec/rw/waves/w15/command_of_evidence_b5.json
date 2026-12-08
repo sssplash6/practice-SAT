@@ -1,0 +1,1805 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w15b5",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one)"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w15b5_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim whose rival is an implied hidden variable (shared Iberian ancestry of the bullfighting breeds); key controls for ancestry; OPP fits ancestry, TRAP consistent with both, OFF behaviour rather than brain size",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Domesticated mammals typically have smaller brains, relative to body size, than their wild ancestors, a reduction often attributed to selection for tameness. Estimating brain volume from the skulls of 317 domestic cattle representing 71 breeds, Ana Balcarcel and colleagues determined that domestic cattle have brains roughly 25% smaller, relative to body size, than those of the extinct aurochs. The reduction was far from uniform, however: in bullfighting cattle, raised for an aggressive temperament, it was only about half as large as in dairy breeds, which have long undergone strong selection for docility. All the bullfighting cattle sampled belonged to breeds of shared Iberian ancestry. The team concluded that selection for or against docility has shaped how much brain size declined in each breed.",
+      "stem": "Which finding from Balcarcel and colleagues’ study, if true, would most directly support the team’s conclusion?",
+      "options": [
+        "Dairy breeds, beef breeds, and bullfighting cattle all had smaller brains relative to body size than the aurochs did, although the magnitude of the reduction differed considerably from one type of breed to another.",
+        "Iberian breeds raised for beef had brains about as large, relative to body size, as those of the bullfighting cattle, and larger than those of the beef and dairy breeds originating in other regions of Europe.",
+        "Among breeds sharing the bullfighting cattle’s Iberian ancestry, those raised for beef or milk showed a greater reduction in brain size, relative to body size, than the bullfighting cattle did.",
+        "Bullfighting cattle that had been handled frequently by people as calves behaved less aggressively toward people as adults than did bullfighting cattle that had rarely been handled as calves."
+      ],
+      "answer_letter": "C",
+      "explanation": "The bullfighting cattle differ from dairy cattle in two ways at once: they are bred for aggression rather than docility, and they all belong to “breeds of shared Iberian ancestry.” Their larger brains could therefore reflect ancestry instead of selection. Choice C removes that possibility: among breeds with the same Iberian ancestry, the ones raised for beef or milk still lost more brain size than the bullfighting cattle, so the difference follows selection for or against docility, as the team concluded.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: restates the uneven reduction, consistent with both ancestry and selection",
+          "why_wrong": "That every type of breed lost brain size, by different amounts, is what the passage already reports; it says nothing about why the amounts differ, so it cannot show that docility rather than ancestry is responsible."
+        },
+        "B": {
+          "recipe": "OPP: the pattern the ancestry explanation predicts",
+          "why_wrong": "If Iberian beef breeds, which are not bred for aggression, have brains as large as the bullfighting cattle, then the large brains go with Iberian ancestry rather than with selection against docility; this finding would weaken the conclusion."
+        },
+        "D": {
+          "recipe": "OFF: individual handling and behaviour, not brain size across breeds",
+          "why_wrong": "This concerns how handling during a calf’s life affects its later behaviour; it says nothing about brain size or about how selection over generations differs among breeds."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.41",
+        "3.45"
+      ],
+      "sources": [
+        {
+          "what": "Balcarcel, Veitschegger, Clauss, Sanchez-Villagra 2021, Proc. R. Soc. B 288: 20210813, Intensive human contact correlates with smaller brains: differential brain size reduction in cattle types (PMC full text): 317 domestic cattle from 71 breeds; endocranial volume estimated from skull measurements; domestic cattle 25.6% smaller relative to the aurochs; bullfighting cattle bred for aggressive temperament, dairy breeds intensively selected for docility; brain reduction in bullfighting cattle (15.3%) half that in dairy breeds; bullfighting cattle belong to the Iberian cluster, which has the highest relative brain size of all clusters; within genealogical groups bullfighting and park cattle appear to have larger brains than beef and dairy breeds; conclusion that the reduction correlates with the degree of selection for or against docility",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8188006/"
+        }
+      ],
+      "notes": "Life science (domestication). Band 7 moves: the rival is a hidden variable the passage only implies (all the bullfighting cattle share Iberian ancestry, and the source says the Iberian cluster has the highest relative brain size); the key supplies the within-ancestry comparison, a difference that holds ancestry constant (three steps: see the confound, see that the comparison must hold ancestry fixed, apply the direction). Distractors: OPP (B), TRAP consistent with both (A), OFF (D). The key is hypothetical but matches the paper's within-cluster result. Duplicate scan: Balcarcel, bullfighting, fighting bull, aurochs-brain 0 hits; brain-size items in the bank concern guppies, carnivoran neurons, dodo, honeybees, Neandertals, road-killed birds.",
+      "table": null,
+      "figure": null,
+      "word_count": 123,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "T1_single with a hidden variable the passage only implies (all bullfighting cattle share Iberian ancestry); the key must hold ancestry fixed and apply the direction (three steps); OPP B also names Iberian breeds, TRAP A consistent with both, one OFF; stem names the study; passage 123 words."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w15b5_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports an existence claim (dogs distinguish true from false beliefs); key gives the needed between-condition difference; OPP no difference, OFF a different behaviour, TRAP a condition without the communicator",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Psychologists commonly assess whether an individual understands that another person’s belief can be mistaken by means of a change-of-location task, in which an object is relocated while an observer is absent. Lucrezia Lonardo and colleagues adapted this procedure for 260 pet dogs. Each dog watched food being hidden in one of two opaque buckets and then transferred to the other. In one condition, a human “communicator” witnessed the transfer; in the other, she was outside the room and therefore believed the food remained in the first bucket. In both conditions, she then gestured toward the empty bucket. The researchers concluded that dogs are sensitive to whether a person’s belief is true or false.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Dogs followed the communicator’s gesture more often when she had been outside the room during the transfer than when she had witnessed it.",
+        "Dogs in the two conditions approached the bucket the communicator gestured toward about equally often, even though every dog had seen where the food was moved.",
+        "Dogs that had lived with their owners for many years were more likely than other dogs to approach the communicator once the test was over.",
+        "Dogs in both conditions usually went straight to the bucket holding the food on trials in which the communicator did not gesture toward either bucket."
+      ],
+      "answer_letter": "A",
+      "explanation": "If dogs are sensitive to whether the communicator’s belief is true or false, they should respond differently to her gesture in the two conditions. Choice A describes such a difference: dogs followed her gesture more often when she had been outside the room during the transfer, and so was mistaken, than when she had witnessed the transfer and was pointing to the empty bucket anyway.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: no difference between the true-belief and false-belief groups",
+          "why_wrong": "If the dogs responded the same way whether or not the communicator had witnessed the transfer, they showed no sign of distinguishing her true belief from her false one; this would weaken the conclusion."
+        },
+        "C": {
+          "recipe": "OFF: a different behaviour linked to a different variable",
+          "why_wrong": "How long a dog had lived with its owner and whether it approached the communicator afterward say nothing about whether it treated her pointing differently depending on what she believed."
+        },
+        "D": {
+          "recipe": "TRAP: a condition without the misleading pointing",
+          "why_wrong": "This shows only that dogs remembered where the food went; with no gesture, the communicator’s belief plays no part, so the finding cannot show that dogs track it."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.43",
+        "2.33"
+      ],
+      "sources": [
+        {
+          "what": "Lonardo, Voelter, Lamm, Huber 2021, Proc. R. Soc. B 288: 20210906, Dogs follow human misleading suggestions more often when the informant has a false belief (PMC full text): 260 dogs; change-of-location task with two opaque buckets; the communicator either witnessed the displacement (true belief) or was out of the room while the hider moved the food (false belief); she then suggested the empty bucket; dogs chose the suggested container significantly more often in the false-belief group; authors conclude pet dogs distinguish true-belief and false-belief scenarios",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8292766/"
+        }
+      ],
+      "notes": "Psychology and animal behavior. Medium: one step from claim to the needed between-group comparison. The key states the study's own direction (more following in the false-belief group). Duplicate scan: Lonardo 0 hits; false-belief items in the bank concern children (curse of knowledge, w14b2_08) and an official CID item; dog-cognition items concern other tasks.",
+      "table": null,
+      "figure": null,
+      "word_count": 113,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w15b5_03",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim tested by a natural experiment; key supplies the difference of differences (high-UV weeks lower employment only for people whose skin tans); OPP effect in every group, TRAP the cross-sectional correlation the design is meant to get past, OFF a different outcome",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Studies based on survey data have found that workers with darker skin tend to fare worse in the labor market, but such correlations cannot rule out other factors that happen to accompany skin tone. Tamar Kricheli Katz and colleagues therefore examined a change that occurs within a single individual. Exposure to the sun darkens the skin of people with medium to moderately dark complexions, whereas pale skin tends to burn rather than tan and very dark skin changes little. Matching weekly employment records from a national survey with the intensity of ultraviolet radiation where each respondent lived, the researchers concluded that a darkening of a person’s skin itself reduces that person’s likelihood of being employed.",
+      "stem": "Which finding from Kricheli Katz and colleagues’ study, if true, would most directly support the team’s conclusion?",
+      "options": [
+        "People in every skin-tone group were less likely to be employed in weeks that followed intense ultraviolet radiation than in weeks that followed weak ultraviolet radiation.",
+        "Across the entire survey, people with darker skin were less likely to be employed than people with lighter skin, regardless of the intensity of ultraviolet radiation.",
+        "Among people whose skin tans, those working outdoors showed more darkening of the skin after weeks of intense ultraviolet radiation than those working indoors did.",
+        "Weeks of intense ultraviolet radiation were followed by lower employment among people whose skin tans, but not among people whose skin burns or barely changes."
+      ],
+      "answer_letter": "D",
+      "explanation": "Sunny weeks could affect employment in many ways that have nothing to do with how a person looks. The passage notes, though, that sun darkens only some people’s skin: pale skin “tends to burn rather than tan” and very dark skin “changes little.” If employment falls after high-UV weeks only for people whose skin actually darkens, as choice D states, the drop follows the change in skin tone rather than the sunshine itself, which is what the team concluded.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: an effect in every group, as a rival explanation predicts",
+          "why_wrong": "If employment drops after weeks of intense radiation even for people whose skin does not darken, something about those weeks other than skin tone must be lowering employment, which undercuts the conclusion."
+        },
+        "B": {
+          "recipe": "TRAP: the cross-sectional correlation the design was meant to get past",
+          "why_wrong": "This is the kind of correlation between people that, as the passage says, “cannot rule out other factors that happen to accompany skin tone”; it does not show that a change in one person’s skin changes that person’s employment."
+        },
+        "C": {
+          "recipe": "OFF: a different outcome (how much skin darkens), not employment",
+          "why_wrong": "This concerns how much people tan depending on where they work; it says nothing about whether darker skin lowers the chance of being employed."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.39",
+        "3.25"
+      ],
+      "sources": [
+        {
+          "what": "Kricheli Katz, Regev, Lavie, Porat, Avraham 2020, PLOS ONE 15(7): e0235438, Those who tan and those who don’t: A natural experiment on colorism (PMC full text): survey studies associate darker skin with labor market disadvantage but cannot rule out correlated factors; natural experiment using changes in a person’s own skin tone from sun exposure; UV radiation darkens medium, moderate brown and dark brown skin but not white or pale white skin (burns rather than tans) or very dark skin (minimal change); weekly employment data from a national US survey (NLSY) matched with the average UV radiation in the respondent’s area in the previous three weeks; people whose skin darkens with sun (but not others) less likely to be employed when UV was greater",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7380621/"
+        }
+      ],
+      "notes": "Social science (labor economics). Band 7 moves: the claim needs a difference of differences (as in 3.42 and 3.39): the needed comparison group, people whose skin does not darken, is set up two sentences before the claim, and the key adds the premise that only the tan-prone group is affected; A is the rival's prediction (sunny weeks lower employment for everyone), B a TRAP (the between-person correlation the passage itself sets aside), C OFF. The key matches the paper's own result. Duplicate scan: Kricheli, tanning, suntan 0 hits; colorism only in a Wallace Thurman literary item; ultraviolet items concern other premises.",
+      "table": null,
+      "figure": null,
+      "word_count": 115,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "difference of differences: the comparison group (skin that burns or barely changes) is set up two sentences before the claim; A is the rival prediction (effect in every group), B the between-person TRAP the design sets aside, C OFF; three steps."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w15b5_04",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding discriminates grazing by geese from poor growing conditions as the cause of reed-belt decline; key holds the shore conditions constant and removes only the geese; TRAP fits both views, OPP fits the abiotic view, OFF a consequence of the decline rather than its cause",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Reed beds along lakeshores, essential habitat for marsh birds such as the great reed warbler, have been declining throughout Europe. Ecologists have usually attributed the decline to unfavorable growing conditions: water and sediment overloaded with nutrients, for instance, or lake levels kept artificially stable by water managers. Studying reed belts along a lake in the central Netherlands, Elisabeth Bakker and colleagues contend that the principal obstacle is instead grazing by the greylag goose, a native bird whose numbers have been increasing. The geese consume young reed stems in spring and early summer, often while swimming beside the stands of reed.",
+      "stem": "Which finding, if true, would most directly support Bakker and colleagues’ argument over the explanation it challenges?",
+      "options": [
+        "Reed stems along the lake’s shore were shorter and grew less densely than reed stems along the shores of lakes where reed beds have not declined in recent decades.",
+        "Along the same stretch of shoreline, reed in plots fenced to exclude geese grew several times denser and taller than reed in adjacent unfenced plots the geese could reach.",
+        "Reed in plots fenced to exclude geese grew no better than reed in unfenced plots wherever the water and sediment contained especially high concentrations of nutrients.",
+        "Marsh birds that nest in reeds were observed less frequently along lakeshores where reed beds had shrunk than along lakeshores where reed beds had remained extensive."
+      ],
+      "answer_letter": "B",
+      "explanation": "The two explanations make different predictions about reed that grows in the same place but is protected from geese. If unfavorable growing conditions were the main obstacle, fencing out the geese would make little difference, because the water, sediment and lake levels would be unchanged. Choice B reports the opposite: on the same shore, fenced reed grew several times denser and taller than reed the geese could reach, so excluding the geese alone was enough to let the reed thrive.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: a symptom both explanations predict",
+          "why_wrong": "Short, sparse reed at this lake is what both views expect, whether the cause is grazing or poor water and sediment, so the comparison cannot favor either one."
+        },
+        "C": {
+          "recipe": "OPP: the pattern the growing-conditions explanation predicts",
+          "why_wrong": "If excluding the geese does not help where nutrient concentrations are high, then the reed is limited by its growing conditions rather than by grazing, which supports the explanation Bakker and colleagues challenge."
+        },
+        "D": {
+          "recipe": "OFF: a consequence of reed-bed decline, not its cause",
+          "why_wrong": "Fewer marsh birds where reed has shrunk shows why the decline matters, but it says nothing about whether geese or growing conditions caused the reed to shrink."
+        }
+      },
+      "models": [
+        "3.8",
+        "3.14",
+        "2.9"
+      ],
+      "sources": [
+        {
+          "what": "Bakker, Veen, Ter Heerdt, Huig, Sarneel 2018, Frontiers in Plant Science 9: 1649, High Grazing Pressure of Geese Threatens Conservation and Restoration of Reed Belts (PMC full text): reed beds are habitat for marsh birds (great reed warbler, purple heron) and are declining across Europe; decline mainly attributed in the past to adverse abiotic conditions (eutrophic water and sediment, toxic dead plant material, lack of favorable water level dynamics); increasing numbers of the native greylag goose hypothesized to cause decline; study in the Loenderveen area, central Netherlands (Lake Waterleidingplas); geese graze reed stems above the water while swimming, in spring and early summer; after 5 years of protection with exclosures reed stems were over 4-fold denser and taller than in grazed plots; authors show the abiotic conditions were suitable, as reed grew well when protected",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240796/"
+        }
+      ],
+      "notes": "Life science (wetland ecology). Band 6 T1_compete: two views named in the passage; the reviewer's discrimination check: the abiotic view predicts fenced and unfenced reed on the same shore fare alike, the grazing view predicts fenced reed thrives; the key splits them, A (TRAP) fits both, C (OPP) fits the rival, D is off-target. The key matches the paper's exclosure result. The nets also kept out coots (paper); the passage does not raise coots, and no option turns on them. Duplicate scan: greylag, reed belt, Bakker (this study) 0 hits; other exclosure items in the bank concern deer, desert rodents and lagomorphs, Kenyan and Javan large herbivores, and Australian seed predators.",
+      "table": null,
+      "figure": null,
+      "word_count": 100,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "T1_compete with two named views; discrimination check holds (abiotic view predicts fenced and unfenced reed on one shore fare alike, grazing view predicts fenced reed thrives; A fits both, C fits the rival); the exclosure key is the expected test, so a strong band 6 as planned."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w15b5_05",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: two-part claim (similar men's rates with different women's rates, and similar women's rates with different men's rates) needing two filtered pairs; IRREL accurate extremes that suggest the rates move together, INACC a universal ratio, INACC a misread pair",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In many economies, women are considerably more likely than men to hold part-time employment, a disparity frequently attributed to the unequal division of child care and other unpaid household responsibilities. Yet the two rates need not rise and fall together internationally. Examining International Labour Organization estimates of the share of employed people who actually worked fewer than 35 hours weekly in 2019, a student argues that the rates for women and for men vary largely independently. Two countries, she maintains, can have nearly identical rates for one sex but sharply different rates for the other, and this holds in both directions.",
+      "stem": "Which choice best describes data from the table that support the student’s argument?",
+      "options": [
+        "Switzerland and Hungary have nearly equal shares of men working part time but very different shares of women, while the Republic of Korea and Hungary have nearly equal shares of women but different shares of men.",
+        "Of the five countries, the Netherlands has the highest shares of both women and men working part time, about 76% and 41%, while Bulgaria has the lowest shares of both women and men, about 13% and 9%.",
+        "In every country listed, the share of women working part time is at least twice the share of men, and the widest gap is in the Netherlands, where the shares are about 76% for women and 41% for men.",
+        "The Republic of Korea and Hungary have nearly equal shares of women working part time but different shares of men, while Hungary and Bulgaria have nearly equal shares of men but very different shares of women."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Share of Employed Women and Men Working Fewer Than 35 Hours a Week in Five Countries, 2019 (%)",
+        "columns": [
+          "Country",
+          "Women",
+          "Men"
+        ],
+        "rows": [
+          [
+            "Netherlands",
+            "76.0",
+            "41.2"
+          ],
+          [
+            "Switzerland",
+            "51.4",
+            "22.6"
+          ],
+          [
+            "Republic of Korea",
+            "30.0",
+            "14.4"
+          ],
+          [
+            "Hungary",
+            "29.9",
+            "22.9"
+          ],
+          [
+            "Bulgaria",
+            "13.3",
+            "9.4"
+          ]
+        ],
+        "note": null
+      },
+      "explanation": "The argument has two parts: countries with nearly the same rate for men can differ sharply for women, and countries with nearly the same rate for women can differ for men. Choice A gives a pair for each. Switzerland and Hungary have almost the same share of men working part time (22.6% and 22.9%) but very different shares of women (51.4% and 29.9%), and the Republic of Korea and Hungary have almost the same share of women (30.0% and 29.9%) but different shares of men (14.4% and 22.9%).",
+      "distractors": {
+        "B": {
+          "recipe": "IRREL: accurate extremes that, if anything, suggest the rates move together",
+          "why_wrong": "The values are correct, but a country that is highest on both measures and one that is lowest on both say nothing about countries alike on one rate and different on the other."
+        },
+        "C": {
+          "recipe": "INACC: a universal ratio the table breaks",
+          "why_wrong": "The gap is indeed widest in the Netherlands, but women’s share is not at least twice men’s everywhere: in Hungary it is 29.9% against 22.9%, and in the Netherlands itself 76.0% is less than twice 41.2%."
+        },
+        "D": {
+          "recipe": "INACC: a two-pair compound in the key’s frame with one false clause (Hungary and Bulgaria’s men’s rates)",
+          "why_wrong": "The first pair is accurate (30.0% and 29.9% of women; 14.4% and 22.9% of men), but Hungary and Bulgaria do not have nearly equal shares of men working part time: 22.9% against 9.4%. Because the second clause is false, the choice does not show the pattern in both directions."
+        }
+      },
+      "models": [
+        "3.26",
+        "3.16",
+        "2.42"
+      ],
+      "sources": [
+        {
+          "what": "World Bank, World Development Indicators, Part time employment, female (% of total female employment) SL.TLF.PART.FE.ZS and male SL.TLF.PART.MA.ZS, from ILOSTAT (definition: less than 35 actual weekly hours worked), 2019, fetched via the API 2026-11-16: Netherlands 75.973 and 41.167, Switzerland 51.423 and 22.557, Korea, Rep. 30.048 and 14.435, Hungary 29.863 and 22.920, Bulgaria 13.332 and 9.383",
+          "url": "https://api.worldbank.org/v2/country/NLD;CHE;KOR;HUN;BGR/indicator/SL.TLF.PART.FE.ZS;SL.TLF.PART.MA.ZS?source=2&date=2019&format=json"
+        }
+      ],
+      "notes": "Social science (labor economics). Band 7 moves (Q2_P8 multipart): a two-part claim needing two filtered pairs from the table (equal men's rates: Switzerland 22.6 and Hungary 22.9; equal women's rates: Korea 30.0 and Hungary 29.9); B accurate but irrelevant (the extremes suggest co-movement), C a compound with a false clause (ratios NL 1.85, CH 2.28, KR 2.08, HU 1.30, BG 1.42; gaps NL 34.8, CH 28.9, KR 15.6, HU 6.9, BG 3.9), D a misread pair. No wrong option supports either part on its own. The claim is framed as independence of the two rates, not as women above men everywhere (that frame is in w15b4_23). Duplicate scan: SL.TLF.PART, part-time employment 0 hits in data items.",
+      "figure": null,
+      "word_count": 101,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [
+          "hardened D (was a single misread pair killed by one cell, Switzerland 51.4%) into a two-pair compound in the key’s frame whose second clause is false (Hungary vs Bulgaria men 22.9 vs 9.4), so the key is no longer the only both-directions option"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "after the fix: two filtered pairs in both directions (four comparisons), and A and D are both two-pair compounds in the key’s frame, D failing only on Hungary vs Bulgaria men; B accurate IRREL, C compound with a false universal ratio."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w15b5_06",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a claim with an indirect verb (intimates that the bride will join a long succession rather than remake the household); OPP the bride doing things her own way, nearby emotion the speaker's own resistance to change, OFF the bride's character",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Krindlesyke is a 1922 verse drama by Wilfrid Wilson Gibson. Eliza Barrasford, the wife of an aged shepherd, is waiting for her son to bring home his new bride, Phoebe. Eliza intimates that Phoebe’s arrival, rather than transforming life at Krindlesyke, will simply extend a pattern far older than Eliza herself: ______",
+      "stem": "Which quotation from Krindlesyke most effectively illustrates the claim?",
+      "options": [
+        "“And now, another, wringing out my dishclout,\nAnd going about my jobs in her own fashion;\nTurning my household, likely, howthery-towthery,\nWhile I sit mum.”",
+        "“I’ve got set\nLike a vane, when the wind’s blown east so long, it’s clogged\nWith dust, and cannot whisk with the chopping breeze.\n’Twill need a wrench to shift my bent; for change\nComes sore and difficult at my time of life.”",
+        "“She’d the quietness\nThat’s a kind of pride, and yet, not haughty—held\nHer head like a young blood-mare, that’s mettlesome\nWithout a touch of vice.”",
+        "“Jim’s bride’s to take the work from my hands, and do\nThings over that I’ve done over for forty-year,\nSince I took them from your mother—things some woman’s\nBeen doing at Krindlesyke since the first bride\nCame home.”"
+      ],
+      "answer_letter": "D",
+      "explanation": "The claim is that Phoebe’s arrival will not transform life at Krindlesyke but continue a pattern that began long before Eliza. Choice D shows this: Phoebe is “to take the work” from Eliza’s hands and do “Things over that I’ve done over for forty-year, / Since I took them from your mother,” things “some woman’s / Been doing at Krindlesyke since the first bride / Came home.” The same tasks pass from bride to bride, and the line of brides reaches back far beyond Eliza’s own arrival.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the bride doing the work her own way, which points toward remaking the household",
+          "why_wrong": "Eliza does picture another woman taking over her jobs, but she imagines Phoebe “going about my jobs in her own fashion” and turning the household upside down, which is a change to life at Krindlesyke, not the continuation of an old pattern; nothing here reaches back before Eliza."
+        },
+        "B": {
+          "recipe": "Nearby emotion of the same speaker: her own resistance to change",
+          "why_wrong": "These lines describe Eliza herself, set in her ways, clogged “Like a vane” that cannot turn; they concern her own resistance to change, not a pattern older than she is that Phoebe will continue."
+        },
+        "C": {
+          "recipe": "OFF: the bride’s proud, spirited character",
+          "why_wrong": "Eliza admires Phoebe’s quiet pride and compares her to a spirited young mare; the lines describe Phoebe’s temperament, not whether her arrival will continue an old pattern at Krindlesyke."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.35",
+        "3.37"
+      ],
+      "sources": [
+        {
+          "what": "Wilfrid Wilson Gibson, Krindlesyke (London: Macmillan, 1922), Book I, Phoebe Barrasford, opening scene (Eliza and Ezra Barrasford awaiting Jim and his bride Phoebe); all four quotations are Eliza’s and are copied verbatim from Project Gutenberg eBook #18743 (double hyphens set as closed em dashes, straight apostrophes as curly)",
+          "url": "https://www.gutenberg.org/cache/epub/18743/pg18743.txt"
+        }
+      ],
+      "notes": "Literature (verse drama, 1922, public domain in the US). Band 7 moves (T2 recipe): verse drama, a claim carried by an indirect verb ('intimates that ... not so much ... as'), distractors that are the same speaker in nearby stances (B her own rigidity, C admiration of the bride) and one with the opposite stance (A the bride doing things her own way). 'Howthery-towthery' is left unglossed; the play uses it again for things in a mess (‘in a mullock, all turned howthery-towthery’), and A is wrong whatever its exact sense. Duplicate scan: Krindlesyke, Barrasford 0 hits; other Gibson poems in the bank are ‘The Old Man’ (Fires, Book III) and ‘Retreat’ (Friends), different works; no official item uses Gibson.",
+      "table": null,
+      "figure": null,
+      "word_count": 52,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "claim reworded (“rather than transforming life at Krindlesyke, will simply extend a pattern far older than Eliza herself”) so the key no longer echoes the claim’s “work” and “succession”; explanation and why_wrong updated",
+          "quotations re-checked verbatim against Gutenberg #18743; option A is wrong in any sense of “howthery-towthery” because “in her own fashion” already marks a change, so the word is left unglossed"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "after the fix: pre-1929 verse drama with dialect, claim carried by an indirect verb and paraphrased away from the key (no shared “work” or “succession”), distractors the same speaker in a nearby stance (B), the opposite stance (A, another woman taking over her jobs in her own way), and admiration of the bride (C)."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w15b5_07",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an architectural historian supports the rebuttal of a dismissive view (stylistic range as a deliberate position, not a lack of conviction); OPP sides with the critics, TRAP a reconciliation that leaves the claim untouched, OFF biography",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Over a long career, the Japanese architect Tōgo Murano (1891–1984) completed more than three hundred projects, ranging from department stores and hotels to the Memorial Cathedral for World Peace (1954) and the round library at Kansai University (1959). These buildings share no single recognizable style, and because he was so prolific, some critics dismissed Murano as merely a commercial architect. An architectural historian rejects that judgment, arguing that the absence of a signature style in Murano’s work reflected a deliberate position rather than a lack of artistic conviction.",
+      "stem": "Which quotation from the historian’s work would most directly support the historian’s argument?",
+      "options": [
+        "“The sheer number of Murano’s buildings tells its own story. An architect who turns out department stores, hotels, and banks at such a pace has little time to develop principles, and his range reveals above all a readiness to give each paying client whatever happened to be in fashion.”",
+        "“Murano published an essay titled ‘Staying above style!’ in 1919, and his later career lived up to its title. Never committing himself to one ideology, he let the requirements of each client, rather than a personal trademark, settle the form of every building he designed.”",
+        "“There is no real need to choose between calling Murano a commercial architect and calling him an artist. He accepted commissions for hotels and department stores, yet he lavished extraordinary care on details such as the mother-of-pearl ceiling of the Nissei Theatre in Tōkyō.”",
+        "“Murano came to architecture by an indirect route. He enrolled at Waseda University to study electrical engineering in 1913, moved to architecture two years later, and then spent eleven years in an established Ōsaka office before opening a firm of his own in 1929.”"
+      ],
+      "answer_letter": "B",
+      "explanation": "The historian argues that the lack of a signature style was “a deliberate position rather than a lack of artistic conviction.” Choice B supports that: as early as 1919 Murano had stated a stance against being bound by style (“Staying above style!”), and his career followed it, since he never committed himself to one ideology and let each client’s requirements, rather than a personal trademark, settle a building’s form. A variety that follows a stance announced in print is a choice, not a failure of conviction.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: sides with the critics the historian rejects",
+          "why_wrong": "This quotation treats Murano’s range as a sign that he had no principles and simply followed fashion for paying clients, which is the critics’ view, not the historian’s."
+        },
+        "C": {
+          "recipe": "TRAP: a reconciliation that does not address the claim",
+          "why_wrong": "Saying that Murano was both commercial and artistic, and praising one of his details, does not show that his lack of a single style was deliberate; it sidesteps the question the historian raises."
+        },
+        "D": {
+          "recipe": "OFF: biography unrelated to the claim",
+          "why_wrong": "Murano’s path through engineering and an established office explains how he trained, not why his buildings share no signature style."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.33",
+        "3.21"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Tōgo Murano (fetched 2026-11-16): born 15 May 1891, died 26 November 1984; over three hundred completed projects; work lacked a distinctive singular style; large public buildings, hotels and department stores; Memorial Cathedral for World Peace (1954), Yonago Public Hall (1958), Round Library at Kansai University (1959); mother-of-pearl encrusted ceiling of the Nihon Seimei Hibiya Building and Nissei Theatre in Tōkyō; Industrial Bank of Japan; did not commit himself to one particular ideology; criticised as simply a commercial architect because of the sheer volume of his work, though he always gave top priority to the requirements of his clients; publications Staying above style! (1919); entered Waseda electrical engineering in 1913, transferred to architecture in 1915, eleven years at Setsu Watanabe's Kansai (Ōsaka) office, own office from 1929",
+          "url": "https://en.wikipedia.org/wiki/Togo_Murano"
+        }
+      ],
+      "notes": "Arts and humanities (architecture). Band 7 moves (T3 recipe): quotations of 45 to 55 words that argue; the claim sits inside the historian's rebuttal of the critics; A sides with the rejected view (OPP), C reconciles without addressing the claim (TRAP), D is off-target. The historian and the quotations are invented and unattributed; every fact in them is on the cited page (checked clause by clause: 1919 essay title, no single ideology, clients' requirements, hotels, department stores and a bank, Nissei Theatre ceiling, Waseda 1913 and 1915, eleven years in the Ōsaka office, own firm 1929). The key's reading of the essay title as a stated position is the historian's interpretation, not a fact claimed about the essay's content. Duplicate scan: Tōgo Murano, sukiya, Staying above style 0 hits; 'Murano' hits are the Venetian glass island.",
+      "table": null,
+      "figure": null,
+      "word_count": 88,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "passage: “career spanning more than sixty years” (not on the page) changed to “Over a long career”; the critics’ reason kept to the page (the volume of his work), with the lack of a single style stated separately",
+          "key B: dropped “so that his variety was a matter of principle”, which restated the claim; the key now needs the step from a 1919 stance to a deliberate position",
+          "source URL corrected to /wiki/Togo_Murano (the Tōgo_Murano URL returns 404)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "after the fix: 45 to 50 word arguing quotations, claim inside the historian’s rebuttal; the key no longer restates “a matter of principle”, so the student must link a 1919 stance and a lifelong practice to “deliberate position”; OPP, reconciliation TRAP and OFF as the recipe."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.hard.w15b5_08",
+      "template": "Q2_P5_control",
+      "subtype": "Data description: treatment vs control with two measures, only one of which (pellets per kilogram of shrimp) bears on an efficiency claim; IRREL the rival's measure (more pellets eaten), IRREL survival, INACC a false comparison of pellet use",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Shrimp raised in intensive aquaculture are fed largely on manufactured pellets, which farmers must purchase. In outdoor ponds in Thailand, Isao Tsutsui and colleagues raised giant tiger prawns (Penaeus monodon) for 15 weeks on either pellets alone or pellets supplemented with a filamentous green alga and a tiny snail, both collected from a brackish pond, which the shrimp had consumed entirely by about the eighth week. Because the supplemented shrimp subsequently ate more pellets overall, their larger harvest might seem attributable simply to that additional consumption. The researchers concluded, however, that the alga and snails also made the shrimp more efficient at converting pellets into growth.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Shrimp given the alga and snails in addition to pellets ate about 72 kilograms of pellets per pond, roughly 11 kilograms more than the shrimp given only pellets ate.",
+        "Ponds in which shrimp received the alga and snails yielded 43.9 kilograms of shrimp, more than the ponds given pellets alone, even though those shrimp ate fewer pellets.",
+        "Shrimp given the alga and snails needed about 1.64 kilograms of pellets per kilogram of shrimp harvested, against about 1.85 kilograms for the shrimp given only pellets.",
+        "About 90% of the shrimp given the alga and snails survived until the harvest, compared with only about 76% of the shrimp that were given pellets alone."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Giant Tiger Prawns Raised on Two Diets for 15 Weeks (mean per pond)",
+        "columns": [
+          "Measure",
+          "Pellets only",
+          "Pellets plus alga and snails"
+        ],
+        "rows": [
+          [
+            "Pellets eaten (kg)",
+            "61.0",
+            "72.0"
+          ],
+          [
+            "Shrimp harvested (kg)",
+            "33.0",
+            "43.9"
+          ],
+          [
+            "Survival until harvest (%)",
+            "76.2",
+            "89.6"
+          ],
+          [
+            "Pellets eaten per kilogram of shrimp harvested (kg)",
+            "1.85",
+            "1.64"
+          ]
+        ],
+        "note": null
+      },
+      "explanation": "The conclusion concerns efficiency: how much pellet it takes to produce a given amount of shrimp, not how much pellet was eaten. The last row of the table measures exactly that, and choice C reports it: shrimp given the alga and snails needed about 1.64 kilograms of pellets per kilogram of shrimp, against about 1.85 kilograms for shrimp given pellets alone. Less pellet per kilogram of shrimp means the pellets were converted into growth more efficiently, so the larger harvest was not due only to additional consumption.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate, but the measure that fits the skeptic’s explanation",
+          "why_wrong": "The table does show 72.0 kilograms against 61.0, but eating more pellets is exactly the “additional consumption” the passage says might explain the larger harvest; it says nothing about efficiency."
+        },
+        "B": {
+          "recipe": "INACC: the pellet comparison reversed",
+          "why_wrong": "The harvest figure of 43.9 kilograms is correct, but the shrimp given the alga and snails ate more pellets (72.0 kilograms), not fewer, than the shrimp given pellets alone (61.0 kilograms)."
+        },
+        "D": {
+          "recipe": "IRREL: accurate, but a different measure (survival)",
+          "why_wrong": "Survival was higher (89.6% against 76.2%), but more surviving shrimp could explain a larger harvest without any change in how efficiently each shrimp used its pellets."
+        }
+      },
+      "models": [
+        "2.3",
+        "3.43",
+        "3.5"
+      ],
+      "sources": [
+        {
+          "what": "Tsutsui, Aue-umneoy and colleagues 2020, PLOS ONE, Use of a filamentous green alga (Chaetomorpha sp.) and microsnail (Stenothyra sp.) as feed at an early stage of intensive aquaculture (PMC full text, Table 1): giant tiger prawn in outdoor concrete ponds at KMITL, Bangkok, Thailand, 15 weeks, control fed only artificial feed vs artificial feed plus benthos (n = 3 ponds each); artificial feed intake 61.0 vs 72.0 kg; total shrimp production 33.0 vs 43.9 kg; survival 76.2 vs 89.6%; artificial feed conversion ratio 1.85 vs 1.64; Stenothyra eaten within the first 4 weeks and Chaetomorpha gone during weeks 4-8; authors report higher productivity, feed efficiency and profitability in the benthos group",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7774951/"
+        }
+      ],
+      "notes": "Life science and agriculture (aquaculture). Band 6 design wrinkle (from the band-7 Q2_P5 recipe): two outcome measures, and the one an inattentive reader picks (pellets eaten, A) is the rival's measure; the key is the efficiency row. Predicate check (Python): 61.0/33.0 = 1.85 and 72.0/43.9 = 1.64, consistent with the paper's FCR; 72.0 - 61.0 = 11.0 (A accurate); B false (72.0 > 61.0); D accurate (89.6 vs 76.2). The passage's 'skeptic' reading is unattributed. Duplicate scan: Tsutsui, tiger prawn, Penaeus monodon, Chaetomorpha, Stenothyra 0 hits; shrimp items in the bank concern other species and questions.",
+      "figure": null,
+      "word_count": 106,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "“collected from nearby waters” changed to “collected from a brackish pond” (paper: an abandoned brackish pond in Samut Sakhon Province)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Q2_P5 with two outcome measures, the rival’s measure (pellets eaten) offered as an accurate IRREL; one proxy step (efficiency is pellets per kilogram); strong band 6 as planned."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w15b5_09",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: treated vs control with a passage criterion (only laboratory-confirmed trees count as infected, since symptoms mimic nutrient deficiency); INACC symptom figures recast as confirmed infections, INACC the unsprayed value from the wrong survey, TRAP an accurate but mismatched comparison",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Huanglongbing, a destructive bacterial disease of citrus, is transmitted by a tiny insect called the Asian citrus psyllid. Its early symptoms, such as yellowing shoots and mottled leaves, can resemble the effects of iron or zinc deficiency, so Sui S. Leong and colleagues counted a tree as infected only if laboratory testing detected the bacterium. In a young orchard of honey tangerine trees in Sarawak, Malaysia, the team sprayed some plots with horticultural mineral oil, which deters the insects, left other plots unsprayed, and recorded both symptomatic trees and trees with confirmed infections. Spraying substantially slowed the spread of the disease: by the final survey, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "about 11% of the sprayed trees had confirmed infections, roughly a quarter of the share of unsprayed trees whose infections had been confirmed, about 42%.",
+        "about 40% of the sprayed trees had confirmed infections, roughly half the share of unsprayed trees whose infections had been confirmed, about 80%.",
+        "about 11% of the sprayed trees had confirmed infections, well under half the share of unsprayed trees whose infections had been confirmed, about 28%.",
+        "the share of sprayed trees with confirmed infections, about 11%, had risen above the share of unsprayed trees that showed symptoms at the first survey, about 10%."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Percentage of Honey Tangerine Trees with Signs of Huanglongbing in Unsprayed and Sprayed Plots",
+        "columns": [
+          "Survey date",
+          "Unsprayed: showing symptoms",
+          "Sprayed: showing symptoms",
+          "Unsprayed: infection confirmed",
+          "Sprayed: infection confirmed"
+        ],
+        "rows": [
+          [
+            "April 2012",
+            "10.0",
+            "6.0",
+            "2.4",
+            "0.3"
+          ],
+          [
+            "August 2012",
+            "38.7",
+            "15.0",
+            "7.9",
+            "0.5"
+          ],
+          [
+            "April 2013",
+            "56.2",
+            "18.6",
+            "19.2",
+            "1.4"
+          ],
+          [
+            "March 2014",
+            "62.3",
+            "25.2",
+            "28.2",
+            "5.3"
+          ],
+          [
+            "October 2014",
+            "80.2",
+            "40.3",
+            "42.2",
+            "11.4"
+          ]
+        ],
+        "note": null
+      },
+      "explanation": "Because symptoms can come from iron or zinc deficiency, the passage says a tree counts as infected only once a test confirms the bacterium, so the comparison must use the two “infection confirmed” columns at the final survey, October 2014. There, 11.4% of sprayed trees were confirmed as infected against 42.2% of unsprayed trees, about a quarter as many, which shows that spraying slowed the disease. Choice A states this.",
+      "distractors": {
+        "B": {
+          "recipe": "INACC: the symptom columns misreported as confirmed infections",
+          "why_wrong": "About 40% and about 80% are the shares of sprayed and unsprayed trees showing symptoms in October 2014, not the shares with confirmed infections (11.4% and 42.2%); by the passage’s own rule, symptoms alone do not show infection."
+        },
+        "C": {
+          "recipe": "INACC: the unsprayed value taken from the wrong survey",
+          "why_wrong": "About 28% of unsprayed trees had confirmed infections in March 2014; at the final survey, in October 2014, the share was 42.2%."
+        },
+        "D": {
+          "recipe": "TRAP: accurate figures from mismatched cells (different measure, different survey)",
+          "why_wrong": "Both figures are in the table, but comparing confirmed infections in sprayed plots at the end with symptoms in unsprayed plots at the start says nothing about whether spraying slowed the disease; if anything, it stresses that infections in sprayed plots grew."
+        }
+      },
+      "models": [
+        "3.38",
+        "2.14",
+        "3.46"
+      ],
+      "sources": [
+        {
+          "what": "Leong, Leong, Beattie 2021, Insects 12(9): 772, Effect of Horticultural Mineral Oil on Huanglongbing Transmission by Diaphorina citri Population in a Commercial Citrus Orchard in Sarawak, Malaysia (PMC full text, Table 2): 1 ha orchard of 200 PCR-certified disease-free honey tangerine trees, southwestern Sarawak; control (unsprayed) vs nC24 HMO treatment; percentage of symptomatic (SP) and diseased (DP, CLas detected by PCR) trees on 7 Apr 2012, 6 Aug 2012, 10 Apr 2013, 20 Mar 2014, 8 Oct 2014: SP control 10.00, 38.70, 56.20, 62.30, 80.15; SP HMO 6.00, 15.00, 18.60, 25.20, 40.28; DP control 2.41, 7.89, 19.19, 28.20, 42.20; DP HMO 0.25, 0.51, 1.39, 5.26, 11.43; early symptoms (yellow shoots, leaf mottling) and chlorotic patterns that look like iron and zinc deficiencies; D. citri transmits HLB; HMO effective against D. citri",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8472112/"
+        }
+      ],
+      "notes": "Life science (plant pathology). Band 7 moves (Q1_P67-style passage criterion on a P5 item): the passage states the rule for reading the display (only laboratory-confirmed trees count as infected) in an earlier sentence, and the key needs three operations: pick the confirmed columns, pick the final survey, compare (11.4/42.2 = 0.27, about a quarter). B misreports the symptom columns (the proxy applied the wrong way); C takes 28.2 from March 2014 (11.4/28.2 = 0.40, so 'well under half' is true and only the survey is wrong); D is accurate (11.4 > 10.0) but compares mismatched cells. Values rounded to one decimal from the paper's Table 2. Duplicate scan: huanglongbing, Diaphorina, mineral oil, Sarawak 0 hits; 'citrus greening' appears only in a Florida orange-production trend item (w9b2_11), a different premise.",
+      "figure": null,
+      "word_count": 106,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Q1_P5 with a passage criterion stated early (only lab-confirmed trees count), three operations (columns, final survey, ratio); B the proxy misapplied, C the wrong survey with a true quantifier, D accurate mismatched cells; compound options about 23 words."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w15b5_10",
+      "template": "Q2_P8_quantifier",
+      "subtype": "Data description: quantified two-part claim (the ratio rose in every region shown; one region's 2020 ratio still below the world's 2000 ratio) needing every row plus a cross-cell comparison of a region in one year with the world in another; INACC a false exception, IRREL accurate rank in both years, INACC a doubling the data do not show",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Education statisticians gauge access to secondary schooling with the gross enrollment ratio: total secondary enrollment, regardless of the students’ ages, divided by the population of official secondary-school age and multiplied by 100. Because overage and underage students are included, the ratio can exceed 100. Drawing on UNESCO estimates published by the World Bank, a student compared regional ratios for 2000 and 2020. The student concludes that secondary schooling expanded in every region shown, though so unevenly that one region’s ratio in 2020 had still not reached the level the world as a whole had attained in 2000.",
+      "stem": "Which choice best describes data from the table that support the student’s conclusion?",
+      "options": [
+        "The ratio rose between 2000 and 2020 in every region except Sub-Saharan Africa, and in 2020 it was highest in Latin America and the Caribbean, at about 97.",
+        "In both 2000 and 2020, Latin America and the Caribbean had the highest ratio of the regions shown, and Sub-Saharan Africa had the lowest ratio of the regions shown.",
+        "Sub-Saharan Africa’s ratio more than doubled between 2000 and 2020, from about 25 to about 45, a larger proportional increase than in any other region shown.",
+        "Every region’s ratio was higher in 2020 than in 2000, and Sub-Saharan Africa’s ratio in 2020, about 45, was still below the world’s ratio in 2000, about 59."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Gross Secondary Enrollment Ratio in Four Regions and the World",
+        "columns": [
+          "Region",
+          "2000",
+          "2020"
+        ],
+        "rows": [
+          [
+            "East Asia and Pacific",
+            "62.1",
+            "89.9"
+          ],
+          [
+            "Latin America and Caribbean",
+            "79.4",
+            "97.1"
+          ],
+          [
+            "South Asia",
+            "47.5",
+            "77.0"
+          ],
+          [
+            "Sub-Saharan Africa",
+            "25.4",
+            "44.7"
+          ],
+          [
+            "World",
+            "59.5",
+            "76.5"
+          ]
+        ],
+        "note": null
+      },
+      "explanation": "The conclusion has two parts: the ratio rose in every region shown, and one region’s 2020 ratio was still below the world’s 2000 ratio. Choice D addresses both. Every region’s 2020 value is higher than its 2000 value (89.9 against 62.1, 97.1 against 79.4, 77.0 against 47.5, 44.7 against 25.4), and Sub-Saharan Africa’s 2020 ratio, 44.7, is below the world’s 2000 ratio, 59.5.",
+      "distractors": {
+        "A": {
+          "recipe": "INACC: an exception the table does not show",
+          "why_wrong": "Latin America and the Caribbean did have the highest 2020 ratio (97.1), but Sub-Saharan Africa’s ratio rose too, from 25.4 to 44.7, so it is not an exception."
+        },
+        "B": {
+          "recipe": "IRREL: an accurate ranking that bears on neither part",
+          "why_wrong": "The ranking is correct in both years, but it shows neither that every region’s ratio rose nor that Sub-Saharan Africa’s 2020 ratio was below the world’s 2000 ratio."
+        },
+        "C": {
+          "recipe": "INACC: a doubling the data do not show",
+          "why_wrong": "Sub-Saharan Africa’s ratio rose from 25.4 to 44.7, a large increase but less than double (double would be 50.8)."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.23",
+        "3.20"
+      ],
+      "sources": [
+        {
+          "what": "World Bank, World Development Indicators, School enrollment, secondary (% gross), SE.SEC.ENRR, from UNESCO Institute for Statistics (gross enrollment ratio: total enrollment regardless of age over the population of the official age group), fetched via the API 2026-11-16: East Asia & Pacific 62.14 (2000) and 89.90 (2020); Latin America & Caribbean 79.38 and 97.12; South Asia 47.51 and 77.01; Sub-Saharan Africa 25.44 and 44.70; World 59.47 and 76.51",
+          "url": "https://api.worldbank.org/v2/country/EAS;LCN;SAS;SSF;WLD/indicator/SE.SEC.ENRR?source=2&date=2000:2020&format=json&per_page=500"
+        }
+      ],
+      "notes": "Social science (education). Band 7 moves (Q2_P8 quantifier with a cross-cell trap): 'every region' needs all four rows checked, and the second part compares one region in 2020 with the world in 2000 (a cross-year, cross-row comparison); A names a false exception, B is accurate but irrelevant, C is a compound with a false doubling (25.4 x 2 = 50.8 > 44.7). Predicate check (Python): all four 2020 > 2000; 44.7 < 59.5; ratios 2020/2000 SSA 1.76, SAS 1.62, EAS 1.45, LAC 1.22. No wrong option supports either part on its own. Duplicate scan: SE.SEC.ENRR, gross enrollment ratio 0 hits; tertiary enrollment and pupil-teacher items in the bank use other indicators and premises.",
+      "figure": null,
+      "word_count": 97,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "quantifier plus a cross-row, cross-year comparison (a region in 2020 against the world in 2000); A a false exception, B accurate IRREL, C a compound whose doubling is false while its ranking clause is true."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.hard.w15b5_11",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description: two opposite trends in one language (native use falling, second-language use rising) support an offset claim; IRREL levels of another language, INACC a steady rise the data break, IRREL an accurate trend in the wrong language",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Luxembourgish, the national language of Luxembourg, shares official status there with French and German, and nearly one resident in two was born outside the country. The European Union’s Eurobarometer surveys ask residents which languages they speak natively and which they speak as a second language. Reviewing the surveys of 2005, 2012, and 2023, a student acknowledges that Luxembourgish has become far less common as a native language among the country’s residents. Nevertheless, the student maintains, this decline has been partly counterbalanced, because an increasing share of residents have acquired Luxembourgish as an additional language.",
+      "stem": "Which choice best describes data from the table that support the student’s argument?",
+      "options": [
+        "In each survey year, a larger share of residents spoke French as a second language than spoke Luxembourgish as a native language, and that gap grew considerably wider in the later surveys.",
+        "Between 2005 and 2023, the share speaking Luxembourgish natively fell from 77% to 38%, while the share speaking it as a second language rose in each survey, from 13% to 28%.",
+        "The share of residents speaking English as a second language increased in each survey, from 60% in 2005 to 68% in 2023, until it exceeded the share speaking French as a second language.",
+        "In 2023, 38% of residents spoke Luxembourgish as a native language and 28% spoke it as a second language, a much smaller gap than the one between the shares speaking French natively and as a second language."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Residents of Luxembourg Who Speak Selected Languages, by Survey Year (%)",
+        "columns": [
+          "Language",
+          "2005",
+          "2012",
+          "2023"
+        ],
+        "rows": [
+          [
+            "Luxembourgish, as native language",
+            "77",
+            "52",
+            "38"
+          ],
+          [
+            "Luxembourgish, as second language",
+            "13",
+            "18",
+            "28"
+          ],
+          [
+            "French, as native language",
+            "6",
+            "16",
+            "17"
+          ],
+          [
+            "French, as second language",
+            "90",
+            "80",
+            "77"
+          ],
+          [
+            "English, as second language",
+            "60",
+            "56",
+            "68"
+          ]
+        ],
+        "note": null
+      },
+      "explanation": "The argument pairs a decline with an offsetting rise in the same language. Choice B shows both: the share of residents speaking Luxembourgish natively fell from 77% (2005) to 38% (2023), while the share speaking it as a second language rose in every survey, from 13% to 18% to 28%.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: levels of a different language compared with Luxembourgish",
+          "why_wrong": "The comparison is accurate (90 against 77, 80 against 52, 77 against 38), but it concerns French; it says nothing about whether more residents learned Luxembourgish as a second language."
+        },
+        "C": {
+          "recipe": "INACC: a steady rise the table breaks, in the wrong language",
+          "why_wrong": "English as a second language fell from 60% to 56% between 2005 and 2012 before rising to 68%, and 68% is still below French as a second language (77%) in 2023; in any case English is not the language the argument concerns."
+        },
+        "D": {
+          "recipe": "IRREL: accurate levels in a single year instead of changes over time",
+          "why_wrong": "The 2023 figures are accurate (a gap of 10 points for Luxembourgish against 60 for French), but a single year’s levels show neither that native use of Luxembourgish declined nor that more residents acquired it as a second language over time."
+        }
+      },
+      "models": [
+        "3.40",
+        "3.13",
+        "2.22"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Languages of Luxembourg (fetched 2026-11-16): three official (administrative) languages, French, German and the national language Luxembourgish (law of 1984); foreign-born people and guest workers almost half (47%) of the population; Eurobarometer percentages of inhabitants able to speak each language natively or as a second language: 2005 Luxembourgish native 77, second 13; French native 6, second 90; English native 1, second 60. 2012 Luxembourgish native 52, second 18; French native 16, second 80; English second 56. 2023 Luxembourgish native 38, second 28; French native 17, second 77; English second 68 (from Special Eurobarometer 243, 386 and the 2023 Europeans and their languages report)",
+          "url": "https://en.wikipedia.org/wiki/Languages_of_Luxembourg"
+        }
+      ],
+      "notes": "Social science (linguistics, sociolinguistics). Band 6 trend item: the trend matters only through the passage's offset argument, so the key must pair the falling native series with the rising second-language series of the same language; A gives levels of another language, C a false steady rise (60, 56, 68), D an accurate but irrelevant trend. The figures are Eurobarometer survey percentages as reported on the cited page. Duplicate scan: Eurobarometer, Luxembourgish 0 hits; Luxembourg appears only in unrelated items (castle of 963, Ferraris map, art and taxation, airline freight).",
+      "figure": null,
+      "word_count": 94,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "D rewritten: it cited German native speakers, which the table does not show; now an accurate single-year levels option (levels instead of changes, the Q2_P4 recipe)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Q2_P4 where the trend matters only through the offset argument; after the fix D is levels instead of changes and A an accurate comparison in another language; the key is transparent once the right rows are found, so band 6 as planned."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w15b5_12",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part claim (attractive, yet with no taste for affectation); HALF attractiveness only, HALF sensible conformity only, LURE the apron's practicality",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The Price of Love is a 1914 novel by Arnold Bennett. As the novel opens, Rachel Fleckring, the young companion of an elderly woman, is lighting the gas in her employer’s sitting room, a large blue apron over her best dress. Bennett presents Rachel as attractive but entirely free of affectation: ______",
+      "stem": "Which quotation from The Price of Love most effectively illustrates the claim?",
+      "options": [
+        "“Its virtues were that it fully protected the most fragile frock against all the perils of the kitchen; and that it could be slipped on or off in one second, without any manipulation of tapes, pins, or buttons and buttonholes.”",
+        "“But on Rachel it simply had a piquant and perverse air, because she was young, with the incomparable, the unique charm of comely adolescence; it simply excited the imagination to conceive the exquisite treasures of contour and tint and texture which it veiled.”",
+        "“Do not infer that Rachel was a coquette. Although comely, she was homely—a ‘downright’ girl, scorning and hating all manner of pretentiousness.”",
+        "“Rachel used the pinafore-apron only with her best dress, and her reason for doing so was the sound, sensible reason that it was the usual and proper thing to do.”"
+      ],
+      "answer_letter": "C",
+      "explanation": "The claim has two parts: Rachel is attractive, and she has no affectation. Choice C gives both. She is “comely,” yet she is also “a ‘downright’ girl, scorning and hating all manner of pretentiousness.” The narrator even warns readers not to take her for “a coquette.”",
+      "distractors": {
+        "A": {
+          "recipe": "LURE: the apron itself, not Rachel",
+          "why_wrong": "These lines praise the apron’s practical design; they say nothing about Rachel’s looks or her lack of affectation."
+        },
+        "B": {
+          "recipe": "HALF: attractiveness only",
+          "why_wrong": "The narrator dwells on Rachel’s youthful charm, but the passage says nothing here about her having no affectation; if anything it stresses the effect she has on the imagination."
+        },
+        "D": {
+          "recipe": "HALF: sensible conformity only",
+          "why_wrong": "Wearing the apron because it is “the usual and proper thing to do” suggests that Rachel is sensible and unpretentious, but the lines say nothing about her being attractive."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.11",
+        "2.20"
+      ],
+      "sources": [
+        {
+          "what": "Arnold Bennett, The Price of Love (1914), Chapter I, Money in the House, section I (Rachel Fleckring, Mrs. Maldon’s new lady companion, lights the gas wearing a blue pinafore-apron over her best dress); quotations copied verbatim from Project Gutenberg eBook #12912 (double hyphen set as a closed em dash, inner double quotation marks as single, straight apostrophes as curly; A ends at a clause boundary)",
+          "url": "https://www.gutenberg.org/cache/epub/12912/pg12912.txt"
+        }
+      ],
+      "notes": "Literature (English novel, 1914). Medium: a two-part claim, so half-match distractors dominate (B looks only, D conformity only), plus a keyword lure on the apron (A). 'Homely' here is the British sense (plain in manner); the key also states 'scorning and hating all manner of pretentiousness', so the American sense cannot mislead. Duplicate scan: The Price of Love, Fleckring 0 hits; other Bennett novels in the bank (The Card, Anna of the Five Towns, Clayhanger, Riceyman Steps, Helen with the High Hand, Hilda Lessways, The Old Wives' Tale) are different works; no official item uses Bennett's fiction.",
+      "table": null,
+      "figure": null,
+      "word_count": 52,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w15b5_13",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a conclusion that a signal keeps its information despite acoustic degradation; key holds identification accuracy steady across distance; OPP accuracy falls with distance, OFF sound level, TRAP degradation alone",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Some mathematical models of language evolution propose that words and grammar emerged because the vocal signals of early human ancestors lost information as they traveled, becoming garbled at a distance. To examine this idea, Adriano Lameira and colleagues studied orangutans, the only great apes besides humans known to combine consonant-like and vowel-like calls. The team played recordings of wild orangutans’ calls in dense forest and re-recorded them at increasing distances. The calls became acoustically degraded with distance, yet the researchers concluded that they still preserved the information they carry about the caller’s identity and situation.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Statistical analyses assigned calls to the correct individual orangutan far less often when the calls had been re-recorded at the greatest distances than when they had been recorded close by.",
+        "Statistical analyses assigned calls to the correct individual orangutan and to the correct context about as often for calls re-recorded at the greatest distances as for calls recorded close by.",
+        "The loudest calls in the recordings came from adult male orangutans, whose calls were also the ones most likely to be answered by other orangutans in the forest.",
+        "Consonant-like calls lost more of their high-frequency sound over distance than vowel-like calls did, so that the two kinds of call sounded less alike when heard from far away."
+      ],
+      "answer_letter": "B",
+      "explanation": "The conclusion is that the calls kept their information about who was calling and in what situation even though their sound was degraded. Choice B gives that result: calls re-recorded at the greatest distances could be matched to the right individual and context about as often as calls recorded nearby, so the degradation did not remove the information.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: identification gets worse with distance",
+          "why_wrong": "If distant calls were matched to the right individual far less often, the calls would be losing information as they traveled, which is what the mathematical models predict, not what the researchers concluded."
+        },
+        "C": {
+          "recipe": "OFF: loudness and responses, not information over distance",
+          "why_wrong": "Which orangutans call loudest and get answered says nothing about whether a call keeps its information about caller and situation as it travels."
+        },
+        "D": {
+          "recipe": "TRAP: degradation of the sound, not loss of information",
+          "why_wrong": "This describes how the sound itself changed with distance, which the passage already grants; it does not show whether the information about caller and situation survived."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.1",
+        "2.21"
+      ],
+      "sources": [
+        {
+          "what": "Lameira, Alexandre, Gamba, Nowak, Vicente, Wich 2021, Biology Letters 17: 20210302, Orangutan information broadcast via consonant-like and vowel-like calls breaches mathematical models of linguistic evolution (PMC full text): game theorists and mathematicians predicted that first words and grammar emerged in response to transmission errors and information loss; orangutans are the only great apes besides humans known to produce consonant-like and vowel-like calls combined into syllable-like combinations; calls of wild Sumatran and Bornean orangutans played back and re-recorded at increasing distances across a structurally complex habitat; calls degraded acoustically, but no information loss was detected for individual ID, context and population ID, assessed by discriminant function analyses (percentage of correctly assigned cases over distance)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478518/"
+        }
+      ],
+      "notes": "Life science and linguistics (language evolution). Medium: the key needs the comparison across distance (identification steady), and D is a TRAP that restates the acoustic degradation the passage grants. The key matches the paper's method (classification by discriminant function analysis) and result. Duplicate scan: Lameira 0 hits; orangutan items in the bank concern leaf-modified kiss-squeaks (w2b6_02), self-medication, the Tapanuli species, population losses, conformity, and mothers' scratches, none about information over distance.",
+      "table": null,
+      "figure": null,
+      "word_count": 95,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w15b5_14",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two comparisons for one pair (longer but smaller discharge); IRREL an accurate pair that runs the other way, INACC options with a reversed comparison",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The Mohs scale ranks minerals from 1 to 10 by their resistance to scratching: a harder mineral can scratch a softer one, but not the reverse. Hardness, however, is not on its own a reliable indicator of a mineral’s density, its mass per unit of volume, since density depends on the mineral’s chemical composition and on the arrangement of its atoms. A geologist comparing several minerals that serve as reference points on the scale emphasizes that a softer mineral can be denser than a harder one. For example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "corundum is harder than topaz, and its density, about 4.0 grams per cubic centimeter, is also greater than topaz’s.",
+        "quartz is harder than topaz, but its density, about 2.65 grams per cubic centimeter, is lower than topaz’s.",
+        "fluorite is softer than topaz, but its density, about 3.2 grams per cubic centimeter, is greater than topaz’s.",
+        "fluorite ranks three places below quartz on the scale, yet its density is about 20 percent greater than that of quartz."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Mohs Hardness and Typical Density of Four Minerals",
+        "columns": [
+          "Mineral",
+          "Mohs hardness",
+          "Density (grams per cubic centimeter)"
+        ],
+        "rows": [
+          [
+            "Corundum",
+            "9",
+            "4.02"
+          ],
+          [
+            "Topaz",
+            "8",
+            "3.53"
+          ],
+          [
+            "Quartz",
+            "7",
+            "2.65"
+          ],
+          [
+            "Fluorite",
+            "4",
+            "3.18"
+          ]
+        ],
+        "note": null
+      },
+      "explanation": "The example must show a softer mineral that is denser than a harder one. Choice D does: fluorite (hardness 4) is softer than quartz (hardness 7), yet its density, 3.18 grams per cubic centimeter, is about 20 percent greater than quartz’s 2.65.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: an accurate pair in which the harder mineral is also denser",
+          "why_wrong": "Corundum (9) is indeed harder than topaz (8) and denser (4.02 against 3.53), but that is the opposite of the pattern the example must show."
+        },
+        "B": {
+          "recipe": "INACC: the hardness comparison reversed",
+          "why_wrong": "Quartz is less dense than topaz (2.65 against 3.53), but it is softer (7 against 8), not harder."
+        },
+        "C": {
+          "recipe": "INACC: the density comparison reversed",
+          "why_wrong": "Fluorite is softer than topaz (4 against 8), but its density (3.18) is lower than topaz’s (3.53), not greater."
+        }
+      },
+      "models": [
+        "2.28",
+        "2.32",
+        "2.27"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Fluorite (infobox, fetched 2026-11-16): Mohs hardness 4 (defining mineral); specific gravity 3.175–3.184",
+          "url": "https://en.wikipedia.org/wiki/Fluorite"
+        },
+        {
+          "what": "Wikipedia, Quartz (infobox, fetched 2026-11-16): Mohs hardness 7 (defining mineral); specific gravity 2.65",
+          "url": "https://en.wikipedia.org/wiki/Quartz"
+        },
+        {
+          "what": "Wikipedia, Corundum and Topaz (infoboxes, fetched 2026-11-16): corundum Mohs 9, specific gravity 3.95–4.10; topaz Mohs 8, specific gravity 3.49–3.57; table gives midpoints (4.02, 3.53)",
+          "url": "https://en.wikipedia.org/wiki/Corundum"
+        },
+        {
+          "what": "Wikipedia, Mohs scale (fetched 2026-11-16): ordinal scale from 1 to 10 of scratch resistance, a harder material scratches a softer one; reference minerals include fluorite 4, quartz 7, topaz 8, corundum 9",
+          "url": "https://en.wikipedia.org/wiki/Mohs_scale"
+        }
+      ],
+      "notes": "Earth science (mineralogy). Reviewer replacement: the river length vs discharge draft repeated pending w15b2_14 (rivers by length vs discharge, same template and tier, Yenisei in both). Medium Q1_P3: two comparisons for one pair; A is accurate but shows the reverse pattern, B and C reverse one comparison each. Predicate check: 4 < 7 and 3.18 > 2.65, 3.18/2.65 = 1.20 (key true); the only softer-but-denser pair in the table is fluorite and quartz. Densities are midpoints of the infobox ranges (corundum 3.95–4.10, topaz 3.49–3.57, fluorite 3.175–3.184). Duplicate scan (all corpora: Mohs, fluorite, corundum, hardness with density): only an RS jade-hardness item, a Blue John fluorite name item and an FSS struvite item, none comparing hardness with density.",
+      "figure": null,
+      "word_count": 89,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "subject replaced: the Arctic rivers length vs discharge draft repeated pending w15b2_14 (same template, tier and idea); new item on Mohs hardness vs density of four reference minerals, facts from fetched Wikipedia infoboxes, claimed in claims.txt (river claim withdrawn)",
+          "passage register raised to CB medium long-word share (check_rw)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w15b5_15",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: treatments compared with each house's own baseline (proportional drop); IRREL trial-period levels that ignore baselines, IRREL the trap-only house, IRREL the control house alone",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In a village in western Kenya, David Menger and colleagues evaluated a “push-pull” method of excluding malaria mosquitoes from houses: fabric treated with a repellent was installed under a house’s eaves (the push), and an odor-baited trap was positioned outside (the pull). One house received only the repellent, one only the trap, one both, and one neither. Because mosquito numbers differed among the houses even beforehand, the team compared each house’s catches during the trial with its own baseline. By that measure, the repellent alone performed about as well as the complete system: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "during the trial, the house with both the repellent and the trap still had a higher average catch, about 10 mosquitoes, than the house with only the repellent, about 6.",
+        "the average catch in the house with only the trap fell from about 11 mosquitoes at baseline to about 6 during the trial, a drop of a little more than 40%.",
+        "the average catch in the house with only the repellent fell by slightly more than half, from about 14 to about 6.5, almost the same drop as in the house with both.",
+        "the average catch in the house that received neither the repellent nor the trap stayed almost the same, at about 16 mosquitoes in both the baseline and trial periods."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Average Number of Mosquitoes Caught inside Four Houses, Kigoche, Kenya",
+        "columns": [
+          "House received",
+          "Baseline period",
+          "Trial period"
+        ],
+        "rows": [
+          [
+            "Neither repellent nor trap",
+            "15.75",
+            "15.60"
+          ],
+          [
+            "Repellent only",
+            "14.00",
+            "6.48"
+          ],
+          [
+            "Trap only",
+            "11.00",
+            "6.12"
+          ],
+          [
+            "Repellent and trap",
+            "21.75",
+            "10.32"
+          ]
+        ],
+        "note": null
+      },
+      "explanation": "The statement says the repellent alone worked about as well as the full system when each house is compared with its own baseline. Choice C makes that comparison: in the repellent-only house the average catch fell from 14.00 to 6.48, a drop of about 54%, and in the house with both the repellent and the trap it fell from 21.75 to 10.32, about 53%.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: trial-period levels that ignore the houses’ different baselines",
+          "why_wrong": "The figures are accurate, but the passage says houses must be compared with their own baselines; the house with both started far higher (21.75), so its higher trial catch does not show that it worked less well, and the comparison does not support the statement."
+        },
+        "B": {
+          "recipe": "IRREL: accurate, but the trap-only house",
+          "why_wrong": "The drop from 11.00 to 6.12 (about 44%) is correct, but the statement is about the repellent alone compared with the full system, not about the trap."
+        },
+        "D": {
+          "recipe": "IRREL: the control house alone",
+          "why_wrong": "The control house’s catch did stay nearly the same (15.75 and 15.60), but this says nothing about how the repellent compared with the full system."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.19",
+        "2.14"
+      ],
+      "sources": [
+        {
+          "what": "Menger, Omusula, Holdinga and colleagues 2015, PLOS ONE 10(4): e0123415, Field evaluation of a push-pull system to reduce malaria transmission (PMC full text, Table 2): Kigoche village, Kisumu county, western Kenya; repellent delta-undecalactone in net fabric in the eaves (push) and an MM-X trap with a five-compound attractant outside (pull); control, push-only, pull-only and push-pull houses; mean CDC trap catches baseline / intervention: control 15.75 / 15.60, push 14.00 / 6.48 (-53.7%), pull 11.00 / 6.12 (-44.4%), push-pull 21.75 / 10.32 (-52.6%); difference-in-differences used to correct for initial differences between houses",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4414508/"
+        }
+      ],
+      "notes": "Life science and public health (vector control). Medium Q1_P5: the key needs each house's change from its own baseline (14.00 to 6.48 = -53.7%; 21.75 to 10.32 = -52.6%), which the passage states as the rule; A is the levels-instead-of-changes trap, B and D accurate but the wrong house. Predicate check (Python) done for all four options. Duplicate scan: Menger (this study), push-pull mosquito, house entry 0 hits; malaria items in the bank concern odor attraction (Lefevre, Lacroix), rice irrigation in Benin and light-trapping in Laos.",
+      "figure": null,
+      "word_count": 94,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.medium.w15b5_16",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: two-part claim (equal storm counts with different hurricane counts; fewer storms yet more hurricanes) needing a filter and a cross-row comparison; INACC a false comparison, IRREL accurate maxima, INACC a universal claim",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In the Atlantic, a tropical storm is classified as a hurricane once its sustained winds reach 74 miles per hour, and as a major hurricane once it reaches Category 3 or higher. Reviewing National Hurricane Center counts for five recent seasons, a student argues that a season’s total of storms is an unreliable predictor of its number of hurricanes. Seasons with identical numbers of storms produced considerably different numbers of hurricanes, the student observes, and a season with fewer storms could even produce more hurricanes than a season with more.",
+      "stem": "Which choice best describes data from the table that support the student’s argument?",
+      "options": [
+        "The 2010, 2011, and 2012 seasons each had 19 storms but produced 12, 7, and 10 hurricanes, respectively, and the 2018 season had fewer storms than the 2011 season but more hurricanes.",
+        "The 2016 and 2018 seasons each had 15 storms, and each of those two seasons produced fewer hurricanes than any of the three seasons in the table that had 19 storms.",
+        "The 2010 season had the most hurricanes of the five seasons, 12, and it also had the most major hurricanes, 5, while the 2012 and 2018 seasons each had only 2 major hurricanes.",
+        "In every pair of seasons in the table, the season with more storms also produced more major hurricanes, as when the 2010 season had both more storms and more major hurricanes than the 2018 season."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Storms and Hurricanes in Five Atlantic Hurricane Seasons",
+        "columns": [
+          "Season",
+          "Tropical and subtropical storms",
+          "Hurricanes",
+          "Major hurricanes"
+        ],
+        "rows": [
+          [
+            "2010",
+            "19",
+            "12",
+            "5"
+          ],
+          [
+            "2011",
+            "19",
+            "7",
+            "4"
+          ],
+          [
+            "2012",
+            "19",
+            "10",
+            "2"
+          ],
+          [
+            "2016",
+            "15",
+            "7",
+            "4"
+          ],
+          [
+            "2018",
+            "15",
+            "8",
+            "2"
+          ]
+        ],
+        "note": null
+      },
+      "explanation": "The conclusion has two parts: seasons with the same number of storms produced different numbers of hurricanes, and a season with fewer storms could produce more hurricanes. Choice A gives both. The 2010, 2011 and 2012 seasons all had 19 storms but produced 12, 7 and 10 hurricanes, and 2018 had fewer storms than 2011 (15 against 19) but more hurricanes (8 against 7).",
+      "distractors": {
+        "B": {
+          "recipe": "INACC: a comparison the table breaks",
+          "why_wrong": "The 2016 and 2018 seasons did each have 15 storms, but they did not produce fewer hurricanes than every 19-storm season: 2016 had 7 hurricanes, the same as 2011, and 2018 had 8, more than 2011."
+        },
+        "C": {
+          "recipe": "IRREL: accurate maxima that bear on neither part",
+          "why_wrong": "These figures are correct, but identifying the season with the most hurricanes and major hurricanes says nothing about how storm counts relate to hurricane counts."
+        },
+        "D": {
+          "recipe": "INACC: a universal claim the table breaks",
+          "why_wrong": "2010 did have more storms and more major hurricanes than 2018, but the rule does not hold for every pair: 2012 had more storms than 2016 (19 against 15) yet fewer major hurricanes (2 against 4)."
+        }
+      },
+      "models": [
+        "2.42",
+        "2.8",
+        "3.18"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia season articles (infoboxes and lead sections), fetched 2026-11-16: 2010 Atlantic hurricane season, 19 total storms, 12 hurricanes, 5 major; 2011, 19, 7, 4; 2012, 19, 10, 2; 2016, 15, 7, 4; 2018, 15, 8, 2",
+          "url": "https://en.wikipedia.org/wiki/2011_Atlantic_hurricane_season"
+        },
+        {
+          "what": "National Hurricane Center, Tropical Cyclone Climatology (fetched 2026-11-16): tropical storm 39 to 73 mph sustained winds; hurricane 74 mph or higher; major hurricanes are Category 3, 4 or 5 on the Saffir-Simpson scale",
+          "url": "https://www.nhc.noaa.gov/climo/"
+        }
+      ],
+      "notes": "Earth science (meteorology). Medium Q2_P8: a two-part claim needing a filter (the three 19-storm seasons) and a cross-row comparison (2018 vs 2011); no wrong option supports either part (B and D are false, C is accurate but irrelevant). Predicate check (Python): 19-storm seasons 12, 7, 10 hurricanes; 2018 15 < 19 storms and 8 > 7 hurricanes; B false (2016 = 7 = 2011; 2018 8 > 7); C true (max hurricanes 12 and max majors 5 both 2010); D false (2012 vs 2016). Each season article was fetched; counts are the articles' total storms (tropical and subtropical storms). Duplicate scan: hurricane season, named storms 0 hits.",
+      "figure": null,
+      "word_count": 90,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.medium.w15b5_17",
+      "template": "Q2_P5_control",
+      "subtype": "Data description: treatment vs control under two conditions (sprayed above unsprayed with and without water stress); IRREL a cross-condition comparison, IRREL the best treatment (wrong group), IRREL the irrigation effect",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Cotton plants deprived of water during flowering produce considerably less seed cotton, the fiber and seeds that farmers harvest. In a field experiment in Multan, Pakistan, Muhammad Nazim and colleagues cultivated the cotton variety NIAB-878 either with normal irrigation or with irrigation withheld for three weeks during flowering. They sprayed the plants with jasmonic acid (a plant hormone), with kaolin (a fine white clay), with both, or with water alone. According to the researchers, the jasmonic acid treatment increased yield regardless of whether the plants experienced water shortage.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Under skipped irrigation, plants sprayed with jasmonic acid produced about as much seed cotton as plants sprayed with water alone produced under normal irrigation.",
+        "Under normal irrigation, plants sprayed with both jasmonic acid and kaolin produced more seed cotton than plants given any other treatment, about 3.8 megagrams per hectare.",
+        "Every group of plants, including those sprayed with water alone, produced less seed cotton under skipped irrigation than under normal irrigation.",
+        "Plants sprayed with jasmonic acid produced more seed cotton than plants sprayed with water alone under both normal irrigation and skipped irrigation."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Seed Cotton Yield of NIAB-878 Cotton by Spray and Irrigation (megagrams per hectare)",
+        "columns": [
+          "Spray",
+          "Normal irrigation",
+          "Skipped irrigation"
+        ],
+        "rows": [
+          [
+            "Water only",
+            "2.82",
+            "2.08"
+          ],
+          [
+            "Jasmonic acid",
+            "3.46",
+            "2.81"
+          ],
+          [
+            "Kaolin",
+            "3.09",
+            "2.46"
+          ],
+          [
+            "Jasmonic acid and kaolin",
+            "3.83",
+            "2.95"
+          ]
+        ],
+        "note": null
+      },
+      "explanation": "The conclusion compares jasmonic acid with no treatment at both levels of water supply. Choice D makes exactly that comparison: plants sprayed with jasmonic acid yielded more than plants sprayed with water alone under normal irrigation (3.46 against 2.82) and under skipped irrigation (2.81 against 2.08).",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: an accurate comparison across conditions",
+          "why_wrong": "It is true that 2.81 is close to 2.82, but this compares sprayed plants in one condition with unsprayed plants in the other, so it does not show what the spray did under either condition."
+        },
+        "B": {
+          "recipe": "IRREL: accurate, but the combined treatment rather than jasmonic acid alone",
+          "why_wrong": "The combined spray did give the highest yield under normal irrigation (3.83), but the conclusion is about jasmonic acid compared with no treatment, in both conditions."
+        },
+        "C": {
+          "recipe": "IRREL: accurate, but the effect of irrigation rather than of the spray",
+          "why_wrong": "Every row is lower under skipped irrigation, but that shows the effect of withholding water, not the effect of jasmonic acid."
+        }
+      },
+      "models": [
+        "2.25",
+        "2.3",
+        "1.28"
+      ],
+      "sources": [
+        {
+          "what": "Nazim, Ali, Shahzad, Ahmad, Nawaz and colleagues 2021, Saudi Journal of Biological Sciences 28(11): 6606-6614, Kaolin and Jasmonic acid improved cotton productivity under water stress conditions (PMC full text, Table 5): field experiment, Kharif 2018, MNS-University of Agriculture, Multan, Pakistan; irrigation skipped at flowering for 21 days; foliar kaolin (5%) and jasmonic acid (100 µM) alone or combined, water spray on control plots; seed cotton yield of NIAB-878, normal / skip irrigation (Mg per ha): control 2.82 / 2.08, JA 3.46 / 2.81, kaolin 3.09 / 2.46, JA + kaolin 3.83 / 2.95; JA differs significantly from control in both regimes; skipping irrigation reduced seed cotton yield",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8568989/"
+        }
+      ],
+      "notes": "Life science and agriculture (crop physiology). Medium Q2_P5: treated vs control in each condition; all three wrong options are accurate but compare the wrong cells (A across conditions, B a different treatment, C the irrigation effect). Predicate check (Python): 3.46 > 2.82 and 2.81 > 2.08 (key true); A 2.81 vs 2.82; B 3.83 is the maximum of the normal column; C each skip value below its normal value. The conclusion is kept to jasmonic acid alone, which the paper's Table 5 shows as significantly above the control in both regimes (kaolin alone is not, under normal irrigation). Duplicate scan: Nazim, seed cotton, skipped irrigation 0 hits; jasmonic acid appears only in the official tomato and whitefly item (3.43), a different topic.",
+      "figure": null,
+      "word_count": 88,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w15b5_18",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: lookup of one named cell; value-only options from neighboring rows",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "A gopuram is a monumental gateway tower at the entrance to a Hindu temple, especially in southern India. Very tall gopurams were mostly added from the Middle Ages onward, often to temples that were already centuries old. A student comparing several of these towers notes that the main gopuram of the Virupaksha Temple in Hampi is 166 feet tall, while the eastern gopuram of the Annamalaiyar Temple in Tiruvannamalai is ______",
+      "stem": "Which choice most effectively uses data from the table to complete the comparison?",
+      "options": [
+        "196 feet tall.",
+        "216.5 feet tall.",
+        "239.5 feet tall.",
+        "249.5 feet tall."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Heights of Five Gopurams in Southern India",
+        "columns": [
+          "Temple (gopuram)",
+          "Location",
+          "Height (feet)"
+        ],
+        "rows": [
+          [
+            "Murdeshwara Temple",
+            "Murdeshwar",
+            "249.5"
+          ],
+          [
+            "Ranganathaswamy Temple (Raja Gopuram)",
+            "Srirangam",
+            "239.5"
+          ],
+          [
+            "Annamalaiyar Temple (East Gopuram)",
+            "Tiruvannamalai",
+            "216.5"
+          ],
+          [
+            "Andal Temple",
+            "Srivilliputhur",
+            "196"
+          ],
+          [
+            "Virupaksha Temple (main entrance gopuram)",
+            "Hampi",
+            "166"
+          ]
+        ],
+        "note": null
+      },
+      "explanation": "The table lists the East Gopuram of the Annamalaiyar Temple in Tiruvannamalai at 216.5 feet, so choice B completes the comparison.",
+      "distractors": {
+        "A": {
+          "recipe": "Wrong row: the Andal Temple at Srivilliputhur",
+          "why_wrong": "196 feet is the height of the Andal Temple’s gopuram, not the Annamalaiyar Temple’s."
+        },
+        "C": {
+          "recipe": "Wrong row: the Ranganathaswamy Temple at Srirangam",
+          "why_wrong": "239.5 feet is the height of the Raja Gopuram at Srirangam."
+        },
+        "D": {
+          "recipe": "Wrong row: the Murdeshwara Temple",
+          "why_wrong": "249.5 feet is the height of the Murdeshwara Temple’s gopuram, the tallest in the table."
+        }
+      },
+      "models": [
+        "1.37",
+        "1.43",
+        "1.44"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, List of tallest gopurams (fetched 2026-11-16): gopurams are monumental entrance towers of Hindu temples in the Dravidian style, especially in southern India; very tall gopurams are a later feature added from the Middle Ages onwards, typically to much older temples; heights in feet: Murdeshwara Temple 249.5, Ranganathaswamy Temple Raja Gopuram (Srirangam) 239.5, Annamalaiyar Temple East Gopuram (Tiruvannamalai) 216.5, Srivilliputhur Andal Temple 196, Virupaksha Temple main entrance gopuram (Hampi) 166",
+          "url": "https://en.wikipedia.org/wiki/List_of_tallest_gopurams"
+        }
+      ],
+      "notes": "Arts and humanities (architecture). Easy P1 lookup: one named cell, value-only options taken from the other rows (Srirangam 239.501 rounded to 239.5 as the gopuram page gives it). Duplicate scan: gopuram, Annamalaiyar, Virupaksha, Murdeshwar, Srirangam 0 hits; other lookups in the bank concern pagodas, stupas and other structures.",
+      "figure": null,
+      "word_count": 71,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w15b5_19",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal hypothesis in one step (fertilized seedlings take up less cesium); OFF growth, OFF soil over time, OFF a different tree part and comparison",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "After the 2011 accident at the Fukushima Daiichi nuclear power plant in Japan, radioactive cesium fell on nearby forests, where trees can take it up through their roots. Cesium belongs to the same chemical family as potassium, a nutrient that plant roots actively absorb. Masabumi Komatsu and colleagues therefore hypothesized that adding potassium fertilizer to the soil would reduce the amount of cesium taken up by young hinoki cypress trees planted there.",
+      "stem": "Which finding, if true, would most directly support the team’s hypothesis?",
+      "options": [
+        "Seedlings in plots given potassium fertilizer had much less radioactive cesium in their needles than seedlings in plots given none.",
+        "Seedlings in plots given potassium fertilizer grew taller during their first two seasons than seedlings in plots given no fertilizer.",
+        "The amount of radioactive cesium in the soil across the whole study site was lower in 2015 than it had been in 2014.",
+        "Older hinoki cypress trees growing at the edge of the site held more radioactive cesium in their bark than in their wood."
+      ],
+      "answer_letter": "A",
+      "explanation": "The hypothesis is that potassium fertilizer reduces the cesium the trees absorb. Choice A gives the direct test: seedlings in fertilized plots had much less radioactive cesium in their needles than seedlings in unfertilized plots.",
+      "distractors": {
+        "B": {
+          "recipe": "OFF: growth rather than cesium uptake",
+          "why_wrong": "Taller seedlings show that the fertilizer may have helped growth, but the hypothesis is about how much cesium the trees absorb, which this finding does not address."
+        },
+        "C": {
+          "recipe": "OFF: a change in the soil over time, with no fertilized and unfertilized comparison",
+          "why_wrong": "A drop in soil cesium from one year to the next says nothing about whether fertilized seedlings absorbed less cesium than unfertilized ones."
+        },
+        "D": {
+          "recipe": "OFF: a different tree part and a comparison unrelated to fertilizer",
+          "why_wrong": "Where cesium sits in older trees does not show any effect of potassium fertilizer on young seedlings."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.17",
+        "1.41"
+      ],
+      "sources": [
+        {
+          "what": "Komatsu, Hirai, Nagakura, Noguchi 2017, Scientific Reports 7: 15612, Potassium fertilisation reduces radiocesium uptake by Japanese cypress seedlings grown in a stand contaminated by the Fukushima Daiichi nuclear accident (PMC full text): forests contaminated with 137Cs after the 2011 accident; cesium is an alkali metal and potassium and the potassium transporters in plant roots probably affect cesium uptake; three-year-old hinoki cypress seedlings planted 2014 in a clear-cut; potassium chloride applied August 2014 and April 2015; 137Cs in needles of fertilised plots one-eighth of that in control plots by October 2015",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5688087/"
+        }
+      ],
+      "notes": "Life science (forest ecology, radioecology). Easy: a one-step operationalization with off-target distractors on plainly different variables (growth, soil over time, older trees). The key matches the paper's result. Duplicate scan: Komatsu, hinoki, radiocesium 0 hits; Fukushima items in the bank concern scavenging in the exclusion zone (w7b2_08) and other premises; cesium elsewhere only as the SI second and Prussian blue.",
+      "table": null,
+      "figure": null,
+      "word_count": 72,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w15b5_20",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: maximum in one column; name-only options (smallest planet, a habitable-zone planet, the longest orbit)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In 2013, astronomers working with data from NASA’s Kepler space telescope announced that a star called Kepler-62, about 982 light-years from Earth, has five planets. Two of them, Kepler-62e and Kepler-62f, orbit within the star’s habitable zone, the range of distances at which liquid water could exist on a planet’s surface. The planets also differ considerably in size. Of the five, the planet with the largest radius is ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Kepler-62c.",
+        "Kepler-62e.",
+        "Kepler-62d.",
+        "Kepler-62f."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Planets of Kepler-62",
+        "columns": [
+          "Planet",
+          "Orbital period (days)",
+          "Radius (Earth = 1)"
+        ],
+        "rows": [
+          [
+            "Kepler-62b",
+            "5.7",
+            "1.31"
+          ],
+          [
+            "Kepler-62c",
+            "12.4",
+            "0.54"
+          ],
+          [
+            "Kepler-62d",
+            "18.2",
+            "1.95"
+          ],
+          [
+            "Kepler-62e",
+            "122.4",
+            "1.61"
+          ],
+          [
+            "Kepler-62f",
+            "267.3",
+            "1.41"
+          ]
+        ],
+        "note": null
+      },
+      "explanation": "In the radius column, the largest value is 1.95, for Kepler-62d, so choice C completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "Wrong extreme: the smallest radius",
+          "why_wrong": "Kepler-62c has the smallest radius in the table, 0.54."
+        },
+        "B": {
+          "recipe": "Wrong row: the second-largest radius (a habitable-zone planet named in the passage)",
+          "why_wrong": "Kepler-62e’s radius, 1.61, is smaller than Kepler-62d’s, 1.95."
+        },
+        "D": {
+          "recipe": "Wrong column: the longest orbital period",
+          "why_wrong": "Kepler-62f has the longest orbital period, 267.3 days, but its radius, 1.41, is not the largest."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.21",
+        "1.23"
+      ],
+      "sources": [
+        {
+          "what": "NASA Exoplanet Archive, Planetary Systems Composite Parameters (pscomppars), queried 2026-11-16: Kepler-62 b, c, d, e, f orbital periods 5.715, 12.442, 18.164, 122.387, 267.291 days; radii 1.31, 0.54, 1.95, 1.61, 1.41 Earth radii; discovery year 2013",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name,pl_orbper,pl_rade+from+pscomppars+where+hostname='Kepler-62'&format=csv"
+        },
+        {
+          "what": "Wikipedia, Kepler-62 (fetched 2026-11-16): star 982 light-years from Earth in Lyra; five planets announced April 18, 2013 from Kepler Mission data; Kepler-62e and Kepler-62f within the star's habitable zone",
+          "url": "https://en.wikipedia.org/wiki/Kepler-62"
+        }
+      ],
+      "notes": "Earth and space science (exoplanets). Easy P2: a maximum in one column with name-only options; A is the wrong extreme, B a neighboring value and a planet the passage names, D the maximum of the wrong column. Duplicate scan: Kepler-62 0 hits; other exoplanet items in the bank concern TRAPPIST-1, Kepler-11 and 55 Cancri and other premises.",
+      "figure": null,
+      "word_count": 69,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w15b5_21",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an architecture critic supports a two-part claim (drew on Wright's teaching and on local conditions in India); OFF a Taliesin anecdote, OFF personal habits, OFF how his practice was run",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The Indian architect Nari Gandhi (1934–1993) worked on about 27 projects, most of them private houses. Before beginning his career in India, he spent five years at Taliesin, the community where the American architect Frank Lloyd Wright trained young architects. A student writing about Gandhi claims that his buildings drew both on what he learned from Wright and on the particular conditions of the places in India where he built.",
+      "stem": "Which quotation from an architecture critic would be the most effective evidence for the student to include in support of this claim?",
+      "options": [
+        "“At Taliesin, Gandhi once skipped a Sunday breakfast with Wright to drag a huge stone he had found in the mountains down to the campus, where it was set up at the entrance.”",
+        "“Gandhi lived simply. He dressed in plain white cotton clothes and sandals, never married, never drank alcohol, and was deeply shaped by the thinking of the philosopher Jiddu Krishnamurti.”",
+        "“Gandhi kept an office in South Mumbai but seldom used it. Since he was not registered with the national institute of architects, a friend who was an architect obtained the permits for his projects.”",
+        "“Gandhi carried Wright’s organic ideas back to India and fitted them to Indian conditions, designing for the local climate and working out each building with the masons and craftsmen on the site.”"
+      ],
+      "answer_letter": "D",
+      "explanation": "The claim has two parts: Gandhi’s buildings drew on Wright’s teaching, and they responded to the places in India where he built. Choice D states both: Gandhi “carried Wright’s organic ideas back to India” and fitted them to “the local climate” and to work with “the masons and craftsmen on the site.”",
+      "distractors": {
+        "A": {
+          "recipe": "OFF: an anecdote from his years at Taliesin, not about his buildings",
+          "why_wrong": "This anecdote places Gandhi at Taliesin, which the passage already states, but it says nothing about what his buildings drew on, either from Wright or from conditions in India."
+        },
+        "B": {
+          "recipe": "OFF: personal habits and beliefs",
+          "why_wrong": "How Gandhi dressed and lived does not show what shaped the design of his buildings."
+        },
+        "C": {
+          "recipe": "OFF: how his practice was run",
+          "why_wrong": "The office and the permits concern the business side of Gandhi’s work, not what his buildings drew on."
+        }
+      },
+      "models": [
+        "1.15",
+        "1.19",
+        "1.32"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Nari Gandhi (fetched 2026-11-16): 1934-1993, Indian architect known for organic architecture; about 27 projects from 1964 to 1993, mainly residences; at Frank Lloyd Wright's Taliesin from October 1956 to December 1961; skipped a Sunday breakfast with the Wrights to drag a large stone from the mountains, erected at the entrance (Eagle Stone); office on Nepeansea Road, South Mumbai, rarely used; not registered with the Indian Institute of Architects, permits obtained by an architect friend; style blended Indian elements with Wright's influence, considered local climate and artisanship with craftsmen and masons on site; dressed plainly in white khadi kurta pyjamas and Kolhapuri chappals, bachelor, teetotaler, influenced by Jiddu Krishnamurti",
+          "url": "https://en.wikipedia.org/wiki/Nari_Gandhi"
+        }
+      ],
+      "notes": "Arts and humanities (architecture). Easy: the key states both parts of the claim plainly; A is a Taliesin anecdote that says nothing about his buildings, B and C off-target; no wrong option supports either half of the claim. Quotations invented and attributed to an unnamed critic; every fact in them is on the cited page and paraphrased, not copied. Duplicate scan: Nari Gandhi 0 hits; Taliesin and Wright items in the bank concern other architects and Wright's own buildings.",
+      "table": null,
+      "figure": null,
+      "word_count": 70,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "option A: dropped “became known for his love of stone” (could read as something learned at Taliesin, half the claim) and “it still stands” (page says only that it was erected); now a plain anecdote"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.easy.w15b5_22",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two comparisons for one pair (same magnitude, greater depth); options built as a factorial of the two comparisons",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "For each earthquake it records, the US Geological Survey reports both the earthquake’s magnitude, a measure of the energy it released, and its depth, the distance below Earth’s surface at which the rupture began. A student comparing several large earthquakes notes that some with nearly identical magnitudes began at very different depths. For example, the 2016 Kaikōura earthquake in New Zealand ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "had the same magnitude as the 2015 Gorkha earthquake in Nepal but began at a greater depth.",
+        "had the same magnitude as the 2015 Gorkha earthquake in Nepal but began at a shallower depth.",
+        "had a greater magnitude than the 2015 Gorkha earthquake in Nepal and began at a greater depth.",
+        "had a lower magnitude than the 2015 Gorkha earthquake in Nepal but began at a greater depth."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Magnitude and Depth of Five Large Earthquakes",
+        "columns": [
+          "Earthquake",
+          "Year",
+          "Magnitude",
+          "Depth (kilometers)"
+        ],
+        "rows": [
+          [
+            "Bhuj, India",
+            "2001",
+            "7.7",
+            "16.0"
+          ],
+          [
+            "Darfield, New Zealand",
+            "2010",
+            "7.0",
+            "12.0"
+          ],
+          [
+            "Gorkha, Nepal",
+            "2015",
+            "7.8",
+            "8.2"
+          ],
+          [
+            "Kaikōura, New Zealand",
+            "2016",
+            "7.8",
+            "15.1"
+          ],
+          [
+            "Ridgecrest, United States",
+            "2019",
+            "7.1",
+            "8.0"
+          ]
+        ],
+        "note": null
+      },
+      "explanation": "The example needs two earthquakes with nearly identical magnitudes but different depths. The Kaikōura and Gorkha earthquakes both had a magnitude of 7.8, but Kaikōura began at a depth of 15.1 kilometers and Gorkha at 8.2 kilometers, so choice A is correct.",
+      "distractors": {
+        "B": {
+          "recipe": "Reversed second comparison (depth)",
+          "why_wrong": "The magnitudes are the same, but Kaikōura began deeper (15.1 kilometers) than Gorkha (8.2 kilometers), not shallower."
+        },
+        "C": {
+          "recipe": "Reversed first comparison (magnitude)",
+          "why_wrong": "Kaikōura did begin deeper, but its magnitude, 7.8, was the same as Gorkha’s, not greater."
+        },
+        "D": {
+          "recipe": "Reversed first comparison (magnitude)",
+          "why_wrong": "Kaikōura began deeper, but its magnitude was not lower than Gorkha’s; both were 7.8."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.4",
+        "1.27"
+      ],
+      "sources": [
+        {
+          "what": "US Geological Survey, ComCat earthquake catalog (FDSN event service, queried 2026-11-16): Gorkha, Nepal, 2015-04-25, Mww 7.8, depth 8.22 km; Bhuj (Bhachau), India, 2001-01-26, Mwc 7.7, depth 16 km; Kaikoura (53 km NNE of Amberley), New Zealand, 2016-11-13, Mww 7.8, depth 15.11 km; Ridgecrest, California, 2019-07-06, Mw 7.1, depth 8 km; Darfield (19 km NE of Methven), New Zealand, 2010-09-03, Mwc 7.0, depth 12 km",
+          "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2016-11-13&endtime=2016-11-14&minmagnitude=7&latitude=-42.7&longitude=173.0&maxradiuskm=300"
+        }
+      ],
+      "notes": "Earth science (seismology). Easy P3: two comparisons for one pair, with the options a factorial of magnitude (same, greater, lower) and depth (greater, shallower), as in 1.3. Values from the USGS catalog, depths rounded to one decimal. Duplicate scan: Kaikoura, Gorkha, Bhuj, Ridgecrest, Darfield 0 hits; earthquake items in the bank concern other events and premises.",
+      "figure": null,
+      "word_count": 62,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

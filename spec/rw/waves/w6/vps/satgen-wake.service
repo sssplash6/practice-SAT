@@ -1,0 +1,7 @@
+[Unit]
+Description=Wake the R&W lead after usage limits; bring Herdr back after a reboot
+After=herdr-server.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/satbank/spec/rw/waves/w6/vps/satgen_wake.py

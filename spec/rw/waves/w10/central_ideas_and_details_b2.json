@@ -1,0 +1,1322 @@
+{
+  "skill": "Central Ideas and Details",
+  "slug": "central_ideas_and_details",
+  "part": "w10b2",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T6",
+        "name": "Supported detail (one-step inference)"
+      },
+      {
+        "code": "T1",
+        "name": "Main idea, informational study report (incl. explainer and scholar-argument passages)"
+      },
+      {
+        "code": "T2",
+        "name": "Main idea, view then correction"
+      },
+      {
+        "code": "T5",
+        "name": "Explicit detail"
+      },
+      {
+        "code": "T4_prose",
+        "name": "Main idea, literary prose"
+      },
+      {
+        "code": "T3",
+        "name": "Main idea, profile"
+      },
+      {
+        "code": "T7",
+        "name": "Central question"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "central_ideas_and_details.T6.hard.w10b2_01",
+      "template": "T6",
+      "subtype": "Supported detail",
+      "tier": "hard",
+      "passage": "Some plants trap a coating of sand on their surfaces, a trait known as psammophory. One hypothesis holds that the grit physically deters herbivores, which find sand difficult to chew; another holds that the coating hides plants by making them resemble the surrounding ground. To test these ideas, ecologists Eric LoPresti and Richard Karban coated some stems of the sand verbena with green sand, which matched the stems’ own color, and others with brown sand, which matched the background. Stems coated with either color were chewed less than stems left without sand, and damage did not differ significantly between the two colors.",
+      "stem": "What does the text most strongly suggest about the sand coating on sand verbena stems?",
+      "options": [
+        "It likely protects the stems by hiding their natural green color from herbivores that would otherwise spot them easily against the sandy ground.",
+        "It likely protects the stems mainly by helping them blend in with the sandy ground, as the reduced damage to stems coated with brown sand indicates.",
+        "Its protective effect likely depends on the grit itself rather than on how closely the coating’s color matches the plant’s surroundings.",
+        "It likely gives the stems little real protection, since stems coated with green sand and stems coated with brown sand were damaged about equally."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text gives two explanations: the grit “physically deters herbivores,” or the coating hides plants “by making them resemble the surrounding ground.” If hiding mattered, brown sand, which “matched the background,” should have protected stems better than green sand, which “matched the stems’ own color.” Instead, stems coated with either color “were chewed less than stems left without sand,” and damage “did not differ significantly between the two colors.” So the protection most likely comes from the grit, not from its color.",
+      "distractors": {
+        "A": {
+          "recipe": "conclusion with a wrong mechanism",
+          "why_wrong": "Green sand “matched the stems’ own color,” so it could not hide that color, yet it protected the stems as well as brown sand did; the protection cannot come from hiding the stems’ color."
+        },
+        "B": {
+          "recipe": "true detail, wrong conclusion (the rejected hypothesis)",
+          "why_wrong": "Brown-coated stems were chewed less than bare ones, but green-coated stems, which did not match the ground, were protected just as well, so blending in with the ground cannot be the main reason."
+        },
+        "D": {
+          "recipe": "misread detail (equal damage read as no protection)",
+          "why_wrong": "The two colors were damaged about equally, but both “were chewed less than stems left without sand,” so the coating did protect the stems; the equal damage shows only that color made no difference."
+        }
+      },
+      "models": [
+        "3.5",
+        "3.18",
+        "3.7"
+      ],
+      "sources": [
+        {
+          "what": "LoPresti EF, Karban R 2016, Chewing sandpaper: grit, plant apparency, and plant defense in sand-entrapping plants, Ecology 97(4) (abstract, PubMed 27220199 / Europe PMC): sand entrapment on plant surfaces is termed psammophory or sand armor; tested physical defense vs crypsis; sand verbena Abronia latifolia stems coated with green sand (matching stem color) or brown sand (matching background); both suffered less chewing herbivory than controls with no sand, and herbivory did not differ significantly between the colors, suggesting crypsis was not the driving mechanism",
+          "url": "https://doi.org/10.1890/15-1696.1"
+        }
+      ],
+      "notes": "Natural science (plant ecology). Chain: two hypotheses (physical defense vs crypsis) + green sand matches the stem, brown matches the ground + both colors protect equally, so color-matching (crypsis) is not the mechanism; grit itself is. The abstract says 'suggesting crypsis was not the driving resistance mechanism', so the key hedges ('likely'). Wrong options: A wrong mechanism (green coating cannot disguise green), B the rejected hypothesis with a true first half, D invented comparison with stickiness. Idea check (corpus of satbank/rw, official cb_api and transcripts, waves w1 to w10, claims, round1/2): no hits for psammophory, sand verbena, Abronia, Navarretia, LoPresti; Karban appears only for sagebrush kin signalling (WIC); no sand-coating or plant-camouflage test item.",
+      "band_target": 6,
+      "word_count": 105,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "core claim confirmed in the Ecology abstract (Europe PMC): green sand matching stems, brown matching background, both less chewing than no-sand controls, no significant difference between colors",
+          "last sentence near-copied the abstract; reworded in own words; 'sticky surfaces' dropped (not on the source page) and Abronia latifolia dropped for length (passage was 107 words against a model median of 91)",
+          "D (sand protects less than the sticky surface) rested on the unsourced stickiness; replaced with a misreading of the equal damage as no protection; A no longer shares D's tail; explanation and why_wrong quotes updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Key needs two links (green sand cannot hide a green stem, yet it protected as well as brown) and is paraphrased; B is the rejected hypothesis with a true first half, D misreads the equal damage, A is a wrong mechanism. Solid band 6 (CID has no band-7 cell)."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T6.hard.w10b2_02",
+      "template": "T6",
+      "subtype": "Supported detail (role of a finding)",
+      "tier": "hard",
+      "passage": "The rhythm of speech, created by roughly regular fluctuations in its loudness, helps the brain interpret spoken language, yet nearly all research on it has examined highly literate adults. João Araújo and colleagues recorded Portuguese adults who were unable to read, along with adults who had either up to four or twelve or more years of reading experience. In spontaneous conversation, the adults who could not read spoke more slowly, and the rhythms in their speech were less closely synchronized. The researchers also asked all three groups to recite rhythmic proverbs memorized in childhood, and in this task the groups’ speech was similarly synchronized.",
+      "stem": "Based on the text, what role did the proverb task most likely play in the study?",
+      "options": [
+        "It suggested that the less synchronized conversational speech of the adults who could not read was not caused by a physical inability to produce well-timed speech.",
+        "It confirmed that the adults who could not read spoke more slowly than the other adults, since reciting familiar proverbs made differences in speed easier to measure.",
+        "It indicated that reading experience shapes the rhythm of memorized speech as well as that of conversation, since many proverbs are first encountered in books.",
+        "It showed that the rhythm of speech matters more for how the brain processes familiar proverbs than for how it processes everyday conversation."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "In conversation, the adults who could not read “spoke more slowly,” and their speech rhythms “were less closely synchronized.” Yet when all three groups recited “rhythmic proverbs memorized in childhood,” the groups’ speech “was similarly synchronized.” Because the same adults could produce well-synchronized speech in one task, the proverb task most likely served to show that their conversational rhythm was not the result of a physical limitation, as choice A says.",
+      "distractors": {
+        "B": {
+          "recipe": "twisted detail (the slower speech was in conversation)",
+          "why_wrong": "The text reports slower speech only “In spontaneous conversation”; it says nothing about speed during the proverb task or about the task making speed easier to measure."
+        },
+        "C": {
+          "recipe": "contradicts the text (true first link, wrong result)",
+          "why_wrong": "Reading experience is linked to the conversational rhythms, but in the proverb task “the groups’ speech was similarly synchronized,” so the task showed no effect of reading on memorized speech."
+        },
+        "D": {
+          "recipe": "invented comparison (misuses the background claim)",
+          "why_wrong": "The text says only that speech rhythm “helps the brain interpret spoken language”; the study recorded speakers and compared nothing about how the brain handles proverbs versus conversation."
+        }
+      },
+      "models": [
+        "3.19",
+        "3.18",
+        "3.5"
+      ],
+      "sources": [
+        {
+          "what": "Araújo J, Flanagan S, Castro-Caldas A, Goswami U 2018, The temporal modulation structure of illiterate versus literate adult speech, PLoS ONE 13(10): e0205224 (abstract and full text, PMC6200213): temporal modulation structure (amplitude modulations, quasi-rhythmic changes in signal energy) plays a key role in neural encoding of speech; all neural studies used speech of highly literate adults; illiterate, low literate (up to 4 years of literacy) and highly literate (12 or more years) European Portuguese adults; illiterates' spontaneous conversational speech showed less phase synchronisation between AM bands and fewer syllables per second; when producing rhythmic proverbs learned in childhood all groups showed similar AM phase synchronisation, suggesting the conversational differences were not caused by physiological constraints; temporal modulation structure changes with acquisition of cultural skills like literacy; first author João Araújo",
+          "url": "https://doi.org/10.1371/journal.pone.0205224"
+        }
+      ],
+      "notes": "Social science (psycholinguistics). Chain: illiterate adults' conversation is less synchronized + the same adults recite childhood proverbs with normal synchronization, so the difference is not physical and most likely tied to literacy (the paper: 'not caused by physiological constraints'; 'changes with the acquisition of cultural skills like literacy'). 'Rhythms ... less closely synchronized' simplifies less phase synchronisation between amplitude-modulation bands. Wrong options: B recombines the tasks, C and D invent comparisons with listeners and children. Idea check: no hits for Goswami, amplitude modulation or literacy effects on speech; speech-rhythm items in the bank are Patel and Daniele's nPVI music study (TSP) and a Mozambican writer (Transitions); illiteracy hits are about ballots, voting and characters. Reviewer (w10b2): stem changed to the role of the proverb task so that 01 and 02 no longer ask the same kind of question; options rebuilt.",
+      "band_target": 6,
+      "word_count": 97,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "core claim confirmed (PMC6200213 abstract and full text; first author João Araújo): illiterate adults' conversation less phase-synchronised and fewer syllables per second; childhood proverbs similar across groups, 'not caused by physiological constraints'",
+          "batch variety: 01 and 02 both asked what a no-difference comparison rules out, with 'X rather than Y' keys; 02 now asks the role of the proverb task (stem on the model of official 3.18 'what role ... most likely'), options rebuilt: B twists the speed finding, C has a true first link and a contradicted result, D misuses the background claim",
+          "passage rewritten in own words (two sentences near-copied the abstract), trimmed, and 'who had never learned to read' changed (six-word overlap with live boundaries w3b3_16)"
+        ],
+        "status": "fixed",
+        "note": "blind answer A was given on the original stem; the rebuilt item keeps key A and was re-solved for one defensible option"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Role-of-a-finding question: the student must see that the same adults synchronize normally in the proverb task and carry that back to conversation; B and C each start from a true detail and fail on a later link. Solid band 6."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T6.hard.w10b2_03",
+      "template": "T6",
+      "subtype": "Supported detail",
+      "tier": "hard",
+      "passage": "Percussion marks on animal bones from Paleolithic sites indicate where hunter-gatherers struck the bones to extract the fat-rich marrow inside. Archaeologists have interpreted some assemblages of such bones as evidence of learned butchery traditions, partly because the marks appear repeatedly in standardized patterns. To discover what patterns untrained people would produce, Delphine Vettese and colleagues had twelve volunteers with no experience in marrow extraction break 120 limb bones. Although the volunteers worked in different ways, they left their marks in very similar places, and for most types of bone those placements were determined mainly by the bone’s own shape.",
+      "stem": "Based on the text, what can most reasonably be concluded about the patterns of percussion marks found at Paleolithic sites?",
+      "options": [
+        "They likely reflect intuitive behavior rather than learned traditions, since even people with no experience in marrow extraction produced highly similar patterns.",
+        "They likely varied more from one site to another than the volunteers’ patterns did, since Paleolithic butchers worked with many different kinds of animals.",
+        "They likely differ from the volunteers’ patterns because Paleolithic hunter-gatherers broke bones with stone tools rather than modern implements.",
+        "Their recurrence alone is likely not enough to show a learned tradition unless it departs from the patterns that inexperienced people tend to produce."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says archaeologists have interpreted some groups of bones as evidence of learned traditions “partly because the marks appear repeatedly in standardized patterns.” But volunteers “with no experience in marrow extraction” also “left their marks in very similar places,” determined mainly “by the bone’s own shape.” Since untrained people produce recurring patterns too, a recurring pattern by itself does not show a learned tradition; it would need to differ from what inexperienced people do.",
+      "distractors": {
+        "A": {
+          "recipe": "overgeneralized (true premise, conclusion too broad)",
+          "why_wrong": "The volunteers’ similar marks show that untrained people produce recurring patterns, not that every Paleolithic pattern is intuitive; a site’s pattern that differed from the volunteers’ could still reflect a learned tradition."
+        },
+        "B": {
+          "recipe": "invented comparison",
+          "why_wrong": "The text never compares how much patterns vary between sites and between volunteers, and it says nothing about the kinds of animals Paleolithic butchers worked with."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (invented cause)",
+          "why_wrong": "The text says nothing about the tools the volunteers or hunter-gatherers used, and it gives no reason to expect Paleolithic patterns to differ from the volunteers’."
+        }
+      },
+      "models": [
+        "3.19",
+        "3.1",
+        "3.7"
+      ],
+      "sources": [
+        {
+          "what": "Vettese D, Stavrova T, Borel A, Marín J, Moncel MH, Arzarello M, Daujeard C 2021, A way to break bones? The weight of intuitiveness, PLoS ONE 16(10): e0259136 (abstract and full text, PMC8555848): Paleolithic marrow extraction attested by percussion marks; some assemblages show indicators that marrow extraction was part of a butchery cultural practice, with recurrent, standardized and counter-intuitive gestures; experiment on the intuitive approach with individuals without experience; twelve experimenters broke 120 limb bones; despite all the variables, high similarity in the distribution of percussion marks, considered intuitive patterns; bone morphology the factor for humerus, radius-ulna and tibia, individual behaviour more weight for the femur; intuitive models need comparing with fossil assemblages",
+          "url": "https://doi.org/10.1371/journal.pone.0259136"
+        }
+      ],
+      "notes": "Archaeology (zooarchaeology, experimental). Chain: traditions inferred partly from recurrent, standardized patterns + novices also produce highly similar patterns, so recurrence alone does not prove a tradition; it must depart from intuitive patterns (the paper's own aim: compare intuitive models with fossil assemblages; it also cites earlier work where a systematic pattern 'differed from intuitive patterns'). 'Partly' keeps the passage within the abstract, which lists recurrent, standardized and counter-intuitive. 'For most bone types chiefly by the bone's own form' follows the abstract (morphology for three of four series, behaviour for the femur). A overgeneralizes from the volunteers to all Paleolithic patterns (true premise, wrong scope); B invents a comparison; C invents a cause. Idea check: no hits for percussion mark, Vettese; marrow items in the bank concern delayed consumption at Qesem Cave (WIC), a different idea.",
+      "band_target": 6,
+      "word_count": 94,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "core claim confirmed (PMC8555848 abstract): twelve experimenters, 120 limb bones, high similarity of percussion-mark distribution, bone morphology the factor for humerus, radius-ulna and tibia, behaviour for femur; recurrent, standardized, counter-intuitive gestures as the cultural indicator",
+          "reworded in own words with CB-level vocabulary; explanation quotes updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Key needs the step from 'novices also produce recurring patterns' to 'recurrence alone is not proof'; A is a strong overgeneralization trap with a true premise. Solid band 6."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T1.hard.w10b2_04",
+      "template": "T1",
+      "subtype": "Main idea",
+      "tier": "hard",
+      "passage": "Researchers continue to debate the origins of Iceland’s Viking Age settlers. Some evidence suggests that the first settlers were almost exclusively Scandinavian, while other evidence indicates a mixture of Scandinavians and people of Scottish and Irish ancestry. Kimberly Plomp and colleagues compared the three-dimensional shape of the base of the skull in skeletons from archaeological sites in Iceland, Scandinavia, and the British Isles. Their measurements suggest that the settlers likely included about as many people from the British Isles as from Scandinavia, and that those from the British Isles had ancestry not only in Scotland and Ireland but also in southern Britain.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Plomp and colleagues’ findings indicate that Iceland’s founders were mostly of Scottish and Irish ancestry, undermining the view that Scandinavians predominated among them.",
+        "Skeletal evidence supports the view that Iceland’s founders came from both Scandinavia and the British Isles while also pointing to an additional region from which some of them may have come.",
+        "Cranial shape has proved a more reliable guide to the ancestry of Iceland’s founders than the other lines of evidence on which earlier studies of the settlement relied.",
+        "The study shows that settlers from southern Britain outnumbered both the Scandinavian and the Scottish and Irish members of Iceland’s founding population."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text sets out a debate between settlers who were “almost exclusively Scandinavian” and “a mixture of Scandinavians and people of Scottish and Irish ancestry.” Plomp and colleagues’ measurements favored a mixture, with “about as many people from the British Isles as from Scandinavia,” and added that those from the British Isles had ancestry “also in southern Britain,” a region the debate as described had not included. Choice B states both results.",
+      "distractors": {
+        "A": {
+          "recipe": "overstated",
+          "why_wrong": "The study found “about as many people from the British Isles as from Scandinavia,” and the Scottish and Irish were only part of the British Isles group, so the founders were not mostly Scottish and Irish."
+        },
+        "C": {
+          "recipe": "invented comparison",
+          "why_wrong": "The text never compares the reliability of cranial shape with that of the other lines of evidence; it presents the study as one more contribution to the debate."
+        },
+        "D": {
+          "recipe": "twisted detail (overstated ranking)",
+          "why_wrong": "The text says only that some settlers from the British Isles had ancestry “in southern Britain”; with the two main groups about equal in size, southern British settlers could not have outnumbered the Scandinavians."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.11",
+        "3.20"
+      ],
+      "sources": [
+        {
+          "what": "Plomp KA, Gestsdóttir H, Dobney K, Price N, Collard M 2021, The composition of the founding population of Iceland: A new perspective from 3D analyses of basicranial shape, PLoS ONE 16(2): e0246059 (abstract and full text, PMC7870008): settlement of Iceland in the Viking Age debated, some evidence almost all Scandinavian, other evidence a mix with people of Scottish and Irish ancestry; 3D comparison of basicrania (cranial bases) of skeletons from archaeological sites in Iceland, Scandinavia and the British Isles; founding population likely roughly equal numbers of Scandinavians and people from the British Isles; British Isles immigrants included southern British as well as Scottish and Irish ancestry; the southern British finding is novel (no published study had identified southern Britain as a substantial source); first author Kimberly A. Plomp",
+          "url": "https://doi.org/10.1371/journal.pone.0246059"
+        }
+      ],
+      "notes": "History and archaeology (Viking Age Iceland, bioarchaeology). Main idea spread across the debate and the two results; the key paraphrases 'southern British ancestry' as 'a previously overlooked region of origin', which the paper supports ('does not have a precedent in the literature'). Distractors: A overstated, C invented comparison, D overstated ranking that misuses the southern British detail. Idea check: no hits for Plomp, basicranial, cranial base; Iceland items in the bank concern the settlement date and Ingólfr Arnarson (Inferences), sagas, horses and parchment survival, not the founders' ancestry.",
+      "band_target": 6,
+      "word_count": 99,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "core claim confirmed (PMC7870008 abstract): roughly equal Scandinavians and British Isles; southern British as well as Scottish and Irish ancestry; the second finding 'novel'",
+          "first and last sentences near-copied the abstract; rewritten and trimmed",
+          "key's 'previously overlooked region' said more than the paper ('novel', 'raises a new possibility'); now 'an additional region from which some of them may have come'"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Main idea spread over the debate and two results; key paraphrased; A and D each misuse a true detail. Band 6, at the easier end."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T1.hard.w10b2_05",
+      "template": "T1",
+      "subtype": "Main idea",
+      "tier": "hard",
+      "passage": "People who leave bequests presumably expect no future benefit for themselves, so the way they divide their estates gives economists a rare chance to study unselfish generosity outside the laboratory. Mikael Elinder and colleagues examined digitized estate reports, which record exactly how each person’s wealth was divided, for everyone in Sweden who died in 2002 or 2003. Most of the wealth went to family members, both genetic relatives (children) and nongenetic ones (partners), while other relatives, friends, and charities, which stand in for strangers, received only very small shares.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Swedish estate records reveal that people who died in 2002 or 2003 often left larger shares to charities than to relatives outside their immediate families.",
+        "Because many bequests are made in expectation of some benefit, estate divisions say less about genuine generosity than economists had once hoped.",
+        "Estate divisions in Sweden suggest that generosity follows genetic kinship, since offspring generally received considerably larger shares than partners did.",
+        "Estate records suggest that the generosity people show when they can expect nothing in return is directed mainly toward their closest family members."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that bequests let economists study “unselfish generosity,” since people who leave them “presumably expect no future benefit for themselves.” Elinder and colleagues found that “Most of the wealth went to family members,” while other relatives, friends, and charities “received only very small shares.” Choice D combines these points: generosity that expects no reward goes mainly to close family.",
+      "distractors": {
+        "A": {
+          "recipe": "contradicts the text",
+          "why_wrong": "Charities, like other relatives, received “only very small shares”; the text never says charities received more than relatives outside the immediate family."
+        },
+        "B": {
+          "recipe": "contradicts the text (reverses the premise)",
+          "why_wrong": "The text presents bequests as made by people who “presumably expect no future benefit for themselves,” which is why they are useful for studying generosity."
+        },
+        "C": {
+          "recipe": "twisted detail (invented comparison within the family)",
+          "why_wrong": "The text groups children and partners together as receiving most of the wealth and never says children received more than partners; partners are “nongenetic” family, so the finding does not show generosity following genetic kinship."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.20",
+        "3.11"
+      ],
+      "sources": [
+        {
+          "what": "Elinder M, Engström P, Erixson O 2021, The last will: Estate divisions as a testament of to whom altruism is directed, PLoS ONE 16(7): e0254492 (abstract and full text, PMC8318293): insofar as bequests are given without the prospect of future personal benefits, they are presumably intrinsically motivated, so estate divisions offer a rare opportunity to study intrinsically motivated prosocial behavior in the field; digitized estate reports for all individuals in Sweden who died in 2002 and 2003, showing in detail how decedents distributed bequests; family members, genetic (offspring) and non-genetic (partner), receive the lion's share; other relatives, friends and strangers (represented by charities) receive only very small shares; altruism primarily directed towards close family; first author Mikael Elinder",
+          "url": "https://doi.org/10.1371/journal.pone.0254492"
+        }
+      ],
+      "notes": "Social science (economics of altruism). Main idea spread across the method's rationale and the finding; the key carries both (no return expected + close family). The hedge ('suggest') follows the abstract ('The results suggest'). C is the closest trap: it reads the result as genetic kinship, which the inclusion of nongenetic partners undercuts. Idea check: no hits for Elinder, estate divisions or bequest studies; bequest hits are literary (Jane Barlow) and the Smithson bequest; giving and generosity items in the bank are lab or donation-pledge studies, not estates.",
+      "band_target": 6,
+      "word_count": 91,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "core claim confirmed (PMC8318293 abstract): all Swedish decedents 2002-2003, offspring and partner receive the lion's share, other relatives, friends and charities very small shares, altruism directed mainly to close family",
+          "passage near-copied the abstract in all three sentences; rewritten in own words; C why_wrong quote updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Main idea joins the method's rationale and the finding; C is a close trap (genetic kinship) undone by the nongenetic partners. Solid band 6."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T2.hard.w10b2_06",
+      "template": "T2",
+      "subtype": "Main idea",
+      "tier": "hard",
+      "passage": "Studies have found that human homes contain a less diverse range of microbes than outdoor environments do, many of them originating from the residents’ own bodies. Megan Thoemmes and colleagues predicted the same for the beds that wild chimpanzees in Tanzania’s Issa Valley construct from interwoven branches and leaves: microbes less diverse than those on nearby vegetation and coming mostly from the chimpanzees’ bodies. Instead, the beds held about as many kinds of microbes as the nearby vegetation, mostly species common in the surrounding environment, and differences between beds depended almost entirely on season and elevation. The team also found only four parasitic arthropods.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Although chimpanzee beds were expected to resemble human homes in harboring mainly organisms from their occupants’ bodies, the life found in them largely matched that of the surrounding environment.",
+        "Like human homes, chimpanzee beds contain microbial communities that are less diverse than those of nearby vegetation, though seasonal changes can alter which microbes are present.",
+        "Because chimpanzees weave their beds from fresh branches and leaves, the beds harbor more parasitic arthropods than researchers had expected but fewer body-associated microbes.",
+        "The study suggests that season and elevation may shape the microbes found in human homes more strongly than the residents’ own bodies do."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers predicted that the beds would resemble human homes, with “microbes less diverse than those on nearby vegetation and coming mostly from the chimpanzees’ bodies.” “Instead,” the beds “held about as many kinds of microbes as the nearby vegetation,” mostly “species common in the surrounding environment,” and the team found “only four parasitic arthropods.” Choice A states both the expectation and the finding that overturned it: the beds’ life resembled that of their surroundings.",
+      "distractors": {
+        "B": {
+          "recipe": "contradicts the text (affirms the prediction) with a true detail",
+          "why_wrong": "Season did matter, but the beds “held about as many kinds of microbes as the nearby vegetation,” so they were not less diverse, as the researchers had predicted from human homes."
+        },
+        "C": {
+          "recipe": "twisted detail (reversed finding plus invented cause)",
+          "why_wrong": "The team found “only four” parasitic arthropods, not more than expected, and the text never links the bed materials to either result."
+        },
+        "D": {
+          "recipe": "revises the wrong thing",
+          "why_wrong": "Season and elevation explained differences between the chimpanzee beds; the text reports nothing new about human homes, whose microbes it says often originate “from the residents’ own bodies.”"
+        }
+      },
+      "models": [
+        "3.4",
+        "3.6",
+        "3.21"
+      ],
+      "sources": [
+        {
+          "what": "Thoemmes MS, Stewart FA, Hernandez-Aguilar RA, Bertone MA, Baltzegar DA, Borski RJ, Cohen N, Coyle KP, Piel AK, Dunn RR 2018, Ecology of sleeping: the microbial and arthropod associates of chimpanzee beds, Royal Society Open Science 5: 180382 (abstract and full text, PMC5990838): human homes hold organisms less diverse than outdoors and strongly sourced by human bodies; based on human homes, the team hypothesized that chimpanzee bed microbes would be less diverse than those on nearby branches and leaves and primarily body-associated; beds sampled in the Issa Valley, western Tanzania; beds built by interweaving branches with a leafy mattress; wet vs dry season and elevation explained nearly all variation in microbial diversity and community structure; dominant signal environmental microbes; just four ectoparasitic arthropod specimens, none specialized on chimpanzees",
+          "url": "https://doi.org/10.1098/rsos.180382"
+        }
+      ],
+      "notes": "Natural science (primatology, microbial ecology). View then correction: expectation drawn from human homes, overturned by the bed samples. Key carries both halves (expected X, found Y) and paraphrases 'environmental species' as 'matched that of the surrounding environment' (the abstract: 'the life to which chimpanzees are exposed while in their beds is predominately the same as that of the surrounding environment'). 'Parasitic arthropods' simplifies 'ectoparasitic arthropod specimens'. Idea check: the only chimpanzee-bed hit in the corpus is a nest-tree choice study (Samson and Hunt 2014, Inferences); no bed-microbe, built-environment or home-microbiome item in any skill (grep indoor, microbiome, household microb, Thoemmes, Issa).",
+      "band_target": 6,
+      "word_count": 99,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "core claim confirmed (PMC5990838 abstract and full text): prediction from human homes, season and elevation explain nearly all variation, environmental microbes dominate, four ectoparasitic arthropods; full text: bed diversity similar to the surrounding environment (no richness or Shannon difference)",
+          "B (beds less diverse, like homes) was not contradicted by the passage, which never reported the diversity result; added that the beds held about as many kinds of microbes as nearby vegetation, so B now plainly fails",
+          "rewritten in own words and trimmed from 120 to 104 words (model median 85)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "View then correction across three sentences; B keeps the prediction with a true seasonal detail, D revises the wrong object. Band 6."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T2.hard.w10b2_07",
+      "template": "T2",
+      "subtype": "Main idea",
+      "tier": "hard",
+      "passage": "The feeling of confronting more information than anyone could possibly absorb is often treated as a purely modern problem, a side effect of digital technology. In Too Much to Know (2010), however, historian Ann M. Blair argues that the feeling is far older. Once the printing press had made books abundant, European scholars of the 1500s and 1600s expressed anxieties about the flood of reading matter in terms much like ours. Blair also examines the inventive and sometimes peculiar methods those scholars developed in response, from elaborate systems for taking notes to enormous reference books written in Latin.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Blair argues that the printing press relieved early modern scholars of the burden of excessive information by making reference books much easier to obtain.",
+        "Although early modern scholars complained about the abundance of books, Blair finds that their complaints differed in important ways from present-day concerns about information.",
+        "The sense of having more information than one can manage, often regarded as a recent problem, was familiar to scholars centuries ago, who devised ways of coping with it.",
+        "Blair suggests that the techniques modern search technologies use to organize information developed directly out of early modern Latin reference books."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text first gives a common view, that information overload is “a purely modern problem.” It then reports Blair’s argument against it: once the printing press “had made books abundant,” scholars of the 1500s and 1600s “expressed anxieties about the flood of reading matter in terms much like ours,” and they developed methods “in response,” from “elaborate systems for taking notes” to “enormous reference books written in Latin.” Choice C states both points: the problem is older than usually thought, and scholars then found ways to cope.",
+      "distractors": {
+        "A": {
+          "recipe": "twisted detail (reversed role of the press)",
+          "why_wrong": "In the text the printing press made books abundant, which is what scholars were anxious about; the reference books were developed in response to that abundance, not relief provided by the press."
+        },
+        "B": {
+          "recipe": "contradicts the text",
+          "why_wrong": "Blair finds that the early modern scholars expressed their anxieties “in terms much like ours,” not in ways that differed importantly from present-day concerns."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (invented lineage)",
+          "why_wrong": "The text never mentions search technologies or claims that any modern tool descends from early modern reference books."
+        }
+      },
+      "models": [
+        "3.4",
+        "3.21",
+        "3.6"
+      ],
+      "sources": [
+        {
+          "what": "Yale University Press, Ann M. Blair, Too Much to Know: Managing Scholarly Information before the Modern Age (2010), publisher description: the sense of information overload is not unique to modern times; the invention of the printing press and the ensuing abundance of books provoked sixteenth- and seventeenth-century European scholars to register complaints very similar to our own; Blair focuses on Latin reference books in print in early modern Europe and the sophisticated and sometimes idiosyncratic techniques scholars and readers developed; review quoted on the page notes the discussion of early modern note taking",
+          "url": "https://yalebooks.yale.edu/book/9780300165395/too-much-to-know/"
+        }
+      ],
+      "notes": "History of the book and of scholarship. View then correction: 'often treated as a purely modern problem' then 'however' Blair's argument. Key is two-part (older than thought + coping techniques), paraphrased away from the passage (no 'printing', 'reference', 'complaints'). Distractors: reversed role of the press (A), contradiction of 'very similar to our own', the publisher's own wording (B), invented modern lineage suggested by a reviewer's 'human search engines' line that is not in the passage (D). Idea check: no hits for information overload, Blair, Too Much to Know; reference-book items in the bank are about specific encyclopedias and field guides (TSP), not overload.",
+      "band_target": 6,
+      "word_count": 91,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "core claim confirmed on the Yale University Press page: overload not unique to modern times, printing press and abundance of books provoked 16th and 17th century complaints very similar to our own, Latin reference books, techniques scholars developed; note taking in a quoted review; Blair a Harvard professor of history",
+          "two sentences near-copied the publisher description ('complaints very similar to our own', 'sophisticated and sometimes idiosyncratic techniques that scholars and readers developed'); rewritten and trimmed; A and B why_wrong updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "View then correction with a two-part key paraphrased away from the passage; A reverses the press's role, D invents a lineage. Band 6, at the easier end."
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T5.medium.w10b2_08",
+      "template": "T5",
+      "subtype": "Explicit detail",
+      "tier": "medium",
+      "passage": "Working out how far inland a prehistoric tsunami reached is difficult, because the sediments it left behind were carried and mixed in complicated ways. Working in Koyadori, a narrow coastal valley in northeastern Japan, Daisuke Ishimura and a colleague noted that gravel on the beach there is rounded by the waves, whereas gravel from the valley’s streams is angular. By measuring the roundness of the stones in tsunami deposits, the researchers calculated what proportion came from each source, and they found that this proportion changes abruptly at a consistent fraction of a tsunami’s inland reach, allowing them to estimate the reach of tsunamis over the last 4,000 years.",
+      "stem": "According to the text, how did Ishimura and his colleague estimate how far past tsunamis traveled inland?",
+      "options": [
+        "They compared the heights of past tsunamis recorded in historical documents with the thickness of each tsunami’s deposits.",
+        "They used the shapes of the stones in tsunami deposits to determine how much of the gravel had come from the beach and how much from streams.",
+        "They measured how far ordinary storm waves carry rounded beach gravel up the valley and compared that distance with the extent of tsunami deposits.",
+        "They dated the angular gravel in the upper valley to find out which tsunamis had reached the streams there."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says beach gravel is “rounded by the waves” and stream gravel “is angular.” By “measuring the roundness of the stones in tsunami deposits,” the researchers worked out “what proportion came from each source,” and the point where that proportion changes let them estimate each tsunami’s reach. Choice B describes this method.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text mentions neither historical records of tsunami heights nor the thickness of the deposits."
+        },
+        "C": {
+          "recipe": "twisted detail (recombines passage nouns)",
+          "why_wrong": "The waves are mentioned only as what rounds the beach gravel; the text describes no measurements of storm waves."
+        },
+        "D": {
+          "recipe": "twisted detail",
+          "why_wrong": "The researchers used the angular stream gravel to tell sources apart by shape, not to date anything."
+        }
+      },
+      "models": [
+        "2.23",
+        "2.14",
+        "2.3"
+      ],
+      "sources": [
+        {
+          "what": "Ishimura D, Yamada K 2019, Palaeo-tsunami inundation distances deduced from roundness of gravel particles in tsunami deposits, Scientific Reports 9: 10251 (abstract and full text, PMC6635351): estimating palaeo-tsunami inundation distance from sediments is not simple because deposits reflect complex transport; study site Koyadori, a narrow V-shaped coastal valley on the Sanriku Coast, Iwate Prefecture; beach gravels rounded by sea waves, fluvial gravels angular; roundness measured by image analysis to calculate the mixture ratio of sources in tsunami deposits; abrupt change in the mixture ratio at a constant percentile of normalised inundation distance, regardless of tsunami magnitude; allowed estimating inundation distances of palaeo-tsunamis over the last 4000 years; first author Daisuke Ishimura",
+          "url": "https://doi.org/10.1038/s41598-019-46584-z"
+        }
+      ],
+      "notes": "Earth science (geology, natural hazards). Explicit detail, method frame ('how did ... determine') as in 2.23; distinct from items 09 (difference) and 10 (surprise). 'A consistent fraction of a tsunami's inland reach' renders 'constant percentile in normalised distance'. A uses details from the paper (historical run-up records) that the passage omits. Idea check: no hits for roundness or Koyadori; tsunami-deposit items in the bank concern dating a skull (Aitape), a 3,800-year-old Chilean tsunami and a lake slide (Sils), not estimating inundation distance from sediment sources.",
+      "word_count": 105,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "core claim confirmed (Sci Rep abstract and PMC6635351 full text: Koyadori valley, beach gravel rounded, fluvial angular, mixture ratio, abrupt change at a constant percentile, last 4000 years)",
+          "first sentence near-copied the abstract; reworded"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T5.medium.w10b2_09",
+      "template": "T5",
+      "subtype": "Explicit detail",
+      "tier": "medium",
+      "passage": "The following text is from Ivan Turgenev’s 1852 short story collection A Sportsman’s Sketches (translated by Constance Garnett in 1895). The narrator, a hunter, is spending several days in the household of Hor, a peasant, and has become acquainted with Hor’s friend Kalinitch.\n\nThe two friends were not at all alike. Hor was a positive, practical man, with a head for management, a rationalist; Kalinitch, on the other hand, belonged to the order of idealists and dreamers, of romantic and enthusiastic spirits. Hor had a grasp of actuality—that is to say, he looked ahead, was saving a little money, kept on good terms with his master and the other authorities; Kalinitch wore shoes of bast [woven plant fiber], and lived from hand to mouth. Hor had reared a large family, who were obedient and united; Kalinitch had once had a wife, whom he had been afraid of, and he had had no children.",
+      "stem": "According to the text, what is one difference between Hor and Kalinitch?",
+      "options": [
+        "Hor is suspicious of the authorities, whereas Kalinitch takes care to stay on good terms with them.",
+        "Kalinitch has raised a large and close family, whereas Hor has never had any children.",
+        "Hor would rather spend his days hunting, whereas Kalinitch prefers to stay at home with his bees.",
+        "Hor prepares carefully for the future, whereas Kalinitch makes little provision for it."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says that Hor “looked ahead” and “was saving a little money,” while Kalinitch “lived from hand to mouth.” So Hor plans for the future and Kalinitch does little to provide for it, which is what choice D says.",
+      "distractors": {
+        "A": {
+          "recipe": "twisted detail (attributes swapped)",
+          "why_wrong": "It is Hor who “kept on good terms with his master and the other authorities”; the text gives Kalinitch no such trait."
+        },
+        "B": {
+          "recipe": "twisted detail (attributes swapped)",
+          "why_wrong": "The text reverses this: Hor “had reared a large family,” while Kalinitch “had had no children.”"
+        },
+        "C": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The excerpt says nothing about either man’s preference for hunting or for staying at home."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.10",
+        "2.3"
+      ],
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook 8597, Ivan Turgenev, A Sportsman's Sketches, Volume I, translated by Constance Garnett, story I, Hor and Kalinitch: the excerpt is a contiguous run of sentences from the paragraph beginning 'That day I started out to hunt four hours later than usual', copied exactly (the double hyphen printed as an em dash); the bracketed gloss [woven plant fiber] is added",
+          "url": "https://www.gutenberg.org/ebooks/8597"
+        },
+        {
+          "what": "Wikipedia, A Sportsman's Sketches: 1852 cycle of short stories by Ivan Turgenev, first published singly in The Contemporary 1847 to 1851 and in book form in 1852; Khor and Kalinych the first story; the narrator spends time with two peasants, Khor, a capable man with a large family, and Kalinych, the opposite of Khor",
+          "url": "https://en.wikipedia.org/wiki/A_Sportsman%27s_Sketches"
+        }
+      ],
+      "notes": "Literary prose (Russian story cycle in translation). Explicit detail, difference frame (as in 2.26). The excerpt starts at a sentence boundary and runs unbroken to a sentence end, so 'is from'; the gloss is in brackets as CB does. Key paraphrases 'looked ahead, was saving a little money' and 'lived from hand to mouth'. Two distractors swap the men's traits (A, B) and one invents a preference (C); the omitted rest of the paragraph (Kalinitch reveres his master) is not used. Turgenev's only other bank excerpt is A House of Gentlefolk (TSP); no hits for Hor, Kalinitch, Kalinych.",
+      "word_count": 110,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "excerpt confirmed word for word against Gutenberg #8597 (Hor and Kalinitch): one unbroken run of four sentences, double hyphen as em dash, one bracketed gloss; no cuts",
+          "intro gave no translation year; CB writes 'translated by X in YEAR': now 'translated by Constance Garnett in 1895' (Heinemann edition of 1895, archive.org records); intro (three days at Hor's) confirmed"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T5.medium.w10b2_10",
+      "template": "T5",
+      "subtype": "Explicit detail",
+      "tier": "medium",
+      "passage": "Over the past decade, the fly Drosophila suzukii has spread internationally as a pest of fruit crops, largely because it lays its eggs in fresh, ripening fruit. Searching for natural resistance, Lasse Bräcker and colleagues studied a line of woodland strawberry from which few adult flies emerged and found that its fruit contained unusually high concentrations of methyl anthranilate, a compound that, on its own, killed developing fly embryos. Surprisingly, adult females were attracted to the compound at certain concentrations and even preferred surfaces containing it as places to lay their eggs.",
+      "stem": "According to the text, what was surprising about the female flies’ response to methyl anthranilate?",
+      "options": [
+        "They tended to lay their eggs where the compound was present even though it is lethal to their embryos.",
+        "They avoided the compound entirely, which explains why so few adult flies emerged from the resistant strawberries.",
+        "They were unharmed by the compound as adults but laid fewer eggs after being exposed to high concentrations of it.",
+        "They were attracted to the compound only after their eggs had failed to develop in fruit that lacked it."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says methyl anthranilate “killed developing fly embryos,” yet, “Surprisingly,” adult females “were attracted to the compound” and “even preferred surfaces containing it as places to lay their eggs.” The surprise is that the females favored the very compound that kills their offspring, as choice A says.",
+      "distractors": {
+        "B": {
+          "recipe": "contradicts the text (the expected response)",
+          "why_wrong": "The females “were attracted to the compound” rather than avoiding it; few flies emerged because the compound killed the embryos."
+        },
+        "C": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text says nothing about the compound’s effect on adult flies or about females laying fewer eggs after exposure."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (invented sequence)",
+          "why_wrong": "The text gives no condition for the attraction other than “certain concentrations” and never mentions earlier failed eggs."
+        }
+      },
+      "models": [
+        "2.16",
+        "2.21",
+        "2.27"
+      ],
+      "sources": [
+        {
+          "what": "Bräcker LB, Gong X, Schmid C, Dawid C, Ulrich D, Phung T, Leonhard A, Ainsworth J, Olbricht K, Parniske M, Gompel N 2020, A strawberry accession with elevated methyl anthranilate fruit concentration is naturally resistant to the pest fly Drosophila suzukii, PLoS ONE 15(6): e0234040 (abstract and full text, PMC7266294): over the past decade D. suzukii became a global invasive fruit pest, enabled by laying eggs into fresh, ripening fruit; accessions that reduced adult fly emergence; a resistant woodland strawberry (Fragaria vesca) accession enriched in methyl anthranilate; the compound alone triggers embryo lethality in a concentration-dependent manner; surprisingly, adult females are attracted to it at certain concentrations and prefer to lay on substrates enriched in it; first author Lasse B. Bräcker",
+          "url": "https://doi.org/10.1371/journal.pone.0234040"
+        }
+      ],
+      "notes": "Natural science (entomology, agriculture). Explicit detail, 'what was surprising' frame as in 2.16; distinct from item 09 (difference) and item 08 (method). 'A line of woodland strawberry' renders 'accession' of Fragaria vesca. Distractors: B gives the expected avoidance (the result the text rejects), C and D invent effects and conditions. Idea check: no hits for suzukii, methyl anthranilate, Bräcker; the only Drosophila item in the bank is D. sechellia on noni fruit and wasp eggs (CoE); strawberry items concern organic taste, plate color and pollinators.",
+      "word_count": 94,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "core claim confirmed (PMC7266294 abstract): methyl anthranilate alone lethal to embryos; surprisingly, females attracted at certain concentrations and prefer to lay on enriched substrates",
+          "two sentences near-copied the abstract; reworded; key reworded so it no longer echoes the passage"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T1.medium.w10b2_11",
+      "template": "T1",
+      "subtype": "Main idea",
+      "tier": "medium",
+      "passage": "Early written accounts of St Anthony of Padua, a preacher who died in 1231, describe him both as naturally corpulent and as swollen with dropsy, an accumulation of fluid in the body, and painters and sculptors have interpreted these sources in different ways. To determine his actual physique, Jessica Mongillo and colleagues applied equations that estimate body mass from bones to measurements of the saint’s skeleton documented in 1981. Their analysis suggests that he was of normal weight when he finished growing but overweight as an adult. It also suggests that dropsy, probably caused by heart failure, contributed to the swelling of his abdomen.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Measurements of St Anthony’s skeleton indicate that he was never overweight and that early accounts mistook the effects of dropsy for corpulence.",
+        "Artists who portrayed St Anthony as heavy relied on later legends rather than on the early written accounts of his appearance.",
+        "Skeletal evidence suggests that St Anthony’s large build reflected both his weight as an adult and an illness that caused swelling.",
+        "Dropsy was common among preachers in the thirteenth century, which explains why so many of them were described as corpulent."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The accounts describe the saint “both as naturally corpulent and as swollen with dropsy.” The researchers’ analysis “suggests that he was of normal weight when he finished growing but overweight as an adult,” and it also suggests that “dropsy, probably caused by heart failure, contributed to the swelling of his abdomen.” Both causes, then, contributed to his size, as choice C says.",
+      "distractors": {
+        "A": {
+          "recipe": "contradicts the text",
+          "why_wrong": "The analysis suggests the saint was “overweight as an adult,” so he was not never overweight, and the text does not say the accounts confused dropsy with corpulence."
+        },
+        "B": {
+          "recipe": "twisted detail",
+          "why_wrong": "The text says painters and sculptors “have interpreted these sources in different ways”; it never says they relied on later legends instead."
+        },
+        "D": {
+          "recipe": "too broad (unsupported generalization)",
+          "why_wrong": "The text concerns one preacher; it says nothing about how common dropsy was among preachers of the time."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.12",
+        "2.22"
+      ],
+      "sources": [
+        {
+          "what": "Mongillo J, Vescovo G, Bramanti B 2021, Belly fat or bloating? New insights into the physical appearance of St Anthony of Padua, PLoS ONE 16(12): e0260505 (abstract and full text, PMC8691610): St Anthony (Lisbon 1195 to Padua 1231); literary sources described him as naturally corpulent or with a swollen abdomen due to dropsy (fluid accumulation), the Legenda Raymondina reporting both; painters and sculptors made different use of the sources; body mass estimation equations applied to osteometric measurements taken in 1981 at the recognition of his remains; weight normal at the end of growth, overweight in adult age; dropsy likely due to chronic heart failure contributed to the bloated abdomen; sources likely called him corpulent because he was probably overweight and also swollen from dropsy; first author Jessica Mongillo",
+          "url": "https://doi.org/10.1371/journal.pone.0260505"
+        }
+      ],
+      "notes": "History and bioarchaeology. Study report, medium: the key joins two findings (adult overweight + dropsy) and abstracts them ('large build reflected both'). The hedges follow the paper ('suggests', 'likely caused by heart failure'). Distractors: A contradiction (never overweight), B twisted detail about the artists, D too broad. Idea check: no hits for dropsy, Mongillo, St Anthony of Padua; Padua appears only for its university (RS, CoE); no item estimates a historical person's body mass from the skeleton.",
+      "word_count": 101,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "core claim confirmed (PMC8691610 abstract and conclusions): normal weight at end of growth, overweight in adult age, dropsy likely from chronic heart failure contributed to the bloated abdomen; earliest sources report both conditions",
+          "'dropsy ... later added' narrowed: the paper dates the dropsy only to 'an uncertain moment in his life'; reworded in own words and split into shorter sentences"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T1.medium.w10b2_12",
+      "template": "T1",
+      "subtype": "Main idea",
+      "tier": "medium",
+      "passage": "Music streaming services record the moment at which a listener abandons one song and selects another, an event known as a skip. Analyzing more than three billion skips collected by Spotify, Nicola Montecchio and colleagues found that each song has a characteristic pattern of skips, which remains consistent across different groups of listeners and different dates. Bursts of skipping also regularly occur shortly after the points where one section of a song gives way to another, such as the transition from a verse to a chorus. The researchers then used such behavioral data to improve software that identifies a song’s structure from its audio alone.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Listeners skip songs far more often on some dates than on others, a pattern that has little to do with how the songs are organized.",
+        "The points at which listeners abandon songs tend to reflect how those songs are organized, and data on them can help software recognize musical structure.",
+        "Software that detects the sections of songs has become accurate enough that streaming services now use it to decide which songs to recommend.",
+        "Listeners usually skip a song as soon as its chorus begins, which suggests that the chorus is the least popular section of most songs."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers found that “Bursts of skipping also regularly occur shortly after the points where one section of a song gives way to another,” and they “used such behavioral data to improve software that identifies a song’s structure.” Choice B combines both points: skipping tracks song structure, and skip data can help software detect that structure.",
+      "distractors": {
+        "A": {
+          "recipe": "contradicts the text",
+          "why_wrong": "Each song’s pattern of skips “remains consistent across ... different dates,” and skipping was tied to the points where one section gives way to another."
+        },
+        "C": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text says the skip data improved structure-detecting software, not that streaming services use such software to recommend songs."
+        },
+        "D": {
+          "recipe": "overstated (twisted detail)",
+          "why_wrong": "Skips come in bursts after section changes in general, the change from a verse to a chorus being one example; the text never says listeners usually skip at the chorus or that choruses are unpopular."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.12",
+        "2.25"
+      ],
+      "sources": [
+        {
+          "what": "Montecchio N, Roy P, Pachet F 2020, The skipping behavior of users of music streaming services and its relation to musical structure, PLoS ONE 15(9): e0239418 (abstract and full text, PMC7526936): skip is the point at which users stop listening and start streaming another song; over 3 billion skipping events collected from Spotify (all authors Spotify employees); correlation between the time distribution of skips and musical structure (sections such as intro, verse, chorus); skip profiles specific to individual songs and independent of user cohort and date; surges in skips regularly follow section boundaries after a short delay; behavioral data used to train a predictor of musical structure from acoustic content, improving accuracy; first author Nicola Montecchio",
+          "url": "https://doi.org/10.1371/journal.pone.0239418"
+        }
+      ],
+      "notes": "Technology and arts (music information retrieval). Study report, medium: the main idea joins the finding and the application. D misuses the passage's example (verse to chorus). Idea check: no hits for skipping songs, skip profile or Montecchio; streaming items in the bank and official set concern live-music economics, social features of platforms (official CTC and CoE) and loudness normalization (Inferences), none about skip timing.",
+      "word_count": 102,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "core claim confirmed (PMC7526936 abstract and full text: over 3 billion skips from Spotify; skip profiles song-specific, independent of cohort and date; 'surges in skips regularly follow section boundaries, after a short delay'; behavioral data improve structure prediction from audio)",
+          "passage copied the paper's sentence on surges after section boundaries; reworded, sentence split (medium sentence length was over CB's), trimmed"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T4_prose.medium.w10b2_13",
+      "template": "T4_prose",
+      "subtype": "Main idea",
+      "tier": "medium",
+      "passage": "The following text is from Charles G. D. Roberts’s 1900 novel The Heart of the Ancient Wood. Miranda, a young girl, lives with her mother, Kirstie, in a cabin in a forest clearing. Kirstie has just forbidden Miranda to approach the animal that Miranda affectionately calls “the nice big dog,” which Kirstie insists is a bear.\n\nKirstie was a little fluttered and thrown off her poise at the idea of Miranda encountering the great animal alone, and perhaps attempting to bring it home to play with; so she forgot for a moment the wonted stringency of her logic. As for Miranda, she consented to obey, and held her tongue; but she clung secretly to her own opinion on the subject of the big dog. She knew very well that the fascinating animal did not want to eat her; and her mother’s order seemed to her just one of those bits of maternal perversity which nobody can ever hope to understand.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Miranda is so frightened by her mother’s warning that she resolves never to go into the forest alone again.",
+        "Kirstie realizes that her warning was illogical and decides to let Miranda visit the animal under her supervision.",
+        "Miranda argues with her mother, insisting that the animal she has seen is a friendly dog rather than a bear.",
+        "Miranda agrees to obey her mother’s order but privately remains convinced that the animal means her no harm."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says that Miranda “consented to obey, and held her tongue,” but “clung secretly to her own opinion” and “knew very well that the fascinating animal did not want to eat her.” Choice D captures both parts: outward obedience and a private conviction that the animal is harmless.",
+      "distractors": {
+        "A": {
+          "recipe": "opposite feeling (tonal misreading)",
+          "why_wrong": "Miranda is not frightened; she is sure the animal “did not want to eat her” and finds her mother’s order merely puzzling."
+        },
+        "B": {
+          "recipe": "misread signal",
+          "why_wrong": "The text says Kirstie “forgot for a moment the wonted stringency of her logic,” not that she noticed this or changed her order; nothing suggests she lets Miranda visit the animal."
+        },
+        "C": {
+          "recipe": "contradicts the text",
+          "why_wrong": "Miranda “held her tongue” and kept her opinion “secretly,” so she does not argue with her mother."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.11",
+        "2.17"
+      ],
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook 47671, Charles G. D. Roberts, The Heart of the Ancient Wood, chapter V (Kroof, the She-bear): paragraph copied exactly; preceding paragraphs give the context (Miranda calls the bear “the nice big dog”; Kirstie: “That ain’t a dog; that’s a bear”)",
+          "url": "https://www.gutenberg.org/ebooks/47671"
+        },
+        {
+          "what": "Internet Archive catalog: The Heart of the Ancient Wood, New York and Boston, Silver, Burdett and Company, 1900 (first edition; the Gutenberg text is the 1902 Methuen edition, which retains the Silver, Burdett copyright notice)",
+          "url": "https://archive.org/details/heartofancientwo00robe_0"
+        }
+      ],
+      "notes": "Literary prose (Canadian novel, 1900). Excerpt is one full paragraph, unchanged, so 'is from'. The key names the character and her state in two parts (outward obedience, private conviction), as in 2.17 and 1.14. Distractors: opposite feeling (A), the narrator's comment on Kirstie's logic misread as Kirstie's own realization (B), contradiction of 'held her tongue' (C). Idea and source check: Roberts's only other bank excerpt is A Treason of Nature from The Kindred of the Wild (WIC); no hits for Heart of the Ancient Wood, Kroof or Miranda in this novel.",
+      "word_count": 104,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "excerpt confirmed word for word against Gutenberg #47671 ch. V (one full paragraph, no cuts); intro confirmed from the preceding paragraphs ('the nice big dog', Kirstie: 'that's a bear'; chapter 'The Cabin in the Clearing'); 1900 first edition per archive.org"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T6.medium.w10b2_14",
+      "template": "T6",
+      "subtype": "Supported detail",
+      "tier": "medium",
+      "passage": "Many climbing plants attach themselves to supports with tendrils, slender structures that coil around whatever they encounter. Biologist Yuya Fukano discovered, however, that the tendrils of the vine Cayratia japonica typically avoid coiling around leaves of their own species, which are particularly rich in compounds called oxalates. In Fukano’s laboratory experiments, the more oxalate a leaf contained, the less likely a tendril touching it was to coil around it, and the tendrils also avoided plastic sticks that had been coated with oxalate.",
+      "stem": "Based on the text, what would most likely happen if a C. japonica tendril touched a leaf of another plant species that contained very little oxalate?",
+      "options": [
+        "The tendril would likely coil around the leaf, since a leaf so low in oxalate would not prompt the tendril to avoid it.",
+        "The tendril would likely avoid the leaf, since the text indicates that C. japonica tendrils coil only around their own species.",
+        "The tendril would likely coil around the leaf only after it had first touched a plastic stick coated with oxalate.",
+        "The tendril would likely release oxalate onto the leaf to test whether the leaf belonged to its own species."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says that “the more oxalate a leaf contained, the less likely a tendril touching it was to coil around it,” and that tendrils avoided even plastic sticks “coated with oxalate.” Oxalate is therefore the cue the tendrils avoid. A leaf with very little oxalate would give little of that cue, so the tendril would most likely coil around it, as tendrils normally coil around “whatever they encounter.”",
+      "distractors": {
+        "B": {
+          "recipe": "contradicts the text (reverses the finding)",
+          "why_wrong": "The text says the tendrils typically avoid coiling around leaves of their own species, not that they coil only around them."
+        },
+        "C": {
+          "recipe": "twisted detail (recombines the experiments)",
+          "why_wrong": "The oxalate-coated sticks were something the tendrils avoided; nothing suggests that touching one is needed before a tendril will coil."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (invented mechanism)",
+          "why_wrong": "The text describes tendrils detecting oxalate in what they touch, not releasing oxalate onto it."
+        }
+      },
+      "models": [
+        "2.19",
+        "2.1",
+        "3.5"
+      ],
+      "sources": [
+        {
+          "what": "Fukano Y 2017, Vine tendrils use contact chemoreception to avoid conspecific leaves, Proceedings of the Royal Society B 284: 20162650 (abstract; author Yuya Fukano from the PMC5360923 front matter via NCBI E-utilities): tendrils of Cayratia japonica (Vitaceae) appear to avoid conspecific leaves using contact chemoreception for oxalates, which are highly concentrated in C. japonica leaves; flexible plastic response to avoid coiling around conspecific leaves; coiling response negatively correlated with the oxalate content of contacted leaves; tendrils avoid oxalate-coated plastic sticks",
+          "url": "https://doi.org/10.1098/rspb.2016.2650"
+        }
+      ],
+      "notes": "Natural science (plant behavior). Chain: tendrils coil around what they touch + avoidance rises with oxalate content (and oxalate alone on a stick is avoided), so a leaf with little oxalate would likely be coiled around. The question is a prediction about a new case, unlike item 01's mechanism question. 'Generally avoid' follows the abstract's 'appear to avoid'. Idea check: no hits for Fukano, oxalate, chemoreception; plant kin recognition items in the bank (sea rocket roots, sagebrush volatiles) concern favoring relatives, not tendrils avoiding their own species by a contact chemical; climbing-plant hits are a jade vine Boundaries item only.",
+      "word_count": 82,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "core claim confirmed (Proc R Soc B abstract, PMC5360923): tendrils avoid conspecific leaves by contact chemoreception of oxalate, coiling negatively correlated with oxalate content, oxalate-coated plastic sticks avoided",
+          "minor rewording in own words; explanation and B why_wrong quotes updated"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T3.medium.w10b2_15",
+      "template": "T3",
+      "subtype": "Main idea",
+      "tier": "medium",
+      "passage": "The eighteenth-century Indian painter Nainsukh, a celebrated master of the Pahari style of the Punjab Hills, worked for some twenty years for Balwant Singh, a local ruler of Jasrota, a small state in the Himalayan foothills. Much Indian court painting of the period was highly formal, but many of Nainsukh’s portraits of his patron take a strikingly different approach. They depict Balwant Singh worshipping at a small shrine dressed only in a plain cloth, having his beard trimmed by the palace barber, or sitting beside a fire, wrapped in a shawl.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Nainsukh painted Balwant Singh more often than any other Pahari artist of the period painted a ruler.",
+        "Balwant Singh hired Nainsukh mainly to create images that would make his small state seem more powerful.",
+        "Nainsukh often portrayed his patron in ordinary, private moments rather than in the formal manner common in court painting.",
+        "Nainsukh gradually abandoned the Pahari style while working in Jasrota, adopting methods his patron preferred."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says that “Much Indian court painting of the period was highly formal” but that many of Nainsukh’s portraits of Balwant Singh “take a strikingly different approach,” depicting him “having his beard trimmed by the palace barber” or “sitting beside a fire, wrapped in a shawl.” Choice C sums up these examples: Nainsukh often showed his patron in everyday, private moments instead of in the usual formal manner.",
+      "distractors": {
+        "A": {
+          "recipe": "invented comparison",
+          "why_wrong": "The text never compares how often Nainsukh and other Pahari artists painted their rulers."
+        },
+        "B": {
+          "recipe": "contradicts the text (invented motive)",
+          "why_wrong": "The paintings described show the ruler in informal, everyday moments, unlike the formal court painting of the period; the text gives no such motive for hiring Nainsukh."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (chronological story)",
+          "why_wrong": "The text calls Nainsukh a master of the Pahari style and says nothing about his abandoning it or about methods his patron preferred."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.9",
+        "2.5"
+      ],
+      "sources": [
+        {
+          "what": "Victoria and Albert Museum, Raja Balwant Singh at worship, by Nainsukh, Jammu, ca. 1750 (collection record via api.vam.ac.uk): the raja at worship before a portable Vishnu shrine wearing only a plain white dhoti; this wonderfully intimate image is typical of the work of Nainsukh, who enjoyed a close creative dialogue with his patron Raja Balwant Singh; a rare glimpse of the daily ritual of the ruler; Nainsukh moved from Guler to the lesser court of Jasrota and worked for Balwant Singh for twenty years until his patron's death, Jasrota a small state affiliated to Jammu in the Pahari hills",
+          "url": "https://collections.vam.ac.uk/item/O72708/"
+        },
+        {
+          "what": "Victoria and Albert Museum, Raja Balwant Singh watching performers, by Nainsukh, ca. 1750 (collection record): 'the renowned Pahari painter Nainsukh'; Pahari a style of painting particular to the Punjab Hills; Balwant Singh (1724-1763), a local ruler, was from the 1740s until his death the patron of Nainsukh, who painted many portraits of him",
+          "url": "https://collections.vam.ac.uk/item/O96492/"
+        },
+        {
+          "what": "William Dalrymple, Delight of the Eye, Open magazine, 14 Oct 2015: in Jasrota Nainsukh broke free from the formality of so much Indian court art; images of quiet evenings where the raja, wrapped in a shawl, sits in front of a blazing fire; everyday yet oddly intimate scenes such as Balwant Singh's visit to the palace barber to have his beard trimmed",
+          "url": "https://openthemagazine.com/special/delight-of-the-eye"
+        },
+        {
+          "what": "Wikipedia, Nainsukh (background only): c. 1710 to 1778; employed by Balwant Singh for almost twenty years; intimate, informal scenes (beard trimmed, writing a letter, wrapped in a blanket by the fire)",
+          "url": "https://en.wikipedia.org/wiki/Nainsukh"
+        }
+      ],
+      "notes": "Arts (Indian painting). Profile: painter and patron, a contrast with formal court painting, examples, generalization in the key. Reviewer (w10b2): rebuilt on the V&A collection records and Dalrymple's Open magazine essay instead of Wikipedia; facts narrowed to those pages. Idea check (Python scan of satbank/rw, cb_api, waves w1 to w11, claims, round1/2): no hits for Nainsukh, Balwant, Jasrota, Guler; Pahari only in a Kangra painting Boundaries item; no informal-portrait-of-a-ruler item.",
+      "word_count": 87,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "profile rested on Wikipedia: replaced with the V&A collection records (O72708: intimate image typical of Nainsukh, twenty years with Balwant Singh until his death, Jasrota a small state, the raja at worship in a plain dhoti; O96492: renowned Pahari painter, Pahari the style of the Punjab Hills, Balwant Singh a local ruler) and William Dalrymple's 2015 Open magazine essay (formality of so much Indian court art; beard trimmed by the palace barber; wrapped in a shawl before a fire); Wikipedia kept as background",
+          "'minor ruler of the small principality' and 'court portraits generally displayed a ruler's magnificence' narrowed to the sources ('a local ruler of Jasrota, a small state', 'highly formal'); 'writing a letter' and 'looking out of a palace window' replaced by the V&A worship scene; key now 'rather than in the formal manner common in court painting'",
+          "naming check: no request about speaking Nainsukh's name on the pages fetched (an 18th-century painter)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T7.medium.w10b2_16",
+      "template": "T7",
+      "subtype": "Central question",
+      "tier": "medium",
+      "passage": "In many live-bearing fish, the mother packs her eggs with nutrient-rich yolk before they are fertilized, but in some species she instead nourishes her developing embryos through a placenta during pregnancy. Why would such an arrangement evolve? One hypothesis holds that a mother who provisions her young only after fertilization avoids carrying a mass of large, yolk-filled eggs early in pregnancy and therefore remains more slender, a potential advantage for an animal that must swim. Comparing the body shapes of a placental species, Poeciliopsis turneri, with a closely related nonplacental species, Mike Fleuren and colleagues found that P. turneri females were indeed more slender at the beginning of pregnancy.",
+      "stem": "Which question does the text most directly attempt to answer?",
+      "options": [
+        "How do fish embryos that develop inside their mothers obtain oxygen before birth?",
+        "What might explain why some live-bearing fish have evolved placentas?",
+        "Do fish with placentas give birth to more young than fish without placentas?",
+        "In how many families of fish has a placenta evolved independently?"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text asks, “Why would such an arrangement evolve?” referring to mothers nourishing embryos through a placenta. It then gives a hypothesis (staying slender early in pregnancy) and evidence for it from Fleuren and colleagues’ comparison. Choice B restates that question.",
+      "distractors": {
+        "A": {
+          "recipe": "unaddressed question (on topic)",
+          "why_wrong": "The text discusses how embryos are nourished, through yolk or a placenta, but never discusses oxygen."
+        },
+        "C": {
+          "recipe": "unaddressed question (on topic)",
+          "why_wrong": "The text compares the mothers’ body shape, not the number of young they produce."
+        },
+        "D": {
+          "recipe": "unaddressed question (on topic)",
+          "why_wrong": "The text mentions only two species and never says how many times or in how many groups placentas have evolved."
+        }
+      },
+      "models": [
+        "2.20"
+      ],
+      "sources": [
+        {
+          "what": "Fleuren M, Quicazan-Rubio EM, van Leeuwen JL, Pollux BJA 2018, Why do placentas evolve? Evidence for a morphological advantage during pregnancy in live-bearing fish, PLoS ONE 13(4): e0195976 (abstract and full text, PMC5901924): placenta evolution in swimming animals shifts maternal provisioning from pre-fertilization (yolk) to post-fertilization (placenta); hypothesis that this confers a morphological advantage, a more slender body in early pregnancy; 3D shape compared in Poeciliopsis gracilis (non-placental) and P. turneri (placental), closely related sister species; P. turneri more slender at the beginning of the interbrood interval and in virgins; slender bodies reduce drag in swimming (locomotor cost hypothesis), effect on performance needs further study; first author Mike Fleuren",
+          "url": "https://doi.org/10.1371/journal.pone.0195976"
+        }
+      ],
+      "notes": "Natural science (evolutionary biology). Central question on the model of 2.20: context, explicit question, answer. Key restates the passage's question. 'Potential advantage for an animal that must swim' follows the paper's drag rationale while noting it did not test swimming. D's topic is in the source (placentas evolved many times) but not in the passage. Idea check: no hits for Fleuren, Poeciliopsis, matrotrophy; placenta hits are about mammal groups (fluorescence, freemartins); live-bearing hits are skinks.",
+      "word_count": 107,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "core claim confirmed (PMC5901924 abstract): hypothesis of a slender body early in pregnancy; P. turneri (placental) more slender than P. gracilis at the start of the interbrood interval",
+          "first sentence reworded (near the abstract)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T5.easy.w10b2_17",
+      "template": "T5",
+      "subtype": "Explicit detail",
+      "tier": "easy",
+      "passage": "The following text is from Mrs. Henry Wood’s 1874 short story collection Johnny Ludlow. The narrator, Johnny, lives in the household of Squire Todhetley. Johnny and the squire’s son, Tod, have discovered a poor man named Jake lying seriously ill in a cramped, smoky room, and the squire has brought his old friend Mr. Carden, a distinguished surgeon, to examine him.\n\nIf ever I wished to be a doctor, it was when I saw Mr. Carden with that poor sick man. He was so gentle with him, so cheery and so kind. Had Jake been a duke, I don’t see that he could have been treated differently. There was something superior about the man, too, as though he had seen better days.",
+      "stem": "According to the text, what makes the narrator wish to be a doctor?",
+      "options": [
+        "Seeing how kindly Mr. Carden treats a poor man who is ill",
+        "Learning that doctors are often paid well by wealthy patients",
+        "Hearing Jake describe the better days he had once known",
+        "Wanting to help the squire, who has fallen ill himself"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The narrator says, “If ever I wished to be a doctor, it was when I saw Mr. Carden with that poor sick man,” and explains that Mr. Carden “was so gentle with him, so cheery and so kind.” Watching this kindness is what makes the narrator wish to be a doctor.",
+      "distractors": {
+        "B": {
+          "recipe": "twisted detail (misreads the duke comparison)",
+          "why_wrong": "The narrator mentions a duke only to say that Jake could not have been treated better if he had been one; nothing is said about doctors’ pay."
+        },
+        "C": {
+          "recipe": "twisted detail",
+          "why_wrong": "It is the narrator who guesses that Jake “had seen better days”; Jake does not describe them, and this is not why the narrator wants to be a doctor."
+        },
+        "D": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text gives no sign that the squire is ill; the sick person is Jake."
+        }
+      },
+      "models": [
+        "1.6",
+        "1.17",
+        "1.2"
+      ],
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook 40915, Mrs. Henry Wood, Johnny Ludlow, First Series, story II, Finding Both of Them: paragraph copied exactly; preceding paragraphs give the context (Tod finds the sick man Jake in a 'close hole'; the Pater, Tod's father, fetches his old friend the famous surgeon Henry Carden; the room is smoky)",
+          "url": "https://www.gutenberg.org/ebooks/40915"
+        },
+        {
+          "what": "Wikipedia, Ellen Wood (author), list of works: Johnny Ludlow (1874), the first of the Johnny Ludlow series",
+          "url": "https://en.wikipedia.org/wiki/Ellen_Wood_(author)"
+        }
+      ],
+      "notes": "Literary prose (English stories, 1874). Explicit detail, 'what makes' (reason) frame as in 1.6; options are phrase fragments without final periods, as in 1.4 and 1.9. Distractors twist the duke comparison (B) and the 'better days' remark (C) and invent an illness (D). Source check: Mrs. Henry Wood's only other bank excerpt is East Lynne (WIC); no hits for Johnny Ludlow or Todhetley; Carden hits are other people.",
+      "word_count": 61,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "excerpt confirmed word for word against Gutenberg #40915 (Finding Both of Them, one full paragraph, no cuts); intro confirmed from the preceding pages (Tod and Johnny find Jake in a close, smoky room; the Pater fetches his old friend the famous surgeon Henry Carden)"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T5.easy.w10b2_18",
+      "template": "T5",
+      "subtype": "Explicit detail",
+      "tier": "easy",
+      "passage": "Exploring the surface of Venus is extraordinarily difficult. Its surface temperature is high enough to melt lead, and the atmospheric pressure there is about 90 times that at sea level on Earth. Soviet landers that reached the surface between the late 1960s and the early 1980s stopped functioning after about two hours at most, when their electrical systems failed. To address this difficulty, a team led by Jonathan Sauder at NASA’s Jet Propulsion Laboratory proposed a rover that would rely much less on electronics. Instead, it would operate mainly through durable mechanical components.",
+      "stem": "According to the text, what challenge did Sauder’s team design its rover to overcome?",
+      "options": [
+        "The surface of Venus is too rocky for wheeled rovers to cross safely.",
+        "Signals from Venus take too long to reach engineers on Earth.",
+        "Electronic parts stop working in the conditions on Venus.",
+        "Mechanical parts would be too heavy to launch to Venus."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says that landers on Venus stopped working “when their electrical systems failed” in the planet’s heat and pressure. Sauder’s team therefore proposed a rover that “would rely much less on electronics.” The challenge was that electronics fail in Venus’s conditions.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text describes heat and pressure on Venus, not rocky ground."
+        },
+        "B": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text never mentions how long signals take to travel from Venus."
+        },
+        "D": {
+          "recipe": "contradicts the text",
+          "why_wrong": "The team chose mechanical parts as the solution; the text does not present their weight as a problem."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.13",
+        "1.9"
+      ],
+      "sources": [
+        {
+          "what": "NASA (Loura Hall, Apr 6, 2017), Automaton Rover for Extreme Environments (AREE), NIAC study by Jonathan Sauder, NASA Jet Propulsion Laboratory: electronics fail in heat; Venus surface hot enough to melt lead at 460°C, pressure 90 bar; Soviet Venera/Vega landings from the late 1960s through the early 1980s operated only 23 to 127 minutes before the electrical systems succumbed; AREE enables long-duration mobility through robust mechanisms and is designed to reduce requirements on electronics",
+          "url": "https://www.nasa.gov/general/automaton-rover-for-extreme-environments-aree/"
+        }
+      ],
+      "notes": "Technology and space science. Explicit detail, 'what challenge' frame as in 1.5; distinct from item 17 (reason). 'Rely much less on electronics' follows 'reduce requirements on electronics' (the Phase 1 result favored a hybrid, so the passage does not say the rover is purely mechanical). 'About two hours at most' rounds 127 minutes. Sauder and the Jet Propulsion Laboratory are named as on the NASA page. Idea check: no hits for automaton rover or Sauder; Venus items in the bank concern its heat compared with Mercury (RS), its rotation, transits, resurfacing and pancake domes, not landers or rovers.",
+      "word_count": 94,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "core claim confirmed on the NASA AREE page (Jonathan Sauder, JPL; Venus hot enough to melt lead, 90 bar; Soviet landers late 1960s to early 1980s worked 23 to 127 minutes before the electrical systems succumbed; reduced requirements on electronics)",
+          "two wording changes for register"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T1.easy.w10b2_19",
+      "template": "T1",
+      "subtype": "Main idea",
+      "tier": "easy",
+      "passage": "Along the coast of southern and southeastern Brazil, some fishers continue to use dugout canoes, boats carved from a single tree trunk. Researcher Laís Lima de Paula and her colleagues interviewed 53 canoe builders and measured 358 canoes, the oldest roughly 200 years old. For the most commonly used tree species, recently built canoes were smaller on average than older ones. According to the researchers, this difference reflects changes in the Atlantic Forest, where large trees have become increasingly difficult to find, so some old canoes now serve as a record of the forest’s large trees of the past.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Fishers in Brazil have stopped using dugout canoes because older canoes are too large to steer easily.",
+        "Canoe builders in Brazil now make larger canoes than in the past so that they can carry more fish.",
+        "Most of the dugout canoes still used in Brazil were built about 200 years ago and have rarely been repaired.",
+        "Old dugout canoes in Brazil provide evidence of the large trees that once grew in the Atlantic Forest."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers found that “recently built canoes were smaller on average than older ones.” They explain that this reflects changes in the Atlantic Forest, “where large trees have become increasingly difficult to find,” so “some old canoes now serve as a record of the forest’s large trees of the past.” Choice D states this main point.",
+      "distractors": {
+        "A": {
+          "recipe": "contradicts the text",
+          "why_wrong": "The text says some fishers “continue to use dugout canoes” and never says older canoes are hard to steer."
+        },
+        "B": {
+          "recipe": "contradicts the text (reverses the finding)",
+          "why_wrong": "Recent canoes are smaller, not larger, than older ones."
+        },
+        "C": {
+          "recipe": "overstated",
+          "why_wrong": "The text says only that “the oldest” canoes were roughly 200 years old, not that most canoes are that old, and it says nothing about repairs."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.10",
+        "1.18"
+      ],
+      "sources": [
+        {
+          "what": "de Paula LL, Dechoum M, Fonseca-Kruel VS, Tamaio N, Hanazaki N 2019, Artisans and dugout canoes reveal pieces of Atlantic Forest history, PLoS ONE 14(6): e0219100 (abstract and full text, PMC6594645): dugout canoes made from a single tree trunk, still made and used for artisanal fishing on the coast of southern and southeastern Brazil; 53 artisans interviewed, 358 canoes analyzed, 1 to around 200 years old; average size of recent canoes smaller than older canoes for the more common species (Schizolobium parahyba, Cedrela fissilis), reflecting changes in the vegetation over time in species and size of individuals available; 62 percent of artisans reported larger trees in the past; some older canoes represent large trees of the past and pieces of Atlantic Forest history; first author Laís Lima de Paula",
+          "url": "https://doi.org/10.1371/journal.pone.0219100"
+        }
+      ],
+      "notes": "Natural science and history (ethnobotany, forest history). Easy study report; the main idea is in the last sentence. 'Large trees have become harder to find' rests on the abstract's change in 'size of individuals available' and the artisans' reports of larger trees in the past. Distractors: contradictions (A, B) and an overstatement (C). Idea check: no hits for Schizolobium, Cedrela, single tree trunk; dugout hits are Coober Pedy dugout homes (Transitions); Atlantic Forest items concern other topics; no item reads past forests from boats or other wooden objects.",
+      "word_count": 93,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "core claim confirmed (PMC6594645 abstract: 53 artisans, 358 canoes up to about 200 years old, recent canoes smaller for the common species reflecting vegetation change, older canoes represent large trees of the past)",
+          "two sentences near-copied the abstract; reworded; A and C why_wrong updated"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T1.easy.w10b2_20",
+      "template": "T1",
+      "subtype": "Main idea",
+      "tier": "easy",
+      "passage": "European eels live in freshwater rivers before undertaking a long migration to the distant Sargasso Sea, where they reproduce. Researchers had assumed that once a migrating eel departed from its river for the sea, it never returned. However, when Meelis Tambets and his colleagues monitored eels from the Narva River using acoustic transmitters, they discovered that 21 percent of the tagged eels that entered the Baltic Sea subsequently swam back into the river. After remaining in the river for up to a month, these eels departed for the sea once again.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Most European eels that reach the Baltic Sea return to their rivers and never travel on to the Sargasso Sea.",
+        "Some migrating European eels return to their home river from the sea before setting out on their journey again.",
+        "European eels spawn in the Baltic Sea rather than in the Sargasso Sea, as scientists had once believed.",
+        "Acoustic tags bother European eels so much that many of the tagged eels turn back toward their rivers."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Researchers had assumed that an eel that left its river for the sea “never returned.” Tambets and his colleagues discovered that 21 percent of the tagged eels that entered the Baltic Sea “subsequently swam back into the river” and then “departed for the sea once again.” Choice B states this finding.",
+      "distractors": {
+        "A": {
+          "recipe": "overstated",
+          "why_wrong": "Only 21 percent of the tagged eels returned, not most, and those that returned set out to sea again."
+        },
+        "C": {
+          "recipe": "contradicts the text",
+          "why_wrong": "The text says eels migrate to the Sargasso Sea to spawn; the Baltic Sea is only where the tracked eels first arrived."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (invented cause)",
+          "why_wrong": "The text gives no reason for the eels’ return and never suggests that the tags bothered them."
+        }
+      },
+      "models": [
+        "1.7",
+        "1.11",
+        "1.8"
+      ],
+      "sources": [
+        {
+          "what": "Tambets M, Kärgenberg E, Järvalt A, Økland F, Kristensen ML, Koed A, Bernotas P 2021, Migrating silver eels return from the sea to the river of origin after a false start, Biology Letters 17: 20210346 (abstract, PMC8424351 front matter): European eel spawning migration from European waters toward the Sargasso Sea; movement of freshwater resident eels from river to sea thought to be irreversible; first recorded eels returning to the river of origin; 21% of silver eels tagged with acoustic transmitters returned to the Narva River after migrating to the Baltic Sea; returned eels spent up to 33 days in the river and migrated to the sea again; first author Meelis Tambets",
+          "url": "https://doi.org/10.1098/rsbl.2021.0346"
+        }
+      ],
+      "notes": "Natural science (fish migration). Easy main idea: earlier belief, then the finding that overturns it. 'up to a month' rounds 33 days. Distractors: overstated (A), contradiction (C), invented cause (D). Idea check: eel items in the bank concern where Japanese and European eels spawn (Transitions, WIC), American eel life cycle (RS), Budj Bim eel traps (TSP); none about eels returning from the sea; 'silver eel' and Tambets have no hits.",
+      "word_count": 89,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "core claim confirmed (Biol Lett abstract, PMC8424351: movement to the sea thought irreversible; 21 percent of acoustically tagged silver eels returned to the Narva River; up to 33 days there, then migrated again)",
+          "two wording changes for register; explanation quote updated"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T4_prose.easy.w10b2_21",
+      "template": "T4_prose",
+      "subtype": "Main idea",
+      "tier": "easy",
+      "passage": "The following text is adapted from Ralph Connor’s 1901 novel The Man from Glengarry. Ranald, a young man from the rural district of Glengarry, is spending an evening with acquaintances, including Maimie and Kate.\n\n“Sing something, Kate, won’t you?” said Maimie, and Kate, without a word began the beautiful air from Mendelssohn’s St. Paul, “But the Lord is mindful of His own,” singing it with a power of expression marvellous in so young a girl. Then, without further request, she glided into the lovely aria, “O Rest in the Lord.” It was all new and wonderful to Ranald. He did not dream that such majesty and sweetness could be expressed in music. He sat silent with eyes looking far away, and face alight with the joy that filled his soul.",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Ranald is deeply moved by music that is unlike anything he has heard before.",
+        "Ranald is embarrassed that he cannot sing as beautifully as Kate does.",
+        "Ranald grows bored while Kate sings and wishes he were back home.",
+        "Ranald recognizes Kate’s songs from church and quietly sings along."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says the songs were “all new and wonderful to Ranald” and that he “did not dream that such majesty and sweetness could be expressed in music.” His face is “alight with the joy that filled his soul.” So Ranald is deeply moved by music he has never heard before.",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (invented feeling)",
+          "why_wrong": "The text shows Ranald filled with joy, not embarrassment, and never compares his singing with Kate’s."
+        },
+        "C": {
+          "recipe": "opposite feeling",
+          "why_wrong": "Ranald finds the music “new and wonderful”; he is delighted, not bored."
+        },
+        "D": {
+          "recipe": "contradicts the text",
+          "why_wrong": "The music is “all new” to Ranald, and he “sat silent” rather than singing."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.14",
+        "1.16"
+      ],
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook 3287, Ralph Connor, The Man from Glengarry: A Tale of the Ottawa: Kate sings Mendelssohn at the supper party with Maimie, Harry, the lieutenant and Mr. Sims; text copied exactly except that the colon and dash before the quoted song line and its line break are replaced with commas (hence 'adapted')",
+          "url": "https://www.gutenberg.org/ebooks/3287"
+        },
+        {
+          "what": "Wikipedia, The Man from Glengarry (film): based on the 1901 novel of the same title by Ralph Connor",
+          "url": "https://en.wikipedia.org/wiki/The_Man_from_Glengarry"
+        }
+      ],
+      "notes": "Literary prose (Canadian novel, 1901). Easy main idea modeled on 1.1 (Heidi delighted by a picture): one clearly stated feeling. Distractors: invented feeling (B), opposite feeling (C), contradiction (D). Source check: Ralph Connor's only other bank excerpt is Glengarry School Days (TSP); no hits for The Man from Glengarry; Mendelssohn hits are on other topics.",
+      "word_count": 96,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "excerpt confirmed against Gutenberg #3287: exact except one change, the colon, double hyphen and set-off song line replaced by a comma and run in, so 'adapted' is accurate; intro confirmed (Ranald, Maimie and Kate at the evening gathering)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "central_ideas_and_details.T3.easy.w10b2_22",
+      "template": "T3",
+      "subtype": "Main idea",
+      "tier": "easy",
+      "passage": "Orra White Hitchcock (1796–1863) was one of the earliest women scientific illustrators in the United States. Her husband, Edward Hitchcock, was a geologist who taught at Amherst College in Massachusetts. She produced detailed views of the Connecticut River Valley for his geological publications. She also painted large, colorful charts on cotton cloth, some more than twelve feet long, that he used in his college lectures on geology, botany, zoology, and anatomy. Edward called her illustrations “indispensable aids to the lecturer.”",
+      "stem": "Which choice best states the main idea of the text?",
+      "options": [
+        "Orra White Hitchcock became famous mainly for the paintings of the Connecticut River Valley that she sold to museums.",
+        "Edward Hitchcock taught Orra White Hitchcock how to draw so that she could help him with his research.",
+        "Orra White Hitchcock’s drawings were an important part of her husband’s scientific writing and teaching.",
+        "Orra White Hitchcock’s lecture charts were later copied and used by colleges across the United States."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says Hitchcock produced “detailed views of the Connecticut River Valley for his geological publications” and painted charts “that he used in his college lectures,” which he called “indispensable aids to the lecturer.” Choice C sums up these examples: her drawings were central to his writing and his teaching.",
+      "distractors": {
+        "A": {
+          "recipe": "twisted detail (invented reputation)",
+          "why_wrong": "The views of the valley were drawn for her husband’s publications; the text never says she sold paintings to museums or became famous for them."
+        },
+        "B": {
+          "recipe": "plausible but unsupported",
+          "why_wrong": "The text does not say who taught Hitchcock to draw."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (invented later event)",
+          "why_wrong": "The text says the charts were used in Edward’s lectures; it says nothing about other colleges copying them."
+        }
+      },
+      "models": [
+        "1.12",
+        "1.3"
+      ],
+      "sources": [
+        {
+          "what": "American Folk Art Museum, Charting the Divine Plan: The Art of Orra White Hitchcock (1796-1863), exhibition 2018 with Amherst College Archives and Special Collections: one of America's first female scientific illustrators; married Amherst College professor Edward Hitchcock in 1821; renderings of the Connecticut River Valley used in her husband's many geology publications; colorful paintings on cotton, some more than twelve feet long, used to illustrate his college lectures on geology, botany, zoology and anatomy",
+          "url": "https://folkartmuseum.org/exhibitions/charting-divine-plan-art-orra-white-hitchcock-1796-1863/"
+        },
+        {
+          "what": "Edward Hitchcock, Reminiscences of Amherst College (Northampton: Bridgman and Childs, 1863), p. 294 (archive.org full text): illustrations executed by Mrs. Hitchcock in all the departments of instruction, covering many thousand square feet and illustrating botany, geology, zoology and anatomy; 'these indispensable aids to the lecturer'",
+          "url": "https://archive.org/details/reminiscencesofa00hitcuoft"
+        },
+        {
+          "what": "Wikipedia, Orra White Hitchcock (background only): 1796 to 1863; illustrations for Edward Hitchcock's publications and classroom charts",
+          "url": "https://en.wikipedia.org/wiki/Orra_White_Hitchcock"
+        }
+      ],
+      "notes": "History of science and art. Easy profile on the model of 1.12: person, examples, generalization in the key. Reviewer (w10b2): rebuilt on the American Folk Art Museum exhibition page and Edward Hitchcock's 1863 Reminiscences (quotation verified, p. 294) instead of Wikipedia. Idea check: no hits for Orra White, Edward Hitchcock, classroom or lecture charts; the only scientific-illustration item is a Makino botany TSP item.",
+      "word_count": 74,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "profile rested on Wikipedia: replaced with the American Folk Art Museum exhibition page (with Amherst College Archives: one of America's first female scientific illustrators; renderings of the Connecticut River Valley for her husband's geology publications; colorful paintings on cotton, some over twelve feet long, for his lectures on geology, botany, zoology and anatomy) and Edward Hitchcock's Reminiscences of Amherst College (1863), p. 294, archive.org text",
+          "the quotation is Edward Hitchcock's 'these indispensable aids to the lecturer' (p. 294), now quoted as 'indispensable aids to the lecturer'; 'hundreds of illustrations' and charts of rock layers, fossils, footprints and skeletons dropped (Wikipedia only); B and D reworded to match",
+          "naming check: no request on the pages fetched"
+        ],
+        "status": "fixed"
+      }
+    }
+  ],
+  "done": true,
+  "removed": []
+}

@@ -1,0 +1,1411 @@
+{
+  "skill": "Words in Context",
+  "slug": "words_in_context",
+  "part": "w13b3",
+  "domain": "Craft and Structure",
+  "plan": {
+    "templates": [
+      {
+        "code": "B1",
+        "name": "Blank completion, restatement clue"
+      },
+      {
+        "code": "B2",
+        "name": "Blank completion, cause or consequence clue"
+      },
+      {
+        "code": "B3",
+        "name": "Blank completion, contrast clue (including received view then finding)"
+      },
+      {
+        "code": "B4",
+        "name": "Blank completion, example-pinned clue"
+      },
+      {
+        "code": "B5",
+        "name": "Blank completion, negated frame"
+      },
+      {
+        "code": "B6",
+        "name": "Blank completion, phrase options (word + preposition, a/an + word)"
+      },
+      {
+        "code": "M1",
+        "name": "Most nearly mean, underlined word"
+      },
+      {
+        "code": "M2",
+        "name": "Most nearly mean, underlined phrase or phrase options"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "words_in_context.B1.hard.w13b3_01",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Tracking more than 1,000 radio-tagged Polistes canadensis paper wasps from 93 nests, Thibault Lengronne and colleagues found that this species’ colonies are strikingly ______: “drifter” wasps routinely relocated from their home nests to others, both within clusters of neighboring nests and between more distant clusters. These movements were predicted partly by the distance separating nests and by each nest’s ratio of workers to developing young.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "ephemeral",
+        "matrilineal",
+        "permeable",
+        "acrimonious"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Permeable means allowing things to pass through. The colon introduces the evidence: “drifter” wasps “routinely relocated from their home nests to others,” both nearby and “between more distant clusters.” Colonies whose members cross freely from one nest to another are permeable.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Ephemeral means lasting only a short time. The text describes wasps moving between nests, not colonies that quickly die out, so it describes the colonies’ openness rather than their lifespan."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Matrilineal means organized around descent through mothers. The text says nothing about how the colonies trace family lines; it describes wasps that “routinely relocated from their home nests to others,” which shows colonies open to members from elsewhere."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Acrimonious means bitter and hostile. Nothing in the text describes fighting within or between colonies; it describes wasps moving between nests."
+        }
+      },
+      "models": [
+        "3.4",
+        "3.8",
+        "bce4d106",
+        "93665100"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Lengronne, Mlynski, Patalano, James, Keller, Sumner 2021, Multi-level social organization and nest-drifting behaviour in a eusocial insect, Proc. R. Soc. B, doi 10.1098/rspb.2021.0275 (abstract via Europe PMC; given name from Crossref): automated radio-tagging of over 1000 Polistes canadensis wasps from 93 nests; three levels of social organization (nest, aggregation, community) exchange drifter individuals within and between levels.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33947238/"
+        }
+      ],
+      "notes": "Subject: natural science (social insects). Key letter C. Band 7. Raw freq.txt ranks: permeable unseen; matrilineal unseen; acrimonious 43,432; ephemeral 21,660 (all four past 20,000; checks 1 to 3 pass on raw ranks). Reviewer replaced insular, which read as the key's mirror (closed against open), with matrilineal, a social-insect topic word the clue rules out. Familiar word in a transferred sense (permeable for a social group), clue concrete and a level below the key. ephemeral is the near miss on time. Idea check (Python scan of satbank/rw, cb_api, transcripts, waves w1 to w15, claims, round1/round2): Lengronne 0 hits; drifter only an unrelated CTC item; other Polistes items concern wagging, sour rot, pulp shields and face recognition.",
+      "band7_moves": [
+        "Familiar word in a transferred sense (permeable for colonies whose members cross between nests), as 5444db38 (exploited) and 1eeb9bb8 (inertia).",
+        "All four options past rank 20,000 (two unseen) in freq.txt; ephemeral is the near miss that fails on a single feature (time rather than openness)."
+      ],
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced option B insular with matrilineal: insular read as the mirror of the key permeable (closed against open), and the swap also gives a distractor unseen in freq.txt, so band-7 check 2 now passes on raw ranks; distractor note and notes updated"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Borderline 7 after the fix. All four options past raw rank 20,000 with two unseen (checks 1 to 3 pass on raw ranks; corrected ranks could not be computed, the modern cache is absent, and permeable would rank lower there). Key is a familiar word in a transferred sense (move 2), but the clue is concrete and the logic one step, so the vocabulary carries the item."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "words_in_context.B6.hard.w13b3_02",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Memory researchers generally attribute forgetting chiefly to competition among related memories. Anne Mickan and colleagues report that a newly acquired foreign language behaves similarly: when Dutch speakers who had learned 40 Spanish words retrieved the Dutch or English equivalents of half of them the following day, those Spanish words became slower and harder to recall. Such results suggest that foreign-language attrition is ______ interference from other recently used languages.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "driven by",
+        "masked by",
+        "predictive of",
+        "cushioned by"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Driven by means caused or pushed forward by. The text states the general principle that forgetting comes “chiefly” from “competition among related memories” and says a new foreign language “behaves similarly”: retrieving the Dutch or English equivalents made the Spanish words “slower and harder to recall.” Interference from the other languages therefore drives the loss of the new language.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Masked by would mean that interference hides the loss of the Spanish words. In the study, interference made the words “slower and harder to recall,” so it produced the forgetting rather than concealing it."
+        },
+        "C": {
+          "recipe": "reversal: direction (ANT)",
+          "why_wrong": "Predictive of would make attrition a sign of interference still to come, reversing the order the text describes: the Dutch or English equivalents were retrieved first, and the Spanish words were harder to recall afterward."
+        },
+        "D": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Cushioned by would mean that interference softens attrition. The text says the opposite: the Spanish words “became slower and harder to recall.”"
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.17",
+        "3.23"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "Mickan, McQueen, Lemhöfer 2020, Between-language competition as a driving force in foreign language attrition, Cognition, doi 10.1016/j.cognition.2020.104218 (abstract via Europe PMC; given names from Crossref): forgetting primarily driven by interference and competition from related memories; Dutch native speakers learned 40 Spanish words, performed retrieval tasks in Dutch or English on half of them on day 2; recall in Spanish slower and less complete for words that received interference; competition from more recently used languages a driving force behind foreign-language attrition.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32143016/"
+        }
+      ],
+      "notes": "Subject: social science (psycholinguistics, second-language memory). Key letter A. Band 6: common heads, two linked steps (the general memory principle, then its application to the experiment). Raw freq.txt ranks of option heads: driven 1,445; masked 4,245; cushioned 8,409; predictive 35,209. masked by is the near miss (a real relation between interference and recall, wrong direction of effect); predictive of reverses the order; cushioned by reverses the effect. No option is the plain antonym of the key. Idea check: Mickan, Lemhöfer, foreign-language attrition 0 relevant hits (the only attrition item, w10b7_02, concerns Yupik bird names lost under Russian schooling).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Common heads (driven, masked, cushioned) with two linked steps (the general memory principle, then the experiment); every wrong option fails on the direction of the same effect. A plain hard band 6, as targeted."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B3.hard.w13b3_03",
+      "template": "B3",
+      "subtype": "Blank completion: contrast clue",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Although Charles Darwin proposed that strong winds favor flightlessness among insects inhabiting remote islands, his hypothesis has long been ______ by the view that environmental stability renders flight superfluous there. When Rachel Leihy and Steven Chown compared insect assemblages across 28 islands in the Southern Ocean, however, variation in wind speed best explained the number of flightless species on each island.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "vindicated",
+        "subsumed",
+        "presaged",
+        "eclipsed"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Eclipsed means overshadowed or pushed out of attention. The “Although” clause sets Darwin’s hypothesis against a rival view, “that environmental stability renders flight superfluous there,” and the “however” sentence reports a finding that favors Darwin’s hypothesis again. The rival view must therefore have overshadowed his idea until this study.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal: trait of the wrong party (ANT)",
+          "why_wrong": "Vindicated means shown to be right. Leihy and Chown’s finding supports Darwin’s hypothesis, but the blank describes what the rival view about environmental stability did to it, and a competing explanation does not prove an idea right."
+        },
+        "B": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Subsumed means absorbed into something larger. The text presents the stability view as a separate explanation that competed with Darwin’s, not one that took in the wind hypothesis as part of itself."
+        },
+        "C": {
+          "recipe": "reversal: direction (ANT)",
+          "why_wrong": "Presaged means foreshadowed. Darwin proposed his hypothesis first, and the stability view that has prevailed “long” since could not have foreshadowed an idea that came before it."
+        }
+      },
+      "models": [
+        "e8fb0744",
+        "22a41819",
+        "3.10",
+        "3.1"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "Leihy, Chown 2020, Wind plays a major but not exclusive role in the prevalence of insect flight loss on remote islands, Proc. R. Soc. B, doi 10.1098/rspb.2020.2121 (abstract via Europe PMC; given names from Crossref): habitat stability considered the most plausible explanation; data from 28 Southern Ocean Islands; variation in numbers of flightless species best explained by variation in wind speed; outcomes redirect attention to Darwin’s wind hypothesis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33290676/"
+        }
+      ],
+      "notes": "Subject: natural science (island biogeography). Key letter D. Band 7. Raw freq.txt ranks: eclipsed 14,310; vindicated 22,278; presaged 28,532; subsumed unseen (all four past 10,000, three past 20,000; rarest distractor unseen; checks 1 to 3 pass). Concessive Although frame with the blank on the received view, as e8fb0744; vindicated is the finding's trait offered as the trap; subsumed is the near miss (a real relation between two views, wrong kind). The passage says only that wind best explained the counts, not that wind works by blowing insects out to sea (the source rejects that mechanism). Idea check: Leihy, Chown, Darwin's wind hypothesis 0 hits; flightless-insect items in the bank concern other species and no wind test.",
+      "band7_moves": [
+        "Concessive Although frame with the blank on the view being challenged and the direction left implicit, as e8fb0744 and 22a41819.",
+        "Wrong-party reversal (vindicated, what the new finding does) plus a near miss that fails on one feature (subsumed: absorbed rather than overshadowed); all options past rank 10,000."
+      ],
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Concessive Although frame with the blank on the received view and the finding's trait (vindicated) as the wrong-party reversal (sections 3.4 and 3.7); subsumed is a one-feature near miss. Three options past rank 20,000 and one unseen, so checks 1 to 3 pass. The Although and however markers make the direction findable, so it sits at the easy end of 7."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "words_in_context.B5.hard.w13b3_04",
+      "template": "B5",
+      "subtype": "Blank completion: negated frame",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In Turkish, case suffixes on nouns indicate which noun denotes the agent of an action and which denotes the entity affected by it, and verbs typically come last. Duygu Özge and colleagues found that four-year-old Turkish speakers need not ______ the verb to determine these roles: hearing a case suffix on the first noun of a verb-final sentence, children looked toward an image of the probable second participant before that noun or the verb was spoken.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "conjugate",
+        "await",
+        "imitate",
+        "recall"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Await means wait for. Because the children looked toward “the probable second participant before that noun or the verb was spoken,” they did not have to wait for the verb to determine which noun was the agent and which the entity affected.",
+      "distractors": {
+        "A": {
+          "recipe": "topic echo (ASSOC)",
+          "why_wrong": "Conjugate means to change a verb’s form, which a speaker does in producing a sentence. The text is about when listening children interpret a sentence, not about producing verb forms."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Imitate means copy. Nothing in the text suggests the children repeat the verb; the point is that they interpreted the sentence before the verb was even spoken."
+        },
+        "D": {
+          "recipe": "reversal: direction (ANT)",
+          "why_wrong": "Recall means remember something from earlier. The verb had not yet been heard when the children looked toward the picture, so it was something they might wait for, not something they could remember."
+        }
+      },
+      "models": [
+        "3.13",
+        "3.14",
+        "3.21",
+        "e7d37666"
+      ],
+      "word_count": 75,
+      "sources": [
+        {
+          "what": "Özge, Küntay, Snedeker 2019, Why wait for the verb? Turkish speaking children use case markers for incremental language comprehension, Cognition, doi 10.1016/j.cognition.2018.10.026 (abstract via Europe PMC; given names from Crossref): visual-world paradigm with 4-year-olds; in verb-final structures children made predictive looks to the correct referent prior to the second noun and the verb; preschoolers interpret case marking incrementally, independent of the verb.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30468979/"
+        }
+      ],
+      "notes": "Subject: social science (child language acquisition). Key letter B. Band 6: plainly stated negation (need not) plus an implication step (looking before the verb was spoken means not waiting for it). Raw freq.txt ranks: await 5,876; recall 2,972; imitate 10,889; conjugate unseen. hear and decipher were rejected as distractors because the children also need not hear or decode the verb, which would make them defensible. Idea check: Özge, Küntay, Snedeker, Turkish-speaking 0 hits; the case-marking items in the bank concern Basque ergativity and artificial-language learners.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Plain negation (need not) plus one implication step (looking before the verb was spoken means not waiting for it); common key. recall is the closest trap and fails on time. Meets band 6 at its weaker end."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.M1.hard.w13b3_05",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The following text is adapted from Howard Overing Sturgis’s 1904 novel Belchamber. The narrator introduces Sainty, the young heir to an old English title.\n\n[Sainty], for all his imposing list of names and titles started in life without that crowning gift—wanting which all effort is paralysed—a good <u>conceit</u> of himself. And in fact, except for the gewgaw of his rank, which sat on him as uneasily as a suit of his ancestral armour, he had not much that would win him consideration from the people among whom his lot was cast.",
+      "stem": "As used in the text, what does the word “conceit” most nearly mean?",
+      "options": [
+        "Estimation",
+        "Contrivance",
+        "Lineage",
+        "Whimsy"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "In this context, “conceit” means opinion or estimation: “a good conceit of himself” is a good opinion of himself. The narrator calls it a “crowning gift” without which “all effort is paralysed,” and adds that apart from his rank Sainty had little “that would win him consideration,” so what he lacks is a confident regard for his own worth.",
+      "distractors": {
+        "B": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "A conceit can be an ingenious device or contrivance, but Sainty is said to lack a “gift” on which effort depends, not a clever object or scheme."
+        },
+        "C": {
+          "recipe": "topic echo (ASSOC)",
+          "why_wrong": "Lineage belongs to the scene, but Sainty plainly has it: he has an “imposing list of names and titles” and “ancestral armour.” The gift he lacks is something else."
+        },
+        "D": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "A conceit can be a fanciful notion, but the text presents the missing gift as one on which “all effort” depends, which describes self-confidence, not a capacity for fanciful ideas."
+        }
+      },
+      "models": [
+        "6557f7fc",
+        "7f935017",
+        "3.11",
+        "3.3"
+      ],
+      "word_count": 93,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #77826, Howard Overing Sturgis, Belchamber (Westminster: Archibald Constable, 1904), chapter II: the two sentences copied exactly from the source; the subject phrase (his full name and titles) replaced by the bracketed name Sainty, the hero’s nickname in the novel, so marked adapted; the source’s double hyphens printed as closed em dashes.",
+          "url": "https://www.gutenberg.org/ebooks/77826"
+        }
+      ],
+      "notes": "Subject: literature (novel, 1904). Key letter A. Band 7. Raw freq.txt ranks: Estimation 9,383; Contrivance 18,251; Lineage 18,556; Whimsy 44,437 (three of four past 10,000, mean log10 rank 4.29; check 1 and check 3 pass, check 2 fails). Common target in a secondary sense (conceit as opinion, not vanity or a literary figure), as 6557f7fc. Two distractors are real senses of conceit (an ingenious device; a fanciful notion), one is a topic word from the scene (Lineage), as the band-7 M1 recipe asks. Vanity and Arrogance were rejected as options because a good conceit of oneself can carry a hint of vanity, which would make them defensible. Bank check: conceit never underlined or keyed; Sturgis and Belchamber 0 hits in any skill.",
+      "band7_moves": [
+        "Secondary sense of a common word in dense, ironic prose (conceit as a good opinion of oneself), as 6557f7fc (reserve) in Ethan Frome.",
+        "Two real senses of the target (Contrivance, Whimsy) and one topic word from the scene (Lineage) that the text itself rules out; key a mid-frequency word (Estimation), not a plain everyday synonym."
+      ],
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "lead: band_target 7 -> 6 to match the reviewer's band-6 verdict"
+        ],
+        "status": "pass",
+        "notes": "Gutenberg #77826 text checked: copied exactly apart from the bracketed name and closed em dashes. Hardening not attempted: the loosely fitting senses of conceit (vanity, notion, self-command) would each be defensible beside Estimation.",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Check 1 passes narrowly (3 of 4 past 10,000, mean log10 4.29) and check 2 fails (Whimsy 44,437). The secondary sense of conceit is the right move, but none of the distractors fits the sentence loosely, as Modesty and Composure do in 6557f7fc: Contrivance and Whimsy fail on sight in \"a good ___ of himself\" and Lineage is ruled out by the titles. A student who reads conceit as self-regard reaches Estimation directly."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B4.hard.w13b3_06",
+      "template": "B4",
+      "subtype": "Blank completion: example-pinned clue",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Research on conflict between rival animal groups has typically examined behavior only during the hour or two following a single encounter. In week-long experiments with wild dwarf mongooses, however, Amy Morris-Drake and colleagues found the consequences of such conflict to be ______: one simulated territorial intrusion increased grooming within groups the following day, and repeated intrusions reduced foraging, kept groupmates closer together, and ultimately diminished weight gain.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "reciprocal",
+        "fleeting",
+        "cumulative",
+        "communicable"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Cumulative means building up as one effect is added to another. A single intrusion changed behavior “the following day,” and “repeated intrusions” added further changes, which “ultimately diminished weight gain.” The effects lasted and accumulated.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Reciprocal means given and returned between two parties. The text describes how groups responded to signs of a rival, not anything the rival group experienced in return."
+        },
+        "B": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Fleeting means lasting only a short time, which is what a focus on “the hour or two following a single encounter” might suggest. The mongooses’ responses lasted to “the following day” and grew over the week."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Communicable means able to be passed from one individual or group to another. The text reports changes within the groups that encountered the simulated intrusions, not effects passed on to other groups."
+        }
+      },
+      "models": [
+        "a06c434d",
+        "dd19befa",
+        "9ff88d6b",
+        "3.18"
+      ],
+      "word_count": 66,
+      "sources": [
+        {
+          "what": "Morris-Drake, Linden, Kern, Radford 2021, Extended and cumulative effects of experimentally induced intergroup conflict in a cooperatively breeding mammal, Proc. R. Soc. B, doi 10.1098/rspb.2021.1743 (abstract via Europe PMC; given names from Crossref): earlier studies considered just the 1-2 h after single interactions; week-long manipulations with wild dwarf mongooses; one rival-group faecal presentation led to more within-group grooming the following day; repeated presentations led to less foraging, foraging closer to groupmates, and less body mass gained at the end of the week.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34875195/"
+        }
+      ],
+      "notes": "Subject: natural science (animal behaviour). Key letter C. Band 6 (B4 has no band-6 official items; written as a strong band 6 with the abstract category instantiated by a described experiment, as the band-7 B4 models do). Raw freq.txt ranks: cumulative 22,027; reciprocal 30,001; communicable unseen; fleeting 2,773. The passage glosses the experiment simply (simulated intrusion) and omits the faeces detail. indirect and delayed were rejected as distractors because the next-day effect and the weight loss could be read as both. Idea check: Morris-Drake, Helogale 0 hits; the one dwarf mongoose item (boundaries w2b1_11) concerns foraging with hornbills.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Example-pinned abstract category (cumulative) from a described experiment, with fleeting as the reversal tied to the earlier research and two rare unsupported words. The key follows from \"repeated\" and \"ultimately\" in one step; strong band 6 as planned."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B5.medium.w13b3_07",
+      "template": "B5",
+      "subtype": "Blank completion: negated frame",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Pierre-Alexandre Balland and colleagues analyzed employment, patent, and research data from 353 US metropolitan areas. They found that the most complex lines of economic activity, including biotechnology and semiconductor production, are far from ______: rather than being dispersed across many regions, as simpler industries like clothing manufacturing are, they are concentrated in a handful of large cities.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "lucrative",
+        "rare",
+        "obsolete",
+        "diffuse"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Diffuse means spread out over a wide area. The text explains that these activities are not “dispersed across many regions” but are “concentrated in a handful of large cities,” so they are far from diffuse.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Lucrative means profitable. The text is about where these activities are located, not how much money they make, so it gives no grounds for saying they are far from profitable."
+        },
+        "B": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Far from rare would mean the activities are common and found in many places, but the text says they are “concentrated in a handful of large cities” rather than spread widely."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Far from obsolete would stress that these activities are still current. The explanation after the colon concerns their location, not whether they are up to date."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.13",
+        "2.11",
+        "2.21"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "Balland, Jara-Figueroa, Petralia, Steijn, Rigby, Hidalgo 2020, Complex economic activities concentrate in large cities, Nature Human Behaviour, doi 10.1038/s41562-019-0803-3 (abstract via Europe PMC; given names from Crossref): 353 US metropolitan areas; complex activities such as biotechnology, neurobiology and semiconductors concentrate disproportionately in a few large cities compared with less complex activities such as apparel or paper manufacturing.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31932688/"
+        }
+      ],
+      "notes": "Subject: social science (economic geography). Key letter D. Negated frame (far from) with the restatement after the colon, as 2.13. Raw freq.txt ranks: diffuse 27,407; lucrative 23,461; obsolete 17,621; rare 1,888. rare is the reversal under the negation; uniform and mobile were rejected because far from uniform or far from mobile could also describe concentrated activities. Idea check: Balland 0 hits; the one large-cities claim (Roman occupation terms, Kase et al.) is a different premise.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B6.medium.w13b3_08",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Tod Dockstader, among the earliest American composers of musique concrète (compositions created by manipulating recorded sounds), came to electronic music as ______ the academic world. He had studied painting and film and worked as a film editor and sound engineer, and in 1961 his application to use the Columbia-Princeton Electronic Music Center was rejected, possibly because he lacked academic training.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "a veteran of",
+        "an outsider to",
+        "a critic of",
+        "a patron of"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "An outsider to a group is someone who does not belong to it. Dockstader had studied “painting and film,” worked in film and sound engineering, and had his application to a university studio “rejected, possibly because he lacked academic training.”",
+      "distractors": {
+        "A": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "A veteran of the academic world would have long experience in it, but Dockstader came from film work and “lacked academic training.”"
+        },
+        "C": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Nothing in the text says Dockstader spoke against universities. It says a university studio rejected his application, which makes him someone outside academia, not a critic of it."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "A patron supports an institution with money or influence. Dockstader asked to use a university studio and was refused; nothing suggests he supported it."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.7",
+        "2.18",
+        "2.28"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "Wikipedia, Tod Dockstader: regarded as one of the first American musique concrète composers; studied painting and film at the University of Minnesota; apprentice film editor, then sound engineer from 1958; in 1961 applied to use the Columbia-Princeton Electronic Music Center and was denied access, with lack of academic training suspected as a factor.",
+          "url": "https://en.wikipedia.org/wiki/Tod_Dockstader"
+        }
+      ],
+      "notes": "Subject: humanities (music, electronic composition). Key letter B. Raw freq.txt ranks of heads: outsider 13,477; veteran 11,919; critic 6,418; patron 7,888. a critic of is the near miss (an outsider may criticize, but the text gives no criticism). The passage keeps the source's hedge (possibly because). Idea check: Dockstader, Columbia-Princeton 0 hits; the two musique concrète items in the bank concern other composers.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B1.medium.w13b3_09",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Sudanese American sculptor Amir Nour trained in Khartoum before continuing his studies in London and at Yale. Though his sculptures are abstract and minimalist, they are strikingly ______: their simple geometric forms, fabricated from steel, concrete, or fiberglass, draw on the animals, landscapes, and architecture of Sudan, where he was born.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "evocative",
+        "impersonal",
+        "derivative",
+        "utilitarian"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Evocative means bringing images, memories, or feelings to mind. The colon explains that the sculptures’ “simple geometric forms” “draw on the animals, landscapes, and architecture of Sudan”: although abstract, they call up the land where Nour was born.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Impersonal means lacking any personal connection. The word “Though” sets the blank against the works’ abstract, minimalist look, and the colon ties the forms to the country “where he was born,” so impersonal reverses the point."
+        },
+        "C": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Derivative means copied from other artists’ work. The forms draw on Sudan’s animals, landscapes, and architecture, not on earlier artworks."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Utilitarian means designed to be useful rather than beautiful. Nothing in the text suggests the sculptures serve a practical purpose."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.9",
+        "2.16",
+        "2.23"
+      ],
+      "word_count": 50,
+      "sources": [
+        {
+          "what": "Wikipedia, Amir Nour: Sudanese-American sculptor (1936-2021); graduated from the School of Fine and Applied Art in Khartoum in 1957, later studied in London and at Yale and taught in Chicago; chose geometric forms related to Sudan; sculptures of concrete, fibreglass or steel, abstract and minimalist, citing animals, landscape and architecture of the country of his birth.",
+          "url": "https://en.wikipedia.org/wiki/Amir_Nour"
+        }
+      ],
+      "notes": "Subject: humanities (sculpture). Key letter A. Raw freq.txt ranks: evocative unseen; impersonal 11,419; derivative 31,569; utilitarian 31,827 (medium band). impersonal is the reversal; derivative the near miss (drawing on something, but the wrong source). Idea check: Amir Nour, Shendi 0 hits; no other item on a Sudanese sculptor.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.M2.medium.w13b3_10",
+      "template": "M2",
+      "subtype": "Most nearly mean: underlined phrase",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The following text is adapted from Mary White Ovington’s 1920 novel The Shadow. Hertha shares a few rooms in a city tenement with Kathleen, a nurse.\n\nHertha did more for their little home than her companion had expected. She made curtains for the windows; she bought occasional attractive magazines; she framed a striking picture taken from the Sunday supplement. Before a month was over the tenement rooms <u>took on</u> a deeper look of home.",
+      "stem": "As used in the text, what does the phrase “took on” most nearly mean?",
+      "options": [
+        "Competed against",
+        "Hired",
+        "Came to have",
+        "Agreed to handle"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "In this context, “took on” means came to have or acquired. After Hertha added curtains, magazines, and a framed picture, the rooms gradually acquired “a deeper look of home.”",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "In another context, “took on” can mean competed against an opponent, but the rooms are not opposing anything; their appearance is changing."
+        },
+        "B": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "In another context, “took on” can mean hired, but rooms cannot employ anyone; what changes is how they look."
+        },
+        "D": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "In another context, “took on” can mean agreed to handle a task, but the rooms are not given a responsibility; they gain a new appearance."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.8",
+        "2.26",
+        "be94c9fc"
+      ],
+      "word_count": 74,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #33101, Mary White Ovington, The Shadow (New York: Harcourt, Brace and Howe, 1920): Hertha and Kathleen share tenement rooms; the opening clause of the first sentence (on Kathleen’s prophecy and the morning nap) and the sentence describing the Inness landscape are omitted, so marked adapted; the remaining words are copied exactly; Kathleen works as an experienced nurse.",
+          "url": "https://www.gutenberg.org/ebooks/33101"
+        }
+      ],
+      "notes": "Subject: literature (novel, 1920). Key letter C. Target phrase took on, never underlined or keyed in the bank (took, took up, took to and took in are). All three distractors are real senses of take on (compete against, hire, accept a task), as 2.8 and be94c9fc; the novel itself uses the hire sense elsewhere (the shop took on more and more scabs). Excerpt chosen to avoid the novel's racial themes. Bank check: Ovington and The Shadow (this novel) 0 hits in any skill.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Gutenberg #33101 checked: the two omissions are marked adapted and the remaining words are exact."
+      }
+    },
+    {
+      "id": "words_in_context.B3.medium.w13b3_11",
+      "template": "B3",
+      "subtype": "Blank completion: contrast clue",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Indian architect Achyut Kanvinde credited Walter Gropius, his teacher at Harvard, with revealing to him the power of technology. Yet Kanvinde considered technology by itself ______: in India, he argued, designers must also draw on knowledge accumulated over generations and demonstrate respect for human values.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "paramount",
+        "insufficient",
+        "irrelevant",
+        "unfashionable"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Insufficient means not enough. “Yet” sets Kanvinde’s view against his praise for “the power of technology,” and the colon explains it: designers “must also” draw on “knowledge accumulated over generations” and respect human values. Technology alone is therefore not enough.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Paramount means of supreme importance. Saying that designers “must also” draw on other sources contradicts treating technology alone as all-important."
+        },
+        "C": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Irrelevant is too strong. Kanvinde credited Gropius with showing him “the power of technology,” and “also” shows that technology still counts; it is simply not enough by itself."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Unfashionable means out of style. Nothing in the text concerns whether technology is in or out of fashion; the point is whether technology alone is enough for good design."
+        }
+      },
+      "models": [
+        "2.12",
+        "1.57",
+        "1.58",
+        "3.20"
+      ],
+      "word_count": 44,
+      "sources": [
+        {
+          "what": "Wikipedia, Achyut Kanvinde: studied at Harvard under Walter Gropius; quoted as acknowledging his debt to Gropius, who exposed him to the power of technology; argued that an architect must respect human values and that the designer in India must become aware of the accumulated wisdom of generations, together with the progress of technology (paraphrased, not quoted, in the passage).",
+          "url": "https://en.wikipedia.org/wiki/Achyut_Kanvinde"
+        }
+      ],
+      "notes": "Subject: humanities (architecture). Key letter B. Contrast clue (Yet, after praise of technology) with the colon restating the view. Raw freq.txt ranks: insufficient 14,664; paramount 14,045; irrelevant 14,569; unfashionable 27,581. irrelevant is the near miss on degree; paramount the reversal. Kanvinde's views are paraphrased from the quotation on the page rather than quoted. Idea check: Kanvinde, ATIRA, Dudhsagar 0 hits; Gropius appears only as a teacher here.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w13b3_12",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "For more than thirty years, Korean painter Yun Hyong-keun worked with a deliberately ______ palette. Beginning in the 1970s, he used only two colors, ultramarine blue and a dark brown called burnt umber, which he described as the colors of heaven and earth.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "unpredictable",
+        "costly",
+        "bright",
+        "limited"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Limited means restricted to a small number. The next sentence explains the palette: Yun “used only two colors,” blue and burnt umber.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "An unpredictable palette would change from work to work, but Yun “used only two colors” and kept to them for “more than thirty years.”"
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text says Yun’s paints were expensive; it says how few colors he used."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text names a blue and “a dark brown” but says nothing about the colors being bright; its point is that there were only two."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.21",
+        "1.39",
+        "1.6"
+      ],
+      "word_count": 42,
+      "sources": [
+        {
+          "what": "Wikipedia, Yun Hyong-keun: known for burnt umber and ultramarine blue paint on raw canvas or linen; works from late 1974 on; used only two alternating colors, blue and umber, blue the color of heaven and umber the color of earth; continued this practice for about 40 years (the passage says more than thirty years, since the two-colour works date from late 1974 and Yun died in 2007).",
+          "url": "https://en.wikipedia.org/wiki/Yun_Hyong-keun"
+        }
+      ],
+      "notes": "Subject: humanities (painting). Key letter D. Raw freq.txt ranks: limited 4,407; unpredictable 69,096; costly and bright common. varied and muted were not offered: varied is the plain antonym of limited, and muted could describe a dark brown and blue. Idea check: Yun Hyong-keun 0 hits; the one Dansaekhwa item (boundaries w6b6_14) concerns another painter.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Writer note judged: Wikipedia says about 40 years, but the two-colour works date from late 1974 and Yun died in 2007, so \"more than thirty years\" is the safe statement and says no more than the page."
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w13b3_13",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Using tiny data loggers, Kiran Dhanjal-Adams and colleagues discovered that European bee-eaters are remarkably ______ traveling companions. Many birds remained with the same companions throughout the year, including during their annual migration of about 14,000 kilometers. Most birds that did separate from their companions for a while soon rejoined birds they had been with before.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "loyal",
+        "careless",
+        "competitive",
+        "shy"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Loyal means faithful to someone over time. Many bee-eaters “remained with the same companions throughout the year,” and most that separated “soon rejoined birds they had been with before.”",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text suggests the birds were careless; it describes whom they traveled with and how they stayed together."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text describes birds staying together and reuniting, not competing with one another."
+        },
+        "D": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Shy birds would avoid others, but these birds kept company with the same companions for the whole year."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.15",
+        "1.50",
+        "1.10"
+      ],
+      "word_count": 55,
+      "sources": [
+        {
+          "what": "Dhanjal-Adams, Bauer, Emmenegger, Hahn, Lisovski, Liechti 2018, Spatiotemporal group dynamics in a long-distance migratory bird, Current Biology, doi 10.1016/j.cub.2018.06.054 (abstract via Europe PMC; given names from Crossref): lightweight pressure loggers on European bee-eaters; 49% stayed together throughout the annual cycle despite the ~14,000 km journey; of those that separated longer than 5 days, 89% reunited within less than a month with individuals they had previously spent time with.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30146151/"
+        }
+      ],
+      "notes": "Subject: natural science (bird migration). Key letter A. Raw freq.txt ranks: loyal 3,950; careless 2,563; competitive 21,016; shy 3,476. Many and most stand for the source's 49% and 89%. Idea check: Dhanjal-Adams 0 hits; the one bee-eater item (CID w9b2_13) concerns road traffic near nests in Doñana.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w13b3_14",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In the late 1960s, Indian artist Jyoti Bhatt began photographing the folk art of rural Gujarat, initially to document it for a seminar. Over time, however, the photographs themselves have come to be ______ as works of art: their direct, uncomplicated images are now valued in their own right, not merely as records of traditional crafts.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "ignored",
+        "admired",
+        "copied",
+        "damaged"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Admired means regarded with approval and respect. The colon explains how the photographs are now seen: they “are now valued in their own right, not merely as records of traditional crafts.”",
+      "distractors": {
+        "A": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Ignored photographs would receive no attention, but these are “now valued in their own right.”"
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text says other people copied the photographs; it says how they are valued."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text says the photographs were harmed; the text is about how people regard them."
+        }
+      },
+      "models": [
+        "1.13",
+        "1.26",
+        "1.42",
+        "1.33"
+      ],
+      "word_count": 55,
+      "sources": [
+        {
+          "what": "Wikipedia, Jyoti Bhatt: asked late in the 1960s to photograph Gujarati folk art, initially for a seminar; documented the arts of rural Gujarat; considers his documentary photographs an art form in themselves; the photographs have become valued on their own merit.",
+          "url": "https://en.wikipedia.org/wiki/Jyoti_Bhatt"
+        }
+      ],
+      "notes": "Subject: humanities (photography and printmaking). Key letter B. Raw freq.txt ranks: admired 2,811; ignored 6,635; copied 3,176; damaged 6,756. Idea check: Jyoti Bhatt 0 hits (the Jyoti hits are Jyotirao Phule and a Mithila painter profile); no other item on documentary photographs of folk art.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.M1.easy.w13b3_15",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The following text is from a 1911 translation of Marguerite Audoux’s 1910 novel Marie Claire (translated by John N. Raphael). Marie Claire, a young shepherdess, works on a farm.\n\nThe first day we let the sheep and cows out, the pine trees were still <u>heavy</u> with snow. The hill was all white too. It seemed to have come closer to the farm. All this white dazzled me. I could not find things in their places, and every moment I was afraid that I should not see the blue smoke curling up over the farm roofs any longer.",
+      "stem": "As used in the text, what does the word “heavy” most nearly mean?",
+      "options": [
+        "Serious",
+        "Gloomy",
+        "Loaded",
+        "Slow"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "In this context, “heavy” means loaded or weighed down. The pine trees are “heavy with snow”: snow lies thick on their branches, and the next sentences describe a hill that is “all white too.”",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Heavy can mean serious, as in a heavy subject, but trees cannot be serious; the text describes snow lying on them."
+        },
+        "B": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Heavy can mean gloomy, as in a heavy heart, but the phrase “heavy with snow” describes what covers the trees, not a mood."
+        },
+        "D": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Heavy can mean slow or sluggish, but the trees are not moving; the text describes the snow they carry."
+        }
+      },
+      "models": [
+        "1.19",
+        "1.40",
+        "1.56",
+        "1.1"
+      ],
+      "word_count": 97,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #20572, Marguerite Audoux, Marie Claire, translated by John N. Raphael (London: G. Bell and Sons, 1911): the excerpt copied exactly from the farm section, the first day the sheep and cows are let out after the snow; the narrator works as a shepherdess at the farm.",
+          "url": "https://www.gutenberg.org/ebooks/20572"
+        }
+      ],
+      "notes": "Subject: literature (novel in translation, 1910 French original). Key letter C. Common target in a physical sense, as 1.19 (drew) and 1.56 (supported). All three distractors are other senses of heavy. heavy keyed once in the bank as Tedious (another sense); never as loaded. Bank check: Audoux and Marie Claire 0 hits in any skill (the Audoux string match is in Galanaud).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "stem changed from the blank stem to \"As used in the text, what does the word “heavy” most nearly mean?\" (underlined-word item)"
+        ],
+        "status": "fixed",
+        "notes": "Gutenberg #20572 checked: excerpt copied exactly."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.M1.easy.w13b3_16",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The following text is adapted from Dikken Zwilgmeyer’s novel What Happened to Inger Johanne, in Emilie Poulsson’s 1919 English translation from Norwegian. Inger Johanne, a girl in a small town, is raising chickens.\n\nLova, Diksy, and Valpurga were quite ordinary long-legged chickens that scratched and <u>picked</u> all day long, but Carola began little by little to behave with more dignity. She stepped out vigorously, and scratched sideways, and always let the others help themselves first. And one fine day she stood on the barn steps, flapped her wings, and crowed—a regular hoarse, cracked chicken’s crow—but crow she did.",
+      "stem": "As used in the text, what does the word “picked” most nearly mean?",
+      "options": [
+        "Selected",
+        "Strummed",
+        "Unlocked",
+        "Pecked"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "In this context, “picked” means pecked. The ordinary chickens “scratched and picked all day long,” the way chickens search the ground for food with their feet and beaks.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Pick can mean select, but the chickens are not choosing among options; they are scratching and pecking at the ground."
+        },
+        "B": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Pick can mean pluck the strings of an instrument, but nothing in the text involves music."
+        },
+        "C": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Pick can mean open a lock without a key, but the text describes chickens feeding, not anything being unlocked."
+        }
+      },
+      "models": [
+        "1.19",
+        "1.41",
+        "1.4",
+        "1.36"
+      ],
+      "word_count": 100,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #32502, Dikken Zwilgmeyer, What Happened to Inger Johanne, as Told by Herself, translated from the Norwegian by Emilie Poulsson (copyright and published October 1919): the excerpt copied from the chapter on the four chickens, Lova, Diksy, Valpurga and Carola, with one clause omitted from the second sentence (stood still for minutes at a time, just as if she were listening for something), so marked adapted; the source’s double hyphens printed as closed em dashes.",
+          "url": "https://www.gutenberg.org/ebooks/32502"
+        }
+      ],
+      "notes": "Subject: literature (children's novel in translation). Key letter D. Intro gives the translation year only, since the Norwegian original's year was not confirmed from a fetched page. All three distractors are other senses of pick, as 1.19. pick never underlined in the bank. Bank check: Zwilgmeyer and Inger Johanne 0 hits in any skill.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "stem changed from the blank stem to \"As used in the text, what does the word “picked” most nearly mean?\" (underlined-word item)"
+        ],
+        "status": "fixed",
+        "notes": "Writer note judged: the omitted clause (stood still for minutes at a time, just as if she were listening for something) removed a 6-word run shared by chance with w15 CoE b1_20 (Tibetan antelope); the trim is marked adapted, does not change the sense of picked, and the rest is copied exactly from Gutenberg #32502."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.M1.easy.w13b3_17",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The following text is adapted from Louise Forsslund’s 1909 novel Old Lady Number 31. Abraham is leaving in a carriage with his friend Samuel, and his wife, Angeline, watches from the porch of the home where they live.\n\nShe knew that he had forgotten [to say good-by to her] in the flurry of his leave-taking, and she would have hastened down the steps to stop the carriage; but all the old ladies were there to see, and she simply stood, and gazed after the vehicle as it rolled away slowly behind the jog trot of Samuel’s <u>safe</u>, old calico-horse.",
+      "stem": "As used in the text, what does the word “safe” most nearly mean?",
+      "options": [
+        "Reliable",
+        "Unharmed",
+        "Certain",
+        "Guarded"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "In this context, “safe” means reliable. Samuel’s horse is an “old calico-horse” that pulls the carriage “slowly” at a “jog trot”: a steady, reliable animal that can be trusted not to cause trouble.",
+      "distractors": {
+        "B": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Safe can mean unharmed, as in safe and sound, but nothing in the text suggests the horse has escaped any danger."
+        },
+        "C": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Safe can mean certain, as in a safe bet, but the word here describes the kind of horse Samuel owns, not how sure something is."
+        },
+        "D": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Safe can mean guarded from danger, as in a safe place, but the horse is out on the road pulling the carriage, not being protected."
+        }
+      },
+      "models": [
+        "1.4",
+        "1.54",
+        "1.55",
+        "1.32"
+      ],
+      "word_count": 99,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #10087, Louise Forsslund, Old Lady Number 31 (1909): the sentence copied exactly from the chapter in which Abraham leaves with Samuel in the carriage, without a word of parting to his wife, while the old ladies watch from the porch; one bracketed insertion ([to say good-by to her]) supplies what he forgot, so marked adapted.",
+          "url": "https://www.gutenberg.org/ebooks/10087"
+        }
+      ],
+      "notes": "Subject: literature (novel, 1909). Key letter A. Narrative sentence chosen; the novel's dialogue is in heavy dialect and was avoided. Harmless and Gentle were rejected as distractors because a safe horse is also harmless and gentle. safe never underlined in the bank. Bank check: Forsslund and Old Lady Number 31 0 hits in any skill.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "stem changed from the blank stem to \"As used in the text, what does the word “safe” most nearly mean?\" (underlined-word item)"
+        ],
+        "status": "fixed",
+        "notes": "Gutenberg #10087 checked: copied exactly apart from the bracketed insertion."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B6.easy.w13b3_18",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "To investigate how people conceive of the mind, Kara Weisman and colleagues asked adults and children in the United States, Ghana, Thailand, China, and Vanuatu simple questions, such as whether beetles can get hungry or remember things. In every country, participants treated mental abilities such as remembering as ______ bodily sensations such as hunger, grouping the two categories separately.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "subordinate to",
+        "caused by",
+        "distinct from",
+        "hidden by"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Distinct from means different and separate from. People in every country kept mental abilities and bodily sensations apart, “grouping the two categories separately.”",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Subordinate to would mean people ranked mental abilities below bodily sensations. The text says nothing about ranking; it says participants kept “the two categories separately.”"
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text suggests people thought hunger causes remembering; the study asked which abilities people grouped together."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Hidden by would mean that bodily sensations conceal mental abilities. Nothing in the text suggests this; the text says participants kept the two in separate groups."
+        }
+      },
+      "models": [
+        "1.2",
+        "1.3",
+        "1.17",
+        "1.49"
+      ],
+      "word_count": 58,
+      "sources": [
+        {
+          "what": "Weisman, Legare, Smith, Dzokoto, Aulino, Ng, Dulin, Ross-Zehnder, Brahinsky, Luhrmann 2021, Similarities and differences in concepts of mental life among adults and children in five cultures, Nature Human Behaviour, doi 10.1038/s41562-021-01184-8 (abstract via Europe PMC; given names from Crossref): questions such as Do beetles get hungry? Remember things? Feel love?; adults and children aged 6-12 in the USA, Ghana, Thailand, China and Vanuatu; in all sites cognitive abilities travelled separately from bodily sensations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34446916/"
+        }
+      ],
+      "notes": "Subject: social science (cultural psychology). Key letter C. Raw freq.txt ranks of heads: distinct 3,390; subordinate 13,590; identical to was not offered, as the plain antonym of the key; caused 715; hidden 1,267. Idea check: Weisman, mental life 0 hits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B6.easy.w13b3_19",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Historians typically study historical trade routes for what they reveal about cultural and economic exchange. Michał Słowiński and colleagues instead investigated how one medieval route, the via Marchionis in present-day northern Poland, ______ the surrounding land. Annual layers of sediment and pollen preserved in a nearby lake showed the area changing over more than 800 years from a nearly natural landscape into one shaped by people.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "was named for",
+        "left its mark on",
+        "was protected by",
+        "avoided"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "To leave its mark on something is to change it in a lasting way. The lake sediments showed the land along the route changing “from a nearly natural landscape into one shaped by people,” so the route left its mark on the land.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text says the route was named for the land around it; the study asked how the route changed that land."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text describes the route changing the landscape, not the landscape protecting the route."
+        },
+        "D": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "A route that avoided the surrounding land would not pass through it, but the study traced how that land became “shaped by people.”"
+        }
+      },
+      "models": [
+        "1.20",
+        "1.29",
+        "1.43",
+        "1.52"
+      ],
+      "word_count": 67,
+      "sources": [
+        {
+          "what": "Słowiński, Brauer, Guzowski et al. 2021, The role of Medieval road operation on cultural landscape transformation, Scientific Reports, doi 10.1038/s41598-021-00090-3 (abstract via Europe PMC; given names from Crossref): historians commonly investigate routes for cultural development while environmental impacts attract less attention; impact of the trade route via Marchionis in the southern Baltic lowlands on landscape evolution over more than 800 years; annually laminated sediments of Lake Czechowskie and pollen; transformation from a quasi-natural to a cultural landscape.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34686702/"
+        }
+      ],
+      "notes": "Subject: history (medieval trade route and environment). Key letter B. Phrase options with plain heads, as 1.20 and 1.43. Lake Czechowskie lies in Pomerania, northern Poland (the abstract says the southern Baltic lowlands). Idea check: Słowiński, Marchionis, Czechowskie, medieval road 0 hits; the varved-sediment items in the bank concern other lakes and questions.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B2.easy.w13b3_20",
+      "template": "B2",
+      "subtype": "Blank completion: cause or consequence clue",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The ancient city of Palmyra, in present-day Syria, grew from a modest oasis settlement into a major regional power despite being surrounded by desert, where agriculture was always difficult. Joan Campmany Jiménez and colleagues found that because the city’s population kept rising while the climate deteriorated after about 200 CE, Palmyra’s food supply became increasingly ______.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "abundant",
+        "uniform",
+        "seasonal",
+        "insecure"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Insecure means not safe or certain. The text gives the causes: agriculture in the surrounding desert “was always difficult,” and the population “kept rising while the climate deteriorated.” More people and worse growing conditions made the city’s food supply increasingly uncertain.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Abundant means plentiful, the opposite of what a rising population and a deteriorating climate in a desert would produce."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Uniform means the same throughout. Nothing in the text concerns whether Palmyra’s food was all of one kind; it concerns whether the city could feed its people."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text says the food supply rose and fell with the seasons; it describes a change over a long period as the population grew and the climate deteriorated."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.16",
+        "1.35",
+        "1.47"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "Campmany Jiménez, Romanowska, Raja, Seland 2022, Food security in Roman Palmyra (Syria) in light of paleoclimatological evidence and its historical implications, PLOS ONE, doi 10.1371/journal.pone.0273241 (abstract via Europe PMC; given names from Crossref): Palmyra grew from a small oasis settlement into a major geopolitical player despite an inhospitable desert where food production is a constant challenge; deteriorating climate after the Roman Optimum (100 BCE-200 CE) collided with a rapidly growing population; increasingly precarious subsistence levels.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36129850/"
+        }
+      ],
+      "notes": "Subject: history (Roman Syria). Key letter D. Cause clue (because ... while) before the blank, as 1.5 and 1.35. Raw freq.txt ranks: insecure 25,576; abundant 6,940; uniform 4,122; seasonal 45,224. expensive was rejected as a distractor because scarcer food could also be dearer. Idea check: Campmany, Palmyra food security 0 hits; the Palmyra items in the bank concern Palmyra Atoll and a replica of the Arch of Triumph.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B4.easy.w13b3_21",
+      "template": "B4",
+      "subtype": "Blank completion: example-pinned clue",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Jon Jachimowicz and colleagues examined the ______ assistance that people with low incomes frequently rely on during financial hardship, such as borrowing money from friends or receiving help from neighbors. Across eight studies conducted in the United States, Australia, and rural Uganda, they found that where economic inequality was greater, low-income people were less likely to seek such assistance.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "informal",
+        "anonymous",
+        "expensive",
+        "digital"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Informal means casual and not arranged through official institutions. The examples define the assistance: “borrowing money from friends or receiving help from neighbors,” support that comes from personal ties rather than from banks or agencies.",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Anonymous assistance would come from givers whose names are unknown, but the examples are “friends” and “neighbors,” people the recipients know."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text suggests this assistance is costly; borrowing from friends or getting help from neighbors is, if anything, the opposite."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text says the assistance is given online or through technology; the examples are friends and neighbors."
+        }
+      },
+      "models": [
+        "1.7",
+        "1.18",
+        "1.22",
+        "1.25"
+      ],
+      "word_count": 58,
+      "sources": [
+        {
+          "what": "Jachimowicz, Szaszi, Lukas, Smerdon, Prabhu, Weber 2020, Higher economic inequality intensifies the financial hardship of people living in poverty by fraying the community buffer, Nature Human Behaviour, doi 10.1038/s41562-020-0849-2 (abstract via Europe PMC; given names from Crossref): eight studies from the United States, Australia and rural Uganda; higher inequality reduces low-income individuals’ ability to rely on their community as a buffer and their propensity to seek informal financial support from others.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32231282/"
+        }
+      ],
+      "notes": "Subject: social science (economics and psychology). Key letter A. Example-pinned clue (such as), as 1.22 and 1.25. Friends and neighbors are the passage's plain examples of the source's informal financial support from others in the community. Raw freq.txt ranks: informal 14,767; anonymous 11,694 (reviewer replaced professional, a near mirror of informal); expensive 6,205; digital 30,158. Idea check: Jachimowicz, community buffer, informal financial support 0 hits.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "replaced option B professional with anonymous: professional assistance read as the near mirror of informal assistance (formal help); distractor note and notes updated"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B5.easy.w13b3_22",
+      "template": "B5",
+      "subtype": "Blank completion: negated frame",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "During the continuous daylight of the Arctic summer, Svalbard ptarmigan abandon any daily pattern of activity. Yet Daniel Appenroth and colleagues discovered that the birds’ internal clock is not ______. Even under constant light, clock genes in their brains continued switching on and off in a regular daily cycle, and the birds depend on this clock to monitor the changing length of days across the seasons.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "precise",
+        "useless",
+        "ancient",
+        "innate"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Useless means having no purpose. The next sentence explains why the clock still matters: its genes keep a “regular daily cycle,” and the birds “depend on this clock to monitor the changing length of days across the seasons.”",
+      "distractors": {
+        "A": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Saying the clock is not precise would contradict the text, which says the clock genes kept a “regular daily cycle” even under constant light."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text concerns how long ago the birds’ clock evolved; the text explains what the clock does for them."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Innate means present from birth. Nothing in the text concerns whether the clock is inborn or acquired; the text explains how the birds use it."
+        }
+      },
+      "models": [
+        "1.12",
+        "1.24",
+        "1.28",
+        "1.48"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Appenroth, Wagner, Hazlerigg, West 2021, Evidence for circadian-based photoperiodic timekeeping in Svalbard ptarmigan, the northernmost resident bird, Current Biology, doi 10.1016/j.cub.2021.04.009 (abstract via Europe PMC; given names from Crossref): loss of daily activity patterns during the polar summer and polar night; persistence of rhythmic clock gene expression under constant light in the mediobasal hypothalamus and pars tuberalis; seasonal biology driven by rhythmic sensitivity to light that depends on a functioning circadian rhythm.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33930302/"
+        }
+      ],
+      "notes": "Subject: natural science (chronobiology). Key letter B. Negated frame (not ______) with the next sentence explaining, as 1.12 and 1.28. idle, broken and inactive were not offered, since each would also fit. Raw freq.txt ranks: useless 2,068; precise 7,141; ancient 1,340; innate 11,550. visible was dropped: an internal clock is trivially not visible. Idea check: Appenroth 0 hits; the Svalbard ptarmigan appears elsewhere only for its seasonal plumage (transitions w6b1_19).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "words_in_context.B5.easy.w13b3_23",
+      "template": "B5",
+      "subtype": "Blank completion: negated frame",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Renée Firman’s research with house mice suggests that maternal stress is not invariably ______. Females housed among many males showed elevated levels of stress hormones and carried more female than male offspring, an outcome that may benefit these mothers: when males are abundant, daughters can readily find mates.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "brief",
+        "contagious",
+        "harmful",
+        "visible"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Harmful means causing damage. The stressed mothers carried more daughters, “an outcome that may benefit these mothers,” because daughters “can readily find mates” when males are abundant. Maternal stress, then, is not invariably harmful.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text concerns how long the stress lasted; the text describes its effect on the mothers’ young."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Contagious means spreading from one individual to another. Nothing in the text says stress passed between mice; the text describes a case in which stress may help mothers."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text concerns whether stress can be seen; the text measures stress hormones and describes what follows from them."
+        }
+      },
+      "models": [
+        "1.12",
+        "1.24",
+        "1.28",
+        "1.37"
+      ],
+      "word_count": 48,
+      "sources": [
+        {
+          "what": "Firman 2020, Exposure to high male density causes maternal stress and female-biased sex ratios in a mammal, Proc. R. Soc. B, doi 10.1098/rspb.2019.2909 (abstract via Europe PMC; given name from Crossref): shift from the view that maternal stress is invariably costly; high male density leads to elevated stress hormone levels and female-biased in utero offspring sex ratios in house mice; daughters guaranteed high mate availability; maternal stress has the potential to be adaptive.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32370673/"
+        }
+      ],
+      "notes": "Subject: natural science (evolutionary biology). Key letter C. Negated frame (not invariably), as 1.12. helpful was rejected as a distractor because not invariably helpful is also true. The passage keeps the source's hedges (suggests, may benefit). Raw freq.txt ranks: harmful 22,343; brief 1,338; contagious 17,076; visible 1,791. Idea check: Firman, male density 0 relevant hits; the sex-ratio items in the bank concern trout embryos, Karelian evacuees, subfossils, weevils and other premises.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

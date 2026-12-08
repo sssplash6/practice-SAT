@@ -1,0 +1,1350 @@
+{
+  "skill": "Rhetorical Synthesis",
+  "slug": "rhetorical_synthesis",
+  "part": "w13b3",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "EXPL",
+        "name": "Explain (cause, origin, advantage, mechanism, definition, significance)"
+      },
+      {
+        "code": "GEN",
+        "name": "Generalization, with or without support"
+      },
+      {
+        "code": "OVERVIEW",
+        "name": "Overview or summary"
+      },
+      {
+        "code": "SIM",
+        "name": "Similarity"
+      },
+      {
+        "code": "QUOTE",
+        "name": "Quotation"
+      },
+      {
+        "code": "DIFF",
+        "name": "Difference"
+      },
+      {
+        "code": "AUD_NEW",
+        "name": "Introduce or describe to an unfamiliar or new audience"
+      },
+      {
+        "code": "EMPH",
+        "name": "Emphasize one attribute"
+      },
+      {
+        "code": "RANK",
+        "name": "Order or relative degree"
+      },
+      {
+        "code": "EXAMPLE",
+        "name": "Example, or explanation plus example"
+      },
+      {
+        "code": "STUDY",
+        "name": "Research study (aim, method, results)"
+      },
+      {
+        "code": "SPEC",
+        "name": "Specify or identify a single fact"
+      },
+      {
+        "code": "DESC",
+        "name": "Describe"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "rhetorical_synthesis.EXPL.hard.w13b3_01",
+      "template": "EXPL",
+      "subtype": "Explain how (chain of bullets)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Pilchard fishing was a major commercial industry in Cornwall, England, from the sixteenth century onward.\n• Pilchard schools approached the coastline only briefly each summer, allowing fishermen little time to net them.\n• At Newquay, a lookout called a huer monitored the bay from the Huer’s Hut, a small stone building.\n• Water turning dark reddish-brown and seagulls diving to feed indicated an approaching school.\n• The huer announced its arrival by shouting “hevva, hevva,” then directed the townspeople toward the fish by waving branches.",
+      "stem": "The student wants to explain how the huer helped Newquay’s townspeople catch pilchards. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Watching from the Huer’s Hut for seagulls, whose diving turned the water dark reddish-brown, the huer directed the townspeople toward the fish by waving branches.",
+        "A lookout called a huer monitored the bay at Newquay from the Huer’s Hut, a small stone building where he awaited the pilchard schools.",
+        "Watching from the Huer’s Hut for reddish-brown water and diving gulls, the huer spotted approaching schools, then guided the townspeople to them by waving branches.",
+        "From the Huer’s Hut, the huer announced approaching schools by waving branches, then directed the townspeople toward the fish by shouting “hevva, hevva.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "To show how the huer helped, a sentence must link what he watched for to what he then did. According to the notes, “water turning dark reddish-brown and seagulls diving to feed indicated an approaching school,” and the huer “directed the townspeople toward the fish by waving branches.” Choice C puts these steps together: from the hut he spotted schools by those two signs and then guided people to them.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (goal-shaped: conflates the two signs)",
+          "why_wrong": "It sounds like a full account, but it turns two separate signs into cause and effect; the notes list the reddish-brown water and the diving gulls side by side and never claim the gulls changed the water’s color."
+        },
+        "B": {
+          "recipe": "PART (the lookout without the how)",
+          "why_wrong": "It says where the huer kept watch, yet it leaves out both how he recognized a school and how he led the townspeople to it."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: the two signals swapped)",
+          "why_wrong": "It has the right steps in the wrong roles: according to the notes, the huer announced a school by shouting “hevva, hevva” and directed the townspeople by waving branches, not the other way around."
+        }
+      },
+      "models": [
+        "3.17",
+        "8fe4f4ab",
+        "ee51ad04"
+      ],
+      "word_count": 81,
+      "sources": [
+        {
+          "what": "Wikipedia, Huer’s Hut (fetched 2026-11-12): pilchard fishing a major Cornish industry from the 16th century; schools approached for a short period each summer (mid-July), caught by nets from boats; the huer kept watch from the hut at Newquay; water turning dark reddish-brown and diving seagulls; shouted “hevva, hevva”, directed the townsfolk by waving tree branches above his head",
+          "url": "https://en.wikipedia.org/wiki/Huer%27s_Hut"
+        }
+      ],
+      "notes": "Subject: history and technology (Cornish pilchard lookouts). Real subject; every fact is on the fetched page and the bullets are my own wording. Band-7 settings: a how-question answered by a chain of three bullets (watch, two signs, branches); options mix one goal-shaped misreading that fuses the two signs into cause and effect, one partial answer (where he watched, not how he helped) and one off-goal reason for needing a lookout, the ee51ad04 mix. The key paraphrases (“spotted”, “guided”) and drops the shout. Duplicate scan (satbank/rw, cb_api, transcripts, all wave folders incl. w4 and w15, claims, round1/round2) for huer, pilchard, hevva, Newquay: no huer item; the one pilchard item (w13b5_18, Peniche fishers) has another premise.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "band-7 hardening: replaced off-goal D (why a lookout was needed) with a goal-shaped FALSE option that swaps the shout and the branches, so two wrong options do the goal's job and each misstates one note"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "After the fix: a how-question answered by a chain of three notes (watch, two signs, branches), as in 8fe4f4ab and ee51ad04; two goal-shaped FALSE options (A fuses the two signs into cause and effect, D swaps the roles of the shout and the branches, and D is the most detailed option) plus one PART; the key paraphrases and drops the shout. A goal-only reading leaves three options that fit."
+        }
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "After the fix: a how-question answered by a chain of three notes (watch, two signs, branches), as in 8fe4f4ab and ee51ad04; two goal-shaped FALSE options (A fuses the two signs into cause and effect, D swaps the roles of the shout and the branches, and D is the most detailed option) plus one PART; the key paraphrases and drops the shout. A goal-only reading leaves three options that fit."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.GEN.hard.w13b3_02",
+      "template": "GEN",
+      "subtype": "Generalization (one level up)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Emily Tinne (1886–1966) began buying clothes from department stores on Liverpool’s Bold Street after marrying a wealthy doctor in 1910.\n• Her wardrobe, over 700 items now held by National Museums Liverpool, is the largest individual clothing collection owned by a UK museum.\n• It includes evening dresses, coats, swimwear, hats, and children’s clothing.\n• Tinne frequently purchased the same garment in several versions.\n• Many higher-value pieces were never worn and still carry their original price labels.",
+      "stem": "The student wants to make a generalization about Tinne’s clothing purchases. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Tinne often bought more clothing than she ever wore, at times purchasing several versions of the same garment and leaving costly pieces unworn.",
+        "Tinne mostly bought high-value pieces, which she wore only once before storing them with their original price labels still attached.",
+        "Tinne’s wardrobe, which includes evening dresses, coats, swimwear, hats, and children’s clothing, is now held by National Museums Liverpool.",
+        "Tinne bought nearly all of her clothing from Bold Street department stores, often in several versions, and seldom wore any of it."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "A generalization about Tinne’s purchases describes a pattern in her buying. Two notes point to one: she “frequently purchased the same garment in several versions,” and “many higher-value pieces were never worn.” Choice A states that pattern, that she often bought more than she wore, and backs it with both details.",
+      "distractors": {
+        "B": {
+          "recipe": "FALSE (generalization that misstates the notes)",
+          "why_wrong": "Its claim is general in form, but the notes say the higher-value pieces “were never worn,” not worn once, and nothing says that most of her purchases were high-value pieces."
+        },
+        "C": {
+          "recipe": "OG (a specific description of the wardrobe)",
+          "why_wrong": "It lists garments in the wardrobe and names the museum that holds it; it says nothing general about her shopping."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped generalization that overstates two notes)",
+          "why_wrong": "It overstates two notes: they say only that Tinne began buying clothes on Bold Street, not that nearly all her clothing came from there, and that many higher-value pieces went unworn, not that she seldom wore anything she bought."
+        }
+      },
+      "models": [
+        "3b02e88a",
+        "3dcc7140",
+        "2c61e0b9"
+      ],
+      "word_count": 74,
+      "sources": [
+        {
+          "what": "Wikipedia, Emily Tinne (fetched 2026-11-12): 1886–1966; married a wealthy medical doctor in 1910 and began buying clothes from department stores in Bold Street, Liverpool; over 700 items held by National Museums Liverpool, the largest collection of an individual’s clothing owned by a UK museum; includes day and evening dresses, coats, swimwear, hats, children’s clothes; bought multiple versions of the same item; many higher-value items never worn, original price labels still attached",
+          "url": "https://en.wikipedia.org/wiki/Emily_Tinne"
+        }
+      ],
+      "notes": "Subject: social history (an English clothes collector). Real subject; facts from the fetched page in my own wording. Band-7 settings: the claim sits a level above the bullets (her buying as a whole, drawn from two specific notes), as in 3b02e88a and 2c61e0b9; two wrong options are shaped as generalizations and each misreads one note (B turns never worn into worn once and adds “mostly high-value”; D stretches “many” to all and adds an unsupported cause), while C is a true list of garments. Duplicate scan for Tinne, Bold Street, clothing collection, wardrobe, unworn, price labels: no clothing-collector item; the only Tinne hit is a different person (the explorer Alexine Tinne, in TSP).",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "band-7 hardening: replaced D (an overgeneralization with an odd causal claim about the collection's size) with a plausible goal-shaped generalization that overstates two notes",
+          "reworded bullet 4, which shared a 6-word run with the source page"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "The generalization climbs a level (her buying as a whole, drawn from two notes), as in 3b02e88a; after the fix two goal-shaped generalizations each overstate notes (B: worn once and mostly high-value; D: nearly all from Bold Street, seldom wore any) and C is a true specific list. The old D, an odd causal claim, was easy to kill. Low end of band 7: both traps rest on overstatement a careful reader catches."
+        }
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "The generalization climbs a level (her buying as a whole, drawn from two notes), as in 3b02e88a; after the fix two goal-shaped generalizations each overstate notes (B: worn once and mostly high-value; D: nearly all from Bold Street, seldom wore any) and C is a true specific list. The old D, an odd causal claim, was easy to kill. Low end of band 7: both traps rest on overstatement a careful reader catches."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.OVERVIEW.hard.w13b3_03",
+      "template": "OVERVIEW",
+      "subtype": "Overview of how an explanation changed",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A sudden outburst of water from the Tête Rousse Glacier in the French Alps killed about 200 people downstream in July 1892.\n• Glaciologist Joseph Vallot then found a cavity about 40 meters across where part of the glacier’s front had torn away.\n• Vallot concluded that meltwater had been trapped deep within the glacier, inside a crevasse the water had gradually enlarged.\n• His explanation remained widely accepted for many years.\n• Recent reanalysis of old photographs, written accounts, and weather records suggests instead that the water collected in a surface lake later hidden by snow.",
+      "stem": "The student wants to provide an overview of how the explanation for the 1892 flood has changed. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Vallot argued that the 1892 flood came from a surface lake later hidden by snow, but recent reanalysis suggests the water was trapped deep within the glacier.",
+        "In 1892, water that Vallot believed had been trapped in a crevasse deep within the Tête Rousse Glacier burst out, killing about 200 people downstream.",
+        "After Vallot found a 40-meter cavity in the glacier, recent reanalysis of old photographs, written accounts, and weather records confirmed his explanation of the flood.",
+        "Once attributed to water trapped deep within the glacier, the 1892 flood is now thought by some researchers to have come from a snow-covered surface lake."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "This overview needs both the earlier explanation and the later one, in that order. Vallot “concluded that meltwater had been trapped deep within the glacier,” a view that “remained widely accepted for many years,” while recent reanalysis “suggests instead that the water collected in a surface lake later hidden by snow.” Choice D traces that change from one explanation to the other.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (overview-shaped, views reversed)",
+          "why_wrong": "Its two-part shape suits an overview, but it gives each explanation to the wrong side: Vallot proposed water trapped deep within the glacier, and it is the reanalysis that points to a surface lake."
+        },
+        "B": {
+          "recipe": "PART (the event and the first explanation only)",
+          "why_wrong": "It reports the flood along with Vallot’s view, yet it never mentions the later explanation, so no change is shown."
+        },
+        "C": {
+          "recipe": "FALSE (says the new work confirmed the old view)",
+          "why_wrong": "The reanalysis “suggests instead” a surface lake; according to the notes it challenged Vallot’s explanation rather than confirming it."
+        }
+      },
+      "models": [
+        "964c6055",
+        "3.22",
+        "3.9"
+      ],
+      "word_count": 93,
+      "sources": [
+        {
+          "what": "Wikipedia, Tête Rousse Glacier (fetched 2026-11-12): 12 July 1892 outburst flood killed about 200 people in the villages below; Joseph Vallot found a cavity 40 m in diameter where the snout had been torn away; for many years the accepted explanation (Vallot’s) was meltwater trapped as an intraglacial cavity in a crevasse enlarged and widened by the water; recent re-analysis of historic photographs, accounts and precipitation data presents a more plausible supraglacial lake, hidden from view by later accumulation",
+          "url": "https://en.wikipedia.org/wiki/T%C3%AAte_Rousse_Glacier"
+        }
+      ],
+      "notes": "Subject: earth science and history (an Alpine glacier flood). Real subject; facts from the fetched page in my own wording; the page calls the surface-lake account “more plausible,” so the notes keep it at “suggests” and the key at “thought by some researchers.” Band-7 settings: the band-6 overview shape (old view, new view) with two overview-shaped misreadings (sides swapped; reanalysis said to confirm Vallot) and one partial option holding only the first view. Duplicate scan for Tête Rousse, Saint-Gervais, Vallot, water pocket, outburst flood, glacier lake: nothing on this glacier; pending RS w12b2_01 (Lake Merzbacher) is about an ice-dammed lake that drains every year, a different premise from a debate over where one flood’s water had gathered.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Overview shape of 964c6055 with harder distractors than the model: A is overview-shaped with the two views swapped, C is overview-shaped and says the reanalysis confirmed Vallot, B holds only the first view; the key paraphrases both views and keeps the hedge. Goal-only reading leaves A, C and D."
+        }
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Overview shape of 964c6055 with harder distractors than the model: A is overview-shaped with the two views swapped, C is overview-shaped and says the reanalysis confirmed Vallot, B holds only the first view; the key paraphrases both views and keeps the hedge. Goal-only reading leaves A, C and D."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.hard.w13b3_04",
+      "template": "SIM",
+      "subtype": "Similarity derived from a general note",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The tonkori is a plucked instrument of the Ainu people of northern Japan and Sakhalin.\n• Its strings, usually five, are never stopped or fretted; each is plucked open, producing a single pitch.\n• One account of traditional playing describes a player strumming across every string, then plucking an individual string with the opposite hand.\n• Another states that the player’s thumbs plucked exclusively outward.\n• Its strings alternate between higher and lower pitches, a reentrant tuning resembling that of the wagon, an ancient Japanese zither.",
+      "stem": "The student wants to emphasize a similarity between the two traditional playing techniques described in the notes. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In both techniques, the player uses only the thumbs, plucking each of the tonkori’s strings in an outward direction.",
+        "In both techniques, the player plucks the tonkori’s strings open, never stopping or fretting them to change their pitch.",
+        "Both techniques begin with the player strumming across every string before plucking an individual string with the opposite hand.",
+        "Like the wagon, an ancient Japanese zither, the tonkori has strings that alternate between higher and lower pitches."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The two techniques appear in the third and fourth notes, and neither account mentions stopping strings. But the second note covers all tonkori playing: the strings “are never stopped or fretted; each is plucked open.” So both techniques share that feature, and Choice B states it.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (goal-shaped similarity, true of one technique only)",
+          "why_wrong": "Outward thumb plucking belongs only to the second account; the first has the player strum every string and then pluck one with the opposite hand."
+        },
+        "C": {
+          "recipe": "FALSE (goal-shaped similarity, true of one technique only)",
+          "why_wrong": "Strumming across every string first is part of the first account only; the notes do not say the second technique begins that way."
+        },
+        "D": {
+          "recipe": "REL (a true likeness between the wrong two things)",
+          "why_wrong": "This likeness links the tonkori to the wagon; it says nothing about the two playing techniques the goal asks about."
+        }
+      },
+      "models": [
+        "3.18",
+        "19b08ead",
+        "8e9e473d"
+      ],
+      "word_count": 82,
+      "sources": [
+        {
+          "what": "Wikipedia, Tonkori (fetched 2026-11-12): plucked string instrument of the Ainu of Hokkaido and Sakhalin; generally five strings, not stopped or fretted but played open; one description: strum across all the strings, then pluck a single string with the opposite hand; another: the thumbs pluck in an outward direction only; reentrant tuning alternating higher and lower strings, similar to that of the ancient Japanese wagon",
+          "url": "https://en.wikipedia.org/wiki/Tonkori"
+        }
+      ],
+      "notes": "Subject: music (an Ainu instrument). Real subject; facts from the fetched page in my own wording. Band-7 settings, after 3.18 and 19b08ead: the shared trait is derived (a note about all tonkori playing applies to both techniques, though neither account states it); two “both” options that each hold for one technique only; one true likeness drawn between the wrong pair (the 8e9e473d pattern). Duplicate scan for tonkori, Ainu, reentrant, wagon zither, open strings: no tonkori item; the Ainu hits are other subjects (mukkuri mouth harp in FSS w6b1_09, Chiri Yukie, Mieko Chikappu).",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded an explanation phrase shared with other items"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Derived relation as in 19b08ead: neither account states the shared feature; it follows from the general note that tonkori strings are never stopped. A and C are goal-shaped similarities true of one technique only, D a true likeness of the wrong pair (8e9e473d). The goal is \"a similarity\", not \"the significance of a similarity\", but the derived key carries the difficulty."
+        }
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Derived relation as in 19b08ead: neither account states the shared feature; it follows from the general note that tonkori strings are never stopped. A and C are goal-shaped similarities true of one technique only, D a true likeness of the wrong pair (8e9e473d). The goal is \"a similarity\", not \"the significance of a similarity\", but the derived key carries the difficulty."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.QUOTE.hard.w13b3_05",
+      "template": "QUOTE",
+      "subtype": "Use a quotation to emphasize",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Eleanor Glanville (1654–1709) was an English collector of butterflies and moths.\n• She sent carefully pinned specimens to entomologist James Petiver, who credited her in his catalogue of British insects.\n• Meeting her in 1703, naturalist William Vernon praised her collection as “the noblest collection of butterflies, all English, which has sham’d us.”\n• A butterfly she captured in 1702 first appeared in Petiver’s catalogue as the “Lincolnshire fritillary.”\n• Renamed the Glanville fritillary after her death, it remains the only butterfly native to Britain that bears a British naturalist’s name.",
+      "stem": "The student wants to use a quotation to emphasize how highly Glanville’s collection was regarded during her lifetime. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Petiver, who received her carefully pinned specimens, praised Glanville’s collection as “the noblest collection of butterflies, all English, which has sham’d us.”",
+        "First listed as the “Lincolnshire fritillary,” a butterfly that Glanville captured in 1702 was later renamed in her honor.",
+        "When naturalist William Vernon met Glanville in 1703, he called her specimens “the noblest collection of butterflies, all English, which has sham’d us.”",
+        "Glanville’s work is honored by the Glanville fritillary, the only butterfly native to Britain that bears a British naturalist’s name."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The sentence must quote words showing high regard for the collection while Glanville was alive. In 1703, Vernon “praised her collection as ‘the noblest collection of butterflies, all English, which has sham’d us.’” Choice C quotes that praise and gives it to the right person, Vernon, at the right time.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (right quotation, wrong speaker)",
+          "why_wrong": "The praise is the correct quotation, but Petiver did not say it; according to the notes, Vernon did, and Petiver credited her in his catalogue."
+        },
+        "B": {
+          "recipe": "NOQ (a quotation doing another job)",
+          "why_wrong": "Its only quotation is the butterfly’s first name, “Lincolnshire fritillary,” which shows nothing about how her collection was regarded."
+        },
+        "D": {
+          "recipe": "NOQ (no quotation; an honor after her death)",
+          "why_wrong": "There is no quotation here, and the renaming happened after her death rather than during her lifetime."
+        }
+      },
+      "models": [
+        "3.6",
+        "e8494245",
+        "2.29"
+      ],
+      "word_count": 85,
+      "sources": [
+        {
+          "what": "Wikipedia, Eleanor Glanville (fetched 2026-11-12): 1654–1709, English entomologist specialising in butterflies and moths; sent carefully pinned specimens to James Petiver, who credited her in his British insect catalogue; on meeting her in 1703, Vernon praised her collection as “the noblest collection of butterflies, all English, which has sham’d us.”; caught a new butterfly in Lincolnshire in 1702, first presented in Petiver’s work as the Lincolnshire fritillary, renamed the Glanville fritillary after her death, the only native British butterfly named after a British naturalist",
+          "url": "https://en.wikipedia.org/wiki/Eleanor_Glanville"
+        }
+      ],
+      "notes": "Subject: history of science (an early English entomologist). Real subject; the quotation is Vernon’s, copied as the fetched page gives it. Since no official QUOTE item reaches band 7, I aimed at a strong band 6 on the e8494245 mix: the closest wrong option carries the right quotation under the wrong speaker, another quotes only a name, and the last is a posthumous honor with no quotation. Duplicate scan for Glanville, fritillary, Petiver, Vernon, butterfly collector: no Eleanor Glanville item (the one Glanville hit is the composer Peggy Glanville-Hicks).",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "reworded bullet 5 and option D, which near-copied the source page"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "QUOTE has no band-7 official item, so it cannot be band 7; a strong band 6 on e8494245: the closest trap carries the right quotation under the wrong speaker (Petiver), and the others quote only a name or give a posthumous honor."
+        }
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "QUOTE has no band-7 official item, so it cannot be band 7; a strong band 6 on e8494245: the closest trap carries the right quotation under the wrong speaker (Petiver), and the others quote only a name or give a posthumous honor."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w13b3_06",
+      "template": "DIFF",
+      "subtype": "Difference between two forms",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The mangrove jingle shell is a small clam that lives attached to mangrove trees along tropical Indo-Pacific coasts.\n• Shells that settle on the undersides of mangrove leaves are usually cream-colored and become flattened and roughly oval.\n• Shells on mangrove bark are typically brownish purple and noticeably more domed.\n• Cream shells transplanted from leaves onto branches began turning purplish brown within a few weeks.\n• Researchers concluded that a shell’s coloration is determined by its surface rather than by genetics.",
+      "stem": "The student wants to emphasize a difference between jingle shells that live on mangrove leaves and those that live on mangrove bark. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Jingle shells on mangrove leaves are usually cream-colored and flattened, whereas those on mangrove bark are typically brownish purple and more domed.",
+        "Depending on whether they settle on the underside of leaves or on the bark of branches, mangrove jingle shells can look quite different from one another.",
+        "On the undersides of mangrove leaves, jingle shells are usually cream-colored and become flattened and roughly oval.",
+        "When researchers moved cream-colored jingle shells from leaves onto branches, the shells began turning purplish brown."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "A difference must compare the two groups on matching features. Shells on leaves are “usually cream-colored” and “flattened,” while those on bark are “typically brownish purple and noticeably more domed.” Choice A contrasts the two on both color and shape, joined by “whereas.”",
+      "distractors": {
+        "B": {
+          "recipe": "VAGUE (says they differ without saying how)",
+          "why_wrong": "It announces that the two groups can look different but never names a single feature that differs."
+        },
+        "C": {
+          "recipe": "PART (one group only)",
+          "why_wrong": "Only the leaf-dwelling shells are described; the bark-dwelling ones never appear."
+        },
+        "D": {
+          "recipe": "OG (the transplant experiment)",
+          "why_wrong": "It reports what happened when shells were moved, which bears on the cause of the color, not on how the two groups differ."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.11",
+        "1.2"
+      ],
+      "word_count": 78,
+      "sources": [
+        {
+          "what": "Wikipedia, Enigmonia (fetched 2026-11-12): mangrove jingle shell lives attached to mangroves in the Indo-Pacific; on a leaf the shell becomes flattened and more or less oval, on hard surfaces such as branches more domed; two colour varieties, cream usually on the underside of leaves, brownish purple on bark; cream shells transplanted onto branches changed colour over a few weeks; colour determined by substrate, not genetically",
+          "url": "https://en.wikipedia.org/wiki/Enigmonia"
+        }
+      ],
+      "notes": "Subject: marine biology (a tree-dwelling clam). Real subject; facts from the fetched page in my own wording. Medium DIFF on the parallel-pair arc (2.10, 1.2): a vague “they differ” option, one side only, and an off-goal option on the experiment. Duplicate scan for jingle shell, Enigmonia, Anomia, mangrove clam, tree-climbing bivalve: no hits.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded a phrase copied from the source page (bullet 2, option C)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w13b3_07",
+      "template": "DIFF",
+      "subtype": "Contrast two requirements",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Street Books is a mobile library in Portland, Oregon, founded in 2011 by artist and writer Laura Moulton.\n• Its librarians use customized tricycles to bring books to people living outside.\n• Patrons can get a Street Books library card simply by giving their name.\n• Portland’s Multnomah County Library requires applicants to provide an address.\n• Street Books sets no due dates, yet patrons regularly return the books they borrow.",
+      "stem": "The student wants to contrast what Street Books requires for a library card with what the Multnomah County Library requires. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Street Books sets no due dates for the books it lends, yet its patrons regularly return them.",
+        "Anyone who wants a Street Books library card needs only to give their name.",
+        "Getting a library card from Street Books is not the same as getting one from the Multnomah County Library.",
+        "Whereas Street Books issues a library card to anyone who gives a name, the Multnomah County Library requires an address before issuing one."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The contrast must give both libraries’ requirements. Street Books patrons get a card “simply by giving their name,” while the Multnomah County Library “requires applicants to provide an address.” Choice D joins the two requirements in one sentence with “whereas.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (due dates)",
+          "why_wrong": "Due dates and returns are a different policy; library-card requirements never come up."
+        },
+        "B": {
+          "recipe": "PART (one library only)",
+          "why_wrong": "Only Street Books’ requirement appears, so no contrast with the county library is made."
+        },
+        "C": {
+          "recipe": "VAGUE (says they differ without saying how)",
+          "why_wrong": "It asserts that the two processes are not the same but gives neither requirement."
+        }
+      },
+      "models": [
+        "2.23",
+        "2.17"
+      ],
+      "word_count": 67,
+      "sources": [
+        {
+          "what": "Wikipedia, Street Books (fetched 2026-11-12): mobile library using customized tricycles that serves people living outside in Portland, Oregon; founded June 2011 by Laura Moulton, an artist, writer and writing teacher; library card requires only a name, no identification or address; Multnomah County Library patrons must provide an address; no due dates, yet patrons regularly return books",
+          "url": "https://en.wikipedia.org/wiki/Street_Books"
+        }
+      ],
+      "notes": "Subject: social science and libraries (a street library for people without homes). Real subject; facts from the fetched page in my own wording. Medium DIFF in the 2.23 shape (contrast two rules): an option on another policy, a one-sided option and a vague one. Duplicate scan for Street Books, Laura Moulton, Multnomah, tricycle library, mobile library, bookmobile: the bookmobile hits are other subjects (Titcomb’s book wagon); nothing on Street Books.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded bullet 3 (6-word run with the source page)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w13b3_08",
+      "template": "AUD_NEW",
+      "subtype": "Describe a work to an audience unfamiliar with the artist",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Ukrainian ceramicist Olga Rapay-Markish (1929–2012) spent most of her career in Kyiv.\n• For eleven years she produced porcelain figurines at a ceramics factory in the city.\n• After leaving in 1967, she designed large ceramic decorations for buildings throughout Kyiv.\n• More than 300 square meters of her handmade porcelain tiles cover the city’s National Creative Collectives House.\n• The tiles depict animals, birds, flowers, and trees in a bright style resembling children’s drawings.",
+      "stem": "The student wants to describe the tiles on the National Creative Collectives House to an audience unfamiliar with Olga Rapay-Markish. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Rapay-Markish’s handmade porcelain tiles on the National Creative Collectives House depict animals, birds, flowers, and trees in a bright, childlike style.",
+        "Handmade porcelain tiles by Ukrainian ceramicist Olga Rapay-Markish cover Kyiv’s National Creative Collectives House with bright, childlike images of animals, birds, flowers, and trees.",
+        "Ukrainian ceramicist Olga Rapay-Markish made porcelain figurines at a Kyiv factory for eleven years before leaving it in 1967.",
+        "After 1967, Ukrainian ceramicist Olga Rapay-Markish designed large ceramic decorations for buildings throughout Kyiv, including the National Creative Collectives House."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "An audience unfamiliar with Rapay-Markish must be told that she was a Ukrainian ceramicist, and the sentence must also describe the tiles. Choice B calls her a “Ukrainian ceramicist” and conveys what the tiles look like: they “depict animals, birds, flowers, and trees in a bright style resembling children’s drawings.”",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (the right description with no identifying context)",
+          "why_wrong": "The tiles are described, but Rapay-Markish appears only as a bare name, leaving an unfamiliar reader with no idea who she was."
+        },
+        "C": {
+          "recipe": "OG (her earlier factory work)",
+          "why_wrong": "It identifies her, then turns to her years making figurines instead of the tiles on the building."
+        },
+        "D": {
+          "recipe": "PART (introduces her and names the building, no description of the tiles)",
+          "why_wrong": "Her identity and the building are both given, yet the reader learns nothing about what the tiles show."
+        }
+      },
+      "models": [
+        "2.34",
+        "2.36"
+      ],
+      "word_count": 71,
+      "sources": [
+        {
+          "what": "Wikipedia, Olga Rapay-Markish (fetched 2026-11-12): 1929–2012, Ukrainian ceramicist; worked eleven years at the Kyiv Experimental Ceramic Art Factory making figurines, left in 1967; then designed interiors and facades with large ceramic works in Kyiv; over 300 square metres of handmade porcelain tiles on the National Creative Collectives House, bright depictions like children’s drawings of animals, birds, flowers and trees",
+          "url": "https://en.wikipedia.org/wiki/Olga_Rapay-Markish"
+        }
+      ],
+      "notes": "Subject: arts (a Ukrainian ceramicist’s architectural tiles). Real subject; facts from the fetched page, bullets in my own wording. Built on 2.34 and 2.36: an audience-mismatch option (right detail, bare name), an option on her factory years, and one that introduces her and names the building without describing the tiles. Duplicate scan for Rapay, Markish, porcelain tiles, ceramic facade, Kyiv ceramicist: no hits.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded an explanation phrase shared with other items"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w13b3_09",
+      "template": "AUD_NEW",
+      "subtype": "Describe a work to an audience unfamiliar with the artist",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Emeka Ogboh is a Nigerian sound and installation artist.\n• He is known for soundscapes of daily life in Lagos, presented in galleries largely unaltered.\n• His installations typically place listeners in booths equipped with headphones.\n• Lagos by Bus is a 40-minute recording of passengers traveling in the city’s danfo share taxis and molue minibuses.\n• It was exhibited in 2010 at a museum in Cologne, Germany.",
+      "stem": "The student wants to describe Lagos by Bus to an audience unfamiliar with Emeka Ogboh. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Ogboh’s Lagos by Bus is a 40-minute recording of passengers traveling in the danfo share taxis and molue minibuses of Lagos.",
+        "Nigerian sound and installation artist Emeka Ogboh typically places listeners in booths equipped with headphones.",
+        "A work by Nigerian sound artist Emeka Ogboh, Lagos by Bus is a 40-minute recording of passengers riding share taxis and minibuses in Lagos.",
+        "In 2010, a museum in Cologne, Germany, exhibited Lagos by Bus, a work by Emeka Ogboh, a Nigerian sound and installation artist known for soundscapes of Lagos."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "An audience new to Ogboh must learn both what kind of artist he is and what Lagos by Bus is. Choice C presents him as a “Nigerian sound” artist and describes the work as a “40-minute recording of passengers” in Lagos share taxis and minibuses.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (the right description with no identifying context)",
+          "why_wrong": "The work is described, but Ogboh appears as a bare name, with nothing to tell a newcomer who he is."
+        },
+        "B": {
+          "recipe": "OG (his usual installation method)",
+          "why_wrong": "It introduces Ogboh and his booths but never mentions Lagos by Bus."
+        },
+        "D": {
+          "recipe": "PART (identifies the artist and the exhibition, not the work)",
+          "why_wrong": "It gives the year and city of the exhibition and names the artist, yet never says what the piece is."
+        }
+      },
+      "models": [
+        "2.36",
+        "2.34"
+      ],
+      "word_count": 64,
+      "sources": [
+        {
+          "what": "Wikipedia, Emeka Ogboh (fetched 2026-11-12): Nigerian sound and installation artist known for soundscapes of Lagos; presents unmodified field recordings in installations, typically listening booths with headphones; Lagos by Bus a recording of passengers travelling in danfo share taxis and molue minibuses; the 40-minute installation exhibited at Cologne’s Rautenstrauch-Joest Museum in 2010",
+          "url": "https://en.wikipedia.org/wiki/Emeka_Ogboh"
+        }
+      ],
+      "notes": "Subject: arts (a Nigerian sound artist). Real subject; facts from the fetched page in my own wording (“largely unaltered” for unmodified recordings). Built on 2.36: an audience-mismatch option with the bare name, an option on his method, and one that identifies him and the exhibition but not the work. Duplicate scan for Ogboh, Lagos soundscape, danfo, molue, sound artist: no hits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded explanation and why_wrong D phrases shared with other items"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.medium.w13b3_10",
+      "template": "EMPH",
+      "subtype": "Emphasize uniqueness",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• National Route 339 is a 108-kilometer highway in Aomori Prefecture, in northern Japan.\n• It travels northward from Hirosaki to Cape Tappi, at the tip of the Tsugaru Peninsula.\n• There, a 338-meter section of the road takes the form of a staircase with 362 steps.\n• This section is restricted to pedestrians and is sometimes closed in winter.\n• It is the only staircase anywhere in Japan’s national highway network.",
+      "stem": "The student wants to emphasize the uniqueness of the staircase section of National Route 339. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The 362-step section at Cape Tappi makes National Route 339 the only national highway in Japan with a staircase.",
+        "Restricted to pedestrians, the 338-meter staircase section of National Route 339 is sometimes closed during the winter months.",
+        "National Route 339 is a 108-kilometer highway that travels northward from Hirosaki to Cape Tappi, at the tip of the Tsugaru Peninsula.",
+        "At Cape Tappi, National Route 339 includes a 338-meter section consisting of 362 steps."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Uniqueness means that the staircase has no equal. According to the last note, “it is the only staircase anywhere in Japan’s national highway network,” and Choice A turns this into the point that Route 339 is the only national highway in Japan with a staircase.",
+      "distractors": {
+        "B": {
+          "recipe": "OG (access and winter closure)",
+          "why_wrong": "It covers who may use the section and when it closes; nothing in it sets the staircase apart from other highways."
+        },
+        "C": {
+          "recipe": "OG (length and route of the highway)",
+          "why_wrong": "Only the highway’s length and route appear here; the staircase is not mentioned."
+        },
+        "D": {
+          "recipe": "PART (describes the staircase, not its uniqueness)",
+          "why_wrong": "Its length and step count show the staircase’s size; nothing in the sentence says that no other national highway has one."
+        }
+      },
+      "models": [
+        "2.33",
+        "2.40"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Wikipedia, Japan National Route 339 (fetched 2026-11-12): 108.4 km national highway in Aomori Prefecture from Hirosaki to Sotogahama on the Tsugaru Peninsula; at Cape Tappi a 338.2 m section is a staircase of 362 stairs, the only one of its kind among Japan’s national highways; open only to pedestrian traffic and subject to closure in winter",
+          "url": "https://en.wikipedia.org/wiki/Japan_National_Route_339"
+        }
+      ],
+      "notes": "Subject: geography and transport (a Japanese highway). Real subject; facts from the fetched page, bullets in my own wording; “108-kilometer” rounds 108.4 and “338-meter” rounds 338.2. Modelled on 2.33 (uniqueness) and 2.40: two options on other facts (access, route) and one that describes the staircase but leaves out the “only” fact. Duplicate scan for Route 339, Cape Tappi, highway staircase, Aomori, Tsugaru: nothing on the route or on a highway that is a staircase.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded bullet 3 (source near-copy) and a why_wrong phrase shared with other items"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.EXPL.medium.w13b3_11",
+      "template": "EXPL",
+      "subtype": "Explain why (cause of a feature)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Croscat, in the Garrotxa region of Catalonia, Spain, is the youngest volcano on the Iberian Peninsula.\n• Its cone, roughly 190 meters high, has a horseshoe shape.\n• Beginning in the 1960s, volcanic gravel was quarried from its northeastern flank.\n• Excavation continued until 1991, despite protests and the creation of a natural park in 1982.\n• The quarrying exposed the cone’s internal structure from top to bottom.",
+      "stem": "The student wants to explain why the internal structure of the Croscat’s cone is visible today. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The Croscat’s cone, which is roughly 190 meters high, has a distinctive horseshoe shape.",
+        "Despite protests and the creation of a natural park in 1982, quarrying at the Croscat continued until 1991.",
+        "The internal structure of the Croscat, the youngest volcano on the Iberian Peninsula, is exposed from top to bottom.",
+        "Because volcanic gravel was dug from its northeastern flank between the 1960s and 1991, the Croscat’s internal structure is exposed from top to bottom."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "An explanation must tie the visible structure to what produced it. The notes say that “volcanic gravel was quarried from its northeastern flank” and that “the quarrying exposed the cone’s internal structure.” Choice D links the two with “because.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (size and shape)",
+          "why_wrong": "Height and shape are described, but nothing explains why the inside of the cone can be seen."
+        },
+        "B": {
+          "recipe": "PART (the quarrying without its effect)",
+          "why_wrong": "It mentions the quarrying and how long it lasted but does not link it to the exposed structure."
+        },
+        "C": {
+          "recipe": "PART (the effect without its cause)",
+          "why_wrong": "It states that the structure is exposed and gives no reason why."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.15"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Wikipedia, Croscat (fetched 2026-11-12): volcano in Garrotxa, Catalonia, youngest and highest in the Iberian Peninsula; cone about 189 m high with a horseshoe shape; northeastern flank quarried for volcanic gravel from the 1960s, protests in the 1970s, natural park created 1982, extraction stopped in 1991; quarrying exposed the internal structure of the cone from top to bottom",
+          "url": "https://en.wikipedia.org/wiki/Croscat"
+        }
+      ],
+      "notes": "Subject: earth science (a Catalan volcano). Real subject; facts from the fetched page in my own wording (“roughly 190 meters” for 189 m). Medium EXPL like 2.31: the key joins cause and effect; one option holds the cause without the effect, one the effect without the cause (2.15 B and D pattern), one is off-goal. Duplicate scan for Croscat, Garrotxa, Olot, quarried volcano, cinder cone: no hits.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded bullet 3 and option D (source near-copy) and a why_wrong phrase shared with other items"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.medium.w13b3_12",
+      "template": "SIM",
+      "subtype": "Similarity between two sites",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The dome-shaped “airform” house, designed by architect Wallace Neff, was intended as inexpensive housing.\n• In Falls Church, Virginia, twelve airform houses were built during World War II to shelter defense workers.\n• Their concrete was poured over inflated rubber balloons, which were removed once it set.\n• In Litchfield Park, Arizona, four airform houses were built at a resort in a community developed by the Goodyear company.\n• Their concrete shells were cast over Goodyear-made inflatable balloons, which were removed after hardening.",
+      "stem": "The student wants to emphasize a similarity between the airform houses in Falls Church and those in Litchfield Park. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The airform houses in Falls Church were built to shelter defense workers during World War II, while those in Litchfield Park were built at a resort.",
+        "In both Falls Church and Litchfield Park, airform houses were made by casting concrete over inflated balloons that were removed once it hardened.",
+        "Twelve airform houses were built in Falls Church, Virginia, during World War II to shelter defense workers.",
+        "Designed by architect Wallace Neff, the dome-shaped airform house was intended as inexpensive housing."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "A similarity names both groups of houses and something they share. In Falls Church the concrete “was poured over inflated rubber balloons,” and in Litchfield Park the shells “were cast over Goodyear-made inflatable balloons,” both removed afterward. Choice B names that common method and applies it to both sites.",
+      "distractors": {
+        "A": {
+          "recipe": "REL (a difference instead of a similarity)",
+          "why_wrong": "It sets out a difference in purpose between the two groups of houses rather than something they share."
+        },
+        "C": {
+          "recipe": "PART (one site only)",
+          "why_wrong": "Only the Falls Church houses appear; the Litchfield Park houses are left out."
+        },
+        "D": {
+          "recipe": "OG (background on the design)",
+          "why_wrong": "It gives background on the airform design and mentions neither site."
+        }
+      },
+      "models": [
+        "2.30",
+        "2.46"
+      ],
+      "word_count": 76,
+      "sources": [
+        {
+          "what": "Wikipedia, Wallace Neff (fetched 2026-11-12): Neff designed the airform or bubble house, inexpensive dome-shaped housing of concrete cast over an inflatable balloon; twelve bubble houses built in Falls Church, Virginia, during World War II for defense workers by pouring concrete over inflated rubber balloons, deflated and removed after the concrete set",
+          "url": "https://en.wikipedia.org/wiki/Wallace_Neff"
+        },
+        {
+          "what": "Wikipedia, Bubble Houses (Litchfield Park, Arizona) (fetched 2026-11-12): four airform houses by Neff at the Wigwam Resort in Litchfield Park, a community developed by Goodyear; reinforced concrete cast over an inflatable balloon made by Goodyear, removed once the shell had hardened",
+          "url": "https://en.wikipedia.org/wiki/Bubble_Houses_(Litchfield_Park,_Arizona)"
+        }
+      ],
+      "notes": "Subject: architecture (balloon-formed concrete houses). Real subject; facts from the two fetched pages in my own wording. Medium SIM after 2.30 and 2.46: one difference option on purpose, one site only, and background on the design. Duplicate scan for Wallace Neff, airform, bubble house, Igloo Village, Falls Church, Litchfield Park, monolithic dome, inflatable formwork: no hits.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "bullet 4 now says the community (not the resort itself) was developed by Goodyear, as the source page states"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.RANK.medium.w13b3_13",
+      "template": "RANK",
+      "subtype": "Order of stages",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The ribbon eel is a moray eel inhabiting reefs in the tropical Indian and Pacific Oceans.\n• Juvenile ribbon eels are mostly jet black, apart from a yellow dorsal fin.\n• Adult males are a brilliant blue with yellow faces.\n• Ribbon eels are thought to transform from males into females, and adult females are entirely or predominantly yellow.\n• No other moray eel species is known to change coloration as it changes sex.",
+      "stem": "The student wants to emphasize the order in which a ribbon eel takes on its blue and its yellow body coloring. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Unlike any other moray eel species known, the ribbon eel changes coloration as it changes sex.",
+        "Ribbon eels are thought to be yellow as adult males and to turn a brilliant blue after they transform into females.",
+        "A ribbon eel is thought to become blue as an adult male before turning predominantly yellow as a female.",
+        "Juvenile ribbon eels are mostly jet black, apart from a yellow dorsal fin, while adult females are entirely or predominantly yellow."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The question is which coloring comes first. Adult males are “a brilliant blue,” and ribbon eels “are thought to transform from males into females,” which are “entirely or predominantly yellow.” Choice C gives that sequence: blue as a male, then yellow as a female.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (uniqueness of the color change)",
+          "why_wrong": "What it stresses is how unusual the ribbon eel is among morays; the order of the blue and yellow stages goes unstated."
+        },
+        "B": {
+          "recipe": "FALSE (order reversed)",
+          "why_wrong": "The colors are switched: males are the blue ones and females the yellow ones, so blue comes first."
+        },
+        "D": {
+          "recipe": "PART (two stages side by side, blue phase and order missing)",
+          "why_wrong": "With the blue male stage missing, setting the juveniles beside the females leaves no way to tell which coloring comes first."
+        }
+      },
+      "models": [
+        "2.27",
+        "2.44"
+      ],
+      "word_count": 69,
+      "sources": [
+        {
+          "what": "Wikipedia, Ribbon eel (fetched 2026-11-12): moray eel of Indo-Pacific reefs; juveniles and subadults jet black with a yellow dorsal fin; adult males vibrant blue with yellow face; adult females entirely yellow or yellow with some blue; generally considered a protandric hermaphrodite (male to female); color change with sex change not known from any other moray",
+          "url": "https://en.wikipedia.org/wiki/Ribbon_eel"
+        }
+      ],
+      "notes": "Subject: marine biology (a sex-changing moray eel). Real subject; facts from the fetched page, bullets in my own wording; the sex change is kept hedged (“are thought to”), as the page says “generally considered”. Order-of-events build after 2.27 and 2.44: an option on the color change’s uniqueness, one with the colors switched and one that sets two stages side by side but drops the blue one. Duplicate scan for ribbon eel, Rhinomuraena, moray, protandrous, sex change, color phase: no ribbon eel item and no moray color-change item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded bullet 2 and option D (source near-copy)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.EXAMPLE.medium.w13b3_14",
+      "template": "EXAMPLE",
+      "subtype": "Explanation and an example",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Biological control is the use of one living organism to reduce a pest population.\n• Culex quinquefasciatus mosquitoes can transmit the parasites that cause filariasis in humans.\n• Mesocyclops longisetus is a tiny freshwater copepod, a crustacean found in the tropical Americas.\n• It preys on mosquito larvae, including those of C. quinquefasciatus.\n• In a Florida experiment, introducing the copepod into rainwater-filled containers such as discarded tires eliminated mosquito larvae.",
+      "stem": "The student wants to provide an explanation and an example of biological control. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Biological control uses one living organism to reduce a pest population; for example, the copepod Mesocyclops longisetus, which preys on mosquito larvae, eliminated them from containers in a Florida experiment.",
+        "In a Florida experiment, introducing the tiny copepod Mesocyclops longisetus into rainwater-filled containers such as discarded tires eliminated mosquito larvae.",
+        "Biological control is a way of reducing a pest population by using another living organism.",
+        "Culex quinquefasciatus mosquitoes, whose larvae the copepod Mesocyclops longisetus preys on, can transmit the parasites that cause filariasis."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Both parts of the goal must be met: a definition of biological control and a case of it. Choice A defines it as “the use of one living organism to reduce a pest population” and then offers the copepod, which “preys on mosquito larvae” and cleared them from containers in the Florida experiment.",
+      "distractors": {
+        "B": {
+          "recipe": "PART (example only)",
+          "why_wrong": "The Florida experiment is an instance, but the sentence never says what biological control is."
+        },
+        "C": {
+          "recipe": "PART (explanation only)",
+          "why_wrong": "The definition is there, but no instance of biological control follows it."
+        },
+        "D": {
+          "recipe": "OG (why the mosquito matters)",
+          "why_wrong": "Its point is why this mosquito matters to human health; biological control is neither defined nor illustrated."
+        }
+      },
+      "models": [
+        "2.16",
+        "1.19"
+      ],
+      "word_count": 67,
+      "sources": [
+        {
+          "what": "Wikipedia, Mesocyclops longisetus (fetched 2026-11-12): freshwater copepod with a neotropical distribution; Culex quinquefasciatus is a vector of the parasites that cause filariasis; M. longisetus feeds on mosquito larvae including C. quinquefasciatus; a Florida trial on rainwater in containers such as tyres showed larvae of three mosquito species could be eliminated by introducing the copepod",
+          "url": "https://en.wikipedia.org/wiki/Mesocyclops_longisetus"
+        }
+      ],
+      "notes": "Subject: biology (a copepod used against mosquitoes). Real subject; facts from the fetched page, bullets in my own wording; the definition of biological control is a general one, not from the page. Two-part build after 2.16 and 1.19: an instance with no definition, a definition with no instance, and a sentence on why the mosquito matters. Duplicate scan (Mesocyclops, copepod, mosquito larvae, biological control): copepod items cover other premises (seahorses, Sapphirina iridescence, migration); the biological-control items use other organisms (Telenomus wasps, a fly fungus); no copepod-against-mosquito item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.STUDY.medium.w13b3_15",
+      "template": "STUDY",
+      "subtype": "Present the results",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Streets’ effects on urban wildlife have received little study.\n• João Carlos Pena and colleagues surveyed birds at 60 points along streets in southern Belo Horizonte, Brazil.\n• They examined how street trees, nearby green space, and noise related to the bird community.\n• They recorded 73 bird species using the streets, with native species the most abundant.\n• Noise was the factor that most limited the bird community, but street trees reduced its negative effects.",
+      "stem": "The student wants to present the study’s results. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Pena and colleagues examined how street trees, nearby green space, and noise related to birds along streets in southern Belo Horizonte.",
+        "Pena’s team surveyed birds at 60 points along streets in southern Belo Horizonte, Brazil.",
+        "Streets’ effects on wildlife in cities such as Belo Horizonte have received little study.",
+        "Pena’s team found that noise was the main factor limiting the street bird community but that street trees lessened its negative effects."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "A study’s results are its findings, and the last note gives the main one: noise “most limited the bird community, but street trees reduced its negative effects.” Choice D reports that finding and credits it to Pena’s team.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (what was examined, not what was found)",
+          "why_wrong": "It names the factors the team looked at but not what the team learned about them."
+        },
+        "B": {
+          "recipe": "OG (method)",
+          "why_wrong": "Surveying birds at 60 points is how the team collected its observations, not what it learned from them."
+        },
+        "C": {
+          "recipe": "OG (background)",
+          "why_wrong": "It gives the gap in research that motivated the work; no finding is reported."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.2",
+        "2.21"
+      ],
+      "word_count": 72,
+      "sources": [
+        {
+          "what": "Pena, Martello, Ribeiro, Armitage, Young, Rodrigues 2017, PLoS ONE 12(3): e0174484, abstract fetched from Europe PMC (PMID 28333989): effects of streets on biodiversity neglected; birds surveyed at 60 point counts on streets of southern Belo Horizonte; street-tree traits, landscape and human-impact variables (including noise); 73 species, native species most abundant; noise the most limiting factor, street-tree characteristics reduced its negative effects",
+          "url": "https://doi.org/10.1371/journal.pone.0174484"
+        }
+      ],
+      "notes": "Subject: urban ecology (birds and street trees in a Brazilian city). Real, named study, so every figure (60 points, 73 species) is copied from the fetched abstract; the first author’s full name is taken from the Europe PMC author list. Medium STUDY like 2.5: the wrong options give the examined factors, the method and the background, never a result. Duplicate scan for street trees, Belo Horizonte, Pena, urban birds, traffic noise: the noise items (McClure and Barber’s phantom road, a virtual-reality soundscape study) test whether noise drives birds away; this item’s result is that street trees offset noise, and no item uses this study or city for birds.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded an explanation phrase shared with other items"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SPEC.medium.w13b3_16",
+      "template": "SPEC",
+      "subtype": "Specify a name",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Leeds and Liverpool Canal stretches across northern England.\n• In 1796, a short branch was constructed from it at Barnoldswick to a limestone quarry called Rain Hall Rock.\n• The branch was formally named the Rain Hall Rock Canal.\n• Because of its modest length, local residents nicknamed it the “Little Cut.”\n• One of its tunnels was unique on the Leeds and Liverpool Canal: it carried the towpath alongside the water.",
+      "stem": "The student wants to specify the formal name of the branch canal built in 1796. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Because of its modest length, the branch canal built at Barnoldswick in 1796 was nicknamed the “Little Cut” by local residents.",
+        "The short branch constructed from the Leeds and Liverpool Canal at Barnoldswick in 1796 was formally named the Rain Hall Rock Canal.",
+        "In 1796, a branch of the Leeds and Liverpool Canal was constructed to connect Barnoldswick to a limestone quarry called Rain Hall Rock.",
+        "One of the branch canal’s tunnels was unique on the Leeds and Liverpool Canal because it carried the towpath."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Only one note gives the branch’s formal name: it “was formally named the Rain Hall Rock Canal.” Choice B supplies that name for the 1796 branch.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (the local nickname)",
+          "why_wrong": "The “Little Cut” was a local nickname, not the formal name the goal asks for."
+        },
+        "C": {
+          "recipe": "OG (the quarry’s name)",
+          "why_wrong": "Rain Hall Rock is the quarry at the end of the branch; the canal’s own formal name is missing."
+        },
+        "D": {
+          "recipe": "OG (the tunnel)",
+          "why_wrong": "This is a fact about a tunnel, and no name for the branch appears."
+        }
+      },
+      "models": [
+        "2.45",
+        "2.39"
+      ],
+      "word_count": 71,
+      "sources": [
+        {
+          "what": "Wikipedia, Little Cut (fetched 2026-11-12): short canal from the Leeds and Liverpool Canal at Barnoldswick to Rain Hall Rock limestone quarry, built 1796; formally the Rain Hall Rock Canal or Branch, named locally the Little Cut for its short length; a tunnel that was the only one on the Leeds and Liverpool Canal to carry the towpath as well as the waterway",
+          "url": "https://en.wikipedia.org/wiki/Little_Cut"
+        }
+      ],
+      "notes": "Subject: history and transport (an English branch canal). Real subject; facts from the fetched page, bullets in my own wording. Name-question build after 2.45: the nickname and the quarry’s name are the close traps, plus a tunnel fact. Duplicate scan (Little Cut, Rain Hall, Barnoldswick, Leeds and Liverpool Canal, towpath tunnel): no hits; the one towpath hit (RS OVERVIEW w9b1_03) is another subject.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded bullet 5 and option D (source near-copy)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.GEN.medium.w13b3_17",
+      "template": "GEN",
+      "subtype": "Generalization from cases",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Fleur de sel is a delicate salt that develops as a thin crust on evaporating seawater.\n• It is generally used as a finishing salt, sprinkled on food just before serving.\n• For roughly the last thousand years, France was the only place where it was harvested; elsewhere it was gathered and discarded.\n• In Portugal, where it had long been thrown away, people resumed harvesting it for sale in 1997.\n• Brazil began producing it in 2008.",
+      "stem": "The student wants to make a generalization about where fleur de sel is harvested. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Portugal resumed harvesting fleur de sel for sale in 1997, and Brazil began producing it in 2008.",
+        "Fleur de sel is a delicate salt that develops as a thin crust on evaporating seawater.",
+        "Although for centuries only France harvested fleur de sel, other countries have recently begun producing it as well.",
+        "Generally used as a finishing salt, fleur de sel is sprinkled on food just before it is served."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "A generalization about where fleur de sel is harvested should sum up the cases rather than list them. The notes say it was that for a long time “France was the only place where it was harvested,” then give Portugal (1997) and Brazil (2008). Choice C draws the general point: production has recently spread beyond France.",
+      "distractors": {
+        "A": {
+          "recipe": "PART (the cases without the generalization)",
+          "why_wrong": "It lists two countries and their dates but stops short of any broader claim about where the salt is harvested."
+        },
+        "B": {
+          "recipe": "OG (what fleur de sel is)",
+          "why_wrong": "It explains how the salt forms and says nothing about where it is harvested."
+        },
+        "D": {
+          "recipe": "OG (how it is used)",
+          "why_wrong": "Its focus is how the salt is used, and it names no place where the salt is harvested."
+        }
+      },
+      "models": [
+        "2.12",
+        "2.22"
+      ],
+      "word_count": 73,
+      "sources": [
+        {
+          "what": "Wikipedia, Fleur de sel (fetched 2026-11-12): forms as a thin, delicate crust on the surface of evaporating seawater; used as a finishing salt added just before serving; over the last thousand years harvested only in France, elsewhere collected and discarded; in Portugal flor de sal was scraped away and discarded for centuries, harvesting for sale reintroduced in 1997; Brazil started producing it in 2008",
+          "url": "https://en.wikipedia.org/wiki/Fleur_de_sel"
+        }
+      ],
+      "notes": "Subject: food and geography (a sea salt). Real subject; facts from the fetched page in my own wording (“reintroduced” as on the page). Medium GEN like 2.12: the key abstracts from the cases; one option lists the cases without generalizing and two are off-goal. Duplicate scan for fleur de sel, flor de sal, Guérande, paludier, sea salt: nothing live or pending on this salt (a w4 fleur de sel claim was withdrawn before writing).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded bullets 1, 3 and 4 and options A and B (source near-copies)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.DESC.medium.w13b3_18",
+      "template": "DESC",
+      "subtype": "Describe a structure",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Friar Gate Bridge is a cast-iron railway bridge constructed in 1878 in Derby, England.\n• It carried trains over Friar Gate, a Georgian street, until 1964.\n• Though it looks like one bridge, it is actually two separate bridges, angled slightly apart in a V shape.\n• Each is built from four bolted-together panels of ribbed arches.\n• Its decorative ironwork incorporates a deer motif resembling the one on Derby’s coat of arms.",
+      "stem": "The student wants to describe the structure of Friar Gate Bridge. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The decorative ironwork of Friar Gate Bridge incorporates a deer motif resembling the one on Derby’s coat of arms.",
+        "Constructed in 1878, the cast-iron Friar Gate Bridge carried trains over a Georgian street in Derby until 1964.",
+        "Although Friar Gate Bridge resembles a single bridge, its structure is more complicated than it first appears.",
+        "Friar Gate Bridge actually consists of two separate bridges angled slightly apart in a V shape, each built from four panels of ribbed arches."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The structure is a matter of how the bridge is put together. The notes say it “is actually two separate bridges, angled slightly apart in a V shape,” and that each “is built from four bolted-together panels of ribbed arches.” Choice D combines those two facts.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (decoration)",
+          "why_wrong": "A deer motif is ornament on the ironwork; it tells nothing about the bridge’s construction."
+        },
+        "B": {
+          "recipe": "OG (history and use)",
+          "why_wrong": "Date, material and former use are given, but not the arrangement of its parts."
+        },
+        "C": {
+          "recipe": "VAGUE (says the structure is unusual without describing it)",
+          "why_wrong": "It hints that the structure is unusual and stops there, never saying what the structure is."
+        }
+      },
+      "models": [
+        "2.4",
+        "1.18"
+      ],
+      "word_count": 70,
+      "sources": [
+        {
+          "what": "Wikipedia, Friar Gate Bridge (fetched 2026-11-12): railway bridge in Derby built 1878 by Andrew Handyside and Company, cast iron; carried the line across Friar Gate, a street of Georgian houses; line closed 1964; in fact two separate bridges set slightly apart in a vee shape, each of four panels of ribbed arches bolted together; spandrels with a deer motif similar to the city’s coat of arms",
+          "url": "https://en.wikipedia.org/wiki/Friar_Gate_Bridge"
+        }
+      ],
+      "notes": "Subject: architecture and engineering (a Victorian railway bridge). Real subject; facts from the fetched page, bullets in my own wording. Build after 2.4 and 1.18: a decoration option, a history option and an empty “more complicated than it appears” option (the 1.18 A pattern). Duplicate scan (Friar Gate, Friargate, Handyside, Derby bridge, two bridges in a V): no hits.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded bullets 3 and 4 and option D (source near-copies)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.SPEC.easy.w13b3_19",
+      "template": "SPEC",
+      "subtype": "Specify who",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Clergymen and literary figures made up the Great Tew Circle, a group in seventeenth-century England.\n• Its members assembled during the 1630s at a manor house in Great Tew, Oxfordshire.\n• Lucius Cary, who became Viscount Falkland in 1633, gathered the circle together.\n• Its most prominent participant was Edward Hyde, later an influential statesman and historian.",
+      "stem": "The student wants to specify who brought the Great Tew Circle together. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The members of the Great Tew Circle assembled during the 1630s at a manor house in Great Tew, Oxfordshire.",
+        "Lucius Cary, who became Viscount Falkland in 1633, brought together the Great Tew Circle.",
+        "The most prominent participant in the Great Tew Circle was Edward Hyde, later an influential statesman and historian.",
+        "The Great Tew Circle consisted of clergymen and literary figures in seventeenth-century England."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal asks who brought the circle together. According to the notes, Lucius Cary “gathered the circle together,” and Choice B names him.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (where and when)",
+          "why_wrong": "It gives the place and decade of the meetings, not who gathered the members."
+        },
+        "C": {
+          "recipe": "OG (the most prominent member)",
+          "why_wrong": "Edward Hyde was its best-known participant, yet nothing in the notes credits him with gathering the group."
+        },
+        "D": {
+          "recipe": "OG (what the group was)",
+          "why_wrong": "It describes the group’s members in general and names no founder."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.5"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "Wikipedia, Great Tew Circle (fetched 2026-11-12): group of clerics and literary figures who gathered in the 1630s at the manor house of Great Tew, Oxfordshire; brought together by Lucius Cary, who became 2nd Viscount Falkland on his father’s death in 1633; most prominent participant Edward Hyde, later a leading statesman and then a historian",
+          "url": "https://en.wikipedia.org/wiki/Great_Tew_Circle"
+        }
+      ],
+      "notes": "Subject: history (a seventeenth-century English intellectual circle). Real subject; facts from the fetched page in my own wording. Easy SPEC (who), with the prominent member as the nearest trap, as 1.3 B offers a wrong “who”. Four bullets, as in several easy officials. Duplicate scan for Great Tew, Falkland, Lucius Cary, Edward Hyde, Clarendon: no hits.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded bullet 3 and option D (source near-copy) and a why_wrong phrase shared with other items"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.easy.w13b3_20",
+      "template": "DIFF",
+      "subtype": "Difference between two versions",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Approximately thirty versions of Venus and Adonis, a composition by the Venetian painter Titian, may date from the sixteenth century.\n• They are commonly divided into two basic types: the Prado type and the Farnese type.\n• In the Prado type, Adonis has three hounds, and Cupid lies sleeping beneath the trees.\n• In the Farnese type, Adonis has only two hounds, and Cupid is awake, holding a dove.\n• Both types depict Adonis tearing himself away from Venus.",
+      "stem": "The student wants to emphasize a difference between the Prado and Farnese types of Venus and Adonis. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Cupid lies sleeping in the Prado type of Venus and Adonis, while in the Farnese type he is awake and holding a dove.",
+        "Both the Prado and the Farnese types of Venus and Adonis, a composition by the Venetian painter Titian, depict Adonis tearing himself away from Venus.",
+        "Approximately thirty versions of Titian’s Venus and Adonis may date from the sixteenth century.",
+        "In the Prado type of Venus and Adonis, Adonis has three hounds, and Cupid lies sleeping beneath the trees."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "A difference compares the two types on the same detail. In the Prado type “Cupid lies sleeping,” and in the Farnese type “Cupid is awake, holding a dove.” Choice A sets one type against the other with “while.”",
+      "distractors": {
+        "B": {
+          "recipe": "REL (a similarity instead of a difference)",
+          "why_wrong": "It names something the two types share, not something that sets them apart."
+        },
+        "C": {
+          "recipe": "OG (how many versions exist)",
+          "why_wrong": "It gives the number of versions and mentions neither type."
+        },
+        "D": {
+          "recipe": "PART (one type only)",
+          "why_wrong": "Only the Prado type is described, so no difference is shown."
+        }
+      },
+      "models": [
+        "1.2",
+        "1.13"
+      ],
+      "word_count": 75,
+      "sources": [
+        {
+          "what": "Wikipedia, Venus and Adonis (Titian) (fetched 2026-11-12): some thirty versions that may date from the 16th century; two basic types, Prado and Farnese (three-dog and two-dog); Prado type: three hounds, Cupid asleep under the trees, Adonis pulling himself away from Venus; Farnese type the same in most respects but only two hounds and Cupid awake, holding a dove",
+          "url": "https://en.wikipedia.org/wiki/Venus_and_Adonis_(Titian)"
+        }
+      ],
+      "notes": "Subject: art history (two types of a Renaissance composition). Real subject; facts from the fetched page in my own wording; the page says the types “are in most respects the same,” which supports the shared-feature bullet. Easy DIFF on the 1.2 parallel pair: a “both” option, one side only and an off-goal count. Duplicate scan for Venus and Adonis, Titian, Farnese, Prado type: no Titian item; the Prado hits are other subjects.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded bullet 5 and option B (source near-copy) and an explanation phrase shared with other items"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.DESC.easy.w13b3_21",
+      "template": "DESC",
+      "subtype": "Describe a device",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Bell Telephone Laboratories physicist John N. Shive directed the company’s employee education.\n• In 1959, he invented an apparatus for demonstrating wave motion, now called the Shive wave machine.\n• It consists of a series of steel rods connected by a thin torsion wire that passes energy along from rod to rod.\n• Because each rod resists being turned, a wave takes several seconds to travel the entire series.\n• Science museums and schools now use large-scale versions.",
+      "stem": "The student wants to describe the design of the Shive wave machine. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In 1959, physicist John N. Shive, who directed employee education at Bell Telephone Laboratories, invented the Shive wave machine.",
+        "Large-scale versions of the Shive wave machine are now used in science museums and schools.",
+        "The Shive wave machine is a series of steel rods connected by a thin torsion wire that passes energy along from rod to rod.",
+        "A wave sent through the Shive wave machine takes several seconds to travel the entire series of rods."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Describing the design means saying what the machine is made of and how its parts fit together. According to the third note, it “consists of a series of steel rods connected by a thin torsion wire that passes energy along from rod to rod,” and Choice C gives that description.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (inventor and date)",
+          "why_wrong": "Inventor, workplace and date are given, but none of the machine’s parts."
+        },
+        "B": {
+          "recipe": "OG (where it is used)",
+          "why_wrong": "It names places that use the machine and says nothing about its parts."
+        },
+        "D": {
+          "recipe": "OG (what a wave does in it)",
+          "why_wrong": "It describes how slowly a wave moves through the machine rather than how the machine is built."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.1"
+      ],
+      "word_count": 75,
+      "sources": [
+        {
+          "what": "Wikipedia, John N. Shive (fetched 2026-11-12): American physicist at Bell Telephone Laboratories; invented the Shive wave machine in 1959, an educational apparatus illustrating wave motion with a series of steel rods joined by a thin torsion wire that transmits energy from one rod to the next; the rods’ high moment of inertia makes a wave take several seconds to traverse the series; large-scale versions made for science museums and schools",
+          "url": "https://en.wikipedia.org/wiki/John_N._Shive"
+        }
+      ],
+      "notes": "Subject: physics and technology (a teaching device). Real subject; facts from the fetched page in my own wording (“each rod resists being turned” for the rods’ high moment of inertia). Easy DESC like 1.8: the key gives the physical form; the three wrong options give the inventor, the users and the wave’s speed. Duplicate scan for Shive, wave machine, torsion wire, wave generator: no hits (the torsion hits are other subjects).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded bullet 3 and options A and C (source near-copies)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    }
+  ],
+  "done": true
+}

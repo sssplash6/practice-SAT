@@ -1,0 +1,1773 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w12b2",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one)"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: change over time"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w12b2_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a null-effect claim (listening situation did not shape perception); the key holds the passage fixed and varies the situation",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Frank Hentschel and Gunter Kreutz identified a type of passage in nineteenth-century symphonies, defined by a set of 16 musical features, that they call the “glorifying hymnic.” After locating 48 such passages in 47 compositions, the researchers searched music periodicals of the era for writings that described how listeners experienced them, finding 102 sources detailed enough to use. The writers characterized the passages with remarkable consistency, as glorious, powerful, triumphant, or solemn, and often associated them with choral singing or religion. Hentschel and Kreutz conclude that situational factors, such as the particular circumstances in which a work was performed, appear to have done little to shape how listeners perceived this kind of music.",
+      "stem": "Which finding, if true, would most directly support Hentschel and Kreutz’s claim?",
+      "options": [
+        "Writers described glorifying hymnic passages in much the same terms even when the passages differed from one another in tempo and key.",
+        "Writers who heard a given glorifying hymnic passage at an outdoor festival described it in much the same words as writers who heard it in a concert hall.",
+        "Writers were far more likely to call a glorifying hymnic passage solemn if they heard it during a religious holiday than if they heard it at other times of year.",
+        "Most of the 102 writings described a glorifying hymnic passage at its first performance rather than at any of its later performances."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The conclusion is that the circumstances in which the music was heard did little to change how listeners perceived this music. To show that, a finding must hold the music constant and vary the circumstances. Choice B does this: the same passage, heard on two quite different occasions, an outdoor festival and a concert in a hall, drew much the same descriptions, so the situation did not noticeably change how it was perceived.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: consistency across the music, not across situations",
+          "why_wrong": "Tempo and key are features of the music itself, not of the situation in which it was heard, so consistent descriptions across different passages say nothing about whether circumstances shaped perception."
+        },
+        "C": {
+          "recipe": "OPP: a situational effect",
+          "why_wrong": "If the same kind of passage seemed more solemn during a religious holiday, the occasion would be shaping perception, which would weaken the claim."
+        },
+        "D": {
+          "recipe": "TRAP: a property of the sources that cannot test the claim",
+          "why_wrong": "Knowing that most writings concern first performances does not show whether descriptions changed from one situation to another; if anything, it would leave the researchers with less variety of situations to compare."
+        }
+      },
+      "models": [
+        "3.7",
+        "3.12",
+        "3.25"
+      ],
+      "sources": [
+        {
+          "what": "Hentschel, Kreutz 2021, Music & Science 4, The Perception of Musical Expression in the Nineteenth Century: The Case of the Glorifying Hymnic (Crossref abstract): a specific type of music defined through a set of 16 features, called Glorifying Hymnic; searched 19th-century symphonic music; descriptions of listening experience mainly from the RIPM (Retrospective Index to Music Periodicals) database; 47 compositions with 48 excerpts and 102 textual sources; very high degree of consistency in the description (glorious, powerful, triumphant and victorious, grand, joyous, solemn, noble ...); associations with singing, especially choral singing, and with religion; only very few connections between music perception and situational factors were detected; authors Frank Hentschel (Cologne) and Gunter Kreutz (Oldenburg)",
+          "url": "https://doi.org/10.1177/20592043211012396"
+        }
+      ],
+      "notes": "Arts and humanities (music history, reception). The core claim (few connections between perception and situational factors) is from the abstract, fetched through the Crossref record (the SAGE page refused the bot); the passage's example of a situational factor, the occasion of a performance, is illustrative and the claim is hedged to 'did little to shape'. Names from Crossref. Duplicate scan (glorifying hymnic, Hentschel, Kreutz, RIPM, music periodicals, symphony reception, triumphant): the RIPM-like hit is an Inferences item on German silent-film music sources, another premise; no match.",
+      "word_count": 109,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "softened the claim sentence to the abstract's wording (only very few connections between perception and situational factors were detected): \"conclude that situational factors ... appear to have done little\", with a generic example (the circumstances in which a work was performed)",
+          "replaced off-target A (descriptor co-occurrence, ruled out by one fact) with a TRAP: consistent descriptions across passages differing in tempo and key, a musical rather than situational variation"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "band_target 6; key holds the music fixed and varies the situation; A is now a TRAP that tests consistency of the wrong variable, C an OPP, D a TRAP on the sources"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w12b2_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports an interpretive claim (a diet shift signals improving conditions); the key supplies the missing premise that the new food is better",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In late winter, Svalbard reindeer, which live farther north than almost any other reindeer population, must subsist on whatever vegetation they can reach beneath the snow. By measuring chemical signatures in blood samples collected from female reindeer between 1995 and 2012, Tamara A. Hiltunen and colleagues reconstructed the animals’ diets. Over those years, graminoids (grasses and similar plants) constituted a growing share of the reindeer’s late-winter diets, while the share of mosses declined. Although climate change in the region had been expected to harm these reindeer, the researchers concluded that the dietary shift indicates that conditions were improving for them.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Female reindeer whose late-winter diets included more graminoids tended to weigh less than female reindeer whose diets included more mosses.",
+        "Estimates of the reindeer’s diets made from blood samples closely matched estimates made in an earlier study from the contents of the animals’ stomachs.",
+        "The share of mosses in the reindeer’s late-winter diets fell during the study period, while the share of graminoids rose.",
+        "Graminoids are much more digestible and provide far more energy to reindeer than mosses do."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "A change in diet signals better conditions only if the new diet is a better one. If graminoids are more digestible and supply more energy than the mosses they replaced, then the reindeer were eating better food in later years, which supports the conclusion that conditions were improving for them. Choice D supplies that missing link.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the shift linked to poorer condition",
+          "why_wrong": "If reindeer eating more graminoids weighed less, the dietary shift would point to worse, not better, conditions, weakening the conclusion."
+        },
+        "B": {
+          "recipe": "off-target: the reliability of the method",
+          "why_wrong": "Agreement between two methods suggests the diet estimates are trustworthy, but it does not show whether the change in diet was good or bad for the reindeer."
+        },
+        "C": {
+          "recipe": "TRAP: restates the observed shift",
+          "why_wrong": "This repeats the dietary shift the text already describes; it does not show that the shift reflects improving conditions rather than some other cause."
+        }
+      },
+      "models": [
+        "3.28",
+        "3.36",
+        "3.12"
+      ],
+      "sources": [
+        {
+          "what": "Hiltunen, Stien, Vaisanen, Ropstad, Aspi, Welker 2022, Global Change Biology 28(23): 7009-7022, Svalbard reindeer winter diets: Long-term dietary shifts to graminoids in response to a changing climate: late-winter diets reconstructed over 1995-2012 from serum d13C and d15N of captured female reindeer; temporal increase in graminoid proportions with a concurrent decline in mosses; anticipated that climate changes in the Svalbard region would be detrimental; conditions improving for one of the northernmost Rangifer populations, enabling the late winter diet to change from low-quality mosses toward more available higher-quality graminoids; low-quality, energy-poor mosses; highly digestible graminoids; rumen and faecal analyses (Bjorkvoll et al. 2009) compared",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9826046/"
+        }
+      ],
+      "notes": "Life science (Arctic ecology). The key is the paper's own premise (graminoids higher quality and more digestible, mosses low quality and energy-poor) recast as an if-true finding; the paper's population growth (about 950 to 1,300 females) is deliberately not offered, so only one option supports. First name Tamara from the author list. Duplicate scan (Svalbard reindeer, Hiltunen, graminoid, reindeer diet, rain-on-snow): Svalbard hits concern an Arctic fox, glaciers, geese and polar bears; reindeer hits concern other herds and premises; no match.",
+      "word_count": 100,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "band_target 6; key supplies the missing premise (graminoids are better forage), C restates the shift, B a method check, A an OPP"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w12b2_03",
+      "template": "T1_compete",
+      "subtype": "Competing explanations, weaken polarity: an age difference in judgments explained by what viewers perceive vs how they judge; the key holds the percept fixed",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In the ambiguous drawing known as “My Wife and My Mother-in-Law,” an observer can perceive either a young woman turned away or an older woman whose face is turned toward the observer. After the drawing was displayed for half a second, older participants in an earlier experiment gave higher estimates of the woman’s age than younger participants did. Those researchers proposed that people are predisposed to perceive faces from their own age group, so older observers more frequently saw the older woman. Ambroos Brouwer and colleagues, who replicated the experiment, offered an alternative explanation: observers of any age use their own age as a reference point when estimating the age of whichever woman they happen to perceive.",
+      "stem": "Which finding from Brouwer and colleagues’ experiment, if true, would most directly weaken the earlier researchers’ explanation?",
+      "options": [
+        "Among participants who reported seeing the young woman, older participants still estimated her age to be higher than younger participants did.",
+        "Participants who reported seeing the older woman gave higher age estimates, on average, than participants who reported seeing the young woman did.",
+        "Older participants reported seeing the older woman more often than younger participants did, and they also gave higher age estimates overall.",
+        "Participants who were allowed to view the drawing for several seconds were more likely to report noticing both women than participants who saw it briefly were."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The earlier researchers explained the age difference by what viewers perceive: older viewers more often saw the older woman, so they gave higher estimates. If older participants gave higher estimates even when they and younger participants saw the same young woman, the difference in estimates does not depend on which woman was seen. That finding, in choice A, weakens the earlier explanation and fits Brouwer and colleagues’ view that viewers judge the age of whatever woman they see in relation to their own age.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: consistent with both explanations",
+          "why_wrong": "Both explanations allow the older woman to be judged older than the young woman; this comparison across percepts says nothing about why older and younger viewers differ."
+        },
+        "C": {
+          "recipe": "OPP: the rival's prediction",
+          "why_wrong": "Older viewers seeing the older woman more often is exactly what the earlier researchers’ explanation predicts, so this finding would support it rather than weaken it."
+        },
+        "D": {
+          "recipe": "irrelevant property of the same task (viewing time and seeing both figures)",
+          "why_wrong": "Whether longer viewing lets people notice both women does not bear on whether viewers’ own age affects what they perceive or how they judge age after a brief view."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.10",
+        "3.48",
+        "3.15"
+      ],
+      "sources": [
+        {
+          "what": "Brouwer, Jin, Waldi, Verheyen 2021, Scientific Reports 11: 8611, Age biases the judgment rather than the perception of an ambiguous figure: Nicholls et al. presented the 'my wife/mother-in-law' figure (young woman facing away or older lady facing more toward the observer) for 500 ms; older participants estimated the woman to be older; explained as an own-age social group bias in perception (older viewers more likely to recognize an older lady) vs the own-age anchor effect (people use their own age as a yardstick to judge the age of the figure, regardless of whether the young woman or the older lady is perceived); replication found the age-estimate difference but no relationship between participants' age and percept; positive correlation between own age and age estimates within both percept groups",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8060281/"
+        }
+      ],
+      "notes": "Psychology (perception). The key matches the paper's within-percept result (young percept group r = 0.34); the paper's other result (no age difference in percept) is deliberately not offered, so only one option weakens. The earlier team (Nicholls, Churches, Loetscher) is left unnamed. First name Ambroos from the author list. Band-7 moves: the key supplies the missing premise (holding the percept fixed) through a within-group comparison; one OPP (C), one TRAP consistent with both (B), one irrelevant property (D). Duplicate scan (ambiguous figure, mother-in-law, own-age, Brouwer, Verheyen, cognitive penetrability, young woman/old woman): no match in satbank/rw, cb_api, waves w1 to w12, claims or round1/round2.",
+      "word_count": 117,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "key supplies the missing premise by holding the percept fixed (within-percept age effect); the earlier view predicts no age gap within a percept group and Brouwer's predicts one, so A splits them; B (older percept judged older) fits both, C is the rival's prediction, D an irrelevant property; stem 18 words naming the study, passage 117 words"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w12b2_04",
+      "template": "T1_compete",
+      "subtype": "Competing explanations: losses from warming through lower yields vs abandoned fields; the key supplies the share of each channel",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Most projections of how rising temperatures will affect crop production rely on yield, the amount of grain produced per acre on fields that are actually harvested. Such projections could overlook part of the damage, since a farmer may abandon a planted field when adverse weather leaves the crop worth less than the cost of harvesting it. In Kansas, which produces more winter wheat than any other US state, as much as a quarter of planted acres have gone unharvested in some years. After analyzing county records from 1981 to 2007, Oladipo S. Obembe and colleagues concluded that yield-based projections nonetheless do not substantially underestimate the losses that warming would cause.",
+      "stem": "Which finding from Obembe and colleagues’ analysis, if true, would most directly support their conclusion?",
+      "options": [
+        "Under the warmer climates the team projected, the share of planted acres left unharvested rose enough to account for most of the projected decline in wheat production.",
+        "Under the warmer climates the team projected, Kansas’s wheat production fell, and it fell by more under the scenario with greater warming than under the scenario with less.",
+        "Under the warmer climates the team projected, yields per harvested acre fell substantially, but the share of planted acres left unharvested stayed close to its historical level.",
+        "In the county records, years with more days of extreme heat in the spring had lower yields per harvested acre than did years with fewer such days."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Yield-based projections count only the losses on harvested fields, so they would underestimate the damage from warming only if warming also caused many more fields to be abandoned. If the share of planted acres left unharvested stayed close to its historical level while yields per harvested acre fell, then nearly all of the added loss came through lower yields, which yield-based projections capture. Choice C therefore supports the conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the rival's prediction (abandonment drives the losses)",
+          "why_wrong": "If abandoned fields accounted for most of the projected decline, estimates based only on yield would miss most of the damage, which would weaken the conclusion."
+        },
+        "B": {
+          "recipe": "TRAP: consistent with both channels",
+          "why_wrong": "Falling production under warming is expected whether the losses come from lower yields or from abandoned fields, so it cannot show that yield-based estimates capture the losses."
+        },
+        "D": {
+          "recipe": "TRAP: one channel shown, the other left open",
+          "why_wrong": "Lower yields in hot years show that heat harms harvested fields, but they leave open whether heat also caused many more fields to be abandoned, which is the question the conclusion addresses."
+        }
+      },
+      "models": [
+        "3.14",
+        "3.6",
+        "3.15",
+        "3.9"
+      ],
+      "sources": [
+        {
+          "what": "Obembe, Hendricks, Tack 2021, PLOS ONE 16(6): e0252067, Decreased wheat production in the USA from climate change driven by yield losses rather than crop abandonment: Kansas is the top producing state of winter wheat; yield = production divided by harvested acres; crop abandonment occurs when weather reduces the yield below the point where the value of production equals the cost of harvesting; USDA county-level data 1981-2007; abandonment as high as 25% of planted area in some years; decreases in the proportion harvested account for only 14.88% and 21.71% of total damages under RCPs 4.5 and 8.5, not statistically significant; yield damage 86.23% and 91.31%; studies that only examine climate impacts on harvested yields are not significantly underestimating the climate change impacts on production; production reduction 16.96% to 31.33% under RCP 4.5 and 8.5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8211167/"
+        }
+      ],
+      "notes": "Economics and agriculture (climate impacts). The key restates the paper's decomposition as an if-true finding; B is the paper's true production projection (consistent with both channels); D a one-channel trap; A the rival's prediction. First name Oladipo from the author list. Band-7 moves: the claim needs a missing premise (yield-only estimates miss only the abandonment channel); OPP plus two TRAPs. Duplicate scan (winter wheat, Kansas, crop abandonment, harvested acreage, Obembe, Hendricks, yield vs area): winter wheat hits are a Transitions item on sowing season; abandoned-field hits concern Madagascar recultivation, Pampa de Mocan and pollen; no match.",
+      "word_count": 110,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key rewritten from a direct restatement of the paper's decomposition (\"most of the drop came from lower yields\") to an indirect route (yields fell while the unharvested share stayed near its historical level), so the student must infer that the added loss runs through yield; explanation and D why_wrong updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "after the fix the key needs the step that unchanged abandonment means yield captures the loss; A is the rival (OPP), B fits both channels (TRAP), D shows one channel only (TRAP); passage 110 words, stem 14 words naming the team"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w12b2_05",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: cross-cell interaction (one loan feature moves willingness to pay in opposite directions for two products); the claim names the feature only by its role, defined two sentences earlier",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Formal financial institutions are scarce in rural Madagascar, but some farmers there can now obtain digital loans. A bank approves such a loan automatically using the borrower’s mobile phone data, and the borrower withdraws the money as cash from a nearby mobile money agent. In a study by Yaw Sarfo and colleagues, either a digital or a conventional bank loan could be repaid in monthly instalments or all at once when the loan came due. After 420 smallholder farmers in central Madagascar repeatedly chose between hypothetical loans with varying terms, the researchers calculated what each loan characteristic added to or subtracted from the amount farmers would pay for each kind of credit. They concluded that a loan characteristic that makes conventional loans more attractive to these farmers can make digital loans less attractive.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "Each additional month of loan duration raised what farmers would pay for digital credit by about 1,028 ariary but raised what they would pay for conventional credit by only about 63 ariary.",
+        "Each additional kilometer of travel to obtain the money lowered what farmers would pay for digital credit by about 5,783 ariary but lowered what they would pay for conventional credit by only about 333 ariary.",
+        "Repaying in monthly instalments lowered what farmers would pay for digital credit by about 1,815 ariary, while each additional kilometer of travel lowered what they would pay for conventional credit by about 5,783 ariary.",
+        "Repaying in monthly instalments lowered what farmers would pay for digital credit by about 1,815 ariary but raised what they would pay for conventional credit by about 1,711 ariary."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Estimated Change in the Amount Farmers Would Pay for a Loan, by Loan Feature (Malagasy ariary)",
+        "columns": [
+          "Loan feature",
+          "Digital credit",
+          "Conventional credit"
+        ],
+        "rows": [
+          [
+            "Each additional month of loan duration",
+            "+1,028",
+            "+63"
+          ],
+          [
+            "Repayment in monthly instalments rather than all at once",
+            "−1,815",
+            "+1,711"
+          ],
+          [
+            "Each additional kilometer of travel to obtain the money",
+            "−5,783",
+            "−333"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion requires a loan characteristic that raises what farmers would pay for a conventional loan but lowers what they would pay for a digital loan. Of the three characteristics in the table, only one has values of opposite sign for the two kinds of credit: repayment in monthly instalments, which changed what farmers would pay by −1,815 ariary for digital credit but by +1,711 ariary for conventional credit. Choice D reports both of these values.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate comparison of the wrong row (loan duration, same direction for both products)",
+          "why_wrong": "The values are accurate, but a longer loan raised what farmers would pay for both kinds of credit, so loan duration does not make digital loans less attractive."
+        },
+        "B": {
+          "recipe": "accurate comparison of the wrong row (travel distance, same direction for both products)",
+          "why_wrong": "The values are accurate, but greater travel distance lowered what farmers would pay for both kinds of credit, so it does not make conventional loans more attractive."
+        },
+        "C": {
+          "recipe": "misplaced value: the digital travel figure attached to conventional credit, and two different features compared",
+          "why_wrong": "The 5,783-ariary decrease belongs to digital credit, not conventional credit, and the choice never shows instalments making conventional loans more attractive."
+        }
+      },
+      "models": [
+        "3.26",
+        "3.18",
+        "3.16"
+      ],
+      "sources": [
+        {
+          "what": "Sarfo, Musshoff, Weber, Danne 2021, PLOS ONE 16(11): e0257909, Farmers’ willingness to pay for digital and conventional credit: Insight from a discrete choice experiment in Madagascar: digital credit granted on automated analysis of the applicant’s data (MNO provides digital data, bank provides loans), borrower withdraws the loan at a nearby mobile money agent; low penetration of formal financial institutions in rural Madagascar; discrete choice experiment with 420 smallholder farmers in six districts of central Madagascar (Dec 2019 to Feb 2020); repayment condition instalment or at maturity for both products (Table 1); Table 3 mean WTP (MGA): loan duration digital 1,028, conventional 63; instalment repayment digital −1,815, conventional 1,711; traveling distance digital −5,783, conventional −333; ‘instalment repayment condition reduces farmers’ WTP for digital credit whereas it increases their WTP for conventional credit’",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8589200/"
+        }
+      ],
+      "notes": "Economics (agricultural finance, Madagascar). Real values from Table 3 (mean WTP per unit of each attribute; interest and fee rows left out; signs as in the paper; per-km values per the paper's distance attribute). First names from the author list (Yaw Sarfo). Band-7 moves: the claim names the feature only as a repayment arrangement, defined in sentence 2; all three wrong options are in the key's sentence frame, two of them accurate readings of the wrong rows (IRREL), one a misplaced value (INACC). Operations: map the claim to the instalment row, read both signs, reject same-sign rows. Duplicate scan (Madagascar with credit or loan, digital credit, mobile money, Sarfo, Musshoff, willingness to pay with loan): mobile-money hits are a Global Findex account item and an M-Pesa cross-text item, other premises.",
+      "word_count": 132,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "claim no longer names a \"repayment arrangement\" (the row label \"Repayment in monthly instalments\" gave the key away by word match); it now says \"a loan characteristic that makes conventional loans more attractive ... can make digital loans less attractive\", so the student must compare signs across all three rows; explanation and A/B why_wrong updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "interaction claim (opposite signs for the two products); two accurate wrong-row readings in the key's frame (IRREL), one misplaced value (INACC); operations: read each row for both products, check signs, reject the two same-sign rows"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w12b2_06",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation (verse drama) illustrates an indirect claim about a character's motive: defiance as a test of how Pharaoh regards him",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Moses is a 1916 play by Isaac Rosenberg. In its opening scene, Moses, an Egyptian prince whom Pharaoh addresses as his son, learns of Pharaoh’s decree that two molars be extracted from each enslaved laborer so that the laborers will consume less food. Contemplating whether to disregard the decree, Moses intimates that disobedience would reveal Pharaoh’s genuine feelings toward him: ______",
+      "stem": "Which quotation from Moses most effectively illustrates the claim?",
+      "options": [
+        "“Hah! I’m all a-bristle.... Lord, his eyes would go wide / If he knew the road my rampant dreams would race! / I am too much awake now—restless, so restless.”",
+        "“I have a way, a touchstone! / A small misdemeanour, touch of rebelliousness; / To prick the vein of father, monitor, foe, / Will tell which of these his kingship is.”",
+        "“And I shall have a great following for this, / The rude, touched heart of the mauled, sweaty horde, / Their rough tongues fawn at my hands, their red-streaked eyes / Glitter with sacrifice.”",
+        "“Well, should their bones stick out to find the air, / I’ll make a use of them for pleasantness— / Droll demonstrations of anatomy.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Moses is thinking of disobeying the order, and he expects the disobedience to show how Pharaoh really feels about him. In choice B, Moses calls “a small misdemeanour, touch of rebelliousness” a “touchstone,” a test, and says it “will tell which of these his kingship is”: whether Pharaoh acts toward him as a “father,” a “monitor,” or a “foe.”",
+      "distractors": {
+        "A": {
+          "recipe": "keyword lure plus nearby emotion: Pharaoh's eyes and Moses's restlessness",
+          "why_wrong": "Moses imagines Pharaoh’s surprise at his ambitions and describes his own restlessness, but he says nothing about disobeying the order or learning Pharaoh’s feelings."
+        },
+        "C": {
+          "recipe": "half-match: a benefit of defiance, not a test of Pharaoh",
+          "why_wrong": "Moses imagines the enslaved laborers’ devotion as a reward for defying the order; the quotation does not suggest that his defiance would reveal how Pharaoh regards him."
+        },
+        "D": {
+          "recipe": "opposite stance: mock acceptance of the order",
+          "why_wrong": "Here Moses jokes about the laborers’ bones as if he will carry out the order, so the quotation does not show him considering disobedience as a way to learn Pharaoh’s feelings."
+        }
+      },
+      "models": [
+        "3.11",
+        "3.17",
+        "3.35"
+      ],
+      "sources": [
+        {
+          "what": "Isaac Rosenberg, Moses: A Play (1916), in Poems by Isaac Rosenberg, ed. Gordon Bottomley (London: Heinemann, 1922), Project Gutenberg #66889: persons list (Moses, An Egyptian Prince); Pharaoh's letter 'To our beloved son'; the messenger reports the edict that the two hind molars be drawn from each slave's mouth, which 'will lose the habit / Of eating'; Moses's speech in Scene I (all four quotations copied exactly, line breaks shown with slashes)",
+          "url": "https://www.gutenberg.org/ebooks/66889"
+        }
+      ],
+      "notes": "Literature (verse drama, 1916). Author new to the bank (no Rosenberg hit in satbank/rw, cb_api, waves, claims or round1/round2). The key's first line begins a sentence in mid-line (after 'Could I find....'), a sentence-boundary trim. Band-7 moves: the claim uses an indirect verb (intimates) and the key states the motive only through the touchstone image; C is the close distractor (also about the consequences of defiance), A shares Pharaoh and the hidden-ambition idea, D is the opposite stance. The nearby lines about Pharaoh's 'word' being 'a foe's' were left out because they also bear on the claim.",
+      "word_count": 61,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "pre-1929 verse drama; indirect claim verb (intimates); the key gives the motive only through the touchstone image (father, monitor, foe); C is a close half-match about the consequences of defiance, A a nearby emotion with Pharaoh as a keyword lure, D the opposite stance; all four quotations checked verbatim against Gutenberg #66889"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w12b2_07",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a commentator challenges an underlined claim (textbook melodic guidelines describe music in general); distractors are a critique that misses the claim, a reconciliation that upholds it, and a point about method",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Music theory textbooks conventionally instruct students to compose melodies that move mostly by step and to follow a large leap with motion that fills in the gap, and they typically illustrate these guidelines with melodies that conform to them. <u>Such guidelines, it is often assumed, simply describe the habits of melody in general.</u> Aaron Carter-Ényì and Quintina Carter-Ényì compared the angularity of melodies, measured partly by their average interval size, in a corpus of 2,447 hymns and in smaller collections, including African American spirituals and traditional songs from Nigeria. They recommend that the textbook guidelines be tempered with counterexamples.",
+      "stem": "Which quotation from a music theorist would most directly challenge the underlined claim?",
+      "options": [
+        "“Students are taught to prize smooth, stepwise lines, yet spirituals and traditional Nigerian songs move by wider intervals than most nineteenth-century hymns do, and even Handel’s ‘Hallelujah’ chorus is strikingly angular. Such rules capture the preferences of particular traditions rather than anything universal about melody.”",
+        "“Theory textbooks seldom draw their examples from popular music, from African and African diaspora music, or from other non-Western traditions, so many students complete their training without analyzing a single melody from these repertoires, whatever those melodies might reveal about the guidelines.”",
+        "“Some styles, such as certain kinds of popular song, leap more often than the textbooks recommend, but listeners notice these departures precisely because stepwise motion remains the norm in most of the music they hear; the exceptions, in other words, confirm the guidelines.”",
+        "“Average interval size alone can mislead, because a melody with a few enormous leaps may have a larger average than one that leaps constantly; counting how often a melody reverses direction gives a fuller picture of how angular it really is.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that the textbook preference for stepwise motion simply describes how melodies in general behave. Choice A challenges that claim with counterexamples from several repertoires: spirituals and traditional Nigerian songs “move by wider intervals than most nineteenth-century hymns do,” and Handel’s “Hallelujah” chorus is “strikingly angular.” The theorist concludes that the rules reflect “the preferences of particular traditions rather than anything universal about melody.”",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: a critique of textbooks that misses the claim",
+          "why_wrong": "The quotation faults textbooks for leaving out some repertoires, but it takes no position on whether those melodies follow the guidelines (“whatever those melodies might reveal”), so it does not challenge the claim that the guidelines describe melody in general."
+        },
+        "C": {
+          "recipe": "OPP via reconciliation: concedes exceptions but upholds the claim",
+          "why_wrong": "The theorist grants that some styles leap often but insists that stepwise motion is still the norm and that the exceptions “confirm the guidelines,” which supports the underlined claim rather than challenging it."
+        },
+        "D": {
+          "recipe": "off-target: a point about how angularity is measured",
+          "why_wrong": "The quotation concerns the best way to measure angularity; it says nothing about whether the textbook guidelines describe the habits of melodies in general."
+        }
+      },
+      "models": [
+        "3.21",
+        "3.32",
+        "3.3"
+      ],
+      "sources": [
+        {
+          "what": "Carter-Ényì, Carter-Ényì 2020, Music & Science 3, 'Bold and Ragged': A Cross-Cultural Case for the Aesthetics of Melodic Angularity (Crossref abstract): smaller corpora and individual pieces compared to a large corpus of 2,447 hymns using two measures of melodic angularity, mean interval size and pivot frequency; mean interval sizes of African-American spirituals and Southern Harmony exceed 19th-century hymnody, with levels similar to Nigerian traditional music (Yoruba oriki and story songs from eastern Nigeria); recommend that preference rules for step-wise motion and gap-fill after leaps taught by music theorists be tempered with counterexamples reflecting broader musical aesthetics, introducing popular music, African and African Diaspora music and other non-Western music that may or may not be consistent with voice-leading principles; highly angular European examples such as Handel's 'Hallelujah' and Schoenberg's Pierrot Lunaire; textbooks tend to reinforce prescriptions with conducive examples",
+          "url": "https://doi.org/10.1177/2059204320949065"
+        }
+      ],
+      "notes": "Arts (music theory). The underlined assumption is attributed to no one ('it is often assumed'); the quotations are invented, unattributed (a music theorist) and hold only facts on the abstract page, paraphrased; B, C and D are opinions or method points with no outside facts. The tone-language explanation from the abstract is left out because a live Inferences item (Cantopop tone-melody matching) uses that idea. Names from Crossref. Band-7 moves: 40 to 55 word arguing quotations; challenge polarity on an underlined claim; C is the reconciliation that sides with the rejected view, B the TRAP critique that stops short of the claim. Duplicate scan (angularity, interval size, stepwise, gap-fill, Southern Harmony, oriki, spirituals with hymns, Carter-Enyi): stepwise hits are a Baroque trumpet register item and an insect learning item; Yoruba hits are other subjects (talking drum, adire, Gelede); no match. Distinctive phrases of the invented quotations were searched on Brave (one query before rate limiting) and Bing (which ignores quotation marks); no published match was found.",
+      "word_count": 99,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "reworded the key quotation so it no longer echoes the underlined claim (\"habits of ... melody as such\" became \"the preferences of particular traditions rather than anything universal about melody\"); every fact in it checked against the Crossref abstract (spirituals exceed 19th-century hymnody, Nigerian music at similar levels, Handel's Hallelujah highly angular)",
+          "searched distinctive phrases of the new key and of B and C on Brave (DuckDuckGo and Mojeek blocked the bot): no published match"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "40 to 55 word arguing quotations; challenge polarity on an underlined claim; C is the reconciliation that sides with the rejected view, B a TRAP critique that stops short of the claim, D a method point; after the reword the key no longer repeats the claim's words"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w12b2_08",
+      "template": "Q2_P8_quantifier",
+      "subtype": "Data description: a claim quantified over both income levels (the dual-dialect town beats the non-dual town at each level); distractors are a single cell, a within-group comparison, and a false pooled ordering",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Unlike English, Slovenian possesses a grammatical dual, a form reserved for references to exactly two things, and young Slovenian speakers have been found to grasp the meaning of the number word for two unusually early. Many regional dialects of Slovenian, however, have lost the dual. Franc Marušič and colleagues administered a counting task to 2- to 4-year-olds in four Slovenian towns differing in average household income as well as in dialect, identifying “2-knowers”: children who reliably handed over two objects when asked for two but did not yet understand three. A student who examined the results argues that the dual was associated with children’s early understanding of two in wealthier and less affluent towns alike.",
+      "stem": "Which choice best describes data from the table that support the student’s argument?",
+      "options": [
+        "Ljubljana, a higher-income town whose dialect uses the dual, had the highest percentage of 2-knowers of the four towns, 49%.",
+        "Metlika had a higher percentage of 2-knowers than Nova Gorica did, even though the dialects of both towns lack the dual.",
+        "In both the higher-income towns and the lower-income towns, the town whose dialect uses the dual had a higher percentage of 2-knowers than the town whose dialect lacks it.",
+        "Each of the two lower-income towns had a lower percentage of 2-knowers than either of the two higher-income towns did, regardless of whether the town’s dialect uses the dual."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Children Aged 2 to 4 Identified as 2-Knowers in Four Slovenian Towns",
+        "columns": [
+          "Town",
+          "Dual used in local dialect?",
+          "Average monthly income",
+          "2-knowers (%)"
+        ],
+        "rows": [
+          [
+            "Ljubljana",
+            "yes",
+            "above national average",
+            "49"
+          ],
+          [
+            "Slovenska Bistrica",
+            "yes",
+            "below national average",
+            "34"
+          ],
+          [
+            "Nova Gorica",
+            "no",
+            "above national average",
+            "18"
+          ],
+          [
+            "Metlika",
+            "no",
+            "below national average",
+            "29"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion requires a comparison at each income level. Among the higher-income towns, Ljubljana (dual) had 49% 2-knowers and Nova Gorica (no dual) had 18%; among the lower-income towns, Slovenska Bistrica (dual) had 34% and Metlika (no dual) had 29%. Choice C states that the dual-dialect town came out ahead at both income levels, which is what the student argues.",
+      "distractors": {
+        "A": {
+          "recipe": "partial: one cell, no comparison at either income level",
+          "why_wrong": "Ljubljana’s 49% is accurate, but a single town cannot show that the dual made a difference in both higher- and lower-income towns."
+        },
+        "B": {
+          "recipe": "accurate but irrelevant: a comparison between two towns without the dual",
+          "why_wrong": "The comparison is accurate, but both towns lack the dual, so it says nothing about whether the dual was associated with an early understanding of two."
+        },
+        "D": {
+          "recipe": "inaccurate: a false ordering by income",
+          "why_wrong": "Slovenska Bistrica, a lower-income town, had 34% 2-knowers, more than higher-income Nova Gorica’s 18%, so the statement is false; it would also point to income rather than the dual."
+        }
+      },
+      "models": [
+        "3.20",
+        "3.23",
+        "3.24"
+      ],
+      "sources": [
+        {
+          "what": "Marusic, Zaucer, Plesnicar, Razborsek, Sullivan, Barner 2016, PLOS ONE 11(8): e0159208, Does Grammatical Structure Accelerate Number Word Learning? Evidence from Learners of Dual and Non-Dual Dialects of Slovenian: dual morphology marks pairs; Slovenian children faster to learn 1 and 2; children 2 to 4 years old in Slovenska Bistrica (dual), Metlika and Nova Gorica (non-dual), plus Ljubljana (dual) data; regions with diverse socio-economic profiles, Table 1 and text: incomes in Slovenska Bistrica (dual) and Metlika (non-dual) below the national average, Nova Gorica (non-dual) and Ljubljana (dual) above; Give-N task identifies knower level (2-knowers know exact meaning of two but not three); 2-knowers: Metlika 29%, Nova Gorica 18%, Ljubljana 49%, Slovenska Bistrica 34%; learning a dual dialect accelerated acquisition of the number word two",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4972304/"
+        }
+      ],
+      "notes": "Linguistics (language acquisition, Slovenia). Real values: 2-knower percentages among children with counting data (the paper's main analysis) and the paper's above/below national-average income statements (Table 1). The quantified conclusion is a student's, since the paper reports the dual effect overall and only describes the income spread of the sample; the paper's pooled figures (41% vs 22.9%) are not offered as an option, so no distractor gives a second support. First name Franc from the author list. Duplicate scan (dual with grammar, Slovenian, Marusic, Barner, number words, Give-N, knower): Slovenian hits are a novelist, beehive panels, Ljubljana's history and a poet; number-word hits concern Munduruku and finger counting; no match.",
+      "word_count": 115,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "band_target 6; key needs the comparison at both income levels; A one cell, B a no-dual comparison, D a false ordering by income"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.hard.w12b2_09",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: a second pairwise comparison (perfective vs imperfective) that must be larger than the first (oldest vs youngest speakers); distractors give a third age group, the reversed pair and a cross-factor comparison",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In Tujia, an endangered language of southwest China, a speaker may mark the agent of a sentence (the participant performing an action) with the marker ko35 or may leave the agent unmarked. Man Lu and colleagues analyzed recorded narratives and conversations from Tujia speakers in a village in Longshan County. How frequently the marker appeared depended on both the speaker’s age and the clause’s grammatical aspect, that is, whether the clause presents an action as a single whole (perfective) or as ongoing or habitual (imperfective). A student who reviewed the data concludes that aspect made the greater difference: whereas the marker appeared in 56% of relevant clauses from speakers over 70 and in 28% from speakers younger than 60, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the student’s conclusion?",
+      "options": [
+        "it appeared in 46% of relevant clauses from speakers aged 60 to 69.",
+        "it appeared in 61% of perfective clauses but in only 9% of imperfective clauses.",
+        "it appeared in 9% of perfective clauses but in 61% of imperfective clauses.",
+        "it appeared in 61% of perfective clauses, slightly more often than in clauses from speakers over 70."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Use of the Marker ko35 in Recorded Tujia Clauses",
+        "columns": [
+          "Factor",
+          "Group",
+          "Clauses with ko35 (%)"
+        ],
+        "rows": [
+          [
+            "Speaker’s age",
+            "over 70",
+            "56"
+          ],
+          [
+            "Speaker’s age",
+            "60–69",
+            "46"
+          ],
+          [
+            "Speaker’s age",
+            "younger than 60",
+            "28"
+          ],
+          [
+            "Clause aspect",
+            "perfective",
+            "61"
+          ],
+          [
+            "Clause aspect",
+            "imperfective",
+            "9"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student claims that aspect made a greater difference than age. The sentence already gives the age contrast, 56% versus 28%, a gap of 28 percentage points. Choice B supplies the aspect contrast from the table, 61% in perfective clauses versus 9% in imperfective clauses, a gap of 52 points, which is larger and so completes the conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but irrelevant: the remaining age group",
+          "why_wrong": "The 46% figure for speakers aged 60 to 69 is accurate, but it is another age value and says nothing about aspect."
+        },
+        "C": {
+          "recipe": "reversed: perfective and imperfective swapped",
+          "why_wrong": "The table shows ko35 in 61% of perfective clauses and 9% of imperfective ones, not the reverse."
+        },
+        "D": {
+          "recipe": "cross-factor comparison: an aspect value set against an age value",
+          "why_wrong": "The values are accurate, but comparing perfective clauses with the oldest speakers does not show how much aspect changes the marker’s use; the imperfective value is needed for that."
+        }
+      },
+      "models": [
+        "3.29",
+        "3.30",
+        "2.32"
+      ],
+      "sources": [
+        {
+          "what": "Lu, van de Weijer, Ma, Liu 2019, Data in Brief 27: 104019, Data on the use of optional ergative case marking in Tujia, an endangered language of southwest China: agents are optionally marked in Tujia with ko35; data from Dianfang town, Baoge village, Longshan county; Table 2 use vs non-use of ko35 by age: over 70, 1005 (56%) vs 795; 60-69, 825 (46%) vs 975; younger than 60, 495 (28%) vs 1305; Table 3 perfective 61 (61%) vs 39, imperfective 9 (9%) vs 91",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6811877/"
+        },
+        {
+          "what": "Wikipedia, Perfective aspect and Imperfective aspect (fetched intros): perfective describes an action viewed as a simple whole; imperfective is used for ongoing, habitual, repeated actions",
+          "url": "https://en.wikipedia.org/wiki/Perfective_aspect"
+        }
+      ],
+      "notes": "Linguistics (endangered language, China). Real percentages from Tables 2 and 3, combined in one table with a factor column (the paper reports them in separate tables; the age and aspect samples differ). The comparative conclusion is a student's, since the data article only reports the counts. 'Relevant clauses' stands for the paper's counted cases of possible agent marking. First name Man from the author list (Man Lu). Duplicate scan (Tujia, ergative, ko35, optional case marking, Longshan): the only ergative hit is an FSS item on Basque; no match.",
+      "word_count": 120,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "band_target 6 (Q1_P3 has no band-7 official items); key needs the larger gap; D is an accurate cross-factor comparison, A the remaining age value, C reversed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.hard.w12b2_10",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: filter by a criterion stated only in the passage (springs mixed with seawater, identified through salinity), then the maximum of a second column",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Eritrea’s hot springs attract numerous visitors, but no legislation governs their public use, so Amanuel Menghs Ghilamicael and colleagues sampled five of the springs to search for potentially pathogenic bacteria. The springs differ in their geological settings: one, Elegedi, boils up in a volcanic area about 30 kilometers inland, whereas two lie along the shore of the Gulf of Zula, where their water mixes with seawater and is consequently several times saltier than the water of the remaining springs. Of the springs whose water mixes with seawater, the one with the higher temperature is ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Elegedi, whose water had a temperature of 100°C.",
+        "Garbanabra, whose water had a salinity of 3.2%.",
+        "Maiwooi, whose water had a temperature of 51.9°C.",
+        "Gelti, whose water had a temperature of 52.7°C."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Characteristics of Five Hot Springs in Eritrea",
+        "columns": [
+          "Hot spring",
+          "Temperature (°C)",
+          "pH",
+          "Salinity (%)"
+        ],
+        "rows": [
+          [
+            "Elegedi",
+            "100",
+            "7.19",
+            "0.9"
+          ],
+          [
+            "Akwar",
+            "49.0",
+            "6.97",
+            "0.7"
+          ],
+          [
+            "Maiwooi",
+            "51.9",
+            "7.54",
+            "0.4"
+          ],
+          [
+            "Garbanabra",
+            "51.0",
+            "7.05",
+            "3.2"
+          ],
+          [
+            "Gelti",
+            "52.7",
+            "7.01",
+            "3.1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "According to the text, the two springs whose water mixes with seawater are several times saltier than the others. In the table, only Garbanabra (3.2%) and Gelti (3.1%) have salinities several times those of the other springs (0.4% to 0.9%). Of these two, Gelti has the higher temperature, 52.7°C versus 51.0°C, so choice D completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "filter ignored: the overall maximum",
+          "why_wrong": "Elegedi is the hottest spring overall, but the text places it inland, and its salinity of 0.9% shows that its water does not mix with seawater."
+        },
+        "B": {
+          "recipe": "wrong measure: the saltier of the two coastal springs",
+          "why_wrong": "Garbanabra is one of the two springs that mix with seawater, but its temperature, 51.0°C, is lower than Gelti’s; its higher salinity is not what the statement asks about."
+        },
+        "C": {
+          "recipe": "wrong group: a close temperature outside the filter",
+          "why_wrong": "Maiwooi’s 51.9°C is close to the coastal springs’ temperatures, but its salinity of 0.4% shows that its water does not mix with seawater."
+        }
+      },
+      "models": [
+        "3.44",
+        "1.23",
+        "1.18"
+      ],
+      "sources": [
+        {
+          "what": "Ghilamicael, Boga, Anami, Mehari, Budambula 2018, PLOS ONE 13(3): e0194554, Potential human pathogenic bacteria in five hot springs in Eritrea revealed by next generation sequencing: no legislation or guideline regarding the use of hot springs in Eritrea; Maiwooi and Akwar frequently visited; Table 1: Elegedi (Alid area) 515.0 m, 100 °C, pH 7.19, salinity 0.9%; Akwar 344.51 m, 49.0, 6.97, 0.7; Maiwooi 330.10 m, 51.9, 7.54, 0.4; Garbanabra 0.00 m, 51.0, 7.05, 3.2; Gelti 0.00 m, 52.7, 7.01, 3.1; Garbanabra and Gelti on the shore of the Gulf of Zula, salinity much higher than Maiwooi and Akwar due to mixing with sea water; Elegedi the boiling hot spring in the Alid volcanic centre about 30 km south of the Gulf of Zula",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5864021/"
+        }
+      ],
+      "notes": "Earth science and public health (geothermal springs, Eritrea). Real values from Table 1 (elevation, coordinates and locality columns left out so the springs must be picked out by salinity; the review dropped elevation because its 0 m entries marked the coastal springs without the salinity step). 'About 30 kilometers inland' paraphrases 'about 30 km south of the Gulf of Zula'. First names Amanuel Menghs from the author list. Band-7 moves: the filter (mixing with seawater) is defined only in the passage and must be applied through the salinity column; distractors are the unfiltered maximum, the other filtered row, and a near value outside the filter. Duplicate scan (Eritrea, hot spring, Gulf of Zula, Danakil, Alid, Ghilamicael): Eritrea hits concern injera, Asmara's elevation and tej; no hot-spring item in the region.",
+      "word_count": 95,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "dropped the Elevation column: its 0 m entries marked the two coastal springs and let a student skip the salinity filter the passage defines; explanation and notes updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "filter defined only in the passage (water mixing with seawater, several times saltier) and applied through the salinity column, then a close temperature comparison; distractors are the unfiltered maximum, the other filtered row and a near value outside the filter; short options as in the official band-7 Q1_P2 item (626a1308)"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w12b2_11",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation (short story) illustrates a two-part claim: deliberate cruelty together with longing for closeness",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "“The Miller” is a short story in Pauline Smith’s 1925 collection The Little Karoo, set in rural South Africa. Andries Lombard, a miller, has become morose and embittered during a lingering illness. In the story, Smith suggests that even as Andries deliberately torments his wife, Mintje, he longs for closeness with her: ______",
+      "stem": "Which quotation from “The Miller” most effectively illustrates the claim?",
+      "options": [
+        "“There were days when Andries, having driven Mintje away from him, would have given all the world to call her back again to speak with her of his sorrow and his love.”",
+        "“It was to make Mintje suffer that, in the autumn, when other men gathered their harvests, he dug for himself a grave in a corner of his empty lands.”",
+        "“Mintje’s voice he did not hear, and suddenly it was the one sound in all the world that he wished to hear.”",
+        "“Mintje was a timid, humble woman who loved her husband and ran to serve him with quick fluttering movements like those of a frightened hen.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Andries hurts Mintje on purpose, and at the same time he longs to be close to her. Choice A includes both: he has “driven Mintje away from him,” yet he “would have given all the world to call her back again to speak with her of his sorrow and his love.”",
+      "distractors": {
+        "B": {
+          "recipe": "half-match: cruelty only",
+          "why_wrong": "Digging a grave “to make Mintje suffer” shows deliberate cruelty, but nothing in the quotation shows Andries longing to be close to her."
+        },
+        "C": {
+          "recipe": "half-match: longing only",
+          "why_wrong": "Andries wishes to hear Mintje’s voice, which shows longing, but the quotation does not show him hurting her on purpose."
+        },
+        "D": {
+          "recipe": "wrong subject: Mintje's character",
+          "why_wrong": "The quotation describes Mintje’s timidity and love for her husband, not Andries’s cruelty or his longing for her."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.36",
+        "2.11"
+      ],
+      "sources": [
+        {
+          "what": "Pauline Smith, The Little Karoo (London: Jonathan Cape, 1925), 'The Miller', Wikisource transcription of the 1925 edition (PD-US): Andries Lombard, the miller, 'a stupid kindly man whom illness had turned into a morose and bitter one'; wife Mintje; all four quotations copied exactly; collection catalogued under South African literature",
+          "url": "https://en.wikisource.org/wiki/The_Little_Karoo/Chapter_3"
+        }
+      ],
+      "notes": "Literature (short story, South Africa, 1925). Author new to the bank (no Pauline Smith or Little Karoo hit in satbank/rw, cb_api, waves, claims or round1/round2). Medium two-part claim with the CB half-match pattern: B matches the cruelty half only and C the longing half only, each plainly failing the other half; D is about Mintje. Wikisource's straight quotation marks and apostrophes are rendered in CB curly style; the source's 'Mintje's' apostrophe is kept.",
+      "word_count": 53,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w12b2_12",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim (market access led herders to keep more sheep); the key needs the comparison across levels of access",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In the valleys of Bolivia’s Cordillera Real near La Paz, pastoralists graze their livestock on bofedales, high-altitude wetlands sustained by glacial streams. Since the Spanish colonization, introduced sheep and cattle have joined native llamas and alpacas in many herds. Surveying 36 households in four valleys, Quentin Struelens and colleagues concluded that access to the markets of El Alto, the neighboring city where livestock are sold, has prompted pastoralists to restructure their herds by raising more sheep.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Herders in larger communities spent more time each day grazing their animals on the bofedales than herders in smaller communities did.",
+        "Households near larger areas of bofedales kept more llamas and alpacas than households near smaller areas of bofedales did.",
+        "Households in communities with easier access to El Alto’s markets kept more sheep, on average, than households in less accessible communities.",
+        "Herders reported selling llamas in El Alto more often than they reported selling sheep there."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The conclusion links market access to the number of sheep herders keep. A finding that households with easier access to El Alto’s markets kept more sheep than households with harder access would show exactly that link, so choice C supports the conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: community size and grazing time",
+          "why_wrong": "This links the size of a community to how long animals graze; it says nothing about market access or the number of sheep."
+        },
+        "B": {
+          "recipe": "wrong subject: wetland area and native animals",
+          "why_wrong": "This concerns how the extent of the wetlands relates to llamas and alpacas, not how market access relates to sheep."
+        },
+        "D": {
+          "recipe": "OPP: the market favoring native animals",
+          "why_wrong": "If herders sold llamas in the city more often than sheep, the market would seem to reward native animals, which would not support the claim that market access led herders to raise more sheep."
+        }
+      },
+      "models": [
+        "2.16",
+        "2.21",
+        "2.38"
+      ],
+      "sources": [
+        {
+          "what": "Struelens, Gonzales Pomar, Loza Herrera, Nina Huanca, Dangles, Rebaudo 2017, PLOS ONE 12(12): e0189409, Market access and community size influence pastoral management of native and exotic livestock species: A case study in communities of the Cordillera Real in Bolivia's high Andean wetlands: valleys of the Bolivian Cordillera Real near La Paz; wetlands (bofedales) sustained by glacial water streams; after Spanish colonization, introduction of exotic species such as cows and sheep alongside native llamas and alpacas; 36 household surveys in four valleys; access to market (city of El Alto, with markets for the sale of livestock) influenced pastoralists to reshape their herd composition by increasing the number of sheep; community size increased daily grazing time",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5724826/"
+        }
+      ],
+      "notes": "Life and social science (pastoralism, Bolivia). Option A restates the paper's second result as an if-true finding (true but off-target). First name Quentin from the author list. Duplicate scan (Struelens, bofedales, Cordillera Real, El Alto, llama and alpaca herds, sheep with market): llama hits concern geoglyphs, Recuay offerings, a Chilean grazing study and diets at Titicaca; no match.",
+      "word_count": 76,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w12b2_13",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: the pairwise comparison the claim names (mixed- vs same-language families), with a true comparison on another measure, a swapped pair and a mismatched pair as distractors",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Papua New Guinea, with more than a tenth of the world’s languages, is exceptionally diverse linguistically, but many of its languages are losing speakers. Surveying 6,190 secondary school students who speak 392 languages, Alfred Kik and colleagues found that the language a family uses at home strongly predicts whether children become fluent in an Indigenous language. Children whose parents have different first languages, a situation the researchers call a mixed-language family, appear to be at a disadvantage: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "91% of the students’ parents could speak an Indigenous language fluently, compared with only 58% of the students themselves.",
+        "an Indigenous language was the home language of 16% of same-language families, compared with 38% of mixed-language families.",
+        "an Indigenous language was the home language of 38% of same-language families, compared with the 58% of students who were fluent in one.",
+        "an Indigenous language was the home language of only 16% of mixed-language families, compared with 38% of same-language families."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Selected Results of a Language Survey of Secondary School Students in Papua New Guinea",
+        "columns": [
+          "Measure",
+          "Percentage"
+        ],
+        "rows": [
+          [
+            "Students’ parents fluent in an Indigenous language",
+            "91"
+          ],
+          [
+            "Students fluent in an Indigenous language",
+            "58"
+          ],
+          [
+            "Same-language families using an Indigenous language at home",
+            "38"
+          ],
+          [
+            "Mixed-language families using an Indigenous language at home",
+            "16"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement says that children of mixed-language families are at a disadvantage in hearing an Indigenous language at home. The table shows that an Indigenous language was the home language of 16% of mixed-language families but of 38% of same-language families, so choice D completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but irrelevant: a comparison of generations",
+          "why_wrong": "The values are accurate, but they compare parents with students and say nothing about mixed-language families."
+        },
+        "B": {
+          "recipe": "swapped values",
+          "why_wrong": "The table gives 38% for same-language families and 16% for mixed-language families, not the reverse."
+        },
+        "C": {
+          "recipe": "mismatched comparison across measures",
+          "why_wrong": "This sets home language use in same-language families against students’ fluency, two different measures, and does not mention mixed-language families at all."
+        }
+      },
+      "models": [
+        "2.24",
+        "2.27",
+        "2.28"
+      ],
+      "sources": [
+        {
+          "what": "Kik, Adamec, Aikhenvald, Bajzekova, Baro, Bowern, Colwell, Drozd, Duda, Ibalim, Jorge, Mogina, Ruli, Sam, Sarvasy, Saulei, Weiblen, Zrzavy, Novotny 2021, PNAS 118(22): e2100096118, Language and ethnobiological skills decline precipitously in Papua New Guinea, the world's most linguistically diverse nation: PNG home to >10% of the world's languages; 6,190 students speaking 392 languages; 58% of students vs 91% of parents fluent in indigenous languages; language used at home the most important predictor of language skills; mixed-language family background (whether parents speak the same first language) the second most important; only 16% of mixed-language families used an indigenous language at home compared with 38% of same-language families",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8179190/"
+        }
+      ],
+      "notes": "Linguistics (language vitality, Papua New Guinea). Real percentages from the abstract and results text, assembled into one table. The paper's ethnobiology results (plant knowledge lost with language) are left out because an official Inferences item and a pending WiC item use the language-loss-and-plant-knowledge idea. First name Alfred from the author list. Duplicate scan (Kik, Novotny, Papua New Guinea with language or fluency, mixed-language family, Tok Pisin): PNG language hits are Hiri Motu, Tok Pisin grammar, Yupno time and a music study; no match.",
+      "word_count": 78,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.medium.w12b2_14",
+      "template": "Q1_P4_trend",
+      "subtype": "Data completion: the contrasting series (a decline over the same period), with a growing series, a reversed reading and a dip within the rising series as distractors",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Bhutan opened its borders to international tourists in 1974 and has deliberately restricted tourism ever since, long summing up its approach as “high value, low volume” and requiring most foreign visitors to pay a daily fee. Nevertheless, the number of visitors increased considerably during the 2010s, and in 2019 Bhutan received more than 315,000 tourists, its highest total yet. A student examining arrivals from several countries notes that not every country contributed to this growth: whereas arrivals from the United States rose from about 6,000 in 2012 to nearly 12,000 in 2019, ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the statement?",
+      "options": [
+        "arrivals from Japan fell from about 7,000 to about 3,000 over the same period.",
+        "arrivals from China rose from about 4,000 to about 7,500 over the same period.",
+        "arrivals from Japan rose from about 3,000 to about 7,000 over the same period.",
+        "arrivals from the United States dipped slightly from 2014 to 2015 before rising again."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Tourist Arrivals in Bhutan from Three Countries, 2012–2019",
+        "x_axis": "Year",
+        "y_axis": "Number of tourist arrivals",
+        "description": "Three lines, one point per year from 2012 to 2019; y-axis 0 to 12,000 in steps of 2,000. United States: about 6,100, 7,000, 7,300, 7,100, 7,300, 9,200, 10,600, 11,700, rising overall with a slight dip in 2015. China: about 3,800, 4,800, 8,100, 9,400, 9,200, 6,400, 6,900, 7,600, rising to a peak in 2015 and ending higher than it began. Japan: about 7,000, 4,000, 2,700, 2,400, 4,800, 2,700, 2,700, 3,000, falling overall.",
+        "data": [
+          {
+            "series": "United States",
+            "points": [
+              [
+                "2012",
+                6102
+              ],
+              [
+                "2013",
+                6997
+              ],
+              [
+                "2014",
+                7291
+              ],
+              [
+                "2015",
+                7137
+              ],
+              [
+                "2016",
+                7292
+              ],
+              [
+                "2017",
+                9220
+              ],
+              [
+                "2018",
+                10561
+              ],
+              [
+                "2019",
+                11707
+              ]
+            ]
+          },
+          {
+            "series": "China",
+            "points": [
+              [
+                "2012",
+                3816
+              ],
+              [
+                "2013",
+                4827
+              ],
+              [
+                "2014",
+                8111
+              ],
+              [
+                "2015",
+                9399
+              ],
+              [
+                "2016",
+                9208
+              ],
+              [
+                "2017",
+                6421
+              ],
+              [
+                "2018",
+                6878
+              ],
+              [
+                "2019",
+                7564
+              ]
+            ]
+          },
+          {
+            "series": "Japan",
+            "points": [
+              [
+                "2012",
+                7029
+              ],
+              [
+                "2013",
+                4035
+              ],
+              [
+                "2014",
+                2707
+              ],
+              [
+                "2015",
+                2437
+              ],
+              [
+                "2016",
+                4833
+              ],
+              [
+                "2017",
+                2744
+              ],
+              [
+                "2018",
+                2674
+              ],
+              [
+                "2019",
+                3010
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The statement needs a country whose arrivals did not grow while arrivals from the United States nearly doubled. The graph shows arrivals from Japan falling from about 7,000 in 2012 to about 3,000 in 2019, so choice A completes the contrast.",
+      "distractors": {
+        "B": {
+          "recipe": "accurate but no contrast: another growing series",
+          "why_wrong": "Arrivals from China did rise from about 4,000 to about 7,500, but that is growth, so it cannot show a country that did not contribute to the increase."
+        },
+        "C": {
+          "recipe": "reversed direction",
+          "why_wrong": "Arrivals from Japan fell, not rose: the line begins near 7,000 in 2012 and ends near 3,000 in 2019."
+        },
+        "D": {
+          "recipe": "accurate but irrelevant: a dip within the contrasted series",
+          "why_wrong": "The slight dip is real, but it concerns the United States, the country being contrasted, and it does not identify a country whose arrivals failed to grow."
+        }
+      },
+      "models": [
+        "2.15",
+        "2.34",
+        "2.40"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Tourism in Bhutan (fetched): tourism began in 1974; policy 'high value, low volume', renamed 'high value, low impact' in 2008; US$100 per person per day fee except for Indian, Maldivian and Bangladeshi nationals; in 2019 the country saw its highest number of tourists yet, more than 315,000 (total 315,599); arrivals by country table (cited to Tourism Council of Bhutan annual reports): United States 6,102 (2012), 6,997, 7,291, 7,137, 7,292, 9,220, 10,561, 11,707 (2019); China 3,816, 4,827, 8,111, 9,399, 9,208, 6,421, 6,878, 7,564; Japan 7,029, 4,035, 2,707, 2,437, 4,833, 2,744, 2,674, 3,010",
+          "url": "https://en.wikipedia.org/wiki/Tourism_in_Bhutan"
+        }
+      ],
+      "notes": "Economics and geography (tourism, Bhutan). Real arrivals from the Wikipedia table, whose figures come from Tourism Council of Bhutan reports; the passage states only the policy, the daily fee for most foreign visitors and the 2019 record. 'Charging most foreign visitors a daily fee' follows the page (Indian, Maldivian and Bangladeshi nationals exempt). Duplicate scan (Bhutan with tourism, visitors, arrivals; high value low volume): no match.",
+      "word_count": 91,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "policy wording: \"describing its approach as\" became \"long summing up its approach as\" (Wikipedia: high value, low volume was replaced by high value, low impact in 2008 and restated in 2022)",
+          "arrivals checked against the Tourism Council of Bhutan's Bhutan Tourism Monitor 2018 (USA 10,561 in 2018 and 9,220 in 2017, China 6,878, Japan 2,674), which match the Wikipedia table"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w12b2_15",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: treatment (camel chymosin) vs comparison enzyme (bovine chymosin) on the same milk; distractors compare milks, reverse the comparison or give one enzyme only",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Chymosin, an enzyme that causes milk to coagulate, is essential to cheesemaking, and most of the chymosin-based rennet used in industry is now produced by fermentation with microorganisms. At a biotechnology center in Kazakhstan, Zhiger Akishev and colleagues used yeast to produce chymosin from the Bactrian camel and compared its milk-clotting activity on five types of milk with that of bovine (cattle) chymosin produced identically. The camel chymosin was more active than the bovine chymosin on every type of milk tested; for example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "on ewe’s milk, camel chymosin had an activity of 20,700 units per milligram, whereas on cow’s milk it had an activity of 16,590 units per milligram.",
+        "on goat’s milk, camel chymosin had an activity of 7,850 units per milligram, whereas bovine chymosin had an activity of 5,385 units per milligram.",
+        "on camel’s milk, bovine chymosin had an activity of 13,140 units per milligram, whereas camel chymosin had an activity of 10,013 units per milligram.",
+        "on mare’s milk, both camel chymosin and bovine chymosin had activities of less than 2,000 units per milligram."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Milk-Clotting Activity of Two Chymosins on Five Types of Milk (units per milligram of enzyme)",
+        "columns": [
+          "Chymosin",
+          "Cow’s milk",
+          "Goat’s milk",
+          "Ewe’s milk",
+          "Camel’s milk",
+          "Mare’s milk"
+        ],
+        "rows": [
+          [
+            "Camel chymosin",
+            "16,590",
+            "7,850",
+            "20,700",
+            "13,140",
+            "1,966"
+          ],
+          [
+            "Bovine chymosin",
+            "12,854",
+            "5,385",
+            "14,811",
+            "10,013",
+            "130.6"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example must show camel chymosin outperforming bovine chymosin on a single type of milk. According to the table, on goat’s milk camel chymosin had an activity of 7,850 units per milligram and bovine chymosin an activity of 5,385, so choice B completes the example.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong comparison axis: one enzyme on two milks",
+          "why_wrong": "The values are accurate, but they compare camel chymosin on two types of milk; they do not compare camel chymosin with bovine chymosin."
+        },
+        "C": {
+          "recipe": "misplaced values: the two enzymes swapped",
+          "why_wrong": "On camel’s milk, 13,140 belongs to camel chymosin and 10,013 to bovine chymosin; as written, the choice would show bovine chymosin as the more active enzyme."
+        },
+        "D": {
+          "recipe": "accurate but no comparison",
+          "why_wrong": "Both values on mare’s milk are below 2,000, but the statement does not show which enzyme was more active, so it cannot serve as an example of camel chymosin’s advantage."
+        }
+      },
+      "models": [
+        "2.14",
+        "2.5",
+        "2.19"
+      ],
+      "sources": [
+        {
+          "what": "Akishev, Aktayeva, Kiribayeva, Abdullayeva, Baltin, Mussakhmetov, Tursunbekova, Ramankulov, Khassenov 2022, Biology 11(11): 1545, Obtaining of Recombinant Camel Chymosin and Testing Its Milk-Clotting Activity on Cow's, Goat's, Ewes', Camel's and Mare's Milk: chymosin used as the main milk-clotting enzyme; more than 90% of rennet produced by fermentation; Bactrian camel chymosin (BacChym) produced by recombinant Pichia pastoris; recombinant bovine chymosin (BovChym) produced and purified the same way; National Center for Biotechnology, Nur-Sultan, Kazakhstan; Table 2 milk-clotting activity (U/mg) of BacChym and BovChym on reconstituted milk: cow 16,590 vs 12,854; goat 7,850 vs 5,385; ewe 20,700 vs 14,811; camel 13,140 vs 10,013; mare 1,966 vs 130.6; BacChym activity higher than calf chymosin for all five milks",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9687658/"
+        }
+      ],
+      "notes": "Life science and technology (food biotechnology, Kazakhstan). Real values from Table 2. The table prints some values with a point as the thousands separator (16.590, 12.854, 20.700, 13.140, 10.013, 14.811) and others without (7850, 5385, 1966); they are read here as thousands, which matches the paper's coagulation doses (goat's, camel's and mare's milk need more enzyme than cow's) and its other figures (10,767.0 U/mg written with a comma); 130.6 for bovine chymosin on mare's milk is read as written. The comparisons the item tests hold under either reading. The third row of the paper's table (commercial rennet) is left out. First name Zhiger from the author list. Duplicate scan (chymosin, rennet, Bactrian camel, milk clotting, Akishev): rennet hits are a thistle-flower cheese Transitions item and an official Boundaries item on Neolithic milk preservation; no match.",
+      "word_count": 84,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "no change: the paper's mixed formats (16.590 beside 7850) read as thousands; the paper's own comparisons (29%, 46%, 40% and 31% higher, 15 times for mare's milk) match the table ratios, and its coagulation doses (more enzyme for goat's, camel's and mare's milk) fit only the thousands reading"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.medium.w12b2_16",
+      "template": "T1_compete",
+      "subtype": "Competing explanations (different places vs different periods); the key holds location fixed and shows a time difference",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Large settlements of the Lower Xiajiadian culture, among the earliest Bronze Age societies of northeastern China, took two forms: low sites near valley bottoms, built of rammed earth or mudbrick, and stone-walled forts on high ground at the edges of canyons. Regional surveys could not establish whether the two forms reflected differences in location or differences in time. After reanalyzing all published radiocarbon dates from excavated sites, Xiaojia Tang, Shui Shen, and Xin Su argued that the difference was mainly chronological, with earthen settlements generally preceding stone ones.",
+      "stem": "Which finding, if true, would most directly support Tang, Shen, and Su’s argument?",
+      "options": [
+        "Earthen settlements were usually built on low tablelands near water and farmland, whereas stone settlements were usually built on high ground.",
+        "Within a single river valley, radiocarbon dates from earthen and stone settlements overlapped almost completely.",
+        "Where earthen and stone settlements stood a few kilometers apart, the stone ones consistently yielded later radiocarbon dates.",
+        "The houses at earthen settlements were rebuilt many times, with new floors repeatedly laid over older ones."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The two explanations disagree about whether the forms differ by place or by period. If earthen and stone settlements close to each other, in the same location, still differed in age, with the stone ones consistently later, location could not explain the difference, but time could. Choice C therefore supports the researchers’ argument that the difference was mainly chronological.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: a difference in location, consistent with the rival view",
+          "why_wrong": "A difference in where the two kinds of settlements were built fits the idea that the forms reflect location; it says nothing about which form came first."
+        },
+        "B": {
+          "recipe": "OPP: no time difference",
+          "why_wrong": "If earthen and stone settlements in the same valley had overlapping dates, they would have been in use at the same time, which would weaken the claim that one form preceded the other."
+        },
+        "D": {
+          "recipe": "off-target: a property of one settlement type",
+          "why_wrong": "Repeated rebuilding shows that earthen settlements were occupied for a long time, but it does not show whether they came before or after the stone settlements."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.30",
+        "1.25"
+      ],
+      "sources": [
+        {
+          "what": "Tang, Shen, Su 2022, PLOS ONE 17(8): e0273161, From rammed earth to stone wall: Chronological insight into the settlement change of the Lower Xiajiadian culture: walled sites marked the earliest episode of Bronze Age activities along China's northern borders; two architecturally different groups of large settlements: Type A low-platform sites built with rammed earth/mudbricks near the valley bottom on low tablelands with convenient access to water, Type B stone-constructed high hill forts at canyon margins; differences revealed by surveys could not indicate whether they were purely spatial divergence or chronological contrast; integrating and reanalyzing all published 14C data, settlements built with earthen structures are generally earlier than those constructed with stones; multiple tiers of housing and repeated floor relaying at Type A sites (six layers at Fengxia house F5)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9394813/"
+        }
+      ],
+      "notes": "Archaeology (Bronze Age northeastern China). First names from the author list. A and D restate true features from the paper as if-true findings that cannot decide between the views; B is the rival-consistent result; C holds location fixed. Duplicate scan (Xiajiadian, rammed earth with stone, hill fort, Chifeng, Liaoning, Tang Xiaojia): rammed-earth hits are an adobe/rammed earth DIFF item, cement-stabilized rammed earth and a Siberian lake fortress; no match.",
+      "word_count": 88,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w12b2_17",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: reverse lookup (find the row by prefecture, report the bath tax); value-only options from neighboring rows",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In Japan, visitors who use the hot springs at many resort destinations pay a bath tax, so the revenue a municipality collects reflects how intensively its springs are used. Nagi Medai and colleagues analyzed such tax records, along with counts of overnight guests, to investigate what attracts tourists to Japan’s hot spring resorts. A student examining the table, which shows several of the destinations that collected the most bath tax in 2010, notes that the destination in Hyogo Prefecture collected ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "277,250,000 yen.",
+        "320,640,000 yen.",
+        "408,322,000 yen.",
+        "439,575,000 yen."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Bath Tax Revenue of Five Japanese Hot Spring Destinations, 2010",
+        "columns": [
+          "Destination",
+          "Prefecture",
+          "Bath tax revenue (yen)"
+        ],
+        "rows": [
+          [
+            "Hakone",
+            "Kanagawa",
+            "683,722,000"
+          ],
+          [
+            "Atami",
+            "Shizuoka",
+            "439,575,000"
+          ],
+          [
+            "Jyozankei",
+            "Hokkaido",
+            "408,322,000"
+          ],
+          [
+            "Beppu",
+            "Oita",
+            "320,640,000"
+          ],
+          [
+            "Arima",
+            "Hyogo",
+            "277,250,000"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "In the table, the destination in Hyogo Prefecture is Arima, which collected 277,250,000 yen in bath taxes in 2010. Choice A gives that amount.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong row: Beppu (Oita)",
+          "why_wrong": "320,640,000 yen is the amount collected by Beppu, in Oita Prefecture."
+        },
+        "C": {
+          "recipe": "wrong row: Jyozankei (Hokkaido)",
+          "why_wrong": "408,322,000 yen is the amount collected by Jyozankei, in Hokkaido."
+        },
+        "D": {
+          "recipe": "wrong row: Atami (Shizuoka)",
+          "why_wrong": "439,575,000 yen is the amount collected by Atami, in Shizuoka Prefecture."
+        }
+      },
+      "models": [
+        "1.37",
+        "1.30",
+        "1.12"
+      ],
+      "sources": [
+        {
+          "what": "Medai, Okamoto, Ogasawara, Hihara 2022, PLOS ONE 17(9): e0274681, Factors contributing to tourism demand at major Japanese hot springs: bath tax paid by hot spring users used as demand data alongside overnight guests; Table 1, top 10 hot spring destinations by bath tax revenue in 2010 (source Nihon Onsen Kyoukai): Hakone-Onsen-Kyo (Kanagawa) 683,722,000 JPY; Atami-Onsen-Kyo (Shizuoka) 439,575,000; Jyozankei (Hokkaido) 408,322,000; Beppu (Oita) 320,640,000; Arima (Hyogo, Kobe) 277,250,000",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9477256/"
+        }
+      ],
+      "notes": "Economics and tourism (Japan). Real values from Table 1; five of the ten rows (ranks 1, 2, 3, 6 and 7), names shortened (Hakone-Onsen-Kyo to Hakone, Atami-Onsen-Kyo to Atami). 'In Japan, people who use hot springs at many resort towns pay a bath tax' paraphrases 'the bath tax paid by hot springs users'. First name Nagi from the author list. Duplicate scan (onsen, Hakone, Beppu, Atami, Arima, bath tax, hot spring): the only onsen hit is an RS item on the Hoshi Ryokan inn; hot-spring hits concern geothermal microbes and Eritrea (this batch); no match.",
+      "word_count": 81,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w12b2_18",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a one-step claim (nest material affects hatching); distractors measure other variables",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Coastal saltpans, artificial wetlands built for commercial salt production, can provide waterbirds with breeding habitat. From 2017 to 2019, Fuxing Wu and colleagues tracked the fate of gull-billed tern nests in the Nanpu saltpans along China’s Bohai Bay. The terns built their nests on several different substrates, including bare mud and patches covered with clam shells or feathers. The researchers claim that the material a nest sits on affects how likely its eggs are to hatch.",
+      "stem": "Which finding, if true, would most directly support the researchers’ claim?",
+      "options": [
+        "Tern nests in the saltpans were, on average, farther from the nearest road in 2019 than they had been in 2017.",
+        "Gull-billed terns in the saltpans laid their first eggs at about the same time each year.",
+        "Most of the tern nests in the saltpans held clutches of two or three eggs.",
+        "Eggs in nests built on clam shells or feathers hatched more often than eggs in nests built on bare mud."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that nest material affects hatching. Choice D compares hatching between nests on two kinds of material, clam shells or feathers versus bare mud, and shows a difference, which directly supports the claim.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: nest location over time",
+          "why_wrong": "Distance from roads concerns where nests were placed, not what they were built on, and the finding says nothing about hatching."
+        },
+        "B": {
+          "recipe": "off-target: timing of egg laying",
+          "why_wrong": "When the terns began laying says nothing about whether nest material affected hatching."
+        },
+        "C": {
+          "recipe": "off-target: clutch size",
+          "why_wrong": "The number of eggs in a nest does not show whether the material beneath the nest affected how many eggs hatched."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.5",
+        "1.29"
+      ],
+      "sources": [
+        {
+          "what": "Wu, Lei, Lloyd, Zhang 2020, PeerJ 8: e10054, Predictors of Gull-billed tern (Gelochelidon nilotica) nest survival in artificial coastal saltpans, Bohai Bay, China: coastal saltpans a human-modified wetland created by commercial salt production that can provide breeding habitat for waterbirds; nesting in the Nanpu coastal saltpans of Bohai Bay over three seasons (2017-2019); nest substrate mud, clamshell, feather or gravel; eggs laid in nests on 'habitat islands' with feather or clam shell substrates most likely to hatch; nearest distance to road a predictor",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7543726/"
+        }
+      ],
+      "notes": "Life science (bird ecology, China). The key matches the paper's result recast as an if-true finding; the wrong options are about location, timing and clutch size, as in easy official items. 'Shallow ponds built for producing salt from seawater' glosses saltpans (the paper: artificial wetlands created by commercial salt production). First name Fuxing from the author list. Duplicate scan (gull-billed tern, tern with saltpan, Nanpu, Bohai Bay, nest substrate): saltpan hits concern the Maras salt pans, an impact crater and Camargue land use; no match.",
+      "word_count": 76,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w12b2_19",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an interviewed stakeholder supports a claim about cultural (not only nutritional) value",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Sago palms grow abundantly in the Indonesian provinces of Papua and West Papua, yet sago starch, a traditional food of the region’s Indigenous peoples, is now eaten far less there than rice or wheat. To understand what shapes sago consumption, Fathir Fajar Sidiq and colleagues interviewed 18 stakeholders, including sago farmers, food activists, academics, and government officials. A student claims that, according to the stakeholders, many people in West Papua value sago for cultural reasons and not merely as a source of food.",
+      "stem": "Which quotation from a stakeholder would best support the student’s claim?",
+      "options": [
+        "“Farmers here are beginning to plant oil palms in place of harvesting sago, because oil palms bring them more money.”",
+        "“For people here, sago is not just something to eat. Harvesting and preparing it is part of our way of life, and it cannot be separated from who we are.”",
+        "“An area planted with sago palms can produce several times as much starch as the same area planted with rice, so sago could feed many more people in this province.”",
+        "“Most families now buy rice, and each person eats far more rice in a year than sago.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The student claims that people in West Papua value sago for cultural reasons, not only as food. Choice B supports this claim directly: the speaker says sago “is not just something to eat” and that harvesting and preparing it “cannot be separated from who we are.”",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: an economic pressure on sago farming",
+          "why_wrong": "This quotation explains why some farmers are turning away from sago; it says nothing about sago’s cultural value."
+        },
+        "C": {
+          "recipe": "off-target: sago's value as food",
+          "why_wrong": "The quotation praises sago’s potential to feed people, which is its value as a food, not a cultural reason for valuing it."
+        },
+        "D": {
+          "recipe": "off-target: rice consumption",
+          "why_wrong": "The quotation compares how much rice and sago people eat; it does not show that sago matters to people for cultural reasons."
+        }
+      },
+      "models": [
+        "1.15",
+        "1.13",
+        "1.26"
+      ],
+      "sources": [
+        {
+          "what": "Sidiq, Coles, Hubbard, Clark, Frewer 2022, Agriculture & Food Security 11: 50, Factors influencing consumption of traditional diets: stakeholder views regarding sago consumption among the indigenous peoples of West Papua: Tanah Papua comprises two Indonesian provinces, Papua and West Papua; more than 95% of Indonesian sago forests in the Papua region; sago consumed at 0.36 kg per capita per year vs rice 97.1 kg and wheat 18.2 kg; increased reliance on imported foods such as rice; semi-structured interviews with 18 stakeholders (politicians, local and national civil servants, academics, sago farmers, food activists); stakeholders perceive that most West Papuans regard sago as a traditional food critical to, and inseparable from, local culture and food production practices; sago starch yield per unit area about 3 to 4 times that of rice; farmers shifting from sago production to oil palm plantations that attract higher returns",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540296/"
+        }
+      ],
+      "notes": "Social science (food security, Indonesia). The quotations are invented and unattributed (an unnamed stakeholder); each holds only facts on the cited page, paraphrased, and none copies a participant quotation from the paper (overlap checked by script). First name Fathir Fajar from the author list. Duplicate scan (sago, West Papua, Sidiq, Frewer): the sago hit is a Boundaries appositive on sago starch in Papua New Guinea; West Papua hits concern a painter, Bintuni Bay mangroves and New Guinea's size; no match. Distinctive phrases of the invented quotations were searched on Brave (one query before rate limiting) and Bing (which ignores quotation marks); no published match was found.",
+      "word_count": 83,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "no change: phrases of the invented quotations searched on Brave, no published match"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w12b2_20",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: the largest bar (value-only options naming categories)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In the Maldives, fishers who catch tuna with poles and lines take nearly a third of their catch at anchored fish aggregating devices (AFADs), human-made structures that attract tuna and are kept in place near the coast. To learn more about how tuna behave around these devices, Ahmed Riyaz Jauharee and colleagues interviewed 54 experienced fishers. Each fisher was asked which conditions cause tuna to leave an AFAD. According to the graph, the condition named by the largest percentage of the fishers was ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the statement?",
+      "options": [
+        "the absence of attractants on the AFAD.",
+        "high sea surface temperature.",
+        "a strong current.",
+        "stormy or very rough seas."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": {
+        "kind": "bar graph",
+        "title": "Conditions That Maldivian Fishers Said Cause Tuna to Leave AFADs",
+        "x_axis": "Condition",
+        "y_axis": "Fishers naming the condition (%)",
+        "description": "Five bars; y-axis 0 to 100 in steps of 20. Strong current: about 85. Attractants absent: about 56. High sea surface temperature: about 41. Storms or very rough seas: 37. Predators such as dolphins: about 30. The strong-current bar is by far the tallest.",
+        "data": [
+          {
+            "series": "Fishers naming the condition",
+            "points": [
+              [
+                "Strong current",
+                85.2
+              ],
+              [
+                "Attractants absent",
+                55.6
+              ],
+              [
+                "High sea surface temperature",
+                40.7
+              ],
+              [
+                "Storms or very rough seas",
+                37.0
+              ],
+              [
+                "Predators such as dolphins",
+                29.6
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The graph shows the percentage of fishers who named each condition as a cause of tuna leaving an AFAD. The tallest bar, about 85%, is for a strong current, so choice C completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong extreme: the second-tallest bar",
+          "why_wrong": "About 56% of the fishers named the absence of attractants, fewer than the about 85% who named a strong current."
+        },
+        "B": {
+          "recipe": "wrong bar",
+          "why_wrong": "High sea surface temperature was named by only about 41% of the fishers."
+        },
+        "D": {
+          "recipe": "wrong bar",
+          "why_wrong": "Stormy or very rough seas were named by 37% of the fishers, far fewer than named a strong current."
+        }
+      },
+      "models": [
+        "1.21",
+        "1.9",
+        "1.23"
+      ],
+      "sources": [
+        {
+          "what": "Jauharee, Capello, Simier, Forget, Adam, Dagorn 2021, PLOS ONE 16(7): e0254617, Tuna behaviour at anchored FADs inferred from Local Ecological Knowledge (LEK) of pole-and-line tuna fishers in the Maldives: FADs are man-made objects built and deployed for fishing; anchored FADs primarily used near the coasts by small-scale fisheries; AFAD catches nearly one third of pole-and-line tuna catch; interviews with 54 fishers; Table 2, reasons for tuna to leave the AFADs (yes %): strong current (>4 knots) 85.2, attractants absent 55.6, high sea surface temperature 40.7, absence of prey 40.7, storms/very rough sea 37.0, presence of predators/mammals 29.6, large aggregations 24.1, very high turbidity 13.0",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8321119/"
+        }
+      ],
+      "notes": "Life science and fisheries (local ecological knowledge, Maldives). Real values from Table 2, five of the eight reasons shown (absence of prey, tied with temperature at 40.7, and the two smallest left out). 'Predators/mammals' is labelled with the paper's example of dolphins. First name Ahmed Riyaz from the author list. Duplicate scan (Maldives, tuna, FAD, pole-and-line, Jauharee, Dagorn): Maldives hits concern cowrie shells, dragonflies and tourism; tuna hits are katsuobushi and bluefin rearing; no match.",
+      "word_count": 84,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.easy.w12b2_21",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation (novel) illustrates a single-trait claim: determination to excel at a new job",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The Power and the Glory is a 1910 novel by Grace MacGowan Cooke. Johnnie Consadine, a young woman raised in the remote mountains of Tennessee, travels on foot to a factory town hoping to find employment in its cotton mill. Approaching the mill, Johnnie reveals her determination to outperform every other worker there: ______",
+      "stem": "Which quotation from The Power and the Glory most effectively illustrates the claim?",
+      "options": [
+        "“I’m a-goin’ to be a boss hand in there. I’m goin’ to get the highest wages of any girl in the mill, time I learn my trade, because I’m goin’ to try harder ’n anybody.”",
+        "“Somebody’s got to take care of you-all, and I just love to be the one.”",
+        "“Uncle Pros Passmore is my mother’s uncle, and one of the best men that ever lived, I reckon.”",
+        "“We’ll get along; we always have. How do you reckon I made out before you was born, you great big somebody?”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Johnnie means to do better at her mill job than anyone else. In choice A she says she will be “a boss hand,” will earn “the highest wages of any girl in the mill,” and will “try harder ’n anybody,” which shows exactly that determination.",
+      "distractors": {
+        "B": {
+          "recipe": "off-target: her reason for working (caring for her family)",
+          "why_wrong": "Johnnie says she is glad to be the one who takes care of her family, but she says nothing about outdoing the other mill workers."
+        },
+        "C": {
+          "recipe": "off-target: admiration for a relative",
+          "why_wrong": "Johnnie praises her great-uncle; the quotation shows her loyalty to him, not a determination to excel at her job."
+        },
+        "D": {
+          "recipe": "wrong speaker: her mother's reply",
+          "why_wrong": "These are her mother’s words, insisting that the family will manage, and they do not show Johnnie’s determination at the mill."
+        }
+      },
+      "models": [
+        "1.39",
+        "1.11",
+        "1.16"
+      ],
+      "sources": [
+        {
+          "what": "Grace MacGowan Cooke, The Power and the Glory (New York: Doubleday, Page, 1910; title page dated 1910), Project Gutenberg #10068: Johnnie Consadine walks from the Unakas to Cottonville, the factory town, to find work; option A said as she looks up at the mill windows; option B is Johnnie's reply to her mother; option C her words to Shade Buckheath about Uncle Pros; option D her mother Laurella's reply; all quotations copied exactly (the 'time I learn my trade' and 'harder 'n anybody' dialect kept). Wikipedia (Grace MacGowan Cooke): 1910 novel about cotton mills of the Appalachian region",
+          "url": "https://www.gutenberg.org/ebooks/10068"
+        }
+      ],
+      "notes": "Literature (novel, 1910, Appalachian mill town). Author new to the bank (no MacGowan or Cooke-novel hit in satbank/rw, cb_api, waves, claims or round1/round2). Easy single-trait claim; wrong options are a different motive (family), loyalty to a relative and a different speaker. Tennessee: the novel names the Unakas and 'the valleys of Tennessee'.",
+      "word_count": 54,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.easy.w12b2_22",
+      "template": "Q2_P5_control",
+      "subtype": "Data description: indoor vs outdoor comparison on the measure the conclusion names (air temperature), with a humidity comparison, a single maximum and a false cross-cell comparison as distractors",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Many monks at Labrang Monastery, in the Tibetan region of Gannan in western China, live in traditional monastic houses warmed by furnaces. The region is cold for much of the year, with an average annual temperature of only about 2°C. From January 18 to 25, 2021, Chuan Chen and colleagues measured the air temperature and humidity inside one of these houses and outdoors. They concluded that during the test period the air inside the house was, on average, much warmer than the air outdoors.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "The average indoor humidity was 28.4%, while the average outdoor humidity was 24.1%.",
+        "The average indoor air temperature was 16.6°C, while the average outdoor air temperature was 3.3°C.",
+        "The highest indoor air temperature recorded during the test period was 20.3°C.",
+        "The lowest indoor air temperature, 15.8°C, was lower than the highest outdoor air temperature, 6.8°C."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Conditions Inside and Outside a Monastic House at Labrang Monastery, January 18–25, 2021",
+        "columns": [
+          "Measurement",
+          "Average",
+          "Maximum",
+          "Minimum"
+        ],
+        "rows": [
+          [
+            "Indoor air temperature (°C)",
+            "16.6",
+            "20.3",
+            "15.8"
+          ],
+          [
+            "Outdoor air temperature (°C)",
+            "3.3",
+            "6.8",
+            "2.3"
+          ],
+          [
+            "Indoor humidity (%)",
+            "28.4",
+            "44.1",
+            "23.7"
+          ],
+          [
+            "Outdoor humidity (%)",
+            "24.1",
+            "33.6",
+            "17.1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion compares the air temperature inside the house with the air temperature outside. Choice B makes that comparison: the indoor air averaged 16.6°C, while the outdoor air averaged only 3.3°C, so the house was much warmer than the outside air.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but irrelevant: a different measure (humidity)",
+          "why_wrong": "The humidity values are accurate, but the conclusion is about temperature, not humidity."
+        },
+        "C": {
+          "recipe": "partial: one indoor value with no outdoor comparison",
+          "why_wrong": "The indoor maximum alone, with no outdoor value, does not show that the air inside was warmer on average than the air outdoors."
+        },
+        "D": {
+          "recipe": "inaccurate: a false comparison",
+          "why_wrong": "15.8°C is higher, not lower, than 6.8°C, so the statement misreads the table; even the coldest indoor reading was warmer than the warmest outdoor reading."
+        }
+      },
+      "models": [
+        "1.22",
+        "1.28"
+      ],
+      "sources": [
+        {
+          "what": "Chen, He, Chu, He, Zhu, Bu, Wan, Zhang 2022, International Journal of Environmental Research and Public Health 20(1): 8, Field Study on Indoor Thermal Environments of Monastic Houses and Thermal Comfort of Monks: monastic houses of Labrang (Zaxi Monastery) in the Tibetan region of Gannan, Xiahe County; plateau climate, low temperature all year round, annual average about 2.4 °C; site measurements 18 to 25 January 2021; furnace heating kept indoor temperature in an appropriate range; Table 3: indoor air temperature average 16.6, max 20.3, min 15.8 °C; outdoor air temperature 3.3, 6.8, 2.3 °C; indoor humidity 28.4, 44.1, 23.7 %; outdoor humidity 24.1, 33.6, 17.1 %",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9819282/"
+        }
+      ],
+      "notes": "Technology and engineering (building climate, Tibetan region of China). Real values from Table 3 (black-globe rows left out; the paper's 'Standard Value' column, a standard deviation, omitted). First name Chuan from the author list. Duplicate scan (Labrang, Xiahe, monastic house, thermal comfort, monks' dwellings): monk hits concern other subjects; no match.",
+      "word_count": 79,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "conclusion changed from \"stayed much warmer ... throughout the test period\" to \"during the test period the air inside the house was, on average, much warmer than the air outdoors\": the key reports averages, which do not show \"throughout\", and the paper measured in three daily windows; C why_wrong updated"
+        ],
+        "status": "fixed"
+      }
+    }
+  ],
+  "done": true
+}

@@ -1,0 +1,1039 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w6b2",
+  "domain": "Craft and Structure",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_framework_critique",
+        "name": "Respond: critique of the target's framework or standard"
+      },
+      {
+        "code": "S1_alt_explanation",
+        "name": "Respond: the behavior might be explained without the target's interpretation"
+      },
+      {
+        "code": "S2_joint_inference",
+        "name": "Agree: joint inference from two compatible studies"
+      },
+      {
+        "code": "S4_relate",
+        "name": "Relationship: function of each text"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      },
+      {
+        "code": "S3_difference",
+        "name": "Difference: how the two authors view an object, compared on one axis"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w6b2_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nAbout 10,000 years ago, a population of woolly mammoths became isolated on Wrangel Island, off northeastern Siberia, where the animals survived until roughly 4,000 years ago. In 2017, Rebekah Rogers and Montgomery Slatkin compared the genome of a 4,300-year-old Wrangel mammoth with that of a mainland mammoth from 45,000 years ago and found far more deletions and gene-disabling mutations in the island animal. <u>That accumulation, they concluded, is consistent with a genomic meltdown in a dwindling population.</u>\n\nText 2\n\nAnalyzing a series of 21 Siberian mammoth genomes, Marianne Dehasque and colleagues traced the island population through its long isolation. Harmful mutations did build up: mildly damaging ones accumulated gradually over the millennia. But the most damaging mutations were purged, and after a severe early bottleneck the population recovered quickly and then remained stable in size for some six thousand years—hardly the profile of a population in steady decline.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that the island mammoths carried a heavy genetic burden but arguing that their mutations were more severe than Rogers and Slatkin’s comparison revealed",
+        "By accepting that harmful mutations built up in the island mammoths but disputing that the population was shrinking while those mutations accumulated",
+        "By conceding that the island population remained stable for thousands of years but insisting that its harmful mutations were nonetheless the cause of its extinction",
+        "By questioning whether a single mainland genome can show that damaging mutations were rarer among mainland mammoths than among those on Wrangel Island"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim treats the mutations as signs of “a genomic meltdown in a dwindling population.” The author of Text 2 grants part of this (“Harmful mutations did build up”) but reports that the population “recovered quickly and then remained stable in size for some six thousand years,” which the author calls “hardly the profile of a population in steady decline.” So the author would accept the buildup of mutations while disputing that the population was shrinking.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the most damaging mutations “were purged” and that the ones that accumulated were “mildly damaging,” which points away from mutations more severe than the earlier study found."
+        },
+        "C": {
+          "recipe": "D7 half right (wrong concession, unsupported rebuttal)",
+          "why_wrong": "Stability over six thousand years is Text 2’s own finding, not something Text 1 claims that could be conceded, and Text 2 never says what caused the extinction."
+        },
+        "D": {
+          "recipe": "D8 wrong target",
+          "why_wrong": "Text 2 does not criticize the method of comparing a single mainland genome; it disputes the picture of a population in decline, using evidence about the island population over time."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Rogers and Slatkin 2017, PLoS Genetics 13(3): e1006601: 4,300-year-old Wrangel mammoth vs 45,000-year-old mainland mammoth; more deletions, deletions affecting genes, retrogenes and premature stop codons; consistent with genomic meltdown in the dwindling Wrangel population",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28253255/"
+        },
+        {
+          "what": "Dehasque et al. 2024, Cell 187: 3531-3540: Wrangel isolated about 10,000 years ago, extinct about 4,000 years ago; 21 Siberian mammoth genomes; population recovered quickly from a severe bottleneck and stayed demographically stable for six millennia; mildly deleterious mutations accumulated, highly deleterious ones purged",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38942016/"
+        }
+      ],
+      "notes": "Area: natural science (paleogenomics). Concede-rebut: Text 2 grants the buildup of harmful mutations and rejects the 'dwindling population' half of the underlined claim. The closing judgment in Text 2 is the author's, so the stem names the author, not the team. Nothing is said about the cause of extinction beyond the abstracts.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w6b2_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nCharles Brockden Brown’s 1798 novel Wieland generates its terror from mysterious voices that seem to emanate from nowhere, voices that Theodore Wieland ultimately believes have commanded him to kill his family. Near the conclusion, a stranger named Carwin confesses that he is a “biloquist”—a ventriloquist—responsible for many of the voices. <u>This solution is so contrived that it deprives the earlier scenes of their power, reducing a tragedy to an elaborate trick.</u>\n\nText 2\n\nFew readers find Carwin’s talent for projecting his voice plausible, and Brown’s belated revelation of it can resemble a theatrical contrivance. Yet the explanation is less comprehensive than it initially appears: Carwin insists that he never instructed Theodore to commit the murders. The voice that matters most therefore remains unexplained, and the novel’s horror shifts from the supernatural to something more unsettling—the ease with which minds that trust their senses can be led into catastrophe.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that the ventriloquism plot is unconvincing but arguing that Brown should have presented the voices as truly supernatural instead",
+        "By conceding that Carwin’s confession reduces the novel’s tragedy to a trick but praising that confession as the most suspenseful scene in the book",
+        "By disputing that Carwin produced any of the voices in the novel but acknowledging that Theodore’s belief in divine commands is difficult to credit",
+        "By granting that Carwin’s ability strains belief but denying that it explains away the events that give the novel its force"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s underlined claim says the ventriloquism solution is “so contrived” that it ends up “reducing a tragedy to an elaborate trick.” The author of Text 2 concedes that few readers find Carwin’s talent “plausible” but argues that the explanation is “less comprehensive than it initially appears,” since Carwin “never instructed Theodore to commit the murders,” so “The voice that matters most” remains unexplained. The author thus grants the implausibility while denying that the trick explains away the novel’s central horror.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (right concession, invented rebuttal)",
+          "why_wrong": "Text 2 does grant that the device is hard to believe, but it never recommends a supernatural explanation; it argues that the novel’s horror lies in how trusting minds can be misled."
+        },
+        "B": {
+          "recipe": "D7 half right (wrong concession)",
+          "why_wrong": "Text 2 does not concede that the tragedy becomes a trick; it argues the opposite, and it says nothing about suspense in the confession scene."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 does not dispute that Carwin produced voices; it accepts his confession and points only to the one voice he denies producing."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.2"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Wieland (1798), Charles Brockden Brown: Theodore kills his family claiming divine orders; Carwin is a biloquist and the cause of most of the voices but claims he did not tell Theodore to commit the murders; theme of over-reliance on the senses",
+          "url": "https://en.wikipedia.org/wiki/Wieland_(novel)"
+        }
+      ],
+      "notes": "Area: literature (criticism). Both texts are the authors' own arguments about the novel, no named critic. Concede-rebut: grants the implausibility, rejects 'robs the earlier scenes of their power'. Plot facts checked against the page.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w6b2_03",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nAfter hatching, young sea turtles disperse into the open ocean and are rarely observed again until they return to coastal waters years later as larger juveniles. Because the small turtles that are sighted tend to appear downcurrent of nesting beaches, frequently among floating mats of Sargassum seaweed, researchers long characterized this period, the so-called lost years, as a passive migration: the juveniles, the reasoning went, simply travel wherever ocean currents transport them.\n\nText 2\n\nNathan Putman and Katherine Mansfield subjected that hypothesis to a direct experimental test. They equipped small, wild-caught green and Kemp’s ridley sea turtles with satellite transmitters and released each one alongside surface drifters that would move with the currents alone. In nearly every case, the drifters’ trajectories differed from those of the turtles, and the researchers estimated that oriented swimming contributed substantially to the animals’ movements and distribution.",
+      "stem": "Based on the texts, how would Putman and Mansfield (Text 2) most likely respond to the view of the lost years presented in Text 1?",
+      "options": [
+        "By contending that the view greatly underestimates the part that young turtles’ own swimming plays in determining where they travel",
+        "By agreeing that the turtles are carried by currents but adding that the drifters were carried by different currents than the turtles were",
+        "By pointing out that the view holds for green turtles but probably not for Kemp’s ridley turtles, which tend to swim more strongly",
+        "By claiming that Sargassum mats, rather than ocean currents, determine where young turtles are most often found"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes the lost years as “a passive migration” in which young turtles “simply travel wherever ocean currents transport them.” In Text 2, the drifters, which “move with the currents alone,” followed trajectories that “differed from those of the turtles,” and “oriented swimming contributed substantially” to the turtles’ movements. Putman and Mansfield would therefore say the passive view greatly underestimates the role of the turtles’ own swimming.",
+      "distractors": {
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The drifters were released alongside the turtles so that they would move with the same currents; the difference in paths is credited to the turtles’ swimming, not to different currents."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (species split)",
+          "why_wrong": "Text 2 tested both species and found that in “nearly every case” the turtles did not move like drifters; it gives no result in which green turtles behave passively."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on recycling a detail",
+          "why_wrong": "Sargassum appears only in Text 1, as a place where small turtles are sighted; Text 2 says nothing about it shaping the turtles’ distribution."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Putman and Mansfield 2015, Current Biology 25: 1221-1227: lost years described as passive migration from sightings downcurrent and with Sargassum; drifters deployed alongside wild-caught green and Kemp's ridley turtles with satellite telemetry; in nearly all cases drifter trajectories unlike turtle trajectories; oriented swimming contributed substantially",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25866396/"
+        }
+      ],
+      "notes": "Area: natural science (marine biology). Refute with new data; key at a higher level ('underestimates the part ... own swimming') rather than repeating 'oriented swimming'. Text 1 is the standard view, unattributed, as the abstract presents it.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w6b2_04",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nEnvironmental DNA (eDNA)—genetic traces that organisms shed into their surroundings—enables researchers to detect marine species without catching or even seeing them. Collecting it, however, is laborious. <u>Seawater must be pumped through filters, and the DNA must then be isolated from those samples</u>; to survey remote waters, some research groups have invested heavily in high-tech solutions such as automated underwater vehicles and robots.\n\nText 2\n\nStefano Mariani and colleagues investigated a simpler alternative. Sponges, the planet’s most effective water filterers, draw seawater through their bodies continuously as they feed. Extracting DNA from the tissues of sponges collected in Mediterranean and Antarctic surveys, the team obtained tens of thousands of fish DNA sequences, which clearly distinguished the samples from the two regions. One Antarctic sponge even yielded DNA from chinstrap penguins and Weddell seals.",
+      "stem": "Based on the texts, how would the researchers in Text 2 most likely respond to the underlined portion of Text 1?",
+      "options": [
+        "They would argue that eDNA obtained from sponges is more dependable than eDNA from seawater because sponges retain DNA only from fish.",
+        "They would claim that automated vehicles should be used to gather sponges from remote waters that divers cannot reach.",
+        "They would suggest that some of that work could be left to animals that already pass large amounts of seawater through their bodies.",
+        "They would contend that eDNA cannot distinguish marine communities unless the samples come from widely separated regions."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined portion names the laborious steps of eDNA collection: water must be “pumped through filters” and the DNA isolated. Mariani’s team instead took DNA from sponges, which are “the planet’s most effective water filterers,” and recovered enough fish DNA to tell two regions apart. The researchers would therefore suggest that sponges, which already filter seawater, can do much of that work.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 reports penguin and seal DNA from a sponge, so sponges do not retain only fish DNA, and Text 2 makes no claim that sponge eDNA is more dependable."
+        },
+        "B": {
+          "recipe": "D1 add-on recycling a detail",
+          "why_wrong": "Automated vehicles are one of the costly solutions Text 1 mentions; Text 2 presents sponges as a simpler alternative to such technology, not as something to collect with it."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the fish DNA “clearly distinguished” the two regions, but it does not claim that eDNA works only for widely separated regions."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7"
+      ],
+      "word_count": 130,
+      "sources": [
+        {
+          "what": "Mariani, Baillie, Colosimo, Riesgo 2019, Current Biology 29: R401-R402: challenges of water filtration and DNA isolation; investment in automated underwater vehicles and robots; sponges the most effective water-filterers; Mediterranean and Antarctic samples; tens of thousands of fish reads distinguishing the regions; chinstrap penguin and Weddell seal reads",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31163139/"
+        }
+      ],
+      "notes": "Area: natural science (marine ecology, methods). Solution mapping as in 3.6: the underlined problem is answered by Text 2's method. 'They would ...' statement shell as in 3.6. 'Pumped through filters' simplifies the abstract's 'water filtration'.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.hard.w6b2_05",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nConservation programs have long treated a species’ origin as decisive. Plants and animals that arrived in a region with human help are classified as non-native, and many management programs aim to eliminate them and restore communities composed of the species that were present before such introductions. In this framework, whether a species is native largely determines whether it is protected or targeted for eradication.\n\nText 2\n\nIn a 2011 commentary in the journal Nature, ecologist Mark Davis and eighteen other ecologists argued that conservationists should assess organisms on their environmental impact rather than on whether they are natives. That position deserves broader endorsement. A species’ history in a place says little, by itself, about what the species does there: some native species can become destructive, while numerous introduced ones appear relatively harmless.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the framework described in Text 1?",
+      "options": [
+        "By agreeing that non-native species should generally be removed but objecting that eradication programs are often too costly to complete",
+        "By arguing that the framework is sound but that conservation programs have misclassified many species that are in fact native",
+        "By conceding that a species’ origin is a reliable guide to its impact but insisting that native species deserve less protection than they now receive",
+        "By questioning whether the way a species reached a region should decide how that species is managed there"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "In Text 1’s framework, whether a species is native “largely determines whether it is protected or targeted for eradication.” The author of Text 2 endorses the view that organisms should be assessed “on their environmental impact rather than on whether they are natives,” since a species’ history in a place “says little, by itself, about what the species does there.” The author would therefore question whether the way a species arrived should decide how it is managed.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on (cost)",
+          "why_wrong": "Text 2 rejects origin as the test for removal; it does not agree that non-native species should generally be removed, and it says nothing about cost."
+        },
+        "B": {
+          "recipe": "D8 wrong target",
+          "why_wrong": "Text 2 does not dispute how particular species are classified; it disputes whether classification by origin should guide management at all."
+        },
+        "C": {
+          "recipe": "D7 half right (wrong concession)",
+          "why_wrong": "Text 2 says origin “says little” about impact, the opposite of conceding that it is a reliable guide, and it never argues for less protection of native species."
+        }
+      },
+      "models": [
+        "3.14",
+        "1.7"
+      ],
+      "word_count": 130,
+      "sources": [
+        {
+          "what": "Davis et al. 2011, Nature 474: 153-154, 'Don't judge species on their origins': conservationists should assess organisms on environmental impact rather than on whether they are natives, argue Mark Davis and 18 other ecologists",
+          "url": "https://www.nature.com/articles/474153a"
+        }
+      ],
+      "notes": "Area: natural science (conservation ecology). Framework critique as in 3.14. The commentary itself is paywalled; only its stated thesis (the standfirst) is attributed to Davis. The general point about native and introduced species is the author's own voice, which is why the stem names the author of Text 2.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_alt_explanation.hard.w6b2_06",
+      "template": "S1_alt_explanation",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn a 2011 study, Inbal Ben-Ami Bartal and colleagues placed a rat in an arena with a cagemate trapped in a tube that could be opened only from outside. Over several sessions, the free rat learned to open it quickly. It ignored tubes that were empty or held an object, and it freed its cagemate even when contact between the two was prevented. The researchers saw this as strong evidence of empathy: the rats, they concluded, were acting to ease a companion’s distress.\n\nText 2\n\nPsychologist Alan Silberberg and colleagues identified reasons for skepticism. In their experiments, rats freed from the tube often reentered it over time, though confinement was presumed aversive, and rats experienced at opening the door kept touching it even when doing so no longer freed the trapped rat. The team proposed that the trapped rat’s initial wariness of the unfamiliar tube and both rats’ desire for social contact could account for both sets of results.",
+      "stem": "Based on the texts, how would Silberberg and colleagues (Text 2) most likely respond to the conclusion presented in Text 1?",
+      "options": [
+        "The free rats’ behavior might be explained without supposing that they were responding to another rat’s distress.",
+        "The free rats opened the tube mainly because they expected to find food or some other object inside it.",
+        "The trapped rats likely found the tube even more unpleasant than Ben-Ami Bartal’s team had assumed it to be.",
+        "The free rats opened the tube in order to reach their cagemates, which shows that they recognized those cagemates’ distress."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 concludes that the free rats acted “to ease a companion’s distress.” Text 2 reports that rats freed from the tube “often reentered it”, which suggests it was not so distressing, and that experienced rats kept touching the door when it “no longer freed the trapped rat.” The team proposes that wariness and “desire for social contact” could account for “both sets of results,” so they would say the behavior might be explained without assuming the rats were responding to distress.",
+      "distractors": {
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 says the rats did not open tubes that were empty or held an object, and Text 2 offers social contact and wariness, not a search for food or objects, as the explanation."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2’s finding that freed rats went back into the tube points the other way: the tube may have been less unpleasant than assumed."
+        },
+        "D": {
+          "recipe": "D7 half right (right motive, wrong conclusion)",
+          "why_wrong": "Text 2 does point to the rats’ desire for social contact, but it offers that desire as an alternative to empathy, not as a sign that the free rats recognized distress."
+        }
+      },
+      "models": [
+        "3.12"
+      ],
+      "word_count": 157,
+      "sources": [
+        {
+          "what": "Ben-Ami Bartal, Decety, Mason 2011, Science 334: 1427-1430: free rat learned to open restrainer with trapped cagemate; did not open empty or object-containing restrainers; evidence for empathically motivated helping",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22158823/"
+        },
+        {
+          "what": "Silberberg et al. 2014, Animal Cognition 17: 609-618, 'Desire for social contact, not empathy, may explain rescue behavior in rats': trapped rats often return to the tube despite its presumed aversiveness; experienced free rats keep touching the door even when it does not free the trapped rat; explained by neophobia and the pursuit of social contact",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24126919/"
+        }
+      ],
+      "notes": "Area: natural science (animal behavior, psychology). Alternative explanation as in 3.12. Text 1 keeps the original study's social-contact-prevented result (reviewer, wave 6) and leaves out the chocolate condition; Text 2 attributes to Silberberg only what the abstract states and keeps its hedge ('could account for').",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "Text 1 now reports the original study's result that rats freed cagemates even when social contact was prevented (PubMed 22158823 abstract); leaving it out made the 2011 study look as if it had never tested Text 2's social-contact explanation, which misrepresented the debate though the key stayed fair",
+          "Text 2 now says the team explained both their results and the original study's, as the Silberberg abstract states (PubMed 24126919), so the added result does not leave Text 2 unanswered",
+          "'providing compelling evidence' narrowed to the abstract's 'strong evidence'; Text 1 and Text 2 trimmed to keep the length near the models' median",
+          "option D rebuilt as a half-right distractor (social contact as motive, but read as recognition of distress) in place of an invented 'after being trapped themselves' detail; explanation and why_wrong updated"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_joint_inference.hard.w6b2_07",
+      "template": "S2_joint_inference",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nMany shoppers complain that supermarket tomatoes taste bland, and a 2017 study led by Denise Tieman helps explain why. The team measured flavor-associated chemicals in 398 modern, heirloom, and wild tomato varieties, and consumer taste panels identified the chemicals contributing most to flavor and to how much people liked the fruit, a group that included sugars, acids, and aromatic volatiles. Modern commercial varieties contained significantly lower amounts of many of these important chemicals than older varieties did.\n\nText 2\n\nModern tomato varieties are bred to carry the uniform ripening (u) mutation, which gives unripe fruit an even, light green color and lets growers harvest evenly ripened fruit. In 2012, Ann Powell and colleagues showed that the mutation disables SlGLK2, a gene that promotes chloroplast development in the fruit. When the team made such genes more active, the developing fruit formed more chloroplasts, and the ripe fruit accumulated elevated levels of carbohydrates, including sugars, and carotenoids.",
+      "stem": "Based on the texts, if Tieman’s team (Text 1) and Powell and colleagues (Text 2) were aware of the findings of both studies, they would most likely agree with which statement?",
+      "options": [
+        "Consumers in Tieman’s taste panels preferred tomatoes whose unripe fruit was evenly light green over tomatoes whose unripe fruit had darker patches.",
+        "Making SlGLK2 more active in commercial tomato varieties would most likely give their unripe fruit a more uniform light green color.",
+        "Breeding for uniform ripening may be partly responsible for the shortage of certain well-liked chemicals in modern commercial tomatoes.",
+        "Heirloom and wild tomatoes probably owe their appeal to their carotenoids rather than to their sugars, acids, or volatiles."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports that sugars are among the chemicals that contribute most to liking and that modern commercial varieties have less of many of those chemicals. Text 2 reports that modern varieties carry the u mutation, which disables a gene whose activity raises sugar levels in ripe fruit. Combining the two, both teams would likely agree that breeding for uniform ripening may help explain why commercial tomatoes lack some well-liked chemicals.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The light green color of unripe fruit is a production trait from Text 2; Text 1’s panels tasted ripe fruit, and neither text says anything about which unripe color consumers preferred."
+        },
+        "B": {
+          "recipe": "D2 reverse",
+          "why_wrong": "The u mutation that gives even light green fruit disables SlGLK2; making the gene more active produced more chloroplasts, so it would work against that uniform pale color."
+        },
+        "D": {
+          "recipe": "D4 one text only / contradicted",
+          "why_wrong": "Text 1 lists sugars, acids, and volatiles as the chemicals that matter most for liking, so it gives no basis for crediting carotenoids alone."
+        }
+      },
+      "models": [
+        "3.4"
+      ],
+      "word_count": 153,
+      "sources": [
+        {
+          "what": "Tieman et al. 2017, Science 355: 391-394: modern commercial tomatoes less flavorful than heirlooms; flavor chemicals quantified in 398 modern, heirloom and wild accessions; consumer panels identified chemicals contributing most to flavor and liking; modern varieties contain significantly lower amounts of many of them; target chemicals include sugars, acids and volatiles",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28126817/"
+        },
+        {
+          "what": "Powell et al. 2012, Science 336: 1711-1715: modern varieties bred for uniform ripening (u) light green fruit for evenly ripened harvests; U encodes SlGLK2; GLK overexpression enhanced chloroplast development and elevated carbohydrates and carotenoids in ripe fruit; selection of u inadvertently compromised ripe fruit quality",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22745430/"
+        }
+      ],
+      "notes": "Area: natural science (plant genetics, food science). Joint inference as in 3.4: neither text alone links the u mutation to consumer liking. Text 2 leaves out Powell's own 'compromised fruit quality' sentence so the key needs both texts. Carbohydrates glossed as 'including sugars' (sugars are the fruit's main soluble carbohydrates).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S4_relate.hard.w6b2_08",
+      "template": "S4_relate",
+      "subtype": "Relationship",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 2017, Chris Clarkson and colleagues reported new excavations at Madjedbebe, a rock shelter in northern Australia. Optical dating of the sand surrounding the deepest dense band of stone artifacts indicated that people began living at the site around 65,000 years ago, earlier than many estimates of when humans reached the continent. The team maintained that the deposit had remained intact, citing artifact fragments found in the same layers that could be fitted back together.\n\nText 2\n\nMadjedbebe lies within an extensive sand sheet, and in tropical environments with pronounced wet and dry seasons, such sand is continually reworked by rain-splash erosion, creep, and, above all, burrowing termites, archaeologist James O’Connell and colleagues observe. These processes can carry artifacts downward into older sand, which then yields dates older than the artifacts themselves. Much of this disturbance, moreover, leaves little visible trace: abandoned termite galleries simply collapse and disappear.",
+      "stem": "Which choice best describes how Text 1 and Text 2 relate to each other?",
+      "options": [
+        "Text 1 describes a disagreement among researchers about the age of an archaeological site, whereas Text 2 proposes a new dating method that could resolve that disagreement.",
+        "Text 1 reports a dating result and the evidence offered for its reliability, whereas Text 2 describes processes that could have distorted that result without leaving obvious signs.",
+        "Text 1 argues that people reached Australia earlier than had been believed, whereas Text 2 presents further evidence from the same rock shelter that supports that argument.",
+        "Text 1 explains how optical dating of sand is carried out at a site, whereas Text 2 argues that the technique cannot be relied on in any sandy deposit."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports Clarkson’s 65,000-year date and the team’s evidence that the deposit “had remained intact.” Text 2 explains that rain splash, creep, and termites “can carry artifacts downward into older sand,” producing dates older than the artifacts, and that such disturbance “leaves little visible trace.” Text 2 therefore describes processes that could have distorted Text 1’s result without obvious signs, which also weakens the evidence of an intact deposit.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 misassigned function",
+          "why_wrong": "Text 1 reports one team’s finding rather than a disagreement, and Text 2 proposes no new dating method; it describes processes that could make existing dates misleading."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 does not support the early date; it explains how artifacts could have moved into older sand and so appear older than they are."
+        },
+        "D": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2’s concern is that artifacts can move into older sediment, not that optical dating fails in every sandy deposit, and Text 1 does not explain how the technique works."
+        }
+      },
+      "models": [
+        "3.11"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Clarkson et al. 2017, Nature 547: 306-310: new excavations at Madjedbebe rock shelter, northern Australia; artefacts in three dense bands; stratigraphic integrity shown by artefact refits and optical dating; occupation began around 65,000 years ago",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28726833/"
+        },
+        {
+          "what": "O'Connell et al. 2018, PNAS 115: 8482-8490: Madjedbebe in a regionally extensive sand sheet; tropical wet-dry substrates disturbed by rain-splash erosion, eluviation, creep and especially termite bioturbation; abandoned termite galleries collapse and disappear; processes move artifacts downward into deposits yielding OSL ages older than the artifacts; age >50 ka unlikely to be valid",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6112744/"
+        }
+      ],
+      "notes": "Area: natural science (archaeology, geochronology). Relate as in 3.11 (finding and its support, then detail that undercuts it). Text 2 never names Text 1 or Clarkson; the link is the site. 'Earlier than many estimates' is hedged against O'Connell's 50-55 ka for the spread of modern humans.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w6b2_09",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nThe earliest motion pictures were brief: most lasted only a few minutes, and audiences typically encountered them in programs combining numerous short films. Feature-length narrative films, running an hour or more, are conventionally said to have emerged in the 1910s, when studios in the United States and Europe began undertaking more ambitious productions. <u>Before then, it is frequently assumed, the technical and financial demands of sustained storytelling on film made such projects impractical.</u>\n\nText 2\n\nFilmed in and around Melbourne, Australia, under the direction of Charles Tait, The Story of the Kelly Gang premiered in December 1906. The silent film dramatized the exploits of the outlaw Ned Kelly and his associates, and it originally ran for more than an hour, requiring a reel approximately 1,200 meters long. Although only about 17 minutes survive, UNESCO inscribed it on its Memory of the World Register in 2007 as the world’s first full-length narrative feature film.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "Feature-length films were first made in Australia because Australian filmmakers had more money than filmmakers elsewhere.",
+        "Many audiences in the early 1900s preferred programs of short films to films that lasted an hour or more.",
+        "The Story of the Kelly Gang was most likely cut down to a few minutes before it was shown outside Australia.",
+        "At least one feature-length story film was completed several years before the 1910s."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim assumes that before the 1910s the demands of feature-length story films “made such projects impractical.” Text 2 describes The Story of the Kelly Gang, which “premiered in December 1906” and “ran for more than an hour.” The author of Text 2 would therefore respond that at least one such film was made years before the 1910s.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text compares the money available to filmmakers in different countries; Text 2 says only where and when the film was made."
+        },
+        "B": {
+          "recipe": "D1 add-on recycling a detail",
+          "why_wrong": "Text 1 mentions programs of short films, but neither text says what audiences preferred, and the point at issue is whether longer films could be made."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says about 17 minutes survive today, not that the film was cut before being shown elsewhere."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10"
+      ],
+      "word_count": 151,
+      "sources": [
+        {
+          "what": "The Story of the Kelly Gang (1906), directed by Charles Tait, shot in and around Melbourne, released 26 December 1906, originally ran more than an hour (reel about 1,200 m), about 17 minutes survive, inscribed on UNESCO Memory of the World Register in 2007 as the world's first full-length narrative feature film",
+          "url": "https://en.wikipedia.org/wiki/The_Story_of_the_Kelly_Gang"
+        }
+      ],
+      "notes": "Area: arts (film history). Counterexample to a 'not before' claim, as in 2.4 (statement options). Text 1 is an unattributed common view, worded as an assumption.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w6b2_10",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nEach summer, large parts of Chesapeake Bay become hypoxic, or depleted of oxygen, after the bay’s spring bloom of phytoplankton—microscopic algae—dies and decomposes. Because oysters feed by filtering phytoplankton from the water, advocates of restoring the bay’s once-vast oyster reefs have argued that a recovered oyster population could suppress such blooms and thereby help control the bay’s hypoxia.\n\nText 2\n\nLawrence Pomeroy and colleagues have challenged that reasoning. Earlier estimates of oyster filtration, they note, extrapolated rates measured in summer to spring conditions about 20°C cooler, when oysters filter far more slowly. Moreover, many oysters are situated far from the water in which the spring bloom develops, and the bay is too expansive, and its tides too weak, to circulate all of that water to them. Even at their pre-colonial densities, the team concluded, oysters were unlikely to have controlled the blooms.",
+      "stem": "Based on the texts, how would Pomeroy and colleagues (Text 2) most likely respond to the advocates’ argument in Text 1?",
+      "options": [
+        "By suggesting that oysters’ capacity to remove phytoplankton from the bay is much smaller than the advocates assume",
+        "By disputing the idea that hypoxia in the bay results from the decay of phytoplankton after the spring bloom",
+        "By noting that oysters filter more water in spring than in summer, when phytoplankton blooms are less likely to develop",
+        "By recommending that oyster reefs be restored only in the parts of the bay where tides are strongest"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The advocates in Text 1 argue that restored oysters could keep phytoplankton blooms in check. Pomeroy’s team says earlier estimates assumed summer filtration rates in cooler spring water, “when oysters filter far more slowly,” and that many oysters live “far from the water in which the spring bloom develops.” They would therefore say that oysters can remove much less phytoplankton than the advocates assume.",
+      "distractors": {
+        "B": {
+          "recipe": "D8 wrong target",
+          "why_wrong": "Text 2 does not question the link between the bloom and hypoxia; it questions whether oysters could control the bloom."
+        },
+        "C": {
+          "recipe": "D2 reverse",
+          "why_wrong": "Text 2 says oysters filter “far more slowly” in the cooler spring water, not more."
+        },
+        "D": {
+          "recipe": "D1 add-on recycling a detail",
+          "why_wrong": "Text 2 mentions weak tides only to explain why oysters cannot reach the bloom water; it makes no recommendation about where to restore reefs."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Pomeroy, D'Elia, Schaffner 2006, Marine Ecology Progress Series 325: 301-309: oyster restoration often advocated to control phytoplankton blooms; even at pre-colonial densities oysters unlikely to have controlled blooms; earlier studies extrapolated summer filtration rates to spring conditions 20 C cooler; oysters and spring bloom separated horizontally by bay size and small tidal amplitude; spring bloom and resulting summer hypoxia",
+          "url": "https://www.int-res.com/abstracts/meps/v325/p301-309/"
+        }
+      ],
+      "notes": "Area: natural science (estuarine ecology). Limit degree: oysters do filter phytoplankton, but far less than advocates assume. Advocates unnamed, as the abstract presents them. Decomposition as the cause of hypoxia is the standard mechanism; Text 2 does not dispute it.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w6b2_11",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nSupporters of growth mindset interventions—lessons teaching students that intellectual abilities can be developed rather than being fixed—have argued that such lessons can transform academic performance. If students come to regard struggle as an opportunity for improvement, the reasoning goes, they will persist through challenging coursework, and their grades will rise across the board.\n\nText 2\n\nDavid Yeager and colleagues tested a growth mindset lesson lasting less than an hour, delivered online, with a nationally representative sample of more than 12,000 US ninth graders. Among lower-achieving students, the lesson raised grades in core classes by an average of 0.10 grade points relative to a control group; among higher-achieving students, it produced no significant change. The lesson’s effects on grades also depended on context, appearing mainly in schools where peer norms aligned with its message.",
+      "stem": "Based on the texts, how would Yeager and colleagues (Text 2) most likely respond to the argument of the supporters in Text 1?",
+      "options": [
+        "By arguing that growth mindset lessons improve grades only when they last longer than an hour",
+        "By pointing out that higher-achieving students benefit more from such lessons than lower-achieving students do",
+        "By suggesting that the lessons’ benefits for grades are likely modest and confined to certain students and settings",
+        "By claiming that peer norms have a greater effect on students’ grades than any classroom lesson can"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The supporters in Text 1 claim that growth mindset lessons “transform academic performance,” with grades rising “across the board.” Yeager’s team found an average gain of only “0.10 grade points” among lower-achieving students, “no significant change” among higher-achieving students, and effects mainly in schools with supportive peer norms. They would therefore say the benefits are likely modest and limited to certain students and settings.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 reports that a lesson lasting less than an hour did raise some students’ grades, so it gives no reason to think only longer lessons work."
+        },
+        "B": {
+          "recipe": "D2 reverse",
+          "why_wrong": "Text 2 found gains among lower-achieving students and no significant change among higher-achieving ones."
+        },
+        "D": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 says the lesson worked mainly where peer norms matched its message, but it never compares the effect of peer norms with that of every possible lesson."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9"
+      ],
+      "word_count": 131,
+      "sources": [
+        {
+          "what": "Yeager et al. 2019, Nature 573: 364-369 (National Study of Learning Mindsets): online growth mindset intervention under an hour; nationally representative US sample, n about 12,490 ninth graders; lower achievers' core GPA up 0.10 grade points; higher achievers no significant effect; effects where peer norms aligned with the message",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6786290/"
+        }
+      ],
+      "notes": "Area: social science (education, psychology). Limit degree as in 2.8: the effect exists but is small and conditional. Supporters are unnamed. Figures from the full text (results section).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w6b2_12",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nWhy would people perform costly acts that seem to bring them no direct return? According to costly signaling theory, such acts can function as advertisements. Because only individuals possessing certain qualities, such as skill or strength, can afford to perform them, the acts reliably communicate those qualities to observers, who may in turn reward the performer with prestige, alliances, or mates.\n\nText 2\n\nAmong the Meriam people of the Torres Strait, between Australia and New Guinea, some men hunt sea turtles, large game whose meat is extensively distributed. Studying these hunters, anthropologist Eric Alden Smith and colleagues found that successful hunters gained social recognition, began reproducing earlier, and had more partners than other men did. The researchers also found little support for the alternative hypothesis that hunters were repaid with meat or favors by grateful recipients.",
+      "stem": "Based on the texts, what would the author of Text 1 most likely say about the findings described in Text 2?",
+      "options": [
+        "They show that hunting large animals is valued mainly because meat is scarce in the Torres Strait.",
+        "They are consistent with the idea that a demanding activity can bring rewards by displaying the performer’s abilities.",
+        "They suggest that the hunters expected the people who received meat to repay them later with favors.",
+        "They indicate that costly signaling occurs only in societies where food is shared rather than kept within families."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 explains that a costly act can “reliably communicate” qualities such as skill, so that observers may “reward the performer with prestige, alliances, or mates.” Text 2 reports that successful Meriam turtle hunters “gained social recognition” and “had more partners than other men did,” while finding little support for repayment by recipients. The author of Text 1 would see these findings as consistent with costly signaling theory.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says that meat is scarce in the Torres Strait or that scarcity explains why hunting is valued."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 found “little support” for the idea that hunters were repaid by recipients."
+        },
+        "D": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 1 presents costly signaling as a general explanation and never limits it to societies that share food."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6"
+      ],
+      "word_count": 134,
+      "sources": [
+        {
+          "what": "Smith, Bliege Bird, Bird 2003, Behavioral Ecology 14(1): 116-126, 'The benefits of costly signaling: Meriam turtle hunters': hunting of extensively shared large game as costly signaling; Meriam turtle hunters of Torres Strait gain social recognition, earlier onset of reproduction, more mates; reciprocity from grateful recipients not consistent with the evidence",
+          "url": "https://doi.org/10.1093/beheco/14.1.116"
+        },
+        {
+          "what": "Smith 2003 abstract (publisher page blocks scripted access; abstract text in the OpenAlex record of the DOI)",
+          "url": "https://api.openalex.org/works/doi:10.1093/beheco/14.1.116"
+        }
+      ],
+      "notes": "Area: social science (anthropology). Text 1 speaks about Text 2's case (as in 2.2, 2.6), It/They-statement shell. Only the lead author is named because the metadata fetched lists him alone; 'colleagues' covers the rest. 'Between Australia and New Guinea' is the Torres Strait's location.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w6b2_13",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nOn December 23, 1823, a newspaper in Troy, New York, printed “Account of a Visit from St. Nicholas,” a poem now better known by its first line, “’Twas the night before Christmas.” The poem appeared anonymously. Years afterward, Clement Clarke Moore, a distinguished New York scholar, acknowledged authorship, including the poem in his 1844 collection of verse and explaining that he had composed it not for publication but to amuse his children.\n\nText 2\n\nLiterary scholar Donald Foster has argued that Moore could not have written the poem. Drawing on textual analysis and external evidence, Foster concluded that the likelier author was Henry Livingston Jr., a New Yorker of Dutch and Scottish ancestry who was distantly related to Moore’s wife, an attribution the Livingston family had long maintained. If Foster is correct, the poem’s unsigned publication enabled credit to pass to the wrong person.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "The person who wrote the poem was not identified when the poem was first published.",
+        "The poem was written to entertain the author’s own children rather than to be published.",
+        "The poem’s Dutch-influenced language points to an author with family roots in the Netherlands.",
+        "The poem became widely known only after it was included in Moore’s 1844 collection of verse."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that when the poem was printed in 1823, it “appeared anonymously,” and Text 2 refers to “the poem’s unsigned publication.” Though the texts disagree about whether Moore or Livingston wrote it, both accept that the poem was first published without identifying its author.",
+      "distractors": {
+        "B": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This is Moore’s explanation in Text 1; the author of Text 2, who doubts Moore wrote the poem, gives no account of why it was written."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 mentions Livingston’s Dutch descent, but neither text discusses Dutch influence on the poem’s language."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says when the poem became widely known; Text 1 mentions the 1844 collection only as the place where Moore acknowledged it."
+        }
+      },
+      "models": [
+        "2.1",
+        "1.5",
+        "1.6"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "A Visit from St. Nicholas: first published anonymously in the Troy Sentinel on December 23, 1823; Moore acknowledged it in his 1844 Poems, written 'not for publication, but to amuse my children'; Donald Foster used textual content analysis and external evidence to argue Moore could not have been the author and that Henry Livingston Jr., of Dutch and Scottish roots and distantly related to Moore's wife, is the chief candidate, a view long held by the Livingston family",
+          "url": "https://en.wikipedia.org/wiki/A_Visit_from_St._Nicholas"
+        }
+      ],
+      "notes": "Area: literature / history (authorship dispute). Same fact, disputed author, as in 1.6. The famous poem is named, but the authorship dispute is what the item uses. The closing conditional in Text 2 is the author's own.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w6b2_14",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nFor centuries, the Dorset people hunted seals and other marine mammals across the eastern North American Arctic, frequently at the holes the animals maintained in the sea ice in order to breathe. Their culture vanished sometime between about 1000 and 1500 CE. Some researchers have attributed its disappearance to climate: as the Arctic warmed and sea ice became increasingly unpredictable, a way of life intimately tied to the ice may have become impossible to sustain.\n\nText 2\n\nGenetic analysis by Maanasa Raghavan and colleagues indicates that the Arctic’s Paleo-Eskimo peoples, of whom the Dorset were the last, constituted a single population that persisted in near isolation for more than 4,000 years. That population vanished around 700 years ago, not long after the arrival of a new population: the ancestors of present-day Inuit. A people that had weathered numerous climatic fluctuations, it seems, disappeared only once these newcomers appeared.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "The ancestors of present-day Inuit moved into the Arctic because a warmer climate opened new hunting grounds there.",
+        "The Dorset people and the ancestors of present-day Inuit probably never came into contact with each other.",
+        "Changing sea ice did more than the arrival of newcomers to bring about the end of the Dorset culture.",
+        "The Dorset people had lived in the Arctic for a long time before their culture came to an end."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says the Dorset hunted across the Arctic “For centuries” before their culture vanished, and Text 2 says the population to which they belonged “persisted in near isolation for more than 4,000 years” before it vanished. Though the authors disagree about why the culture ended, both hold that the Dorset lived in the Arctic for a long period first.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text explains why the ancestors of the Inuit arrived; Text 1 does not mention them at all."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says the Dorset vanished not long after the newcomers arrived, which allows contact, and Text 1 does not discuss the newcomers."
+        },
+        "C": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This is the climate explanation suggested in Text 1; the author of Text 2 points to the newcomers’ arrival instead."
+        }
+      },
+      "models": [
+        "2.1",
+        "1.5",
+        "1.12"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Raghavan et al. 2014, Science 345: 1255832: Paleo-Eskimos (about 3000 BCE to 1300 CE) a single metapopulation surviving in near isolation for more than 4,000 years, vanishing around 700 years ago; continuity interrupted by the arrival of a new population, the ancestors of present-day Inuit",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25170159/"
+        },
+        {
+          "what": "Dorset culture: last Paleo-Eskimo culture, about 500 BCE to between 1000 and 1500 CE; hunted sea mammals that breathe through holes in the ice; Medieval Warm Period made sea ice less predictable; some scientists suggest they could not adapt to climate change",
+          "url": "https://en.wikipedia.org/wiki/Dorset_culture"
+        }
+      ],
+      "notes": "Area: history / anthropology (Arctic prehistory). Rival causes, shared premise. Text 2's last sentence is the author's inference, not Raghavan's. 'Paleo-Eskimo' is the term the source uses (today often Paleo-Inuit).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w6b2_15",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nThe giant panda’s bold black-and-white coat would seem to make it conspicuous. Yet a 2021 study by Ossi Nokelainen and colleagues, applying computational image analysis to photographs of wild pandas, found that the coat provides camouflage: the black fur blends into dark shadows and tree trunks, the white fur matches foliage and snow, and intermediate tones resemble rocks and ground. <u>The panda’s coloration, the researchers concluded, is an adaptation for matching its surroundings.</u>\n\nText 2\n\nIn a 2017 comparative analysis of fur color across carnivores, Tim Caro and colleagues found that the panda’s white face, back, and belly are suited to concealment against snow, while its black shoulders and legs are suited to concealment in shade. The dark markings on the panda’s head, however, do not appear to serve concealment. Instead, the team argued, the dark ears may signal ferocity, and the dark patches surrounding the eyes may facilitate individual recognition.",
+      "stem": "Based on the texts, how would Caro and colleagues (Text 2) most likely respond to the conclusion presented in the underlined portion of Text 1?",
+      "options": [
+        "By noting that the panda’s black fur does not in fact blend into the shaded parts of the forests where it lives",
+        "By agreeing that concealment explains much of the panda’s coloring but not the dark markings on its head",
+        "By suggesting that pandas rely on their black-and-white coloring mainly to attract potential mates",
+        "By arguing that the panda’s dark eye patches help it see clearly against bright, snowy backgrounds"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s underlined conclusion treats the panda’s coloration as an adaptation for matching its surroundings. Caro’s team agrees that the white and black areas of the body are suited to concealment against snow and in shade, but says the dark head markings “do not appear to serve concealment” and may instead signal ferocity or aid recognition. They would therefore say concealment explains much, but not all, of the panda’s coloring.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 says the black shoulders and legs are suited to concealment in shade, so it agrees that the black fur blends into shade."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text mentions attracting mates; Text 2’s communication functions are signaling ferocity and individual recognition."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 links the eye patches to recognition, not to vision or glare."
+        }
+      },
+      "models": [
+        "2.7",
+        "1.15"
+      ],
+      "word_count": 149,
+      "sources": [
+        {
+          "what": "Nokelainen et al. 2021, Scientific Reports 11: 21287, 'The giant panda is cryptic': photographs of wild pandas and image analysis; black fur blends into dark shades and tree trunks, white fur matches foliage and snow, intermediate tones match rocks and ground; coloration is an adaptation for background matching",
+          "url": "https://doi.org/10.1038/s41598-021-00742-4"
+        },
+        {
+          "what": "Caro et al. 2017, Behavioral Ecology 28(3): 657-667, 'Why is the giant panda black and white?': comparative analysis across carnivores; white face, nape, dorsum, flank, belly and rump for crypsis against snow, black shoulders and legs for crypsis in shade; dark head markings not used in crypsis but in communication (ears and ferocity, eye marks and individual recognition)",
+          "url": "https://doi.org/10.1093/beheco/arx008"
+        },
+        {
+          "what": "Caro et al. 2017 abstract (publisher page blocks scripted access; abstract text in the OpenAlex record of the DOI)",
+          "url": "https://api.openalex.org/works/doi:10.1093/beheco/arx008"
+        }
+      ],
+      "notes": "Area: natural science (animal coloration). Second factor: camouflage explains part, communication the rest. Text 2 is earlier than Text 1; it is about a different claim, not a reply. 'Noting' placed in a distractor to offset the verb tell. Caro abstract read via the OpenAlex record of the DOI.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w6b2_16",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nFortune cookies are a familiar treat at Chinese restaurants in the United States, but their origins may lie in Japan. Bakers near Kyoto were producing a similar cookie, the tsujiura senbei, in the 1800s. Makoto Hagiwara, who managed the Japanese Tea Garden in San Francisco’s Golden Gate Park, is reported to have been the first person in the country to serve the modern version of the cookie, in the early 1900s.\n\nText 2\n\nFortune cookies are closely associated with Chinese American restaurants, and some trace the cookie’s invention to a Chinese American businessman. David Jung, who founded the Hong Kong Noodle Company in Los Angeles, claimed that he had invented the fortune cookie in 1918. In 1983, a mock court in San Francisco considered the competing claims, but Jung’s supporters in Los Angeles were unpersuaded by its ruling against him.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Fortune cookies were sold mainly at tea gardens before they were sold at restaurants.",
+        "The modern fortune cookie was first made by bakers in Kyoto during the 1800s.",
+        "The modern fortune cookie was first served in California in the early twentieth century.",
+        "Fortune cookies became popular in China after they spread across the United States."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says Hagiwara first served the modern cookie at a tea garden in San Francisco “in the early 1900s,” and Text 2 says Jung claimed to have invented it in Los Angeles “in 1918.” Although the texts credit different people, both place the first modern fortune cookies in California early in the twentieth century.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Only Text 1 mentions a tea garden, and neither text says where fortune cookies were mainly sold at first."
+        },
+        "B": {
+          "recipe": "D4 one text only, overstated",
+          "why_wrong": "Text 1 says Kyoto bakers made a similar cookie, not the modern one, and Text 2 credits a businessman in Los Angeles."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses whether fortune cookies became popular in China."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.6",
+        "1.12"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Fortune cookie: tsujiura senbei made in Kyoto in the 19th century; Makoto Hagiwara of the Japanese Tea Garden, Golden Gate Park, reported first in the US to serve the modern cookie in the early 1900s; David Jung, founder of the Hong Kong Noodle Company in Los Angeles, claimed he invented it in 1918; San Francisco's Court of Historical Review ruled for San Francisco in 1983 and Los Angeles condemned the decision",
+          "url": "https://en.wikipedia.org/wiki/Fortune_cookie"
+        }
+      ],
+      "notes": "Area: history (food history). Rival origin claims, shared place and period, as in 1.5. 'Mock court' glosses the Court of Historical Review; 'Jung's supporters in Los Angeles were not persuaded' softens 'the city of Los Angeles condemned the decision'.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.easy.w6b2_17",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nMany teachers sort students into visual learners, who are thought to learn best from pictures and written words, and auditory learners, who are thought to learn best by listening. <u>Teaching each student in his or her preferred style, the reasoning goes, will help students understand and remember more of what they are taught.</u>\n\nText 2\n\nResearchers Beth Rogowsky, Barbara Calhoun, and Paula Tallal tested this idea with fifth graders. After identifying each student’s preferred learning style, the team measured how well the students understood material that they either read or listened to. The researchers found no significant relationship between students’ preferred styles and their comprehension. In fact, students who preferred visual learning scored higher than those who preferred auditory learning on both listening and reading tasks.",
+      "stem": "Based on the texts, how would Rogowsky, Calhoun, and Tallal (Text 2) most likely respond to the reasoning in the underlined sentence in Text 1?",
+      "options": [
+        "Matching lessons to students’ preferred learning styles may not help them understand more of what they learn.",
+        "Fifth graders are too young to know which way of learning they prefer.",
+        "Students who prefer visual learning should be taught mostly by listening so that they build new skills.",
+        "Students understand the most when lessons combine pictures, written words, and spoken explanations."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined sentence claims that teaching in a student’s preferred style improves understanding. Rogowsky, Calhoun, and Tallal found “no significant relationship between students’ preferred styles and their comprehension,” and students who preferred visual learning did better even at listening. They would therefore say that matching lessons to learning styles may not improve understanding.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 identified the fifth graders’ preferred styles without questioning whether they could know them."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 makes no recommendation about how visual learners should be taught."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text tests or discusses lessons that combine several forms of presentation."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.3"
+      ],
+      "word_count": 124,
+      "sources": [
+        {
+          "what": "Rogowsky, Calhoun, Tallal 2020, Frontiers in Psychology 11: 164, 'Providing Instruction Based on Students' Learning Style Preferences Does Not Improve Learning': fifth graders; no significant relationship between auditory or visual learning style preference and comprehension; visual-style students scored higher than auditory-style students on listening and reading comprehension",
+          "url": "https://doi.org/10.3389/fpsyg.2020.00164"
+        }
+      ],
+      "notes": "Area: social science (education). Easy refute with new data, statement options as in 1.1, three D1 add-ons as in easy official items. Real team, real study (the 2020 school-age follow-up to their 2015 adult study).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "cross_text_connections.S3_difference.easy.w6b2_18",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nIn 2015, militants destroyed much of the Monumental Arch at Palmyra, an ancient city in Syria. Within a year, the Institute for Digital Archaeology in Oxford, England, had used a three-dimensional computer model to guide machines in Italy as they carved a replica of the arch’s central section from Egyptian marble. Exhibited in London’s Trafalgar Square and later in cities including New York, the replica demonstrated how technology can restore a monument that seemed permanently lost.\n\nText 2\n\nThe Palmyra replica was an impressive accomplishment, but it remains a copy, carved by machines from stone quarried far from Syria. Many of the original arch’s stones survive, and Syrian antiquities officials have proposed reconstructing the arch from its remains, a process called anastylosis. Such a reconstruction would return the monument to its own site, assembled largely from its own stones. A copy can commemorate a lost monument, but it cannot replace the original.",
+      "stem": "Which choice best describes a difference in how the author of Text 1 and the author of Text 2 view the replica of the Monumental Arch?",
+      "options": [
+        "The author of Text 1 believes the replica should be sent to Syria, whereas the author of Text 2 believes it should remain on display abroad.",
+        "The author of Text 1 sees the replica as a way of recovering a lost monument, whereas the author of Text 2 sees it as no substitute for the original.",
+        "The author of Text 1 is concerned about the cost of the replica, whereas the author of Text 2 is concerned about the time needed to carve it.",
+        "The author of Text 1 doubts that the original arch can be rebuilt, whereas the author of Text 2 doubts that the original arch should be rebuilt."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The author of Text 1 says the replica “demonstrated how technology can restore a monument that seemed permanently lost.” The author of Text 2 calls the replica “a copy” and concludes that it “cannot replace the original.” So the first author sees the replica as a way of recovering the monument, while the second sees it as no substitute for the original.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither author says where the replica should be displayed or sent."
+        },
+        "C": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "Neither text discusses the cost of the replica or the time needed to carve it."
+        },
+        "D": {
+          "recipe": "D7 half right / wrong side",
+          "why_wrong": "Text 1 says nothing about rebuilding the original, and the author of Text 2 favors rebuilding it from its own stones rather than doubting that it should be rebuilt."
+        }
+      },
+      "models": [
+        "1.14",
+        "1.9"
+      ],
+      "word_count": 150,
+      "sources": [
+        {
+          "what": "Monumental Arch of Palmyra: blown up by ISIL in October 2015; DGAM plans to rebuild by anastylosis, many stones survive; 20-foot replica of the central part carved from Egyptian marble in Italy by machinery from a 3D model by the Institute for Digital Archaeology, Oxford; installed in Trafalgar Square on 19 April 2016, then New York, Florence, Geneva, Washington and Dubai",
+          "url": "https://en.wikipedia.org/wiki/Monumental_Arch_of_Palmyra"
+        }
+      ],
+      "notes": "Area: arts (heritage, archaeology). Attitude difference as in 1.14. Both evaluations are the authors' own; facts are from the page. 'Within a year' matches October 2015 to April 2016.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ]
+}

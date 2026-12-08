@@ -1,0 +1,1189 @@
+{
+  "skill": "Transitions",
+  "slug": "transitions",
+  "part": "w15b3",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "K1_grant_turn",
+        "name": "Concession: grant, then the main claim resumes (but / Still)"
+      },
+      {
+        "code": "K2_qualification",
+        "name": "Concession: supported claim, then a fact that qualifies it"
+      },
+      {
+        "code": "U1_culmination_alt",
+        "name": "Culmination, alternative and place (ultimately, alternatively, there)"
+      },
+      {
+        "code": "M1_emphasis",
+        "name": "Emphasis: stronger same-direction fact (content-contrast trap at hard)"
+      },
+      {
+        "code": "C1_two_subject",
+        "name": "Contrast: two subjects, opposite values"
+      },
+      {
+        "code": "A1_addition",
+        "name": "Addition/similarity: a further item of the same kind"
+      },
+      {
+        "code": "S1_spec_restate",
+        "name": "Specification/restatement: exact content or plain rewording"
+      },
+      {
+        "code": "C2_belief_finding",
+        "name": "Contrast: established view or appearance, then a finding that breaks it"
+      },
+      {
+        "code": "E1_consequence",
+        "name": "Cause/effect: condition, principle or evidence, then its consequence"
+      },
+      {
+        "code": "T1_sequence_time",
+        "name": "Sequence/time: next step, earlier or later event, end of a long effort"
+      },
+      {
+        "code": "P1_purpose_aptness",
+        "name": "Purpose and aptness: goal then deliberate act, or a fitting echo"
+      },
+      {
+        "code": "X1_example",
+        "name": "Example: general claim, then one named instance"
+      },
+      {
+        "code": "C3_limiting_fact",
+        "name": "Contrast: positive claim, then a limiting fact about the same subject"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "transitions.K1_grant_turn.hard.w15b3_01",
+      "template": "K1_grant_turn",
+      "subtype": "Concession: grant, then the main claim resumes (Still)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Yakutsk, in Siberia, endures the coldest winters of any city its size: January temperatures average −36.9 °C, and the record minimum is −64.4 °C. ______ winter is not the entire climate, since summers are warm and sunny, with afternoon temperatures occasionally exceeding 30 °C. Still, from November 10 to March 14 no reading above freezing has ever been recorded there.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For example,",
+        "Of course,",
+        "As a result,",
+        "Moreover,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence claims that Yakutsk “endures the coldest winters of any city its size.” The sentence with the blank admits a point on the other side: “winter is not the entire climate,” because summers there are warm. The final sentence opens with “Still” and goes back to the cold. “Of course” fits, since it marks the warm summers as something the writer grants before restating the claim.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The warm summers are not an instance of the city’s cold winters; they are a point conceded against the first sentence before the writer resumes it with “Still.”"
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "Yakutsk’s cold winters do not make its summers warm; the text presents the summers as a separate fact set against the winters, not as their result."
+        },
+        "D": {
+          "recipe": "additive decoy",
+          "why_wrong": "The sentence does not add a further fact in the same direction as the cold; it concedes the opposite side of the climate, which the next sentence then limits with “Still.”"
+        }
+      },
+      "models": [
+        "3.19",
+        "3.17",
+        "3.11"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Yakutsk: coldest winter temperatures for any city its size or larger; January average −36.9 °C; record low −64.4 °C; summers sunny and warm, daily maxima exceeding +30 °C; far south of the tree line; never above freezing between November 10 and March 14",
+          "url": "https://en.wikipedia.org/wiki/Yakutsk"
+        }
+      ],
+      "notes": "K1_grant_turn has no band-7 official item (spec/rw/band7/transitions.md), so the planned band 7 is written as a strong band 6 and band_target is 6. Built on the 3.19 shape: a claim, a conceded counterpoint opening with the blank, then the claim resumed with “Still.” No adversative decoy beside the concession key (contrast and concession exclude each other) and no “in fact.” Option set vs same-template officials: 3.19 (Furthermore / Similarly / Of course / Thus) shares 1; 3.17 (However / Of course / Specifically / Moreover) shares 1; 3.11 (Likewise / Nonetheless / In turn / That is) shares 0. Facts from the fetched page; the permafrost and piles premise (used in a live w6 item) is deliberately left out. Duplicate scan (s2.py over satbank/rw, cb_api, all pending waves, pilot, claims, round1/round2 recursively): yakutsk 0 hits. Subject: geography/climate.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "rewrote the explanation (it shared a 25-word run with w15b1_01)",
+          "C why_wrong cited a tree line the passage never mentions; rewritten from the passage"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "K1_grant_turn has no band-7 official item, so band_target 6 is right; built on the 3.19 grant-then-Still shape with no adversative decoy, every wrong option fails only once the reader sees the Still sentence, a strong band 6."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.K2_qualification.hard.w15b3_02",
+      "template": "K2_qualification",
+      "subtype": "Concession: supported claim, then a fact that qualifies it",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Lake Enriquillo, on Hispaniola, is the largest lake in the Caribbean. It covers roughly 380 square kilometers, and its surface, 46 meters below sea level, is the lowest elevation of any island country. ______ the lake’s dimensions are anything but fixed: lacking an outlet, it rises and falls with the balance between storm-driven precipitation and intense evaporation, and between 2004 and 2009 its surface area doubled.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For this reason,",
+        "Specifically,",
+        "Granted,",
+        "Likewise,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence makes a claim about the lake’s size: it “is the largest lake in the Caribbean” and “covers roughly 380 square kilometers.” The sentence with the blank then admits a limit on that figure: “the lake’s dimensions are anything but fixed,” and its surface area “doubled” within five years. “Granted” fits, since it introduces a fact the writer concedes that qualifies the preceding claim without overturning it.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "The lake’s being the largest in the Caribbean does not cause its size to vary; the variation is explained by the lack of an outlet and the climate, not by the first sentence."
+        },
+        "B": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "Rather than giving finer detail about the 380-square-kilometer figure, the blank sentence says that figure keeps changing, which cuts against it."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The instability of the lake’s size is not a parallel case to its being the largest and lowest; it is a qualification of the size claim."
+        }
+      },
+      "models": [
+        "3.8",
+        "3.12",
+        "3.14"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Lake Enriquillo: largest lake in the Caribbean; area 380 km2; lowest point for an island country at 46 m below sea level; no outlet (endorheic); level varies with storm-driven precipitation and high evaporation; between 2004 and 2009 the lake doubled its surface area; southwestern Dominican Republic",
+          "url": "https://en.wikipedia.org/wiki/Lake_Enriquillo"
+        }
+      ],
+      "notes": "Band 6 as planned (K2): a supported claim with a figure, then a conceded fact that qualifies it, keyed “Granted” on the 3.8 shape. “In fact” is not offered beside the concession key, and no contrast word is offered (contrast and concession exclude each other). Option set vs same-template officials: 3.8 (In fact / In other words / Granted / As a result) shares 1; 3.12 (For this reason / Moreover / Specifically / That said) shares 2; 3.14 (thus / for example / that said / similarly) shares 0. Facts from the fetched page. Duplicate scan: enriquillo 0 hits; the Caribbean appears in live items on other subjects. Subject: natural science (hydrology).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "reworded B why_wrong (10-word run shared with live items)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "K2 on the band-6 176edca6 Granted shape: a figure-backed claim, then a conceded fact that cuts against the figure; decoys (cause, specification, parallel) each fail on one link, as in 176edca6, so band 6 as planned."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.U1_culmination_alt.hard.w15b3_03",
+      "template": "U1_culmination_alt",
+      "subtype": "Culmination: a long struggle, then its resolution (ultimately)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Séraphine Louis, a housekeeper in Senlis, France, painted by candlelight and largely in secret until 1912, when the collector Wilhelm Uhde discovered that his own housecleaner had painted a still life he admired. War forced Uhde from France in 1914, and the two lost contact until 1927. ______ an exhibition Uhde later organized, Painters of the Sacred Heart, brought Louis recognition and, briefly, prosperity.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Therefore,",
+        "For instance,",
+        "Furthermore,",
+        "Ultimately,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text describes a long, interrupted road to recognition: Louis “painted by candlelight and largely in secret until 1912,” war “forced Uhde from France in 1914,” and “the two lost contact until 1927.” After years of secrecy, war, and separation, the sentence with the blank reports where the story ends up: an exhibition Uhde organized “brought Louis recognition.” “Ultimately” fits, since it introduces the outcome that this long, broken sequence of events finally reached.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "Losing contact with Uhde for thirteen years is not what produced Louis’s recognition; the exhibition came after the separation ended, as the end point of the story rather than its effect."
+        },
+        "B": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The exhibition is not an instance of the interruptions described before it; it is what finally followed them."
+        },
+        "C": {
+          "recipe": "additive decoy",
+          "why_wrong": "The exhibition is not a further item in the same direction as the lost contact and the interrupted support; it reverses that situation."
+        }
+      },
+      "models": [
+        "3.4",
+        "3.2",
+        "332e75bf"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Séraphine Louis: housekeeper in Senlis; painted by candlelight, largely in secret, until her work was discovered in 1912 by Wilhelm Uhde, who saw a still life of apples at his neighbor’s house and learned his housecleaner was the artist; Uhde forced to leave France in August 1914; contact re-established in 1927; 1929 exhibition “Painters of the Sacred Heart” featuring her art launched a period of financial success; 1930 Depression ended her patron’s purchases",
+          "url": "https://en.wikipedia.org/wiki/S%C3%A9raphine_Louis"
+        }
+      ],
+      "notes": "Band 6 as planned (U1 culmination): a long struggle in the first two sentences, the resolution in the blank sentence, keyed “Ultimately”; “finally” and “eventually” are not offered. Option set vs officials: 3.4 (Consequently / Alternatively / Ultimately / Additionally) shares 1; 3.2 (additionally / ultimately / accordingly / consequently) shares 1; 332e75bf (To that end / Ultimately / Moreover / Hence) shares 1; 3.16 and 2.8 share 0. Facts from the fetched page; “briefly, prosperity” reflects the page’s financial success ended by the 1930 Depression. The exhibition’s year is left out because the fetched Séraphine Louis page gives 1929 while the fetched Wilhelm Uhde and André Bauchant pages give 1928 for the Galerie des Quatre Chemins show. Only one of Uhde’s naive painters is used in this batch. Duplicate scan: séraphine, seraphine (one hit is a Chopin character), uhde, senlis: no item on her. Subject: arts (painting).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "passage: “in secret” softened to “largely in secret” as the source page says",
+          "rewrote the end of the explanation and the A and B why_wrong (13- and 10-word runs shared with w15b2_03)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "U1 culmination on the 6e0c60da/332e75bf build (long broken struggle, resolution keyed Ultimately); the decoys Therefore, Furthermore, For instance are the band-6 recipes, and the dated sequence makes the culmination fairly clear, so band 6."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.M1_emphasis.hard.w15b3_04",
+      "template": "M1_emphasis",
+      "subtype": "Emphasis: outlier, then the majority with the opposite value (indeed)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The Casiquiare, in Venezuela, leaves the Orinoco and flows 320 kilometers southwest into the Rio Negro, an Amazon tributary, making it the largest river known to connect two major river systems. Such a permanent passage between basins marks the Casiquiare as a rarity; ______ a river that divides elsewhere typically reunites its branches, enclosing an island, or spreads them across a delta into a single sea.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "indeed,",
+        "that said,",
+        "for instance,",
+        "as a result,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The clause before the blank claims that the Casiquiare’s link between basins “marks the Casiquiare as a rarity.” The clause after the blank supports that claim by describing the usual case: elsewhere a divided river “reunites its branches” or “spreads them across a delta into a single sea,” so that its water stays in one basin. “Indeed” fits, since what follows backs up and strengthens the point that the Casiquiare is rare.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The behavior of other rivers does not qualify or cut against the claim that the Casiquiare is a rarity; it is the very reason the Casiquiare is rare."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "A general statement about how other rivers divide is not an instance of the Casiquiare’s rarity; it is the norm against which the rarity is measured."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "The Casiquiare’s rarity does not cause other rivers to rejoin their branches or form deltas; the second clause states the usual pattern, not a consequence."
+        }
+      },
+      "models": [
+        "3.10",
+        "3.6",
+        "a266d876"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Casiquiare: natural distributary of the upper Orinoco flowing southward into the Rio Negro (Amazon system) in Venezuela; unique natural canal between the Orinoco and Amazon river systems; the world’s largest river of the kind that links two major river systems (a bifurcation); length about 320 km; general course southwest",
+          "url": "https://en.wikipedia.org/wiki/Casiquiare_canal"
+        },
+        {
+          "what": "River bifurcation: a river separating into distributaries; if the streams merge again or empty into the same body of water the bifurcation forms a river island; networks of distributaries typically in deltas",
+          "url": "https://en.wikipedia.org/wiki/River_bifurcation"
+        }
+      ],
+      "notes": "Band 6 as planned, built on the band-7 M1 shape of 3.10 (outlier, then the majority with the opposite value, after a semicolon): the clause after the blank describes ordinary rivers, so a hurried reader hears a contrast, but the clause supports the rarity claim. One false-opposition decoy of the concession kind (“that said”); no plain contrast word is offered, since “by contrast” could be defended on the surface contrast. Option set vs officials: 3.10 (indeed / nevertheless / in addition / consequently) shares 1; 3.6 (In fact / To that end / Nevertheless / That said) shares 1; 1.6 (In fact / Regardless / Lastly / On the contrary) shares 0. Facts from the two fetched pages; “typically” summarizes the bifurcation page’s two ordinary outcomes (branches rejoin to form an island; delta distributaries reach the same sea). Duplicate scan: casiquiare, orinoco (no item on the channel), bifurcation: 0 hits. Subject: natural science (geography).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "reworded the explanation’s last sentence (13-word run shared with w11b3_04)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Follows the band-7 M1 build (outlier, then the ordinary case with the opposite value after a semicolon, keyed indeed; false-opposition decoy that said), so it reads near band 7, but the for instance decoy is weak and the rarity claim is stated outright; a strong band 6, as planned."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.C1_two_subject.medium.w15b3_05",
+      "template": "C1_two_subject",
+      "subtype": "Contrast: two subjects, opposite values",
+      "tier": "medium",
+      "passage": "Zimbabwe is celebrated for its stone sculptors, most of whom work predominantly in stone. Tapfuma Gutsa, ______ is unusual among them for the breadth of his materials: his sculptures incorporate metal, paper, and wood, and his prize-winning entry at a 1987 exhibition comprised a wooden bird wreathed in smoldering grass.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "for instance,",
+        "likewise,",
+        "by contrast,",
+        "as a result,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence describes most of Zimbabwe’s stone sculptors, who “work predominantly in stone.” The second sentence turns to one sculptor whose practice is the opposite: Gutsa “is unusual among them for the breadth of his materials.” “By contrast” fits, since it sets Gutsa’s use of many materials against the others’ reliance on stone.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Gutsa is not an example of sculptors who work predominantly in stone; his use of metal, paper, wood, and grass makes him the exception."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "Gutsa’s practice is not parallel to that of the sculptors in the first sentence; it differs from theirs in exactly the respect the text describes."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "Other sculptors’ working predominantly in stone did not cause Gutsa to use many materials; the text presents a difference, not a consequence."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.4",
+        "1.34"
+      ],
+      "word_count": 49,
+      "sources": [
+        {
+          "what": "Tapfuma Gutsa: Zimbabwean stone sculptor; studied in London 1982 to 1985; unusual among Zimbabwean stone sculptors for the breadth of materials, incorporating metal, paper, wood and other materials; winning sculpture at the 1987 Nedlaw exhibition comprised smouldering grass engulfing a wooden bird",
+          "url": "https://en.wikipedia.org/wiki/Tapfuma_Gutsa"
+        }
+      ],
+      "notes": "Two-subject contrast with the connective as an interrupter after the second subject (2.6 shape). Option set vs same-template officials: 2.6 (in other words / by contrast / for example / similarly) shares 1; 2.4 (that is / granted / similarly / by contrast) shares 1; 1.34 (in contrast / specifically / for example / similarly) shares 0; 3.18 (for example / by contrast / as such / likewise) shares 2; 2.18, 1.14, 1.17 share at most 1. Facts from the fetched page; “most of whom work in stone alone” paraphrases the page’s “unusual among Zimbabwean stone sculptors for the breadth of materials.” Gutsa’s cousin Dominic Benhura is not used in this batch. Duplicate scan: gutsa, nedlaw: 0 hits; shona appears in live items on other subjects. Subject: arts (sculpture).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "passage: “exclusively in stone” softened to “predominantly in stone” (the page says only that Gutsa is unusual for the breadth of his materials)",
+          "American spelling “smoldering”"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.C1_two_subject.medium.w15b3_06",
+      "template": "C1_two_subject",
+      "subtype": "Contrast: two subjects, opposite values",
+      "tier": "medium",
+      "passage": "Researchers in Portugal fitted tracking devices to two shorebird species wintering on the same estuary. One species foraged close to its roost all winter, probing mudflats exposed at low tide and retreating as the water returned. ______ the other species routinely commuted to feeding grounds more than 20 kilometers distant, rejoining the shared roost only after nightfall.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "As a result,",
+        "In contrast,",
+        "For instance,",
+        "That is,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence describes the first species, which “foraged close to its roost all winter.” The sentence with the blank describes the second species, whose behavior is the opposite: it “routinely commuted to feeding grounds more than 20 kilometers distant.” “In contrast” fits, since the two species differ in the very attribute the text compares, how far they travel to feed.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "The first species’ staying near the roost did not cause the second species to fly far; the text reports two independent behaviors."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The second species’ long flights are not an instance of the first species’ behavior; they are its opposite."
+        },
+        "D": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The sentence does not reword the description of the first species; it reports different facts about a different species."
+        }
+      },
+      "models": [
+        "2.18",
+        "1.17",
+        "2.4"
+      ],
+      "word_count": 56,
+      "sources": [],
+      "notes": "Two-subject contrast on the 2.18 shape (sentence-initial key). Invented, unnamed team and unnamed species, as WAVE.md allows for Transitions (no fact-checking, no sources); no real study is identifiable from the setting. Option set vs same-template officials: 1.34 (in contrast / specifically / for example / similarly) shares 2; 2.4 (that is / granted / similarly / by contrast) shares 1; 2.6 shares 1; 2.18 (By contrast / Thus / Similarly / For instance) shares 0; 1.17 (For example / Specifically / Firstly / By contrast) shares 1. Duplicate scan: shorebird and estuary items exist on other premises (none on a two-species foraging-range comparison). Subject: natural science (ornithology).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.A1_addition.medium.w15b3_07",
+      "template": "A1_addition",
+      "subtype": "Addition/similarity: a further item of the same kind",
+      "tier": "medium",
+      "passage": "In the 1890s, the council of a small Ohio town substituted brick for the wooden sidewalks downtown. The brick walks neither rotted nor splintered as planks had, and merchants no longer hammered down loosened boards every spring. ______ bricks could be lifted and relaid whenever the water pipes beneath required repair, work that had formerly meant removing entire sections of planking.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In other words,",
+        "On the other hand,",
+        "Regardless,",
+        "Moreover,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence gives one advantage of the brick sidewalks: they “neither rotted nor splintered as planks had.” The sentence with the blank gives a second, separate advantage: “bricks could be lifted and relaid whenever the water pipes beneath required repair.” “Moreover” fits, since it adds a further point in favor of the same decision.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The sentence does not reword the first advantage; it introduces a new one, about repairs to the pipes beneath the sidewalk."
+        },
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "The second advantage does not oppose the first; both count in favor of brick."
+        },
+        "C": {
+          "recipe": "false opposition (dismissive concession)",
+          "why_wrong": "“Regardless” would say that the first advantage does not matter to the second, but the text presents both as reasons the change was worthwhile."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.11",
+        "1.7"
+      ],
+      "word_count": 60,
+      "sources": [],
+      "notes": "Addition on the 2.10 shape (one benefit, then a second independent benefit). Invented local history in a generic setting (no town, council member or date beyond the decade is named), as WAVE.md allows for Transitions. Option set vs same-template officials: 2.10 (Fittingly / On the contrary / Moreover / Nevertheless) shares 1; 2.11 (In sum / Instead / Thus / Additionally) shares 0; 1.7 (In other words / On the contrary / In addition / Today) shares 1; 1.30, 2.7, 3.20 share at most 1. No similarity decoy beside an addition key. Duplicate scan: sidewalk items exist on other premises (none on brick replacing wooden walks). Subject: history (local civic).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.S1_spec_restate.medium.w15b3_08",
+      "template": "S1_spec_restate",
+      "subtype": "Specification/restatement: exact content or plain rewording",
+      "tier": "medium",
+      "passage": "A 2019 study by researchers in Denmark investigated the relationship between a hospital ward’s layout and the frequency of interruptions nurses experienced while preparing medications. ______ the researchers compared wards where medications were prepared at a counter in a shared corridor with wards that reserved a separate room for the task, recording interruptions per hour of preparation in each.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Specifically,",
+        "Thus,",
+        "Nevertheless,",
+        "In contrast,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence names the study’s subject only broadly: “the relationship between a hospital ward’s layout and the frequency of interruptions.” The sentence with the blank says exactly how the researchers went about it: they compared corridor counters with separate rooms and counted interruptions per hour. “Specifically” fits, since it introduces those precise details of the study just described.",
+      "distractors": {
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "The study’s subject did not cause the researchers’ method; the second sentence describes what the investigation consisted of, not a consequence of it."
+        },
+        "C": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The comparison the researchers made does not hold despite the study’s aim; it is that aim carried out."
+        },
+        "D": {
+          "recipe": "false opposition",
+          "why_wrong": "Nothing in the second sentence opposes the first; it details the same investigation."
+        }
+      },
+      "models": [
+        "2.12",
+        "3.3",
+        "1.19"
+      ],
+      "word_count": 58,
+      "sources": [],
+      "notes": "Specification on the 2.12 shape (what a study investigated, then exactly what the researchers compared). Invented, unnamed study with no figures, as WAVE.md allows for Transitions; the setting does not match a named real study. Option set vs same-template officials: 2.12 (Thus / In addition / By comparison / Specifically) shares 1; 3.3 (In addition / In contrast / Specifically / Therefore) shares 2; 1.19 (Regardless / Subsequently / Specifically / Conversely) shares 1; 2.3, 2.15, 3.1, 3.5 share 0. No example decoy beside a specification key. Duplicate scan: interruption and medication items exist on other premises (none on ward layout). Subject: social science (health services).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "rewrote the explanation (14-word run shared with w15b2_08)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.C2_belief_finding.medium.w15b3_09",
+      "template": "C2_belief_finding",
+      "subtype": "Contrast: established view or appearance, then a finding that breaks it",
+      "tier": "medium",
+      "passage": "Models of urban travel generally assume that commuters select the fastest available route, and transport planning relies heavily on that assumption. In 2019, ______ a study of cyclists in Utrecht found that many riders deliberately followed routes up to ten minutes slower than the quickest, because those routes passed through parks or alongside the city’s canals.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "in addition,",
+        "however,",
+        "as a result,",
+        "specifically,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence states a standard assumption: commuters “select the fastest available route.” The sentence with the blank reports a finding that breaks with it: many cyclists “deliberately followed routes up to ten minutes slower than the quickest.” “However” fits, since it signals that the finding runs against the assumption just described.",
+      "distractors": {
+        "A": {
+          "recipe": "additive decoy",
+          "why_wrong": "The finding is not a further point in support of the assumption; it conflicts with it."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "The assumption did not cause the cyclists to choose slower routes; the study’s result goes against the assumption instead of being produced by it."
+        },
+        "D": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "Cyclists choosing slower routes does not spell out the exact content of the assumption that people choose the fastest route; it is a counterexample to it."
+        }
+      },
+      "models": [
+        "2.1",
+        "1.1",
+        "2.16"
+      ],
+      "word_count": 55,
+      "sources": [],
+      "notes": "Established assumption, then a finding that breaks it, with the blank after an introductory phrase (2.1 shape). Invented, unnamed study with one rounded figure, as WAVE.md allows for Transitions; no named real study is implied. Option set vs same-template officials: 2.1 (likewise / however / therefore / for example) shares 1; 1.1 (As a result / Similarly / However / In conclusion) shares 2; 2.16 (for example / in addition / therefore / though) shares 1. No concession word beside the contrast key. Duplicate scan: cyclist items exist on other premises (a taxi-route claim and a literary item); none on scenic route choice. Subject: social science (transport).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded C why_wrong (run shared with w15b2_09)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.E1_consequence.medium.w15b3_10",
+      "template": "E1_consequence",
+      "subtype": "Cause/effect: condition, principle or evidence, then its consequence",
+      "tier": "medium",
+      "passage": "On one volcanic island, a beach composed largely of dark volcanic basalt lies a short distance from a beach of pale, finely ground coral. Dark surfaces absorb considerably more of the sunlight striking them than light surfaces do. ______ on a cloudless afternoon the basalt sand becomes markedly hotter than the neighboring coral sand, and bathers cross it hurriedly.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Likewise,",
+        "Hence,",
+        "That is,",
+        "Nevertheless,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first two sentences set up a cause: one beach is “composed largely of dark volcanic basalt,” and “Dark surfaces absorb considerably more of the sunlight striking them than light surfaces do.” The sentence with the blank states what follows from those facts: “the basalt sand becomes markedly hotter than the neighboring coral sand.” “Hence” fits, since it introduces the consequence of the conditions described.",
+      "distractors": {
+        "A": {
+          "recipe": "false parallel",
+          "why_wrong": "The sand’s heating is not a parallel case to the principle about dark surfaces; it is that principle’s result on this beach."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The sentence does not reword the principle about dark surfaces; it reports a new fact, the temperature of this beach’s sand, that the principle produces."
+        },
+        "D": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The sand’s heating does not hold despite the principle about dark surfaces; it follows directly from it."
+        }
+      },
+      "models": [
+        "2.14",
+        "2.9",
+        "1.32"
+      ],
+      "word_count": 58,
+      "sources": [],
+      "notes": "Consequence on the 1.32 and 2.9 shape (a general principle plus a condition, then its result). Generic natural-science case (the Tenerife setting was dropped at review) with no named study, as WAVE.md allows for Transitions; the physical principle (dark surfaces absorb more sunlight) is common knowledge. Option set vs same-template officials: 2.14 (Hence / Moreover / Nevertheless / Next) shares 2; 2.9 (Nevertheless / As a result / However / For instance) shares 1; 1.32 (Regardless / Meanwhile / Thus / In comparison) shares 0; 1.5 (Similarly / For instance / Nevertheless / As a result) shares 1. Duplicate scan: black sand 0 hits; basalt items exist on other premises. Subject: natural science (physics of materials).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "passage: dropped Tenerife (most Tenerife beaches are dark volcanic sand, so “the neighboring beaches are pale quartz” was doubtful); the setting is now an unnamed volcanic island with a nearby pale coral beach; explanation quotes updated; claim appended"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.medium.w15b3_11",
+      "template": "T1_sequence_time",
+      "subtype": "Sequence/time: next step, earlier or later event, end of a long effort",
+      "tier": "medium",
+      "passage": "Residents of a village on a small island off Croatia’s coast could reach the mainland only by ferry, which suspended service whenever winter storms struck. Their petitions for a bridge went unanswered throughout the 1950s, 1960s, and 1970s, while the village’s population declined by half. ______ in 1988, a bridge opened across the strait, and the population began recovering.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In particular,",
+        "Consequently,",
+        "Likewise,",
+        "Finally,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence describes a long wait: the villagers’ “petitions for a bridge went unanswered throughout the 1950s, 1960s, and 1970s.” The sentence with the blank reports the end of that wait: “in 1988, a bridge opened across the strait.” “Finally” fits, since it marks the long-awaited outcome of an effort that lasted for decades.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The bridge’s opening does not spell out the exact content of the unanswered petitions; it is the later event that ended them."
+        },
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "The petitions going unanswered did not cause the bridge to open; the text gives no reason for the decision, only the long delay before it."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "The opening of the bridge is not a parallel case to the decades of refusal; it is the reversal that ended them."
+        }
+      },
+      "models": [
+        "2.13",
+        "1.29"
+      ],
+      "word_count": 58,
+      "sources": [],
+      "notes": "Time: the end of a long effort, on the 2.13 and 1.29 shape. Invented village in a generic setting (no island, village or official named), as WAVE.md allows for Transitions. Option set vs same-template officials: 2.13 (For example / Therefore / Similarly / Finally) shares 1; 1.29 (Instead / Likewise / Finally / Additionally) shares 2; 2.2 (However / Previously / As a result / Likewise) shares 1; the easy T1 officials share at most 1. No other time word is offered. Duplicate scan: island village 0 hits; bridge items exist on other premises (a Norwegian footbridge in w15b2 is about weathering, not a long campaign). Subject: history (civic).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.P1_purpose_aptness.medium.w15b3_12",
+      "template": "P1_purpose_aptness",
+      "subtype": "Purpose and aptness: goal then deliberate act, or a fitting echo",
+      "tier": "medium",
+      "passage": "Around 1990, British inventor Trevor Baylis watched a television program on the AIDS epidemic in Africa and concluded that radio broadcasts could deliver information about the disease to listeners without electricity or batteries. ______ he assembled a prototype receiver, powered by a hand crank that winds a spring to drive a generator, incorporating a toy car’s motor and a music box’s clockwork.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Similarly,",
+        "Nevertheless,",
+        "With this in mind,",
+        "In other words,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence gives Baylis’s goal: he “concluded that radio broadcasts could deliver information about the disease to listeners without electricity or batteries.” The sentence with the blank describes the deliberate step he took to serve that goal: he built a receiver “powered by a hand crank.” “With this in mind” fits, since it links the action to the purpose that motivated it.",
+      "distractors": {
+        "A": {
+          "recipe": "false parallel",
+          "why_wrong": "Building the prototype is not a parallel case to the conclusion Baylis drew; it is the act that his conclusion led him to take."
+        },
+        "B": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "Baylis did not build the radio despite his conclusion about broadcasts; he built it because of it."
+        },
+        "D": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The second sentence does not reword Baylis’s conclusion; it reports a new fact, the prototype he assembled."
+        }
+      },
+      "models": [
+        "1.21",
+        "3.15",
+        "2.5"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Trevor Baylis: English inventor of the wind-up radio; the radio is powered by winding a crank that stores energy in a spring which drives an electrical generator; in the late 1980s or early 1990s he saw a television programme about the spread of AIDS in Africa and realised information could be disseminated by radio; the first prototype used a small transistor radio, an electric motor from a toy car and the clockwork from a music box; radio needs neither batteries nor an external electrical source",
+          "url": "https://en.wikipedia.org/wiki/Trevor_Baylis"
+        }
+      ],
+      "notes": "Purpose on the 1.21 shape (a goal or belief, then the deliberate act serving it), keyed “With this in mind.” No cause/effect decoy beside a purpose key (the bank never offers one). Option set vs same-template officials: 1.21 (With this in mind / On the contrary / In conclusion / Regardless) shares 1; 3.15 (To that end / In sum / That is / In addition) shares 0; 2.5 (Nevertheless / Fittingly / By comparison / Instead) shares 1; 3.13 shares 0. Facts from the fetched page; “around 1990” covers the page’s “late 1980s or early 1990s,” and “neither electricity nor batteries” renders the page’s “instead of relying on batteries or an external electrical source.” Duplicate scan: baylis, wind-up, freeplay: 0 hits. Subject: technology.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "passage: “from a toy car’s motor” to “incorporating a toy car’s motor” (the page’s prototype also included a transistor radio)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w15b3_13",
+      "template": "T1_sequence_time",
+      "subtype": "Sequence/time: next step, earlier or later event, end of a long effort",
+      "tier": "easy",
+      "passage": "Tapping a rubber tree for latex follows an established routine. First, the tapper cuts a shallow diagonal groove through the bark, carefully avoiding the wood beneath. ______ a collecting cup is fastened beneath the groove’s lower end, and over several hours latex seeps along the incision and accumulates in the cup. Finally, the latex is coagulated and pressed into sheets.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Next,",
+        "In contrast,",
+        "In other words,",
+        "Likewise,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text describes a procedure in order, with “First” opening one step and “Finally” opening the last. The sentence with the blank gives the step between them: fastening the cup that collects the latex. “Next” fits, since it introduces the step that follows cutting the groove.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "Fastening the cup does not oppose cutting the groove; it is the following step in the same routine."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "Fastening the cup is a new action, not the groove-cutting step said again in other words."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The second step is not a parallel case to the first; it is the next stage of one process."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.22"
+      ],
+      "word_count": 59,
+      "sources": [],
+      "notes": "Sequence with ordinal cues around the blank (1.8 and 1.22 shape: First / ______ / Finally). Generic description of a common process, no named person or place. Option set vs same-template officials: 1.8 (By contrast / Similarly / Next / For example) shares 1; 1.22 (For example / However / By contrast / Next) shares 1; 1.11 (Then / In fact / Likewise / For example) shares 1; 1.35 (Nevertheless / Likewise / Eventually / In other words) shares 2. Duplicate scan: rubber tree appears in two items on other skills (a lexical item and a vocabulary item, neither on tapping). Subject: technology (agriculture).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded C why_wrong (13-word run shared with w9b4_15)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w15b3_14",
+      "template": "T1_sequence_time",
+      "subtype": "Sequence/time: next step, earlier or later event, end of a long effort",
+      "tier": "easy",
+      "passage": "Around 1923, Latvian-born Edward Leedskalnin began constructing a structure of carved limestone blocks, each weighing several tons, in Florida City, Florida. ______ around 1936, as talk of developing the surrounding land began, he spent three years moving its blocks ten miles north to Homestead, where he continued working until his death in 1951.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For example,",
+        "Later,",
+        "Specifically,",
+        "Regardless,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text places two events on a timeline: Leedskalnin began the structure “around 1923,” and “around 1936” he moved it to Homestead. “Later” fits, since the move took place thirteen years after the work began.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Moving the structure is not an instance of beginning to build it; it is a separate event that came afterward."
+        },
+        "C": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "Moving the blocks to Homestead is not a detail of how the building began; it is a different event, thirteen years on."
+        },
+        "D": {
+          "recipe": "false opposition (dismissive concession)",
+          "why_wrong": "“Regardless” would say the first event did not matter to the second, but the text simply places the move after the building began."
+        }
+      },
+      "models": [
+        "1.18",
+        "1.12",
+        "1.31"
+      ],
+      "word_count": 52,
+      "sources": [
+        {
+          "what": "Coral Castle: oolite limestone structure by Latvian-American Edward Leedskalnin (1887 to 1951), stones weighing several tons; built at Florida City around 1923; around 1936 he decided to move, reportedly as land development discussion began in the area; spent three years moving the structures 10 miles north to the current location outside Homestead; continued work until his death in 1951",
+          "url": "https://en.wikipedia.org/wiki/Coral_Castle"
+        }
+      ],
+      "notes": "Time: dated events in order (1.18 shape), keyed “Later.” The subject is moderately well known, so it is used only for an easy time cell, and the page’s supernatural claims are left out. Option set vs same-template officials: 1.18 (However / In conclusion / Later / In other words) shares 2; 1.12 (Earlier / However / Next / As a result) shares 0; 1.31 (Afterward / Additionally / Indeed / Similarly) shares 0. No other time word is offered. Facts from the fetched page. Duplicate scan: leedskalnin, coral castle: 0 hits. Subject: arts and culture (vernacular architecture).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "passage: “the entire structure” to “its blocks” (the page says he moved the component structures and quarried new pieces at the new site)",
+          "rewrote the explanation and C why_wrong (10-word runs shared with w6b4_16 and live items)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.X1_example.easy.w15b3_15",
+      "template": "X1_example",
+      "subtype": "Example: general claim, then one named instance",
+      "tier": "easy",
+      "passage": "Many natural history museums now dispatch portions of their collections to classrooms instead of waiting for schools to visit. ______ a museum in Scotland assembles fossils, mineral specimens, and bird skins into wooden boxes that teachers borrow for a month, accompanied by cards explaining how each specimen was collected.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Nevertheless,",
+        "In sum,",
+        "Similarly,",
+        "For example,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence makes a general claim: many museums “dispatch portions of their collections to classrooms.” The sentence with the blank gives one specific case of that practice: a museum in Scotland that lends boxes of fossils, minerals, and bird skins. “For example” fits, since it introduces a single instance of the general claim.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The museum in Scotland does not lend its boxes despite the general claim; it illustrates it."
+        },
+        "B": {
+          "recipe": "premature summary",
+          "why_wrong": "Nothing is being summed up here: the Scottish museum is a single case that the text has not yet mentioned."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "The Scottish museum is not a separate case parallel to the general claim; it is one of the museums the claim is about."
+        }
+      },
+      "models": [
+        "1.25",
+        "1.20",
+        "1.37"
+      ],
+      "word_count": 48,
+      "sources": [],
+      "notes": "Example on the 1.25 and 1.20 shape (a general claim with a quantifier, then one named instance). Generic, unnamed museum, as WAVE.md allows for Transitions. Option set vs same-template officials: 1.25 (In conclusion / For example / However / In comparison) shares 2; 1.20 (Soon / Elsewhere / For example / However) shares 2; 1.37 (On the other hand / All the same / For example / In the second place) shares 1; 1.2, 1.4, 1.26, 1.28 share at most 2. No specification decoy beside an example key. Duplicate scan: loan box, museum loan: 0 hits. Subject: arts and culture (museums).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded B why_wrong (13-word run shared with w7b3_18)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.X1_example.easy.w15b3_16",
+      "template": "X1_example",
+      "subtype": "Example: general claim, then one named instance",
+      "tier": "easy",
+      "passage": "Many popular natural attractions now restrict the number of visitors admitted each day in order to protect fragile paths and vegetation. ______ a gorge in the Alps admits only a fixed number of walkers daily, selling tickets for morning or afternoon slots, so that the wooden boardwalks along its river never become crowded or damaged.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Therefore,",
+        "Firstly,",
+        "For instance,",
+        "That said,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence makes a general claim: many attractions “restrict the number of visitors admitted each day.” The sentence with the blank describes one such place, “a gorge in the Alps,” and how it limits entry. “For instance” fits, since it introduces a single case of the general claim.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "The general trend toward visitor limits did not cause this gorge to adopt one; the gorge is offered as an instance of the trend, not its consequence."
+        },
+        "B": {
+          "recipe": "phantom sequence",
+          "why_wrong": "“Firstly” would open a numbered list, but the text gives one example and never goes on to a second point."
+        },
+        "D": {
+          "recipe": "false opposition (concession)",
+          "why_wrong": "The gorge’s ticketing does not hold despite the first sentence; it shows how one such attraction limits its visitors."
+        }
+      },
+      "models": [
+        "1.26",
+        "1.28",
+        "1.4"
+      ],
+      "word_count": 54,
+      "sources": [],
+      "notes": "Example on the 1.26 shape (a general claim, then one instance), keyed “For instance.” Generic, unnamed site, as WAVE.md allows for Transitions. A first draft used a rack railway as the instance; it was replaced because rack railways and their gradients are already a live Command of Evidence table (w5b3_18) and the split sentence had made a contrast decoy defensible. Option set vs same-template officials: 1.26 (Rather / In other words / That said / For instance) shares 2; 1.28 (by contrast / consequently / secondly / for example) shares 0; 1.17 (For example / Specifically / Firstly / By contrast) shares 1; other X1 officials share at most 1; no cause decoy problem since the key is example. Duplicate scan: daily visitors, timed ticket, boardwalk: no item on a visitor cap. Subject: social science (tourism).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "passage: “a gorge in Slovenia” (identifiable as Vintgar, whose real ticketing the invented slot detail could misstate) to “a gorge in the Alps”; claim appended",
+          "reworded B why_wrong (10-word run shared with w5b4_17)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.E1_consequence.easy.w15b3_17",
+      "template": "E1_consequence",
+      "subtype": "Cause/effect: condition, principle or evidence, then its consequence",
+      "tier": "easy",
+      "passage": "In 2017, operators of a reservoir in northern Spain lowered its water level by several meters so that engineers could inspect and strengthen the dam. ______ the stone church of a village submerged when the reservoir was originally filled in the 1960s reappeared above the surface for the first time in decades.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "As a result,",
+        "On the contrary,",
+        "For instance,",
+        "In conclusion,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence describes an action: the reservoir’s operators “lowered its water level by several meters.” The sentence with the blank describes what that action brought about: the church of a submerged village “reappeared above the surface.” “As a result” fits, since the second event is the consequence of the first.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "The church’s reappearance does not oppose the lowering of the water; it follows from it."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The church’s reappearance is not an instance of lowering the water level; it is the effect that lowering produced."
+        },
+        "D": {
+          "recipe": "premature summary",
+          "why_wrong": "“In conclusion” would close the text with a summary, but this sentence reports a new event that the lowering brought about."
+        }
+      },
+      "models": [
+        "1.36",
+        "1.3",
+        "1.27"
+      ],
+      "word_count": 51,
+      "sources": [],
+      "notes": "Consequence on the 1.36 shape (an action, then its result). Invented, unnamed reservoir and village in a generic setting, as WAVE.md allows for Transitions. Option set vs same-template officials: 1.36 (Nevertheless / As a result / By contrast / Similarly) shares 1; 1.3 (Regardless / On the contrary / Consequently / For example) shares 1; 1.27 (As a result / Instead / Finally / For instance) shares 2; 1.1 (a C2 official) shares 2. Duplicate scan: reservoir and dam items exist on other premises (none on a drowned village reappearing). Subject: history (civic).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "reworded D why_wrong (12-word run shared with w9b3_16)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.C3_limiting_fact.easy.w15b3_18",
+      "template": "C3_limiting_fact",
+      "subtype": "Contrast: positive claim, then a limiting fact about the same subject",
+      "tier": "easy",
+      "passage": "At 32 kilometers, the Onyx River is Antarctica’s longest river. Fed by glacial meltwater, it flows inland through the Wright Valley to Lake Vanda, and in exceptional years its floodwaters have eroded its banks substantially. ______ the Onyx flows only during the brief Antarctic summer, and in some seasons its water never reaches the lake.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For instance,",
+        "In addition,",
+        "Consequently,",
+        "However,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first two sentences present the Onyx as a substantial river: “Antarctica’s longest river,” with floodwaters that “have eroded its banks substantially.” The sentence with the blank gives a fact that limits that picture: the river “flows only during the brief Antarctic summer,” and in some seasons never reaches the lake. “However” fits, since it introduces a limitation on the claim just made.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The river’s short season is not an instance of its size or power; it limits them."
+        },
+        "B": {
+          "recipe": "additive decoy",
+          "why_wrong": "The short flow season does not add to the picture of a long, powerful river; it shows how limited the river is."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "The river’s being the longest in Antarctica does not cause it to flow only in summer; the text offers the short season as a limit, not a consequence."
+        }
+      },
+      "models": [
+        "1.10",
+        "1.33",
+        "1.23"
+      ],
+      "word_count": 54,
+      "sources": [
+        {
+          "what": "Onyx River: 32 km, the longest river in Antarctica; meltwater stream from Wright Lower Glacier through the Wright Valley to Lake Vanda; flows away from the ocean; flows during the few months of the Antarctic summer; flow highly variable, in some years failing to reach the lake; significant erosion in flood years; rafted in 1984 by New Zealand researchers",
+          "url": "https://en.wikipedia.org/wiki/Onyx_River"
+        }
+      ],
+      "notes": "Positive claim, then a limiting fact about the same subject (1.33 shape), keyed “However.” No concession word beside the contrast key. Option set vs same-template officials: 1.10 (For example / However / Specifically / Similarly) shares 2; 1.33 (For this reason / Firstly / However / In other words) shares 1; 1.23 (Thus / However / For example / Second of all) shares 2; 1.24 and 3.7 share at most 1. Facts from the fetched page. Duplicate scan: onyx river 0 hits; the Wright Valley appears in one live Rhetorical Synthesis item on Don Juan Pond (a hypersaline pond, a different premise), noted here for the reviewer; Lake Vanda is mentioned only as the river’s destination. Subject: natural science (geography).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "reworded B why_wrong (11-word run shared with w10b1_02)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.C1_two_subject.easy.w15b3_19",
+      "template": "C1_two_subject",
+      "subtype": "Contrast: two subjects, opposite values",
+      "tier": "easy",
+      "passage": "A 2017 survey in Lima, Peru, asked residents how frequently they visited public parks. Respondents residing within 500 meters of a park reported roughly three visits a week. ______ respondents residing more than two kilometers from the nearest park reported fewer than one visit a week.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "That is,",
+        "Likewise,",
+        "By comparison,",
+        "For this reason,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text compares two groups of residents on one measure, how often they visit a park: those residing near a park reported “roughly three visits a week,” while those residing far from one reported “fewer than one visit a week.” “By comparison” fits, since the sentence with the blank sets the second group’s figure against the first group’s.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The sentence does not reword the figure for residents near a park; it gives a different figure for a different group."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "The second group’s visits are not a similar case to the first group’s; the figures point in opposite directions."
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "The first group’s frequent visits did not cause the second group’s rare ones; the text compares two groups rather than linking them."
+        }
+      },
+      "models": [
+        "1.14",
+        "1.17",
+        "2.18"
+      ],
+      "word_count": 45,
+      "sources": [],
+      "notes": "Two subjects, one attribute with numbers (1.14 shape), keyed “By comparison” as the bank does when the attribute is a number. Invented, unnamed survey with rounded figures, as WAVE.md allows for Transitions. Option set vs same-template officials: 1.14 (In other words / Similarly / Therefore / By comparison) shares 1; 1.17 (For example / Specifically / Firstly / By contrast) shares 0; 2.18 (By contrast / Thus / Similarly / For instance) shares 0; 2.4 (that is / granted / similarly / by contrast) shares 1. Duplicate scan: park proximity 0 hits; green space items exist on other premises. Subject: social science (urban planning).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.C2_belief_finding.easy.w15b3_20",
+      "template": "C2_belief_finding",
+      "subtype": "Contrast: established view or appearance, then a finding that breaks it",
+      "tier": "easy",
+      "passage": "Ilha da Queimada Grande, off Brazil’s coast, is the only natural habitat of the golden lancehead, a venomous pit viper. The island was once believed to harbor roughly 430,000 of the snakes. ______ the first systematic survey of the population counted only 2,000 to 4,000, nearly all of them within the rainforest covering part of the island.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "However,",
+        "As a result,",
+        "Specifically,",
+        "In addition,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence reports an earlier belief: the island “was once believed to harbor roughly 430,000 of the snakes.” The sentence with the blank reports a finding that overturns it: the first systematic survey “counted only 2,000 to 4,000.” “However” fits, since the finding contradicts the earlier estimate.",
+      "distractors": {
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "The old estimate did not cause the survey to find a smaller number; the survey’s count contradicts the estimate rather than following from it."
+        },
+        "C": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "A count of 2,000 to 4,000 does not give the precise content of an estimate of 430,000; it replaces that estimate with a very different figure."
+        },
+        "D": {
+          "recipe": "additive decoy",
+          "why_wrong": "The survey’s count does not add support to the old estimate of 430,000; it shows the estimate was far too high."
+        }
+      },
+      "models": [
+        "1.1",
+        "2.1"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "Ilha da Queimada Grande (Snake Island), off the coast of São Paulo state, Brazil; only natural home of the critically endangered golden lancehead pit viper (Bothrops insularis); previously thought to have about 430,000 snakes; first systematic study found 2,000 to 4,000, concentrated almost entirely in the island’s rainforest area; rainforest covers 0.25 km2 of the island",
+          "url": "https://en.wikipedia.org/wiki/Ilha_da_Queimada_Grande"
+        }
+      ],
+      "notes": "Earlier belief, then a finding that breaks it (1.1 shape), keyed “However.” The island is somewhat well known online, so it is used only for an easy cell, and the sensational framing is avoided. No concession word beside the contrast key. Option set vs same-template officials: 1.1 (As a result / Similarly / However / In conclusion) shares 1; 2.1 (likewise / however / therefore / for example) shares 2; 2.16 (for example / in addition / therefore / though) shares 0. Facts from the fetched page. Duplicate scan: queimada, snake island, golden lancehead: 0 hits (two Bothrops hits are on antivenom and amphibian toxins). Subject: natural science (zoology).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "reworded D why_wrong (11-word run shared with w10b1_02)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "transitions.M1_emphasis.easy.w15b3_21",
+      "template": "M1_emphasis",
+      "subtype": "Emphasis: stronger same-direction fact (content-contrast trap at hard)",
+      "tier": "easy",
+      "passage": "Norilsk, a Siberian mining city constructed above some of Earth’s largest nickel deposits, lies far to the north, roughly 300 kilometers beyond the Arctic Circle. Even its export route, by sea from the river port of Dudinka, is open only during summer. ______ among cities whose population exceeds 50,000, Norilsk is the northernmost in the world.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Regardless,",
+        "Firstly,",
+        "By contrast,",
+        "In fact,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence establishes that Norilsk “lies far to the north,” roughly 300 kilometers beyond the Arctic Circle. The sentence with the blank pushes the same point further: among cities of its size, Norilsk “is the northernmost in the world.” “In fact” fits, since it moves from “far to the north” to the stronger claim that no city of its size lies farther north.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (dismissive concession)",
+          "why_wrong": "“Regardless” would say that Norilsk’s lying far north does not matter to the next statement, but the next statement is the strongest form of that same fact."
+        },
+        "B": {
+          "recipe": "phantom sequence",
+          "why_wrong": "The text is not listing points in order; nothing follows that could be a second point."
+        },
+        "C": {
+          "recipe": "false opposition",
+          "why_wrong": "The second sentence does not set Norilsk against something with the opposite value; it describes the same city, more strongly."
+        }
+      },
+      "models": [
+        "1.6"
+      ],
+      "word_count": 55,
+      "sources": [
+        {
+          "what": "Norilsk: industrial city in Krasnoyarsk Krai, Russia; 300 km north of the Arctic Circle; the world’s northernmost city with more than 50,000 inhabitants; located atop some of the largest nickel deposits on Earth; enriched nickel and copper transported from Dudinka to Murmansk by sea, and this transportation takes place only during the summer",
+          "url": "https://en.wikipedia.org/wiki/Norilsk"
+        }
+      ],
+      "notes": "Emphasis on the 1.6 shape (a claim, then a stronger fact in the same direction), keyed “In fact.” Option set vs same-template officials: 1.6 (In fact / Regardless / Lastly / On the contrary) shares 1; 3.6 (In fact / To that end / Nevertheless / That said) shares 2; 3.10 (indeed / nevertheless / in addition / consequently) shares 1. Facts from the fetched page; the export sentence reflects the page’s transport of enriched metal from the river port of Dudinka to Murmansk by sea, which takes place only during summer. Duplicate scan: norilsk 0 hits. Subject: geography.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "reworded the explanation’s last sentence (13-word run shared with w8b1_05)"
+        ],
+        "status": "fixed",
+        "note": "Norilsk and Yakutsk (item 01) are both Siberian city superlatives in one batch; kept since the premises differ (coldest winters vs northernmost large city), but a later batch should avoid Russian Arctic cities."
+      }
+    }
+  ],
+  "done": true
+}

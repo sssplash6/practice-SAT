@@ -1,0 +1,1869 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w8b3",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one)"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w8b3_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a mechanism claim (a fungus impairs recognition of strangers; the key rules out the unstated rival that infected ants are simply less aggressive toward everything)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Ants of the species Myrmica scabrinodis identify nestmates by the distinctive blend of hydrocarbon compounds coating their bodies and typically attack outsiders, a defense that also protects colonies against social parasites such as the caterpillars of Maculinea butterflies. Some colonies, however, are infected by Rickia wasmannii, a parasitic fungus that grows on the ants’ exterior. In laboratory trials, Enikő Csata and colleagues found that infected workers behaved less aggressively toward workers from other colonies than uninfected workers did and that infected colonies adopted Maculinea caterpillars at a higher rate. The researchers concluded that the fungus probably impairs infected workers’ ability to tell nestmates from strangers.",
+      "stem": "Which finding from Csata and colleagues’ trials, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Infected workers were less aggressive than uninfected workers toward every kind of intruder the researchers tested, including ants of other species and predatory insects.",
+        "Uninfected workers behaved less aggressively toward infected workers from other colonies than they did toward uninfected workers from other colonies.",
+        "Infected workers attacked ants of other species as readily as uninfected workers did, even though they were less aggressive toward outsiders of their own species.",
+        "Infected workers drank more water than uninfected workers did, and they also tended to die at a younger age."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that the fungus “impairs infected workers’ ability to tell nestmates from strangers.” The passage’s finding that infected workers “behaved less aggressively toward workers from other colonies” could also mean that infected ants are simply less aggressive in general. Choice C rules that out: infected workers still attacked plainly foreign ants (other species) as readily as uninfected workers did, so their reduced aggression toward same-species outsiders points to a failure to recognize those outsiders as strangers.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the rival's prediction (general loss of aggression, not of recognition)",
+          "why_wrong": "If infected workers were less aggressive toward every intruder, the simplest reading is that infection makes them less aggressive overall, not that it blurs the line between nestmates and strangers."
+        },
+        "B": {
+          "recipe": "TRAP: wrong subject (uninfected workers doing the recognizing)",
+          "why_wrong": "This concerns how uninfected workers treat infected strangers, which bears on how infected ants are perceived by others, not on whether infected workers can recognize strangers."
+        },
+        "D": {
+          "recipe": "OFF: health effects of the same infection, not recognition",
+          "why_wrong": "How much infected workers drink and how long they live concern the toll the fungus takes on their health, not whether they can tell nestmates from strangers."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.45",
+        "3.25"
+      ],
+      "sources": [
+        {
+          "what": "Csata, Timuş, Witek, Casacci, Lucas, Bagnères, Sztencel-Jabłonka, Barbero, Bonelli, Rákosy, Markó 2017, Sci. Rep. 7:46323, Lock-picks: fungal infection facilitates the intrusion of strangers into ant colonies: ectoparasitic fungus Rickia wasmannii on Myrmica scabrinodis; cuticular hydrocarbons involved in discrimination; infected workers less aggressive towards non-nestmates and unrelated queens; parasitic Maculinea larvae had a higher chance of adoption by infected colonies; infected colonies contain more queens; pathogens can modify host recognition abilities",
+          "url": "https://doi.org/10.1038/srep46323"
+        }
+      ],
+      "notes": "Band 7 (life science, animal behavior). Hidden variable: the passage reports reduced aggression toward non-nestmates, which a general drop in aggression would also produce; the key supplies the discriminating observation (aggression toward obviously foreign ants intact), which the solver must see is what the recognition claim needs. The paper itself notes the effect cannot be attributed to a change in general activity (citing Csata et al.). B and D restate real findings of the paper (uninfected workers less aggressive toward infected strangers; more queens in infected colonies) that do not bear on the infected workers' recognition. The key's other-species test is hypothetical ('if true'); the passage states nothing the paper does not. Subject grep: Rickia, Myrmica, Maculinea, cuticular hydrocarbon: no official or bank item on this study.",
+      "band7_moves": [
+        "missing premise / hidden variable (general aggression vs recognition)",
+        "key supplies the discriminating comparison",
+        "OPP option fits the unstated rival",
+        "TRAP: wrong subject (the other side of the encounter)",
+        "OFF: health effects of the same infection"
+      ],
+      "word_count": 105,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "softened the conclusion to \"probably impairs\" (paper: \"probably resulting in reduced foe discrimination abilities\")",
+          "replaced D (more queens in infected colonies, a real finding that also reads as acceptance of strangers and so as support) with an off-target health finding, so no wrong option also supports the conclusion"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "hidden variable: reduced aggression to strangers also fits general docility; the key supplies the other-species comparison that rules it out; B is a wrong-subject trap, A the rival prediction"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w8b3_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim about past practice (coppice-with-standards forestry in the first millennium CE; the key is the recurring three-decade growth signature in timbers of that age)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In coppice-with-standards forestry, a lower layer of trees is periodically harvested for firewood while widely spaced oaks, called standards, are left to grow into construction timber. In managed forests of this kind in Bavaria, Germany, Bernhard Muigg and colleagues found that the standards show a sudden burst of growth about every 30 years, most likely after each cutting of the lower layer reduces competition for light and water. Analyzing the rings of more than 2,000 oak timbers from historical buildings and archaeological sites, the team concluded that the system was probably in use by the first millennium CE, centuries before its earliest written mention in the thirteenth century.",
+      "stem": "Which finding about the oak timbers, if true, would most directly support Muigg and colleagues’ conclusion?",
+      "options": [
+        "Many timbers dating to the first millennium CE record bursts of growth that came at irregular intervals and in the same years as known droughts or severe storms.",
+        "Timbers from buildings constructed after the thirteenth century record regular bursts of growth more often than do timbers from buildings constructed earlier.",
+        "Several timbers dating to the first millennium CE record a series of bursts of growth separated by intervals similar to those in the standards of today’s managed forests.",
+        "Many timbers dating to the first millennium CE record bursts of growth that were larger, on average, than the bursts recorded in the standards of today’s managed forests."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that standards in managed forests show “a sudden burst of growth about every 30 years,” most likely after each cutting of the lower layer. Choice C describes first-millennium timbers whose repeated bursts are spaced like those of today’s standards, that is, about 30 years apart. That spacing is the signature of the system, so such timbers would indicate that it was probably in use by the first millennium CE, as the researchers concluded.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: a rival cause of growth bursts",
+          "why_wrong": "Irregular bursts that line up with droughts or storms point to weather events, not to the regular cutting cycle of coppice-with-standards forestry."
+        },
+        "B": {
+          "recipe": "TRAP: wrong time window",
+          "why_wrong": "Regular bursts in timbers from after the thirteenth century fit the written records but say nothing about whether the system was used in the first millennium CE."
+        },
+        "D": {
+          "recipe": "TRAP: same objects and same comparison, wrong feature (size of the bursts, not their spacing)",
+          "why_wrong": "The text ties the system to the timing of the bursts, one about every 30 years, not to their size; larger bursts could follow any sudden opening of the forest."
+        }
+      },
+      "models": [
+        "3.12",
+        "3.47",
+        "3.7"
+      ],
+      "sources": [
+        {
+          "what": "Muigg, Skiadaresis, Tegel, Herzig, Krusic, Schmidt, Büntgen 2020, Sci. Rep. 10:21610, Tree rings reveal signs of Europe's sustainable forest management long before the first historical evidence: CWS two-storey forest (coppice understorey for fuelwood, standards for construction timber); modern standards in northern Bavaria show rapid growth releases every circa 30 years, most likely caused by regular understorey management (reduced competition for light, nutrients and water); 2120 oak timbers from historical buildings and archaeological excavations in southern Germany and north-eastern France; several potential CWS standards date to the first millennium CE, suggesting the practice long before its first mention; earliest documentary evidence in Germany is thirteenth century; storms and other factors can also cause releases",
+          "url": "https://doi.org/10.1038/s41598-020-78933-8"
+        }
+      ],
+      "notes": "Band 7 (history and forestry). The deciding fact (a burst about every 30 years) sits in the second sentence, away from the claim; the key paraphrases it ('spaced about three decades apart') and adds the needed date. A is the rival the paper itself discusses (storms, hydroclimatic extremes cause similar releases). 'probably' and 'most likely' follow the paper's 'suggesting' and 'most likely caused by'. Grep coppice, Coppice: no item in any skill.",
+      "band7_moves": [
+        "deciding fact placed early, away from the claim",
+        "key paraphrases the signature (spacing like today’s standards) instead of restating 30 years",
+        "OPP: rival cause of the same observation",
+        "TRAP: wrong time window",
+        "TRAP: same comparison on the wrong feature (size of bursts)"
+      ],
+      "word_count": 109,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "key paraphrased away from the passage (\"intervals similar to those in the standards of today’s managed forests\" instead of restating three decades)",
+          "D changed from an off-target growth-rate option to a close trap (same objects and comparison, size of bursts instead of spacing)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "after hardening the key still turns on one feature (regular spacing) that a strong student matches to the second sentence quickly; distractors are fair but each fails on one visible point"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w8b3_03",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding discriminates between two explanations (longer life vs faster growth; only size at a given age separates them)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Land hermit crabs (Coenobita rugosus) on Dongsha Island in the South China Sea are considerably larger than those on islands and coastlines around southern Taiwan. Comparing populations on Dongsha and at Siziwan Bay in Taiwan, Chia-Hsuan Hsu and Keryea Soong evaluated two explanations. Because hermit crabs keep growing as they age, Dongsha’s crabs might be larger simply because fewer predators there let them live longer. Alternatively, Dongsha’s crabs might grow faster because they consume the seagrass debris that accumulates on the island’s beaches rather than the fallen leaves of terrestrial plants that crabs eat elsewhere. Hsu and Soong favored the second explanation.",
+      "stem": "Which finding from Hsu and Soong’s study, if true, would most directly support the explanation they favored?",
+      "options": [
+        "A greater proportion of the crabs on Dongsha than of the crabs at Siziwan Bay were found to have reached at least three years of age.",
+        "Animals known to prey on land hermit crabs were observed far less often on Dongsha’s beaches than on the beaches at Siziwan Bay.",
+        "The shells occupied by crabs on Dongsha were more often cracked or worn than were the shells occupied by crabs at Siziwan Bay.",
+        "Crabs on Dongsha were typically larger than crabs at Siziwan Bay that were the same age, beginning in the crabs’ first year of life."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Under the first explanation, Dongsha’s crabs are larger only because they “live longer,” so crabs of the same age should be about the same size at both sites. Under the second, Dongsha’s crabs “grow faster,” so they should be larger at every age. Choice D, in which Dongsha’s crabs are larger than Siziwan Bay crabs of the same age, fits only the faster-growth explanation that Hsu and Soong favored.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: consistent with both (an older population)",
+          "why_wrong": "More crabs reaching age three is exactly what the fewer-predators explanation predicts, and better food could also improve survival, so this does not separate the two explanations."
+        },
+        "B": {
+          "recipe": "OPP: the rival's premise",
+          "why_wrong": "Fewer predators on Dongsha would support the longer-life explanation, not the faster-growth explanation the researchers favored."
+        },
+        "C": {
+          "recipe": "OFF: an irrelevant property of the same crabs",
+          "why_wrong": "The condition of the crabs’ shells bears on neither explanation; it concerns neither how long the crabs live nor how fast they grow."
+        }
+      },
+      "models": [
+        "3.48",
+        "3.9",
+        "2.9"
+      ],
+      "sources": [
+        {
+          "what": "Hsu, Soong 2017, PLoS ONE 12:e0174319, Mechanisms causing size differences of the land hermit crab Coenobita rugosus among eco-islands in Southern Taiwan: body size larger on Dongsha Island in the South China Sea than on other eco-islands around Southern Taiwan; hypotheses included predation and food; higher percentages reached age 3 on Dongsha than at Siziwan bay; growth indices suggested faster growth on Dongsha; seagrass debris accumulation on Dongsha shores, dicot leaves the dominant food elsewhere; shells on Dongsha in poorer condition; the predator hypothesis could explain the greater life span but not the other findings; results compatible with the food hypothesis",
+          "url": "https://doi.org/10.1371/journal.pone.0174319"
+        }
+      ],
+      "notes": "Band 7 (life science, ecology). The two explanations differ only in whether size comes from age or from growth rate; the key needs the solver to see that size at a given age is the one observation they disagree on. A is a real finding of the study that the paper says the predator hypothesis could explain; C is a real finding (shells in poorer condition) bearing on a third hypothesis the paper rejected. 'keep growing as they age' (indeterminate growth) is the premise the paper's 'greater life span' reasoning rests on. Grep Dongsha: no item in any skill; other hermit crab items in the bank are on different premises (vacancy chains, tyre traps).",
+      "band7_moves": [
+        "two named explanations; key is evidence only one predicts",
+        "key works through an unstated comparison (same age)",
+        "OPP: the rival's premise",
+        "TRAP: real result consistent with both",
+        "OFF: irrelevant property of the same animals"
+      ],
+      "word_count": 102,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "the explanations differ only in age versus growth rate; the key works through the unstated same-age comparison; A is a real result that fits both, B the rival premise"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w8b3_04",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding weakens one of two explanations (distraction vs multisensory integration; the key shows a consistent shift without added error)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Some professional tennis players grunt loudly as they hit the ball, and opponents have complained that the noise gives grunters an unfair advantage. Florian Müller, Lisa Jauernig, and Rouwen Cañal-Bruland evaluated two accounts of how a grunt might interfere with an opponent’s predictions. On the distraction account, the grunt draws away attention that the opponent needs to anticipate the shot. On the multisensory integration account, the opponent combines auditory with visual information, so the grunt itself shapes the opponent’s sense of where the ball is going. The researchers showed tennis players video clips of rallies in which a player’s grunts had been amplified, softened, or muted and asked them to predict where each ball would land.",
+      "stem": "Which finding from Müller, Jauernig, and Cañal-Bruland’s study, if true, would most directly weaken the distraction account?",
+      "options": [
+        "Players’ predictions were least accurate after amplified grunts and most accurate after muted ones, but the errors showed no consistent tendency to fall too deep or too short.",
+        "After amplified grunts, players predicted that balls would land deeper in the court than after muted grunts, but their predictions were no more scattered around the actual landing spots.",
+        "In a questionnaire after the experiment, most players said that loud grunting by an opponent bothers them during matches.",
+        "Players predicted landing spots more accurately for shots hit crosscourt than for shots hit down the line, whatever the loudness of the grunt."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "On the distraction account, a grunt only takes attention away from the shot, so louder grunts should make predictions less accurate, with errors in no particular direction. On the integration account, the grunt is treated as information about the shot, so louder grunts should push predictions in a consistent direction. Choice B reports a consistent shift (deeper predictions after amplified grunts) with no added scatter: the pattern the integration account predicts and the distraction account does not, which weakens the distraction account.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the distraction account’s own prediction",
+          "why_wrong": "Less accurate predictions after louder grunts, with errors in no consistent direction, are what pure interference would produce; this supports the distraction account rather than weakening it."
+        },
+        "C": {
+          "recipe": "TRAP: consistent with both accounts (self-report, not performance)",
+          "why_wrong": "Players’ annoyance at grunting fits either account and says nothing about how grunts change their predictions of where the ball will land."
+        },
+        "D": {
+          "recipe": "OFF: an irrelevant property of the same shots",
+          "why_wrong": "A difference between crosscourt and down-the-line shots that holds whatever the grunt’s loudness says nothing about how grunts affect predictions."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.10",
+        "3.48"
+      ],
+      "sources": [
+        {
+          "what": "Müller, Jauernig, Cañal-Bruland 2019, PLoS ONE 14:e0214819, The sound of speed: How grunting affects opponents’ anticipation in tennis: two alternative hypotheses for why grunting may impede opponents’ predictions, the distraction account (grunts capture attentional resources necessary for anticipation) and the multisensory integration account (auditory information from the grunt systematically influences ball trajectory prediction typically assumed to rely on visual information); tennis players shown temporally occluded video clips of rallies with amplified, attenuated, or muted grunts and asked to predict ball landing position; higher grunt intensities yielded judgments of longer ball trajectories whereas radial prediction errors were not affected; results at odds with the distraction account, which predicts increased prediction errors after louder grunts; Federer and Navratilova have argued grunting distracts opponents and gives an unfair advantage",
+          "url": "https://doi.org/10.1371/journal.pone.0214819"
+        }
+      ],
+      "notes": "Band 7 (psychology, sports perception), weaken polarity. Reviewer replacement: the earlier dog and wolf oxytocin draft repeated the domestication-versus-life-experience premise of live TSP w3b3_05 (Udell, hand-reared wolves follow pointing) and pending Inferences w6b2_15 (Wolf Science Center cooperation). The passage states each account but not its prediction; the solver must derive that distraction predicts unspecific added error and integration a consistent shift, then see that the key shows the shift without the error. A is the distraction prediction in the key’s frame; C fits both; D is an irrelevant property of the shots. The key restates the paper’s real result (longer predicted trajectories, unchanged radial error) as a hypothetical. Grep grunt, grunting, tennis across all skills, waves and official items: no item on this premise (only worm grunting, a different subject).",
+      "band7_moves": [
+        "weaken polarity",
+        "two named explanations; predictions left for the solver to derive",
+        "key is evidence only one account predicts (shift without added error)",
+        "OPP in the key’s frame",
+        "TRAP: self-report consistent with both"
+      ],
+      "word_count": 118,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "subject replaced: the dog and wolf oxytocin premise (domestication vs life experience, similarly raised wolves) repeats live TSP w3b3_05 (Udell pointing) and pending Inferences w6b2_15 (Wolf Science Center); new item on tennis grunting, distraction vs multisensory integration (Muller, Jauernig, Canal-Bruland 2019, fetched), weaken polarity kept, claim appended to claims.txt"
+        ],
+        "status": "fixed",
+        "note": "blind answer refers to the original item; the replacement was solved fresh after writing and has one defensible answer"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "the passage gives each account but not its prediction; the solver must derive unspecific error versus a consistent shift and see that the key shows the shift without added error; A is the distraction prediction in the key frame, C fits both"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w8b3_05",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description supports a two-part claim across two species (street trees both grow faster and die more often than rural trees of the same species)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Municipal greening programs frequently plant street trees to expand urban canopy cover, but trees lining roadways experience conditions quite different from those in intact forests. Ian A. Smith, Victoria K. Dearborn, and Lucy R. Hutyra compared a 2005–2006 census of street trees in Boston, Massachusetts, and a 2014 resurvey with measurements from rural forest stands at Harvard Forest, also in Massachusetts, focusing on two native species common to both settings: red oak and red maple. The researchers concluded that street trees “live fast, die young”: compared with rural trees of the same species, they grow considerably faster but also die at substantially higher rates.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "For both red oaks and red maples, trees on Boston streets had greater trunk diameter growth and higher mortality than trees of the same species in the rural forest did.",
+        "On Boston streets, red maples had greater trunk diameter growth than red oaks did, whereas red oaks had higher mortality than red maples did.",
+        "For both red oaks and red maples, trees on Boston streets had a larger average trunk diameter in 2006 than trees of the same species in the rural forest did.",
+        "For both species, trees on Boston streets grew faster than rural trees did, with red maples on the streets growing more than four times as fast as red maples in the rural forest."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Growth and Mortality of Red Oaks and Red Maples on Boston Streets and in a Rural Massachusetts Forest, 2006–2014",
+        "columns": [
+          "Species and setting",
+          "Average trunk diameter in 2006 (cm)",
+          "Trunk diameter growth (cm per year)",
+          "Mortality (% of trees per year)"
+        ],
+        "rows": [
+          [
+            "Red oak, rural forest",
+            "36.2",
+            "0.33",
+            "0.12"
+          ],
+          [
+            "Red oak, Boston streets",
+            "37.9",
+            "0.82",
+            "4.82"
+          ],
+          [
+            "Red maple, rural forest",
+            "19.2",
+            "0.21",
+            "1.08"
+          ],
+          [
+            "Red maple, Boston streets",
+            "19.3",
+            "0.97",
+            "2.86"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion has two parts: compared with rural trees “of the same species,” street trees “grow considerably faster” but “also die at substantially higher rates.” Choice A states both parts for both species, and the table confirms it: red oaks grew 0.82 cm per year on streets versus 0.33 in the forest and died at 4.82% versus 0.12% per year; red maples grew 0.97 versus 0.21 and died at 2.86% versus 1.08%.",
+      "distractors": {
+        "B": {
+          "recipe": "accurate but wrong comparison axis (species against species, not street against forest)",
+          "why_wrong": "The figures are accurate (0.97 vs 0.82 cm; 4.82% vs 2.86%), but the conclusion compares street trees with rural trees of the same species, not one species with the other."
+        },
+        "C": {
+          "recipe": "accurate but wrong measure (size, not growth or mortality)",
+          "why_wrong": "Street trees were slightly larger in 2006 (37.9 vs 36.2 cm; 19.3 vs 19.2 cm), but trunk size says nothing about how fast trees grew or how often they died."
+        },
+        "D": {
+          "recipe": "half of the two-part claim (growth only)",
+          "why_wrong": "The growth figures are accurate (0.97 is more than four times 0.21), but the choice says nothing about mortality, the “die young” half of the conclusion."
+        }
+      },
+      "models": [
+        "3.26",
+        "3.18",
+        "2.42"
+      ],
+      "sources": [
+        {
+          "what": "Smith, Dearborn, Hutyra 2019, PLoS ONE 14:e0215846, Live fast, die young: Accelerated growth, mortality, and turnover in street trees: 2005–06 census of Boston street trees and 2014 resurvey compared with rural Harvard Forest stands; Table 1: Quercus rubra rural/urban mean 2006 DBH 36.2/37.9 cm, DBH growth 0.33/0.82 cm per year, mortality 0.12/4.82 % stems per year; Acer rubrum rural/urban 19.2/19.3, 0.21/0.97, 1.08/2.86 (shared dominant native species); all values copied from Table 1",
+          "url": "https://doi.org/10.1371/journal.pone.0215846"
+        }
+      ],
+      "notes": "Band 6 (life science, urban ecology). Every wrong option is an accurate reading in the key's frame that fails on one part: wrong comparison axis, wrong measure, or half of the two-part claim. Table values are the paper's means (standard errors dropped); 'trunk diameter' renders DBH. The phrase 'live fast, die young' is the paper's title. Grep street tree, Harvard Forest: bank items on street trees concern ginkgo smell, Crepis seeds and Santiago shade, not growth and mortality.",
+      "band7_moves": [],
+      "word_count": 105,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 13,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "template planned at band 6; every wrong option is accurate in the key frame and fails on one part (axis, measure, half of the claim)"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w8b3_06",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates an attitude claim with an indirect verb (the sea's danger is a burden to be borne without complaint)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "The Good Hope is a 1900 play by Herman Heijermans, translated from the Dutch in 1912 by Harriet Gampert Higgins. During a storm while her sons are at sea, Kneirtje, a fisherman’s widow, intimates that the perils of the sea constitute a burden that fishing communities must endure without complaint: ______",
+      "stem": "Which quotation from The Good Hope most effectively illustrates the claim?",
+      "options": [
+        "“My husband was a fisherman. One out of a thousand. When the lead was dropped he could tell by the taste of the sand where they were. Often in the night he’d say we are on the 56th and on the 56th they’d be.”",
+        "“A tale? Ach, Miss, life on the sea is no tale. Nothing between yourself and eternity but the thickness of a one-inch plank. It’s hard on the men, and hard on the women.”",
+        "“Bilge water, as in every ship! The barrels floating! Tell that to your grandmother, not to an old sailor’s wife. Skipper Hengst is a child, eh!”",
+        "“Go to bed and pray. Prayer is the only consolation. A sailor’s wife must not be weak. In a month or two it will storm again; each time again. And there are many fishermen on the sea besides our boys.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: the sea’s perils are a recurring burden for fishing communities, and it is a burden they “must endure without complaint.” In choice D, Kneirtje warns that “it will storm again; each time again,” reminds her listener that many other fishermen share the risk, and insists, “A sailor’s wife must not be weak,” telling her listener to pray rather than give way to fear.",
+      "distractors": {
+        "A": {
+          "recipe": "nearby emotion of the same speaker (pride in her husband's skill)",
+          "why_wrong": "Kneirtje praises her husband’s skill as a fisherman; nothing here concerns danger or how families should bear it."
+        },
+        "B": {
+          "recipe": "half-match (the danger and the burden, but no call to endure it quietly)",
+          "why_wrong": "Kneirtje acknowledges that the sea is dangerous and “hard on the women,” but she says nothing about bearing that hardship without complaint."
+        },
+        "C": {
+          "recipe": "opposite stance (dismisses the danger)",
+          "why_wrong": "Here Kneirtje scoffs at fears about a ship’s condition, denying the danger rather than presenting it as a burden to be endured."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.11",
+        "3.37"
+      ],
+      "sources": [
+        {
+          "what": "Herman Heijermans, The Good Hope: A Drama of the Sea in Four Acts, translated by Harriet Gampert Higgins, The Drama no. 8, November 1912 (Project Gutenberg eBook #58473); all four quotations are speeches of Kneirtje (KNEIR.), copied from this text with the double hyphen set as a closed em dash; D is from the Act III storm scene with Jo, A and B from her talk with Clementine, C from Act II",
+          "url": "https://www.gutenberg.org/ebooks/58473"
+        },
+        {
+          "what": "Op hoop van zegen written in the last two months of 1900, premiered 24 December 1900 (Dutch Wikipedia)",
+          "url": "https://nl.wikipedia.org/wiki/Op_hoop_van_zegen_(toneelstuk)"
+        }
+      ],
+      "notes": "Band 7 (literature, translated drama). Heijermans and The Good Hope appear in no official item of any skill and in no item or claim of ours (grep Heijermans, Good Hope, Kneirtje). Indirect verb 'intimates'; distractors are the same speaker in a nearby emotion (pride), a half-match that names the burden but not the stoic response, and the opposite stance (scoffing at danger). Quotations trimmed only at sentence boundaries: A ends before 'And what experiences he had sailing!', C before 'Isn't Hengst going', D starts after 'You never went on like this when Geert sailed with the Navy.' and ends before the stage direction. 'a frightened young woman' is Jo, who has just come in from the storm.",
+      "band7_moves": [
+        "indirect verb in the claim (intimates)",
+        "two-part claim; half-match distractor names the burden only",
+        "same speaker in a nearby emotion",
+        "opposite stance from the same speaker",
+        "translated pre-1929 drama"
+      ],
+      "word_count": 50,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "setup trimmed toward the model length (53 to 46 words); all four quotations checked word for word against Gutenberg #58473"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "indirect verb, two-part claim; B names the burden but not the stoic response, A the same speaker in a nearby emotion, C the opposite stance"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w8b3_07",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an art historian supports a claim made inside a rebuttal (whatever the commission's circumstances, the sculpture was designed around the fountain's purpose)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Emma Stebbins’s Angel of the Waters crowns Bethesda Fountain in New York City’s Central Park and is the only artwork in the park’s collection commissioned by the park’s own designers and administrators. Because Stebbins’s brother chaired the park committee responsible for statuary and fountains, some have suspected that the commission owed more to family ties than to her abilities. A student argues that, whatever role her brother played, this suspicion should not obscure how thoughtfully the sculpture was designed to suit the fountain’s purpose: commemorating the Croton Aqueduct, which first brought fresh water to the city in 1842.",
+      "stem": "Which quotation from a work by an art historian would be the most effective evidence for the student to include in support of this argument?",
+      "options": [
+        "“Stebbins chose imagery suited to the occasion the fountain marked: her angel recalls the Gospel of John’s angel who gave the Pool of Bethesda healing powers, its lily signifies purity, and the cherubs below stand for health, purity, peace, and temperance.”",
+        "“It strains belief that, of all the sculptors available, the commission happened to go to the sister of the man who chaired the committee on statuary; such circumstances should make us wary of any claim that the park’s administrators simply chose the most accomplished candidate.”",
+        "“However she came to receive it, the commission made Stebbins the first woman to receive a public art commission in New York City, and her angel has since become one of the most beloved works of art in all of Central Park.”",
+        "“Many viewers have speculated that Stebbins modeled the angel on her partner, the actress Charlotte Cushman, a reading that would make the figure, for all its public prominence, as much a private tribute to the woman she loved as a civic monument.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The student argues that the sculpture was “designed to suit the fountain’s purpose,” which was “commemorating the Croton Aqueduct, which first brought fresh water to the city.” Choice A shows how the design serves that occasion: an angel recalling the one who gave the Pool of Bethesda healing powers, a lily signifying purity, and cherubs standing for health and purity all evoke the clean water the aqueduct delivered.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: sides with the view the student sets aside",
+          "why_wrong": "This quotation presses the suspicion about family ties; it says nothing about how the sculpture suits the fountain’s purpose."
+        },
+        "C": {
+          "recipe": "TRAP: reconciliation that misses the claim (significance, not design)",
+          "why_wrong": "It sets aside how the commission came about, as the student does, but then praises the work’s historic and popular standing rather than showing that its design fits the aqueduct’s commemoration."
+        },
+        "D": {
+          "recipe": "OFF: a different meaning of the figure (personal, not the fountain's purpose)",
+          "why_wrong": "A possible model for the angel concerns the sculptor’s private life, not the fountain’s purpose of commemorating clean water."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.33",
+        "3.21"
+      ],
+      "sources": [
+        {
+          "what": "Central Park Conservancy, Bethesda Fountain: Angel of the Waters is the only artwork in Central Park's collection commissioned by the park's designers and administrators; commission awarded to Emma Stebbins; many speculate the angel was modeled on her partner, the actress Charlotte Cushman; dedication 1873; inspired by the passage in the Gospel of John describing an angel blessing the Pool of Bethesda and giving it healing powers; commemorates the opening of the Croton Aqueduct, which first brought fresh water to New York City in 1842; lily symbolizes purity; four cherubs represent peace, health, purity, and temperance; Stebbins the first woman to receive a public art commission in New York City; one of Central Park's most beloved works of art",
+          "url": "https://www.centralparknyc.org/locations/bethesda-fountain"
+        },
+        {
+          "what": "Wikipedia, Emma Stebbins: her brother was chairman of Central Park's Committee on Statuary, Fountains and Architectural Structure; rumors of nepotism surrounded the project",
+          "url": "https://en.wikipedia.org/wiki/Emma_Stebbins"
+        }
+      ],
+      "notes": "Band 7 (arts and history). The claim sits inside the student's rebuttal of the nepotism suspicion; B argues the rejected view, C reconciles but misses the design claim, D gives a rival meaning of the figure. Quotations are invented and unattributed (an unnamed art historian); every fact in them was checked clause by clause against the two pages: Gospel of John, Pool of Bethesda, healing powers, lily = purity, cherubs = peace, health, purity, temperance (CPC); brother chaired the statuary committee (Wikipedia); first woman to receive a public art commission in NYC, 'one of Central Park's most beloved works of art' (CPC); Cushman as possible model, 'many speculate' (CPC). The opinions ('strains belief', 'a private tribute') are the commentators' own and assert no new fact. Grep Stebbins, Bethesda: no item in any skill.",
+      "band7_moves": [
+        "claim inside a rebuttal",
+        "40 to 55 word quotations that argue",
+        "OPP: quotation siding with the rejected view",
+        "TRAP: reconciliation that misses the claim",
+        "OFF: rival reading of the same work"
+      ],
+      "word_count": 98,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "key reworded so it no longer echoes the passage (\"the aqueduct’s gift of clean water\" removed; the solver must link healing pool and purity to fresh water)",
+          "C: \"first woman to receive a public art commission from New York City\" changed to \"in New York City\" as on the Central Park Conservancy page",
+          "every clause of the four invented quotations checked against the Conservancy page and Wikipedia"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "claim sits inside a rebuttal and the quotations argue, but only A and D concern the design, and D plainly concerns a private meaning, so a strong student settles it in two steps"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w8b3_08",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion, treatment vs exposed control with a quantified two-part claim (one layer of white cloth cut the change by more than half in both kinds of light)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Nest-predation studies frequently use Japanese quail eggs placed in artificial nests. Suspecting that sunlight might alter the eggs’ coloration and thus their camouflage, Gustavo Liñan Cembrano and colleagues exposed quail eggs outdoors for a week in Spain’s Bay of Cádiz Natural Park, some in direct sunlight and others shaded by cloth, and measured how much each egg’s reflectance (the share of light it reflects) increased under visible light and under ultraviolet (UV) light. Even modest shading made a substantial difference: a single layer of white cloth cut the eggs’ change in reflectance by more than half in both kinds of light, as ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "eggs under one layer of black cloth increased in reflectance by about 20% in visible light and less than 1% in UV light, compared with about 106% and 71% for eggs in direct sunlight.",
+        "eggs under one layer of white cloth increased in reflectance by about 49% in visible light and about 26% in UV light, compared with about 106% and about 71% for eggs left in direct sunlight.",
+        "eggs under one layer of white cloth increased in reflectance by about 26% in UV light, compared with about 71% for eggs left in direct sunlight.",
+        "eggs under two layers of white cloth increased in reflectance by about 53% in visible light, compared with about 49% for eggs under one layer of white cloth."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Increase in Reflectance of Japanese Quail Eggs after One Week Outdoors",
+        "columns": [
+          "Treatment",
+          "Increase in visible-light reflectance (%)",
+          "Increase in UV reflectance (%)",
+          "Radiation received (W/m²)"
+        ],
+        "rows": [
+          [
+            "Direct sunlight",
+            "106.07",
+            "71.44",
+            "730"
+          ],
+          [
+            "One layer of white cloth",
+            "48.64",
+            "25.56",
+            "224"
+          ],
+          [
+            "Two layers of white cloth",
+            "52.78",
+            "13.55",
+            "160"
+          ],
+          [
+            "Four layers of white cloth",
+            "37.08",
+            "7.38",
+            "97"
+          ],
+          [
+            "One layer of black cloth",
+            "20.26",
+            "0.14",
+            "7"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement says that a single layer of white cloth cut the change in reflectance “by more than half in both kinds of light.” Choice B gives both comparisons: about 49% versus about 106% in visible light and about 26% versus about 71% in UV light, and both shaded values are less than half of the sunlit ones (48.64 and 25.56 against 53.04 and 35.72).",
+      "distractors": {
+        "A": {
+          "recipe": "wrong group (black cloth instead of a single white layer)",
+          "why_wrong": "The figures are accurate, but they describe eggs under black cloth, not under the single layer of white cloth the statement is about."
+        },
+        "C": {
+          "recipe": "half of the two-part claim (UV only)",
+          "why_wrong": "The UV comparison is accurate and shows a cut of more than half, but the statement says this happened in both kinds of light, and the visible-light comparison is missing."
+        },
+        "D": {
+          "recipe": "accurate but irrelevant comparison (two layers vs one, not shading vs sunlight)",
+          "why_wrong": "The values are accurate, but comparing two layers with one layer says nothing about how much a single white layer reduced the change relative to direct sunlight."
+        }
+      },
+      "models": [
+        "3.46",
+        "3.38",
+        "2.5"
+      ],
+      "sources": [
+        {
+          "what": "Liñan Cembrano, Castro, Amat, Perez, Rendón, Ramo 2021, PeerJ 9:e11725, Quail eggs in artificial nests change their coloration when exposed to ambient conditions: quail eggs widely used in nest predation experiments; eggs exposed for a week in direct sunlight or shaded by one, two or four layers of white cloth or one layer of black cloth; study site facilities from the Parque Natural Bahía de Cádiz; Table 2 increases in egg reflectance after a week (VIS / UV %) and received illuminance (W/m2): direct sunlight 106.07/71.44, 730; 1 white layer 48.64/25.56, 224; 2 white layers 52.78/13.55, 160; 4 white layers 37.08/7.38, 97; 1 black layer 20.26/0.14, 7; values copied from Table 2",
+          "url": "https://doi.org/10.7717/peerj.11725"
+        }
+      ],
+      "notes": "Band 6 (life science, field methods). The trap is the quantifier 'in both kinds of light': C is accurate and a cut of more than half, but for UV only. D is a real non-monotonic quirk in the data (two white layers changed more in visible light than one). Checked with Python: 48.64 < 106.07/2 = 53.04 and 25.56 < 71.44/2 = 35.72. 'Radiation received' renders the paper's 'Received radiation, Illum. (W/m2)'. Grep quail egg, artificial nest coloration: no item in any skill.",
+      "band7_moves": [],
+      "word_count": 104,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "template planned at band 6; quantifier trap (both kinds of light) with an accurate UV-only option and a real non-monotonic quirk"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w8b3_09",
+      "template": "Q2_P8_quantifier",
+      "subtype": "Data description supports a 'for each' claim (every increase in cement raised vapor resistance for both soil mixtures)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Builders frequently add cement to rammed earth, a construction material made of compacted moist soil, to strengthen it. Because trapped moisture can weaken earthen walls and increase their thermal conductivity, the ease with which water vapor diffuses through them matters. Piotr Narloch, Wojciech Piątkiewicz, and Barbara Pietruszka prepared samples of a sandy soil mixture and a gravelly one containing 0%, 3%, 6%, or 9% cement and measured each sample’s water vapor resistance factor (higher values indicate that vapor passes through less easily). They concluded that, regardless of the soil mixture, adding more cement makes rammed earth more resistant to water vapor.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "For each soil mixture, every increase in cement content was accompanied by an increase in thermal conductivity.",
+        "For the gravelly mixture, each increase in cement content raised the water vapor resistance factor, from 16.6 with no cement to 31.8 with 9% cement.",
+        "With 9% cement, the gravelly mixture had a higher water vapor resistance factor than the sandy mixture did, at 31.8 compared with 27.9.",
+        "For both soil mixtures, the water vapor resistance factor rose with each increase in cement content, reaching 27.9 or more with 9% cement."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Properties of Rammed Earth Samples with Different Amounts of Cement",
+        "columns": [
+          "Soil mixture and property",
+          "0% cement",
+          "3% cement",
+          "6% cement",
+          "9% cement"
+        ],
+        "rows": [
+          [
+            "Sandy mixture: water vapor resistance factor",
+            "16.6",
+            "21.3",
+            "24.1",
+            "27.9"
+          ],
+          [
+            "Sandy mixture: thermal conductivity (W/(m·K))",
+            "0.74",
+            "0.72",
+            "0.72",
+            "0.72"
+          ],
+          [
+            "Gravelly mixture: water vapor resistance factor",
+            "16.6",
+            "21.5",
+            "25.4",
+            "31.8"
+          ],
+          [
+            "Gravelly mixture: thermal conductivity (W/(m·K))",
+            "0.70",
+            "0.75",
+            "0.68",
+            "0.69"
+          ]
+        ],
+        "note": "The water vapor resistance factor has no units."
+      },
+      "figure": null,
+      "explanation": "The conclusion says that “regardless of the soil mixture,” more cement makes rammed earth more resistant to water vapor, which in the table means a higher water vapor resistance factor. Choice D reports that pattern for both mixtures: 16.6, 21.3, 24.1, and 27.9 for the sandy mixture and 16.6, 21.5, 25.4, and 31.8 for the gravelly one, rising with each increase in cement.",
+      "distractors": {
+        "A": {
+          "recipe": "inaccurate and wrong measure (thermal conductivity)",
+          "why_wrong": "Thermal conductivity is not the property in the conclusion, and the statement is false: it fell or stayed flat for the sandy mixture (0.74 to 0.72) and went up and down for the gravelly one."
+        },
+        "B": {
+          "recipe": "accurate but partial (one mixture only)",
+          "why_wrong": "The figures are accurate, but they cover only the gravelly mixture, while the conclusion is about both mixtures (“regardless of the soil mixture”)."
+        },
+        "C": {
+          "recipe": "accurate but irrelevant comparison (mixture against mixture at one cement level)",
+          "why_wrong": "Comparing the two mixtures at 9% cement says nothing about whether adding cement raised vapor resistance within each mixture."
+        }
+      },
+      "models": [
+        "3.20",
+        "3.24",
+        "3.23"
+      ],
+      "sources": [
+        {
+          "what": "Narloch, Piątkiewicz, Pietruszka 2021, Materials 14:2249, The Effect of Cement Addition on Water Vapour Resistance Factor of Rammed Earth (Warsaw University of Technology; Building Research Institute, Warsaw): CSRE walls made by ramming layers of moist soil-cement mixture in formwork; increasing humidity in materials raises thermal conductivity and lowers compressive and tensile strength; soil mixture 703 (70% sand, 30% silt and clay) and 433 (40% sand, 30% gravel, 30% silt and clay) with 0, 3, 6, 9% cement; Table 4 average water vapour resistance factor 703: 16.6, 21.3, 24.1, 27.9; 433: 16.6, 21.5, 25.4, 31.8; thermal conductivity 703: 0.74, 0.72, 0.72, 0.72; 433: 0.70, 0.75, 0.68, 0.69 W/(mK); an increase of cement addition increases the diffusion resistance",
+          "url": "https://doi.org/10.3390/ma14092249"
+        }
+      ],
+      "notes": "Band 6 (technology and engineering). Quantified claim ('regardless of the soil mixture', each increase): B is accurate for one mixture only; C compares mixtures at one level; A misreads the other property in the table. 'Sandy' renders mixture 703 and 'gravelly' 433, from the paper's grain-size descriptions. Predicates checked with Python. Grep rammed earth: the bank's one rammed-earth item is a Rhetorical Synthesis contrast with adobe, not this premise.",
+      "band7_moves": [],
+      "word_count": 102,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "rammed-earth definition sentence rewritten: the live RS item w5b3_23 defines the technique the same way (damp soil compressed between forms, layer by layer); premise (cement and vapour resistance) kept as distinct",
+          "second sentence uses \"thermal conductivity\" as the source does; passage trimmed"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "template planned at band 6; for-each quantifier with an accurate one-mixture option and an accurate cross-mixture option"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.hard.w8b3_10",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description supports a claim about when a trend began; the passage frames displacement of work animals, which shows in the animal counts, not the tractor counts",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "During the twentieth century, mechanization gradually replaced the horses and mules that had powered agricultural work in the United States. Farmers began adopting gasoline-powered tractors around 1910, but early models were too large to be practical for smaller farms; lighter, less expensive tractors became available around 1915, and design improvements in the 1920s enabled farmers to use tractors for cultivation as well as for plowing. Drawing on Census of Agriculture figures compiled by the US Department of Agriculture, a student claims that tractors did not begin displacing work animals on a substantial scale until after the 1910s.",
+      "stem": "Which choice best describes data from the table that support the student’s claim?",
+      "options": [
+        "Farms had more horses and mules in 1920, when they already had about 246,000 tractors, than in 1910, but they had about 6 million fewer by 1930.",
+        "The number of tractors on farms increased in every period shown from 1920 to 1959, rising from about 246,000 to about 4.5 million.",
+        "In 1959, farms had fewer horses and mules and more tractors than in any other year shown, at about 3.0 million and about 4.5 million, respectively.",
+        "The number of horses and mules on farms fell by a similar amount in every period shown, from about 24 million in 1910 to about 3 million in 1959."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Horses and Mules and Tractors on US Farms, 1910–1959",
+        "columns": [
+          "Year",
+          "Horses and mules (millions)",
+          "Tractors (thousands)"
+        ],
+        "rows": [
+          [
+            "1910",
+            "24.0",
+            "no data available"
+          ],
+          [
+            "1920",
+            "25.2",
+            "246"
+          ],
+          [
+            "1930",
+            "18.9",
+            "920"
+          ],
+          [
+            "1940",
+            "13.9",
+            "1,567"
+          ],
+          [
+            "1950",
+            "7.6",
+            "3,251"
+          ],
+          [
+            "1959",
+            "3.0",
+            "4,489"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student’s claim is about displacement, which shows in the table as a falling number of horses and mules, and about timing: no substantial displacement in the 1910s, even though farmers had begun adopting tractors around 1910. Choice A shows both parts: farms had more horses and mules in 1920 (25.2 million) than in 1910 (24.0 million) despite about 246,000 tractors, and then about 6.3 million fewer by 1930 (18.9 million).",
+      "distractors": {
+        "B": {
+          "recipe": "accurate but wrong measure (tractor adoption, not displacement of animals)",
+          "why_wrong": "The tractor figures are accurate, but rising tractor numbers alone do not show when work animals began to be displaced, and they say nothing about the 1910s."
+        },
+        "C": {
+          "recipe": "levels instead of changes",
+          "why_wrong": "The 1959 figures are accurate, but the fewest animals and most tractors in the last year shown say nothing about when the decline in work animals began."
+        },
+        "D": {
+          "recipe": "inaccurate constancy reading",
+          "why_wrong": "This is false: the number of horses and mules rose from 1910 to 1920 before falling, and the later decreases varied (about 6.3 million from 1920 to 1930 but about 4.6 million from 1950 to 1959)."
+        }
+      },
+      "models": [
+        "3.13",
+        "3.40",
+        "2.22"
+      ],
+      "sources": [
+        {
+          "what": "USDA National Agricultural Statistics Service, Trends in U.S. Agriculture: Mechanization (page and its CSV, Farm Mechanization 1900-1997, source Census of Agriculture): machines gradually replaced horses and mules on the farm; farmers began adopting the gasoline-powered tractor around 1910; early tractors quite large and not practical for smaller farms; widespread use did not take place until lighter and less expensive tractors became available around 1915; improvements in design during the 1920s allowed tractors to be used during cultivation in addition to plowing; horses and mules 1910 24,042,882, 1920 25,199,552, 1930 18,885,856, 1940 13,931,531, 1950 7,603,910, 1959 2,955,256; tractors 1920 246,083, 1930 920,021, 1940 1,567,430, 1950 3,251,119, 1959 4,489,286 (no 1910 tractor count); rounded to one decimal (millions) and to thousands",
+          "url": "https://www.nass.usda.gov/Publications/Trends_in_U.S._Agriculture/Mechanization/index.php"
+        }
+      ],
+      "notes": "Band 7 attempt (history and technology, agricultural mechanization). Reviewer replacement: the earlier Madrid conscript draft repeated the premise of pending CoE Q2_P4_trend.hard.w6b4_10 (adult height as a gauge of childhood conditions). The claim is about displacement and timing; the solver must read displacement from the animal column (the table also offers tractor counts), check the 1910s against the 1920s, and combine both columns in 1920. B is the key’s frame on the tradeoff’s other measure, C gives levels, D a false constancy. Predicates checked with Python: 25.2 > 24.0; 25.2 - 18.9 = 6.3; 7.6 - 3.0 = 4.6; tractors rise at every step. Grep tractor, mules, horses on farms, mechanization across all skills, waves and official items: no item on this premise.",
+      "band7_moves": [
+        "trend matters only through the passage (displacement read from animal counts)",
+        "key combines two columns and two periods",
+        "distractor in the key’s frame on the wrong measure (tractors)",
+        "levels instead of changes",
+        "inaccurate constancy reading"
+      ],
+      "word_count": 97,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 13,
+        "fixes": [
+          "subject replaced: adult height as a gauge of childhood conditions repeats pending CoE Q2_P4_trend.hard.w6b4_10 (NCD-RisC heights); new item on US farm horses and mules against tractors, 1910 to 1959, from the USDA NASS Census of Agriculture series (page and CSV fetched), claim appended to claims.txt"
+        ],
+        "status": "fixed",
+        "note": "blind answer refers to the original item; the replacement was solved fresh after writing and has one defensible answer"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "needs two columns and two periods, and B is an accurate same-frame option on the wrong measure, but the claim names work animals, so the column choice is easy"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w8b3_11",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part claim (dread of a lonely old age, and the son as the last hope against it)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The Lonely Way is a 1904 play by Arthur Schnitzler, translated from the German by Edwin Björkman. Julian Fichtner, an aging painter, is the secret father of a young officer named Felix. Julian acknowledges that he dreads a solitary old age and regards Felix as the only remaining person who could rescue him from it: ______",
+      "stem": "Which quotation from The Lonely Way most effectively illustrates the claim?",
+      "options": [
+        "“His unspoiled nature affects me very pleasantly—it makes me actually feel younger. Were he not my son, I might almost envy him—and not on account of his youth alone.”",
+        "“Can’t you understand, Sala, that he represents my last hope? . . . That actually I haven’t got anything or anybody left but him? . . . That wherever I turn, I find nothing but emptiness? . . . That I am horrified by the loneliness awaiting me?”",
+        "“After a certain age it would perhaps be better never to put your foot in any place where your earlier years were spent. It is so rare to find things and people the same as when you left them.”",
+        "“Oh, Sala, what pitiful fictions I have had to steal, and beg, and buy, during these last years! It gives me nausea to look back at it, and it horrifies me to look ahead.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Julian dreads a solitary old age, and he regards Felix as the one person who could rescue him from it. In choice B he says he is “horrified by the loneliness awaiting me” and that Felix “represents my last hope,” since he has no one “left but him.”",
+      "distractors": {
+        "A": {
+          "recipe": "half-match (fondness for the son, no dread of loneliness)",
+          "why_wrong": "Julian speaks warmly of Felix and of feeling younger near him, but he says nothing about fearing a lonely old age."
+        },
+        "C": {
+          "recipe": "off-target (reluctance to revisit the past)",
+          "why_wrong": "Julian reflects on how places and people change over time; the quotation mentions neither loneliness nor Felix."
+        },
+        "D": {
+          "recipe": "half-match (dread of the future, no son)",
+          "why_wrong": "Julian is horrified “to look ahead,” but the quotation does not present Felix as the person who could rescue him."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.35",
+        "3.34"
+      ],
+      "sources": [
+        {
+          "what": "Arthur Schnitzler, The Lonely Way; Intermezzo; Countess Mizzie, translated from the German by Edwin Björkman (1915), Project Gutenberg eBook #29745: The Lonely Way (Der einsame Weg), drama in five acts, 1903 (1904), first performed Deutsches Theater, Berlin, 13 February 1904; Felix enters wearing the uniform of a uhlan; Julian says 'Were he not my son'; all four quotations are Julian's speeches to Sala, copied from this text with the double hyphen set as a closed em dash and the source's ellipses set as spaced periods",
+          "url": "https://www.gutenberg.org/ebooks/29745"
+        }
+      ],
+      "notes": "Medium (literature, translated drama). Schnitzler and The Lonely Way appear in no official item of any skill and in no item or claim of ours (grep). Two half-matches split the claim's two parts (A: the son without the dread; D: the dread without the son) and C is off-target, the medium pattern. B keeps the source's '?...' as '? . . .'. 'cavalry officer' renders the uhlan's uniform; Julian is a painter (he speaks of a picture he painted).",
+      "band7_moves": [],
+      "word_count": 56,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "setup trimmed toward the model length (61 to 53 words); quotations checked word for word against Gutenberg #29745"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w8b3_12",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a contrast claim (another woman's advantages owed to money rather than to her own qualities)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The Rose-Garden Husband is a 1915 novel by Margaret Widdemer. Phyllis Braithwaite, an overworked city librarian, glimpses Eva Atkinson, a woman from her hometown who now lives in luxury. Phyllis privately attributes Eva’s good fortune to her family’s wealth rather than to any superior qualities of Eva’s own: ______",
+      "stem": "Which quotation from The Rose-Garden Husband most effectively illustrates the claim?",
+      "options": [
+        "“Most people rather liked the face Phyllis saw in the mirror; but to her own eyes . . . the tired, twenty-five-year-old, workaday face in the green glass was dreadful.”",
+        "“‘Eva never was as pretty as I was!’ her rebellious thoughts went on. You think things, you know, that you’d never say aloud.”",
+        "“What made her feel worst . . . was that she’d had so much more raw material than Eva! And the world had given Eva a chance because her father was rich.”",
+        "“I’m sick of working hard fifty-one weeks out of fifty-two for board and lodging and carfare and shirtwaists and the occasional society of a few girls who don’t get any more out of life than I do!”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Phyllis credits Eva’s good fortune to her family’s wealth, and not to Eva’s own superior qualities. In choice C, Phyllis reflects that “the world had given Eva a chance because her father was rich” and that she herself had “so much more raw material than Eva,” so Eva’s advantages came from money, not merit.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target (Phyllis's view of her own looks)",
+          "why_wrong": "This concerns how Phyllis sees her own tired face; it says nothing about Eva or about what gave Eva her advantages."
+        },
+        "B": {
+          "recipe": "half-match (Eva no better than Phyllis, but no mention of wealth)",
+          "why_wrong": "Phyllis insists that Eva was never prettier than she was, but she does not attribute Eva’s good fortune to her family’s money."
+        },
+        "D": {
+          "recipe": "keyword lure (money and hard work, but not Eva)",
+          "why_wrong": "Phyllis complains about her own hard work and meager pay; she does not explain Eva’s good fortune at all."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.13",
+        "3.34"
+      ],
+      "sources": [
+        {
+          "what": "Margaret Widdemer, The Rose-Garden Husband (Philadelphia: J. B. Lippincott, published January 27, 1915), Project Gutenberg eBook #26635, chapter I: Phyllis Braithwaite, assistant for the Children's Department, Greenway Branch, City Public Library; meets Eva Atkinson, daughter of her hometown's Principal Grocer, now with a car and heaps of money; all four quotations copied from this text (italic markers dropped; the double hyphen in the aside of C and the clause in A are omitted with spaced ellipses)",
+          "url": "https://www.gutenberg.org/ebooks/26635"
+        }
+      ],
+      "notes": "Medium (literature, American novel). Widdemer and this novel appear in no official item of any skill and in no item or claim of ours (grep). C omits the aside 'and she entertained the thought with a whimsical consciousness of its impertinent vanity'; A omits 'fresh from the dazzling vision of that Eva Atkinson ... the tired' clause, keeping 'the tired, twenty-five-year-old, workaday face'. B is the half-match (no wealth), D the keyword lure (money, but about Phyllis). Eva's money: the source says 'heaps of money' and 'the world had given Eva a chance because her father was rich'.",
+      "band7_moves": [],
+      "word_count": 48,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "setup trimmed (52 to 48 words); quotations checked against Gutenberg #26635 (nested quotation marks converted, italics dropped, ellipses at the omitted asides)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w8b3_13",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim (concentrated feeding inside the stipe makes it break)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Large grazers such as sea urchins can control the abundance of seaweeds, but tiny grazers such as amphipods (small crustaceans) eat little individually, so their impact is often assumed to be minor. Off northern-central Chile, however, Lars Gutow and colleagues found two amphipod species living in burrows inside the stipes—the stalklike stems—of the kelp Lessonia berteroana, where groups of them feed on the surrounding tissue. The researchers concluded that because this feeding is concentrated in structurally important tissue, it causes stipes to break, costing the kelp a substantial share of its biomass.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Most of the broken Lessonia stipes that the researchers examined had snapped at the location of an amphipod burrow.",
+        "When kept in laboratory tanks, the two amphipod species also fed readily on several other kinds of seaweed.",
+        "Lessonia individuals without amphipod burrows were frequently grazed by sea urchins living on the same stretch of rocky coast.",
+        "Amphipod burrows were found more often in the stipes of large Lessonia individuals than in those of small ones."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that the amphipods’ concentrated feeding “causes stipes to break.” If most broken stipes snapped exactly where an amphipod burrow was, as choice A says, that would tie the breakage to the amphipods’ feeding site and support the conclusion.",
+      "distractors": {
+        "B": {
+          "recipe": "off-target (diet in the laboratory)",
+          "why_wrong": "What the amphipods will eat in tanks says nothing about whether their feeding inside Lessonia stipes makes the stipes break."
+        },
+        "C": {
+          "recipe": "wrong subject (urchin grazing on unburrowed kelp)",
+          "why_wrong": "This concerns damage done by sea urchins to kelp without burrows, not damage done by the amphipods."
+        },
+        "D": {
+          "recipe": "off-target (where burrows occur, not what they do)",
+          "why_wrong": "Knowing which kelp the amphipods prefer does not show that their burrows cause stipes to break."
+        }
+      },
+      "models": [
+        "2.21",
+        "2.38",
+        "1.17"
+      ],
+      "sources": [
+        {
+          "what": "Gutow, Poore, Díaz Poblete, Villalobos, Thiel 2020, Proc. R. Soc. B 287:20200330, Small burrowing amphipods cause major damage in a large kelp: large herbivores such as sea urchins and fish control macrophyte biomass while mesograzers have low per capita feeding rates; amphipods Sunamphitoe lessoniophila and Bircenna sp. construct burrows in stipes of subtidal Lessonia berteroana in northern-central Chile; aggregations within burrows and localized feeding lead to stipe breakage and loss of substantial algal biomass (24–44% for the local population)",
+          "url": "https://doi.org/10.1098/rspb.2020.0330"
+        }
+      ],
+      "notes": "Medium (life science, marine ecology). One-step operationalization of the causal claim: the key places breakage at the feeding site; distractors are off-target or wrong subject, none flatly contradicted by the passage. Grep Lessonia, Sunamphitoe, amphipod: bank amphipod items concern hadal microplastics.",
+      "band7_moves": [],
+      "word_count": 94,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "passage trimmed slightly"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w8b3_14",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion, pairwise comparison in one year (best intercropping pattern vs the better maize monoculture)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Baoru Sun and colleagues compared the economic performance of five planting arrangements in northeast China: maize grown alone in evenly spaced rows, maize grown alone in alternating wide and narrow rows, alfalfa (a livestock feed crop) grown alone, and maize intercropped with either one or two rows of alfalfa in the wide rows. For each arrangement, they calculated the value of the crops produced per hectare. Combining the two crops could pay off: in 2013, for example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "alfalfa grown alone produced about $4,220 worth of crops per hectare, more than maize intercropped with one row of alfalfa produced.",
+        "maize grown alone in alternating rows produced about $4,250 worth of crops per hectare, more than maize intercropped with two rows of alfalfa in the wide rows produced.",
+        "maize grown alone in even rows produced about $3,660 worth of crops per hectare, less than maize grown alone in alternating rows produced.",
+        "maize intercropped with one row of alfalfa produced about $4,540 worth of crops per hectare, while maize grown alone in alternating rows produced about $3,900."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Value of Crops Produced under Five Planting Patterns in Northeast China (US dollars per hectare)",
+        "columns": [
+          "Planting pattern",
+          "2011",
+          "2013"
+        ],
+        "rows": [
+          [
+            "Maize alone, even rows",
+            "3,982",
+            "3,657"
+          ],
+          [
+            "Maize alone, alternating rows",
+            "4,253",
+            "3,895"
+          ],
+          [
+            "Alfalfa alone",
+            "2,992",
+            "4,222"
+          ],
+          [
+            "Maize with one row of alfalfa",
+            "4,441",
+            "4,536"
+          ],
+          [
+            "Maize with two rows of alfalfa",
+            "4,090",
+            "4,430"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example must show that combining the crops paid off in 2013. Choice D does: in 2013, maize intercropped with one row of alfalfa produced about $4,540 per hectare (4,536 in the table), more than the about $3,900 (3,895) produced by maize grown alone in alternating rows, the more valuable of the two maize-only patterns.",
+      "distractors": {
+        "A": {
+          "recipe": "reversed comparison",
+          "why_wrong": "In 2013 alfalfa alone produced 4,222 dollars per hectare, less than, not more than, the 4,536 dollars produced by maize with one row of alfalfa."
+        },
+        "B": {
+          "recipe": "wrong year (2011 value given for 2013)",
+          "why_wrong": "About 4,250 dollars is the 2011 value for maize in alternating rows; in 2013 it produced 3,895 dollars, less than the 4,430 dollars from maize with two rows of alfalfa."
+        },
+        "C": {
+          "recipe": "accurate but irrelevant (two maize-only patterns)",
+          "why_wrong": "The figures are accurate, but comparing the two ways of growing maize alone says nothing about whether combining maize with alfalfa paid off."
+        }
+      },
+      "models": [
+        "2.28",
+        "2.32",
+        "2.27"
+      ],
+      "sources": [
+        {
+          "what": "Sun, Peng, Yang, Li, Gao, Wang, Yan, Liu 2014, PLoS ONE 9:e110556, Alfalfa (Medicago sativa L.)/maize (Zea mays L.) intercropping provides a feasible way to improve yield and economic incomes in farming and pastoral areas of northeast China: five treatments (maize monoculture in even rows MME, in alternating wide and narrow rows MMW, alfalfa monoculture MA, maize with one row (IMA1) or two rows (IMA2) of alfalfa in wide rows); Table 2 total output value per unit area (USD per ha) 2011 / 2013: MME 3982.31 / 3656.77, MMW 4253.31 / 3894.69, MA 2991.92 / 4221.72, IMA1 4441.08 / 4536.26, IMA2 4090.10 / 4429.65 (rounded to whole dollars)",
+          "url": "https://doi.org/10.1371/journal.pone.0110556"
+        }
+      ],
+      "notes": "Medium (economics and agriculture). Full-clause options in one frame, as in the medium Q1 models; distractors are a reversed comparison, a misplaced year (2011 value attached to 2013), and an accurate comparison that does not involve intercropping. 'Value of crops produced' renders the paper's output value per unit area (OVPUA). Grep alfalfa, intercrop: bank intercropping items are maize with Brachiaria (Brazil) and pigeon pea (Malawi).",
+      "band7_moves": [],
+      "word_count": 77,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [
+          "D: \"about $3,890\" rounded to \"about $3,900\" (3,894.69)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w8b3_15",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion, condition vs control (hand cross-pollination vs open pollination shows a shortage of cross-pollination)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Flowers of Tecomella undulata, a tree of western India’s deserts, produce fruit only if they receive pollen from a different tree. Near Barmer, Rajasthan, Vineet Kumar Singh, Chandan Barman, and Rajesh Tandon compared fruit set under several pollination treatments, including flowers left accessible to visiting birds. They concluded that the trees probably produce fewer fruits than they potentially could because many flowers fail to receive pollen from other trees: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the conclusion?",
+      "options": [
+        "none of the flowers hand-pollinated with pollen from their own tree set fruit, compared with 84.62% of the flowers hand-pollinated with pollen from other trees.",
+        "84.62% of the flowers hand-pollinated with pollen from other trees set fruit, compared with only 38.46% of the flowers left open to natural pollinators.",
+        "38.46% of the flowers left open to natural pollinators set fruit, compared with none of the flowers that were enclosed in bags without being hand-pollinated.",
+        "none of the flowers that were enclosed in bags without being hand-pollinated set fruit, the same result as for flowers hand-pollinated with pollen from their own tree."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Fruit Set in Tecomella undulata Flowers under Four Pollination Treatments",
+        "columns": [
+          "Treatment",
+          "Number of flowers",
+          "Flowers that set fruit (%)"
+        ],
+        "rows": [
+          [
+            "Enclosed in a bag, not hand-pollinated",
+            "80",
+            "0"
+          ],
+          [
+            "Hand-pollinated with pollen from the same tree",
+            "130",
+            "0"
+          ],
+          [
+            "Hand-pollinated with pollen from other trees",
+            "130",
+            "84.62"
+          ],
+          [
+            "Left open to natural pollinators",
+            "130",
+            "38.46"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion is that flowers produce fewer fruits than they could because many “fail to receive pollen from other trees.” Choice B compares flowers that were certain to receive such pollen (hand cross-pollinated, 84.62% set fruit) with flowers left to natural pollinators (38.46%); the gap shows how much fruit the trees lose when cross-pollination falls short.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but supports a different point (self-incompatibility, not a shortage of cross-pollination)",
+          "why_wrong": "This comparison shows that the trees need pollen from other trees, which the text already states, but it does not show that flowers in nature are failing to get enough of it."
+        },
+        "C": {
+          "recipe": "accurate but wrong comparison (open pollination vs bagged flowers)",
+          "why_wrong": "Comparing open flowers with bagged ones shows that pollinators help, not that natural pollination falls short of what the flowers could achieve."
+        },
+        "D": {
+          "recipe": "accurate but irrelevant (two treatments with no fruit)",
+          "why_wrong": "Both treatments produced no fruit, which concerns self-pollination, not whether naturally pollinated flowers miss out on pollen from other trees."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.14",
+        "2.19"
+      ],
+      "sources": [
+        {
+          "what": "Singh, Barman, Tandon 2014, PLoS ONE 9:e102607, Nectar robbing positively influences the reproductive success of Tecomella undulata (Bignoniaceae): natural population of about 200 trees at Barmer, Rajasthan, western India; trees grow naturally in the desert tracts of western India; strictly self-incompatible; Table 1 % fruit set (flowers pollinated): spontaneous autogamy 0 (80), facilitated autogamy (self-pollinated with pollen from the same flower or tree) 0 (130), xenogamy 84.62 (130), open-pollinated control 38.46 (130); experimental cross-pollinations yielded greater fruit set than open pollinations, suggesting limitation of cross-pollination; pollinators are bulbuls, the nectar robber a sunbird",
+          "url": "https://doi.org/10.1371/journal.pone.0102607"
+        }
+      ],
+      "notes": "Medium (life science, plant reproduction). Condition (guaranteed cross-pollen) vs control (open pollination); A is the true comparison that supports self-incompatibility instead, C and D accurate comparisons of the wrong treatments. The apomixis row of the paper's table is left out. The conclusion paraphrases the paper's 'limitation of cross-pollination'. 'visiting birds' follows the paper (bulbul pollinators). Grep Tecomella: no item in any skill.",
+      "band7_moves": [],
+      "word_count": 69,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "conclusion softened to \"probably\" (paper: \"suggesting limitation of cross-pollination\")"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.medium.w8b3_16",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description supports a trend with a rise-then-fall shape (habitat loss sped up, slowed, then stopped)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "During the twentieth century, many natural habitats in the Camargue, the Rhône River delta in southern France, were converted into rice fields, saltworks, and other intensively exploited land. Drawing on aerial photographs and park surveys, Thomas Galewski and Vincent Devictor report how rapidly the area of natural habitats changed during successive periods. A student concludes that habitat loss accelerated after the early 1950s, then slowed, and eventually came to a halt.",
+      "stem": "Which choice best describes data from the table that support the student’s conclusion?",
+      "options": [
+        "Natural habitats were lost more slowly in each period than in the period before it, with the rate moving from −0.72 in 1942–1953 to +0.1 in 1991–2011.",
+        "The rate of change was negative in every period from 1942 to 1984, indicating that natural habitats were being lost throughout those years.",
+        "The rate of change went from −0.72 in 1942–1953 to −1.48 in 1953–1976, then to −0.47 in 1976–1984 and to +0.1 in 1991–2011.",
+        "The area of natural habitats in the Camargue was smaller at the end of 1976 than at any other time shown in the table."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Average Annual Rate of Change in the Area of Natural Habitats in the Camargue",
+        "columns": [
+          "Period",
+          "Average annual rate of change"
+        ],
+        "rows": [
+          [
+            "1942–1953",
+            "−0.72"
+          ],
+          [
+            "1953–1976",
+            "−1.48"
+          ],
+          [
+            "1976–1984",
+            "−0.47"
+          ],
+          [
+            "1991–2011",
+            "+0.1"
+          ]
+        ],
+        "note": "Negative values indicate a loss of area, and positive values indicate a gain."
+      },
+      "figure": null,
+      "explanation": "The conclusion describes three stages: habitat loss “accelerated after the early 1950s, then slowed, and eventually came to a halt.” Choice C traces all three: the rate became more negative (−0.72 to −1.48), then less negative (−0.47), and finally turned slightly positive (+0.1), meaning habitats were no longer being lost.",
+      "distractors": {
+        "A": {
+          "recipe": "inaccurate (misses the speed-up)",
+          "why_wrong": "Loss did not slow in every period: the rate went from −0.72 to −1.48 between the first two periods, so loss sped up before it slowed."
+        },
+        "B": {
+          "recipe": "accurate but partial (loss throughout, no change in speed or halt)",
+          "why_wrong": "Habitats were indeed lost in every period through 1984, but this says nothing about the loss speeding up, slowing, or stopping."
+        },
+        "D": {
+          "recipe": "inaccurate (wrong low point)",
+          "why_wrong": "The rate was still negative from 1976 to 1984, so habitats kept shrinking after 1976; the area was not at its smallest then."
+        }
+      },
+      "models": [
+        "2.12",
+        "2.22",
+        "2.2"
+      ],
+      "sources": [
+        {
+          "what": "Galewski, Devictor 2016, PLoS ONE 11:e0165542, When Common Birds Became Rare: Historical Records Shed Light on Long-Term Responses of Bird Communities to Global Change in the Largest Wetland of France: the Camargue is the largest wetland in France; natural areas and traditional farmland converted into intensive cultivated lands between 1942 and 1984, saltpans and rice fields increased; Table 1 annual rate of change of surface area in natural habitats 1942–53 −0.72, 1953–76 −1.48, 1976–84 −0.47, 1991–2011 +0.1; loss and gain estimated from aerial photographs for 1942–1984 and by the Regional Nature Park of the Camargue for 1991–2011",
+          "url": "https://doi.org/10.1371/journal.pone.0165542"
+        }
+      ],
+      "notes": "Medium (earth and environmental science, land use). Rise-then-fall shape as in 2.12; the table's rate column carries no unit in the source, so none is added (the note explains the sign). The 1984–1991 gap is the source's; D's 'smallest at the end of 1976' is false because loss continued to 1984. Grep Camargue: no item in any skill.",
+      "band7_moves": [],
+      "word_count": 72,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.medium.w8b3_17",
+      "template": "Q2_P5_control",
+      "subtype": "Data description supports a treatment effect, with a pre-treatment measurement in the display (burned vs unburned plots two years later, in both canopy conditions)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Oak seedlings in European forests frequently struggle against faster-growing competing vegetation. In southern Sweden, Linda K. Petersson and colleagues tested whether low-intensity surface fires, used in North America to promote oak regeneration, might also benefit European oaks. They established plots under closed canopy and in canopy gaps in spring 2016, burned some plots that autumn, measured competing woody vegetation each August, and concluded that burning reduced its height.",
+      "stem": "Which choice best describes data from the table that support the researchers’ conclusion?",
+      "options": [
+        "In August 2018, competing vegetation was shorter in burned plots than in unburned plots, both under closed canopy and in canopy gaps.",
+        "In August 2016, competing vegetation in burned and unburned closed-canopy plots was nearly the same height, at 94 and 95 centimeters.",
+        "In unburned canopy-gap plots, competing vegetation grew taller from August 2016 to August 2018, rising from 40 to 55 centimeters.",
+        "In August 2018, competing vegetation in burned plots was slightly shorter under closed canopy than in canopy gaps, at 37 and 39 centimeters."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Average Height of Competing Woody Vegetation in Oak Regeneration Plots (cm)",
+        "columns": [
+          "Plot type",
+          "August 2016",
+          "August 2018"
+        ],
+        "rows": [
+          [
+            "Closed canopy, not burned",
+            "95",
+            "105"
+          ],
+          [
+            "Closed canopy, burned",
+            "94",
+            "37"
+          ],
+          [
+            "Canopy gap, not burned",
+            "40",
+            "55"
+          ],
+          [
+            "Canopy gap, burned",
+            "58",
+            "39"
+          ]
+        ],
+        "note": "Plots were burned between late September and early October 2016. None of the plots shown were fenced."
+      },
+      "figure": null,
+      "explanation": "The conclusion is that burning reduced the height of competing vegetation. Choice A compares burned with unburned plots after the burn, in August 2018, and finds burned plots shorter in both settings: 37 versus 105 centimeters under closed canopy and 39 versus 55 centimeters in canopy gaps.",
+      "distractors": {
+        "B": {
+          "recipe": "accurate but measured before the treatment",
+          "why_wrong": "The August 2016 measurements were taken before the plots were burned that autumn, so they cannot show any effect of burning."
+        },
+        "C": {
+          "recipe": "accurate but one group only (no burned comparison)",
+          "why_wrong": "Growth in unburned plots alone, without a comparison to burned plots, says nothing about what burning did."
+        },
+        "D": {
+          "recipe": "accurate but wrong comparison (canopy vs gap among burned plots)",
+          "why_wrong": "Comparing two kinds of burned plots concerns the effect of canopy, not the effect of burning."
+        }
+      },
+      "models": [
+        "2.25",
+        "2.3",
+        "1.22"
+      ],
+      "sources": [
+        {
+          "what": "Petersson, Dey, Felton, Gardiner, Löf 2020, Ecology and Evolution 10:2626, Influence of canopy openness, ungulate exclosure, and low-intensity fire for improved oak regeneration in temperate Europe: replicated field experiment in southern Sweden testing the North American fire-oak hypothesis; canopy gaps cut and fences erected in April 2016; burning performed between 29 September and 7 October 2016; measurements in late August 2016, 2017, 2018; burning reduced the number and heights of competing woody vegetation; Table 2 height (cm) of competing woody vegetation, 2016 / 2018: C 95 / 105, CB 94 / 37, G 40 / 55, GB 58 / 39 (unfenced treatments shown; standard errors dropped)",
+          "url": "https://doi.org/10.1002/ece3.6092"
+        }
+      ],
+      "notes": "Medium (life science, forest ecology). Condition vs control at the right time: B uses the pre-burn measurement (a design wrinkle the note and passage make visible), C one group only, D the wrong factor. Fenced plots left out to keep a four-row table. Grep oak regeneration, prescribed burn: the bank's oak item is a deer exclosure in Virginia, a different premise.",
+      "band7_moves": [],
+      "word_count": 68,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.medium.w8b3_18",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a historian supports a claim about influence (Biddle's proposal drew on the Mexican mural movement)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The Public Works of Art Project (1933–1934) employed thousands of American artists during the Great Depression to create artworks for public buildings. It grew out of the advocacy of painter George Biddle, who in May 1933 wrote to President Franklin D. Roosevelt proposing government-funded murals in federal buildings. A student claims that Biddle’s proposal was shaped by his firsthand experience of the mural movement in Mexico.",
+      "stem": "Which quotation from a work by a historian would be the most effective evidence for the student to include in support of this claim?",
+      "options": [
+        "“Biddle and Roosevelt had been classmates at the Groton School, and within weeks of receiving the painter’s letter, the new president arranged for him to meet the Treasury official who oversaw the construction of federal buildings.”",
+        "“In the 1940s, Biddle and his wife, Hélène Sardeau, were commissioned to design and paint a mural for Mexico’s Supreme Court, a work titled War and Peace that they completed in 1945.”",
+        "“Although it lasted less than a year, the project employed 3,749 artists, who together produced more than 15,000 works of art, among them some 700 mural projects.”",
+        "“Biddle had toured Mexico with Diego Rivera in 1928, and the mural movement he encountered there shaped the proposal for government-funded murals that he sent to Roosevelt in 1933.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The student claims that Biddle’s proposal was shaped by his “firsthand experience of the mural movement in Mexico.” Choice D supplies that link: Biddle toured Mexico with the muralist Diego Rivera in 1928, and the movement he saw there shaped the proposal he sent to Roosevelt in 1933.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target (access to the president, not the idea's source)",
+          "why_wrong": "A school tie and a quick meeting with a Treasury official show how the letter was received, not where Biddle’s idea for public murals came from."
+        },
+        "B": {
+          "recipe": "wrong direction and time (Biddle's later work in Mexico)",
+          "why_wrong": "A mural painted in Mexico in the 1940s came after the 1933 proposal, so it cannot show that Mexican murals shaped that proposal."
+        },
+        "C": {
+          "recipe": "off-target (the program's output)",
+          "why_wrong": "The size of the program says nothing about what inspired Biddle’s proposal."
+        }
+      },
+      "models": [
+        "2.29",
+        "2.23",
+        "1.19"
+      ],
+      "sources": [
+        {
+          "what": "Wikipedia, Public Works of Art Project: New Deal program, December 8, 1933, to May 20, 1934; employed 3,749 artists who produced 15,663 works (including 700 mural projects); Biddle and Edward Bruce credited for its creation; on May 9, 1933, Biddle wrote to Roosevelt proposing funds for murals in federal buildings",
+          "url": "https://en.wikipedia.org/wiki/Public_Works_of_Art_Project"
+        },
+        {
+          "what": "Wikipedia, George Biddle: Groton School classmate of Franklin D. Roosevelt; in 1928 went on a sketching trip through Mexico with Diego Rivera; involved in the Mexican Mural Movement; with his wife Hélène Sardeau commissioned 1943–1944 to paint a mural for the Supreme Court of Mexico, War and Peace, completed 1945",
+          "url": "https://en.wikipedia.org/wiki/George_Biddle"
+        },
+        {
+          "what": "Andrew Ladis, George Biddle, Raphael Soyer, and the Genius with a Thousand Faces (Traditional Fine Arts Organization resource library, 2005; cited by Wikipedia): Mexico (1928), where Biddle joined Diego Rivera on a lengthy sketching trip; in a letter dated 9 May 1933, still fresh from his experience in Mexico, he lobbied his former classmate Roosevelt and pointed to the example of Mexico, whose artists had produced the greatest national school of mural painting since the Italian Renaissance (supports the key's link between Mexico and the proposal)",
+          "url": "https://www.tfaoi.com/aa/5aa/5aa326.htm"
+        },
+        {
+          "what": "US Treasury, WPA Art Collection: Biddle had worked with some of the best mural painters in Mexico; May 9, 1933 letter to Roosevelt; two weeks later FDR arranged for Biddle to meet Treasury Assistant Secretary Lawrence Robert Jr., who oversaw the federal building construction program (supports A)",
+          "url": "https://home.treasury.gov/about/history/collection/paintings/wpa-art-collection"
+        }
+      ],
+      "notes": "Medium (history and arts). Quotations are invented and attributed to an unnamed historian; every fact in them was checked against the two pages: Groton classmates; 1928 sketching trip through Mexico with Rivera; the Mexican Mural Movement; 1933 letter proposing murals in federal buildings; Sardeau and War and Peace, commissioned 1943–1944 and completed 1945; 3,749 artists, 15,663 works, 700 mural projects. 'shaped the proposal' and 'helped ensure' are the historian's interpretations, not new facts. B is the wrong-direction recipe of 2.23 C. Grep Biddle, Public Works of Art Project: no item in any skill.",
+      "band7_moves": [],
+      "word_count": 67,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "A rewritten so every fact is on a fetched page (Groton classmates; meeting with the Treasury official over federal building construction within two weeks, US Treasury page) instead of an unsupported \"helped ensure a sympathetic hearing\"",
+          "added the Ladis 2005 page (TFAO) that ties the 1933 letter to Biddle’s Mexico experience, the link the key asserts",
+          "passage trimmed"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w8b3_19",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion, single-cell lookup with value-only options",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Sponges have colonized the Captain Keith Tibbetts, a Soviet-era frigate deliberately sunk off Cayman Brac in the Caribbean Sea in 1996. Lauren K. Olinger and colleagues used overlapping photographs to construct three-dimensional models of the sponges and calculate their volumes, then estimated the age of the largest individual of each species. According to the table, the largest Ircinia felix sponge on the wreck had a volume of ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "5,919 milliliters.",
+        "21,047 milliliters.",
+        "16,663 milliliters.",
+        "53,296 milliliters."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Largest Sponge of Five Species on the Tibbetts Shipwreck",
+        "columns": [
+          "Species",
+          "Volume (milliliters)",
+          "Estimated age (years)"
+        ],
+        "rows": [
+          [
+            "Chondrosia reniformis",
+            "5,919",
+            "7.8"
+          ],
+          [
+            "Geodia neptuni",
+            "53,296",
+            "10.0"
+          ],
+          [
+            "Ircinia felix",
+            "21,047",
+            "9.1"
+          ],
+          [
+            "Smenospongia aurea",
+            "16,663",
+            "8.8"
+          ],
+          [
+            "Ptilocaulis walpersi",
+            "479",
+            "5.2"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table’s row for Ircinia felix gives a volume of 21,047 milliliters for the largest sponge of that species, so choice B completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row (Chondrosia reniformis)",
+          "why_wrong": "5,919 milliliters is the volume of the largest Chondrosia reniformis sponge."
+        },
+        "C": {
+          "recipe": "wrong row (Smenospongia aurea, the neighboring row)",
+          "why_wrong": "16,663 milliliters is the volume of the largest Smenospongia aurea sponge."
+        },
+        "D": {
+          "recipe": "wrong row (Geodia neptuni, the largest value)",
+          "why_wrong": "53,296 milliliters is the volume of the largest Geodia neptuni sponge."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.43",
+        "1.44"
+      ],
+      "sources": [
+        {
+          "what": "Olinger, Scott, McMurray, Pawlik 2019, Sci. Rep. 9:18050, Growth estimates of Caribbean reef sponges on a shipwreck using 3D photogrammetry: MV Captain Keith Tibbetts, a Soviet-era frigate scuttled off Cayman Brac, Cayman Islands, in September 1996; photogrammetry used to measure sponge volumes; an existing growth equation applied to estimate ages of the largest individuals; Table 1 largest individual volume (ml) and estimated age (y): Chondrosia reniformis 5,919, 7.8; Geodia neptuni 53,296, 10; Ircinia felix 21,047, 9.1; Smenospongia aurea 16,663, 8.8; Ptilocaulis walpersi 479, 5.2",
+          "url": "https://doi.org/10.1038/s41598-019-54681-2"
+        }
+      ],
+      "notes": "Easy (life science, marine ecology). Value-only options, all other cells of the same column, as in 1.43 and 1.44. Five of the paper's sixteen species shown. Grep Tibbetts, sponge shipwreck: no item in any skill.",
+      "band7_moves": [],
+      "word_count": 67,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w8b3_20",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a hypothesis (seat assignment and friendship), one-step operationalization",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "People who spend time near one another often become friends, but because friends also seek each other out, it can be hard to tell which comes first. To test whether nearness itself builds friendships, Julia M. Rohrer, Tamás Keller, and Felix Elwert randomly assigned seats in 182 classrooms in rural Hungary for one semester. They hypothesized that students seated next to each other would become friends more often than students who were not.",
+      "stem": "Which finding, if true, would most directly support Rohrer, Keller, and Elwert’s hypothesis?",
+      "options": [
+        "Students in the higher grades named more of their classmates as friends, on average, than did students in the lower grades.",
+        "Students who were seated near the front of the classroom earned higher grades during the semester, on average, than did students seated near the back.",
+        "Students who had been seated next to each other were more likely to name each other as best friends at the end of the semester than were other pairs of classmates.",
+        "Many students said at the start of the semester that they would have preferred to choose their own seats."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The hypothesis is that students “seated next to each other would become friends more often than students who were not.” Choice C reports exactly that comparison: pairs of students who had sat next to each other were more likely to name each other as best friends than other pairs of classmates were.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target (grade level, not seating)",
+          "why_wrong": "How many friends students in different grades named says nothing about whether sitting next to someone made friendship more likely."
+        },
+        "B": {
+          "recipe": "off-target (seat position and grades, not friendship)",
+          "why_wrong": "This concerns where students sat and how well they did in class, not whether deskmates became friends."
+        },
+        "D": {
+          "recipe": "off-target (preferences, not friendships formed)",
+          "why_wrong": "What students wanted at the start of the semester does not show whether being seated together led to friendships."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.41",
+        "1.8"
+      ],
+      "sources": [
+        {
+          "what": "Rohrer, Keller, Elwert 2021, PLoS ONE 16:e0255097, Proximity can induce diverse friendships: A large randomized classroom experiment: randomized the seating charts of 182 3rd through 8th grade classrooms (N = 2,966 students) in 40 primary schools in rural Hungary for the Fall 2017 semester; pre-registered expectation that being seated next to each other had a positive causal effect on friendships (deskmate hypothesis); best-friend nominations collected afterward; being seated next to each other increased the probability of a mutual friendship from 15% to 22%",
+          "url": "https://doi.org/10.1371/journal.pone.0255097"
+        }
+      ],
+      "notes": "Easy (sociology and education). Reviewer replacement: the earlier taxi-tipping draft repeated two live premises (sunshine lifting mood and economic choices, WiC w3b1_05 and w5b7_08) and a live NYC taxi-tip subject (WiC w2b7_05). One-step key in the hypothesis’s own comparison; three off-target distractors as in 1.1. The opening sentence is general framing. Grep seating, seated next, deskmate, proximity with friend across all skills, waves and official items: no item on this premise.",
+      "band7_moves": [],
+      "word_count": 74,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "subject replaced: sunshine lifting mood and economic choices repeats live WiC w3b1_05 (morning sunshine and stock returns) and w5b7_08 (sunny days and lottery sales), and NYC taxi tips repeat WiC w2b7_05; new item on randomized classroom seating and deskmate friendships (Rohrer, Keller, Elwert 2021, fetched), claim appended to claims.txt"
+        ],
+        "status": "fixed",
+        "note": "blind answer refers to the original item; the replacement was solved fresh after writing and has one defensible answer"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w8b3_21",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion, maximum in one column (with a distracting maximum in another column)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Addis Ababa, Ethiopia’s capital, faces a serious shortage of drinking water. Dagnachew Adugna and colleagues estimated how much rainwater could be collected from the roofs of the city’s large public institutions, calculating the total rooftop area of each type of institution. Although local administration offices outnumbered every other type of institution shown in the table, the type with the greatest total estimated rooftop area was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "hospitals.",
+        "secondary schools.",
+        "federal ministries.",
+        "health centers."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Large Public Institutions in Addis Ababa, Ethiopia, by Type",
+        "columns": [
+          "Type of institution",
+          "Number of institutions",
+          "Total estimated rooftop area (m²)"
+        ],
+        "rows": [
+          [
+            "Hospitals",
+            "13",
+            "185,542"
+          ],
+          [
+            "Secondary schools",
+            "27",
+            "132,651"
+          ],
+          [
+            "Federal ministries",
+            "44",
+            "93,032"
+          ],
+          [
+            "Local administration offices",
+            "166",
+            "73,424"
+          ],
+          [
+            "Health centers",
+            "23",
+            "25,729"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "In the column for total estimated rooftop area, the largest value is 185,542 square meters, for hospitals, so choice A completes the statement.",
+      "distractors": {
+        "B": {
+          "recipe": "second-largest value",
+          "why_wrong": "Secondary schools had the second-largest total rooftop area, 132,651 square meters, less than hospitals’ 185,542."
+        },
+        "C": {
+          "recipe": "largest number among the remaining options (wrong column)",
+          "why_wrong": "Federal ministries outnumber hospitals and schools, but their total rooftop area, 93,032 square meters, is smaller."
+        },
+        "D": {
+          "recipe": "the smallest value",
+          "why_wrong": "Health centers had the smallest total rooftop area in the table, 25,729 square meters."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.21",
+        "1.23"
+      ],
+      "sources": [
+        {
+          "what": "Adugna, Jensen, Lemma, Gebrie 2018, Int. J. Environ. Res. Public Health 15:336, Assessing the Potential for Rooftop Rainwater Harvesting from Large Public Institutions: Addis Ababa water supply deficit of 41% in 2016; 320 large public institutions in 11 categories; Table 1 total existing institutions and total estimated rooftop area (m2): hospitals 13, 185,542; secondary schools 27, 132,651; federal ministries 44, 93,032; local level (woreda) administration offices 166, 73,424; health centers 23, 25,729",
+          "url": "https://doi.org/10.3390/ijerph15020336"
+        }
+      ],
+      "notes": "Easy (geography and technology, urban water supply). The passage points to the count column's maximum (local offices, 166) and asks for the area column's maximum; options are bare names as in 1.9. Five of the paper's eleven categories shown. 'shortage of drinking water' renders the paper's potable water supply deficit. Grep rooftop rainwater, Addis Ababa: no item in any skill.",
+      "band7_moves": [],
+      "word_count": 65,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w8b3_22",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a survey respondent illustrates a single-element claim (virtual choir cannot replace singing together in real time)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "When the COVID-19 pandemic prevented choirs in the United Kingdom from rehearsing in person in 2020, many experimented with “virtual choir” formats, such as recording parts separately for later mixing or singing during video calls. Helena Daffern, Kelly Balmer, and Jude Brereton surveyed nearly 4,000 choir members and leaders. Based on the responses, the researchers claim that many singers felt that virtual formats could not replace singing together with others in real time.",
+      "stem": "Which quotation from a survey respondent would best illustrate the researchers’ claim?",
+      "options": [
+        "“Learning to use the video software took me a few weeks, but now I can join our weekly rehearsals from home without any trouble at all, and I even help other members get connected.”",
+        "“It has been lovely to see everyone’s faces each week, even if only on a screen, and to hear how everyone is doing.”",
+        "“Our director has worked so hard to keep the choir going during lockdown, sending us new pieces to learn every week.”",
+        "“On the video calls we all have to stay muted, so really I’m just singing alone in my kitchen. What I miss is hearing the other voices around me as we sing.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers claim that many singers felt virtual formats could not replace “singing together with others in real time.” In choice D, the respondent explains that muted video calls leave them “singing alone” and that they miss hearing other voices as they sing, which illustrates that loss.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target (technical practicalities)",
+          "why_wrong": "The respondent describes learning the software, not missing the experience of singing together in real time."
+        },
+        "B": {
+          "recipe": "off-target (social contact, and positive about the virtual format)",
+          "why_wrong": "The respondent values seeing and hearing from other members, which does not show that virtual formats fall short of singing together."
+        },
+        "C": {
+          "recipe": "off-target (keeping the choir going)",
+          "why_wrong": "Praise for the director’s efforts says nothing about whether the virtual format replaced singing together."
+        }
+      },
+      "models": [
+        "1.13",
+        "1.26",
+        "1.32"
+      ],
+      "sources": [
+        {
+          "what": "Daffern, Balmer, Brereton 2021, Frontiers in Psychology 12:624474, Singing Together, Yet Apart: The Experience of UK Choir Members and Facilitators During the Covid-19 Pandemic: 2020 UK lockdown; online survey of 3,948 choir members and facilitators; virtual models (multi-track recordings mixed together, live-streamed sessions, tele-conferencing); themes included participation practicalities, choir continuity, social aspects; an overwhelming sense of loss of the embodied experience of singing together in real time",
+          "url": "https://doi.org/10.3389/fpsyg.2021.624474"
+        }
+      ],
+      "notes": "Easy (sociology and music). Respondent quotations are invented, as in the official T3 participant items, and match the survey's real themes: the key the 'co-creation through singing' loss, the distractors practicalities, social aspects and continuity. Muting on video calls is the standard reason live group singing fails online (the paper: live networked simultaneous music-making for large groups is not possible). Grep choir: bank choir items are a singing ice-breaker study and others, not this survey.",
+      "band7_moves": [],
+      "word_count": 74,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.easy.w8b3_23",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a single comparison claim (the captain is like the boat taken out of the water)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "“Old Boats” is a 1917 poem by Theodosia Garrison. In the poem, the speaker suggests that an old sea captain now living in town is like an old boat turned into a flower bed: ______",
+      "stem": "Which quotation from “Old Boats” most effectively illustrates the claim?",
+      "options": [
+        "“I saw the old sea captain in his city daughter’s house, / Shaved till his chin was pink, and brushed till his hair was flat, / In a broadcloth suit and varnished boots and a collar up to his ears. / (I’d seen him last with a slicker on and a tied down oilskin hat.)”",
+        "“And red geraniums in the bow,—a boat that was built for water / Made into a flower garden. I looked, but I didn’t laugh, / For I thought of the old sea captain living in town with his daughter.”",
+        "“And it happened that I went home last June, and saw in Mallory’s yard / The old red dory that sprung a leak a couple of years ago,”",
+        "“Dragged out of good salt water and braced to stand in the grass / And be filled with dirt from stem to stern, where posies and such could grow.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that the speaker likens the captain to an old boat turned into a flower bed. Only choice B connects the two: seeing “a boat that was built for water / Made into a flower garden,” the speaker thinks “of the old sea captain living in town with his daughter.”",
+      "distractors": {
+        "A": {
+          "recipe": "half-match (the captain only)",
+          "why_wrong": "This stanza contrasts the captain’s city grooming with his old sea gear but does not compare him with the boat."
+        },
+        "C": {
+          "recipe": "half-match (the boat only)",
+          "why_wrong": "These lines introduce the leaky old boat in a neighbor’s yard but do not connect it to the captain."
+        },
+        "D": {
+          "recipe": "half-match (the boat only, taken out of the water)",
+          "why_wrong": "These lines describe the boat being dragged from the water and filled with dirt but do not mention the captain."
+        }
+      },
+      "models": [
+        "1.16",
+        "1.36",
+        "1.42"
+      ],
+      "sources": [
+        {
+          "what": "Theodosia Garrison, The Dreamers and Other Poems (New York: George H. Doran, copyright 1917), Project Gutenberg eBook #20373, poem 'Old Boats'; all four quotations copied line for line from the three stanzas, with the double hyphen set as a closed em dash",
+          "url": "https://www.gutenberg.org/ebooks/20373"
+        }
+      ],
+      "notes": "Easy (literature, American poem). Garrison appears in no official item of any skill and in no item of ours (grep Theodosia Garrison). Single comparison claim; the three wrong options each give one side only (captain or boat), the easy half-match pattern of 1.16. B keeps the source's comma before the dash ('bow,—'). Quotations break at line ends, shown with slashes.",
+      "band7_moves": [],
+      "word_count": 34,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.easy.w8b3_24",
+      "template": "Q2_P5_control",
+      "subtype": "Data description supports a treatment-vs-control conclusion (nest pots at either depth vs control pots)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Badgers are known to dig up and eat bumblebee nests, but how much they threaten bumblebee populations is unclear. At Woodchester Park in England, Bethany R. Roberts, Ruth Cox, and Juliet L. Osborne placed pots containing bumblebee nest material either at the soil surface or underground, along with control pots that held no nest material, and recorded how often badgers dug the pots up. The researchers concluded that the badgers were attracted specifically by the nest material.",
+      "stem": "Which choice best describes data from the graph that support the researchers’ conclusion?",
+      "options": [
+        "Pots containing nest material that were placed underground were dug up somewhat less often than those placed at the surface.",
+        "On average, badgers dug up a proportion of about 0.14 of the control pots that held no nest material.",
+        "Pots containing nest material were dug up about twice as often as control pots, whether they were placed at the surface or underground.",
+        "Pots containing nest material that were placed at the surface were dug up more than three times as often as control pots."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": {
+        "kind": "bar graph",
+        "title": "Pots Dug Up by Badgers",
+        "x_axis": "Type of pot",
+        "y_axis": "Average proportion of pots dug up",
+        "description": "A bar graph shows the average proportion of pots that badgers dug up for three types of pot. Control pots with no nest material: about 0.14. Pots with nest material at the surface: about 0.32. Pots with nest material underground: about 0.27.",
+        "data": [
+          {
+            "series": "Proportion dug up",
+            "points": [
+              [
+                "Control (no nest material)",
+                0.14
+              ],
+              [
+                "Nest material, surface",
+                0.32
+              ],
+              [
+                "Nest material, underground",
+                0.27
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "To show that badgers were drawn by the nest material, the data must compare pots with nest material to control pots without it. Choice C does: about 0.32 of surface pots and about 0.27 of underground pots were dug up, compared with about 0.14 of control pots, roughly twice as often in both cases.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but irrelevant comparison (depth, not nest material)",
+          "why_wrong": "Comparing two kinds of pots that both held nest material does not show whether the nest material itself attracted the badgers."
+        },
+        "B": {
+          "recipe": "accurate single group (no comparison)",
+          "why_wrong": "The control value alone, without the values for pots with nest material, cannot show that the nest material attracted badgers."
+        },
+        "D": {
+          "recipe": "inaccurate ratio",
+          "why_wrong": "Surface pots (about 0.32) were dug up a little more than twice as often as control pots (about 0.14), not more than three times as often."
+        }
+      },
+      "models": [
+        "1.22",
+        "1.28",
+        "2.25"
+      ],
+      "sources": [
+        {
+          "what": "Roberts, Cox, Osborne 2020, Ecology and Evolution 10:1613, Quantifying the relative predation pressure on bumblebee nests by the European badger (Meles meles) using artificial nests: artificial nests (pots with bumblebee nest material) at surface and underground depths and control pots without nest material, woodland and grassland, Woodchester Park; mean proportion dug up 0.32 (surface), 0.274 (underground), 0.14 (control pots); significantly more artificial nests dug up than control pots",
+          "url": "https://doi.org/10.1002/ece3.6017"
+        }
+      ],
+      "notes": "Easy (life science, animal behavior). Condition vs control with two treatment levels; distractors are a within-treatment comparison, a single group, and a false ratio (0.32 / 0.14 = 2.3; 0.27 / 0.14 = 1.96, checked with Python). The underground mean 0.274 is drawn as 0.27. Grep badger, bumblebee nest: no item on this premise in any skill.",
+      "band7_moves": [],
+      "word_count": 77,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true,
+  "removed": []
+}

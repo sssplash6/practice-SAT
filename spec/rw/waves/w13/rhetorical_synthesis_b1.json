@@ -1,0 +1,1339 @@
+{
+  "skill": "Rhetorical Synthesis",
+  "slug": "rhetorical_synthesis",
+  "part": "w13b1",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "EXPL",
+        "name": "Explain (cause, origin, advantage, mechanism, definition, significance)"
+      },
+      {
+        "code": "STUDY",
+        "name": "Research study (aim, method, results)"
+      },
+      {
+        "code": "OVERVIEW",
+        "name": "Overview or summary"
+      },
+      {
+        "code": "AUD_FAM",
+        "name": "Present or describe to an already familiar audience"
+      },
+      {
+        "code": "DESC",
+        "name": "Describe"
+      },
+      {
+        "code": "DIFF",
+        "name": "Difference"
+      },
+      {
+        "code": "AUD_NEW",
+        "name": "Introduce or describe to an unfamiliar or new audience"
+      },
+      {
+        "code": "EMPH",
+        "name": "Emphasize one attribute"
+      },
+      {
+        "code": "SIM",
+        "name": "Similarity"
+      },
+      {
+        "code": "EXAMPLE",
+        "name": "Example, or explanation plus example"
+      },
+      {
+        "code": "GEN",
+        "name": "Generalization, with or without support"
+      },
+      {
+        "code": "QUOTE",
+        "name": "Quotation"
+      },
+      {
+        "code": "RANK",
+        "name": "Order or relative degree"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "rhetorical_synthesis.EXPL.hard.w13b1_01",
+      "template": "EXPL",
+      "subtype": "Explain why (chain of bullets)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Ab anbars are traditional Persian reservoirs that store drinking water in subterranean tanks.\n• Each tank, replenished in winter, had to supply water throughout the following year.\n• To prevent spoilage, a block of salt was added from above.\n• Because the stored water remained still, the salt never dispersed evenly, and a dense saline layer roughly one meter deep accumulated at the bottom.\n• Builders consequently positioned the tank’s faucet approximately one meter above its floor.\n• Sediment that settled on the tank’s floor was removed during an annual cleaning.",
+      "stem": "The student wants to explain why the faucet of an ab anbar was positioned about one meter above the floor of its tank. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Because sediment settled on the tank’s floor during the year, the faucet was positioned about one meter higher so that it would draw only clear water from the tank.",
+        "The faucet was positioned about one meter above the floor so that the block of salt resting there could dissolve without clogging it.",
+        "Since the preserving salt never dispersed evenly, leaving a dense saline layer at the bottom, the faucet was set above that layer, where water was less salty.",
+        "To prevent the drinking water stored in an ab anbar’s subterranean tank from spoiling during the entire year it had to last, a block of salt was added from above."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to explain why the faucet sat about a meter above the floor. The notes give a chain: “To prevent spoilage, a block of salt was added from above,” the salt “never dispersed evenly,” so “a dense saline layer roughly one meter deep accumulated at the bottom,” and builders “consequently positioned the tank’s faucet approximately one meter above its floor.” Choice C joins these links: the faucet was placed above the saline layer that the unevenly dispersed salt left behind, where water was less salty.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (goal-shaped: wrong cause)",
+          "why_wrong": "Sediment did settle on the tank’s floor, but the notes tie the faucet’s height to the saline layer (“consequently”), and sediment that was “removed during an annual cleaning” gives no reason for a gap of about one meter."
+        },
+        "B": {
+          "recipe": "FALSE (goal-shaped: misplaced salt)",
+          "why_wrong": "It gives a reason for the faucet’s height, but the notes say the salt was added “from above,” and the problem was the saline layer at the bottom, not a block of salt clogging the faucet."
+        },
+        "D": {
+          "recipe": "OG (why salt was added, no link to the tap)",
+          "why_wrong": "It accurately says why salt was added, but it never mentions the faucet or explains why it was positioned above the floor."
+        }
+      },
+      "models": [
+        "3.17",
+        "ee51ad04",
+        "3fa48bf3"
+      ],
+      "word_count": 81,
+      "sources": [
+        {
+          "what": "Wikipedia, Ab anbar (fetched): traditional Persian reservoir or cistern of drinking water, built below ground; filled in January and February and kept for one year; a salt lick added from the top to keep the water from rotting; because the water was stagnant the salt did not dissolve throughout and a dense saltwater layer about one meter deep formed at the bottom, so the tap was built one meter above the bottom; cleaned once a year of settled sediments",
+          "url": "https://en.wikipedia.org/wiki/Ab_anbar"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: history and technology (Persian water storage). Band 7 moves (EXPL recipe): a why-goal over a three-link chain (salt added, salt never disperses, saline layer, faucet above it); two goal-shaped FALSE options that each give a wrong reason for the same faucet height (the sediment bullet, a neighbour fact, as the cause; a misplaced block of salt), plus an OG that gives the salt’s purpose without the faucet. Idea check (Python scan of satbank/rw, cb_api, transcripts, all wave files incl. w4, w14, w15, claims, round1/round2: ab anbar, sarooj, windcatcher, yakhchal, cistern): no ab anbar item; the windcatcher (cooling houses), yakhchal (ice) and Venetian cistern (rainwater) items are other premises, and this item avoids windcatchers and cooling.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "hardened A: the notes now say sediment settled on the floor, so A has a true first part and fails only on the causal link (true-first-part FALSE)",
+          "key: \"never dispersed through it\" overstated the notes (\"never dispersed evenly\"); key now adds the derived phrase \"where water was less salty\" and stays shorter than A",
+          "explanation and why_wrong A updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "After the fix: a why-goal over a three-link chain as in ee51ad04; two goal-shaped FALSE options (A now has a true first part, sediment on the floor, and fails only on the causal link; B a misplaced salt block) and an OG; the key adds a derived phrase (\"where water was less salty\") and avoids the one-meter figure the distractors carry. Before the fix A was killed by the notes never placing sediment on the floor, which read band 6."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.STUDY.hard.w13b1_02",
+      "template": "STUDY",
+      "subtype": "Summarize the study’s findings",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Crab plovers are Indian Ocean shorebirds that hunt crabs and other small prey.\n• They swallow small burrowing crabs whole, gaining energy rapidly but straining digestion, or open larger swimming crabs and eat only the more digestible flesh.\n• In a 2018 study, Gommer and colleagues let three captive crab plovers feed freely on both prey types.\n• With empty stomachs, the birds predominantly selected burrowing crabs.\n• As their stomachs filled, they shifted their preference to swimming crabs.",
+      "stem": "The student wants to summarize the study’s findings. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "To investigate how crab plovers select their prey, Gommer and colleagues conducted a 2018 study in which three captive birds could feed freely on burrowing crabs and swimming crabs.",
+        "Gommer and colleagues found that crab plovers with empty stomachs predominantly selected small burrowing crabs, which supply energy rapidly.",
+        "Crab plovers either swallow small burrowing crabs whole, gaining energy rapidly, or open larger swimming crabs and consume only their more digestible flesh.",
+        "Gommer and colleagues found that crab plovers’ prey choice depended on stomach fullness: hungry birds favored burrowing crabs but shifted to swimming crabs as they filled."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to summarize the study’s findings. The notes give two linked results: “With empty stomachs, the birds predominantly selected burrowing crabs,” and “As their stomachs filled, they shifted their preference to swimming crabs.” Choice D states both results and the pattern they show together: the birds’ prey choice depended on how full their stomachs were.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (method offered for findings)",
+          "why_wrong": "It describes what the researchers did, letting captive birds feed on both prey types, but it reports no result."
+        },
+        "B": {
+          "recipe": "PART (one finding of two)",
+          "why_wrong": "It gives only the result for birds with empty stomachs and leaves out the shift to swimming crabs as the birds filled up, so it does not summarize the findings."
+        },
+        "C": {
+          "recipe": "OG (background on the prey, not the study)",
+          "why_wrong": "It accurately restates the background bullet about the two kinds of prey, but it never mentions the study or what it found."
+        }
+      },
+      "models": [
+        "3.10",
+        "5222ffab",
+        "3.1"
+      ],
+      "word_count": 75,
+      "sources": [
+        {
+          "what": "Gommer, Bom, Fijen and van Gils (2018), PLoS ONE, ‘Stomach fullness shapes prey choice decisions in crab plovers (Dromas ardeola)’ (abstract fetched from Europe PMC): small burrowing crabs swallowed whole (high profitability, potentially inducing a digestive constraint) or larger swimming crabs opened to consume only the flesh (low profitability, easier to digest); three captive individuals used in ad libitum experiments; with an empty stomach the birds mainly chose the most profitable prey; as stomach fullness increased they switched preference to the highest-quality (more digestible) prey",
+          "url": "https://doi.org/10.1371/journal.pone.0194824"
+        },
+        {
+          "what": "Wikipedia, Crab-plover (fetched): coastal wader resident on the coasts and islands of the Indian Ocean, where it feeds on crabs and other small animals",
+          "url": "https://en.wikipedia.org/wiki/Crab-plover"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Named, real study: every study fact is from the fetched abstract (the only figure is the three captive birds). ‘Gaining energy rapidly’ glosses the abstract’s ‘high profitability’ (energy per handling time in the contingency model). Subject: natural science (foraging ecology). Band 6 by plan (STUDY): slot swaps (method for findings, one of two findings, background), all distractors accurate. Idea check (scan of satbank/rw, cb_api, transcripts, every wave file incl. w4, w14, w15, claims, round1/round2: crab plover, crab-plover, Dromas, Gommer, van Gils, stomach fullness, digestive rate, prey choice): no hits.",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.OVERVIEW.hard.w13b1_03",
+      "template": "OVERVIEW",
+      "subtype": "Overview of an event and its place in history",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Bussa’s rebellion, which erupted on April 14, 1816, was the largest uprising of enslaved people in Barbadian history.\n• Its leader, Bussa, was an African-born man enslaved in Barbados since the late eighteenth century.\n• The colonial militia suppressed the rebellion within days.\n• It opened a series of three mass uprisings in the British West Indies, followed by the Demerara rebellion (1823) and Jamaica’s Baptist War (1831–1832).\n• Collectively, these uprisings eroded public confidence in slavery before Britain abolished it throughout its empire.",
+      "stem": "The student wants to provide an overview of Bussa’s rebellion. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Led by Bussa in April 1816, the largest uprising of enslaved people in Barbadian history was soon put down, but it began a wave of revolts that weakened public faith in slavery.",
+        "The first uprising of enslaved people anywhere in the British West Indies, Bussa’s rebellion erupted in April 1816 and was suppressed within days by the colonial militia of Barbados.",
+        "Bussa, an African-born man enslaved in Barbados since the late eighteenth century, gave his name to the rebellion he led there in April 1816.",
+        "Although Bussa’s 1816 rebellion was suppressed within days, the Demerara rebellion and Jamaica’s Baptist War that followed it succeeded in abolishing slavery throughout the British Empire."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is an overview of the rebellion, so the sentence must cover its main points. Choice A gives the leader and date (“Led by Bussa in April 1816”), its scale (“the largest uprising of enslaved people in Barbadian history”), its outcome (it “was soon put down”) and its significance: it began the series of uprisings that, according to the notes, “eroded public confidence in slavery.”",
+      "distractors": {
+        "B": {
+          "recipe": "FALSE (goal-shaped: scope overclaim)",
+          "why_wrong": "It reads like an overview, but it calls the rebellion the first uprising of enslaved people anywhere in the British West Indies. The notes say only that it “opened a series of three mass uprisings”; they never say no earlier uprising had occurred there."
+        },
+        "C": {
+          "recipe": "PART (the leader only)",
+          "why_wrong": "It identifies Bussa and the date but says nothing about the rebellion’s scale, its suppression or its significance, so it is not an overview."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: overstated outcome)",
+          "why_wrong": "It covers the suppression and the later revolts, but the notes say these uprisings “eroded public confidence in slavery”; they never say the later revolts themselves abolished it."
+        }
+      },
+      "models": [
+        "964c6055",
+        "3.8",
+        "3.9"
+      ],
+      "word_count": 80,
+      "sources": [
+        {
+          "what": "Wikipedia, Bussa’s rebellion (fetched): 14–16 April 1816, the largest slave revolt in Barbadian history; named for its African-born leader Bussa, transported to Barbados in the late 18th century; defeated by the colonial militia; the first of three mass slave rebellions in the British West Indies (followed by the Demerara rebellion of 1823 and the Baptist War in Jamaica, 1831–1832) that shook public faith in slavery in the years leading up to abolition in the British Empire",
+          "url": "https://en.wikipedia.org/wiki/Bussa%27s_rebellion"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: history (Caribbean, abolition). ‘Within days’ restates 14 to 16 April. Band 7 moves (OVERVIEW recipe: band-6 shape plus goal-shaped false options): two overview-shaped FALSE options, a scope overclaim (‘first uprising anywhere’ from ‘opened a series of three mass uprisings’) and an overstated outcome; plus a PART (leader only). Idea check (scan, all corpora: Bussa, Barbados rebellion, Demerara, Baptist War, slave revolt, slave rebellion, uprising of enslaved): no item on these revolts; Barbados hits are other premises.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "key paraphrased away from the notes (\"eroded confidence in slavery\" to \"weakened public faith in slavery\", \"suppressed\" to \"put down\") so it no longer echoes the bullets",
+          "explanation quoted notes wording as if it were Choice A; now quotes A and the notes separately"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Band-6 overview shape plus two goal-shaped FALSE options (B a scope overclaim, \"first uprising anywhere\", that a reader of \"opened a series\" can fall for; D an overstated outcome), as the OVERVIEW recipe asks; key now paraphrased away from the bullets. Borderline: D is the easier FALSE, killed by \"eroded public confidence\"."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_FAM.hard.w13b1_04",
+      "template": "AUD_FAM",
+      "subtype": "Present a study to an audience familiar with the organism",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The pelican eel is a deep-sea fish with an enormous, loosely hinged mouth.\n• When it hunts, its mouth unfolds and then inflates, a two-stage transformation that helps it engulf prey.\n• In a 2019 study, engineers presented soft machines whose design imitated this transformation.\n• The team’s stretchable origami units, powered by fluid pressure, unfold first and subsequently stretch.\n• With these units, the engineers constructed an artificial pelican eel and machines capable of gripping, crawling, and maneuvering underwater.",
+      "stem": "The student wants to present the 2019 study to an audience already familiar with the pelican eel. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The pelican eel, a deep-sea fish whose enormous mouth first unfolds and then inflates when it hunts, inspired the stretchable soft machines that a team of engineers presented in a 2019 study.",
+        "Imitating the pelican eel’s two-stage mouth, the origami units in the 2019 study unfold and then stretch, and the engineers used them to build an artificial eel and machines that grip and crawl.",
+        "A deep-sea fish with an enormous, loosely hinged mouth, the pelican eel engulfs its prey through a two-stage transformation in which its mouth unfolds and then inflates.",
+        "In 2019, a team of engineers constructed soft machines capable of gripping, crawling, and maneuvering underwater."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "An audience that already knows the pelican eel does not need the fish explained. Choice B refers to “the pelican eel’s two-stage mouth” without describing the fish again and spends its words on the study: origami units that “unfold and then stretch” and what the engineers built with them, “an artificial eel and machines that grip and crawl.”",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (re-explains the familiar subject)",
+          "why_wrong": "It names the study, but it spends most of its words describing the pelican eel and its mouth, which this audience already knows, and it gives none of the study’s origami units or results."
+        },
+        "C": {
+          "recipe": "AUD and OG (the fish only)",
+          "why_wrong": "It describes the pelican eel and its mouth, which the audience already knows, and never mentions the study."
+        },
+        "D": {
+          "recipe": "PART (results without the study’s design)",
+          "why_wrong": "It gives what the engineers built but leaves out the eel-inspired origami units, so it does not say what the study was or how it connects to the pelican eel."
+        }
+      },
+      "models": [
+        "3.7",
+        "2.1",
+        "39ccb463"
+      ],
+      "word_count": 76,
+      "sources": [
+        {
+          "what": "Kim, Byun, Kim, Choi, Jakobsen, Jakobsen, Lee and Cho (2019), Science Robotics, ‘Bioinspired dual-morphing stretchable origami’ (abstract fetched from Europe PMC): the pelican eel first unfolds and then inflates its mouth to engulf prey; pelican eel-inspired stretchable origami units driven by fluid pressure unfold and then stretch; the team built an artificial creature mimicking a pelican eel and soft machines showing adaptive gripping, crawling and a large range of underwater motion",
+          "url": "https://doi.org/10.1126/scirobotics.aay3493"
+        },
+        {
+          "what": "Wikipedia, Pelican eel (fetched): deep-sea eel; very large, loosely hinged mouth",
+          "url": "https://en.wikipedia.org/wiki/Pelican_eel"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Named, real study described as ‘a team of engineers’ (authors’ first names are not on the fetched abstract). Subject: science and technology (bio-inspired soft robotics). Band 6 (AUD_FAM has no band-7 official items): two AUD options that re-explain the eel (A otherwise on goal, as in 2.1 D), one PART. Idea check (scan, all corpora: pelican eel, Eurypharynx, gulper, stretchable origami, soft robot, origami robot): no pelican eel item; origami hits are other premises.",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "key B said the units unfold and stretch \"like the pelican eel’s mouth\", but the mouth inflates rather than stretches; now \"Imitating the pelican eel’s two-stage mouth\"",
+          "explanation misquoted B (quoted the notes); now quotes B"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.DESC.hard.w13b1_05",
+      "template": "DESC",
+      "subtype": "Describe a process given in labeled steps",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A solar still harnesses solar heat to extract potable water from moist soil or contaminated water.\n• Step 1: A pit is dug, and a container is set on its floor.\n• Step 2: A transparent plastic sheet is stretched over the pit, and its perimeter is anchored with stones or soil.\n• Step 3: A small weight is positioned at the sheet’s center, causing it to sag into a funnel directly above the container.\n• Step 4: Sunlight penetrating the sheet evaporates moisture in the pit; the vapor condenses on the sheet’s cooler underside and trickles down into the container.",
+      "stem": "The student wants to describe how a solar still collects water. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In a solar still, sunlight heats the container at the bottom of the pit until the water inside it evaporates and then condenses on the transparent plastic sheet stretched above the pit.",
+        "A solar still collects water when moisture from the pit condenses on the outer surface of the plastic sheet and then trickles from the sheet’s weighted center into the container beneath it.",
+        "In a solar still, sunlight passing through a plastic sheet over a pit evaporates moisture, which condenses beneath the sheet and trickles from its weighted center into a container.",
+        "A solar still is assembled by setting a container in a pit, stretching a transparent plastic sheet over the pit, and placing a small weight at the sheet’s center."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to describe how a solar still collects water. Steps 3 and 4 give the process: sunlight “evaporates moisture in the pit,” the vapor “condenses on the sheet’s cooler underside,” and it “trickles down into the container” from the funnel that the weight creates (Step 3). Choice C traces this process in order.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (goal-shaped: reversed role of the container)",
+          "why_wrong": "It describes a process, but it has water evaporating out of the container. In the notes the moisture evaporates from the pit, and the container is where the condensed water ends up."
+        },
+        "B": {
+          "recipe": "FALSE (goal-shaped: wrong surface)",
+          "why_wrong": "It traces the collection, but it has the vapor condensing on the sheet’s outer surface. The notes say it condenses on the sheet’s “cooler underside,” which is how it can trickle down into the container below."
+        },
+        "D": {
+          "recipe": "PART (how it is assembled, not how it collects water)",
+          "why_wrong": "It accurately lists Steps 1 to 3, how the still is set up, but never says how water evaporates, condenses and is collected."
+        }
+      },
+      "models": [
+        "b07a7634",
+        "3.24"
+      ],
+      "word_count": 97,
+      "sources": [
+        {
+          "what": "Wikipedia, Solar still (fetched): distills water using the heat of the Sun to evaporate it so that it may be cooled and collected; pit still: collector placed at the bottom of a pit; plastic sheet attached to the ground on all sides with stones or earth; weighting the centre of the sheet forms the funnel; condensate runs down it into the receptacle; water evaporated by sunlight shining through the transparent cover condenses on the cool inside surface and drips into the tank",
+          "url": "https://en.wikipedia.org/wiki/Solar_still"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: technology and earth science (survival water collection). Band 7 moves (DESC recipe, as in b07a7634): a four-step labeled process; two process-shaped FALSE options that each swap a step’s place (the container as the source; the outer surface and the pit as the destination), one PART that gives the setup steps only. Idea check (scan, all corpora: solar still, pit still, condensation trap, desalination, fog harvesting, dew): the desalination items contrast plant methods and the fog-harp item is a mesh study, other premises; no solar still item.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "hardened B to a single swapped step (outer surface for underside); it had two errors (outer surface and the pit as destination), so it was killed twice over",
+          "why_wrong B updated"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Four labelled steps as in b07a7634, with two process-shaped FALSE options that each swap one step (the container as source; condensation on the outer surface, hardened from a double error) and a setup-only PART. Goal-fit-only test leaves three options standing. Notes are plainer than the DLS model (4.7 characters per word in the bullets, though the rare-word share is above 14%), so it sits at the low edge of band 7."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w13b1_06",
+      "template": "DIFF",
+      "subtype": "Contrast two species on a named attribute (range)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The walia ibex and the Nubian ibex are wild goats once classified as subspecies of the Alpine ibex.\n• The walia ibex inhabits only the northern mountains of Ethiopia.\n• It is classified as critically endangered.\n• The Nubian ibex occupies mountainous desert terrain across northern and northeastern Africa and the Middle East.\n• About 4,500 mature Nubian ibexes survive in the wild, and the species is classified as vulnerable.",
+      "stem": "The student wants to emphasize a difference in where the two ibexes live. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Whereas the walia ibex inhabits only Ethiopia’s northern mountains, the Nubian ibex ranges across northern Africa and the Middle East.",
+        "Both the walia ibex and the Nubian ibex are wild goats that were once classified as subspecies of the Alpine ibex.",
+        "The walia ibex is classified as critically endangered, whereas the Nubian ibex, with about 4,500 mature animals in the wild, is classified as vulnerable.",
+        "The Nubian ibex occupies mountainous desert terrain across northern and northeastern Africa and the Middle East."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize a difference in where the two ibexes live. Choice A contrasts their ranges with “Whereas”: the walia ibex “inhabits only the northern mountains of Ethiopia,” while the Nubian ibex lives “across northern and northeastern Africa and the Middle East.”",
+      "distractors": {
+        "B": {
+          "recipe": "REL (a similarity)",
+          "why_wrong": "It states something the two ibexes share, not a difference, and it says nothing about where they live."
+        },
+        "C": {
+          "recipe": "REL (difference on the wrong attribute)",
+          "why_wrong": "It contrasts the two ibexes, but on how endangered they are, not on where they live."
+        },
+        "D": {
+          "recipe": "PART (one ibex only)",
+          "why_wrong": "It gives the Nubian ibex’s range but not the walia ibex’s, so no difference is shown."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.11",
+        "2.23"
+      ],
+      "word_count": 66,
+      "sources": [
+        {
+          "what": "Wikipedia, Walia ibex (fetched): critically endangered; sometimes considered a subspecies of the Alpine ibex; found only in the northern mountains of Ethiopia",
+          "url": "https://en.wikipedia.org/wiki/Walia_ibex"
+        },
+        {
+          "what": "Wikipedia, Nubian ibex (fetched): desert-dwelling goat of mountainous areas of northern and northeast Africa and the Middle East; historically considered a subspecies of the Alpine ibex; about 4,500 mature individuals; classified as vulnerable (IUCN)",
+          "url": "https://en.wikipedia.org/wiki/Nubian_ibex"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: natural science (mammals, conservation). Medium DIFF where the compared attribute is named in the goal, with a wrong-dimension contrast (status) as the close distractor, plus a both-sentence and one side only. Idea check (scan, all corpora: walia, Nubian ibex, Capra, ibex): ibex hits are rock-art and Gokturk carvings; no ibex species item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w13b1_07",
+      "template": "DIFF",
+      "subtype": "Contrast two periods of one artist’s work",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Djanira da Motta e Silva (1914–1979) was a Brazilian painter celebrated for depictions of ordinary people, religious themes, and landscapes.\n• In 1945, she visited New York, where she encountered paintings by Pieter Bruegel.\n• Her paintings from the 1940s are predominantly dark, employing subdued grays, browns, and blacks.\n• During the 1950s, her palette diversified to include vibrant colors.\n• In 1972, she joined the Carmelite Order as a nun.",
+      "stem": "The student wants to contrast the colors of Djanira’s paintings from the 1940s with those of her paintings from the 1950s. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The colors Djanira used in her paintings changed considerably between the 1940s and the 1950s.",
+        "In the 1940s, Djanira painted predominantly dark works, employing subdued grays, browns, and blacks.",
+        "Djanira, a Brazilian painter who visited New York in 1945, was celebrated for her depictions of ordinary people, religious themes, and landscapes.",
+        "Whereas Djanira’s paintings from the 1940s are predominantly dark and subdued, her paintings from the 1950s incorporate vibrant colors."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to contrast the colors of the two decades. Choice D sets them side by side with “Whereas”: the 1940s paintings are “predominantly dark,” in “subdued grays, browns, and blacks,” while in the 1950s “her palette diversified to include vibrant colors.”",
+      "distractors": {
+        "A": {
+          "recipe": "VAGUE (says the colors differ without saying how)",
+          "why_wrong": "It claims her colors changed but never says what the colors were in either decade."
+        },
+        "B": {
+          "recipe": "PART (one decade only)",
+          "why_wrong": "It describes the 1940s palette but says nothing about the 1950s, so there is no contrast."
+        },
+        "C": {
+          "recipe": "OG (her career and subjects)",
+          "why_wrong": "It gives her trip to New York and her subjects, not the colors of either decade."
+        }
+      },
+      "models": [
+        "2.17",
+        "2.23",
+        "2.10"
+      ],
+      "word_count": 67,
+      "sources": [
+        {
+          "what": "Wikipedia, Djanira (fetched): Brazilian painter, illustrator and engraver (1914–1979) known for paintings of Brazilian common people, religious themes and landscapes; 1945 trip to New York where she saw the work of Pieter Bruegel; paintings of the 1940s usually dark, in subdued tones such as gray, brown and black; in the following decade her palette diversified with vibrant colors; became a nun of the Carmelite Order in 1972",
+          "url": "https://en.wikipedia.org/wiki/Djanira"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: arts (Brazilian painting). Medium DIFF on the named attribute (colors) with a VAGUE, a one-side PART and an OG. Idea check (scan, all corpora: Djanira, Motta e Silva, Carmelite painter): no hits.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w13b1_08",
+      "template": "AUD_NEW",
+      "subtype": "Present an artist’s work to an audience unfamiliar with a movement",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Petrona Viera (1895–1960) was the first woman in Uruguay to work as a professional painter.\n• She is associated with Planismo, a Uruguayan artistic movement active during the 1920s and 1930s.\n• Planismo paintings feature flat, two-dimensional forms and a tilted perspective that makes objects appear to occupy a single plane.\n• Landscapes were a characteristic subject among Planismo painters.\n• Viera, however, primarily depicted domestic life, such as children playing and studying and her sisters sewing.",
+      "stem": "The student wants to present Viera’s paintings to an audience unfamiliar with Planismo. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Viera’s Planismo paintings primarily depict domestic life, such as children playing and studying and her sisters sewing.",
+        "Petrona Viera worked in Planismo, a Uruguayan style of flat, two-dimensional painting, but rather than the landscapes typical of the movement, she mostly depicted domestic life.",
+        "Petrona Viera, who lived from 1895 to 1960, was the first woman in Uruguay to work as a professional painter.",
+        "Planismo, a Uruguayan artistic movement active during the 1920s and 1930s, featured flat, two-dimensional forms and a tilted perspective that made objects appear to occupy a single plane."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "An audience that does not know Planismo needs to be told what it is before Viera’s place in it means anything. Choice B explains the movement (“a Uruguayan style of flat, two-dimensional painting”) and then presents her paintings: she “mostly depicted domestic life” rather than the landscapes the notes call “a characteristic subject among Planismo painters.”",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (unfamiliar term used bare)",
+          "why_wrong": "It presents her paintings but calls them “Planismo paintings” without saying what Planismo is, which this audience does not know."
+        },
+        "C": {
+          "recipe": "OG (biography, not the paintings)",
+          "why_wrong": "It gives Viera’s dates and her place as Uruguay’s first professional woman painter but says nothing about her paintings."
+        },
+        "D": {
+          "recipe": "PART (the movement only)",
+          "why_wrong": "It explains Planismo but never mentions Viera or her paintings."
+        }
+      },
+      "models": [
+        "2.43",
+        "2.36",
+        "2.35"
+      ],
+      "word_count": 73,
+      "sources": [
+        {
+          "what": "Wikipedia, Petrona Viera (fetched): Uruguayan painter (1895–1960), first female professional painter in Uruguay, associated with Planismo, a Uruguayan movement of the 1920s and 1930s characterised by two-dimensionality, plain colour and a turned perspective that makes motifs look as if on the same level; her motifs were about daily life (children playing and studying, her sisters sewing); landscapes were a typical Planismo motif",
+          "url": "https://en.wikipedia.org/wiki/Petrona_Viera"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). ‘First woman in Uruguay to work as a professional painter’ follows the page; it is used only in an OG option. Subject: arts (Uruguayan painting). Model 2.43: the unfamiliar concept must be identified. Idea check (scan, all corpora: Petrona, Viera, Planismo, Laborde, Cuneo): the only Viera hit is a bridge named for Leonel Viera; no hits on the painter or the movement.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "explanation quoted notes wording as if it were Choice B; now quotes B"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w13b1_09",
+      "template": "AUD_NEW",
+      "subtype": "Describe works to an audience unfamiliar with the artist",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Mestre Didi (1917–2013) was born in the city of Salvador, Brazil.\n• He was both an artist and a priest in Candomblé, an Afro-Brazilian faith.\n• His sculptures combine cowrie shells, seeds, leather, and palm fronds, materials associated with Afro-Brazilian religious practice.\n• Many represent birds, serpents, or ritual objects.\n• In 1989, his sculptures appeared in the exhibition Magiciens de la Terre, held in France.",
+      "stem": "The student wants to describe Mestre Didi’s sculptures to an audience unfamiliar with the artist. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Mestre Didi, who was born in the city of Salvador, Brazil, in 1917, exhibited his sculptures in France in 1989 as part of the exhibition Magiciens de la Terre.",
+        "Mestre Didi’s sculptures, which combine cowrie shells, seeds, leather, and palm fronds, often represent birds, serpents, or ritual objects.",
+        "Brazilian artist and Candomblé priest Mestre Didi created sculptures of birds, serpents, and ritual objects from cowrie shells, seeds, leather, and palm fronds.",
+        "A Brazilian artist, Mestre Didi was also a priest in Candomblé, an Afro-Brazilian faith."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "An audience that does not know Mestre Didi needs to learn who he was as well as what his sculptures are like. Choice C identifies him (“Brazilian artist and Candomblé priest”) and describes the sculptures: their forms (“birds, serpents, and ritual objects”) and their materials (“cowrie shells, seeds, leather, and palm fronds”).",
+      "distractors": {
+        "A": {
+          "recipe": "OG (biography and exhibition, not the sculptures)",
+          "why_wrong": "It identifies him only by birthplace and an exhibition and never describes what his sculptures are like."
+        },
+        "B": {
+          "recipe": "AUD (no identification)",
+          "why_wrong": "It describes the sculptures well but uses the name “Mestre Didi” without saying who he was, which this audience needs."
+        },
+        "D": {
+          "recipe": "PART (the artist only)",
+          "why_wrong": "It says who Mestre Didi was but does not describe his sculptures."
+        }
+      },
+      "models": [
+        "2.34",
+        "2.36"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Wikipedia, Deoscóredes Maximiliano dos Santos (Mestre Didi) (fetched): Brazilian artist and Candomblé priest (1917–2013), born in Salvador, Bahia; sculptures of organic materials such as cowries, seeds, leather and palm fronds, associated with Afro-Brazilian religious practices, forming birds, snakes and ritual objects; one of three Brazilian artists in Magiciens de la Terre (1989, Centre Georges Pompidou, France)",
+          "url": "https://en.wikipedia.org/wiki/Deosc%C3%B3redes_Maximiliano_dos_Santos"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: arts (Afro-Brazilian sculpture). Model 2.34 (describe the work to an audience unfamiliar with the maker): an AUD option with no identification, an OG and a PART. Idea check (scan, all corpora: Mestre Didi, Deoscoredes, Candomble sculpture, Magiciens de la Terre): the Candomblé hits are other subjects (music, a mural); no Didi item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "notes and option D shared the run \"of Candomblé, an Afro-Brazilian religion\" with a live WiC item (w4b3_06); reworded"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.medium.w13b1_10",
+      "template": "EMPH",
+      "subtype": "Emphasize a quantity (amount recovered)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Campo del Cielo, in northern Argentina, contains iron meteorites.\n• Its craters formed four to five millennia ago.\n• Indigenous peoples knew the site before a Spanish governor sent an expedition there in 1576.\n• About 100 tonnes of meteorite fragments have been recovered there, the most from any find.\n• The largest fragment weighs 30.8 tonnes.",
+      "stem": "The student wants to emphasize how much meteoritic iron has been recovered at Campo del Cielo. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Roughly 100 tonnes of meteorite fragments have been recovered at Campo del Cielo, more than at any other meteorite find.",
+        "The largest meteorite fragment recovered at Campo del Cielo, a site in northern Argentina, weighs a remarkable 30.8 tonnes.",
+        "Located in northern Argentina, Campo del Cielo contains iron meteorites and craters that formed four to five millennia ago.",
+        "Indigenous peoples knew of Campo del Cielo before a Spanish governor sent an expedition to the site in 1576."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize how much iron has been recovered. Choice A gives the total, “Roughly 100 tonnes,” and stresses it with the comparison the notes make: “more than at any other meteorite find.”",
+      "distractors": {
+        "B": {
+          "recipe": "PART (one fragment, not the total)",
+          "why_wrong": "It stresses the weight of a single fragment, not how much iron has been recovered at the site as a whole."
+        },
+        "C": {
+          "recipe": "OG (location and age)",
+          "why_wrong": "It describes where the site is and how old its craters are, not the amount of iron recovered."
+        },
+        "D": {
+          "recipe": "OG (history of the site)",
+          "why_wrong": "It describes who knew of the site and when, not how much iron was found there."
+        }
+      },
+      "models": [
+        "2.40",
+        "2.33",
+        "1.16"
+      ],
+      "word_count": 50,
+      "sources": [
+        {
+          "what": "Wikipedia, Campo del Cielo (fetched): group of iron meteorites and the area in Argentina where they were found; crater field estimated four to five thousand years old; reported in 1576 but already well known by aboriginal peoples; approximately 100 tonnes of fragments recovered, the most of any meteorite finding; largest fragment Gancedo, 30.8 tonnes",
+          "url": "https://en.wikipedia.org/wiki/Campo_del_Cielo"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: natural science (meteorites). EMPH medium with a near trap (B emphasizes size, but of one fragment). The page’s comparison of Gancedo with the Hoba and Cape York masses was left out (Hoba and Cape York are live subjects). Idea check (scan, all corpora: Campo del Cielo, Gancedo, El Chaco, Meson de Fierro): the one Gancedo hit is an author’s surname in a TSP source line; no Campo del Cielo item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "explanation misquoted A (\"About 100 tonnes\"); now quotes A",
+          "1576: the source page says a Spanish governor sent an expedition that year, not that officials reported the site; notes and D reworded, and D’s unsupported \"long before\" dropped"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.EXPL.medium.w13b1_11",
+      "template": "EXPL",
+      "subtype": "Explain why (timing of a natural event)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Pororoca is a tidal bore, a wave that surges from the Atlantic up the Amazon River.\n• It occurs when exceptionally high ocean tides force seawater into the river’s mouth, reversing the river’s current.\n• It is most powerful during the spring tides near the March and September equinoxes, when the Sun and Moon line up directly with Earth and their gravitational pull combines.\n• Professional surfers have competed on it annually since 1999.",
+      "stem": "The student wants to explain why the Pororoca is strongest in March and September. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The Pororoca occurs when high ocean tides force seawater into the mouth of the Amazon River, reversing the river’s current.",
+        "Surfers have competed annually since 1999 on the Pororoca, a tidal bore that surges from the Atlantic up the Amazon River.",
+        "The Pororoca, a tidal bore that surges from the Atlantic up the Amazon River, reaches its greatest strength each year in March and September.",
+        "The Pororoca peaks near the March and September equinoxes because the Sun and Moon then line up directly with Earth, combining their pull to create spring tides."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to explain why the wave peaks in March and September. Choice D gives the reason the notes tie to those months: near the equinoxes, “the Sun and Moon line up directly with Earth and their gravitational pull combines,” which produces the spring tides when the Pororoca “is most powerful.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (how the wave forms in general)",
+          "why_wrong": "It explains how the Pororoca forms at any time of year but not why it is strongest in March and September."
+        },
+        "B": {
+          "recipe": "OG (surfing)",
+          "why_wrong": "It tells how long surfers have competed on the wave, not why it peaks in those months."
+        },
+        "C": {
+          "recipe": "PART (when, not why)",
+          "why_wrong": "It says the wave is strongest in March and September but gives no reason."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.13",
+        "2.7"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "Wikipedia, Pororoca (fetched): tidal bore on the Amazon and adjacent rivers; ocean tide flows in from the Atlantic and the Amazon’s flow reverses; best observed at the equinoxes in September and March during a spring tide, when the Moon and Sun align with the Earth and their gravitational pull combines; annual surfing championship since 1999",
+          "url": "https://en.wikipedia.org/wiki/Pororoca"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: natural science (rivers, tides). Medium EXPL with two true OG neighbours and a PART (the timing without the reason; it leaves out spring tides so it cannot pass as a reason). Idea check (scan, all corpora: Pororoca, Amazon bore, tidal bore, equinox, spring tide): the tidal-bore hits are an FSS item on the Qiantang bore, another premise; no Pororoca item.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "notes and key implied the Sun and Moon align with Earth only at the equinoxes (they align at every spring tide); now \"line up directly\", as the source page has it",
+          "explanation updated"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.EXPL.medium.w13b1_12",
+      "template": "EXPL",
+      "subtype": "Explain how (mechanism)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Dating to the fifteenth century or earlier, the Russian stove is a substantial masonry stove.\n• It serves as stove, oven, and fireplace, and many include a sleeping platform on top.\n• It is designed to retain warmth long after its fire has died down.\n• Smoke and hot air from the fire circulate through an intricate maze of internal passages, heating the bricks.\n• A brick flue in the attic further slows the stove’s cooling.",
+      "stem": "The student wants to explain how a Russian stove stays warm long after its fire has died down. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Serving as a stove, an oven, and a fireplace, the Russian stove often includes a sleeping platform on top.",
+        "A Russian stove retains warmth because smoke and hot air circulate through a maze of passages that heat its bricks, while an attic flue slows its cooling.",
+        "The Russian stove, a masonry stove dating to the fifteenth century or earlier, is designed to retain warmth for long periods after its fire has died down.",
+        "Built from bricks, Russian stoves have served traditional households as stoves, ovens, and fireplaces since the fifteenth century or earlier."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to explain how the stove keeps its warmth. Choice B gives the mechanism: “Smoke and hot air from the fire circulate through an intricate maze of internal passages, heating the bricks,” and “A brick flue in the attic further slows the stove’s cooling.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (what the stove does)",
+          "why_wrong": "It describes the stove’s functions and its sleeping platform, not how it stays warm."
+        },
+        "C": {
+          "recipe": "PART (the claim without the how)",
+          "why_wrong": "It says the stove is designed to retain warmth but not how it does so."
+        },
+        "D": {
+          "recipe": "OG (material, history and uses)",
+          "why_wrong": "It gives the stove’s material, age and uses but does not explain how it keeps its warmth."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.3",
+        "3.17"
+      ],
+      "word_count": 72,
+      "sources": [
+        {
+          "what": "Wikipedia, Russian stove (fetched): masonry stove that first appeared in the 15th century or earlier; combines the functions of a stove, oven and fireplace; many units include a sleeping berth atop the stove; designed to retain heat for long periods by channeling smoke and hot air through a labyrinth of passages, warming the bricks; a brick flue in the attic slows the cooling",
+          "url": "https://en.wikipedia.org/wiki/Russian_stove"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: social science and culture (household technology). Medium EXPL (mechanism) with a PART that states the claim without the how. Idea check (scan, all corpora: Russian stove, Russian oven, masonry heater, kachelofen, ondol, hypocaust, kang): the masonry-heater and ondol hits are other heaters (a boundaries item and an RS underfloor-heating item); no Russian stove item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.medium.w13b1_13",
+      "template": "SIM",
+      "subtype": "Similarity between two species (who described them)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The palmchat is a songbird found exclusively on the Caribbean island of Hispaniola.\n• French zoologist Mathurin Jacques Brisson described the palmchat in his 1760 book Ornithologie, using a specimen from present-day Haiti.\n• The boat-billed heron is a nocturnal wading bird inhabiting mangrove swamps from Mexico to Peru and Brazil.\n• Brisson also described this heron in Ornithologie, using a specimen from French Guiana.",
+      "stem": "The student wants to emphasize a similarity between the palmchat and the boat-billed heron. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Whereas the palmchat is found exclusively on Hispaniola, the boat-billed heron inhabits mangrove swamps stretching from Mexico to Peru and Brazil.",
+        "In his 1760 book Ornithologie, Mathurin Jacques Brisson described the palmchat, using a specimen collected in present-day Haiti.",
+        "Both the palmchat and the boat-billed heron were described by French zoologist Mathurin Jacques Brisson in his 1760 book Ornithologie.",
+        "A nocturnal wading bird, the boat-billed heron lives in mangrove swamps that stretch from Mexico to Peru and Brazil."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize a similarity between the two birds. The notes say Brisson “described the palmchat in his 1760 book Ornithologie” and “also described this heron in Ornithologie.” Choice C states that shared fact with “Both.”",
+      "distractors": {
+        "A": {
+          "recipe": "REL (a difference)",
+          "why_wrong": "It contrasts where the two birds live instead of stating something they have in common."
+        },
+        "B": {
+          "recipe": "PART (one bird only)",
+          "why_wrong": "It tells how Brisson described the palmchat but does not mention the boat-billed heron, so no similarity is shown."
+        },
+        "D": {
+          "recipe": "PART (the other bird only)",
+          "why_wrong": "It describes the boat-billed heron’s habits and range but says nothing about the palmchat."
+        }
+      },
+      "models": [
+        "2.24",
+        "2.46",
+        "2.30"
+      ],
+      "word_count": 62,
+      "sources": [
+        {
+          "what": "Wikipedia, Palmchat (fetched): passerine endemic to Hispaniola; builds large communal nests of twigs, preferring palms; in 1760 Brisson included a description of the palmchat in his Ornithologie based on a specimen from Saint-Domingue, modern Haiti",
+          "url": "https://en.wikipedia.org/wiki/Palmchat"
+        },
+        {
+          "what": "Wikipedia, Boat-billed heron (fetched): nocturnal heron of mangrove swamps from Mexico south to Peru and Brazil; in 1760 Brisson included a description of the boat-billed heron in his Ornithologie based on a specimen collected in French Guiana",
+          "url": "https://en.wikipedia.org/wiki/Boat-billed_heron"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: natural science and history of science (birds, taxonomy). Exactly one shared trait in the notes (Brisson’s 1760 descriptions); ‘first described’ avoided, since the pages say only that Brisson included descriptions. Idea check (scan, all corpora: palmchat, Dulus, boat-billed heron, Cochlearius, Brisson, Ornithologie): no hits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXAMPLE.medium.w13b1_14",
+      "template": "EXAMPLE",
+      "subtype": "Explanation and an example",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A cable ferry is a vessel guided across a waterway by cables.\n• A reaction ferry, one type of cable ferry, is propelled by the river’s current pressing against a fixed tether.\n• Its hull is angled toward the current, much as a sail is angled toward the wind.\n• Reaction ferries operate most effectively on rivers with powerful currents.\n• The Usk ferry, a reaction ferry in British Columbia, Canada, can transport up to 12 vehicles.",
+      "stem": "The student wants to provide an explanation and an example of a reaction ferry. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "A reaction ferry, such as the Usk ferry in British Columbia, is a cable ferry propelled by the river’s current pressing against a fixed tether.",
+        "Angled toward the current much as a sail is angled toward the wind, a reaction ferry is propelled across a river by the force of the current pressing against its fixed tether.",
+        "The Usk ferry, which crosses a river in British Columbia, Canada, can transport as many as 12 vehicles at a time.",
+        "Reaction ferries, which operate most effectively on rivers with powerful currents, are one type of cable ferry."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal has two parts: an explanation and an example. Choice A explains what a reaction ferry is, a cable ferry “propelled by the river’s current pressing against a fixed tether,” and names an example, “the Usk ferry in British Columbia.”",
+      "distractors": {
+        "B": {
+          "recipe": "PART (explanation only)",
+          "why_wrong": "It explains how a reaction ferry works but gives no example."
+        },
+        "C": {
+          "recipe": "PART (example only)",
+          "why_wrong": "It names the Usk ferry and its capacity but does not explain what a reaction ferry is or how it works."
+        },
+        "D": {
+          "recipe": "VAGUE (category without the explanation)",
+          "why_wrong": "It places reaction ferries among cable ferries and says where they work best, but it neither explains how they move nor gives an example."
+        }
+      },
+      "models": [
+        "2.16",
+        "2.25",
+        "1.19"
+      ],
+      "word_count": 73,
+      "sources": [
+        {
+          "what": "Wikipedia, Reaction ferry (fetched): a cable ferry that uses the reaction of the current of a river against a fixed tether to propel the vessel across the water; operates faster and more effectively in rivers with strong currents; the hull acts as a sail angled to the apparent water current; some carry up to 12 cars, such as the Usk reaction ferry in British Columbia, Canada",
+          "url": "https://en.wikipedia.org/wiki/Reaction_ferry"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). The general gloss of a cable ferry (a vessel guided by cables) is the category the page itself assigns. Subject: technology (river transport). Model 2.16 (explanation plus example): explanation-only and example-only PART options, plus a VAGUE category statement. Idea check (scan, all corpora: reaction ferry, cable ferry, chain ferry, Usk, ferry): ferry hits are other premises (a literary steamer, a record crossing); no cable ferry item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.STUDY.medium.w13b1_15",
+      "template": "STUDY",
+      "subtype": "Present the study’s results",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Sponge crabs trim pieces of sponge into caps that they carry for camouflage.\n• In a 2020 study, Harada, Hayashi, and Kagaya investigated cap making in the sponge crab Lauridromia dehaani.\n• The researchers offered crabs artificial sponges of three sizes, recording each crab’s choice and resulting cap.\n• Only crabs smaller than about 9 centimeters made caps.\n• Body size predicted each crab’s sponge choice and cap dimensions but not the time each crab needed to make a cap.",
+      "stem": "The student wants to present the study’s results. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Harada, Hayashi, and Kagaya offered sponge crabs artificial sponges in three different sizes and then recorded each crab’s choice and the cap that it produced.",
+        "Sponge crabs such as Lauridromia dehaani trim pieces of sponge into caps, which they then carry on their backs as camouflage.",
+        "Harada, Hayashi, and Kagaya found that only sponge crabs smaller than about 9 centimeters made caps from the sponges they were offered.",
+        "The 2020 study found that only crabs under about 9 centimeters made caps and that body size predicted sponge choice and cap dimensions, though not cap-making time."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to present the study’s results. The notes give two: “Only crabs smaller than about 9 centimeters made caps,” and “Body size predicted each crab’s sponge choice and cap dimensions but not the time each crab needed to make a cap.” Choice D reports both results.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (method offered for results)",
+          "why_wrong": "It describes what the researchers did but reports no result."
+        },
+        "B": {
+          "recipe": "OG (background on sponge crabs)",
+          "why_wrong": "It restates the background bullet about why sponge crabs make caps; it gives none of the study’s results."
+        },
+        "C": {
+          "recipe": "PART (one result of two)",
+          "why_wrong": "It gives the size limit for cap making but leaves out what body size predicted, so it presents only part of the results."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.2",
+        "3.10"
+      ],
+      "word_count": 75,
+      "sources": [
+        {
+          "what": "Harada, Hayashi and Kagaya (2020), PeerJ, ‘Individual behavioral type captured by a Bayesian model comparison of cap making by sponge crabs’ (abstract fetched from Europe PMC): the sponge crab Lauridromia dehaani makes and carries a cap from a natural sponge for camouflage; crabs given artificial sponges of three different sizes; crabs of less than about 9 cm made caps from the sponges; body size explained sponge choice, trimmed-cap characteristics and cavity size, but not latency to produce a cap",
+          "url": "https://doi.org/10.7717/peerj.9036"
+        },
+        {
+          "what": "Wikipedia, Dromiidae (fetched): sponge crabs cut a fragment from a sponge, trim it to shape with their claws and hold it over the carapace with their last two pairs of legs",
+          "url": "https://en.wikipedia.org/wiki/Dromiidae"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Named, real study: every study fact is from the fetched abstract (‘dimensions of its cap’ covers the trimmed part and the cavity; ‘how long it took’ is the abstract’s latency). Subject: natural science (animal behavior). Model 2.5 (present the study’s results): method, background and one-of-two results as distractors. Idea check (scan, all corpora: sponge crab, Dromiidae, Lauridromia, Dromia, Kagaya, Harada, decorator crab, camouflage cap): the one decorator-crab item (WiC) is a different crab and premise; no sponge crab item.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "notes and explanation shared \"not how long it took to\" with a live item (w3b1_11); reworded"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_FAM.medium.w13b1_16",
+      "template": "AUD_FAM",
+      "subtype": "Describe a work to an audience familiar with the technique",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Ushio Shinohara, a Japanese artist, was born in 1932.\n• In 1960, he began creating “boxing paintings” by punching enormous sheets of paper with ink-soaked boxing gloves.\n• He abandoned the series after the 1960s.\n• In 1991, he revived it, performing a boxing painting before spectators at the National Museum of Art, Osaka, which subsequently acquired the work.\n• Since 1998, his boxing paintings have incorporated color.",
+      "stem": "The student wants to describe Shinohara’s 1991 boxing painting to an audience already familiar with how boxing paintings are made. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In 1991, Shinohara punched an enormous sheet of paper with ink-soaked boxing gloves before spectators at the National Museum of Art, Osaka.",
+        "In 1991, reviving a series he had abandoned after the 1960s, Shinohara performed a boxing painting before spectators at the National Museum of Art, Osaka, which then acquired it.",
+        "Shinohara’s boxing paintings, which he creates by punching sheets of paper with ink-soaked boxing gloves, have incorporated color since 1998.",
+        "Shinohara, a Japanese artist born in 1932, began creating boxing paintings in 1960."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "This audience already knows how boxing paintings are made, so the sentence should not explain the technique again. Choice B uses the term “boxing painting” on its own and gives what is new about the 1991 work: Shinohara “revived” the series, performing the painting “before spectators at the National Museum of Art, Osaka, which then acquired it.”",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (re-explains the familiar technique)",
+          "why_wrong": "It describes the 1991 event, but it spends its words on how the painting was made (punching paper with ink-soaked gloves), which this audience already knows, and it leaves out his revival of the series and the museum’s acquisition."
+        },
+        "C": {
+          "recipe": "AUD and OG (technique and later color)",
+          "why_wrong": "It explains the technique the audience already knows and describes his later use of color, not the 1991 painting."
+        },
+        "D": {
+          "recipe": "OG (the series’ start)",
+          "why_wrong": "It gives the artist’s birth year and when he began the series, not the 1991 boxing painting."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.28",
+        "2.1"
+      ],
+      "word_count": 64,
+      "sources": [
+        {
+          "what": "Wikipedia, Ushio Shinohara (fetched): Japanese artist born 1932; at a 1960 Neo-Dada event performed ‘boxing painting’, punching a large piece of paper with boxing gloves dipped in ink; in 1991 created a Boxing Painting in front of the public at the National Museum of Art, Osaka, which became part of the museum’s collection, his return to the series, which he had not engaged with since the 1960s; earlier works black and white, color added starting in 1998",
+          "url": "https://en.wikipedia.org/wiki/Ushio_Shinohara"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: arts (Japanese postwar art). Model 2.18 (describe a work to an audience familiar with the form): two AUD options that re-explain the technique, one OG. Idea check (scan, all corpora: Shinohara, boxing painting, boxing glove, Neo-Dada, action painting, Gutai): Gutai items (Tanaka, Shiraga) are other artists and premises; no Shinohara or boxing-painting item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "explanation misquoted B (quoted the notes); now quotes B"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.GEN.medium.w13b1_17",
+      "template": "GEN",
+      "subtype": "Make a generalization",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Steamer ducks comprise four species native to southern South America and the Falkland Islands.\n• Three of the four species are flightless.\n• The fourth, the flying steamer duck, can fly but seldom does so.\n• Their name refers to how they churn the water with their wings when swimming rapidly, resembling a paddle steamer.",
+      "stem": "The student wants to make a generalization about flight in steamer ducks. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The flying steamer duck, one of the four steamer duck species, is capable of flight, though it seldom does so.",
+        "Steamer ducks are named for how they churn the water with their wings when swimming rapidly, resembling a paddle steamer.",
+        "Steamer ducks rarely if ever fly: three of the four species are flightless, and even the flying steamer duck seldom flies.",
+        "None of the four species of steamer duck, which are native to southern South America and the Falkland Islands, is capable of flight."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "A generalization makes a broad claim about the whole group. Choice C claims that steamer ducks “rarely if ever fly” and backs this with the notes: “Three of the four species are flightless,” and the fourth, though it “can fly,” “seldom does so.”",
+      "distractors": {
+        "A": {
+          "recipe": "PART (a specific case, not a generalization)",
+          "why_wrong": "It gives a fact about one species, the flying steamer duck, rather than a claim about steamer ducks as a group."
+        },
+        "B": {
+          "recipe": "OG (the name’s origin)",
+          "why_wrong": "It explains where the name comes from and says nothing about flight."
+        },
+        "D": {
+          "recipe": "FALSE (overgeneralization)",
+          "why_wrong": "It makes a general claim, but a wrong one: the notes say the flying steamer duck “can fly,” so not all four species are flightless."
+        }
+      },
+      "models": [
+        "2.12",
+        "2.22"
+      ],
+      "word_count": 52,
+      "sources": [
+        {
+          "what": "Wikipedia, Steamer duck (fetched): genus Tachyeres, four species, three in the southern Southern Cone of South America and one on the Falkland Islands; all except the flying steamer duck are flightless, and that species only rarely takes to the air; common name from flapping the wings into the water when swimming fast, like a paddle steamer",
+          "url": "https://en.wikipedia.org/wiki/Steamer_duck"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: natural science (birds, flightlessness). The page’s 2026 bioacoustic proposal of a fifth species is left out; the notes keep the four recognised species. Model 2.12 (make a generalization): a specific-case PART, an OG and an overgeneralized FALSE. Idea check (scan, all corpora: steamer duck, Tachyeres, flightless duck, flightless bird, paddle steamer): paddle-steamer hits are ships; flightless-bird items are other species (moa, kiwi, takahe, cassowary, rails, kagu, dodo) and premises; no steamer duck item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.QUOTE.medium.w13b1_18",
+      "template": "QUOTE",
+      "subtype": "Use a quotation that explains an aim",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Teri Greeves is a Kiowa artist known for her fully beaded sneakers.\n• She learned beadwork from her mother, who had learned it from Greeves’s grandmother.\n• “My grandmother is present in everything I do,” Greeves has said.\n• Reflecting on Kiowa history, she has said, “I must express myself and my experience as a twenty-first-century Kiowa, and I do it, like all of those unknown artists before me, through beadwork.”\n• Her piece Kiowa Aw-Day pairs traditional Kiowa materials with Chuck Taylor sneakers.",
+      "stem": "The student wants to use a quotation from Greeves to explain what she aims to express through her beadwork. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Greeves has said that through beadwork she expresses her “experience as a twenty-first-century Kiowa,” as Kiowa artists before her did in their own times.",
+        "Greeves uses beadwork to convey what it means to be Kiowa today, much as earlier Kiowa artists conveyed their own times.",
+        "Greeves, who learned beadwork from her mother, has said, “My grandmother is present in everything I do.”",
+        "In her piece Kiowa Aw-Day, Greeves pairs traditional Kiowa materials with a pair of Chuck Taylor sneakers."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal asks for a quotation that explains what Greeves aims to express. Choice A quotes the words that state it, her “experience as a twenty-first-century Kiowa,” and links them to beadwork, which she uses “like all of those unknown artists before me.”",
+      "distractors": {
+        "B": {
+          "recipe": "NOQ (paraphrase, no quotation)",
+          "why_wrong": "It states her aim accurately, but it does not use a quotation, which the goal requires."
+        },
+        "C": {
+          "recipe": "NOQ (a quotation doing another job)",
+          "why_wrong": "It uses a quotation, but one about her grandmother’s presence in her work, not about what she aims to express."
+        },
+        "D": {
+          "recipe": "OG (one work’s materials)",
+          "why_wrong": "It describes the materials of one piece and uses no quotation."
+        }
+      },
+      "models": [
+        "2.29",
+        "2.9",
+        "3.6"
+      ],
+      "word_count": 80,
+      "sources": [
+        {
+          "what": "Wikipedia, Teri Greeves (fetched): Kiowa beadwork artist widely known for her fully beaded tennis shoes; learned beadwork from her mother, who learned from her mother; quotations ‘My grandmother is present in everything I do’ and ‘I must express myself and my experience as a twenty-first-century Kiowa, and I do it, like all of those unknown artists before me, through beadwork’ (said reflecting on her tribal history); Kiowa Aw-Day uses materials historically germane to her tribe and a pair of Chuck Taylor sneakers",
+          "url": "https://en.wikipedia.org/wiki/Teri_Greeves"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Both quotations are Greeves’s own words as given on the fetched page, copied exactly; the key quotes a verbatim span. Subject: arts (Native American beadwork). Model 2.29 (quotation that explains why): a paraphrase with no quotation, a quotation doing another job, an OG. Idea check (scan, all corpora: Greeves, Kiowa beadwork, beaded sneakers, beaded shoes, Chuck Taylor, Ataumbi): Kiowa hits are other people (Horace Poolaw, the Kiowa Six, Fort Marion artists) and the beadwork hits other artists (Jeffrey Gibson, Joyce J. Scott, Dyani White Hawk, Lenape beadwork); no Greeves item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.easy.w13b1_19",
+      "template": "SIM",
+      "subtype": "Similarity between two works",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Alexis Preller (1911–1975), a South African painter, received his art training in London and Paris.\n• He was strongly influenced by the painters Vincent van Gogh and Paul Gauguin.\n• His Garden of Eden (1937) is a painting on a South African subject.\n• It displays elements of Gauguin’s style.\n• His Basuto Allegory (1947) is a painting on an African theme.\n• In it, Preller layered his own increasingly distinctive style over that theme.",
+      "stem": "The student wants to emphasize a similarity between Garden of Eden and Basuto Allegory. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Preller’s 1937 painting Garden of Eden displays elements of the style of Paul Gauguin.",
+        "Garden of Eden displays elements of Gauguin’s style, while Basuto Allegory displays Preller’s own distinctive style.",
+        "Alexis Preller, a South African painter, received his art training in London and Paris.",
+        "Both Garden of Eden and Basuto Allegory are paintings by Alexis Preller on African subjects."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize a similarity between the two paintings. The notes say Garden of Eden is “a painting on a South African subject” and Basuto Allegory is “a painting on an African theme.” Choice D states what they share with “Both.”",
+      "distractors": {
+        "A": {
+          "recipe": "PART (one painting only)",
+          "why_wrong": "It describes only Garden of Eden, so it shows no similarity."
+        },
+        "B": {
+          "recipe": "REL (a difference)",
+          "why_wrong": "It contrasts the two paintings’ styles instead of stating something they share."
+        },
+        "C": {
+          "recipe": "OG (the painter’s training)",
+          "why_wrong": "It gives facts about Preller’s training, not about either painting."
+        }
+      },
+      "models": [
+        "1.10",
+        "1.11",
+        "1.22"
+      ],
+      "word_count": 70,
+      "sources": [
+        {
+          "what": "Wikipedia, Alexis Preller (fetched): South African painter (1911–1975), trained at the Westminster School of Art (London) and the Académie de la Grande Chaumière (Paris); especially influenced by van Gogh and Gauguin; elements of Gauguin in his paintings on South African subjects such as Garden of Eden (1937); his personal style overlaid on African themes in works such as Basuto Allegory (1947)",
+          "url": "https://en.wikipedia.org/wiki/Alexis_Preller"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: arts (South African painting). Easy SIM in the 1.10 shape: one PART, one REL, one OG. Idea check (scan, all corpora: Preller, Garden of Eden painting, Basuto Allegory, Gauguin): Gauguin hits are other premises; no Preller item.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "notes and option C shared \"trained at art schools in London\" with a live CoE item (w2b7_16); reworded to \"received his art training in London and Paris\""
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.easy.w13b1_20",
+      "template": "EMPH",
+      "subtype": "Emphasize thoroughness",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Walter Battiss (1906–1982), a South African artist, invented an imaginary place called Fook Island.\n• Journeys to Greece and the Seychelles inspired the island.\n• For it, he created a map, inhabitants, plants, animals, and a history.\n• He also designed its stamps, currency, and passports, along with a language that had its own alphabet.\n• Many South Africans warmly embraced the idea.",
+      "stem": "The student wants to emphasize how fully Battiss developed Fook Island. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Journeys to Greece and the Seychelles inspired South African artist Walter Battiss to invent Fook Island.",
+        "Battiss gave Fook Island not only a map, inhabitants, plants, animals, and a history but also its own stamps, currency, passports, and language.",
+        "Walter Battiss created a map of Fook Island, an imaginary place.",
+        "Many South Africans embraced Fook Island, an imaginary place invented by the artist Walter Battiss."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to emphasize how fully Battiss developed the island. Choice B lists the many things he made for it, from “a map, inhabitants, plants, animals, and a history” to “stamps, currency, and passports” and a language, and stresses the range with “not only ... but also.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (what inspired the island)",
+          "why_wrong": "It tells what inspired Fook Island, not how fully he developed it."
+        },
+        "C": {
+          "recipe": "PART (one creation only)",
+          "why_wrong": "It mentions only the map, which does not show how fully he developed the island."
+        },
+        "D": {
+          "recipe": "OG (how the idea was received)",
+          "why_wrong": "It tells how other people responded to the island, not what Battiss created for it."
+        }
+      },
+      "models": [
+        "1.16",
+        "1.15",
+        "2.6"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Wikipedia, Walter Battiss (fetched): South African artist (1906–1982), creator of the Fook Island concept; visits to Greece (1966–1968) and the Seychelles (1972) inspired the make-believe island; he created a map, imaginary people, plants, animals and a history, postage stamps, currency, passports and driver’s licenses, and a Fookian language with a full alphabet; many South Africans embraced the philosophy of Fook Island",
+          "url": "https://en.wikipedia.org/wiki/Walter_Battiss"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: arts (South African art, invented worlds). Model 2.6 and 1.16 (emphasize thoroughness or extent): two OG options and a PART. Idea check (scan, all corpora: Battiss, Fook, imaginary island, imaginary country, invented country, micronation): the one micronation hit (FSS) is a different subject; no Battiss item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.RANK.easy.w13b1_21",
+      "template": "RANK",
+      "subtype": "Compare two values with the right direction",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The kiang is a wild ass that inhabits mountain grasslands and shrublands of the Tibetan Plateau.\n• No other species of wild ass is larger.\n• Kiangs stand about 140 centimeters tall at the shoulder.\n• Male kiangs weigh 350 to 400 kilograms.\n• Female kiangs weigh 250 to 300 kilograms.",
+      "stem": "The student wants to compare the weight of male kiangs with that of female kiangs. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Male kiangs, which weigh 350 to 400 kilograms, are heavier than female kiangs, which weigh 250 to 300 kilograms.",
+        "Male and female kiangs, wild asses of the Tibetan Plateau, differ considerably in how much they weigh.",
+        "Inhabiting the Tibetan Plateau, female kiangs weigh 250 to 300 kilograms.",
+        "The kiang, a wild ass of the Tibetan Plateau, is larger than any other species of wild ass."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The goal is to compare the weights of male and female kiangs. Choice A gives both ranges from the notes and states the relation: males, at “350 to 400 kilograms,” are heavier than females, at “250 to 300 kilograms.”",
+      "distractors": {
+        "B": {
+          "recipe": "VAGUE (says they differ without saying how)",
+          "why_wrong": "It says the sexes differ in weight but gives neither weight and does not say which is heavier."
+        },
+        "C": {
+          "recipe": "PART (one sex only)",
+          "why_wrong": "It gives only the females’ weight, so no comparison is made."
+        },
+        "D": {
+          "recipe": "OG (the species’ size among wild asses)",
+          "why_wrong": "It compares the kiang with other wild asses, not males with females."
+        }
+      },
+      "models": [
+        "1.17",
+        "1.20"
+      ],
+      "word_count": 47,
+      "sources": [
+        {
+          "what": "Wikipedia, Kiang (fetched): largest of the wild asses, native to the Tibetan Plateau; average height at the withers 140 cm; males 350 to 400 kg, females 250 to 300 kg",
+          "url": "https://en.wikipedia.org/wiki/Kiang"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: natural science (mammals). Easy RANK in the 1.17 shape: VAGUE, PART and an OG on a different comparison. Idea check (scan, all corpora: kiang, Equus kiang, Tibetan wild ass, wild ass, khulan, onager): the khulan items (camera collars, kunga hybrids) are another species and other premises; no kiang item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.OVERVIEW.easy.w13b1_22",
+      "template": "OVERVIEW",
+      "subtype": "Overview of a person’s contributions",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Manuela Sáenz (1797–1856) was born in Quito, in present-day Ecuador.\n• She supported South America’s fight for independence by gathering information and handing out leaflets.\n• In 1828, she helped Simón Bolívar escape an assassination attempt.\n• Bolívar then began calling her “the liberator of the liberator.”\n• Her role in that fight was largely overlooked until the late twentieth century.",
+      "stem": "The student wants to provide an overview of Sáenz’s contributions to the fight for independence. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Manuela Sáenz helped Simón Bolívar escape an assassination attempt in 1828.",
+        "Born in Quito in 1797, Manuela Sáenz played a role in South America’s fight for independence that was largely overlooked until the late twentieth century.",
+        "Manuela Sáenz aided South America’s fight for independence by gathering information and handing out leaflets, and in 1828 she helped Simón Bolívar escape an assassination attempt.",
+        "Simón Bolívar called Manuela Sáenz “the liberator of the liberator.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "An overview of her contributions should cover the main things she did. Choice C includes both: she supported the fight for independence “by gathering information and handing out leaflets,” and in 1828 “she helped Simón Bolívar escape an assassination attempt.”",
+      "distractors": {
+        "A": {
+          "recipe": "PART (one contribution only)",
+          "why_wrong": "It gives only her help to Bolívar in 1828, leaving out her gathering of information and handing out of leaflets."
+        },
+        "B": {
+          "recipe": "OG (birth and later reputation)",
+          "why_wrong": "It tells where she was born and how her role was remembered, not what she contributed."
+        },
+        "D": {
+          "recipe": "OG (Bolívar’s name for her)",
+          "why_wrong": "It quotes Bolívar’s name for her but does not say what she did for the cause."
+        }
+      },
+      "models": [
+        "1.21"
+      ],
+      "word_count": 57,
+      "sources": [
+        {
+          "what": "Wikipedia, Manuela Sáenz (fetched): Ecuadorian revolutionary (1797–1856) born in Quito; supported the revolutionary cause by gathering information, distributing leaflets and protesting for women’s rights; after she prevented an 1828 assassination attempt against Bolívar and facilitated his escape, he began to call her ‘liberator of the liberator’; her role was generally overlooked until the late twentieth century",
+          "url": "https://en.wikipedia.org/wiki/Manuela_S%C3%A1enz"
+        }
+      ],
+      "notes": "Rhetorical Synthesis: no fact-checking skill (WAVE.md), but every real-subject fact was taken from the fetched page in sources and written in my own words (6-word-run check by script against the page text). Subject: history (South American independence). Easy OVERVIEW in the 1.21 shape: the key covers both contributions; PART (one of them) and two OG. Idea check (scan, all corpora: Saenz, Manuela, Libertadora, liberator of the liberator, Bolivar assassination): Manuela hits are other people (Gorriti, a psychologist); no Saenz item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

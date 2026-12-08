@@ -1,0 +1,1405 @@
+{
+  "skill": "Inferences",
+  "slug": "inferences",
+  "part": "w12b2",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1",
+        "name": "Controlled comparison of two groups"
+      },
+      {
+        "code": "S2",
+        "name": "Principle plus case leads to consequence (S10 trade-off folded in)"
+      },
+      {
+        "code": "S3",
+        "name": "Rule or timeline plus observation rejects a premise"
+      },
+      {
+        "code": "S5",
+        "name": "Undercut leads to a hedged conclusion"
+      },
+      {
+        "code": "S6",
+        "name": "X but not Y, so Z"
+      },
+      {
+        "code": "S7",
+        "name": "Two cases or two accounts lead to a conditional or a common ground"
+      },
+      {
+        "code": "S8",
+        "name": "Co-occurrence or repeated pattern leads to a link"
+      },
+      {
+        "code": "S9",
+        "name": "Behaviour, design or content reveals a motive or belief (S12 example folded in)"
+      },
+      {
+        "code": "S11",
+        "name": "Received view plus counterevidence leads to revision"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "inferences.S2.hard.w12b2_01",
+      "template": "S2",
+      "subtype": "T2 reasoning: if parties can check only whether people vote, rewarding a person pays off only when that person already backs the party, so turnout buying targets supporters",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Accounts of machine politics frequently describe vote buying, an exchange in which a political party distributes goods or favors in return for a citizen’s vote. Political scientist Simeon Nichter identifies a puzzle in this characterization: under a secret ballot, nothing prevents a recipient from accepting a reward and then voting however he or she prefers. Nichter proposes that parties may often be practicing what he terms turnout buying, a strategy requiring a party to monitor only whether individuals participate in an election, not which candidates they choose. If much of what scholars have interpreted as vote buying is actually turnout buying, then investigations of who receives such rewards should find that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "parties concentrate their rewards on voters who lean slightly toward a rival party, since such voters are the easiest to win over with modest gifts.",
+        "rewards are offered about equally to a party’s backers and its opponents, since the party cannot see how any individual recipient votes.",
+        "most recipients vote for the party that rewarded them out of a sense of obligation, even though no one can observe their ballots.",
+        "most rewards go to people who already favor the party offering them but who might not otherwise bother to cast a ballot."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Under a secret ballot a party cannot see “which candidates they choose,” but turnout buying requires it to monitor only “whether individuals participate in an election.” A reward that merely gets someone to the polls helps the party only if that person would vote for it anyway, so turnout buying should direct rewards to the party’s own likely voters who might otherwise stay home, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (MIX)",
+          "why_wrong": "Targeting voters who lean toward a rival is what the vote-buying account predicts. Turnout buying cannot work on them, because the party could check only that they voted, not that they switched sides."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "It is true that the party “cannot see” individual choices, but that is exactly why paying opponents to vote would be self-defeating; under turnout buying the rewards should not be spread evenly."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text never mentions a sense of obligation; Nichter’s explanation rests on what a party can monitor, namely turnout."
+        }
+      },
+      "models": [
+        "3.16",
+        "3.33",
+        "3.34"
+      ],
+      "word_count": 111,
+      "sources": [
+        {
+          "what": "Nichter S 2008, American Political Science Review (abstract, Crossref): vote buying usually understood as benefits for vote choices; with the secret ballot, what prevents individuals from accepting rewards and voting as they wish; turnout buying rewards unmobilized supporters for showing up at the polls and only requires monitoring whether individuals vote; much of what scholars interpret as vote buying may be turnout buying; vote-buying model predicts targeting of moderate opposers, turnout buying predicts targeting of strong supporters",
+          "url": "https://doi.org/10.1017/S0003055408080106"
+        }
+      ],
+      "notes": "Area: social science (political science, Argentina-based survey work left out). S2 hard, T2: the student must see that monitoring only turnout makes a reward useful only for people who already favor the party (the passage never says 'supporters'), then apply that to who receives rewards. Distractors: MIX (the rival vote-buying prediction, moderate opposers), REV (even spread), CAUSE (reciprocity). Duplicate checks (Python scan of satbank/rw, cb_api, waves w4 and w6-w12, claims, round1/2): Nichter, vote buying, turnout buying, secret ballot, machine politics, clientelism: only an RS item on the 1856 Victorian secret ballot (history of the ballot, different premise). Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "The key needs two links the passage never states: only turnout is monitored, so a reward pays off only if the recipient already favors the party, and so rewards go to supporters who might abstain. A is the rival vote-buying prediction (moderate opposers) and B starts from the true premise that ballots are secret; the key paraphrases 'unmobilized supporters' rather than echoing passage words."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w12b2_02",
+      "template": "S2",
+      "subtype": "T4 consequence: larvae must eat flesh before pupating and bore chambers only in already dry bone, so chambered skeletons in a shared grave imply bodies at different stages of decay at once",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Larvae of dermestid beetles cannot develop on bare bone: they must feed on the dried flesh of a corpse and then, once they stop feeding, excavate chambers in dry bone, not necessarily that of the same corpse, in which to metamorphose safely into adults. Chambers of this kind have been observed in animal bones from archaeological sites, but because their meaning in forensic cases lacked experimental support, Damien Charabidzé and colleagues placed larvae of Dermestes maculatus with cattle and human bones that were either fresh or dry. The larvae drilled chambers only in bones that were already dry, whereas fresh bones showed just superficial damage to cartilage and soft tissue. Pupation chambers throughout the skeletons in a grave containing several bodies would therefore suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the bones had dried before the larvae bored into them, so all of the bodies must have been placed in the grave at the same time.",
+        "the remains in the grave were at different stages of decomposition during the same period.",
+        "the larvae reached the grave only after every body in it had been reduced to dry bone, since only such bone can hold their chambers.",
+        "the bodies had been buried while still fresh, since the larvae damaged the cartilage and soft tissue on fresh bones."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The larvae “cannot develop on bare bone” and must first eat “the dried flesh of a corpse,” yet they drilled chambers “only in bones that were already dry.” Chambers throughout a skeleton mean that body was already bare, dry bone, so the larvae must have fed on another body that still had flesh. The grave therefore held bodies at different stages of decay at the same time, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The bones were indeed dry when the larvae bored into them, but the larvae also needed flesh to eat, so some bodies still had flesh while others were bare bone; that points to bodies at different stages, not to one burial of all the bodies at once."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The larvae “cannot develop on bare bone,” so if every body had already been reduced to dry bone they would have had nothing to feed on before boring their chambers."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Fresh bones showed only “superficial damage”; the chambers were drilled “only in bones that were already dry,” so they point to bones that had dried, not to fresh bodies."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.4",
+        "3.16"
+      ],
+      "word_count": 114,
+      "sources": [
+        {
+          "what": "Charabidze D, Lavieille V, Colard T 2022, Biology 11(9): 1321 (abstract, Europe PMC): dermestid beetles are necrophagous insects feeding on mummified carcasses; after six to seven molts larvae dig pupation chambers to hide and evolve into adults; such chambers already observed on archaeological mammal bones but lacking experimental evidence in a forensic context; Dermestes maculatus larvae placed with Bos taurus or human bones, adult or immature, fresh or dry; larvae caused mandible traces, perforations, pupation chambers, destruction of the trabecular network; bone destruction mainly on aged dry bones, fresh bones only soft tissue and superficial cartilage lesions; chambers could indicate the simultaneous presence of several corpses at different decomposition stages, or the addition of new corpses while others were already skeletonized; important for mass graves",
+          "url": "https://doi.org/10.3390/biology11091321"
+        },
+        {
+          "what": "Charabidze, Lavieille, Colard 2022, Biology 11(9): 1321, full text (Europe PMC PMC9495598), Discussion: pupation chambers were excavated only in dry bones, not fresh ones; larvae cannot feed on skeletonized remains and need flesh to develop and reach the pupal stage; chambers dug throughout a skeleton require the presence of another corpse not yet skeletonized; chambers on a whole skeleton suggest several corpses at different decomposition stages",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9495598/fullTextXML"
+        }
+      ],
+      "notes": "Area: natural science (forensic entomology) with archaeology. S2 hard, T4: two stated principles (food is dried tissue; chambers go into dry, aged bone) applied to a shared grave yield the key, which the passage never states. 'Spongy interior' glosses the trabecular network; Distractors: MIX (food vs chamber substrate), REV (quick burial), ECHO (cattle from the method). Duplicate checks (Python scan): dermestid, Dermestes, larder beetle, pupation, bone lesions, mass grave: a pending Inferences S5 item on crusader mass graves at Sidon (weapon injuries, another premise); no insect-on-bone item. Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "passage lacked the link the key needs (larvae must eat flesh and cannot develop on bare bone), so B could not be reached and A (larvae fed on the dry bones) was arguable; added the link from the paper's Discussion (full text, Europe PMC) and 'only in bones that were already dry' (the paper's wording on chambers)",
+          "'grave containing several bodies' tied to 'chambers throughout the skeletons', as the paper's whole-skeleton case",
+          "rebuilt A, C and D so each starts from a true step and fails on one link (A: dry bones, but one burial; C: dry bone only, but no food; D: damage to fresh bones, but no chambers) instead of the old cattle echo and quick-burial reversal",
+          "explanation and why_wrong rewritten; full-text source added",
+          "lead (after safety flag 'unfair'): sentence 1 now says the chambers may be dug in dry bone other than the corpse the larvae fed on (full text: chambers throughout a skeleton require another corpse not yet skeletonized), so B follows"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "The key needs two linked steps (chambered skeleton = dry bare bone; larvae must have fed on a body that still had flesh, so stages differ) and is never stated; A and C each use one true step and fail on the other."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w12b2_03",
+      "template": "S2",
+      "subtype": "T3 consequence: anonymity raises browsing but removes the weak signal that starts contact, so anonymous browsers should match less",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "On many dating websites, viewing another user’s profile automatically leaves a visible record of the visit, a weak signal of interest that the person viewed may notice and reciprocate. Business researchers Ravi Bapna and colleagues conducted a field experiment with a large North American dating site, randomly selecting half of 100,000 new users to receive the ability to browse profiles anonymously, without leaving any such record. Users with this feature viewed more profiles than the control group did and were more likely to view profiles of potential partners of the same sex or of a different race. If weak signals are important for initiating conversations, the anonymous browsers would likely ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "receive more matches than other new users, since viewing additional profiles exposed them to a larger number of potential partners.",
+        "start more conversations with the people whose profiles they viewed, since they could browse without worrying that others would see their visits.",
+        "end up with fewer matches than users whose visits to other profiles remained visible.",
+        "stop using the anonymous feature once they realized it was limiting the profiles available to them."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "An ordinary visit leaves “a visible record,” “a weak signal of interest,” but anonymous browsers browsed “without leaving any such record.” If those signals are “important for initiating conversations,” then people who browsed anonymously gave others fewer cues to contact them, so despite viewing more profiles they would likely match less often, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Anonymous users did view more profiles, but under the stated condition the missing signals would cut matches, not raise them."
+        },
+        "B": {
+          "recipe": "unsupported mechanism (CAUSE)",
+          "why_wrong": "Anonymous users did browse more freely, but the text never says they contacted more people; under the stated condition, losing the weak signals would make conversations harder to get started, not easier."
+        },
+        "D": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "Nothing in the text says the feature limited which profiles users could see or that users gave it up."
+        }
+      },
+      "models": [
+        "3.11",
+        "3.33",
+        "3.16"
+      ],
+      "word_count": 110,
+      "sources": [
+        {
+          "what": "Bapna R, Ramaprasad J, Shmueli G, Umyarov A 2016, Management Science 62(11) (abstract, Crossref): anonymity feature lets users browse profiles without leaving a visible online record of the visit, which may lower search costs but eliminates weak signals of interest that may play an important role in establishing successful communication; randomized field experiment on a major North American dating website, 50,000 of 100,000 randomly selected new users gifted anonymous viewing; treated users view more profiles and are more likely to view same-sex and interracial mates; weak signaling a key mechanism; anonymous users end up with fewer matches",
+          "url": "https://doi.org/10.1287/mnsc.2015.2301"
+        }
+      ],
+      "notes": "Area: social science (information systems, online behaviour). S2 hard, T3: the conditional principle (weak signals matter) applied to users who browse more but leave no signal; the passage withholds the result. Distractors: REV twice (more matches from more browsing; noticed more), OUT. Duplicate checks (Python scan): Bapna, online dating, anonymous browsing, weak signal, profile views: only a WiC source note naming an earlier online-dating search-cost study (another study and premise). Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "B (noticed more often) was ruled out by the one stated fact 'without leaving any such record'; replaced by a partly right option (anonymous users browsed freely, so they start more conversations) that fails on the stated condition",
+          "'giving half ... the ability' to 'selecting half ... to receive the ability' and 'respond to' to 'reciprocate' (hard-tier register was below CB's long-word share)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "A and new B both build on the true fact that anonymous users browsed more and more freely, and fail only on the conditional; the key uses 'matches', a word the passage never uses, so it is reached by applying the condition, not by matching words."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w12b2_04",
+      "template": "S2",
+      "subtype": "T3 unintended effect: a campaign urging collectors to shun nudes, applied to collectors committed to civil liberties, spurs them to buy more nudes",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Wealthy New York collectors of the mid-1800s made varied choices about whether to buy art showing nude figures, and once legal cases censoring art multiplied from 1883 onward, they increasingly heard heated calls urging them not to purchase these works. Art historian Amy Werbel notes that some collectors, including William H. Vanderbilt and James Lenox, clearly followed this moralizing advice, while others, notably the couple Henry O. and Louisine Havemeyer, were strong advocates of civil liberties and of cosmopolitan sophistication. For collectors like the Havemeyers, therefore, the campaign against nudes likely had the unintended effect of ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "leading them to keep the nudes they already owned out of public view while they went on collecting other kinds of art.",
+        "making them more cautious than Vanderbilt and Lenox about which works of art they chose to display in their homes.",
+        "lowering the prices that dealers in New York charged for paintings of nude figures.",
+        "spurring them to acquire more of the very works the campaign hoped to keep out of collections."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The campaign urged collectors “not to purchase” art showing nudes, but the Havemeyers were “strong advocates of civil liberties and of cosmopolitan sophistication.” For collectors who valued those ideals, pressure to censor art would be a reason to resist, so the campaign likely pushed them to buy more nudes, the opposite of its aim, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival response (CAUSE)",
+          "why_wrong": "Keeping nudes out of sight would be a concession to the campaign; the text sets the Havemeyers, “strong advocates of civil liberties,” against the collectors who “followed this moralizing advice,” so nothing suggests they yielded."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Vanderbilt and Lenox are the collectors who “followed this moralizing advice”; the Havemeyers are set against them, so they were not more cautious."
+        },
+        "C": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The text says nothing about dealers or prices; it concerns what collectors chose to buy."
+        }
+      },
+      "models": [
+        "3.28",
+        "3.30",
+        "3.9"
+      ],
+      "word_count": 96,
+      "sources": [
+        {
+          "what": "Werbel A 2021, Journal of the History of Collections, abstract (Crossref): with ample funds to furnish enormous homes and contribute to new public art museums, New York collectors in the mid-nineteenth century made varied choices regarding nudity in the works they purchased; after a surge in art censorship cases beginning in 1883, collectors were confronted with polemical rhetoric urging them to refrain from purchasing art representing nude figures; some adhered to this moralizing advice (William H. Vanderbilt, James Lenox, Morris K. Jesup); others, most famously Henry O. and Louisine Havemeyer, were spurred on by their advocacy for civil liberties and cosmopolitan sophistication to purchase more nudes; intended and unintended consequences of censorship campaigns",
+          "url": "https://doi.org/10.1093/jhc/fhaa056"
+        }
+      ],
+      "notes": "Area: humanities (art history, collecting) and history. S2 hard, T3 unintended effect as in 3.28: the passage gives the campaign's aim and the Havemeyers' commitments but withholds what they did; the key reverses the campaign's intent. Distractors: CAUSE (giving the works away, a form of compliance), REV (grouping swapped), OUT (prices). Duplicate checks (Python scan): Werbel, Havemeyer, Comstock, Gilded Age collectors, art censorship, nude: Comstock hits are a literary character and an official Boundaries item on a Latina business founder; censorship hits are book banning, kibyoshi and Siku Quanshu items (other premises). Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "option A ('give away their paintings') was ruled out at a glance; replaced with a partial concession (keeping owned nudes out of public view), which a student must reject from the contrast with Vanderbilt and Lenox; why_wrong updated"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "The key (buying more of what the campaign opposed) is the source's conclusion, never stated in the passage; it follows only from setting the Havemeyers against the collectors who obeyed, and A and B offer cautious reactions a reader must reject on that contrast."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w12b2_05",
+      "template": "S2",
+      "subtype": "T3 self-undermining success: Spanish performers who helped build a local theater industry, and audiences who came to want their own nation on stage, imply the zarzuela hastened its own decline",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In the 1890s, the Spanish zarzuela, a genre of theater that alternates spoken and sung scenes, was the most popular entertainment in Buenos Aires, Argentina. Historian Kristen McCleary notes that early in the decade the city’s audiences were eager for Spanish entertainment, and that Spanish performers made real efforts to work alongside local playwrights, helping Argentines establish a theater industry of their own. By the decade’s end, however, audiences had begun to question whether performers from the nation’s former colonizer should portray Argentine character types, and they increasingly demanded works depicting their own country and customs. McCleary therefore argues that the zarzuela ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "contributed to its own decline, since its success helped create the local theater that came to supply what audiences wanted.",
+        "declined because Spanish performers refused to portray the Argentine character types that audiences increasingly wanted to see.",
+        "lost its audience once Spanish performers stopped working with local playwrights, so that Argentine works were no longer staged.",
+        "was gradually replaced in Buenos Aires by entertainment imported from countries other than Spain."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Spanish performers helped Argentines “establish a theater industry of their own,” and audiences later “demanded works depicting their own country and customs.” The genre’s popularity thus fostered the very Argentine theater that could meet that new demand, so the zarzuela’s success helped bring about its decline, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Audiences questioned whether Spanish performers “should portray Argentine character types,” which means the performers did play those roles; the objection was to who played them, not to a refusal."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The text says Spanish performers “made real efforts to work alongside local playwrights” and helped build a local theater industry; it never says the collaboration ended or that Argentine works disappeared."
+        },
+        "D": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "Audiences wanted works depicting “their own country,” not entertainment from other foreign countries."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.30",
+        "3.33"
+      ],
+      "word_count": 102,
+      "sources": [
+        {
+          "what": "McCleary K 2017, Nineteenth Century Theatre and Film, abstract (Crossref): the Spanish zarzuela, the most popular entertainment genre in Buenos Aires in the 1890s, sowed the seeds of its own demise because of its success as an entertainment export; early in the decade audiences eager for Spanish entertainment; by the decade's end they questioned the appropriateness of having Argentine character types performed by its former colonisers; Spanish actors worked hard to integrate themselves with Argentine playwrights, helping Argentines establish their own theatre industry; over time audiences demanded entertainment depicting their own nation and customs",
+          "url": "https://doi.org/10.1177/1748372717724641"
+        },
+        {
+          "what": "Wikipedia, Zarzuela: a Spanish lyric-dramatic genre that alternates between spoken and sung scenes",
+          "url": "https://en.wikipedia.org/wiki/Zarzuela"
+        }
+      ],
+      "notes": "Area: humanities and history (theater history, Argentina). S2 hard, T3: two stated developments (Spanish performers building a local industry; audiences wanting national subjects) combine into the self-undermining consequence the passage withholds. The Cuban independence context is left out. Distractors: REV, MIX, OUT. Duplicate checks (Python scan): zarzuela, McCleary, Buenos Aires theater, sainete, criollo: one RS item defines zarzuela with La verbena de la Paloma (another premise). Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "B and C were each ruled out by one stated fact (audiences rejected the portrayals; performers worked alongside playwrights); rebuilt: B now reverses who objected to the character types (performers 'refused' though they did play them), C invents an end to the collaboration and to Argentine works",
+          "comma added after the opening phrase 'In the 1890s'"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "The key is the source's 'sowed the seeds of its own demise', which the passage never states: the student must join the performers' help to local theater with the later demand for national works. B and C now start from true details (character types, collaboration) and fail on one link."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S9.hard.w12b2_06",
+      "template": "S9",
+      "subtype": "T2 purpose: officer vetting and Admiralty approval of anonymous crew submissions imply the papers also brought sailors' leisure under naval control",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "On several British Admiralty expeditions to the Arctic between 1820 and 1852, crews produced their own periodicals on board ship. Literary scholar Erika Behrisch Elce, who studied three of these papers, argues that they helped affirm England’s presence in the Arctic, much as English place-names on the map did. She also notes that any member of the crew could submit writing anonymously, an arrangement that might seem to give ordinary sailors a free voice. Yet the papers were officially sanctioned by the Admiralty, every submission was screened by an officer serving as editor, and the issues that reached readers projected a carefully constructed cheerfulness. These features suggest that the periodicals also ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "extended naval authority into the sailors’ hours of leisure.",
+        "gave ordinary sailors a rare opportunity to criticize their officers without having to reveal who they were.",
+        "allowed the Admiralty to decide which sailors deserved promotion by judging the quality of their writing.",
+        "were written mainly by officers, since few ordinary sailors were willing to contribute anything to them."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Anyone could contribute, but each piece was “screened by an officer serving as editor,” the papers were “officially sanctioned by the Admiralty,” and the result was “a carefully constructed cheerfulness.” Officers therefore controlled what sailors read and what of their writing appeared, so the papers carried naval oversight into the crews’ leisure, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "rival purpose (CAUSE)",
+          "why_wrong": "Anonymity might seem to allow criticism, but officers screened “every submission” and the issues projected cheerfulness, so criticism of officers would not have reached readers."
+        },
+        "C": {
+          "recipe": "rival purpose (MIX)",
+          "why_wrong": "Officers did read the submissions, but they were made “anonymously,” so the Admiralty could not have credited a piece of writing to a particular sailor."
+        },
+        "D": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The text says any member of the crew “could submit writing” and never says how many sailors did; nothing suggests that officers wrote most of the papers."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7",
+        "3.19"
+      ],
+      "word_count": 111,
+      "sources": [
+        {
+          "what": "Behrisch Elce E 2013, Victorian Periodicals Review, abstract (Crossref): three shipboard periodicals from nineteenth-century admiralty-funded polar expeditions, 1820-1852; officially sanctioned by the admiralty; submissions anonymous and open to all members of the crew; material carefully vetted by officer-editors; a carefully constructed cheerfulness; the papers helped maintain shipboard discipline by placing even sailors' leisure activities, writing and reading, under admiralty control",
+          "url": "https://doi.org/10.1353/vpr.2013.0028"
+        }
+      ],
+      "notes": "Area: humanities and history (periodical studies, polar exploration). S9 hard, T2: the open, anonymous design points one way and the vetting and approval the other; the key is the purpose those controls imply. C fails on anonymity, a link the student must hold; B fails on the screening. Duplicate checks (Python scan): shipboard periodical, Arctic newspaper, North Georgia Gazette, Elce, Behrisch: none; shipboard hits are sea shanties (RS) and sailors' valentines (TSP), other premises. Own words checked by script against the abstract. Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "'from able seaman to admiral' dropped from the submitters: the abstract uses it for the explorers who validated the English presence, and says only that submissions were 'open to all members of the crew'",
+          "key A 'the officers’ authority' changed to 'naval authority' to match the source's 'under admiralty control' (the editors were officers, but the control the source names is the Admiralty's)",
+          "passage below the models' median (89 words): added the abstract's first argument (the papers validated the English presence in the Arctic as effectively as English names on the map) as background, so the blank now follows the source's sequence ('also performed a more subtle ... function'); 'beyond offering entertainment' changed to 'also'"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "B (anonymity lets sailors criticize officers) is the reading the first sentence invites and the second sentence undoes; the key needs the screening and the official sanction combined into control of leisure, and paraphrases the source rather than the passage."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S3.hard.w12b2_07",
+      "template": "S3",
+      "subtype": "T1 rejection by dating: horses were already spread and managed in the region by the early 1600s, so the 1700s European observers described an established practice, not its start",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Reconstructions of when horses were incorporated into Indigenous life on the Great Plains and in the northern Rockies have been derived largely from colonial records, and the European observers whose accounts document the region’s peoples arrived there in the eighteenth century. Combining radiocarbon dating, genomic analysis, and paleopathology, the study of disease and injury in skeletal remains, William Taylor and colleagues examined archaeological horse remains from the region. Horses, they found, had spread there from the south by the first half of the seventeenth century, and remains from that period show signs that the Indigenous peoples who kept the animals were deliberately managing herds. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the European observers likely overstated how central horses were to the Indigenous societies they encountered.",
+        "colonial records are unreliable about every aspect of Indigenous life in the region during the eighteenth century.",
+        "the European observers were describing a relationship with horses that was already established rather than one that was just beginning.",
+        "the region’s Indigenous peoples learned to manage herds of horses from the European observers who described them."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The observers “arrived there in the eighteenth century,” but horses “had spread there from the south by the first half of the seventeenth century,” and remains from that time show people “deliberately managing herds.” So by the time the observers wrote, keeping horses was already a settled part of Indigenous life, not a new one, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The remains show horses were already managed in herds a century before the observers arrived, which fits horses being central; nothing suggests the observers exaggerated their importance."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The findings concern only when horses entered Indigenous life; they say nothing about whether colonial records are wrong about every other aspect of life in the region."
+        },
+        "D": {
+          "recipe": "sequence swap (SEQ)",
+          "why_wrong": "Signs of herd management come from remains of the first half of the seventeenth century, before the observers “arrived there in the eighteenth century,” so the peoples could not have learned it from them."
+        }
+      },
+      "models": [
+        "3.5",
+        "3.27",
+        "3.32"
+      ],
+      "word_count": 108,
+      "sources": [
+        {
+          "what": "Taylor WTT, Librado P, Hunska Tasunke Icu M et al. 2023, Science 379(6639): 1316-1323, 'Early dispersal of domestic horses into the Great Plains and northern Rockies', abstract (Crossref and PubMed 36996225): when and how horses were first integrated into Indigenous lifeways remain contentious, with extant models derived largely from colonial records; archaeological horse remains studied with genomic, isotopic, radiocarbon and paleopathological evidence; horses rapidly spread from the south into the northern Rockies and central plains by the first half of the 17th century, likely through Indigenous exchange networks; they were deeply integrated into Indigenous societies before the arrival of 18th-century European observers, as reflected in herd management, ceremonial practices and culture",
+          "url": "https://doi.org/10.1126/science.adc9691"
+        }
+      ],
+      "notes": "REPLACED SUBJECT (review): the Ilopango 431 CE item repeated the premise of pending command_of_evidence.T1_compete.medium.w6b1_18 (what caused the cold of the 530s and 540s, volcanic glass in Greenland ice). Area: history and archaeology (Indigenous North America). S3 hard: a dated finding (horses spread and managed by the early 1600s) against the date of the written record (observers of the 1700s) rejects the premise that the records mark the start of horse use. Key paraphrases 'deeply integrated before the arrival of 18th-century European observers'; Iberian ancestry and exchange networks left out. Distractors: REV (observers exaggerated), EXT (records wrong about everything), SEQ (herding learned from observers). Duplicate checks (reviewer, Python over satbank/rw, material/rw/cb_api, every file of waves w4 and w6-w12, claims.txt and round1/round2, by subject words, idea words and author surname; every hit read): horse with Plains/Pueblo/Comanche/Lakota/Shoshone, Great Plains, Pueblo Revolt or 1680, Taylor with horse: a live CoE item on Mongolian wolf-tooth removal and metal bits (Taylor 2018, another region and premise), TSP items on Botai harnessed horses and ancient Mongolian herding, a pending TSP item on Etzanoa in Kansas; no item on horses among Indigenous peoples of North America. Own words checked against the abstract; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "new subject written by the reviewer (old Ilopango item repeated pending CoE w6b1_14 on the cause of the 536 CE cooling; see removed)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "The key needs the two dates set side by side plus the herd-management evidence and is paraphrased; A and D each turn one true detail (observers described horses; herds were managed) the wrong way round on the timeline, and B overreaches from timing to every aspect of the records."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S6.hard.w12b2_08",
+      "template": "S6",
+      "subtype": "T1 conclusion from a contrast: looking times rise after unfamiliar spoken phrases but not after humming, and infants cannot yet map foreign words, so they grasp that a language communicates before knowing its words",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Infants appear to understand early that a person speaking their own language can communicate intentions to others, and psychologist Athena Vouloumanos asked whether this understanding extends to unfamiliar languages. Twelve-month-olds watched a woman repeatedly reach for the same one of two objects; when it was out of reach, she addressed a second woman, who could reach it, with a nonsense phrase in English, Spanish, or Russian, or else she hummed. After any spoken phrase, but not after humming, infants’ gaze lingered longer when the second woman delivered the unchosen object. Since infants this age do not readily associate foreign words with particular objects, the results suggest that the infants ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "had begun associating some of the Spanish and Russian words with the two objects during the course of the experiment.",
+        "grasp that a foreign language conveys information even before they know what its words refer to.",
+        "treat any sound that one person directs at another as a means of communicating what the first person wants.",
+        "relied on the woman’s earlier reaching, rather than on anything she said, to predict which object the second woman would hand over."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Infants’ gaze “lingered longer” at the wrong handoff after phrases in English, Spanish, or Russian, which shows they expected those phrases to tell the second woman which object was wanted. Yet infants this age “do not readily associate foreign words with particular objects,” and the phrases were “nonsense.” So the infants grasped that a language carries information without knowing its words, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says infants of this age “do not readily associate foreign words with particular objects,” and the phrases were nonsense, so there were no words to link."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Humming was also directed at the second woman, yet infants did not look longer after it, so they do not treat every sound as communication."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The infants saw the same reaching before the humming, yet humming did not make them look longer at the wrong handoff, so the reaching alone did not create the expectation; the spoken phrase did."
+        }
+      },
+      "models": [
+        "3.20",
+        "1.10"
+      ],
+      "word_count": 109,
+      "sources": [
+        {
+          "what": "Vouloumanos A 2018, Cognition (abstract, Europe PMC): infants understand that native speech allows communication; twelve-month-olds saw a Communicator repeatedly select one of two objects; when she could no longer reach the target but a Recipient could, she vocalized a nonsense phrase in English (native), Spanish or Russian, or hummed; across all three languages but not humming, infants looked longer when the Recipient gave the non-target object; by 12 months infants do not readily map non-native words to objects, but they understand that non-native languages can transfer information",
+          "url": "https://doi.org/10.1016/j.cognition.2018.01.002"
+        }
+      ],
+      "notes": "Area: social science (developmental psychology, language). S6 hard: speech but not humming produces the expectation (X but not Y), and the added fact about word mapping makes the key a two-step conclusion. Distractors: REV (word learning), EXT (any sound, ruled out by humming), CAUSE (looking time as interest, ruled out by its link to the wrong handoff and by English). Duplicate checks (Python scan): Vouloumanos, looked longer, looking time, violation of expectation, infants foreign language: only a withdrawn foreign-lullaby claim and a CoE NICU lullaby item, other premises. Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "D (Spanish and Russian more engaging) was weak and unsupported; replaced by a rival mechanism (infants relied on the reaching alone) that only the humming control rules out",
+          "'recognize' to 'understand' (the abstract's word) and 'with objects' to 'with particular objects' (register); quotations in explanation and why_wrong updated"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "C and new D are each ruled out only by reading the humming control correctly, and A only by the word-mapping sentence; the key paraphrases the source's conclusion rather than the passage."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.hard.w12b2_09",
+      "template": "S11",
+      "subtype": "T4 explanation: praise for women composers amid hostile criticism is traced to an exhibition setting that framed their music as fitting, not to a change in critics' views",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In the 1880s, critics in Britain and Australia widely debated the “question” of women composers, whose works frequently met with condescension or outright hostility. Yet when exhibitions of “Women’s Work” in Bristol in 1885 and in Sydney in 1888 presented concerts made up entirely of compositions by women, reviewers applauded both the idea and its execution. Musicologist Sarah Kirby argues that such exhibitions blurred the distinction between private and public space, much as women composers blurred the boundaries of the male-dominated concert world. Kirby’s argument implies that the enthusiastic reception ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "showed that critics in Britain and Australia had by then come to regard women composers as the equals of their male colleagues.",
+        "showed that the critics who reviewed the exhibitions were not the same critics who had disparaged women’s compositions elsewhere.",
+        "depended in part on a setting that made women’s compositions seem appropriate to critics who would otherwise have disparaged them.",
+        "resulted mainly from the unusually high quality of the particular works chosen for the two exhibitions’ concerts."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Women composers’ works “frequently met with condescension or outright hostility,” yet for these concerts “reviewers applauded both the idea and its execution.” Kirby links the difference to the exhibitions, which “blurred the distinction between private and public space” in the way women composers blurred the concert world’s boundaries. So the setting, not a new attitude among critics, likely made the music seem fitting, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The praise came within these exhibitions, while the wider debate still treated women composers with hostility; nothing shows that critics now saw them as equals."
+        },
+        "B": {
+          "recipe": "rival explanation (MIX)",
+          "why_wrong": "Kirby’s argument explains the praise by the exhibition setting; nothing in the text says the reviewers were a different group of critics from those who had been hostile."
+        },
+        "D": {
+          "recipe": "rival explanation (CAUSE)",
+          "why_wrong": "Kirby’s argument rests on the exhibition setting, not on the merit of the pieces selected; the text never compares their quality with other works."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.26",
+        "2.4"
+      ],
+      "word_count": 90,
+      "sources": [
+        {
+          "what": "Kirby S 2019, Music and Letters, abstract (Crossref): 1880s exhibitions of Women's Work; Bristol 1885 included a concert entirely of works composed by women, Sydney 1888 a series of such concerts; works by Kate Loder, Clara Wieck, Fanny Hensel, Agnes Zimmermann and Maude Valerie White extraordinarily well received; paradoxical against the critical climate, in which the question of women composers was widely debated in Britain and Australia and works met with condescension or hostility; the exhibition context influenced reception; Women's Exhibitions blurred distinctions between private and public space, as women composers blurred boundaries of the male concert sphere, giving critics an appropriate feminine framework through which to view and critique the works",
+          "url": "https://doi.org/10.1093/ml/gcz043"
+        }
+      ],
+      "notes": "Area: humanities (music history, reception). S11 hard, T4: the received pattern (hostile criticism) meets counterevidence (praise), and Kirby's account explains it by context; the key states the implication without the source's phrase 'feminine framework'. Distractors: EXT (equality), MIX (audiences vs critics), CAUSE (quality of works). Duplicate checks (Python scan): Sarah Kirby, Women's Work exhibition, Kate Loder, Agnes Zimmermann, Maude Valerie White, women composers: women composer hits are a CTC item on Elisabeth Jacquet de La Guerre's court and a CID profile of Augusta Browne (other premises); 'women's work' hits concern pottery, ale selling, guild statutes and wall painting. Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "B (critics stayed hostile) was contradicted by 'reviewers applauded'; replaced by a rival explanation (the reviewers were different critics) that Kirby's argument does not imply"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "A (critics now saw women as equals) and D (quality of the works) are tempting readings of the praise; only the key follows from the setting argument, and it paraphrases the source's 'appropriate feminine framework', which the passage leaves out."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S1.hard.w12b2_10",
+      "template": "S1",
+      "subtype": "T4 explanation: monitoring lowers an unrewarded, unchecked outcome regardless of penalty while leaving theft unchanged, so workers likely answered distrust by withholding effort where it went unpunished",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Work performance often has several dimensions, and an employer may be able to check only one of them. Economists Michèle Belot and Marina Schröder hired students for a job identifying euro coins in which only one dimension of performance, accuracy, could be monitored. Some students worked unmonitored, while others knew that their mistakes would be checked and penalized, either mildly or harshly. Monitoring improved accuracy only when penalties were harsh, yet monitored students were substantially less punctual than unmonitored ones regardless of the penalty, and monitoring had no effect on theft, which about 10 percent of all participants committed. Because punctuality was never checked or rewarded in any condition, the drop in punctuality suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "monitoring makes workers less honest as well as less punctual, since the students who were checked had less reason to care about the employer’s interests.",
+        "the harsh penalties, rather than monitoring as such, led students to become less punctual about their work.",
+        "the students who took coins were mostly the same students who failed to be punctual.",
+        "some monitored students may have responded to being distrusted by easing off where they would not be penalized."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Punctuality “was never checked or rewarded,” yet monitored students were less punctual “regardless of the penalty.” Since the penalty’s size made no difference, the drop seems to come from being monitored itself, and the students cut back on the one behavior that carried no penalty, which fits a response to being distrusted, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Monitored students were less punctual, but “monitoring had no effect on theft,” so they were not shown to be less honest."
+        },
+        "B": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Punctuality fell “regardless of the penalty,” so the drop came from monitoring itself, not from the harsh penalties in particular."
+        },
+        "C": {
+          "recipe": "unsupported link (OUT)",
+          "why_wrong": "The text gives the share of students who stole but never links theft to punctuality."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.21",
+        "2.6"
+      ],
+      "word_count": 115,
+      "sources": [
+        {
+          "what": "Belot M, Schroder M 2016, Management Science 62(1) (abstract, Crossref): field experiment where productivity is multidimensional and only one dimension is monitored and incentivized; students hired to identify euro coins; direct effects of monitoring and penalizing mistakes on work quality and spillovers on unmonitored dimensions (punctuality and theft); monitoring improves quality only if incentives are harsh, but substantially reduces punctuality irrespective of the associated incentives; no effect on theft, 10% of participants stealing overall; supports a reciprocity mechanism whereby workers retaliate for being distrusted",
+          "url": "https://doi.org/10.1287/mnsc.2014.2089"
+        }
+      ],
+      "notes": "Area: social science (behavioural economics, work). S1 hard: three conditions (none, mild, harsh) compared on three outcomes; the student must see that the punctuality drop is independent of the penalty and falls on an unrewarded dimension, so the comparison isolates monitoring and points to retaliation. Distractors: EXT (theft unchanged), MIX (penalty size vs monitoring), OUT. Duplicate checks (Python scan): Belot, Schroder, monitoring workers, control aversion, hidden costs of control, punctuality, euro coins: euro coin hits are an FSS grammar item on coin faces; no workplace monitoring item. Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "'whatever the penalty' to 'regardless of the penalty' in passage and in the quotations of explanation and B (register)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "A (less honest) and B (harsh penalties) each start from a true result and fail on a clause a hurried reader skips (theft unchanged; regardless of the penalty); the key's 'distrusted' is the source's mechanism, which the passage never names."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S7.hard.w12b2_11",
+      "template": "S7",
+      "subtype": "T1 conditional: candidates converge without and diverge with intraparty rivals, across and within electoral systems, so intraparty competition drives distinct positioning",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Until 1994, members of Japan’s House of Representatives were elected in districts that each chose several members, so candidates from the same party frequently competed against one another; a reform that year introduced single-member districts for most seats. Political scientist Amy Catalinac estimated candidates’ ideological positions from 7,497 election manifestos written for the eight elections before and after the reform. Candidates converged in single-member districts and diverged in multimember ones, and within each system they converged on members of their own party when no copartisan was competing against them but diverged when one was. These patterns suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the 1994 reform led candidates for the House of Representatives to take more widely differing positions than they had taken before it.",
+        "candidates in multimember districts took positions far from those of every other candidate, whatever their party.",
+        "voters in Japan rewarded candidates whose manifestos closely followed the official positions of their parties.",
+        "having to compete with a member of one’s own party may push a candidate to stake out a distinct position."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Candidates “diverged” from copartisans when one “was” competing against them and “converged” on them when “no copartisan was competing,” and this held “within each system.” Because the pattern appears whether or not the district elects several members, it points to competition with fellow party members as a likely reason candidates set themselves apart, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "After the reform most seats were in single-member districts, where candidates “converged,” so positions should have grown more alike, not more different."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Within multimember districts, candidates converged on copartisans when no copartisan was competing against them, so they did not stand apart from every other candidate."
+        },
+        "C": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The study measured the positions candidates took in their manifestos, not how voters responded to them."
+        }
+      },
+      "models": [
+        "3.14",
+        "3.15",
+        "2.8"
+      ],
+      "word_count": 98,
+      "sources": [
+        {
+          "what": "Catalinac A, American Political Science Review, published online 2017 (abstract, Crossref): ideological positions from quantitative scaling of 7,497 Japanese-language election manifestos written by nearly all candidates in the eight House of Representatives elections on either side of the 1994 electoral reform; candidates converge in single-member districts and diverge in multimember districts, and converge on copartisans when not faced with intraparty competition and diverge when they do, within each electoral system",
+          "url": "https://doi.org/10.1017/S0003055417000399"
+        },
+        {
+          "what": "Wikipedia, Elections in Japan: the reform introduced 300 single-member districts and 200 (later 180) proportional representation seats, in use from 1994; earlier multimember districts",
+          "url": "https://en.wikipedia.org/wiki/Elections_in_Japan"
+        }
+      ],
+      "notes": "Area: social science (political science, Japan). S7 hard: two contrasts (across systems and within systems) share one feature, intraparty competition; the key is the factor the outcome depends on. Distractors: REV (reform raised divergence), EXT (always far from everyone), OUT (voter reward, not measured). Duplicate checks (Python scan): Catalinac, manifesto, SNTV, single nontransferable, Japanese electoral reform, intraparty: none (manifesto hits are art manifestos; electoral reform hits are British Columbia and the Victorian ballot). Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "'often ran against one another' to 'frequently competed against one another' (register)"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "The key needs the student to join the two findings (divergence in multimember districts, divergence from copartisans only when one competes); A reverses the reform's effect and B overgeneralizes the multimember divergence, both from true parts of the passage."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.medium.w12b2_12",
+      "template": "S11",
+      "subtype": "T1 revision: physical traces and marginal notes recover a history that invented sale-room provenances obscured",
+      "tier": "medium",
+      "passage": "When twelve parchment fragments written in several languages and scripts came onto the market in 1993, they were assigned colorful histories that were partly or entirely invented. Historian Konrad Hirschler instead examined the physical fragments themselves. Their fold lines and sewing holes, together with Arabic annotations in their margins, show that in the thirteenth century they became part of the manuscript culture of Damascus, where they functioned as wrappers for small booklets of hadith scholarship, and that in the late fifteenth century those booklets were bound into substantial volumes. Hirschler’s study thus suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "a fragment’s physical traces can reveal a history that its sale records do not.",
+        "the fragments’ market histories were largely accurate, even though they omitted the period the fragments spent in Damascus.",
+        "the fragments were originally written in Damascus during the thirteenth century by scholars of hadith.",
+        "most manuscript fragments in modern collections were once used to wrap smaller booklets of scholarship."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The fragments’ market histories were “partly or entirely invented,” but their “fold lines and sewing holes” and Arabic annotations revealed where they were in the thirteenth century and how they were later bound. The physical evidence thus supplied a history the sale accounts did not, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says the market histories were “partly or entirely invented,” not largely accurate."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The fragments were in “several languages and scripts” and were reused as wrappers in Damascus; the text gives their later use there, not where or when they were first written."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Hirschler studied twelve fragments; nothing in the text supports a claim about most fragments in modern collections."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.15"
+      ],
+      "word_count": 94,
+      "sources": [
+        {
+          "what": "Hirschler K 2022, Journal of Islamic Manuscripts, abstract (Crossref): twelve fragments in different languages and scripts formerly in the Schoyen collection; after first emerging on the market in 1993 they received colourful hypothetical and/or fictional pseudo-provenances; material logic (folding lines, sewing holes) and Arabic marginal notes re-establish their trajectory from the thirteenth century, when they became part of Damascene manuscript culture and were reused as wrappers for small hadith booklets; in the late fifteenth century the booklets went into new large volumes in a binding project",
+          "url": "https://doi.org/10.1163/1878464X-01301001"
+        }
+      ],
+      "notes": "Area: humanities and history (manuscript studies, provenance). S11 medium: invented sale-room provenances (received account) against material evidence; key is the revised view of where reliable history comes from. The collection name is left out. Distractors: REV, MIX (reuse in Damascus taken as origin), EXT. Duplicate checks (Python scan): Hirschler, Schoyen, wrappers, provenance, hadith, Damascus: none on this study or on reused manuscript wrappers; imaging-of-bindings items (MA-XRF) concern reading hidden text, another premise. Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "'demonstrate that by the thirteenth century they had become part' narrowed to 'show that in the thirteenth century they became part': the abstract re-establishes the trajectory 'from the thirteenth century onwards, at this point they became part'"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S2.medium.w12b2_13",
+      "template": "S2",
+      "subtype": "T4 consequence: disease that shrank flocks leaves large producers needing money to restock, which explains why merchants kept dealing with them as exports fell",
+      "tier": "medium",
+      "passage": "Between about 1275 and the early 1330s, English wool production declined dramatically. Drawing on nearly 8,000 manorial accounts from 601 estates that raised sheep, historian Philip Slavin contends that repeated outbreaks of scab, a skin disease of sheep caused by mites, kept flocks diminished and wool output depressed for decades, and that the disease, together with warfare and taxation, substantially reduced English wool exports. Nevertheless, Slavin observes, merchants continued conducting business with the country’s major wool producers. Because the outbreaks had left these producers with depleted flocks, they likely ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "stopped selling wool to merchants until their flocks had fully recovered from the disease.",
+        "depended on merchants as a source of the money they needed to rebuild their flocks.",
+        "blamed the merchants for carrying the disease from one estate to another.",
+        "paid higher taxes to the crown to make up for the decline in exports."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Scab “kept flocks diminished,” leaving producers with “depleted flocks,” yet merchants “continued conducting business” with them. Producers who had lost many sheep would need money to restock, so merchants likely served them as a source of it, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says merchants “continued conducting business” with the major producers, so the producers did not stop selling to them."
+        },
+        "C": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The text gives the cause of scab as mites and never links merchants to its spread."
+        },
+        "D": {
+          "recipe": "detail echo (ECHO)",
+          "why_wrong": "Taxation is named, with warfare, as a cause of falling exports, not as something producers increased in response."
+        }
+      },
+      "models": [
+        "2.3",
+        "2.12",
+        "2.22"
+      ],
+      "word_count": 89,
+      "sources": [
+        {
+          "what": "Slavin P 2020, Economic History Review, abstract (Crossref): 7,871 manorial accounts from 601 sheep-rearing demesnes and 187 tithe receipts from 15 parishes; wool and textile production crisis in England c. 1275-1350; recurrent outbreaks of scab disease depressed sheep population and wool production until the early 1330s; the disease, with warfare and taxation, had a decisive role in depressing wool exports; wool merchants still conducted business with major wool producers, who desperately needed access to capital to replenish their flocks (title: 'Mites and merchants')",
+          "url": "https://doi.org/10.1111/ehr.12969"
+        }
+      ],
+      "notes": "Area: history (medieval English economy). S2 medium, T4: the stated mechanism (disease shrinks flocks) applied to producers who keep dealing with merchants gives the reason, which the passage withholds. 'Caused by mites' rests on the article's title. Distractors: REV, OUT, ECHO. Duplicate checks (Python scan): Slavin, sheep scab, murrain, manorial accounts, English wool trade or exports, wool merchants: none. Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S5.medium.w12b2_14",
+      "template": "S5",
+      "subtype": "T5 status of evidence: a shared signature supports single authorship, but a tradition that records authorship in contradictory ways leaves the attribution unproven",
+      "tier": "medium",
+      "passage": "Saiyad Sultān, a Sufi poet of seventeenth-century Bengal, is chiefly remembered for the Nabīvaṃśa, a universal history of the Prophet Muhammad. The same name serves as the author’s signature on a manual of Sufi yoga, an acrostic poem, and ten songs in Bangla, while three further songs are signed simply “Sultān,” and earlier literary historians unquestioningly credited one historical poet with every one of these works. Scholar Ayesha Irani, however, shows that the Bangla literary tradition remembered its authors in multiple and sometimes contradictory ways. A shared signature, therefore, ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "does not by itself establish that one poet composed every work that bears it.",
+        "confirms the earlier historians’ view that a single poet wrote the history, the manual, the poem, and the songs.",
+        "proves that none of the thirteen songs could have been written by the author of the Nabīvaṃśa.",
+        "shows that the three songs signed only “Sultān” were written before the Nabīvaṃśa was completed."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Earlier historians credited “one historical poet with every one of these works,” but Irani shows that the tradition remembered its authors “in multiple and sometimes contradictory ways.” If a name on a work does not reliably identify who wrote it, the signature alone cannot settle whether one poet wrote everything, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Irani’s finding is introduced with “however” as a challenge to the earlier historians’ attribution, so it cannot confirm their view."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Showing that a signature is unreliable leaves the question open; it does not prove that the Nabīvaṃśa poet wrote none of the songs."
+        },
+        "D": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The text gives no dates for the songs, so nothing shows when the songs signed “Sultān” were written."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.20"
+      ],
+      "word_count": 89,
+      "sources": [
+        {
+          "what": "Irani AA 2020, ReOrient 5(2), abstract (Crossref): thirteen Bangla songs (padavali) ascribed to the seventeenth-century Bengali Sufi poet Saiyad Sultan, best known for the Nabivamsa, a universal history of the Prophet Muhammad; a manual on Sufi yoga (Jnana Pradipa) and an acrostic poem (Jnana Cautisa) also hold the signature Saiyad Sultan; ten songs ascribed likewise and three hold the signature Sultan; literary historians M. E. Haq and Ahmad Sharif unquestioningly attributed all to a single historical figure; the essay interrogates such assumptions and examines how authorial memory is encoded in the Bangla literary tradition in multiple, sometimes contradictory, ways",
+          "url": "https://doi.org/10.13169/reorient.5.2.0198"
+        }
+      ],
+      "notes": "Area: humanities (Bengali literature, authorship). S5 medium: evidence for one author (the shared signature) is undercut by a tradition that records authors inconsistently, so the key is a hedge, as in 2.18 and 2.20; the key avoids 2.18's 'not conclusive evidence' wording. Titles of the manual and poem are left out to keep the passage plain. Distractors: REV, EXT, OUT. Duplicate checks (Python scan): Saiyad Sultan, Nabivamsa, padavali, Irani, Bangla songs, poet's signature line, bhanita, Chandidas, Vidyapati, Kabir, Mirabai: only a Boundaries item on Mirabai's life (another premise). Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "'a history' to 'a universal history' (the abstract's term) and 'credited ... without question' to 'unquestioningly credited' (the abstract's word; medium-tier register)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S1.medium.w12b2_15",
+      "template": "S1",
+      "subtype": "T1 conclusion from a comparison along a gradient: warning coloration common where predation is high and rare where it is low implies the costly trait pays off less where predators are scarce",
+      "tier": "medium",
+      "passage": "On tropical mountains, pressure from predators tends to decrease as elevation increases. Ecologists Konrad Fiedler and Gunnar Brehm examined more than 4,000 Arctiinae moths, from over 350 species, that had been collected in light traps set at a series of sites along a forested slope of the tropical Andes in southern Ecuador, from about 1,000 to 2,700 meters above sea level. More than 60 percent of the moths at the lowest sites displayed warning coloration, a costly defensive trait that advertises an animal’s defenses, but fewer than 20 percent did in the montane forest farther upslope, where moths with camouflaged appearances instead predominated. Moths that mimic wasps or chemically defended beetles likewise became rarer with elevation. These findings therefore suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the benefits of warning coloration may not justify its costs for moths living where predators are relatively scarce.",
+        "moths at high elevations need warning coloration more, since predators there are more dangerous.",
+        "light traps attract brightly colored moths more strongly at low elevations than they do at high elevations.",
+        "moths in the Andes are warningly colored more often than moths on other tropical mountains are."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Predation pressure “tends to decrease as elevation increases,” and warning coloration is “a costly defensive trait.” It was common at the lowest sites, where predators press hardest, and rare upslope, so the trait seems to pay off less where predators are scarce, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Predation pressure decreases with elevation, and warning coloration was rarer upslope, so high-elevation moths do not need it more."
+        },
+        "C": {
+          "recipe": "rival explanation (CAUSE)",
+          "why_wrong": "The text uses light traps at every site and gives no reason to think they caught moths differently at different elevations."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study covered one slope in Ecuador and offers no data on moths from other mountains."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.10"
+      ],
+      "word_count": 121,
+      "sources": [
+        {
+          "what": "Fiedler K, Brehm G 2021, Insects 12(10): 903 (abstract, Europe PMC): on tropical mountains predation pressure decreases with elevation, so an elevational decay is expected in costly defensive traits such as aposematic coloration; light-trap catches of Arctiinae moths (353 species, 4,466 individuals) along a forested gradient in the tropical Andes of southern Ecuador; over 60% warningly colored at the lowest sites, under 20% in montane forest (slight rise again at the highest, open sites); cryptic appearance dominates in the upper montane forest",
+          "url": "https://doi.org/10.3390/insects12100903"
+        }
+      ],
+      "notes": "Area: natural science (insect ecology). S1 medium: sites differing in predation pressure compared on one trait; the key joins the cost of the trait to the gradient. 'Includes tiger moths' glosses Arctiinae; the slight rise at the highest sites is left out (simplified). Distractors: REV, CAUSE (sampling artefact), CMP. Duplicate checks (Python scan): Fiedler, Brehm, Arctiinae, aposematic, warning coloration, elevation and predation: hits are a millipede bioluminescence WiC source note, a zorilla Boundaries item and a gold-and-black mimicry trial item (other premises). Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "dropped the gloss 'a group that includes tiger moths', which the source does not give and could not be fetched (Wikipedia rate-limited); the passage now names Arctiinae as the abstract does",
+          "passage below the models' median: added the gradient's span (1,040 to 2,670 m, rounded) and the abstract's parallel decline of wasp and beetle mimics"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S3.medium.w12b2_16",
+      "template": "S3",
+      "subtype": "T1 rejection: roasting-pit reading fails because agave and yucca were absent, and the features cluster in the reserve, so a local resource is likelier",
+      "tier": "medium",
+      "passage": "Archaeologists have recorded more than 200 prehistoric features constructed of fire-altered rock in Torrey Pines State Natural Reserve, in coastal San Diego County, on land traditionally occupied by the Kumeyaay people. The features are more concentrated within the reserve than at neighboring sites along the coast. Comparable features elsewhere in southern California are often interpreted as pits for roasting agave or yucca, but archaeologists Lynn Gamble and Scott Mattingly observe that both plants are uncommon in the reserve, and the few individuals growing there today are thought to be recent introductions. Gamble and Mattingly therefore proposed that the features ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "show that agave and yucca once grew throughout the reserve before people harvested them out of existence.",
+        "were not used for roasting or cooking food of any kind.",
+        "were probably used to process some other resource available in the reserve.",
+        "were made more recently than similar features elsewhere in southern California."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Agave and yucca are “uncommon in the reserve,” and the few growing there today “are thought to be recent introductions,” so roasting those plants is an unlikely use. Because the features are “more concentrated within the reserve than at neighboring sites,” they were probably tied to a resource found there, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival explanation (CAUSE)",
+          "why_wrong": "The researchers use the plants’ rarity as a reason to reject the roasting-pit reading; the text offers no evidence that the plants were once common there."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Rejecting agave and yucca roasting does not rule out every kind of cooking or roasting."
+        },
+        "D": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The text gives no dates for the features at Torrey Pines or anywhere else."
+        }
+      },
+      "models": [
+        "2.5",
+        "3.27"
+      ],
+      "word_count": 99,
+      "sources": [
+        {
+          "what": "Gamble LH, Mattingly S 2012, American Antiquity 77(2), abstract (Crossref): over 200 prehistoric fire-altered rock features at Torrey Pines State Natural Reserve, ethnographically occupied by the Kumeyaay, central coast of San Diego County; more densely concentrated within the reserve than at other nearby coastal locations, suggesting an association with a specific resource; such features often interpreted as Agave deserti or Yucca whipplei roasting pits, but these species are rare at the reserve and the few that exist are believed to be modern introductions; features probably used to process Torrey pine nuts",
+          "url": "https://doi.org/10.7183/0002-7316.77.2.263"
+        }
+      ],
+      "notes": "Area: history and archaeology (California, Kumeyaay). S3 medium: the received roasting-pit reading requires agave or yucca nearby; their absence rejects it, and the clustering points to a local resource. The key stops short of naming Torrey pine nuts, which the passage never mentions. Distractors: CAUSE, EXT, OUT. Duplicate checks (Python scan): Torrey, Kumeyaay, fire-altered rock, roasting pit, earth oven, agave, yucca: the Kumeyaay hit is an official WiC item on poet Tommy Pico; pit-oven hits are a Transitions item on Polynesian ovens, other premises. Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "'concluded' softened to 'proposed', the abstract's verb ('We propose that the FAR features ... were probably used')"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S8.medium.w12b2_17",
+      "template": "S8",
+      "subtype": "T1 link: coins struck from the same dies turn up in widely separated places, so coins made in one place travelled along exchange routes across the region",
+      "tier": "medium",
+      "passage": "As early as the fourth century CE, polities in north-central Myanmar began producing silver coins decorated with rising-sun and srivatsa designs. The coins’ designs are strikingly standardized, and such coins have since turned up at archaeological sites across Southeast Asia, from Vietnam to Bangladesh. Each coin was stamped with an engraved die, and coins stamped with the same die can be matched to one another. Analyzing 245 of these coins now held in museum collections in Cambodia, Vietnam, Thailand, and Myanmar, Andrew Harris and colleagues identified coins struck from identical dies in widely separated parts of the region. This pattern suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "each polity that used the coins engraved its own dies, copying the design of the coins first minted in Myanmar.",
+        "coins produced in one place were carried along routes of exchange that linked distant parts of Southeast Asia.",
+        "the coins were used mainly as religious objects rather than as money, since their motifs had sacred meanings.",
+        "the polities of north-central Myanmar stopped minting the coins once the coins began to appear elsewhere."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Coins “stamped with the same die can be matched,” and the researchers identified coins “struck from identical dies in widely separated parts of the region.” Coins from one die were made in one place, so finding them far apart means they travelled, most likely through trade between distant areas, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival explanation (CAUSE)",
+          "why_wrong": "Standardized designs could come from copying, but if each polity had engraved its own dies, coins from distant places would come from different dies; the researchers instead found coins “struck from identical dies” far apart."
+        },
+        "C": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The text says nothing about what the motifs meant or how the coins were used; the die matches show only that the coins moved between distant places."
+        },
+        "D": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The text gives no information about when minting in Myanmar stopped; the shared dies concern where coins travelled, not when production ended."
+        }
+      },
+      "models": [
+        "2.19",
+        "2.21",
+        "1.7"
+      ],
+      "word_count": 102,
+      "sources": [
+        {
+          "what": "Harris A, Cabral R, De Iorio M, Krajaejun P, Kwa CG 2025, Antiquity, 'Currents of currency: utilising die studies to trace Rising Sun/Srivatsa coin distribution in first-millennium AD Southeast Asia', abstract (Crossref): first minted by polities in north-central Myanmar as early as the fourth century AD, silver coins bearing Rising Sun and Srivatsa motifs found in numerous archaeological contexts across Southeast Asia from Vietnam to Bangladesh; dataset of 245 coins from museums in Cambodia, Vietnam, Thailand and Myanmar; die links that support trade routes between widely disparate areas",
+          "url": "https://doi.org/10.15184/aqy.2025.77"
+        },
+        {
+          "what": "Wikipedia, Coin die / Minting: coins are manufactured by stamping with a die",
+          "url": "https://en.wikipedia.org/wiki/Coin_die"
+        }
+      ],
+      "notes": "REPLACED SUBJECT (review): the Makin tsunami legend repeated the premise of live text_structure_and_purpose.P_argue.medium (oral traditions corroborated as records of real geological events, Nunn and Reid) and sat beside the Aneyoshi tsunami-stone and Simeulue items. Area: history and archaeology (first-millennium Southeast Asia, numismatics). S8 medium: a repeated co-occurrence (same-die coins at distant sites) leads to a link (trade routes). The die is glossed in one plain clause; the paper's point on illicit trafficking is left out. Distractors: CAUSE (local copies), OUT (religious use), OUT (end of minting). Duplicate checks (reviewer, Python over satbank/rw, material/rw/cb_api, every file of waves w4 and w6-w12, claims.txt and round1/round2, by subject words, idea words and author surname; every hit read): Srivatsa/Shrivatsa, Pyu, die link/die study/same die, coins with Southeast Asia: one pending CID item on Byzantine glass coin weights stamped with the same die but made of different glasses (Schibille et al., premise: several raw-glass supplies), no item on coin circulation in Southeast Asia. Own words checked against the abstract; no shared run of 6 or more words apart from names and the motif names.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "new subject written by the reviewer (old Makin legend item repeated the live TSP Nunn and Reid premise that oral traditions record real geological events; see removed)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S9.medium.w12b2_18",
+      "template": "S9",
+      "subtype": "T2 motive: buying costly licenses from several embassies when one already brings the exemption implies merchants valued a choice of legal systems",
+      "tier": "medium",
+      "passage": "During the 1700s, the embassies of several European countries in the Ottoman Empire started to sell licenses called berats to non-Muslim Ottoman subjects. A berat exempted its holder from certain taxes and granted the holder the option of resolving legal disputes under European law. Economic historian Cihan Artunç assembled prices for British and French berats from archival documents and found that the licenses were extremely expensive and that their prices differed between the two countries. Nevertheless, numerous merchants acquired berats from more than one embassy, which suggests that these merchants ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "could not afford a single expensive British license and so bought several cheaper ones from other embassies.",
+        "rarely became involved in legal disputes and bought the licenses mainly for the tax exemptions.",
+        "expected to pay no taxes of any kind to the Ottoman government once they held several licenses.",
+        "valued being able to choose which country’s law would govern a given dispute."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "One berat already provided a tax exemption and “the option of resolving legal disputes under European law.” Since the licenses were “extremely expensive,” a merchant who acquired berats “from more than one embassy” was presumably paying for something a single license could not give: a choice among more than one European legal system, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival motive (CAUSE)",
+          "why_wrong": "The text says only that prices differed between countries; it never says British licenses were the costliest, and all berats were “extremely expensive.”"
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "If merchants wanted only the tax exemption, one berat would have been enough; buying several makes sense only if the legal options mattered to them."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "A berat exempted its holder from “certain taxes,” so holding several would not remove every tax."
+        }
+      },
+      "models": [
+        "2.9",
+        "3.6",
+        "1.11"
+      ],
+      "word_count": 90,
+      "sources": [
+        {
+          "what": "Artunc C 2015, Journal of Economic History, abstract (Crossref): in the eighteenth century European embassies in the Ottoman Empire started selling exemption licenses called berats, granting non-Muslim Ottomans tax exemptions and the option to use European law; a novel price panel for British and French licenses from primary sources; prices were significantly high and varied across countries; agents acquired multiple berats to enhance their legal options, which they exploited through strategic court switching",
+          "url": "https://doi.org/10.1017/S0022050715001059"
+        }
+      ],
+      "notes": "Area: history and social science (economic history, Ottoman Empire). S9 medium, T2: the motive is read from a costly action (several licenses) that adds nothing on the tax side. Distractors: CAUSE (cheaper licenses, unsupported ranking), REV (tax only), EXT (no taxes at all). Duplicate checks (Python scan): berat, Artunc, Ottoman merchants, capitulations, court switching, legal pluralism: none. Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "'very expensive' to 'extremely expensive' in passage, explanation and A (medium-tier register; the abstract says 'significantly high')"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S9.easy.w12b2_19",
+      "template": "S9",
+      "subtype": "T4 reason: in heavy rain, orb-weaving spiders tilt head-down and fold their front legs before the eyes, which shrinks the surface rain strikes",
+      "tier": "easy",
+      "passage": "Many spiders that construct circular, wheel-shaped webs rest at the center while waiting for insects to become entangled. Biologists Gilbert Barrantes and Denisse Sánchez Masís documented how seven species of these spiders in the American tropics responded to heavy downpours. Five of the seven species shifted into a noticeably different orientation on the web. Most of them hung from the center by their back legs, pointed the front of the body downward, and stretched their front legs forward in front of their eyes. The spiders most likely adopted this orientation because ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "it reduces how much of their bodies the falling rain can hit.",
+        "they were getting ready to leave their webs and find shelter.",
+        "the rain had torn apart the centers of their webs.",
+        "the rain made it harder for them to see the threads of their webs."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "During “heavy downpours,” the spiders “pointed the front of the body downward” and held their front legs “in front of their eyes.” Tilting and tucking in this way leaves less of the body exposed to falling drops, so the position most likely protects them from the rain, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The spiders stayed on the web, hanging “from the center by their back legs,” so they were not leaving."
+        },
+        "C": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The text never says the webs were damaged; the spiders still hung from the center of them."
+        },
+        "D": {
+          "recipe": "rival reason (CAUSE)",
+          "why_wrong": "Nothing in the text says the spiders use their eyes to see the threads, and covering the eyes with the legs would not help them see better."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.6"
+      ],
+      "word_count": 91,
+      "sources": [
+        {
+          "what": "Barrantes G, Sanchez Masis D 2021, Arachnology, abstract (Crossref): behavioural response of seven araneoid species to heavy rain in the neotropics; five of seven drastically modified their position on the web; four hung from hub threads using legs III and IV, oriented the anterior prosoma downward and moved legs I and II forward in front of the eyes; the change reduces the surface that heavy rain could impact and speeds water drainage",
+          "url": "https://doi.org/10.13156/arac.2020.18.7.778"
+        }
+      ],
+      "notes": "Area: natural science (animal behaviour). S9 easy, T4: a near-paraphrase reason one step from the described posture, in short sentences as in 1.8 and 1.9. 'Wheel-shaped webs' glosses orb webs; 'American tropics' renders 'neotropics'. Prey and hunting sites are kept out of the options because the paper links rain responses to staying at good hunting sites. Distractors: REV, OUT, CAUSE. Duplicate checks (Python scan): Barrantes, rain with spider, orb web posture, Leucauge, Argiope, Gasteracantha: a TSP item on rain and spider mites and a CoE item on jewelled spiders' stripes (other premises). Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S1.easy.w12b2_20",
+      "template": "S1",
+      "subtype": "T1 conclusion from a comparison: tadpoles cluster in cooler pools, males avoid pools above 37 C, females lay eggs in cooler pools, so the frogs prefer cooler water",
+      "tier": "easy",
+      "passage": "The Japanese stream tree frog is sometimes called the “hot spring frog” because some of its populations inhabit hot springs. Near the sources of these springs, however, the water can become dangerously hot. A team of researchers studied a hot spring population of the frogs on Kuchinoshima Island in Japan, comparing pools with different water temperatures to see where the frogs gathered. They found that tadpoles were more numerous in cooler pools than in hotter ones. Adult males stayed away from pools warmer than 37°C, and females selected cooler pools for laying their eggs. These results suggest that hot spring frogs ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "need very hot water in order for their eggs to develop properly.",
+        "tend to prefer cooler water when it is available to them.",
+        "can be found only on Kuchinoshima Island in Japan.",
+        "survive in hot water more easily than other frogs do."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Tadpoles were “more numerous in cooler pools than in hotter ones,” males “stayed away from pools warmer than 37°C,” and females “selected cooler pools for laying their eggs.” Every life stage favored the cooler water, so the frogs likely prefer cooler water when they can find it, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Females “selected cooler pools for laying their eggs,” the opposite of needing very hot water."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The study looked at one population on Kuchinoshima Island; the text says some of the species’ populations live in hot springs."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The researchers studied only this species, so the results say nothing about how it compares with other frogs."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.4",
+        "1.14"
+      ],
+      "word_count": 101,
+      "sources": [
+        {
+          "what": "Komaki S et al. 2020, Ecology and Evolution (abstract, Europe PMC): hot spring frog is an informal name for the Japanese stream tree frog Buergeria japonica; some populations inhabit hot springs, where water near the sources can be extremely high in temperature; hot spring population on Kuchinoshima Island; tadpoles showed higher density in cooler water; adult males avoided pools hotter than 37 C; adult females selected cooler pools for oviposition; no support for the hypothesis that hot spring frogs prefer hot water; they tended to prefer cooler water if available",
+          "url": "https://doi.org/10.1002/ece3.6637"
+        }
+      ],
+      "notes": "Area: natural science (amphibian ecology). S1 easy: pools differing in temperature compared; all three life-stage results point one way; the key generalizes one step. The lead author is left unnamed (first name not confirmed). Distractors: REV, EXT, CMP. Duplicate checks (Python scan): Buergeria, hot spring frog, Kuchinoshima, frogs in hot springs: none; hot spring hits are Thermus aquaticus, Pamukkale, Jigokudani macaques and other places. Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S6.easy.w12b2_21",
+      "template": "S6",
+      "subtype": "T1 conclusion from a contrast: three of four similar pots share one metal and set of colorants, the fourth differs and carries a Paris goldsmith's marks, so it came from a different maker",
+      "tier": "easy",
+      "passage": "Painted enamel objects in the collection of the Palace Museum in Beijing, China, are evidence of cultural exchange between China and Europe. Hanwen Liu and colleagues used Raman spectroscopy, X-ray fluorescence, and CT scanning to compare four similar enamel pots in the collection. Three of the pots are made of copper covered with gold and contain lead arsenate and lead-tin yellow. The fourth pot, however, is made of solid gold and contains different materials, and it bears the hidden marks of a goldsmith from Paris, France. These findings suggest that the fourth pot ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "was made in the same workshop as the other three pots but at a later date.",
+        "came from a different maker than the other three pots did.",
+        "is less valuable than the other three pots because its materials differ.",
+        "shows that goldsmiths in Paris used lead arsenate and lead-tin yellow."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Three pots share the same metal and materials, but the fourth “is made of solid gold and contains different materials,” and it “bears the hidden marks of a goldsmith from Paris.” Because it differs from the others in these ways, it was most likely made by someone else, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The text gives no dates for the pots, and the fourth pot’s different metal, materials, and Paris marks point away from the workshop that made the other three."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The fourth pot is made of solid gold, while the others are copper covered with gold, so nothing suggests it is worth less."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Lead arsenate and lead-tin yellow are found in the three copper pots; the pot with the Paris marks contains different materials."
+        }
+      },
+      "models": [
+        "1.10",
+        "1.12"
+      ],
+      "word_count": 93,
+      "sources": [
+        {
+          "what": "Liu H, Wang H, Duan P et al. 2022, Heritage Science 10: 132, 'The Qianlong Emperor's order: scientific analysis helps find French painted enamel among Palace Museum collections', abstract (Crossref): painted enamel is evidence of cultural communication between China and European countries; four similar pots from the Palace Museum compared with Raman spectra, XRF and CT scanning; one pot is made of gold and uses cassiterite and Naples yellow as opacifier and pigments and bears the hidden hallmarks of a Parisian goldsmith, direct evidence that it was made in France in 1783; the other pots were made in China, of copper gilded with gold, using lead arsenate and lead tin yellow as opacifier and pigments",
+          "url": "https://doi.org/10.1186/s40494-022-00764-9"
+        }
+      ],
+      "notes": "REPLACED SUBJECT (review): the lesser kestrel dirty-nest-box item repeated the design of the white-feather nest-box item (paired boxes, one holding nest material and one empty, birds choose; pending command_of_evidence.T1_single.medium.w6b5_13, Slagsvold and Wiebe). Area: arts and material science (Qing court enamel). S6 easy: one member of a set of four differs on metal, materials and maker's marks, so it had a different maker. The paper's France and China attributions are left for the student (the key says only 'a different maker'). Distractors: OUT (later date), REV (less valuable), MIX (materials swapped to the Paris pot). Duplicate checks (reviewer, Python over satbank/rw, material/rw/cb_api, every file of waves w4 and w6-w12, claims.txt and round1/round2, by subject words, idea words and author surname; every hit read): enamel, Qianlong, Palace Museum, hallmark: enamel hits are tooth enamel, cloisonne (RS), Kutani ware and Traquair (other premises); no item on painted enamel or on telling objects' makers apart by composition and marks. Own words checked against the abstract; no shared run of 6 or more words apart from names.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "new subject written by the reviewer (old kestrel nest-box item repeated the white-feather nest-box choice design; see removed)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.easy.w12b2_22",
+      "template": "S11",
+      "subtype": "T1 revision: tree-cavity and nest-box surveys turn up common toads, so the rarity of past reports understated their climbing",
+      "tier": "easy",
+      "passage": "Common toads have short legs, heavy bodies, and no claws or adhesive toe pads, so they appear physically unsuited to climbing, and observations of them in trees are uncommon. Ecologist Silviu Petrovan and colleagues examined records from two large citizen science projects in Britain that survey trees for mammals. One project monitors nest boxes for hazel dormice, and the other inspects tree cavities for bats. Amphibians, nearly all of them common toads, appeared in dormouse boxes at 18 or more locations, and toads were discovered in 19 of the 1,388 trees inspected for bats. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "common toads spend more of their lives up in trees than they do on the ground.",
+        "hazel dormice often carry toads into the nest boxes that they occupy.",
+        "common toads climb trees more often than earlier reports implied.",
+        "bats abandon tree holes once toads begin to use them as shelters."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Toads “appear physically unsuited to climbing,” and “observations of them in trees are uncommon.” Yet surveys aimed at mammals found toads in dormouse boxes at “18 or more locations” and in “19 of the 1,388 trees inspected for bats.” So toads climb more often than the earlier reports suggested, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Toads were found in 19 of 1,388 trees, a small share; the findings show that toads climb, not that they live mostly in trees."
+        },
+        "B": {
+          "recipe": "rival explanation (CAUSE)",
+          "why_wrong": "The text says nothing about dormice moving toads; it reports only where toads were found."
+        },
+        "D": {
+          "recipe": "unsupported claim (OUT)",
+          "why_wrong": "The text does not describe how bats respond to toads."
+        }
+      },
+      "models": [
+        "1.13",
+        "1.4"
+      ],
+      "word_count": 98,
+      "sources": [
+        {
+          "what": "Petrovan SO, Al-Fulaij N, Christie A, Andrews H 2022, PLoS ONE (abstract, Europe PMC): terrestrial anurans with short limbs, heavy-set bodies and no claws or toe pads are incongruous tree climbers; arboreal behaviour rarely described in Europe; data from two citizen science projects surveying arboreal mammals in Britain; common toads in hazel dormouse nest boxes, tree cavities checked as potential bat roosts and a bird nest, few frogs or newts; at least 18 of 277-400 dormouse sites had amphibians in nest boxes; 19 of 1,388 trees surveyed for bats (1.4%) had toads",
+          "url": "https://doi.org/10.1371/journal.pone.0265156"
+        }
+      ],
+      "notes": "Area: natural science (herpetology, citizen science). S11 easy: the received view (poor climbers, few reports) against new survey records; the key is the plain revision. Distractors: EXT, CAUSE, OUT. Duplicate checks (Python scan): Petrovan, common toad, Bufo, toads in trees or nest boxes, amphibians climbing, dormouse: toad hits concern Asian common toads in Madagascar and their colour change; the dormouse hit is a Vietnamese pygmy dormouse echolocation item (other premises). Own words: passage and options compared by script with the fetched source text; no shared run of 6 or more words apart from names. Duplicate scans used Python over satbank/rw, material/rw/cb_api, waves w4 and w6-w12, claims.txt and round1/round2, cross-checked by keyword and author surname.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true,
+  "removed": [
+    {
+      "id": "inferences.S3.hard.w12b2_07 (Ilopango version)",
+      "reason": "premise repeats pending command_of_evidence.T1_compete.medium.w6b1_18 (cause of the 536 CE cooling, volcanic glass in Greenland ice); replaced in place by a new subject under the same id"
+    },
+    {
+      "id": "inferences.S8.medium.w12b2_17 (Makin version)",
+      "reason": "premise (a legend confirmed by geology preserves a real past event) repeats live text_structure_and_purpose.P_argue.medium (Nunn and Reid 2016) and the tsunami-memory items (inferences.S2.easy.w4b1_23 Aneyoshi, transitions w7b1_14 Simeulue); replaced in place under the same id"
+    },
+    {
+      "id": "inferences.S6.easy.w12b2_21 (kestrel version)",
+      "reason": "paired nest-box choice with and without nest material repeats pending command_of_evidence.T1_single.medium.w6b5_13 (white feathers in nest boxes, Slagsvold and Wiebe); replaced in place under the same id"
+    }
+  ]
+}

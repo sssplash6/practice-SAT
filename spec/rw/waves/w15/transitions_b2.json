@@ -1,0 +1,1149 @@
+{
+  "skill": "Transitions",
+  "slug": "transitions",
+  "part": "w15b2",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "K1_grant_turn",
+        "name": "Concession: grant, then the main claim resumes (but / Still)"
+      },
+      {
+        "code": "K2_qualification",
+        "name": "Concession: supported claim, then a fact that qualifies it"
+      },
+      {
+        "code": "U1_culmination_alt",
+        "name": "Culmination, alternative and place (ultimately, alternatively, there)"
+      },
+      {
+        "code": "M1_emphasis",
+        "name": "Emphasis: stronger same-direction fact (content-contrast trap at hard)"
+      },
+      {
+        "code": "A1_addition",
+        "name": "Addition/similarity: a further item of the same kind"
+      },
+      {
+        "code": "C1_two_subject",
+        "name": "Contrast: two subjects, opposite values"
+      },
+      {
+        "code": "S1_spec_restate",
+        "name": "Specification/restatement: exact content or plain rewording"
+      },
+      {
+        "code": "C2_belief_finding",
+        "name": "Contrast: established view or appearance, then a finding that breaks it"
+      },
+      {
+        "code": "E1_consequence",
+        "name": "Cause/effect: condition, principle or evidence, then its consequence"
+      },
+      {
+        "code": "T1_sequence_time",
+        "name": "Sequence/time: next step, earlier or later event, end of a long effort"
+      },
+      {
+        "code": "E2_motive_action",
+        "name": "Cause/effect: need or judgment, then the action it motivates"
+      },
+      {
+        "code": "X1_example",
+        "name": "Example: general claim, then one named instance"
+      },
+      {
+        "code": "C3_limiting_fact",
+        "name": "Contrast: positive claim, then a limiting fact about the same subject"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "transitions.K1_grant_turn.hard.w15b2_01",
+      "template": "K1_grant_turn",
+      "subtype": "Concession: grant, then the main claim resumes (Still)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Historians have long valued the Rajatarangini, the twelfth-century Sanskrit chronicle in which the Kashmiri scholar Kalhana recorded his region’s successive dynasties. ______ the chronicle’s early books are hardly dependable: one monarch is credited with a reign of 300 years, and the rulers of its second book appear in no other historical source. Still, from the fourth book onward, Kalhana’s narrative increasingly agrees with independent evidence.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Specifically,",
+        "Likewise,",
+        "Of course,",
+        "In other words,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text opens with the value historians place on the Rajatarangini. The sentence with the blank concedes a point that cuts against that value (“the chronicle’s early books are hardly dependable”), and the next sentence returns to the main point with “Still,” noting that from the fourth book Kalhana’s narrative “increasingly agrees with independent evidence.” “Of course” fits, since it introduces a point the writer grants before resuming the main claim.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The unreliability of the early books does not spell out the exact content of the previous sentence (what historians value or what Kalhana recorded); it is a separate, opposing point."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "The early books’ unreliability is not a parallel case to historians valuing the chronicle; it works against that value, which is why the next sentence begins “Still.”"
+        },
+        "D": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The sentence does not reword the claim that historians value the chronicle; it adds new facts (a 300-year reign, untraceable kings) that qualify it."
+        }
+      },
+      "models": [
+        "3.19",
+        "3.17",
+        "3.11"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Kalhana, 12th century, Sanskrit chronicle of the kings of Kashmir; historians value the work; Ranaditya given a reign of 300 years; no king in Book 2 traced in any other source; account starts to align with other evidence only by Book 4",
+          "url": "https://en.wikipedia.org/wiki/Rajatarangini"
+        }
+      ],
+      "notes": "K1_grant_turn has no band-7 official item (spec/rw/band7/transitions.md), so the plan sets band_target 6 and this is written as a strong band 6. Built on the 3.19 shape: the blank opens the concession and the next sentence (“Still, ...”) resumes the claim. No adversative decoy (contrast and concession exclude each other) and no causal decoy (a reader could hear the unreliability as a reason). Option set vs models: 3.19 (Furthermore / Similarly / Of course / Thus) shares 1; 3.17 (However / Of course / Specifically / Moreover) shares 2; 3.11 (Likewise / Nonetheless / In turn / That is) shares 1. Facts from the fetched page only. Duplicate scan (srch.py over satbank/rw, cb_api, all pending waves, claims, round1/2): kalhana, rajatarangini: no hits. Subject: history (South Asia).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "K1_grant_turn has no band-7 official items, so the plan sets band_target 6; the 3.19 shape (concession opened by the blank, claim resumed with Still) is followed and the decoys all fail on the next sentence's Still, a strong band 6."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.K2_qualification.hard.w15b2_02",
+      "template": "K2_qualification",
+      "subtype": "Concession: supported claim, then a fact that qualifies it (belief, then the record)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In 1903, Spanish colonel Isidoro Cabanyes proposed generating electricity with a solar chimney: a tall tower rising from a glazed collector. Engineers have since argued that air warmed beneath the glass would rise through the tower forcefully enough to drive turbines. ______ the prototype built at Manzanares, Spain, in 1982 produced at most about 50 kilowatts, and no full-scale plant was operating as of 2018.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Accordingly,",
+        "That said,",
+        "In addition,",
+        "In other words,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text presents a long-held belief: since 1903, engineers have argued that air warmed beneath a solar chimney’s collector “would rise through the tower forcefully enough to drive turbines.” The sentence with the blank sets the record against that belief: the one prototype “produced at most about 50 kilowatts,” and “no full-scale plant was operating as of 2018.” “That said” fits, since it introduces a fact that qualifies the preceding claim without denying it.",
+      "distractors": {
+        "A": {
+          "recipe": "unearned cause",
+          "why_wrong": "The engineers’ argument did not cause the prototype’s low output or the absence of full-scale plants; the second sentence limits the first rather than following from it."
+        },
+        "C": {
+          "recipe": "additive decoy",
+          "why_wrong": "The prototype’s small output is not a further point in the same direction as the engineers’ case; it cuts against it."
+        },
+        "D": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The second sentence does not reword the engineers’ argument; it reports new facts about the one prototype and the lack of full-scale plants."
+        }
+      },
+      "models": [
+        "ecb31049",
+        "3.8",
+        "3.14"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "1903 Isidoro Cabanyes, colonel in the Spanish army, proposed a solar chimney power plant; 1982 experimental model at Manzanares, Spain; maximum power output of about 50 kW; as of mid 2018 no full-scale practical units in operation",
+          "url": "https://en.wikipedia.org/wiki/Solar_updraft_tower"
+        }
+      ],
+      "notes": "Band-7 build (spec/rw/band7/transitions.md section 5, K2): a long-held belief, then a record that cuts against it, keyed “That said”; key outside the core 13; no phantom-sequence or summary decoy. The official 3.12 set (For this reason / Moreover / Specifically / That said) is not reused: this set shares 1 with it, 1 with 3.8 (In fact / In other words / Granted / As a result) and 1 with 3.14 (thus / for example / that said / similarly). “In fact” is not offered beside a concession key. “For instance” was rejected as a decoy because a hurried reader could take the prototype as an instance of a tower generating electricity. Facts from the fetched page. Duplicate scan: updraft, manzanares, solar tower, cabanyes: no hits (one pelican updraft item unrelated). Subject: technology.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "trimmed the passage from 66 to 64 words (band-7 recipe: 50 to 65), and updated the explanation quotation",
+          "removed a stale note about a phrase (“sunlight alone”) the passage does not contain"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Same build as ecb31049 (long-held belief, then the record that cuts against it), key That said outside the core 13, no sequence or summary decoy, register 5.46 chars per word; the 1903-to-2018 span makes the additive and causal decoys pull."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.U1_culmination_alt.hard.w15b2_03",
+      "template": "U1_culmination_alt",
+      "subtype": "Culmination: a long struggle, then its resolution (ultimately)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "O. Chandu Menon’s 1889 Malayalam novel Indulekha follows an educated heroine who rebuffs the elderly Nambudiri suitor whom her matrilineal household entertains. Madhavan, the young graduate she loves, flees in haste to Bengal, so that custom and distance keep two well-matched lovers apart for most of the narrative. ______ the novel rewards the heroine’s steadfastness: Madhavan returns, the two are married, and they depart for Madras.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Ultimately,",
+        "As a result,",
+        "Likewise,",
+        "Specifically,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence describes a long separation: “custom and distance keep two well-matched lovers apart for most of the narrative.” The sentence with the blank gives the outcome the book reaches in the end: “the novel rewards the heroine’s steadfastness.” “Ultimately” fits, since it signals the final resolution of the situation described before it.",
+      "distractors": {
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "The lovers’ separation does not cause the novel to reward the heroine; the second sentence gives the eventual outcome, not a consequence of the first."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "The reunion is not a parallel case to the separation; it is the resolution that ends it."
+        },
+        "D": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The reunion does not give the exact content of the separation described in the first sentence; it reports what happens after it."
+        }
+      },
+      "models": [
+        "332e75bf",
+        "3.4",
+        "3.2"
+      ],
+      "word_count": 66,
+      "sources": [
+        {
+          "what": "Indulekha, 1889 Malayalam novel by O. Chandu Menon; educated Nair heroine; matrilineal society encourages Nambudiris to start a relationship with her; she snubs the old Nambudiri man; Madhavan in haste runs away to Bengal; he arrives back and is united with Indulekha; they leave for Madras; she marries Madhavan",
+          "url": "https://en.wikipedia.org/wiki/Indulekha_(novel)"
+        }
+      ],
+      "notes": "Band-7 build (U1 culmination): a long struggle in A with a dash interruption, the resolution in B, keyed “Ultimately”. The official 332e75bf set (To that end / Ultimately / Moreover / Hence) is not reused: this set shares 1 with it, 1 with 3.4 (Consequently / Alternatively / Ultimately / Additionally) and 1 with 3.2 (additionally / ultimately / accordingly / consequently). Register: proper nouns and “matrilineal”, “rebuffs”, “entertains” keep it dense without padding. Plot facts from the fetched page only. Duplicate scan: indulekha, chandu menon: no hits; Malayalam appears in five live items on other works. Subject: literature (South Asia).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "changed “suitor that her ... household entertains” to “suitor whom”"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Same build as 332e75bf (long struggle, then the resolution keyed Ultimately), key outside the core 13, register 5.40; the “so that” causation in sentence 2 gives As a result a real pull on first read."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.M1_emphasis.hard.w15b2_04",
+      "template": "M1_emphasis",
+      "subtype": "Emphasis: stronger same-direction fact (content-contrast trap)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "A fruit bat of the southern Philippines was described from a single specimen collected in 1914, and repeated surveys of its type locality (the site of that collection) have not encountered a living individual. ______ every specimen ever attributed to the species, including a second skin recognized in a museum drawer in 2009, proved to have been collected on that one 1914 expedition.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Nevertheless,",
+        "Similarly,",
+        "As a result,",
+        "In fact,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence establishes how little is known of the bat: one specimen from 1914, and surveys that “have not encountered a living individual.” The sentence with the blank pushes that point further: every specimen there is, even the one recognized in 2009, “proved to have been collected on that one 1914 expedition.” “In fact” fits, since it introduces a stronger statement that reinforces the claim before it.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "A second skin that came from the same 1914 expedition does not stand against the claim that nothing has been found since 1914; it confirms it, so no contrast is being drawn."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "The second sentence is not a separate, parallel case set beside the failed surveys; it is a general statement about every specimen of the species, one that takes in the 1914 specimen itself and makes the first sentence’s point stronger."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "The failed surveys did not cause the specimens to have been collected on the 1914 expedition; the second sentence reinforces the first rather than following from it."
+        }
+      },
+      "models": [
+        "00e0170f",
+        "47e238be",
+        "a266d876"
+      ],
+      "word_count": 63,
+      "sources": [],
+      "notes": "Band-7 build (M1, surface contrast with a supporting relation): B announces a second skin recognized in 2009, which reads at first like a counter to A, while its content (every specimen came from the one 1914 expedition) reinforces A; the false-opposition decoy carries the trap. Reviewer rebuilt B as a universal statement, on the officials’ outlier-then-majority shape (47e238be, a266d876): the first draft set a museum result beside the field surveys, so “Similarly” was readable as a parallel disappointment in a second arena. Not the officials’ frames: no “outliers; indeed most are ...” sentence and no “all are in Asia” placement. Option set (Nevertheless / Similarly / As a result / In fact) shares 1 with 47e238be and a266d876 (nevertheless) and 2 with 00e0170f (In fact, Nevertheless); the officials’ consequently / in addition pair is not reused. Script compare against every official Transitions item with the same key or template: at most 2 shared. Invented case, deliberately unnamed: no species, museum, team or person is named, so no made-up finding is attached to a real one (WAVE.md no-fact-checking rule); a Wikipedia search for a Philippine fruit bat known from a single 1914 specimen found no real species with that history. Subject: natural science (zoology).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "rebuilt the sentence after the blank as a universal statement (“every specimen ever attributed to the species, including a second skin recognized ... in 2009, proved to have originated on that one 1914 expedition”): in the draft, B set a museum result beside the field surveys, so “Similarly” was defensible as a parallel disappointment; sentence 1 now says the bat “was described from a single specimen”, so the two-specimen count in B does not clash with it",
+          "added the type-locality gloss and “not encountered a living individual” so the sentence before the blank carries the opposition word the band-7 surface-contrast check looks for",
+          "rewrote the explanation and why_wrong texts to match"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Main band-7 template, built as the officials are: A states a scarcity, B a universal statement that sounds like news (a second skin, 2009) but confirms A; key In fact outside the core 13, false-opposition decoy carries the trap, no sequence or summary decoy, and the pre-blank sentence has an opposition word. Register is about 5.1 chars per word, under the 5.3 floor, because the subject uses short words; the difficulty rests on the trap, not on vocabulary."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.A1_addition.hard.w15b2_05",
+      "template": "A1_addition",
+      "subtype": "Addition: a further feature of the same object",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "In the Hortus Eystettensis (1613), Nuremberg apothecary Basilius Besler recorded the prince-bishop of Eichstätt’s garden in 367 copper engravings. Their plants, rendered close to life size, are far more lifelike than the crude figures in the medicinal herbals of preceding centuries. ______ the engravings organize these plants by season, proceeding from a sparse winter of seven plates through the abundance of spring and summer to autumn’s concluding pages.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Specifically,",
+        "What’s more,",
+        "In other words,",
+        "Nevertheless,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentences describe one feature of Besler’s engravings: their plants are “rendered close to life size” and “far more lifelike” than earlier herbal figures. The sentence with the blank adds a second, separate feature of the same engravings: they “organize these plants by season.” “What’s more” fits, since it introduces an additional point about the work already described.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "“Specifically” would mean the seasonal arrangement spells out the exact content of the previous sentence, but that sentence already supplies its own specifics (life-size, lifelike figures), and the arrangement by season says nothing further about them; it is a different feature of the engravings."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "Arranging the plants by season does not reword the claim about their life-size depiction; it adds something new."
+        },
+        "D": {
+          "recipe": "false opposition",
+          "why_wrong": "The seasonal arrangement does not oppose or limit the praise for the engravings’ life-size plants; both facts point the same way."
+        }
+      },
+      "models": [
+        "8fbf206d",
+        "7ce14583",
+        "3.20"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "Basilius Besler, Nuremberg apothecary and botanist; 1613; garden of the Prince-Bishop of Eichstätt; 367 full-page copper engravings; plants depicted near life-size; earlier botanicals emphasized medicinal herbs depicted in a crude manner; the work reflected the four seasons, Winter 7 plates, Spring 134, Summer 184, Autumn closed off the work with 42",
+          "url": "https://en.wikipedia.org/wiki/Hortus_Eystettensis"
+        }
+      ],
+      "notes": "Band-7 build (A1, same referent): B points back to the same engravings (“these plants”), so the specification and restatement decoys pull, while B adds a new feature. Key “What’s more” is outside the core 13. The official 8fbf206d set (Consequently / Additionally / That said / Specifically) is not reused: this set shares 1 with it and 2 with 7ce14583 (In other words / For instance / What’s more / Conversely). Facts from the fetched page only; “closing pages” paraphrases “closed off the work”. Duplicate scan: besler, eystettensis, eichstatt, florilegium: no hits (Haeckel’s Kunstformen is a live A1 item on a different work and century). Subject: arts and culture (botanical art).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "revised sentence 2 so the break with earlier herbals is explicitly one of lifelikeness (“are far more lifelike than the crude figures in the medicinal herbals”): in the draft, “departed from the crude medicinal herbals” left room to read the seasonal arrangement as the specific way the work departed, which made “Specifically” arguable",
+          "reworded why_wrong A and the explanation to match"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "Same-referent build as 7ce14583 and 8fbf206d (B points back to “these plants” and adds a new feature), key What’s more outside the core 13, specification and restatement decoys plus one adversative, register 5.67; the specification decoy pulls because B points back to the same object."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "transitions.C1_two_subject.medium.w15b2_06",
+      "template": "C1_two_subject",
+      "subtype": "Contrast: two subjects, opposite values (interrupter)",
+      "tier": "medium",
+      "passage": "A study of two neighboring towns in highland Guatemala traced what happened after one of them established a weekly farmers’ market in 2011. Within three years, most vegetable growers in that town were selling directly to consumers and retaining the full retail price. Growers in the other town, ______ were still selling their harvests to middlemen, who paid roughly half the retail price.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "likewise,",
+        "consequently,",
+        "in other words,",
+        "by contrast,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text compares two towns on one measure: how their growers sell. In the town with the market, growers were “selling directly to consumers and retaining the full retail price”; growers in the other town were “still selling their harvests to middlemen, who paid roughly half the retail price.” “By contrast” fits, since the second town has the opposite value on the same measure.",
+      "distractors": {
+        "A": {
+          "recipe": "false parallel",
+          "why_wrong": "Selling to middlemen for half the retail price is not a parallel to selling directly for the full price; the second town’s situation is the opposite of the first’s."
+        },
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "The first town’s direct sales did not cause the second town’s reliance on middlemen; the two situations are being compared, not linked as cause and effect."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The second town’s reliance on middlemen does not reword the first town’s direct sales; it reports a different result for a different town."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.4",
+        "2.18"
+      ],
+      "word_count": 63,
+      "sources": [],
+      "notes": "Interrupter placement after the second subject, as in 2.6 and 2.4; lowercase options. Option set vs officials: 2.6 (in other words / by contrast / for example / similarly) shares 2; 2.4 (that is / granted / similarly / by contrast) shares 1; 2.18 (By contrast / Thus / Similarly / For instance) shares 1; script compare against every official “by contrast” item: at most 2 shared (“accordingly” was replaced because 0205e563 shared 3). Invented study, no team, institution or town named; figures are illustrative. A first draft compared two villages on time spent fetching water and was replaced because a live CoE item (w3b4_19, Moroccan fog nets) rests on that premise. Duplicate scan by idea: farmers’ market, middlemen: no item compares two towns on how growers sell. Subject: social science (development economics).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.A1_addition.medium.w15b2_07",
+      "template": "A1_addition",
+      "subtype": "Addition: a second method of the same team",
+      "tier": "medium",
+      "passage": "Geographers documenting a century of shifts in the course of a braided river on the Mongolian steppe rely first on photographic evidence, comparing aerial photographs from the 1950s with recent satellite imagery of the same floodplain. ______ the researchers interview herders who have grazed livestock along the river for decades, since their recollections of its former channels fill gaps in the photographic record.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Additionally,",
+        "In other words,",
+        "Instead,",
+        "Consequently,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence gives one method the geographers use: “comparing aerial photographs from the 1950s with recent satellite imagery.” The sentence with the blank gives a second, separate method: the researchers “interview herders.” “Additionally” fits, since the interviews are a further item of the same kind, another source of evidence about the river’s course.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "Interviewing herders does not reword the comparison of photographs; it is a different activity."
+        },
+        "C": {
+          "recipe": "false opposition (replacement)",
+          "why_wrong": "“Instead” would mean the team interviews herders in place of comparing photographs, but the interviews supplement the photographs, filling “gaps in the photographic record.”"
+        },
+        "D": {
+          "recipe": "unearned cause",
+          "why_wrong": "Comparing photographs does not cause the team to interview herders; the two methods sit side by side."
+        }
+      },
+      "models": [
+        "2.11",
+        "2.10",
+        "2.7"
+      ],
+      "word_count": 63,
+      "sources": [],
+      "notes": "Two independent methods of one team, as in 2.11 (ingredient lists, then paintings). Option set vs officials: 2.11 (In sum / Instead / Thus / Additionally) shares 2; 2.10 (Fittingly / On the contrary / Moreover / Nevertheless) 0; 2.7 (Granted / For example / Likewise / Hence) 0. Invented case, no team or river named. A first draft documented a glacier’s retreat and was replaced because glacier retreat is a live premise in several CoE and CID items. Duplicate scan by idea: braided river, river channel, Mongolian herders: no item documents a river’s shifting course from photographs and herders’ memories. Subject: natural science (geography).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.S1_spec_restate.medium.w15b2_08",
+      "template": "S1_spec_restate",
+      "subtype": "Specification: a study’s aim, then its exact content",
+      "tier": "medium",
+      "passage": "Established vineyards are often assumed to shelter more birds than recently planted ones. A 2021 study by researchers in Uruguay investigated the relationship between a vineyard’s age and the diversity of birds nesting within it. ______ the researchers counted nesting species in 48 vineyards established between 1962 and 2015 and correlated those counts with the age of the vines and the extent of uncultivated land nearby.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Nevertheless,",
+        "Therefore,",
+        "Specifically,",
+        "Likewise,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence states in general terms what the study investigated: “the relationship between a vineyard’s age and the diversity of birds nesting within it.” The sentence with the blank gives the exact content of that investigation: which vineyards were counted and which measures were compared. “Specifically” fits, since the second sentence makes the first precise.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "The details of the counts do not oppose or limit the general description of the study; they spell it out."
+        },
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "The study’s general aim did not cause the researchers to count species in 48 vineyards; the second sentence describes the same investigation in detail."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The counting of species is not a parallel case to the investigation; it is that investigation described precisely."
+        }
+      },
+      "models": [
+        "2.12",
+        "2.3",
+        "1.19"
+      ],
+      "word_count": 66,
+      "sources": [],
+      "notes": "Built on the 2.12 shape (a study’s general aim, then the exact variables), with “Specifically”. Option set vs officials: 2.12 (Thus / In addition / By comparison / Specifically) shares 1; 2.3 (However / In many cases / As a result / Additionally) shares 0; 1.19 (Regardless / Subsequently / Specifically / Conversely) shares 1; script compare against every official “Specifically” item: at most 2 shared (“As a result” was replaced because 8a1ad52b shared 3). The opening sentence states the common assumption so the study’s aim has a context; the blank sentence still specifies the sentence just before it. Invented study, researchers unnamed. Duplicate scan by idea: vineyard birds, nesting species vineyard age: no hits (live vineyard items are on other premises). Subject: natural science (ecology).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.C2_belief_finding.medium.w15b2_09",
+      "template": "C2_belief_finding",
+      "subtype": "Contrast: assumption, then a finding that breaks it (after an opening phrase)",
+      "tier": "medium",
+      "passage": "Historians of cartography had assumed that the copper plates engraved for an eighteenth-century atlas of Portugal’s coastline were melted down once the atlas went out of print, since the metal was valuable and the plates had no remaining purpose. In 2016, ______ conservators cataloguing the storerooms of a museum in Lisbon discovered 31 of the plates, wrapped in newspaper, among unregistered holdings.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "in addition,",
+        "however,",
+        "consequently,",
+        "for instance,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence gives an established assumption: the plates “were melted down.” The sentence with the blank gives a finding that breaks it: conservators “discovered 31 of the plates.” “However” fits, since the discovery contradicts what historians had assumed.",
+      "distractors": {
+        "A": {
+          "recipe": "additive decoy",
+          "why_wrong": "The discovery of 31 surviving plates is not a further point in the same direction as the belief that the plates were melted down; it overturns that belief."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "The historians’ assumption did not cause the plates to be found; the discovery contradicts the assumption rather than following from it."
+        },
+        "D": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Finding the plates intact is not an instance of their having been melted down; it is the opposite."
+        }
+      },
+      "models": [
+        "2.1",
+        "1.1",
+        "2.16"
+      ],
+      "word_count": 62,
+      "sources": [],
+      "notes": "Blank after an introductory phrase (“In 2016, ______”), as in 2.1; lowercase options. Option set vs officials: 2.1 (likewise / however / therefore / for example) shares 1; 1.1 (As a result / Similarly / However / In conclusion) shares 1; 2.16 (for example / in addition / therefore / though) shares 1. Invented case: no atlas, museum or conservator named (“a museum in Lisbon”). Duplicate scan by idea: copper plates (live items concern printing cloth and engravings as technique, not rediscovered plates), atlas plates found: no hits. Subject: history (cartography).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.E1_consequence.medium.w15b2_10",
+      "template": "E1_consequence",
+      "subtype": "Cause/effect: a mechanism, then its consequence",
+      "tier": "medium",
+      "passage": "Marine biologists monitoring a population of reef fish off Mozambique determined that the fish spawn only on the nights following a full moon, when tidal currents sweeping past the reef are strongest. Eggs released on those nights are transported far offshore before hatching. ______ the larvae develop well beyond the reach of the reef’s numerous predators, returning only once large enough to evade them.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Regardless,",
+        "In addition,",
+        "Similarly,",
+        "Hence,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text sets out a chain: the fish spawn when currents are strongest, so the eggs “are transported far offshore before hatching.” The sentence with the blank states what follows from that: “the larvae develop well beyond the reach of the reef’s numerous predators.” “Hence” fits, since the larvae’s distance from the reef is the consequence of the eggs being carried offshore.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (dismissive concession)",
+          "why_wrong": "“Regardless” would say the larvae mature offshore no matter where the eggs were carried, but their distance from the reef results directly from the eggs being swept offshore."
+        },
+        "B": {
+          "recipe": "additive decoy",
+          "why_wrong": "The larvae maturing offshore is not a separate further fact; it is the result of the eggs being carried offshore."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "The larvae’s development offshore is not a parallel case to the eggs’ transport; it follows from it."
+        }
+      },
+      "models": [
+        "2.14",
+        "2.9",
+        "1.5"
+      ],
+      "word_count": 64,
+      "sources": [],
+      "notes": "Built on the 2.14 shape (a mechanism over two sentences, then the consequence, keyed “Hence”). The official 2.14 set (Hence / Moreover / Nevertheless / Next) is not reused: this set shares 1 with it, 0 with 2.9 (Nevertheless / As a result / However / For instance) and 1 with 1.5 (Similarly / For instance / Nevertheless / As a result). Invented study, team and species unnamed; many reef fish do spawn around lunar phases, so the premise is plausible. Duplicate scan by idea: full moon spawning, larvae offshore predators: no transitions item (live full-moon items are on other subjects). Subject: natural science (marine biology).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.medium.w15b2_11",
+      "template": "T1_sequence_time",
+      "subtype": "Time: the end of a long effort (finally)",
+      "tier": "medium",
+      "passage": "For more than forty years, chemists attempted to grow laboratory crystals of a mineral whose natural crystals rarely exceed a few millimeters, hoping to measure its unusual optical properties in larger specimens. Attempts in the 1970s produced only powders, and later efforts yielded crystals too flawed to study. ______ in 2016, a team in Japan produced flawless crystals several centimeters across.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Finally,",
+        "For example,",
+        "Likewise,",
+        "In other words,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text describes a long effort: “more than forty years” of attempts that “produced only powders” or yielded “crystals too flawed to study.” The sentence with the blank reports the success that ended the effort: in 2016 a team “produced flawless crystals.” “Finally” fits, since it marks the end of a long struggle.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The 2016 success is not an instance of the failed attempts described before it; it is the opposite outcome."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "Flawless crystals are not a parallel case to powders and flawed crystals; the 2016 result differs from all the earlier ones."
+        },
+        "D": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "The 2016 result does not reword the earlier failures; it reports a new event."
+        }
+      },
+      "models": [
+        "2.13",
+        "1.29"
+      ],
+      "word_count": 61,
+      "sources": [],
+      "notes": "Built on the 2.13 shape (decades of attempts, then “Finally” with a date). Option set vs officials: 2.13 (For example / Therefore / Similarly / Finally) shares 2; 1.29 (Instead / Likewise / Finally / Additionally) shares 2. Invented case: mineral and team unnamed; a first draft placed the mineral in a single Siberian deposit and was reworded because that trait identifies a real mineral (charoite). Duplicate scan by idea: crystal growth (live items concern Ostwald ripening and other premises), decades of synthesis attempts: no transitions item. Subject: natural science (chemistry).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.E2_motive_action.medium.w15b2_12",
+      "template": "E2_motive_action",
+      "subtype": "Cause/effect: an aim, then the action it motivates",
+      "tier": "medium",
+      "passage": "The International Astronomical Union assigns official names to celestial objects. In 2019, the organization wanted to celebrate its hundredth anniversary with a project open to participants far beyond professional astronomy. ______ it assigned each participating country a star known to host a planet and invited that country’s public to propose names for both, in a campaign called NameExoWorlds.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Regardless,",
+        "For example,",
+        "Accordingly,",
+        "Similarly,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence states the organization’s aim: “a project open to participants far beyond professional astronomy.” The sentence with the blank gives the action it took to meet that aim: it “invited that country’s public to propose names.” “Accordingly” fits, since the campaign is the step taken in line with the aim.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (dismissive concession)",
+          "why_wrong": "“Regardless” would say the campaign went ahead no matter what the organization wanted, but the campaign was designed to serve that aim."
+        },
+        "B": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The campaign is not one instance of a general class described before it; it is the specific action the aim motivated."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "The campaign is not a parallel case to the organization’s aim; it is what the organization did because of that aim."
+        }
+      },
+      "models": [
+        "2.17",
+        "1.9"
+      ],
+      "word_count": 58,
+      "sources": [
+        {
+          "what": "NameExoWorlds II, June 2019, celebrating the IAU’s hundredth anniversary; countries submitted names for exoplanets and host stars; a star with an exoplanet was assigned to each country and members of the public submitted names",
+          "url": "https://en.wikipedia.org/wiki/NameExoWorlds"
+        }
+      ],
+      "notes": "Built on the 2.17 shape (a judgment or wish, then the act keyed “Accordingly”). The official 2.17 set (In contrast / Meanwhile / Nevertheless / Accordingly) is not reused: this set (Regardless / For example / Accordingly / Similarly) shares 1 with it and 1 with 1.9 (Similarly / For this reason / Furthermore / In other words). The IAU is real and the facts are from the fetched page; “open to people far beyond professional astronomy” paraphrases the page’s public naming. Duplicate scan: nameexoworlds, exoworlds, exoplanet naming: no hits. Subject: natural science (astronomy) and civics.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w15b2_13",
+      "template": "T1_sequence_time",
+      "subtype": "Sequence: the next step of a procedure",
+      "tier": "easy",
+      "passage": "Archivists who digitize deteriorating film follow a fixed sequence. First, they unroll a short length of the reel and inspect it for shrinkage, tears, and the vinegar odor that signals chemical decay. ______ they clean the film and repair damaged splices so that it can pass safely through a scanner. Finally, the scanner captures each frame as a separate digital image.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "However,",
+        "Next,",
+        "Likewise,",
+        "In other words,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text lays out a procedure with ordinal cues: “First, they unroll” and inspect the film, and “Finally, the scanner captures each frame.” The sentence with the blank describes the step between those two, cleaning and repairing the film. “Next” fits, since it introduces the following step in the sequence.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition",
+          "why_wrong": "Cleaning the film does not oppose inspecting it; it is the step that comes after inspection."
+        },
+        "C": {
+          "recipe": "false parallel",
+          "why_wrong": "Cleaning and repairing the film is not a parallel case to inspecting it; it is the next step of the same procedure."
+        },
+        "D": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "Cleaning the film does not reword the inspection step; it is a different action."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.22"
+      ],
+      "word_count": 61,
+      "sources": [],
+      "notes": "Procedure with “First ... ______ ... Finally,” as in 1.8. Option set vs officials: 1.8 (By contrast / Similarly / Next / For example) shares 1; 1.22 (For example / However / By contrast / Next) shares 2; 1.35 (Nevertheless / Likewise / Eventually / In other words) shares 2. Generic procedure, no archive named. Duplicate scan by idea: film digitization, nitrate film: no transitions item. Subject: technology (archives).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.T1_sequence_time.easy.w15b2_14",
+      "template": "T1_sequence_time",
+      "subtype": "Time: a later dated event",
+      "tier": "easy",
+      "passage": "In August 1910, Anglo-Irish journalist Lilian Bland flew the Mayfly, a biplane she had designed and constructed herself, at Randalstown in Ireland. The flight was a brief hop, but it made Bland the first woman to pilot an aircraft in Ireland. ______ Bland donated the Mayfly’s airframe to a gliding club, and in 1911 she married and emigrated to Canada.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Similarly,",
+        "For example,",
+        "In conclusion,",
+        "Later,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text gives events in time order: the flight in “August 1910,” then the gift of the Mayfly’s frame and, “in 1911,” Bland’s marriage and move to Canada. “Later” fits, since the sentence with the blank describes what happened after the flight.",
+      "distractors": {
+        "A": {
+          "recipe": "false parallel",
+          "why_wrong": "Giving away the aircraft and emigrating are not parallel cases to the flight; they are later events."
+        },
+        "B": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Giving the Mayfly away is not an instance of Bland’s flying; it is what happened afterward."
+        },
+        "C": {
+          "recipe": "premature summary",
+          "why_wrong": "The sentence does not sum up the text; it adds new, later events in Bland’s life."
+        }
+      },
+      "models": [
+        "1.18",
+        "1.31"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "Lilian Bland, Anglo-Irish journalist and aviator; designed, built and flew the Mayfly; first successful flight at Randalstown in late August 1910, a short hop; first woman to fly an aircraft in Ireland; gave the Mayfly air-frame to a boy’s gliding club; married 3 October 1911 and soon emigrated to Canada",
+          "url": "https://en.wikipedia.org/wiki/Lilian_Bland"
+        }
+      ],
+      "notes": "Dated events in order, as in 1.18 (1891, then 1896). “However” is not offered, since a reader could hear a contrast between the flight and giving up the aircraft. Option set vs officials: 1.18 (However / In conclusion / Later / In other words) shares 2; 1.31 (Afterward / Additionally / Indeed / Similarly) shares 1. Facts from the fetched page only. Duplicate scan: lilian bland, mayfly, randalstown: no hits. Subject: history (aviation).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.X1_example.easy.w15b2_15",
+      "template": "X1_example",
+      "subtype": "Example: general claim, then named instances",
+      "tier": "easy",
+      "passage": "Zimbabwean artist Kudzanai Chiurai works in all kinds of media, combining painting, drawing, video, and photography in artworks that address social and political questions. ______ his short film Iyeza was presented at the 2013 Sundance Film Festival, and his poster series Conflict Resolution was produced with digital photography and printing.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For example,",
+        "On the contrary,",
+        "In other words,",
+        "Previously,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence makes a general claim: Chiurai “works in all kinds of media.” The sentence with the blank names particular works in particular media, a film shown at Sundance and a poster series made with digital photography and printing. “For example” fits, since these are instances of the general claim.",
+      "distractors": {
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "A film and a poster series do not contradict the claim that Chiurai works in many media; they illustrate it."
+        },
+        "C": {
+          "recipe": "wrong grain (restatement)",
+          "why_wrong": "Naming a film and a poster series does not reword the general claim; it gives specific cases of it."
+        },
+        "D": {
+          "recipe": "wrong time",
+          "why_wrong": "The text gives no reason to place the film and posters before Chiurai’s work in many media; they are examples of that work, not earlier events."
+        }
+      },
+      "models": [
+        "1.20",
+        "1.25"
+      ],
+      "word_count": 50,
+      "sources": [
+        {
+          "what": "Kudzanai Chiurai, Zimbabwean artist; mixed media of paintings, drawings, videos and photographs addressing social, political and cultural issues; 2012 short film Iyeza screened at the 2013 Sundance Film Festival; posters titled Conflict Resolution made with digital photography and printing",
+          "url": "https://en.wikipedia.org/wiki/Kudzanai_Chiurai"
+        }
+      ],
+      "notes": "General claim with “all kinds of,” then named instances, as in 1.20. Option set vs officials: 1.20 (Soon / Elsewhere / For example / However) shares 1; 1.25 (In conclusion / For example / However / In comparison) shares 1; 1.4 (In other words / Regardless / In conclusion / For example) shares 2; 1.24 (Similarly / Previously / In other words / However) shares 2. Facts from the fetched page; the politically charged works on the page are left out. Duplicate scan: chiurai: no hits. Subject: arts and culture.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.X1_example.easy.w15b2_16",
+      "template": "X1_example",
+      "subtype": "Example: general claim, then instances",
+      "tier": "easy",
+      "passage": "Many public libraries now lend possessions other than books. ______ a library in a small Finnish town circulates tools, kitchen appliances, and musical instruments that patrons borrow with the same card they use for novels. A library in Portugal distributes vegetable seeds, asking only that gardeners return a few seeds from their harvest.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "On the other hand,",
+        "By contrast,",
+        "For instance,",
+        "Finally,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence makes a general claim: many libraries “lend possessions other than books.” The sentence with the blank describes two particular libraries that lend tools, instruments, and seeds. “For instance” fits, since these libraries are examples of the general claim.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (persisting concession)",
+          "why_wrong": "The two libraries do not hold despite the general claim; they are cases of it."
+        },
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "Libraries lending tools and seeds do not contrast with libraries lending things other than books; they illustrate the claim."
+        },
+        "D": {
+          "recipe": "phantom sequence",
+          "why_wrong": "Nothing is being listed in order, so there is no final step for “Finally” to introduce."
+        }
+      },
+      "models": [
+        "1.26",
+        "1.37"
+      ],
+      "word_count": 53,
+      "sources": [],
+      "notes": "General claim with “many,” then two instances, as in 1.37 (descriptive terms, then giocoso and lento). Option set (On the other hand / By contrast / For instance / Finally) vs officials: 1.26 (Rather / In other words / That said / For instance) shares 1; 1.37 (On the other hand / All the same / For example / In the second place) shares 1; 2.18 shares 1; two contrast decoys form a synonym pair, as in 1.16 and 1.22. Generic case, no library named. Duplicate scan by idea: library of things, lending tools, seed library: no hits. Subject: social science (civics).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.E1_consequence.easy.w15b2_17",
+      "template": "E1_consequence",
+      "subtype": "Cause/effect: a change, then its consequence",
+      "tier": "easy",
+      "passage": "A primary school in rural Malawi used to store its textbooks in a damp storeroom, where mold ruined dozens of them every rainy season. In 2016 the school transferred the books into sealed metal trunks raised on wooden blocks above the floor. ______ almost no textbooks were lost the following year, and the school stopped reordering replacements.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Regardless,",
+        "Likewise,",
+        "For example,",
+        "As a result,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text describes a change and its effect. The school moved its textbooks “into sealed metal trunks raised on wooden blocks above the floor,” and the sentence with the blank reports what followed: “almost no textbooks were lost the following year.” “As a result” fits, since the end of the losses is the consequence of the new storage.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (dismissive concession)",
+          "why_wrong": "“Regardless” would say the books survived no matter how they were stored, but their survival came from the new trunks."
+        },
+        "B": {
+          "recipe": "false parallel",
+          "why_wrong": "The end of the losses is not a parallel case to moving the books into trunks; it is the effect of moving them."
+        },
+        "C": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The end of the losses is not an instance of storing books in trunks; it is what the trunks produced."
+        }
+      },
+      "models": [
+        "1.36",
+        "1.5",
+        "1.27"
+      ],
+      "word_count": 57,
+      "sources": [],
+      "notes": "Condition or change, then its consequence, as in 1.36 and 1.5. The official 1.36 set (Nevertheless / As a result / By contrast / Similarly) is not reused: this set shares 1 with it, 1 with 1.5 and 1 with 1.27 (As a result / Instead / Finally / For instance), 2 with 1.3 (Regardless / On the contrary / Consequently / For example). Invented case, school unnamed. Earlier drafts (cocoa drying platforms, fish drying racks) were replaced because cacao and dried-fish premises already appear in live transitions items. Duplicate scan by idea: textbook storage, metal trunks, mold: no hits. Subject: social science (education).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.C3_limiting_fact.easy.w15b2_18",
+      "template": "C3_limiting_fact",
+      "subtype": "Contrast: positive claim, then a limiting fact",
+      "tier": "easy",
+      "passage": "A wooden footbridge completed in 2016 across a river gorge in Norway was praised for its slender design, which employed timber beams considerably thinner than engineers predicted for a span of its length. The bridge won two national design awards. ______ the untreated beams weathered faster than anticipated, and within six years the bridge was closed for repairs.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "For instance,",
+        "However,",
+        "Consequently,",
+        "Specifically,"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence makes a positive claim about the bridge: it “was praised for its slender design” and “won two national design awards.” The sentence with the blank gives a limiting fact about the same bridge: its beams “weathered faster than anticipated,” and it “was closed for repairs.” “However” fits, since the second sentence sets a drawback against the praise.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The bridge’s weathering and closure are not an instance of the praise it received; they cut against it."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "The praise and awards did not cause the beams to weather; the second sentence limits the first rather than following from it."
+        },
+        "D": {
+          "recipe": "wrong grain (specification)",
+          "why_wrong": "The weathering and closure do not give the exact content of the praise or the awards; they add an opposing fact."
+        }
+      },
+      "models": [
+        "1.33",
+        "1.10"
+      ],
+      "word_count": 58,
+      "sources": [],
+      "notes": "Positive claim, then a limiting fact about the same subject, as in 1.33 (flexible fabric, heavy rhinestones). Option set (For instance / However / Consequently / Specifically) vs officials: 1.33 (For this reason / Firstly / However / In other words) shares 1; 1.10 (For example / However / Specifically / Similarly) shares 2; 1.23 (Thus / However / For example / Second of all) shares 1; script compare against every official “However” item: at most 2 shared. Invented case, bridge and awards unnamed. Duplicate scan by idea: slender timber bridge, untreated beams: no hits (live footbridge items are on Giethoorn, a pedestrian count and other premises). Subject: technology (engineering).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.C1_two_subject.easy.w15b2_19",
+      "template": "C1_two_subject",
+      "subtype": "Contrast: two subjects, opposite values (numbers)",
+      "tier": "easy",
+      "passage": "A town in northern Italy introduced curbside collection of food scraps and garden waste in 2012, and its residents now recycle roughly 70 percent of their household waste. ______ residents of a comparable town nearby, which has no curbside collection, recycle only about 30 percent of theirs.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "By comparison,",
+        "For example,",
+        "As a result,",
+        "Likewise,"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text sets two towns side by side on one measure: in the town with curbside collection, residents “recycle roughly 70 percent of their household waste”; in the other town, they recycle “only about 30 percent.” “By comparison” fits, since the second town’s figure is being measured against the first’s.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "The second town’s 30 percent is not an instance of the first town’s recycling; it is a different, lower figure for a different town."
+        },
+        "C": {
+          "recipe": "unearned cause",
+          "why_wrong": "The first town’s recycling did not cause the second town’s low figure; the two figures are being compared."
+        },
+        "D": {
+          "recipe": "false parallel",
+          "why_wrong": "A 30 percent rate is not a parallel to a 70 percent rate; the second town has the opposite result."
+        }
+      },
+      "models": [
+        "1.14",
+        "1.17"
+      ],
+      "word_count": 47,
+      "sources": [],
+      "notes": "Two subjects, one attribute, numbers, keyed “By comparison” as in 1.14 (180 sunspots against 2). The official 1.14 set (In other words / Similarly / Therefore / By comparison) is not reused: this set (By comparison / For example / As a result / Likewise) shares 1 with it, 1 with 1.17 (For example / Specifically / Firstly / By contrast) and 1 with 1.36. Invented case, towns unnamed, figures illustrative. A first draft compared cycling shares in two towns and was replaced because bicycle lanes already carry two live items (RS w3b3_05, FSS w7b5_19). Duplicate scan by idea: curbside collection, recycling rate: no item compares two towns’ recycling rates (official 2.10 is on wishcycling; live inferences w5b3_02 is on pay-per-bag garbage pricing in Charlottesville, a different premise). Subject: social science (urban planning).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.C2_belief_finding.easy.w15b2_20",
+      "template": "C2_belief_finding",
+      "subtype": "Contrast: established account, then a finding that breaks it",
+      "tier": "easy",
+      "passage": "For decades, guidebooks maintained that a stone windmill on a small Greek island had been constructed in the 1500s by Venetian settlers. ______ when researchers examined the windmill’s foundations in 2019, they recovered fragments of pottery manufactured no earlier than the 1720s, long after Venetian rule of the island had ended.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "In addition,",
+        "Accordingly,",
+        "However,",
+        "For instance,"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence gives the long-held account: the windmill “had been constructed in the 1500s by Venetian settlers.” The sentence with the blank gives a finding that breaks it: pottery in the foundations was “manufactured no earlier than the 1720s.” “However” fits, since the finding contradicts the guidebooks’ account.",
+      "distractors": {
+        "A": {
+          "recipe": "additive decoy",
+          "why_wrong": "The pottery finding is not a further point supporting the guidebooks’ date; it undermines it."
+        },
+        "B": {
+          "recipe": "unearned cause",
+          "why_wrong": "The guidebooks’ account did not cause the pottery to date from the 1720s; the finding contradicts the account rather than following from it."
+        },
+        "D": {
+          "recipe": "wrong grain (example)",
+          "why_wrong": "Pottery from the 1720s is not an instance of a windmill built in the 1500s; it is evidence against that date."
+        }
+      },
+      "models": [
+        "1.1",
+        "2.1"
+      ],
+      "word_count": 51,
+      "sources": [],
+      "notes": "Established view, then a finding that breaks it, as in 1.1 (13,000 years, then 30,000). The official 1.1 set (As a result / Similarly / However / In conclusion) is not reused: this set (In addition / Accordingly / However / For instance) shares 1 with it, 1 with 2.1 (likewise / however / therefore / for example) and 1 with 1.23 (Thus / However / For example / Second of all); script compare against every official “However” item: at most 2 shared. Invented case, island and windmill unnamed; the dating rests on pottery, not tree rings (a saturated premise). A first draft used a round stone tower on a Hebridean island and was replaced because such a tower is a broch, a subject of an official FSS item and four live items. Duplicate scan by idea: windmill, Venetian settlers, redated building: no hits on the premise (live transitions w6b4_06 contrasts post mills with Nashtifan’s vertical-axis mills, a mechanism item). Subject: history (archaeology).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "transitions.S1_spec_restate.easy.w15b2_21",
+      "template": "S1_spec_restate",
+      "subtype": "Specification: a general statement, then its exact content",
+      "tier": "easy",
+      "passage": "A conservation group in Paraguay concentrates its work on a single bird. ______ the group monitors the nests of a rare grassland species found only in a few river plains, trains local volunteers to count displaying males each spring, and compensates farmers who postpone mowing their fields until the chicks have fledged.",
+      "stem": "Which choice completes the text with the most logical transition?",
+      "options": [
+        "Nevertheless,",
+        "On the other hand,",
+        "In addition,",
+        "Specifically,"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The first sentence states in general terms that the group “concentrates its work on a single bird.” The sentence with the blank gives the exact content of that work: what kind of bird, and what the group does for it. “Specifically” fits, since the second sentence makes the first precise.",
+      "distractors": {
+        "A": {
+          "recipe": "false opposition (persisting concession)",
+          "why_wrong": "The group’s nest guarding and payments do not hold despite its focus on one bird; they are what that focus consists of."
+        },
+        "B": {
+          "recipe": "false opposition",
+          "why_wrong": "Monitoring the bird’s nests does not stand on the other side of a contrast from focusing on a single bird; it is that focus in detail."
+        },
+        "C": {
+          "recipe": "additive decoy",
+          "why_wrong": "The group’s activities are not a separate further point beyond its focus on one bird; they spell out that focus."
+        }
+      },
+      "models": [
+        "1.19",
+        "2.12"
+      ],
+      "word_count": 52,
+      "sources": [],
+      "notes": "General statement, then its exact content, as in 1.19 (“hands-on fieldwork,” then which digs). Option set (Nevertheless / On the other hand / In addition / Specifically) vs officials: 1.19 (Regardless / Subsequently / Specifically / Conversely) shares 1; 2.12 (Thus / In addition / By comparison / Specifically) shares 2; script compare against every official “Specifically” item: at most 2 shared (“By contrast” was replaced because 8a1ad52b shared 3); the two adversative decoys are a synonym pair. The bird, the group and its measures are all invented and unnamed; a first draft named the Bengal florican and was changed because real nest-protection schemes for that species exist (Cambodia), so the invented measures would have read as a real program relocated. Duplicate scan by idea: grassland bird nest guarding, farmers paid to delay mowing: no hits. Subject: natural science (conservation).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

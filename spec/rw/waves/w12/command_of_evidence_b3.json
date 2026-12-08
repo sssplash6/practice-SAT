@@ -1,0 +1,1625 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w12b3",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control or group comparison"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one)"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (two entities, or two comparisons together)"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: change over time"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w12b3_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim that a training effect is specific to one tempo range (the key supplies the comparison with untrained listeners across ranges, ruling out a range that is simply easier); TRAP both groups better at the same range, TRAP equal advantage at every range, TRAP experience predicts overall accuracy",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "When professional DJs mix recordings by ear, they must line up the tempos of two tracks, measured in beats per minute (BPM), so that the rhythmic pulse never breaks during a transition. Nicholas E. V. Foster, Lauriane Beffa, and Alexandre Lehmann played metronome sequences of 80 to 160 BPM to ten such DJs, to percussionists and other instrumental musicians, and to people without musical training, asking each listener to estimate the tempo of every sequence. Most of the music the DJs reported playing falls between 120 and 130 BPM, and the researchers suggest that the DJs’ practice sharpened their tempo judgments specifically within the range of tempos they work with most.",
+      "stem": "Which finding from the study, if true, would most directly support the researchers’ suggestion?",
+      "options": [
+        "The DJs’ estimates were more accurate for sequences of 120 to 139 BPM than for slower sequences, and the untrained listeners’ estimates were likewise more accurate for sequences of 120 to 139 BPM than for slower ones.",
+        "The DJs’ estimates were more accurate than the untrained listeners’ estimates by about the same margin for sequences in every tempo range tested, from the slowest to the fastest.",
+        "Among the DJs, those who had worked as DJs for the most years made more accurate estimates than the others did when accuracy was averaged across all the sequences tested.",
+        "The DJs’ estimates were more accurate than the untrained listeners’ estimates for sequences of 120 to 139 BPM, but the two groups’ estimates were about equally accurate for sequences of 80 to 99 BPM."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The suggestion is that the DJs’ practice improved their judgments “specifically within the range of tempos they work with most.” To support it, a finding must show an advantage at those tempos that is missing elsewhere, compared against listeners without such practice, so that the range cannot simply be easier for everyone. Choice D does this: the DJs beat the untrained listeners at 120 to 139 BPM but not at 80 to 99 BPM.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: the same range is easier for both groups",
+          "why_wrong": "If untrained listeners were also more accurate at 120 to 139 BPM, the range may simply be easier to judge, so the DJs’ better accuracy there need not come from their practice."
+        },
+        "B": {
+          "recipe": "TRAP: a general advantage, not a range-specific one",
+          "why_wrong": "An equal advantage at every tempo would suggest that the DJs are better at judging tempo in general, not that their skill is concentrated in the range they mix most."
+        },
+        "C": {
+          "recipe": "half-match: experience matters, but not tied to a range",
+          "why_wrong": "This links years of practice to accuracy overall, which says nothing about whether the improvement is limited to the tempos the DJs usually play."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.39",
+        "3.41"
+      ],
+      "sources": [
+        {
+          "what": "Foster, Beffa, Lehmann 2021, Frontiers in Psychology 12: 709979, Accuracy of Tempo Judgments in Disk Jockeys Compared to Musicians and Untrained Individuals (abstract and PMC full text): DJs synchronize tempo and phase by ear; 10 professional DJs who mix by ear, 7 percussionists, 12 melodic instrumental musicians, 11 untrained controls; metronome sequences 80 to 160 BPM, participants estimated the tempo; 72.9% of the DJs' reported playing tempos fall in 120 to 130 BPM; in their most-trained range, 120 to 139 BPM, DJs were more accurate than untrained participants; the authors say the pattern suggests a tempo-specific aspect to the training effect",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8525396/"
+        }
+      ],
+      "notes": "",
+      "word_count": 111,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "111 prose words; the key adds the missing comparison (untrained listeners at each tempo range) that rules out the rival 'the 120 to 139 range is simply easier'; two TRAPs (both groups better at that range; an equal advantage at every range) plus a half-match on experience; stem 14 words. Passes checks 1, 5 and 6; stem names the study but not the claimants by name"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w12b3_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal proposal (trade produced a city's parasite variety) by supplying the unstated premise that variety should scale with a site's trade connections (a port with less trade falls between the trading city and non-port sites); TRAP egg abundance instead of variety, TRAP no change over time with no trade comparison, OPP non-trading sites as varied once sample size is equalized",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Whipworms are intestinal parasites that people acquire by inadvertently swallowing eggs excreted in human waste, and their durable eggs can persist for centuries in archaeological latrine deposits. Patrik G. Flammer, Adrian L. Smith, and colleagues extracted whipworm DNA from deposits at six sites in four European countries, spanning the Neolithic period to the 1600s. Deposits from medieval Lübeck, a Baltic port and the preeminent city of the Hanseatic League, a commercial network of trading towns, contained considerably more genetically diverse whipworms than deposits from any other site did. The researchers propose that this diversity resulted from Lübeck’s extensive commercial connections, which brought travelers, and their parasites, from many other regions of Europe.",
+      "stem": "Which finding from the study, if true, would most directly support Flammer, Smith, and colleagues’ proposal?",
+      "options": [
+        "Deposits from medieval Bristol, an English port that was less central to European trade than Lübeck was, held less genetically diverse whipworms than Lübeck’s deposits did but more genetically diverse whipworms than deposits from sites that were not ports did.",
+        "Deposits from medieval Lübeck contained more whipworm eggs per gram than deposits from most of the other sites did, which suggests that whipworm infections were especially common among the city’s residents.",
+        "Once the number of samples taken at each site was accounted for, deposits from inland towns with little long-distance trade held whipworms about as genetically diverse as those in Lübeck’s deposits.",
+        "Whipworms from Lübeck deposits dated to before 1300 CE were about as genetically diverse as whipworms from Lübeck deposits dated to after 1300 CE, and both groups of deposits contained eggs from other parasites as well."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers propose that the whipworms’ diversity “resulted from Lübeck’s extensive commercial connections.” If trade brings in parasites from elsewhere, then other places should show more diversity the more trade they had. Choice A shows exactly that pattern: Bristol, a port with less trade than Lübeck, falls between Lübeck and the sites that were not ports. Diversity rising with a site’s trade links supports the idea that trade, not something unique to Lübeck, produced it.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: abundance of eggs, not genetic diversity",
+          "why_wrong": "More eggs per gram shows heavier infection, which poor sanitation alone could explain. It says nothing about whether the whipworms came from many different places, which is what the proposal concerns."
+        },
+        "C": {
+          "recipe": "OPP: places with little trade are just as varied",
+          "why_wrong": "If inland towns with little trade had equally diverse whipworms, trade would not explain Lübeck’s diversity, so this finding would weaken the proposal."
+        },
+        "D": {
+          "recipe": "TRAP: no change over time, with nothing tied to trade",
+          "why_wrong": "This compares Lübeck with itself across two periods, but the text gives no information about how Lübeck’s trade differed between them, so equal diversity in both periods cannot show that trade caused it."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.39",
+        "3.45"
+      ],
+      "sources": [
+        {
+          "what": "Flammer, Dellicour, Preston, ... Pybus, Pollard, Smith 2018, Proceedings of the Royal Society B 285: 20180991, Molecular archaeoparasitology identifies cultural changes in the Medieval Hanseatic trading centre of Lübeck (PMC full text): 152 samples from six sites in the UK, Germany, the Czech Republic and Switzerland, Neolithic (ca 3600 BCE) to Post Medieval (seventeenth century); Trichuris trichiura (whipworm) transmitted by the faecal-oral route, eggs robust in latrine deposits; Lübeck the founding centre and leading city of the Hanseatic League; ITS-1 sequences from Lübeck substantially more diverse than at other sites; 'We propose that the intra-specific parasite diversity seen in Lübeck was a consequence of extensive trade with, and unintentional import of parasites from, other parts of Europe'; supported by Bristol being a less prominent port with less diversity than Lübeck, and both more diverse than non-port sites",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6191690/"
+        }
+      ],
+      "notes": "History and archaeology (parasite DNA). Band-7 moves: the key supplies the unstated premise that variety should track a site's trade (a dose-response comparison across sites), a step the passage never states; stem names the claimants (16 words); passage over 100 words; wrong options are two TRAPs (abundance not variety; a within-city comparison over time that the text gives no trade information for) and one OPP (equal variety in non-trading towns). The key's Bristol gradient is the paper's own supporting argument. The Bristol detail is new to the options, so the key does not echo the passage. Blind solve: A.",
+      "word_count": 112,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "112 prose words; stem names the claimants; the key supplies the unstated premise that diversity should scale with a site's trade (Bristol between Lubeck and non-ports, the paper's own argument), a step the passage never states; TRAPs on egg abundance and a within-city time comparison, OPP on equal diversity in low-trade towns once sampling is equalised"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w12b3_03",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding weakens a rival explanation (a shift toward hardier species) of a rise in survival over time; the key shows the rise within a single species; OPP hardier species became more common, TRAP species differ under either view, OFF voyage length",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In the nineteenth century, acclimatisation societies in New Zealand arranged for European songbirds, among them blackbirds, song thrushes, and house sparrows, to be carried to the colony by sailing ship in the hope that the birds would become established there. Drawing on the societies’ records and on digitized newspapers, Pavel Pipek and colleagues compiled data on shipments that arrived between 1850 and 1885 and found that the proportion of birds surviving the voyage tended to rise over that period. The researchers link this rise to better care for the birds as early, haphazard shipments gave way to larger, organized ones, but a skeptic might argue that later shipments simply carried more species able to endure a long voyage.",
+      "stem": "Which finding from the study, if true, would most directly weaken the skeptic’s argument?",
+      "options": [
+        "Species that tended to survive the voyage well, such as song thrushes, made up a larger share of the birds loaded onto later ships than of those loaded onto earlier ships.",
+        "The proportion of birds surviving the voyage rose over the period even when only shipments of a single species, such as blackbirds, were compared.",
+        "The proportion of birds surviving the voyage varied widely from species to species, with house sparrows faring especially poorly.",
+        "Voyages made near the end of the period lasted about as long, on average, as voyages made near its beginning."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The skeptic attributes the rise in survival to a change in which species were shipped. If survival rose even among shipments of one species, such as blackbirds, the rise cannot be explained by a change in the mix of species, so choice B weakens the skeptic’s argument and leaves room for the researchers’ view that care for the birds improved.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: fits the skeptic",
+          "why_wrong": "If hardy species made up more of the later cargoes, survival would rise even without better care, which strengthens the skeptic’s argument rather than weakening it."
+        },
+        "C": {
+          "recipe": "TRAP: true under either view",
+          "why_wrong": "Differences between species are expected whether or not the mix of species changed over time, so this finding cannot show that the skeptic is wrong."
+        },
+        "D": {
+          "recipe": "OFF: rules out a different factor",
+          "why_wrong": "This rules out longer or shorter voyages as a cause, but it says nothing about whether the species carried on later ships were hardier."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.48",
+        "3.14"
+      ],
+      "sources": [
+        {
+          "what": "Pipek, Blackburn, Delean, Cassey, Sekercioglu, Pysek 2020, Ecology and Evolution 10: 3944-3953, Lasting the distance: The survival of alien birds shipped to New Zealand in the 19th century (abstract and PMC full text): Acclimatisation Societies founded in New Zealand to introduce supposedly beneficial alien species; their documents and digitized newspaper archives; 122 ships carrying passerines from Europe 1850-1885, survival data for 37; species differed greatly in survival but no tested trait accounted for it; survival increased over time, mirroring the switch from early haphazard shipments to larger organized shipments; quality of care most affected success; no effect of voyage duration or season; song thrushes and blackbirds coped well, house sparrows had very high mortality",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7244811/"
+        }
+      ],
+      "notes": "",
+      "word_count": 118,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 template; the key splits the rivals (care vs species mix) by holding species constant, with an OPP, a both-views TRAP and an off-factor option; a fair, strong band 6"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w12b3_04",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding supports one of two explanations of post-festival smog (the festival vs the season), the key uses the festival's shifting date to separate them; OPP pattern tied to the calendar, TRAP seasonal pattern true under both, TRAP a later festival worse (fits the stubble-smoke view)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Delhi’s air quality is at its worst from October through January, when cool, stagnant air traps fine particles near the ground and smoke drifts in from agricultural stubble burning in neighboring states. Diwali, a festival celebrated with fireworks, falls in the same months, and many residents hold it responsible for the haze that follows. Skeptics counter that the post-Diwali haze merely reflects seasonal conditions. Because Diwali follows a lunar calendar, its date shifts from year to year: between 2013 and 2016, it fell anywhere from October 22 to November 11. Analyzing hourly measurements of fine particulate matter (PM2.5), Dhananjay Ghei and Renuka Sane concluded that the festival itself elevates pollution levels, though only modestly.",
+      "stem": "Which finding, if true, would most directly support Ghei and Sane’s conclusion over the skeptics’ view?",
+      "options": [
+        "PM2.5 levels rose in the hours after each year’s Diwali fireworks but showed no such rise on the same calendar dates in years when the festival fell at another time.",
+        "PM2.5 levels in the nights just after Diwali were about as high as on the same calendar nights in years when the festival had taken place weeks earlier.",
+        "PM2.5 levels in Delhi were higher in November than in September in every year from 2013 to 2016.",
+        "PM2.5 levels rose more after Diwali in 2015, when the festival fell on November 11, than in 2014, when it fell on October 22."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The skeptics attribute the haze to the time of year, so support for Ghei and Sane must tie the rise in pollution to the festival rather than to the calendar. Because Diwali’s date moves, choice A does this: pollution rose after the festival whenever it fell, but did not rise on those same dates in years when Diwali came at another time.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: the pattern follows the calendar",
+          "why_wrong": "If pollution was just as high on those dates even without the festival, the haze would follow the season, which supports the skeptics instead."
+        },
+        "C": {
+          "recipe": "TRAP: true under either view",
+          "why_wrong": "Higher pollution in November than in September is what the season alone would produce, so this cannot show that the festival adds to the haze."
+        },
+        "D": {
+          "recipe": "TRAP: fits the seasonal view",
+          "why_wrong": "A larger rise when Diwali fell in mid-November, nearer the time of stubble burning, could come from the season rather than the fireworks, so it does not favor Ghei and Sane."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.15",
+        "3.10"
+      ],
+      "sources": [
+        {
+          "what": "Ghei, Sane 2018, PLoS ONE 13(8): e0200371, Estimates of air pollution in Delhi from the burning of firecrackers during the festival of Diwali (abstract and PMC full text): pollution worse October to January (lower temperature and wind speed, higher humidity; stubble burning in Punjab and Haryana in early November); argued that air gets worse after Diwali because of firecrackers, but the bad air may just be winter air; Diwali a moving date on the Hindu lunar calendar: Nov 4 2013, Oct 22 2014, Nov 11 2015, Oct 30 2016; hourly PM2.5 2013-2017, event study and difference-in-difference; Diwali leads to a small but statistically significant increase in air pollution",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6089419/"
+        }
+      ],
+      "notes": "",
+      "word_count": 114,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "notes": "late-reworded passage rechecked against the fetched source (full text or Gutenberg): facts and logic hold",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 template; the moving festival date separates the rivals, and D (a later Diwali worse) is a real TRAP; strong band 6"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w12b3_05",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: an interaction claim (the effect of one practice differs by the level of another), the key gives both simple effects; wrong options are accurate comparisons of the wrong cells or a misread cell, all in one frame",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Chicken salad, a common dish in Cambodian households, combines boiled chicken with raw vegetables such as cucumber and sliced banana flower. To investigate how Salmonella bacteria on raw chicken can contaminate the finished salad, Rortana Chea, Sinh Dang-Xuan, and colleagues conducted discussions with home cooks and then recreated four of the cooks’ preparation routines in a laboratory, using chicken carcasses deliberately contaminated with the bacteria. The routines differed in whether the vegetables or the chicken was washed first and in whether the boiled chicken was cut with the same knife and cutting board (cleaned with detergent after use) or with a separate set. A student concludes that using a separate set made a bigger difference when the vegetables were washed first.",
+      "stem": "Which choice best describes data from the table that support the student’s conclusion?",
+      "options": [
+        "When the same knife and cutting board were used, 77.8% of salads were contaminated if the vegetables were washed first, compared with 22.2% if the chicken was washed first.",
+        "When a separate knife and cutting board were used, 11.1% of salads were contaminated if the vegetables were washed first, compared with 0.0% if the chicken was washed first.",
+        "When the vegetables were washed first, using a separate set lowered the share of contaminated salads from 77.8% to 11.1%, whereas when the chicken was washed first, it lowered the share from 22.2% to 0.0%.",
+        "When the chicken was washed first, using a separate set lowered the share of contaminated salads from 22.2% to 11.1%, whereas when the vegetables were washed first, it lowered the share all the way from 77.8% to 0.0%."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Salmonella Contamination of Chicken Salad in Four Preparation Routines",
+        "columns": [
+          "Routine",
+          "Ingredient washed first",
+          "Knife and cutting board for boiled chicken",
+          "Salads contaminated (%)"
+        ],
+        "rows": [
+          [
+            "1",
+            "vegetables",
+            "same",
+            "77.8"
+          ],
+          [
+            "2",
+            "vegetables",
+            "separate",
+            "11.1"
+          ],
+          [
+            "3",
+            "chicken",
+            "same",
+            "22.2"
+          ],
+          [
+            "4",
+            "chicken",
+            "separate",
+            "0.0"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion compares the effect of a separate knife and cutting board under the two washing orders. Choice C gives both effects: with vegetables washed first, the share of contaminated salads fell from 77.8% (routine 1) to 11.1% (routine 2), a drop of about 67 percentage points, while with chicken washed first it fell from 22.2% (routine 3) to 0.0% (routine 4), a drop of about 22 points.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but irrelevant: the washing-order effect within one utensil condition",
+          "why_wrong": "This accurately compares routines 1 and 3, but both used the same set, so it shows the effect of washing order, not how much a separate set helped under each order."
+        },
+        "B": {
+          "recipe": "accurate but irrelevant: the washing-order effect within the other utensil condition",
+          "why_wrong": "This accurately compares routines 2 and 4, both of which used a separate set, so it does not show what the separate set changed."
+        },
+        "D": {
+          "recipe": "inaccurate: values attached to the wrong routines",
+          "why_wrong": "The table shows a fall from 22.2% to 0.0% when the chicken was washed first and from 77.8% to 11.1% when the vegetables were washed first; this choice swaps the 11.1% and 0.0% values."
+        }
+      },
+      "models": [
+        "3.26",
+        "3.18",
+        "3.19"
+      ],
+      "sources": [
+        {
+          "what": "Chea, Nguyen-Viet, Tum, Unger, Lindahl, Grace, Ty, Koam, Sina, Sokchea, Pov, Heng, Phirum, Dang-Xuan 2022, PLoS ONE 17(8): e0270425, Experimental cross-contamination of chicken salad with Salmonella enterica serovars Typhimurium and London during food preparation in Cambodian households (abstract and PMC full text): 12 focus group discussions in four provinces informed four laboratory scenarios with inoculated carcasses, varying washing order (chicken or vegetables first) and same (washed with detergent) or different knife and cutting board; salad of boiled chicken with banana flowers, cucumber and other raw ingredients; ready-to-eat salad contaminated in scenarios 1 to 4 at 77.8%, 11.1%, 22.2% and 0% (Table 3, nine repetitions each)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9342772/"
+        }
+      ],
+      "notes": "",
+      "word_count": 121,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "notes": "late-reworded passage rechecked against the fetched source (full text or Gutenberg): facts and logic hold",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6; an interaction (difference of differences) with all wrong options accurate or near-accurate comparisons in the key's frame; strong band 6"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w12b3_06",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part claim (the speaker admits her own frailty yet offers to go); half-match frailty of another person, keyword-free grief and household lines",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "“The Recruiting Sergeant” is an eighth-century poem by Tu Fu, translated by L. Cranmer-Byng in 1909. In the poem, a traveler lodging overnight in a village observes a sergeant arriving in search of recruits for the army. An elderly woman who answers the sergeant acknowledges her own frailty even as she volunteers to accompany him: ______",
+      "stem": "Which quotation from “The Recruiting Sergeant” most effectively illustrates the claim?",
+      "options": [
+        "“Alas / My two dead boys! for ever and for aye / Death holds them.”",
+        "“In our wretched hut remains / The last of all the men—a little child, / Still at his mother’s breast.”",
+        "“She cannot flee, / Since her few tatters scarce suffice to clothe / Her shrunken limbs.”",
+        "“My strength is well-nigh spent; yet I will go / Readily to the camping-ground.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: the old woman admits that she is weak, and she still offers to go with the sergeant. In choice D she says that her “strength is well-nigh spent,” which admits her weakness, and then says “yet I will go / Readily to the camping-ground,” which is her offer to go to the army’s camp.",
+      "distractors": {
+        "A": {
+          "recipe": "nearby emotion: grief",
+          "why_wrong": "The old woman mourns her two sons who died, but she says nothing about her own weakness and makes no offer to go."
+        },
+        "B": {
+          "recipe": "off-target: describes the household",
+          "why_wrong": "This explains that the only male left at home is a baby, but it neither describes the old woman’s weakness nor offers her services."
+        },
+        "C": {
+          "recipe": "half-match: frailty, but of another person",
+          "why_wrong": "The weakness described here belongs to the baby’s mother, who “cannot flee,” not to the old woman herself, and the lines include no offer to go."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.11",
+        "3.35"
+      ],
+      "sources": [
+        {
+          "what": "L. Cranmer-Byng, A Lute of Jade: Selections from the Classical Poets of China (Wisdom of the East series; Project Gutenberg eBook #390, transcribed from a New York edition of 1909), section Tu Fu (A.D. 712-770), poem The Recruiting Sergeant; quotations copied from the text (the etext's double hyphen printed as an em dash)",
+          "url": "https://www.gutenberg.org/ebooks/390"
+        }
+      ],
+      "notes": "",
+      "word_count": 56,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "notes": "late-reworded passage rechecked against the fetched source (full text or Gutenberg): facts and logic hold",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6; two-part claim with a half-match on another person's frailty (the mother, 'She cannot flee') and the same speaker's grief; strong band 6"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w12b3_07",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: the treatment-versus-treatment comparison in every site and year, where the passage's design (the treatments differ only in one formulation) picks the pair; wrong options use the right quantifier with a confounded pair, a single cell, or a false reading",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Jholmal is a liquid that farmers in Nepal traditionally brew from animal urine, manure, water, and plants that repel insects. In on-farm trials in Nepal’s Kavre district in 2017 and 2018, Kiran Bhusal, Erica Udas, and Laxmi Dutt Bhatta grew bitter gourd at foothill and hilltop sites using farmers’ usual practice (manure alone) or less manure plus jholmal. Each jholmal treatment combined a jholmal formulated as a fertilizer with one of two jholmal formulations, jholmal-2 or jholmal-3, used as pesticides. The two treatments thus differed only in their pesticide formulation, and since those formulations had similar nutrient contents, the researchers suggest that jholmal-3 may have protected the crop from pests better than jholmal-2 did, which would account for a pattern seen under every condition tested: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "at both kinds of site and in both years, plots given the jholmal-3 treatment yielded more bitter gourd than plots given the jholmal-2 treatment did.",
+        "at both kinds of site and in both years, plots given the jholmal-3 treatment yielded more bitter gourd than plots managed with farmers’ usual practice did.",
+        "at the foothill sites in 2018, plots given the jholmal-3 treatment produced 25.45 tonnes of bitter gourd per hectare, the highest yield in the trials.",
+        "at the hilltop sites in 2017, plots given the jholmal-2 treatment yielded more bitter gourd than plots given the jholmal-3 treatment did."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Bitter Gourd Yield (Tonnes per Hectare) in Kavre District, Nepal",
+        "columns": [
+          "Treatment",
+          "Foothills, 2017",
+          "Foothills, 2018",
+          "Hilltops, 2017",
+          "Hilltops, 2018"
+        ],
+        "rows": [
+          [
+            "Jholmal-2 treatment",
+            "20.2",
+            "21.30",
+            "18.3",
+            "20.6"
+          ],
+          [
+            "Jholmal-3 treatment",
+            "23.5",
+            "25.45",
+            "20.9",
+            "23.3"
+          ],
+          [
+            "Farmers’ usual practice",
+            "18.0",
+            "19.40",
+            "16.5",
+            "18.1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The suggestion is that jholmal-3 protected the crop better than jholmal-2 did. Because the two jholmal treatments differed only in that formulation, the pattern it would account for is a higher yield with the jholmal-3 treatment than with the jholmal-2 treatment under every condition. Choice A gives that comparison for all four site-and-year combinations: 23.5 versus 20.2 and 25.45 versus 21.30 at the foothills, and 20.9 versus 18.3 and 23.3 versus 20.6 at the hilltops.",
+      "distractors": {
+        "B": {
+          "recipe": "accurate but irrelevant: the right quantifier with a confounded pair",
+          "why_wrong": "This is true, but farmers’ usual practice differed from the jholmal-3 treatment in its manure and its fertilizer as well, and it used no jholmal-2 at all, so this comparison cannot show that jholmal-3 worked better than jholmal-2."
+        },
+        "C": {
+          "recipe": "partial: a single cell",
+          "why_wrong": "This is accurate, but a single yield at one kind of site in one year cannot show a pattern that held under every condition tested."
+        },
+        "D": {
+          "recipe": "inaccurate: comparison reversed",
+          "why_wrong": "At the hilltops in 2017, the jholmal-2 treatment yielded 18.3 tonnes per hectare and the jholmal-3 treatment 20.9, so the jholmal-2 treatment did not yield more."
+        }
+      },
+      "models": [
+        "3.38",
+        "3.46",
+        "3.4"
+      ],
+      "sources": [
+        {
+          "what": "Bhusal, Udas, Bhatta 2022, PLoS ONE 17(6): e0269586, Ecosystem-based adaptation for increased agricultural productivity by smallholder farmers in Nepal (abstract and PMC full text): jholmal a traditionally used homemade liquid bio-fertilizer and pesticide made from animal urine, farmyard manure, insect-repelling local plants and water; jholmal-1 used as bio-fertilizer, jholmal-2 and jholmal-3 as bio-pesticides; on-farm trials in Kavre district at hilltop and foothill sites, 2017 and 2018; treatments: jholmal-1 + jholmal-2 + 125 kg FYM, jholmal-1 + jholmal-3 + 125 kg FYM, farmers' business as usual practice 250 kg FYM; Table 3 bitter gourd yield (t/ha) foothills 2017/2018 and hilltops 2017/2018: jholmal-2 20.2, 21.30, 18.3, 20.6; jholmal-3 23.5, 25.45, 20.9, 23.3; usual 18.0, 19.40, 16.5, 18.1; highest yield with jholmal-3 although nutrient content of the formulations was similar (Table 4)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9197052/"
+        }
+      ],
+      "notes": "",
+      "word_count": 126,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "hardened: the claim sentence now states the researchers' pest-protection suggestion (source: higher jholmal-3 yield 'could be a result of less fruit infestation'; nutrient contents similar) instead of restating the key's comparison, so the passage's design must pick the jholmal-3 vs jholmal-2 pair",
+          "option B now pairs jholmal-3 with farmers' usual practice (accurate under every condition, but confounded by manure and fertilizer), replacing the weaker jholmal-2 vs usual option; C why_wrong reworded"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "after the fix: 126 prose words; the relation the reader must apply (treatments differ only in the pesticide formulation) sits in the passage, not the blank; two accurate distractors (B right quantifier with a confounded pair, C one cell) and one false reading; key verified by 8 reads and 4 comparisons; options average about 25 words. Before the fix the blank restated the key ('outperformed ... under every condition'), reading band 6."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w12b3_08",
+      "template": "Q2_P8_quantifier",
+      "subtype": "Data description: a claim quantified over both exhibitions and limited to one measure, worded away from the table's labels; the key gives the right measure across conditions in each exhibition; wrong options use the parallel app measure, a within-condition comparison of the two measures, or one exhibition only",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Working with the Lee Ungno Art Museum in South Korea, Taeha Yi, Ji-Hyun Lee, and colleagues mounted two small exhibitions of works by the painter Lee Ung-no and had 40 participants tour both while using a smartphone app. For one of the two exhibitions, a participant’s app also displayed visitor-based social contextual information (VSCI): comments and other reactions to each work left by earlier visitors. After each tour, participants rated their satisfaction with the exhibition and, separately, with the app. A student concludes that VSCI did more than make the app more enjoyable to use: in each exhibition, participants whose app displayed it also came away more pleased with the exhibition itself than participants whose app did not.",
+      "stem": "Which choice best describes data from the table that support the student’s conclusion?",
+      "options": [
+        "In each exhibition, participants whose app displayed VSCI rated their satisfaction with the app itself at 3.76 or higher, on average, compared with 2.86 or lower for participants whose app did not display VSCI.",
+        "In each exhibition, participants whose app displayed VSCI rated their satisfaction with the exhibition higher than their satisfaction with the app, on average: 4.03 versus 3.76 in the first and 4.08 versus 3.90 in the second.",
+        "In the first exhibition, participants whose app displayed VSCI rated their satisfaction with the exhibition at 4.03, on average, compared with 3.08 for participants whose app did not.",
+        "In each exhibition, participants whose app displayed VSCI gave the exhibition a higher average satisfaction rating than other participants did: 4.03 versus 3.08 in the first and 4.08 versus 3.28 in the second."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Average Results for Participants Touring Two Exhibitions with an App",
+        "columns": [
+          "Measure",
+          "Exhibition 1, app with VSCI",
+          "Exhibition 1, app without VSCI",
+          "Exhibition 2, app with VSCI",
+          "Exhibition 2, app without VSCI"
+        ],
+        "rows": [
+          [
+            "Tour length (minutes)",
+            "38.92",
+            "24.94",
+            "37.54",
+            "23.98"
+          ],
+          [
+            "Satisfaction with the exhibition (1–5 scale)",
+            "4.03",
+            "3.08",
+            "4.08",
+            "3.28"
+          ],
+          [
+            "Satisfaction with the app (1–5 scale)",
+            "3.76",
+            "2.80",
+            "3.90",
+            "2.86"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion is that, beyond any effect on the app, VSCI made participants more pleased with the exhibition itself, in each exhibition, than participants without VSCI. That calls for the exhibition-satisfaction row, compared across the two app conditions in both exhibitions. Choice D gives exactly that: in both exhibitions, participants whose app displayed VSCI rated the exhibition higher (4.03 versus 3.08, and 4.08 versus 3.28).",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but wrong measure: the parallel app rating",
+          "why_wrong": "These figures are accurate, but they concern satisfaction with the app, which is the effect the student says VSCI went beyond; they say nothing about the exhibitions themselves."
+        },
+        "B": {
+          "recipe": "accurate but wrong comparison: two measures within one condition",
+          "why_wrong": "These figures are accurate, but they compare two ratings given by the same participants who saw VSCI; with no comparison to participants whose app lacked VSCI, they cannot show that VSCI made anyone more pleased with an exhibition."
+        },
+        "C": {
+          "recipe": "partial: one exhibition only",
+          "why_wrong": "This gives the right measure for the first exhibition alone, so it does not show that the pattern held for each exhibition, as the student claims."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.20",
+        "3.23"
+      ],
+      "sources": [
+        {
+          "what": "Yi, Lee, Yum, Lee 2022, PLoS ONE 17(5): e0266856, The influence of visitor-based social contextual information on visitors' museum experience (abstract and PMC full text): collaboration with the Lee-Ungno Art Museum, South Korea; exhibition The Art World of Lee Ung-no split into two exhibitions (E1, E2); mobile app prototype with or without VSCI (feedback, reactions and comments collected beforehand from other visitors), 2 x 2 design, 40 participants, each viewed both exhibitions, one with and one without VSCI, 20 cases per condition; satisfaction with the exhibition and with the app rated after each viewing (5-point Likert); Table: visiting time 38.92, 24.94, 37.54, 23.98 min; exhibition satisfaction 4.03, 3.08, 4.08, 3.28; app satisfaction 3.76, 2.80, 3.90, 2.86; VSCI positively impacts visitors' museum experiences",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9129054/"
+        }
+      ],
+      "notes": "",
+      "word_count": 118,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "hardened: the student's conclusion is reworded ('did more than make the app more enjoyable to use ... more pleased with the exhibition itself') so the key no longer echoes the claim's wording",
+          "option B (tour length, killed by one obvious fact) replaced with an accurate within-condition comparison of exhibition and app ratings for VSCI users (4.03 vs 3.76, 4.08 vs 3.90, from the source table), which looks like a test of 'more than the app' but has no control comparison"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "after the fix: 118 prose words; filter built in (exhibition rating, not app rating, and across conditions, not within one); all three distractors accurate for some cells (A wrong measure, B within-condition comparison that mirrors the claim's 'more than the app', C one exhibition only); key needs the row filter plus two cross-condition comparisons. Before the fix the claim named the row and the tour-length option was killed at a glance, reading band 6."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.hard.w12b3_09",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two comparisons at once (length and mass, bottom-fed vs surface-fed) in the named stream, combined with a starting difference stated in the text; wrong options use the other stream, another measure, or the wrong comparison axis",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Hatchery-raised fish released into rivers frequently survive poorly, partly because they have never learned to locate food in natural habitats. Tomasz Krepski and Robert Czerniawski reared juvenile sea trout in a hatchery in northwestern Poland, feeding one group at the bottom of their tanks and another at the water’s surface; when the four-week rearing period ended, the bottom-fed fish were slightly shorter and lighter than the surface-fed fish. Both groups were subsequently released into two streams, the shallower Chojnówka and the deeper Trawna, and recaptured approximately two months later. Bottom feeding clearly benefited the fish only in the shallower stream, where the bottom-fed fish ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "were longer and heavier, on average, than the surface-fed fish, measuring 86.97 millimeters and 6.94 grams compared with 77.71 millimeters and 5.47 grams.",
+        "were longer and heavier, on average, than the surface-fed fish, measuring 103.08 millimeters and 12.59 grams compared with 101.31 millimeters and 11.54 grams.",
+        "had a lower average condition factor, a measure of plumpness, than the surface-fed fish did, at 1.06 compared with 1.15.",
+        "were shorter and lighter, on average, than the bottom-fed fish released into the deeper stream, measuring 86.97 millimeters and 6.94 grams compared with 103.08 millimeters and 12.59 grams."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Average Size of Hatchery-Raised Sea Trout Recaptured in Two Streams",
+        "columns": [
+          "Stream",
+          "Feeding method in the hatchery",
+          "Fork length (millimeters)",
+          "Mass (grams)",
+          "Condition factor"
+        ],
+        "rows": [
+          [
+            "Chojnówka (shallower)",
+            "bottom",
+            "86.97",
+            "6.94",
+            "1.06"
+          ],
+          [
+            "Chojnówka (shallower)",
+            "surface",
+            "77.71",
+            "5.47",
+            "1.15"
+          ],
+          [
+            "Trawna (deeper)",
+            "bottom",
+            "103.08",
+            "12.59",
+            "1.09"
+          ],
+          [
+            "Trawna (deeper)",
+            "surface",
+            "101.31",
+            "11.54",
+            "1.11"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement concerns the shallower Chojnówka stream and must show the bottom-fed fish doing better than the surface-fed fish there, even though they started out slightly smaller. Choice A gives that comparison on both size measures: in the Chojnówka, the bottom-fed fish averaged 86.97 millimeters and 6.94 grams, against 77.71 millimeters and 5.47 grams for the surface-fed fish.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong group: the deeper stream's values",
+          "why_wrong": "These are the values for the deeper Trawna, not the shallower Chojnówka, which the statement is about; there the two groups ended up nearly the same size."
+        },
+        "C": {
+          "recipe": "accurate but wrong measure, pointing the other way",
+          "why_wrong": "This is accurate, but a lower condition factor does not show a benefit for the bottom-fed fish; the benefit appears in their greater length and mass."
+        },
+        "D": {
+          "recipe": "accurate but wrong comparison axis",
+          "why_wrong": "This compares bottom-fed fish in the two streams with each other, which says nothing about whether bottom feeding helped compared with surface feeding."
+        }
+      },
+      "models": [
+        "3.29",
+        "3.30",
+        "2.28"
+      ],
+      "sources": [
+        {
+          "what": "Krepski, Czerniawski 2019, PLoS ONE 14(9): e0222182, Can we teach a fish how to eat? The impact of bottom and surface feeding on survival and growth of hatchery-reared sea trout parr in the wild (abstract and PMC full text): hatchery Goleniow, Poland; bottom-fed group (BFG) and surface-fed group (SFG) reared four weeks; at the end of rearing BFG fork length 29.35 mm and mass 0.227 g vs SFG 31.80 mm and 0.293 g (Table 1); released into the Chojnowka and the Trawna, streams near Szczecin, NW Poland (depth 0.10 m vs 0.25 m on stocking day); recaptured after about two months; Table 2 Chojnowka BFG 86.97 mm, 6.94 g, condition 1.06; SFG 77.71 mm, 5.47 g, 1.15; Trawna BFG 103.08 mm, 12.59 g, 1.09; SFG 101.31 mm, 11.54 g, 1.11; bottom feeding has a positive impact only in shallow watercourses",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6730929/"
+        }
+      ],
+      "notes": "",
+      "word_count": 105,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "'appeared to benefit the fish only in the shallower stream' changed to 'clearly benefited the fish only in the shallower stream': in the Trawna the bottom-fed fish were also slightly larger (differences not significant, P > 0.05), so a bare 'only' read against the table"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 template (Q1_P3 has no band-7 official items); two comparisons at once plus a starting difference in the text and three accurate wrong options (other stream, other measure, wrong axis) make it a strong band 6"
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w12b3_10",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part claim (the sea called cruel, and a wish to see it again); half-matches cruelty only and watching only, an off-target line on loss",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "“Harbury” is a poem by Louise Driscoll that was collected in a 1919 anthology of American verse. It portrays a coastal fishing community whose men sail away and whose drowned sailors are mourned by the women who remain. In the poem, an elderly man who no longer goes to sea condemns the sea as cruel while acknowledging that he would gladly see it again: ______",
+      "stem": "Which quotation from “Harbury” most effectively illustrates the claim?",
+      "options": [
+        "“I think there would be many who would turn and look with me, / Hoping for another glimpse of the cruel sea!”",
+        "“The sea is always hungry and never full fed.”",
+        "“The sea had my father and took my son from me— / Sometimes I think I see them, walking on the sea!”",
+        "“I saw an old man who goes to sea no more, / Watch from morn till evening down on the shore.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: the old man calls the sea cruel, and he admits he would like to see it again. In choice A he names “the cruel sea” and says that he, like many others, would turn and look “hoping for another glimpse” of it, so the quotation shows both parts at once.",
+      "distractors": {
+        "B": {
+          "recipe": "half-match: the sea's cruelty only",
+          "why_wrong": "The sea is described as “always hungry,” but he says nothing here about wanting to see it again."
+        },
+        "C": {
+          "recipe": "off-target: loss of family",
+          "why_wrong": "This tells of the father and son the sea took and of seeing them in his imagination; it does not show him wishing to see the sea itself again."
+        },
+        "D": {
+          "recipe": "half-match: watching, in the narrator's words",
+          "why_wrong": "The narrator describes the old man watching the shore all day, but these lines neither call the sea cruel nor give the old man’s own admission."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.10",
+        "2.13"
+      ],
+      "sources": [
+        {
+          "what": "Louise Driscoll, Harbury, as printed in Jessie B. Rittenhouse, ed., The Second Book of Modern Verse (1919), Project Gutenberg eBook #1166; quotations copied from the text (the etext's double hyphen printed as an em dash; the old man's speech carries its own quotation marks, kept as single quotation marks inside option B); biographical note gives Driscoll (1875-1957)",
+          "url": "https://www.gutenberg.org/ebooks/1166"
+        }
+      ],
+      "notes": "",
+      "word_count": 65,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "'reprinted in a 1919 anthology' changed to 'collected in': the source shows only the anthology printing; all four quotations checked verbatim against Gutenberg #1166"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w12b3_11",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part claim (the speaker takes from the park daily, and the park is left undiminished); half-matches on taking only, an off-target closing question",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In “Ellis Park,” a poem by Helen Hoyt collected in 1919, the speaker addresses a small park that she passes through every morning on her way to work, suggesting that she takes something from the park each day and yet leaves it undiminished: ______",
+      "stem": "Which quotation from “Ellis Park” most effectively illustrates the claim?",
+      "options": [
+        "“Your fountains take and sweet bird calls / To sing me from my office walls.”",
+        "“But you never miss my theft, / So much treasure you have left.”",
+        "“Do you hear this praise of you, / Little park that I pass through?”",
+        "“Little park that I pass through, / I carry off a piece of you / Every morning hurrying down / To my work-day in the town;”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: the speaker takes something from the park each day, and the park is no poorer for it. In choice B she calls what she takes “my theft,” and she says the park “never miss[es]” it because it has “so much treasure” left, so both parts appear.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: taking only",
+          "why_wrong": "The speaker takes the park’s fountains and birdsong to her office, but nothing here suggests that the park loses nothing by it."
+        },
+        "C": {
+          "recipe": "off-target: addresses the park with praise",
+          "why_wrong": "The speaker asks whether the park hears her praise; she neither describes taking anything nor says that the park is left undiminished."
+        },
+        "D": {
+          "recipe": "half-match: taking only",
+          "why_wrong": "The speaker says that she carries off “a piece” of the park every morning, but these lines do not say that the park is no poorer afterward."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.10",
+        "2.17"
+      ],
+      "sources": [
+        {
+          "what": "Helen Hoyt, Ellis Park, as printed in Jessie B. Rittenhouse, ed., The Second Book of Modern Verse (1919), Project Gutenberg eBook #1166; quotations copied from the text; biographical note: born at Norwalk, Conn., associate editor of Poetry (Chicago)",
+          "url": "https://www.gutenberg.org/ebooks/1166"
+        }
+      ],
+      "notes": "",
+      "word_count": 44,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "'small urban park' changed to 'small park': the poem places the park on the way to 'the town', not plainly in it; quotations checked verbatim against Gutenberg #1166"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w12b3_12",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a two-part claim about an observed condition (observation changes one kind of choice but not another); OFF a private-setting pattern, OPP both choices change, OFF eye movements in another group",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Psychologists Blanca T. M. Spee, Helmut Leder, and colleagues presented 123 university students in Vienna, Austria, with sets of three similar artworks. Labels beneath the works ranked them in two opposite orders: by experts’ assessments of their artistic quality and by their monetary value. From each set, participants selected the work they preferred and the work they would most want to purchase, first in private and then while believing that experts were observing them. The researchers concluded that observation by experts in art pricing alters which works people say they would purchase but not which works they say they prefer.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "In private, participants chose works labeled high in artistic quality as the ones they liked more often than they chose works labeled high in monetary value.",
+        "Participants who believed that experts in pricing art were watching changed both the works they chose as the ones they liked most and the works they chose to pay for, compared with the choices they had made in private.",
+        "Participants who believed that experts in pricing art were watching chose works labeled high in monetary value to pay for more often than they had in private, but chose about the same works as liked in both settings.",
+        "Participants who believed that experts in making art were watching spent more time looking at the labels beneath the works, on average, than participants who believed that experts in pricing art were watching did."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The conclusion has two parts: being watched by experts in pricing art changes the works people would pay for, and it does not change the works people like. Choice C supports both parts: under observation, participants picked high-value works to pay for more often than in private, while their choices of liked works stayed about the same.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: a pattern within the private setting",
+          "why_wrong": "This describes choices made in private only, so it says nothing about how being watched changed either kind of choice."
+        },
+        "B": {
+          "recipe": "opposite: half the claim reversed",
+          "why_wrong": "If liked works also changed, being watched would affect liking as well as paying, which goes against the conclusion that liking stays the same."
+        },
+        "D": {
+          "recipe": "off-target: eye movements, compared between groups",
+          "why_wrong": "How long participants looked at the labels does not show whether their choices of liked works or works to pay for changed when they were watched."
+        }
+      },
+      "models": [
+        "2.7",
+        "2.16",
+        "2.6"
+      ],
+      "sources": [
+        {
+          "what": "Spee, Pelowski, Arato, Mikuni, Tran, Eisenegger, Leder 2022, PLoS ONE 17(4): e0266020, Social reputation influences on liking and willingness-to-pay for artworks (abstract and PMC full text): 123 participants, all students at the University of Vienna; artwork triplets labeled with opposing artistic quality and monetary value (ascending artistry, descending monetary value); forced choice of the work liked most and the one most willing to pay for, in a private block and in a public block in which participants believed art-pricing or art-making experts were watching; willingness-to-pay significantly affected by presumed observation of art-pricing experts, liking selections did not differ between private and public contexts",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9020698/"
+        }
+      ],
+      "notes": "",
+      "word_count": 100,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "notes": "late-reworded passage rechecked against the fetched source (full text or Gutenberg): facts and logic hold"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w12b3_13",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two comparisons of the same pair of species on two measures (similar on one, different on the other); wrong options compare the wrong pair, reverse the values, or misattach a third species' value",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Four bumble bee species were imported into New Zealand in 1885 to improve the pollination of crops such as red clover. To determine which plants the bees visited decades afterward, Mary Knowles, Julia Kasper, and colleagues identified pollen still adhering to preserved museum specimens of three of those species, collected on the South Island between 1954 and 1972. Most of the pollen came from introduced plants such as heather and gorse, but every species also carried some pollen from native plants, though the species differed considerably in this respect. Compared with B. terrestris, for example, B. ruderatus carried almost as many plant species per pollen sample but ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "more native plant species per sample, on average, than B. hortorum did (0.44 compared with 0.38).",
+        "more native plant species per sample, on average (1.17 compared with 0.44).",
+        "fewer than half as many native plant species per sample, on average (0.44 compared with 1.17).",
+        "fewer plant species of all kinds per sample, on average (3.25 compared with 4.18)."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Pollen Carried by Three Bumble Bee Species in New Zealand, 1954–1972",
+        "columns": [
+          "Bumble bee species",
+          "Average number of plant species per pollen sample",
+          "Average number of native plant species per pollen sample"
+        ],
+        "rows": [
+          [
+            "Bombus terrestris",
+            "4.18",
+            "1.17"
+          ],
+          [
+            "Bombus ruderatus",
+            "4.08",
+            "0.44"
+          ],
+          [
+            "Bombus hortorum",
+            "3.25",
+            "0.38"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The sentence compares B. ruderatus with B. terrestris: the two carried almost as many kinds of plants per sample (4.08 and 4.18), so the contrast must come from the native plants. Choice C gives it: B. ruderatus averaged 0.44 native plant species per sample, fewer than half of B. terrestris’s 1.17.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong comparison: B. hortorum instead of B. terrestris",
+          "why_wrong": "This is accurate, but it compares B. ruderatus with B. hortorum, while the sentence compares B. ruderatus with B. terrestris."
+        },
+        "B": {
+          "recipe": "reversed: values swapped between the two species",
+          "why_wrong": "B. terrestris, not B. ruderatus, averaged 1.17 native plant species per sample; B. ruderatus averaged only 0.44."
+        },
+        "D": {
+          "recipe": "misattached value: a third species' figure",
+          "why_wrong": "B. ruderatus averaged 4.08 plant species per sample, not 3.25, which is the value for B. hortorum, and the sentence has already said that the totals were almost the same."
+        }
+      },
+      "models": [
+        "2.28",
+        "2.32",
+        "2.18"
+      ],
+      "sources": [
+        {
+          "what": "Knowles, Li, Lehnebach, Lester, Kasper 2022, PLoS ONE 17(12): e0278860, Pollen samples from a bumble bee collection show historic foraging on introduced and native plants in the South Island of New Zealand (abstract and PMC full text): four Bombus species introduced to New Zealand in 1885 to improve agricultural yields, the first deliberate insect introduction for a crop (red clover); pollen from museum specimens (Gurr Collection, Te Papa) of B. terrestris, B. ruderatus and B. hortorum collected 1954-1972 at 56 South Island locations; most common plants heather, gorse, broom, white clover; all three species also carried native plant pollen; Table 1: mean plant species per sample 4.18, 4.08, 3.25; mean native plant species per sample 1.17, 0.44, 0.38",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9803242/"
+        }
+      ],
+      "notes": "",
+      "word_count": 108,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "added 'though the species differed considerably in this respect' to the preceding sentence: after the late rewording, 'for example' had no claim to illustrate (the sentence before only said every species carried some native pollen)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.medium.w12b3_14",
+      "template": "Q1_P4_trend",
+      "subtype": "Data completion: change between two periods for a named row and size class; wrong options give the reversed direction or another region's size class and values",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "The size of the hailstones a storm produces is a common indicator of the storm’s intensity. Xiang Ni, Qinghong Zhang, and colleagues examined hail records maintained since 1980 at more than 2,000 staffed meteorological stations in China, where trained observers document the largest hailstone in each hailstorm. Classifying the stations by elevation into plains, foothills, and plateaus, the researchers compared the periods 1980–1997 and 1998–2015 and found that hail tended to be smaller in the later period in all three categories. In the plateaus, for example, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "the share of hail events with hailstones smaller than 10 millimeters rose from about 74% to about 81%.",
+        "the share of hail events with hailstones smaller than 5 millimeters dropped from about 64% to about 54%.",
+        "the share of hail events with hailstones of 5 to 10 millimeters rose from about 47% to about 51%.",
+        "the share of hail events with hailstones smaller than 5 millimeters rose from about 54% to about 64%."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Share of Hail Events with Small Hailstones in Three Regions of China",
+        "columns": [
+          "Region",
+          "Hailstone size",
+          "1980–1997 (%)",
+          "1998–2015 (%)"
+        ],
+        "rows": [
+          [
+            "Plains",
+            "smaller than 10 millimeters",
+            "73.91",
+            "80.50"
+          ],
+          [
+            "Foothills",
+            "5 to 10 millimeters",
+            "47.33",
+            "51.18"
+          ],
+          [
+            "Plateaus",
+            "smaller than 5 millimeters",
+            "54.16",
+            "63.78"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The example concerns the plateaus, where the table counts hailstones smaller than 5 millimeters. It shows that this share was 54.16% in 1980–1997 and 63.78% in 1998–2015, so it rose from about 54% to about 64%, which fits the finding that hail became smaller.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row (plains)",
+          "why_wrong": "The plains, not the plateaus, are the region whose share of hailstones smaller than 10 millimeters rose from about 74% to about 81%."
+        },
+        "B": {
+          "recipe": "reversed direction",
+          "why_wrong": "The plateaus’ share was about 54% in the earlier period and about 64% in the later one, so it rose; it did not fall."
+        },
+        "C": {
+          "recipe": "wrong row (foothills)",
+          "why_wrong": "The foothills, not the plateaus, are the region whose share of hailstones of 5 to 10 millimeters rose from about 47% to about 51%."
+        }
+      },
+      "models": [
+        "2.15",
+        "2.40",
+        "2.34"
+      ],
+      "sources": [
+        {
+          "what": "Ni, Zhang, Liu, Li, Zou, Lin, Kong, Ren 2017, Scientific Reports 7: 10913, Decreased hail size in China since 1980 (abstract and PMC full text): hail size as an indicator of hailstorm intensity; 2,254 manned stations, maximum hail size measured or estimated by trained spotters, routine since 1980; stations grouped as plateaus (above 2,000 m), foothills (500 to 2,000 m) and plains (below 500 m); compared with 1980-1997, hail size spectra from 1998 to 2015 shifted to smaller sizes in all three; plains share of hail smaller than 10 mm 73.91% to 80.50%; plateaus share smaller than 5 mm 54.16% to 63.78%; foothills share of 5 to 10 mm 47.33% to 51.18%",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5589923/"
+        }
+      ],
+      "notes": "",
+      "word_count": 87,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "notes": "late-reworded passage rechecked against the fetched source (full text or Gutenberg): facts and logic hold"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w12b3_15",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: treated value compared with both its starting value and a reference condition; wrong options describe the problem only, misstate the comparison, or cite an irrelevant pair",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Capybaras housed in Japanese zoos frequently develop rough, scaly skin during the cold, dry winters. Kengo Inaka and Tohru Kimura measured the skin of nine capybaras at Akiyoshidai Zoological Park Safari Land, first in summer and then in winter, using a probe that determines the moisture content of the skin’s surface. Later that winter, the same animals began bathing daily in water from an alkaline hot spring, and the researchers measured their skin repeatedly throughout the bathing period. Inaka and Kimura report that the bathing restored the animals’ skin to nearly its summer condition: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "in winter, before any bathing, the capybaras’ skin moisture was 7.85, roughly a quarter of its summer value of 30.55.",
+        "on the first day of bathing, the capybaras’ skin moisture was 8.49, slightly above the value of 7.85 recorded earlier that winter.",
+        "after 21 days of bathing, the capybaras’ skin moisture was 27.86, more than three times its value on the first day of bathing and close to its summer value of 30.55.",
+        "after 21 days of bathing, the capybaras’ skin moisture was 27.86, slightly higher than its summer value of 30.55 and more than twice its value on the first day of bathing."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Average Skin Moisture of Capybaras",
+        "columns": [
+          "Time of measurement",
+          "Skin moisture (probe reading)"
+        ],
+        "rows": [
+          [
+            "Summer",
+            "30.55"
+          ],
+          [
+            "Winter, before bathing",
+            "7.85"
+          ],
+          [
+            "Winter, day 1 of bathing",
+            "8.49"
+          ],
+          [
+            "Winter, day 21 of bathing",
+            "27.86"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "To show that bathing restored the skin to nearly its summer condition, the data must compare the skin after bathing with both its winter state and its summer state. Choice C does this: after 21 days of bathing the reading was 27.86, more than three times the day 1 reading of 8.49 and close to the summer reading of 30.55.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but irrelevant: describes the winter problem, not the treatment",
+          "why_wrong": "This accurately describes how dry the skin was in winter, but it says nothing about what happened after the capybaras bathed."
+        },
+        "B": {
+          "recipe": "accurate but irrelevant: compares two readings taken before bathing had any effect",
+          "why_wrong": "Both readings come before the bathing could have worked, so this comparison cannot show that bathing restored the skin."
+        },
+        "D": {
+          "recipe": "inaccurate: misstates both comparisons",
+          "why_wrong": "The day 21 reading of 27.86 is lower than the summer reading of 30.55, not higher, and it is more than three times the day 1 reading, not merely twice it."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.14",
+        "2.19"
+      ],
+      "sources": [
+        {
+          "what": "Inaka, Kimura 2021, Scientific Reports 11: 23634, Comfortable and dermatological effects of hot spring bathing provide demonstrative insight into improvement in the rough skin of Capybaras (abstract and PMC full text): nine capybaras (4 males, 5 females) at Akiyoshidai Zoological Park Safari Land; rough skin in the Japanese cold winter (low temperature and humidity); skin moisture by Corneometer; moisture winter 7.85 vs summer 30.55, nearly a quarter; daily bathing in an alkaline hot spring (pH 9.3); moisture day 1 8.49 vs day 21 27.86; skin properties returned to the normal summer conditions",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8654842/"
+        }
+      ],
+      "notes": "",
+      "word_count": 95,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass",
+        "notes": "late-reworded passage rechecked against the fetched source (full text or Gutenberg): facts and logic hold"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.medium.w12b3_16",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding supports one cause of habitat loss over unnamed others (the key ties the loss to the places that were built up); OPP loss on undeveloped coast too, TRAP restates the decline, OFF coral area",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Historical navigational charts can reveal how coastlines appeared long before scientists began surveying them. Comparing nautical charts of Suva, the capital of Fiji, produced between 1840 and 2019, Katherine N. Lawson, Haleigh Letendre, and Joshua A. Drew found that mangrove forests lined 79% of the city’s shoreline in 1898 but only 35% by 2019, while the urbanized proportion of the shoreline increased from 9% to 58%. Mangroves can disappear for numerous reasons, but the researchers attribute Suva’s losses primarily to urban development, with seawalls constructed where mangroves once stood.",
+      "stem": "Which finding, if true, would most directly support the researchers’ explanation?",
+      "options": [
+        "Mangroves disappeared just as quickly along stretches of coast near Suva that remained undeveloped as along stretches that were built up.",
+        "The stretches of Suva’s coast where mangroves disappeared were mostly the same stretches that later charts show lined by seawalls and other urban shoreline.",
+        "The charts show that the area of coral reef off Suva changed little between the 1870s and 2019.",
+        "The share of Suva’s shoreline covered by mangroves was smaller on a chart from 1945 than on the chart from 1898."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers argue that Suva lost its mangroves mainly because the city grew, with seawalls built where mangroves once stood. If the mangroves disappeared mostly from the same stretches of coast that later became seawalls and other urban shoreline, as choice B states, the loss is tied directly to the city’s growth, which supports their explanation.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: loss unrelated to building",
+          "why_wrong": "If mangroves vanished just as fast where nothing was built, something other than the city’s growth must have been removing them, which weakens the explanation."
+        },
+        "C": {
+          "recipe": "off-target: a different habitat",
+          "why_wrong": "The stability of the coral reefs says nothing about why the mangroves along the shore were lost."
+        },
+        "D": {
+          "recipe": "TRAP: restates the decline, fits any cause",
+          "why_wrong": "This shows only that mangroves were declining by 1945, which would be true whatever caused the loss, so it does not point to the city’s growth."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.30",
+        "1.25"
+      ],
+      "sources": [
+        {
+          "what": "Lawson, Letendre, Drew 2021, Ecology and Evolution 11: 15274-15287, Historical maps provide insight into a century and a half of habitat change in Fijian coasts (abstract and PMC full text): historical navigational charts of Suva (from 1840) and Savusavu (from 1876) compared by GIS; in Suva mangroves were 79% of the coastline in 1898 and 35% by 2019 while urbanized coastline grew from 9% to 58%, most of this growth in the city center where seawalls replaced mangroves; the growing capital directly replaced mangrove habitat on the shoreline; coral area in Suva did not significantly change (about +8% from 1875 to 2019); charts of 1945 among those analyzed",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601896/"
+        }
+      ],
+      "notes": "",
+      "word_count": 89,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "notes": "late-reworded passage rechecked against the fetched source (full text or Gutenberg): facts and logic hold"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w12b3_17",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: lookup of one cell (value-only options); wrong options give the same row's other column, another row's value, or the arrivals count",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Nineteenth-century whalers distinguished sperm oil, taken from sperm whales, from what they called whale oil, which came mainly from right whales. To learn which whales different fleets were hunting near New Zealand, Emma L. Carroll and colleagues examined port records of whaling ships arriving at the Bay of Islands before 1841. French ships, they found, were mostly after right whales: of the French ships that declared what oil they carried, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "6% carried only whale oil.",
+        "71% carried only whale oil.",
+        "33% carried only whale oil.",
+        "71% carried only sperm oil."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Whaling Ships Arriving at the Bay of Islands before 1841",
+        "columns": [
+          "Country of origin",
+          "Arrivals",
+          "Declared cargoes of only sperm oil (%)",
+          "Declared cargoes of only whale oil (%)"
+        ],
+        "rows": [
+          [
+            "United States",
+            "289",
+            "25",
+            "18"
+          ],
+          [
+            "Britain",
+            "264",
+            "66",
+            "0"
+          ],
+          [
+            "Australia",
+            "175",
+            "62",
+            "8"
+          ],
+          [
+            "France",
+            "33",
+            "6",
+            "71"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement is about French ships and the share of their declared cargoes that were only whale oil. In the table’s row for France, the column for cargoes of only whale oil shows 71%, so choice B completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong column: the same row's sperm oil value",
+          "why_wrong": "For France, 6% is the share of declared cargoes that were only sperm oil, not only whale oil."
+        },
+        "C": {
+          "recipe": "wrong column: the number of arrivals",
+          "why_wrong": "The table lists 33 as the number of French arrivals, not a percentage of cargoes."
+        },
+        "D": {
+          "recipe": "wrong oil type",
+          "why_wrong": "French cargoes were 71% only whale oil; only 6% were only sperm oil."
+        }
+      },
+      "models": [
+        "1.37",
+        "1.30",
+        "1.44"
+      ],
+      "sources": [
+        {
+          "what": "Carroll, Jackson, Paton, Smith 2014, PLoS ONE 9(4): e93789, Two intense decades of 19th century whaling precipitated rapid decline of right whales around New Zealand and East Australia (abstract and PMC full text): sperm oil from sperm whales vs whale oil (black oil) from right whales; 755 arrivals of whaling ships in the Bay of Islands before 1840 from Richards and Chisholm; Table 5 arrivals before 1841 and proportions of declared cargoes: America 289 arrivals, 0.25 only sperm, 0.18 only whale oil; Britain 264, 0.66, 0; Australia 175, 0.62, 0.08; France 33, 0.06, 0.71; American and French vessels reported only sperm oil much less often",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972245/"
+        }
+      ],
+      "notes": "",
+      "word_count": 71,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w12b3_18",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a prediction (lizards least wary of an observer wearing their own signaling color); OPP no difference by color, OFF site comparison, OFF display behavior",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Male western fence lizards, which are common in Southern California, have bright blue patches on their throats and bellies that they show off to other lizards. Biologist Breanna J. Putman and colleagues walked toward fence lizards while wearing T-shirts of different colors and measured how close each lizard let them come before it fled. Because the lizards use blue as a signal, the researchers predicted that the lizards would be least fearful of a person dressed in blue.",
+      "stem": "Which finding, if true, would most directly support the researchers’ prediction?",
+      "options": [
+        "Lizards in a busy public park let the researchers come about as close as lizards in a reserve closed to the public did.",
+        "Lizards let the researchers come closer before fleeing when the researchers wore blue T-shirts than when they wore red or gray T-shirts.",
+        "Male lizards showed their blue patches to other males more often than they showed them to females.",
+        "Lizards fled at about the same distance whether the researchers wore blue, red, or gray T-shirts."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The prediction is that fence lizards will be least fearful of a person in blue. If the lizards let the researchers come closer when the researchers wore blue than when they wore red or gray, as choice B states, the lizards were less fearful of blue, which supports the prediction.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: compares sites, not colors",
+          "why_wrong": "This compares lizards in two places, not lizards facing different colors, so it says nothing about whether blue made them less fearful."
+        },
+        "C": {
+          "recipe": "off-target: display behavior",
+          "why_wrong": "This describes how males use their blue patches with other lizards, not how lizards react to a person’s clothing."
+        },
+        "D": {
+          "recipe": "opposite: no effect of color",
+          "why_wrong": "If shirt color made no difference, the lizards were not less fearful of blue, which goes against the prediction."
+        }
+      },
+      "models": [
+        "1.29",
+        "1.8",
+        "1.5"
+      ],
+      "sources": [
+        {
+          "what": "Putman, Drury, Blumstein, Pauly 2017, PLoS ONE 12(8): e0182146, Fear no colors? Observer clothing color influences lizard escape behavior (abstract and PMC full text): western fence lizards (Sceloporus occidentalis) in Southern California; males have sexually selected ventral blue patches on abdomen and throat used in communication; four T-shirt colors (light blue, dark blue, gray, red); flight initiation distance; prediction that lizards respond less fearfully to humans wearing their signaling color (blue); sites Griffith Park (heavily trafficked public park in Los Angeles) and Stunt Ranch (reserve not accessible to the public), no differences between sites; lizards tolerated the closest approaches with the T-shirt resembling their signaling color",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5549895/"
+        }
+      ],
+      "notes": "",
+      "word_count": 78,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w12b3_19",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a study participant illustrates a single-element claim (some traditional food knowledge was learned from outsiders); lures: knowledge from parents, loss of knowledge, outsiders who buy rather than teach",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In 2013 and 2014, ethnobotanists Yanfei Geng, Yuhua Wang, and colleagues interviewed residents of Baidi, a village of the Naxi people in the mountains of northwest Yunnan, China, about the wild plants they gather and eat. The researchers recorded 173 such species. They claim that the villagers’ knowledge of wild foods is not entirely handed down from earlier generations: some of it was learned from people outside the community.",
+      "stem": "Which quotation from a Baidi villager would best illustrate the researchers’ claim?",
+      "options": [
+        "“When food was scarce, my parents gathered the leaves of wild plants growing near the village, and our family cooked and ate them as vegetables.”",
+        "“Most young people in the village today cannot recognize the wild plants, let alone gather them or prepare them as food.”",
+        "“We sell some of the mushrooms we gather to traders, who take them to Lijiang and to cities in other provinces.”",
+        "“We did not eat the watercress that grows around here until tourists from Guangdong showed us that it makes a good vegetable.”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers claim that some of the villagers’ knowledge of wild foods “was learned from people outside the community.” Choice D illustrates this: the villagers began eating watercress only after tourists from Guangdong, who are outsiders, showed them that it could be eaten.",
+      "distractors": {
+        "A": {
+          "recipe": "opposite source: knowledge from earlier generations",
+          "why_wrong": "This describes knowledge passed down from the speaker’s parents, the traditional source the claim contrasts with outsiders."
+        },
+        "B": {
+          "recipe": "off-target: knowledge being lost",
+          "why_wrong": "This says young people are losing the knowledge, but it says nothing about where any of the knowledge came from."
+        },
+        "C": {
+          "recipe": "keyword lure: outsiders, but as buyers",
+          "why_wrong": "Outsiders appear here only as people who buy mushrooms; the villagers already know about the mushrooms, so nothing is learned from outside the community."
+        }
+      },
+      "models": [
+        "1.13",
+        "1.20"
+      ],
+      "sources": [
+        {
+          "what": "Geng, Zhang, Ranjitkar, Huai, Wang 2016, Journal of Ethnobiology and Ethnomedicine 12:10, Traditional knowledge and its transmission of wild edibles used by the Naxi in Baidi Village, northwest Yunnan province (abstract and PMC full text): fieldwork 2013 and 2014, 86 key informants; 173 wild edible plant species; Cardamine species eaten as wild vegetables during food shortages; younger people almost could not identify, gather and process these species; mushrooms sold to Lijiang city and other provinces such as Guangdong; local people learned the food use of Nasturtium officinale (watercress) from tourists from Guangdong province; Naxi may have learned some uses from Han Chinese and other groups; traditional food knowledge dynamic and affected by social factors",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4743116/"
+        }
+      ],
+      "notes": "Social science (ethnobotany). Replaces the earlier run's Montreal New Horizons Band subject, withdrawn because live command_of_evidence.T3_person_quote.easy.w8b3_22 already has a music group moving online in the pandemic. The quotations are invented and attributed to an unnamed villager, as in official 1.13; every fact in them is on the cited page (food-shortage wild vegetables, young people unable to identify or process the plants, mushrooms sold to Lijiang and other provinces, watercress learned from Guangdong tourists). Blind solve: D.",
+      "word_count": 69,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "notes": "the four invented villager quotations were phrase-searched (WebSearch, exact phrases: 'tourists from Guangdong showed us', 'cannot recognize the wild plants, let alone gather them', 'We sell some of the mushrooms we gather to traders', 'my parents gathered the leaves of wild plants growing near the village'): no published match; script check found no 6-word run shared with the source page; every fact in them is on the page (watercress learned from Guangdong tourists, mushrooms sold to Lijiang and other provinces, young people unable to identify the plants, wild vegetables in food shortages)"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w12b3_20",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: the maximum in two columns (the same row both months); wrong options name other rows or split the months",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Many starfish carry small animals, known as symbionts, that live on their bodies. In July and September 2020, marine biologists Li-Chun Tseng, Parinya Limviriyakul, and Jiang-Shiou Hwang dove on a small coral reef off Kueishan Island, a volcanic island near Taiwan, and checked more than 100 starfish of the species Echinaster luzonicus each month for symbionts. In both months, the symbiont found on the largest percentage of the starfish was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the text?",
+      "options": [
+        "the shrimp Zenopontonia soror.",
+        "the scaleworm Asterophilia carlae.",
+        "the snail Melanella martinii.",
+        "the shrimp Zenopontonia soror in July but the snail Melanella martinii in September."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Percentage of Echinaster luzonicus Starfish Carrying Each Symbiont off Kueishan Island",
+        "columns": [
+          "Symbiont",
+          "Type of animal",
+          "July 2020 (%)",
+          "September 2020 (%)"
+        ],
+        "rows": [
+          [
+            "Melanella martinii",
+            "snail",
+            "8.62",
+            "4.35"
+          ],
+          [
+            "Zenopontonia soror",
+            "shrimp",
+            "6.03",
+            "0"
+          ],
+          [
+            "Asterophilia carlae",
+            "scaleworm",
+            "0.86",
+            "0.72"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The text asks which symbiont was found on the largest percentage of starfish in both months. The snail Melanella martinii has the highest value in each column: 8.62% in July and 4.35% in September, so choice C completes the text.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row: the second-highest in July",
+          "why_wrong": "The shrimp was found on 6.03% of the starfish in July, less than the snail’s 8.62%, and on none of them in September."
+        },
+        "B": {
+          "recipe": "wrong row: the lowest",
+          "why_wrong": "The scaleworm had the lowest percentages of the three symbionts in both months, 0.86% and 0.72%."
+        },
+        "D": {
+          "recipe": "misread: splits the months",
+          "why_wrong": "The snail, not the shrimp, had the highest percentage in July (8.62% against 6.03%), so the same symbiont led in both months."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.23",
+        "1.21"
+      ],
+      "sources": [
+        {
+          "what": "Tseng, Limviriyakul, Hwang 2022, PLoS ONE 17(12): e0278288, Macrosymbionts of starfish Echinaster luzonicus (Gray, 1840) in the waters of a volcanic western Pacific island (abstract and PMC full text): Kueishan Island (also Gueishan or Turtle Island), a tiny active volcanic island off northeastern Taiwan; July and September 2020, 150-m coral reef zone, scuba; 116 and 138 starfish found in July and September; most common symbiont the ectoparasitic snail Melanella martinii, then the shrimp Zenopontonia soror and the scaleworm Asterophilia carlae; prevalence 8.62% and 4.35%, 6.03% and 0%, 0.86% and 0.72% in July and September",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9710757/"
+        }
+      ],
+      "notes": "",
+      "word_count": 71,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.easy.w12b3_21",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a single trait (the narrator admits he has never played the games he recommends); half-match recommending only, off-target opinion and cheer drill",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Fibble, D.D. is a 1916 collection of comic stories by Irvin S. Cobb. The narrator, the Reverend Roscoe Titmarsh Fibble, admits that he has never become skilled at the games he discusses with the boys of his parish: ______",
+      "stem": "Which quotation from Fibble, D.D. most effectively illustrates the claim?",
+      "options": [
+        "“It is true I had never found either opportunity or inclination for perfecting myself in one or both of these games...”",
+        "“I also urged on them the substitution of the fine old English game of cricket for baseball, to which I found them generally addicted.”",
+        "“To me, if I may venture to say so, baseball has ever seemed most untidy.”",
+        "“I succeeded in inducing my young friends to allow me to drill them in the choraled cheer.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Fibble admits he has never become skilled at the games he discusses with the boys. In choice A he says that he “had never found either opportunity or inclination for perfecting” himself in the games, which is that admission.",
+      "distractors": {
+        "B": {
+          "recipe": "half-match: recommends a sport, no admission",
+          "why_wrong": "Fibble describes urging cricket on the boys, but he says nothing here about his own lack of skill."
+        },
+        "C": {
+          "recipe": "off-target: an opinion of a sport",
+          "why_wrong": "Fibble gives his opinion that baseball is untidy, not an admission that he lacks skill at the games."
+        },
+        "D": {
+          "recipe": "off-target: another activity",
+          "why_wrong": "This describes Fibble teaching the boys a cheer, not his lack of skill at the games he recommends."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.42",
+        "1.16"
+      ],
+      "sources": [
+        {
+          "what": "Irvin S. Cobb, Fibble, D.D. (New York: George H. Doran Company, copyright 1916), Project Gutenberg eBook #27154, Part One, The Young Nuts of America, narrated by the Rev. Roscoe Titmarsh Fibble, D.D.; quotations copied from the text",
+          "url": "https://www.gutenberg.org/ebooks/27154"
+        }
+      ],
+      "notes": "",
+      "word_count": 39,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.easy.w12b3_22",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding supports one of two stated relationships (parasite rather than passenger) by showing harm to the host; distractors: the rival's prediction, an unrelated fact about the worm, a different organism that harms the host",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "The red palm weevil, a beetle originally from southern India, is a destructive pest of palm trees that has spread to Tunisia and other Mediterranean countries. The weevils often carry tiny worms called Teratorhabditis synpapillata nematodes, which have generally been considered phoretic: the worms were thought to use the weevils only for transportation. Studying weevils collected in Tunisia, Manel Ibrahim and colleagues claim that the nematodes are parasites that harm the weevils rather than mere passengers.",
+      "stem": "Which finding, if true, would most directly support the researchers’ claim?",
+      "options": [
+        "Teratorhabditis synpapillata nematodes have also been found living in manure-rich soils, where they feed on bacteria.",
+        "Most of the nematodes were found on the outside of adult weevils’ bodies, and those weevils lived about as long as weevils without nematodes.",
+        "In laboratory tests, weevil larvae that were exposed to the nematodes died sooner than weevil larvae that were not exposed to them.",
+        "Some of the weevils collected in Tunisia were infected with a fungus, and many of the infected weevils died."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers claim that the nematodes are “parasites that harm the weevils rather than mere passengers.” A passenger would not affect its carrier, but a parasite would. Choice C shows harm: larvae exposed to the nematodes died sooner than larvae that were not exposed to them.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: another fact about the nematodes",
+          "why_wrong": "Where else the nematodes live and what they eat there says nothing about whether they harm the weevils."
+        },
+        "B": {
+          "recipe": "opposite: fits the passenger view",
+          "why_wrong": "Weevils carrying nematodes on the outside of their bodies and living just as long as other weevils would suggest the nematodes are only passengers, which weakens the claim."
+        },
+        "D": {
+          "recipe": "wrong subject: a different organism harms the weevils",
+          "why_wrong": "This shows that a fungus harms the weevils, not that the nematodes do."
+        }
+      },
+      "models": [
+        "1.25"
+      ],
+      "sources": [
+        {
+          "what": "Ibrahim, Loulou, Brouk, Muller, Machado, Kallel 2021, Ecology and Evolution (doi 10.1002/ece3.8004), Parasites rather than phoronts: Teratorhabditis synpapillata nematodes reduce lifespan of their Rhynchophorus ferrugineus host in a life stage-dependent manner (abstract and PMC full text): red palm weevil one of the most voracious pests of palm trees, originally from southern India, has invaded Mediterranean countries including Tunisia; weevils collected in Tunisia; T. synpapillata considered phoretic, normally observed on the bodies of adults, dispersed by the weevils; also reported as a bacterial feeder from nutrient-rich soils such as manures; Beauveria bassiana fungus infected some larvae, nymphs and adults, which died; infested larvae died faster than controls, adults unaffected; evidence that the relationship is parasitic rather than phoretic",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462169/"
+        }
+      ],
+      "notes": "Life science (insect-parasite relationship), the gloss for 'phoretic' given in the passage as official items gloss terms. Option B is a hypothetical rival prediction (on adults the study in fact found no effect on lifespan, so it is consistent with the page); option A and D facts are on the page. Blind solve: C.",
+      "word_count": 76,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

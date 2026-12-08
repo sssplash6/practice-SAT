@@ -1,0 +1,1295 @@
+{
+  "skill": "Rhetorical Synthesis",
+  "slug": "rhetorical_synthesis",
+  "part": "w14b2",
+  "domain": "Expression of Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "EXPL",
+        "name": "Explain (cause, origin, advantage, mechanism, definition, significance)"
+      },
+      {
+        "code": "OVERVIEW",
+        "name": "Overview or summary"
+      },
+      {
+        "code": "GEN",
+        "name": "Generalization, with or without support"
+      },
+      {
+        "code": "SIM",
+        "name": "Similarity"
+      },
+      {
+        "code": "AUD_FAM",
+        "name": "Present or describe to an already familiar audience"
+      },
+      {
+        "code": "DIFF",
+        "name": "Difference"
+      },
+      {
+        "code": "AUD_NEW",
+        "name": "Introduce or describe to an unfamiliar or new audience"
+      },
+      {
+        "code": "EMPH",
+        "name": "Emphasize one attribute"
+      },
+      {
+        "code": "RANK",
+        "name": "Order or relative degree"
+      },
+      {
+        "code": "STUDY",
+        "name": "Research study (aim, method, results)"
+      },
+      {
+        "code": "SPEC",
+        "name": "Specify or identify a single fact"
+      },
+      {
+        "code": "QUOTE",
+        "name": "Quotation"
+      },
+      {
+        "code": "DESC",
+        "name": "Describe"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "rhetorical_synthesis.EXPL.hard.w14b2_01",
+      "template": "EXPL",
+      "subtype": "Explain why (cause of a physical change)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Katana makers in Japan insulate the blade’s spine with thick clay before quenching it (plunging it, red-hot, into water), leaving the cutting edge exposed.\n• During quenching, the exposed edge cools almost instantly, transforming into martensite, an exceptionally hard steel, while still thermally expanded.\n• The insulated spine cools gradually into softer steel and ultimately contracts considerably more than the edge.\n• Blades that are straight when heated emerge from quenching with a pronounced curvature.\n• This curvature improves the finished sword’s cutting performance.",
+      "stem": "The student wants to explain why a katana blade curves during quenching. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "The pronounced curvature that a katana acquires during quenching is beneficial, since it improves the finished sword’s cutting performance.",
+        "Because its exposed edge ultimately contracts considerably more than its insulated spine, a katana blade acquires a pronounced curvature during quenching.",
+        "A katana curves during quenching because its clay-insulated spine, cooling gradually, contracts more than its rapidly hardened edge.",
+        "By insulating a katana’s spine with clay while leaving the cutting edge exposed, swordsmiths make the edge considerably harder than the spine."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice C gives the cause of the curvature. According to the notes, the insulated spine “cools gradually into softer steel and ultimately contracts considerably more than the edge,” which hardens “almost instantly,” and blades that start straight “emerge from quenching with a pronounced curvature.” Choice C ties that uneven contraction to the curve.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (purpose of the curve, not its cause)",
+          "why_wrong": "It tells what the curvature is good for (better cutting), not what makes the blade bend while it is quenched."
+        },
+        "B": {
+          "recipe": "FALSE (goal-shaped: parts reversed)",
+          "why_wrong": "It offers a cause, but it swaps the two parts: in the notes the insulated spine, not the exposed edge, is what contracts more."
+        },
+        "D": {
+          "recipe": "OG (why the edge is harder, not why the blade curves)",
+          "why_wrong": "It correctly accounts for the difference in hardness between edge and spine, yet it leaves out contraction and never mentions the curvature."
+        }
+      },
+      "models": [
+        "3.2",
+        "2.31",
+        "ee51ad04"
+      ],
+      "word_count": 80,
+      "sources": [
+        {
+          "what": "differential hardening of the katana: clay insulation on the back (spine), edge left exposed; on quenching the edge turns to martensite in under a second while thermally expanded, the back cools slowly and contracts more, so a blade straight when heated curves; the curvature helps cutting",
+          "url": "https://en.wikipedia.org/wiki/Differential_heat_treatment"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Subject: technology (traditional metalworking). Band 6 by plan: a why-goal over a two-bullet link (the spine contracts more; a straight blade comes out curved), one goal-shaped FALSE (B reverses which part contracts), two OG options that each explain something real (the purpose of the curve; the hardness difference). Idea check (Python scan of satbank/rw, cb_api, all wave files incl. w4 and w15, claims, round1/round2: katana, quench, hamon, differential hardening, yaki-ire, tamahagane, sword): the live katana item is tachi vs katana (how each is worn) and the tamahagane item is smelting; no item on clay quenching or blade curvature.",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Planned band 6 (band_target 6). Why-goal over a two-bullet link with one goal-shaped reversal (B) and two accurate off-goal explanations; a solid band 6, not pushed further."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.OVERVIEW.hard.w14b2_02",
+      "template": "OVERVIEW",
+      "subtype": "Historical overview of a scientific question",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The kouprey, a wild bovine of Southeast Asia, has not been confirmed in the wild since 1969.\n• Achille Urbain formally described the species in 1937, using an animal captured in northern Cambodia.\n• In 2006, a mitochondrial DNA comparison suggested that the kouprey might be a hybrid of two related bovines, the zebu and the banteng.\n• The study’s authors subsequently retracted that conclusion.\n• In 2021, an analysis of nuclear genomes established that the kouprey constitutes a distinct species unrelated to the zebu.",
+      "stem": "The student wants to provide a historical overview of scientists’ views on whether the kouprey is a distinct species. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Formally described in 1937, the kouprey was proposed in 2006 to be a hybrid, a conclusion later retracted, and in 2021 was confirmed as a distinct species.",
+        "Scientists regarded the kouprey as a hybrid of the zebu and the banteng from its formal description in 1937 until a 2021 analysis of nuclear genomes demonstrated otherwise.",
+        "In 2021, an analysis of nuclear genomes established that the kouprey, a wild bovine of Southeast Asia, constitutes a distinct species.",
+        "Described as a species in 1937, the kouprey was judged a likely hybrid after a 2006 analysis of nuclear genomes, a view that a 2021 mitochondrial DNA comparison overturned."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice A traces the views in the order the notes give them: Urbain “formally described the species in 1937,” a 2006 comparison “suggested that the kouprey might be a hybrid,” its authors “subsequently retracted that conclusion,” and a 2021 analysis “established that the kouprey constitutes a distinct species.”",
+      "distractors": {
+        "B": {
+          "recipe": "FALSE (goal-shaped: wrong dates for the hybrid view)",
+          "why_wrong": "It covers 1937 to 2021, but it misdates the hybrid view: the kouprey was described as a species in 1937, and the hybrid suggestion appeared only in 2006."
+        },
+        "C": {
+          "recipe": "PART (only the final stage)",
+          "why_wrong": "Its 2021 result is accurate, but the 1937 description and the 2006 hybrid proposal are missing, so the earlier history is lost."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: full history with the two methods swapped)",
+          "why_wrong": "It traces the whole history, but it swaps the methods: the 2006 hybrid suggestion came from a mitochondrial DNA comparison, the 2021 result from nuclear genomes, and the 2006 conclusion was retracted by its own authors."
+        }
+      },
+      "models": [
+        "3.22",
+        "964c6055",
+        "3.8"
+      ],
+      "word_count": 81,
+      "sources": [
+        {
+          "what": "kouprey: possibly extinct wild bovine of Southeast Asia, last confirmed wild sighting 1969; described by Achille Urbain in 1937 from an individual caught in northern Cambodia; 2006 mtDNA comparison suggested a zebu-banteng hybrid, the authors rescinded the conclusion; 2021 established as a distinct species unrelated to zebu (nuclear genomes, Sinding et al. 2021)",
+          "url": "https://en.wikipedia.org/wiki/Kouprey"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Subject: natural science (history of a taxonomic question). Band 7 moves (spec/rw/band7/rhetorical_synthesis.md section 5, OVERVIEW): band-6 overview shape plus two goal-shaped FALSE options (B moves the hybrid view back to 1937; D attaches the 2021 result to the 2006 study) and one PART (C, the last stage only). The key adds the derived arc (proposed, retracted, confirmed) without the genetic detail. Idea check (kouprey, Bos sauveli, banteng, zebu, hybrid with mitochondrial, Urbain): no hits in any bank file, claims or round1/round2.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "hardened: D was killed by one fact (2006 study \"established\" a distinct species); now a goal-shaped full-history option that swaps the mitochondrial and nuclear methods and omits the retraction"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "After hardening: band-6 overview shape (964c6055) plus two goal-shaped FALSE options that span the history (B misdates the hybrid view, D swaps the mitochondrial and nuclear methods), and one PART; the student must check years, methods and the retraction bullet by bullet. The key paraphrases the arc (proposed, retracted, confirmed)."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.GEN.hard.w14b2_03",
+      "template": "GEN",
+      "subtype": "Make a generalization (one level up from the cases)",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Ralph Hotere (1931–2013), a Māori artist from New Zealand, is best known for his Black Paintings, a series he began in 1968.\n• When an aluminum smelter was proposed for Aramoana, a New Zealand wetland near his home, Hotere opposed the development in his Aramoana series.\n• His Black Union Jack series protested a controversial 1981 rugby tour connected with apartheid-era South Africa.\n• His Black Rainbow series responded to the 1985 sinking of the Greenpeace vessel Rainbow Warrior.\n• Subsequently, his reactions to Middle Eastern politics produced works such as Jerusalem, Jerusalem.",
+      "stem": "The student wants to make a generalization about what prompted several of Hotere’s works. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Hotere’s Black Rainbow series responded to the 1985 sinking of the Rainbow Warrior, a vessel belonging to Greenpeace.",
+        "Hotere’s protest works generally targeted environmental destruction, as both his Aramoana series and his Black Union Jack series clearly demonstrate.",
+        "Hotere’s works generally responded to international events rather than to developments in New Zealand, as Jerusalem, Jerusalem demonstrates.",
+        "Several of Hotere’s works were responses to political or environmental issues, whether those issues arose in New Zealand or abroad."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice D rises above the individual series to say what they share. The notes describe works prompted by a smelter planned for “a New Zealand wetland near his home,” a “controversial 1981 rugby tour connected with apartheid-era South Africa,” the sinking of a Greenpeace vessel, and “Middle Eastern politics”: political or environmental issues, both in New Zealand and abroad.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (one specific case, no generalization)",
+          "why_wrong": "True to the notes, but it concerns one series only, so it reports a case instead of generalizing about several works."
+        },
+        "B": {
+          "recipe": "FALSE (generalization with false support)",
+          "why_wrong": "Its generalization rests on a misreading: Black Union Jack protested a rugby tour connected with apartheid, a matter unrelated to environmental destruction."
+        },
+        "C": {
+          "recipe": "FALSE (goal-shaped: generalization the notes contradict)",
+          "why_wrong": "The notes contradict this generalization: the Aramoana series responded to a smelter proposed for “a New Zealand wetland near his home,” so Hotere did not favor international events over New Zealand ones."
+        }
+      },
+      "models": [
+        "3b02e88a",
+        "2c61e0b9",
+        "3.20"
+      ],
+      "word_count": 89,
+      "sources": [
+        {
+          "what": "Ralph Hotere (1931-2013), New Zealand artist of Maori descent; Black Paintings from 1968; Aramoana series opposing a smelter proposed for a wetland near his Port Chalmers home; series protesting a controversial 1981 rugby tour involving apartheid-era South Africa (Black Union Jack) and the 1985 sinking of the Rainbow Warrior (Black Rainbow); reactions to Middle East politics, Jerusalem, Jerusalem",
+          "url": "https://en.wikipedia.org/wiki/Ralph_Hotere"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). The page words the rugby tour loosely (“by New Zealand of apartheid-era South Africa”; the 1981 tour was played in New Zealand), so the notes say only “a controversial 1981 rugby tour connected with apartheid-era South Africa.” Subject: arts (a painter’s political work). Band 7 moves (GEN): the generalization climbs a level (from four named series to public controversies at home and abroad); two FALSE options do the goal’s job and misstate the notes (B false support, C a generalization the Aramoana bullet contradicts); one true specific option (A). Idea check (Hotere, Aramoana, Rainbow Warrior, Black Union Jack, Black Phoenix): no hits in any bank file, claims or round1/round2.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "notes now say Hotere is from New Zealand and Aramoana is a New Zealand wetland (the key and C’s rebuttal depended on it)",
+          "key reworded: \"public controversies ... as his political series show\" went beyond the notes (no note calls the sinking or Middle Eastern politics a controversy, none names a \"political series\"); now \"political or environmental issues, whether ... in New Zealand or abroad\""
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "The generalization climbs a level, from four named series to political or environmental issues at home and abroad, as in 3b02e88a and 2c61e0b9; two goal-shaped FALSE generalizations (B false support, C contradicted by the Aramoana bullet) and one true specific case. After the fix every word of the key follows from the notes."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.hard.w14b2_04",
+      "template": "SIM",
+      "subtype": "Significance of a similarity",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• World Athletics ratifies a marathon performance as a world record only on courses satisfying specific criteria.\n• The start and finish must be separated by no more than half the race distance, and the course’s overall descent may not exceed 1 meter per kilometer.\n• The Boston Marathon course, which runs point to point and descends overall, fails these criteria.\n• Before the 2011 Boston Marathon, the men’s world record was 2:03:59.\n• Kenyans Geoffrey Mutai and Moses Mosop finished that race in 2:03:02 and 2:03:06, respectively.",
+      "stem": "The student wants to emphasize the significance of a similarity between Mutai’s and Mosop’s performances. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Because Mutai’s and Mosop’s performances were both faster than 2:03:59, each was ratified as a world record in 2011.",
+        "Mutai and Mosop both finished faster than the 2:03:59 world record, but given the Boston course, neither performance could be ratified.",
+        "Mutai and Mosop, both Kenyan runners, finished the 2011 Boston Marathon only four seconds apart, with Mutai narrowly ahead.",
+        "Neither Mutai’s nor Mosop’s performance actually improved on the 2:03:59 world record, which explains why neither could become an official world record."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Mutai (2:03:02) and Mosop (2:03:06) both beat the 2:03:59 record. Yet World Athletics ratifies records “only on courses satisfying specific criteria,” and the Boston course “fails these criteria.” Choice B pairs the shared achievement with what it meant: neither performance could become an official record.",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (goal-shaped: wrong significance)",
+          "why_wrong": "The shared trait is right, but the consequence is wrong: since Boston fails the criteria, neither performance could have been ratified."
+        },
+        "C": {
+          "recipe": "PART (similarity without significance)",
+          "why_wrong": "Its similarities are accurate (both Kenyan, four seconds apart), but it offers no significance, saying nothing about the record."
+        },
+        "D": {
+          "recipe": "FALSE (goal-shaped: misstated similarity)",
+          "why_wrong": "It reaches the right outcome for a false reason: 2:03:02 and 2:03:06 are both faster than 2:03:59, and the obstacle was the course."
+        }
+      },
+      "models": [
+        "19b08ead",
+        "3.18",
+        "2.24"
+      ],
+      "word_count": 83,
+      "sources": [
+        {
+          "what": "World Athletics record criteria (start-finish separation no more than 50% of race distance; elevation decrease no more than 1 m per km on average); 2011 Boston: Mutai 2:03:02, Mosop 2:03:06, not ratified because the Boston course does not meet the criteria (IAAF: elevation drop and point-to-point course); record at the time Gebrselassie 2:03:59",
+          "url": "https://en.wikipedia.org/wiki/Marathon_world_record_progression"
+        },
+        {
+          "what": "Mutai 2:03:02 at Boston on 18 April 2011, 57 seconds faster than the 2:03:59 world record, point-to-point overall downhill course, countryman Moses Mosop four seconds behind",
+          "url": "https://en.wikipedia.org/wiki/Geoffrey_Mutai"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Subject: sport and its rules (social science and culture). Band 7 moves (SIM): the goal asks for the significance of a similarity, which the key derives from the criteria bullet plus the course bullet (neither performance could be ratified); two goal-shaped FALSE options (A wrong significance, D misstated similarity with the right outcome) and one PART (C, true similarities with no significance). The 19b08ead frame (three kits, one meeting both criteria) is not copied: here two cases share one trait and a rule gives its meaning. Idea check (Mutai, Mosop, Boston Marathon, Hopkinton, world record with marathon, ratif, point-to-point): the marathon hits are Switzer, Bikila, Loroupe, round-number finishing times, road closures and shoes; none on record eligibility.",
+      "band_target": 7,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Same construction as band-7 19b08ead: the significance of the similarity is derived from the rule bullet plus the course bullet; A does the goal’s job with the wrong consequence, D needs a number check (2:03:02 and 2:03:06 against 2:03:59), C gives true similarities without significance."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_FAM.hard.w14b2_05",
+      "template": "AUD_FAM",
+      "subtype": "Present a later development to an audience already familiar with the concept",
+      "tier": "hard",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Beaufort scale assigns wind strength a number from 0 to 12 according to observed conditions.\n• Francis Beaufort, a British naval hydrographer, devised it in 1805.\n• Its original descriptions related each number to the wind’s effects on a frigate’s sails.\n• In 1916, as steam power displaced sail, the descriptions were revised to characterize the sea’s behavior rather than the sails’.\n• As part of that revision, George Simpson, director of Britain’s Meteorological Office, added descriptions of conditions on land.",
+      "stem": "The student wants to present the 1916 revision of the scale to an audience already familiar with the Beaufort scale. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In 1916, as steam displaced sail, the scale’s descriptions were revised to characterize the sea’s behavior instead of a frigate’s sails, and George Simpson contributed descriptions of conditions on land.",
+        "The Beaufort scale, which assigns wind strength a number from 0 to 12 according to observed conditions, was revised in 1916 to characterize the sea rather than sails.",
+        "Devised in 1805 by Francis Beaufort, the scale of wind strength from 0 to 12 originally related each number to the wind’s effects on a frigate’s sails.",
+        "George Simpson, director of Britain’s Meteorological Office, added descriptions of conditions on land to the Beaufort scale."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Readers who already know the Beaufort scale need only the new information. Choice A gives the 1916 change, descriptions revised “to characterize the sea’s behavior rather than the sails’,” and Simpson’s land descriptions, added “as part of that revision,” without explaining what the scale is.",
+      "distractors": {
+        "B": {
+          "recipe": "AUD (re-explains the known scale)",
+          "why_wrong": "It mentions the 1916 change but opens by defining the Beaufort scale, information these readers do not need."
+        },
+        "C": {
+          "recipe": "AUD / PART (re-explains the scale, no revision)",
+          "why_wrong": "It restates the scale’s 1805 origin and range for readers who know it, and it never reaches the 1916 revision."
+        },
+        "D": {
+          "recipe": "PART (one part of the revision)",
+          "why_wrong": "It gives only Simpson’s land descriptions; the central change, from sails to the sea’s behavior, and its date are missing."
+        }
+      },
+      "models": [
+        "3.16",
+        "3.7",
+        "2.1",
+        "39ccb463"
+      ],
+      "word_count": 78,
+      "sources": [
+        {
+          "what": "Beaufort scale: relates wind speed to observed conditions at sea or on land, 0 to 12; devised 1805 by Francis Beaufort, Royal Navy hydrographer; initial scale related conditions to effects on the sails of a frigate; in 1916, to accommodate the growth of steam power, descriptions changed to how the sea, not the sails, behaved, and extended to land observations; George Simpson, director of the UK Meteorological Office, responsible for this and for the land-based descriptors",
+          "url": "https://en.wikipedia.org/wiki/Beaufort_scale"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Subject: history of science (meteorology). AUD_FAM has no band-7 official item, so the hard cell is written as a strong band 6 (band_target 6), on the 39ccb463 shape: two AUD options that re-explain the known scale (B is otherwise complete, the 2.1 D test) and one PART. Idea check (Beaufort scale, Francis Beaufort, frigate sails, wind force scale, George Simpson, anemometer): the only Beaufort hits are the town of Beaufort, South Carolina; no wind-scale item.",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "last note now says Simpson’s land descriptions were part of the 1916 revision (key A put them in 1916; the note only said \"also\"); D reworded to match"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "AUD_FAM has no band-7 official item, so this is a strong band 6 on the 39ccb463 shape (two AUD options, B otherwise complete, plus one PART)."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w14b2_06",
+      "template": "DIFF",
+      "subtype": "Difference between two groups on one attribute",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Inhabiting New Guinea, neighboring islands, and Australia’s Cape York region, the common spotted cuscus is a marsupial.\n• Comparable in size to a domestic cat, it climbs using a prehensile tail.\n• Males are typically gray or brown with white, displaying irregular spots across their backs.\n• Females are usually white or gray and entirely unspotted.\n• Completely white individuals have been documented among both sexes.",
+      "stem": "The student wants to emphasize a difference between male and female common spotted cuscuses. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Completely white individuals have been documented among both male and female common spotted cuscuses.",
+        "Comparable in size to a domestic cat, the common spotted cuscus climbs with the help of its prehensile tail.",
+        "Whereas male common spotted cuscuses typically display irregular spots across their backs, females are usually unspotted.",
+        "Female common spotted cuscuses, marsupials inhabiting New Guinea and Australia, are usually white or gray."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice C contrasts the sexes on a single trait, using “Whereas”: males display “irregular spots across their backs,” while females are “entirely unspotted.”",
+      "distractors": {
+        "A": {
+          "recipe": "REL (a similarity instead of a difference)",
+          "why_wrong": "All-white animals occur in both sexes, so this option points to something males and females have in common."
+        },
+        "B": {
+          "recipe": "OG (general description of the species)",
+          "why_wrong": "Size and tail describe the species as a whole and do not separate males from females."
+        },
+        "D": {
+          "recipe": "PART (one side only)",
+          "why_wrong": "Only the females’ coloring is given; with males left out, no contrast is drawn."
+        }
+      },
+      "models": [
+        "1.13",
+        "2.10",
+        "2.11"
+      ],
+      "word_count": 62,
+      "sources": [
+        {
+          "what": "common spotted cuscus (Spilocuscus maculatus), marsupial of Cape York, New Guinea and nearby islands; about the size of a house cat; prehensile tail for climbing; males grey/white or brown/white with splotchy patterns; only males have spots, females usually white or grey and unspotted; completely white individuals known in both sexes",
+          "url": "https://en.wikipedia.org/wiki/Common_spotted_cuscus"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Subject: natural science (marsupial coloration). Parallel pair (males / females) with one shared trait for the REL option, as section 8.2 asks. Idea check (cuscus, Spilocuscus, phalanger, plus the sex-difference idea): no cuscus item anywhere in the bank, claims or round1/round2.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DIFF.medium.w14b2_07",
+      "template": "DIFF",
+      "subtype": "Difference between two approaches to painting",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Considered a founder of Indonesian modern art, S. Sudjojono (1913–1986) was an Indonesian painter.\n• In the late 1930s, the dominant style of painting in the Dutch East Indies was Mooi Indië (“Beautiful Indies”).\n• Sudjojono complained that the style centered on a “holy trinity” of mountains, coconut palms, and rice fields.\n• He urged painters to depict everyday reality instead, including “the sugar factories and the scrawny farmers.”\n• In 1938, he cofounded the Indonesian Painters Association (PERSAGI).",
+      "stem": "The student wants to emphasize a difference between Mooi Indië painting and the painting Sudjojono called for. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In 1938, Sudjojono, considered a founder of Indonesian modern art, cofounded the Indonesian Painters Association.",
+        "Whereas Mooi Indië painting, in Sudjojono’s view, centered on mountains, coconut palms, and rice fields, he urged painters to depict everyday realities such as sugar factories.",
+        "According to Sudjojono, the Mooi Indië style that dominated painting in the late 1930s centered on a “holy trinity” of mountains, coconut palms, and rice fields.",
+        "Sudjojono, a founder of Indonesian modern art, called for a kind of painting unlike the dominant Mooi Indië style."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "In choice B, the two approaches are set against each other on a single point, their subjects: Mooi Indië’s “holy trinity” of mountains, palms, and rice fields, as Sudjojono described it, against the everyday reality, such as “the sugar factories,” that he wanted painted.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (biographical background)",
+          "why_wrong": "It reports an organization Sudjojono founded, not how the two kinds of painting differ."
+        },
+        "C": {
+          "recipe": "PART (one side only)",
+          "why_wrong": "Only the Mooi Indië side appears; what Sudjojono wanted painted instead is missing."
+        },
+        "D": {
+          "recipe": "VAGUE (difference asserted, not shown)",
+          "why_wrong": "It says his painting was unlike Mooi Indië but never says how the two differed."
+        }
+      },
+      "models": [
+        "2.19",
+        "2.32",
+        "2.10"
+      ],
+      "word_count": 75,
+      "sources": [
+        {
+          "what": "S. Sudjojono (1913-1986), considered a founder of the Indonesian modern art movement; by the late 1930s critical of the dominant Beautiful Indies (Mooi Indie) style, which he described as based on a holy trinity of mountains, coconut palms and rice fields; 1939 article: artists should also draw the sugar factories and the scrawny farmers; with Agus Djaya established the Indonesian Painters Association (PERSAGI) on 23 October 1938",
+          "url": "https://en.wikipedia.org/wiki/Sudjojono"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). The two short quotations are Sudjojono’s own words as the page quotes them. Subject: arts (Indonesian painting). Idea check (Sudjojono, Mooi Indie, Beautiful Indies, PERSAGI, Agus Djaya): the one PERSAGI hit is a CID profile of Emiria Sunassa (a member), a different premise; no Sudjojono or Mooi Indie item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "key: \"in Sudjojono’s view\" added, since the notes give the holy-trinity description only as his complaint"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w14b2_08",
+      "template": "AUD_NEW",
+      "subtype": "Describe a work to an audience unfamiliar with the artist",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Lisa Reihana is a Māori artist from Auckland, New Zealand.\n• She represented New Zealand at the 2017 Venice Biennale.\n• Her video installation In Pursuit of Venus [infected] (2015) required six years to complete.\n• It draws on Les Sauvages de la Mer Pacifique, a nineteenth-century French wallpaper presenting a romanticized Pacific.\n• Against the wallpaper’s landscapes, performers stage encounters between Polynesians and Europeans.",
+      "stem": "The student wants to describe In Pursuit of Venus [infected] to an audience unfamiliar with Lisa Reihana. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Lisa Reihana, a Māori artist from Auckland, represented New Zealand at the 2017 Venice Biennale.",
+        "Reihana’s In Pursuit of Venus [infected] sets performed encounters between Polynesians and Europeans against landscapes borrowed from Les Sauvages de la Mer Pacifique, a nineteenth-century French wallpaper.",
+        "Reihana spent six years completing her video installation In Pursuit of Venus [infected], which dates from 2015.",
+        "Māori artist Lisa Reihana’s video installation In Pursuit of Venus [infected] stages encounters between Polynesians and Europeans against a French wallpaper’s landscapes."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice D identifies the artist for an audience new to her (“Māori artist Lisa Reihana”) and then describes the installation itself: performers “stage encounters between Polynesians and Europeans” against landscapes from a French wallpaper.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (introduces the artist, not the work)",
+          "why_wrong": "Reihana is identified, but the installation is never described."
+        },
+        "B": {
+          "recipe": "AUD (surname only, no introduction)",
+          "why_wrong": "The installation is described in detail, but its maker appears only as “Reihana,” with nothing to tell readers unfamiliar with her who she is."
+        },
+        "C": {
+          "recipe": "OG / AUD (production facts, artist not identified)",
+          "why_wrong": "It reports the work’s production time and completion date rather than what it shows, and it names Reihana with no word on who she is."
+        }
+      },
+      "models": [
+        "2.34",
+        "2.36",
+        "1.12"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Lisa Reihana (born 1964, Auckland), Maori descent; In Pursuit of Venus [Infected] (2015), six years in the making, based on the 19th-century scenic wallpaper Les Sauvages de la Mer Pacifique by Joseph Dufour et Cie, a romanticised view of the Pacific; live-action scenes of interactions between Europeans and Polynesians set against the wallpaper’s landscapes; represented New Zealand at the 2017 Venice Biennale",
+          "url": "https://en.wikipedia.org/wiki/Lisa_Reihana"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Subject: arts (a video installation). Idea check (Reihana, In Pursuit of Venus, Sauvages de la Mer, Dufour wallpaper, scenic wallpaper): no hits; the one Dufour hit is a bird-migration study.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "B named no artist at all, so it was arguably defensible (it describes the work and assumes nothing about Reihana); now \"Reihana’s ...\" with no introduction, the CB AUD recipe"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_NEW.medium.w14b2_09",
+      "template": "AUD_NEW",
+      "subtype": "Describe an event to an audience unfamiliar with the person",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Sofia Ionescu (1920–2008) was a Romanian neurosurgeon.\n• In 1943, she began an internship at Bucharest’s Hospital No. 9.\n• During the 1944 bombing of Bucharest, a shortage of medical personnel compelled her to operate urgently on the brain of a wounded boy.\n• She subsequently practiced neurosurgery at the hospital for 47 years.\n• Under Dumitru Bagdasar, she belonged to a team that helped develop neurosurgery in Romania.",
+      "stem": "The student wants to describe Ionescu’s 1944 operation to an audience unfamiliar with Sofia Ionescu. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In 1944, Romanian neurosurgeon Sofia Ionescu operated urgently on a wounded boy’s brain amid the bombing of Bucharest.",
+        "Because of a shortage of medical personnel during the 1944 bombing of Bucharest, Ionescu was compelled to operate urgently on the brain of a wounded boy.",
+        "Sofia Ionescu, a Romanian neurosurgeon, practiced at Bucharest’s Hospital No. 9 for 47 years.",
+        "Romanian neurosurgeon Sofia Ionescu belonged to a team, led by Dumitru Bagdasar, that helped develop neurosurgery in Romania."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice A tells an unfamiliar reader who Ionescu was (“Romanian neurosurgeon Sofia Ionescu”) and describes the 1944 event: she operated urgently on a wounded boy’s brain during the bombing of Bucharest.",
+      "distractors": {
+        "B": {
+          "recipe": "AUD (event described, person not identified)",
+          "why_wrong": "The operation is described, but she appears only as “Ionescu,” with nothing to tell a new audience who she was."
+        },
+        "C": {
+          "recipe": "OG (career length, not the operation)",
+          "why_wrong": "Ionescu is identified, but the sentence covers her long career rather than the 1944 operation."
+        },
+        "D": {
+          "recipe": "OG (her team, not the operation)",
+          "why_wrong": "Ionescu and her team are identified, but the 1944 operation is left out."
+        }
+      },
+      "models": [
+        "2.34",
+        "2.36",
+        "2.8"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Sofia Ionescu-Ogrezeanu (1920-2008), Romanian neurosurgeon; intern at Hospital Nr. 9, Bucharest, from October 1943; in 1944, during the bombing of Bucharest, forced by lack of medical staff to perform emergency brain surgery on an injured boy; neurosurgeon at Hospital Nr. 9 for 47 years; team with Ionel Ionescu and Constantin Arseni under Dumitru Bagdasar that helped develop neurosurgery in Romania",
+          "url": "https://en.wikipedia.org/wiki/Sofia_Ionescu"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). The page’s headline claim (possibly the world’s first female neurosurgeon) is disputed on the page itself (Diana Beck), so per the wave-10 lesson on “first” claims it is left out. Subject: history of medicine. Idea check (Ionescu, Ogrezeanu, Bagdasar, neurosurg, Bucharest bombing): the two neurosurgery hits are other people; no Ionescu item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [
+          "key: dropped \"then an intern\" (the notes say only that her internship began in 1943)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EXPL.medium.w14b2_10",
+      "template": "EXPL",
+      "subtype": "Explain the reason for an action",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Kangchenjunga, on the border between Nepal and the Indian state of Sikkim, is the world’s third-highest mountain.\n• Its name has been interpreted to mean “the five treasures of the high snow.”\n• On May 25, 1955, British climbers Joe Brown and George Band completed the first ascent.\n• Their expedition had promised Sikkim’s ruler, Tashi Namgyal, to leave the mountain’s highest point untouched.\n• Brown and Band stopped a short distance below the true summit.",
+      "stem": "The student wants to explain why Brown and Band stopped short of Kangchenjunga’s true summit. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Brown and Band, two British climbers, completed the first ascent of the world’s third-highest mountain, Kangchenjunga, in 1955.",
+        "Brown and Band stopped just below Kangchenjunga’s true summit to keep their expedition’s promise to Sikkim’s ruler to leave the highest point untouched.",
+        "Kangchenjunga, whose name has been interpreted to mean “the five treasures of the high snow,” lies on the border between Nepal and Sikkim.",
+        "During the first ascent of Kangchenjunga on May 25, 1955, British climbers Joe Brown and George Band stopped a short distance below the true summit."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice B connects the climbers’ action to its reason: their expedition had promised Sikkim’s ruler “to leave the mountain’s highest point untouched,” so Brown and Band stopped just below the true summit.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (the achievement, not the reason)",
+          "why_wrong": "It reports the first ascent, with no reason for the climbers’ halt below the summit."
+        },
+        "C": {
+          "recipe": "OG (the name and location)",
+          "why_wrong": "It explains the mountain’s name, not the climbers’ decision."
+        },
+        "D": {
+          "recipe": "PART (the action without its reason)",
+          "why_wrong": "It states that they stopped below the summit but leaves out the promise that explains it."
+        }
+      },
+      "models": [
+        "2.7",
+        "2.15",
+        "2.13"
+      ],
+      "word_count": 72,
+      "sources": [
+        {
+          "what": "Kangchenjunga: third-highest mountain in the world, on the border between Nepal (Koshi Province) and Sikkim, India; name explained by the Schlagintweit brothers as “the five treasures of the high snow”; first climbed on 25 May 1955 by Joe Brown and George Band of the 1955 British expedition, who stopped just short of the true summit, keeping a promise given to Tashi Namgyal, the Chogyal of Sikkim, that the top would remain inviolate",
+          "url": "https://en.wikipedia.org/wiki/Kangchenjunga"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Subject: history and geography (mountaineering). The name gloss stays attributed and hedged as on the page (“has been interpreted to mean”). Idea check (Kangchenjunga under every spelling, Kanchenjunga, Khangchendzonga, Joe Brown, George Band, Chogyal, summit untouched or inviolate): the only Kangchenjunga claim is a withdrawn w6 RANK heights item; the Chogyal hit is a Tibetan monk in a script item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.medium.w14b2_11",
+      "template": "EMPH",
+      "subtype": "Emphasize one quality (difficulty of access)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Inaccessible Island, an extinct volcano in the South Atlantic Ocean, belongs to the Tristan da Cunha group.\n• Its highest point, Swale’s Fell, rises 581 meters above the sea.\n• The island’s harbor allows landings on only a few days of the year.\n• Even some expeditions that managed to land, including a scientific one in 1962, were unable to reach the island’s interior.\n• The island is home to the Inaccessible Island rail, the world’s smallest living flightless bird.",
+      "stem": "The student wants to emphasize the difficulty of exploring Inaccessible Island. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Inaccessible Island is an extinct volcano belonging to the Tristan da Cunha group in the South Atlantic Ocean.",
+        "The Inaccessible Island rail, the smallest living flightless bird, inhabits an extinct volcano in the South Atlantic Ocean.",
+        "Landings on Inaccessible Island are possible on only a few days of the year, and even some expeditions that landed could not reach its interior.",
+        "Swale’s Fell, the highest point on Inaccessible Island, rises 581 meters above the sea."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice C puts the two obstacles together: the harbor “allows landings on only a few days of the year,” and even some expeditions that landed “were unable to reach the island’s interior.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (what and where the island is)",
+          "why_wrong": "It identifies and locates the island without suggesting that exploring it is hard."
+        },
+        "B": {
+          "recipe": "OG (the island’s wildlife)",
+          "why_wrong": "The rare rail is a fact about the island’s wildlife, not about the difficulty of landing or reaching the interior."
+        },
+        "D": {
+          "recipe": "OG (a fact about elevation)",
+          "why_wrong": "It gives the height of the island’s highest point, but nothing in the notes ties that height to the difficulty of exploring the island."
+        }
+      },
+      "models": [
+        "1.15",
+        "2.40",
+        "2.20"
+      ],
+      "word_count": 76,
+      "sources": [
+        {
+          "what": "Inaccessible Island (fetched 2026-11-16): extinct volcanic island in the South Atlantic, part of the Tristan da Cunha archipelago; highest point Swale’s Fell 581 m; the harbour allows access for only a few days of the year; the 1962 Royal Society expedition scientists, like many explorers before them, were not able to reach the interior; endemic Inaccessible Island rail, world’s smallest extant flightless bird",
+          "url": "https://en.wikipedia.org/wiki/Inaccessible_Island"
+        }
+      ],
+      "notes": "Reviewer rebuild (w14b2 review): the draft’s key fact, Tristan da Cunha reachable only by a six-day voyage from Cape Town, repeats live transitions.E1_consequence.easy.w3b2_18, and pending w10b2_09 is an EMPH remoteness item on Bouvet Island near Tristan. The goal is now the difficulty of exploring the island (landing days, interior not reached), with no Tristan voyage. Every fact is from the fetched page, written in my own words. Subject: geography. Idea check (Inaccessible Island, Swale’s Fell, Stoltenhoff, Nachtglas, island interior not reached): no other item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "rebuilt on the same island: draft key repeated the Tristan six-day-voyage premise of live transitions w3b2_18 (and sat beside pending EMPH w10b2_09 on Bouvet remoteness); goal now the difficulty of exploring the island (few landing days, expeditions that could not reach the interior), all facts from the fetched page"
+        ],
+        "status": "fixed",
+        "blind_answer_note": "blind answer C was given on the draft; the rebuilt item re-solves as C"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.EMPH.medium.w14b2_12",
+      "template": "EMPH",
+      "subtype": "Emphasize one quality (output in a given period)",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• The Mir mine is a diamond mine in Yakutia, in eastern Russia.\n• In 1955, Soviet geologists discovered kimberlite, volcanic rock typically associated with diamonds, at the site.\n• During the 1960s, the mine produced 10,000,000 carats (2,000 kilograms) of diamonds annually.\n• Approximately 20% of those diamonds were of gem quality, a relatively high proportion.\n• Later, as the open pit deepened, annual production declined to roughly 2,000,000 carats.",
+      "stem": "The student wants to emphasize how productive the Mir mine was in the 1960s. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Soviet geologists discovered kimberlite, volcanic rock typically associated with diamonds, at the future site of the Mir mine in Yakutia in 1955.",
+        "As its open pit deepened, the Mir mine’s annual diamond production declined to roughly 2,000,000 carats.",
+        "The Mir mine in Yakutia, in eastern Russia, produced diamonds during the 1960s.",
+        "During the 1960s, the Mir mine produced a remarkable 10,000,000 carats of diamonds annually, approximately 20% of them of gem quality."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice D gives the 1960s figures, “10,000,000 carats” a year with “approximately 20%” of gem quality, and its word “remarkable” presents that output as impressive.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (discovery of the site)",
+          "why_wrong": "The 1955 discovery of kimberlite comes before any mining; it says nothing about 1960s output."
+        },
+        "B": {
+          "recipe": "OG (wrong period, lower output)",
+          "why_wrong": "This is the later, smaller figure from the deepened pit, not the mine’s 1960s production."
+        },
+        "C": {
+          "recipe": "VAGUE (production named, no amount)",
+          "why_wrong": "It says the mine produced diamonds in the 1960s but gives no amount, so nothing shows how productive it was."
+        }
+      },
+      "models": [
+        "2.14",
+        "2.40",
+        "1.16"
+      ],
+      "word_count": 66,
+      "sources": [
+        {
+          "what": "Mir mine, Yakut ASSR: kimberlite traces found by Soviet geologists 13 June 1955; in the 1960s 10,000,000 carats (2,000 kg) of diamond per year, a relatively high fraction (20%) of gem quality; production fell to 2,000,000 carats per year near the pit bottom",
+          "url": "https://en.wikipedia.org/wiki/Mir_mine"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Subject: industry and geology. EMPH with a time filter as in 2.14 (B gives the later figure). Idea check (Mir mine, Mirny, Yakutia, kimberlite, diamond mine, carats): kimberlite hits are eruption and volcano premises, the diamond-mine hit is a Canadian ice road; no Mir item.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.medium.w14b2_13",
+      "template": "SIM",
+      "subtype": "Similarity between two works",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A novelist, poet, and visual artist, John Pule was born in Niue in 1962 and relocated to New Zealand as a small child.\n• His debut novel, The Shark that Ate the Sun (1992), draws on his childhood and the immigrant experience.\n• It additionally bears the Niuean title Ko E Mago Ne Kai E La.\n• His second novel, Burn My Head in Heaven, was published in 2000.\n• It additionally bears the Niuean title Tugi e ulu haaku he langi.",
+      "stem": "The student wants to emphasize a similarity between Pule’s first two novels. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Pule’s first two novels, The Shark that Ate the Sun and Burn My Head in Heaven, both carry Niuean titles.",
+        "Pule’s first novel was published in 1992, eight years before his second novel, Burn My Head in Heaven.",
+        "Pule’s debut novel, The Shark that Ate the Sun, draws on his childhood and the immigrant experience.",
+        "Pule, who was born in Niue in 1962 and relocated to New Zealand as a small child, published The Shark that Ate the Sun in 1992."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice A names the two novels and the feature the notes record for each of them: each “additionally bears” a Niuean title.",
+      "distractors": {
+        "B": {
+          "recipe": "REL (an order or difference, not a similarity)",
+          "why_wrong": "It points out that the novels appeared eight years apart, a difference in timing rather than something they share."
+        },
+        "C": {
+          "recipe": "PART (one novel only)",
+          "why_wrong": "It describes only the first novel, so nothing is shared between two works."
+        },
+        "D": {
+          "recipe": "OG (biography)",
+          "why_wrong": "It tells part of Pule’s life story and names only one novel."
+        }
+      },
+      "models": [
+        "2.24",
+        "2.46",
+        "1.11"
+      ],
+      "word_count": 78,
+      "sources": [
+        {
+          "what": "John Puhiatau Pule (born 1962, Liku, Niue), Niuean artist, novelist and poet, arrived in New Zealand in 1964; first novel The Shark that Ate the Sun (Ko E Mago Ne Kai E La), 1992, relates some of his early life experiences and the immigrant experience; Burn My Head in Heaven (Tugi e ulu haaku he langi) followed in 2000",
+          "url": "https://en.wikipedia.org/wiki/John_Pule"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). The page gives each novel’s second title in parentheses; they are Niuean, the language of the novelist’s birthplace. Subject: literature. Idea check (Pule, Niuean, Niue, the two titles): no Niue or Pule item; the “pule” string hits are inside other words.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.RANK.medium.w14b2_14",
+      "template": "RANK",
+      "subtype": "Relative size of two landforms",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Called Burringurrah by the local Wajarri people, Mount Augustus is an inselberg about 1,000 kilometers north of Perth, Australia.\n• It rises approximately 860 meters above the surrounding plain.\n• Tourist literature often calls it the “world’s largest monolith,” a claim that geologists do not support.\n• Geologically, it is an anticline, a formation of rock layers folded into an arch.\n• Mount Augustus is over two times as large as Uluru, a monolith that is largely bare of plants.",
+      "stem": "The student wants to emphasize the size of Mount Augustus relative to Uluru. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Like Uluru, Mount Augustus is a monolith, and tourist literature often describes it as the largest monolith anywhere in the world.",
+        "Mount Augustus rises approximately 860 meters above the surrounding plain about 1,000 kilometers north of Perth.",
+        "Mount Augustus, an inselberg in Western Australia, is over two times as large as Uluru, a monolith largely bare of plants.",
+        "Tourist literature often calls Mount Augustus the “world’s largest monolith,” a claim that geologists do not support."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice C compares the two landforms directly, stating that Mount Augustus is “over two times as large as Uluru.”",
+      "distractors": {
+        "A": {
+          "recipe": "FALSE (misstates the notes)",
+          "why_wrong": "It calls Mount Augustus a monolith, but the notes say it is an anticline and that geologists reject the “largest monolith” claim; it also gives no size comparison."
+        },
+        "B": {
+          "recipe": "PART / LIST (one landform’s measure)",
+          "why_wrong": "It gives Mount Augustus’s height but never compares it with Uluru."
+        },
+        "D": {
+          "recipe": "OG (a disputed label)",
+          "why_wrong": "It reports a tourist claim and its rejection, not how the two landforms compare in size."
+        }
+      },
+      "models": [
+        "2.37",
+        "2.44",
+        "1.17"
+      ],
+      "word_count": 76,
+      "sources": [
+        {
+          "what": "Mount Augustus (Western Australia): about 1,000 km north of Perth; the Wadjari (Wajarri) people call it Burringurrah; prominent inselberg about 860 m above the surrounding plain; promoted as the world’s largest monolith, a claim not substantiated by geological literature; more than twice the size of Uluru, which is a monolith generally devoid of plant growth; an asymmetrical anticline (rock layers folded into an arch-like structure)",
+          "url": "https://en.wikipedia.org/wiki/Mount_Augustus,_Western_Australia"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Subject: geography and geology. Idea check (Mount Augustus, Burringurrah, Wajarri, Uluru, anticline, largest monolith): the one Uluru hit names it as an example of an inselberg in a WiC item; no Mount Augustus item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.STUDY.medium.w14b2_15",
+      "template": "STUDY",
+      "subtype": "Present the study’s findings",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Misophonia is a condition in which certain everyday sounds are uniquely distressing to the listener.\n• In a 2022 study, listeners identified a variety of everyday sounds and rated how pleasant each one was.\n• The researchers paired sounds from different emotional categories that had similar causes, such as the same action or material.\n• To make misidentifications more likely, they degraded some of the sounds.\n• When listeners misheard a sound as belonging to a more pleasant category, they rated it as more pleasant, and the reverse also held.",
+      "stem": "The student wants to present the study’s findings. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "To make misidentifications more likely, the researchers degraded some of the everyday sounds they played for listeners.",
+        "The study found that listeners rated a sound as more pleasant if they misheard it as a more pleasant kind of sound, and less pleasant in the reverse case.",
+        "In the study, listeners identified a variety of everyday sounds and rated their pleasantness, including sounds that people with misophonia find uniquely distressing.",
+        "The researchers paired sounds from different emotional categories that had similar causes, such as the same action or material."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The findings are in the last note: a sound misheard as belonging to “a more pleasant category” was rated as more pleasant, “and the reverse also held.” Choice B reports both halves of that result.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (method)",
+          "why_wrong": "It describes a step in the study’s method, not what the study found."
+        },
+        "C": {
+          "recipe": "OG (method and background)",
+          "why_wrong": "It describes what listeners were asked to do, not the result."
+        },
+        "D": {
+          "recipe": "OG (method: how the sounds were paired)",
+          "why_wrong": "It explains how the sounds were matched for the experiment, not what listeners’ ratings showed."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.2",
+        "3.10"
+      ],
+      "word_count": 86,
+      "sources": [
+        {
+          "what": "Heller and Smith (2022), Frontiers in Psychology, ‘Identification of everyday sounds affects their pleasantness’ (abstract fetched from Europe PMC): listeners judged causal properties of sounds, identified them and rated their pleasantness; categories Neutral, Misophonic, Unpleasant, Pleasant; misophonic sounds uniquely distressing to listeners with misophonia; sounds from different categories paired by similar causal properties (actions, materials); spectral degradation (envelope vocoding) to induce misidentifications; pleasantness changed in the predicted direction when a sound was misheard as a more or less pleasant category",
+          "url": "https://doi.org/10.3389/fpsyg.2022.894034"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Named, real study: every study fact is from the fetched abstract; the study is left unnamed in the notes, as several official STUDY items do, and no figure is added. Subject: social science (psychology of hearing). Idea check (misophonia, misheard, pleasantness, Heller, everyday sounds): the mondegreen hit is a misheard lyric; the grima hit is a word for an unpleasant sensation; no item on this finding.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.AUD_FAM.medium.w14b2_16",
+      "template": "AUD_FAM",
+      "subtype": "Describe a person’s work to an audience already familiar with the person",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Ndidi Dike, born in London in 1960, is a Nigeria-based sculptor and mixed-media painter.\n• In 1984, she graduated in fine and applied arts, having studied at the University of Nigeria in Nsukka.\n• Her first solo exhibition, Mixed Media Expose, took place in 1986.\n• Her works address slavery, colonialism, and the lasting effects of the transatlantic slave trade.\n• The topic of each piece determines which objects she includes in it.",
+      "stem": "The student wants to describe the subject matter of Dike’s work to an audience already familiar with the artist. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Ndidi Dike, a Nigeria-based sculptor and mixed-media painter born in London in 1960, addresses slavery and colonialism in her work.",
+        "Dike’s first solo exhibition, Mixed Media Expose, took place in 1986, two years after she earned her degree.",
+        "A sculptor and mixed-media painter who trained at the University of Nigeria in Nsukka, Ndidi Dike held her first solo exhibition in 1986.",
+        "Dike’s works address slavery, colonialism, and the lasting effects of the transatlantic slave trade, topics that determine the objects she includes."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "An audience that already knows Dike needs no introduction to her. Choice D goes straight to the subject matter of her works, “slavery, colonialism, and the lasting effects of the transatlantic slave trade,” and how those topics shape each piece.",
+      "distractors": {
+        "A": {
+          "recipe": "AUD (re-introduces the known artist)",
+          "why_wrong": "It names her subjects, but most of its words reintroduce Dike as though readers had never heard of her."
+        },
+        "B": {
+          "recipe": "OG (early career)",
+          "why_wrong": "It gives the date of her first solo exhibition, not the subject matter of her work."
+        },
+        "C": {
+          "recipe": "AUD / OG (introduction and training)",
+          "why_wrong": "It reintroduces Dike and her training, which these readers know, and leaves out what her works address."
+        }
+      },
+      "models": [
+        "2.28",
+        "2.18",
+        "2.1"
+      ],
+      "word_count": 69,
+      "sources": [
+        {
+          "what": "Ndidi Dike: born 1960 in London, Nigeria-based visual artist in sculpture and mixed-media painting; B.A. in Fine and Applied Arts from the University of Nigeria, Nsukka, in 1984; first solo exhibition Mixed Media Expose, 1986; addresses slavery, colonialism and the historical and continued impact of the Trans-Atlantic slave trade; the topics of each piece inform the mixed-media objects she includes",
+          "url": "https://en.wikipedia.org/wiki/Ndidi_Dike"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Subject: arts (a Nigerian sculptor). Familiar-audience item on the 2.28 shape (audience knows the person). Idea check (Ndidi Dike, Nsukka with Dike, Mixed Media Expose): no hits; other Nsukka items concern other artists.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SPEC.medium.w14b2_17",
+      "template": "SPEC",
+      "subtype": "Specify a name used in one region",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A cattle grid is a depression in a roadway, covered by metal bars that livestock are reluctant to walk across.\n• Wheeled vehicles and pedestrians can cross the bars without difficulty.\n• In American English, a cattle grid is frequently called a cattle guard.\n• In the northwestern United States and in western Canada, it goes by the name Texas gate.\n• In New Zealand, it is called a cattle stop.",
+      "stem": "The student wants to specify what a cattle grid is called in western Canada. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "In western Canada, as in the northwestern United States, a cattle grid is known as a Texas gate.",
+        "In American English, a cattle grid is frequently called a cattle guard.",
+        "New Zealanders refer to a cattle grid as a cattle stop.",
+        "A cattle grid, a depression covered by metal bars, keeps livestock from crossing a roadway while letting wheeled vehicles and pedestrians pass."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The fourth note gives the western Canadian name: there a cattle grid “goes by the name Texas gate.” Choice A gives that name.",
+      "distractors": {
+        "B": {
+          "recipe": "OG (another region’s name)",
+          "why_wrong": "It gives the common American English name, not the one used in western Canada."
+        },
+        "C": {
+          "recipe": "OG (another region’s name)",
+          "why_wrong": "It gives the name used in New Zealand."
+        },
+        "D": {
+          "recipe": "OG (what the device is)",
+          "why_wrong": "It describes what a cattle grid is and does but gives no regional name."
+        }
+      },
+      "models": [
+        "2.45",
+        "2.39",
+        "1.3"
+      ],
+      "word_count": 67,
+      "sources": [
+        {
+          "what": "cattle grid: a depression in the road covered by a transverse grid of bars or tubes, gaps wide enough for an animal’s feet but not impeding wheeled vehicles or human feet, animals reluctant to walk on the grates; also stock grid in Australia, cattle guard or cattle grate in American English, Texas gate in western Canada and the northwestern United States, cattle stop in New Zealand English",
+          "url": "https://en.wikipedia.org/wiki/Cattle_grid"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Subject: technology and language (rural infrastructure and regional English). Idea check (cattle grid, cattle guard, Texas gate, cattle stop, stock grid): no hits.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.QUOTE.medium.w14b2_18",
+      "template": "QUOTE",
+      "subtype": "Use a quotation to emphasize a quality",
+      "tier": "medium",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Evelyn Cheesman (1881–1969), a British entomologist, undertook eight solo expeditions to the South Pacific between 1924 and 1952.\n• Islanders called her “the woman who walks” and “the lady of the mountains.”\n• In 1954, at seventy-three, she spent nine months collecting specimens on the island of Aneityum.\n• Interviewed after receiving a British honor in 1955, she reportedly said, “We drop down, or get run over, but we never retire.”\n• She continued working at London’s Natural History Museum until her death.",
+      "stem": "The student wants to use a quotation to emphasize Cheesman’s determination to keep working. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Cheesman continued working at London’s Natural History Museum until her death in 1969, fourteen years after receiving a British honor.",
+        "Islanders knew Cheesman, who undertook eight solo expeditions to the South Pacific, as “the woman who walks.”",
+        "Cheesman, who kept working at the museum until her death, reportedly said, “We drop down, or get run over, but we never retire.”",
+        "At seventy-three, Cheesman spent nine months collecting specimens on the island of Aneityum, evidence that she had no intention of retiring."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Only choice C quotes words that carry the goal: Cheesman reportedly said, “We drop down, or get run over, but we never retire,” and the sentence links them to her working at the museum until her death.",
+      "distractors": {
+        "A": {
+          "recipe": "NOQ (paraphrase, no quotation)",
+          "why_wrong": "Her persistence comes through, but the point is made without quoting anyone, while the goal requires quoted words."
+        },
+        "B": {
+          "recipe": "NOQ (quotation doing another job)",
+          "why_wrong": "The quoted nickname, “the woman who walks,” reflects how islanders saw her, not her resolve to keep working."
+        },
+        "D": {
+          "recipe": "NOQ (paraphrase, no quotation)",
+          "why_wrong": "It suggests she had no wish to retire, but it relies on a paraphrase rather than her own quoted words."
+        }
+      },
+      "models": [
+        "2.9",
+        "2.29",
+        "e8494245"
+      ],
+      "word_count": 79,
+      "sources": [
+        {
+          "what": "Evelyn Cheesman (1881-1969), British entomologist; eight solo South Pacific expeditions 1924-1952; known in the islands as ‘the woman who walks’; 1954 expedition to Aneityum at seventy-three, nine-month stay; OBE in the 1955 New Year Honours, interview at the time of the award: “We drop down, or get run over, but we never retire.”; worked at the museum until her death in 1969",
+          "url": "https://en.wikipedia.org/wiki/Evelyn_Cheesman"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). The quotation is real and attributed as the page attributes it (“is reported to have said”), so the notes and key keep “reportedly.” Subject: history of science. Idea check (Cheesman, Aneityum, woman who walks, never retire): no hits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SPEC.easy.w14b2_19",
+      "template": "SPEC",
+      "subtype": "Specify a name",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Balhae was an East Asian kingdom that existed from 698 to 926.\n• Its founder was Tae Choyŏng.\n• Until 713, the kingdom was called Jin.\n• At its greatest extent, it encompassed parts of present-day northeastern China, the northern Korean Peninsula, and the Russian Far East.\n• Balhae was ultimately conquered by the Liao dynasty in 926.",
+      "stem": "The student wants to specify what Balhae was originally called. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Founded by Tae Choyŏng, Balhae was an East Asian kingdom that existed from 698 to 926.",
+        "Balhae was originally known as Jin, a name the kingdom kept until 713.",
+        "At its greatest extent, Balhae encompassed parts of present-day northeastern China, the northern Korean Peninsula, and the Russian Far East.",
+        "In 926, more than two centuries after its founding, Balhae was conquered by the Liao dynasty."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The kingdom’s first name appears in the third note: “Until 713, the kingdom was called Jin.” Choice B gives that name.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (founder and dates)",
+          "why_wrong": "Founder and dates are given, but not the kingdom’s first name."
+        },
+        "C": {
+          "recipe": "OG (territory)",
+          "why_wrong": "This covers the kingdom’s territory, not its original name."
+        },
+        "D": {
+          "recipe": "OG (how it ended)",
+          "why_wrong": "This describes the kingdom’s conquest, not what it was first called."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.4",
+        "2.45"
+      ],
+      "word_count": 54,
+      "sources": [
+        {
+          "what": "Parhae (Balhae, Bohai), established 698 by Tae Choyong (Da Zuorong); known as the Kingdom of Jin until 713; at its greatest extent Northeast China, the northern half of the Korean Peninsula and the southeastern Russian Far East; conquered by the Liao dynasty in 926",
+          "url": "https://en.wikipedia.org/wiki/Balhae"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). The founder is given in the page’s McCune-Reischauer form; the kingdom uses the common romanization Balhae. Subject: history (East Asian kingdom). Idea check under every spelling (Balhae, Parhae, Bohai, Jin with 713, Tae Choyong, Da Zuorong): the one Bohai hit is the Bohai Sea in a CoE item; no item on the kingdom.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.SIM.easy.w14b2_20",
+      "template": "SIM",
+      "subtype": "Similarity between two places",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Kenroku-en, a garden in Kanazawa, Japan, was developed by the Maeda clan between the 1620s and the 1840s.\n• It is counted among Japan’s celebrated Three Great Gardens.\n• Kōraku-en, a garden in Okayama, Japan, was constructed between 1687 and 1700 for Ikeda Tsunamasa.\n• It is counted among Japan’s celebrated Three Great Gardens.\n• Kenroku-en began admitting the general public in 1871; Kōraku-en followed in 1884.",
+      "stem": "The student wants to emphasize a similarity between Kenroku-en and Kōraku-en. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Kenroku-en began admitting the general public in 1871, thirteen years before Kōraku-en did.",
+        "Developed by the Maeda clan, Kenroku-en is a garden in the Japanese city of Kanazawa.",
+        "Kōraku-en, a garden in Okayama, Japan, was constructed between 1687 and 1700 for Ikeda Tsunamasa.",
+        "Kenroku-en and Kōraku-en are both counted among Japan’s celebrated Three Great Gardens."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice D names both gardens and the trait the notes give for each: each “is counted among Japan’s celebrated Three Great Gardens.”",
+      "distractors": {
+        "A": {
+          "recipe": "REL (a difference in timing)",
+          "why_wrong": "It contrasts the years the gardens opened, which is a difference."
+        },
+        "B": {
+          "recipe": "PART (one garden only)",
+          "why_wrong": "It describes Kenroku-en alone."
+        },
+        "C": {
+          "recipe": "PART (one garden only)",
+          "why_wrong": "It describes Kōraku-en alone."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.22",
+        "2.46"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Kenroku-en, Kanazawa: strolling garden developed from the 1620s to the 1840s by the Maeda clan; one of the Three Great Gardens of Japan with Kairaku-en and Koraku-en; first opened to the public in 1871",
+          "url": "https://en.wikipedia.org/wiki/Kenroku-en"
+        },
+        {
+          "what": "Koraku-en, Okayama: one of the Three Great Gardens of Japan; construction ordered by Ikeda Tsunamasa in 1687, completed in 1700; opened to the public in 1884",
+          "url": "https://en.wikipedia.org/wiki/K%C5%8Draku-en"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). Easy SIM on the 1.11 shape (the shared trait stated once per entity). Subject: arts and landscape design. Idea check (Kenroku-en, Koraku-en, Kairaku-en, Three Great Gardens, Kanazawa, Okayama with garden): no hits.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.DESC.easy.w14b2_21",
+      "template": "DESC",
+      "subtype": "Describe a shape",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• A jige is a traditional Korean frame for carrying heavy loads.\n• Agricultural communities long used it to transport grain, firewood, and compost.\n• The wooden frame narrows at the top, and its overall shape resembles an uppercase letter A.\n• Wooden projections angle upward from its body to support the load.\n• It remained common in rural Korea during the Korean War (1950–1953).",
+      "stem": "The student wants to describe the jige’s shape. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Agricultural communities in Korea long used the jige to transport grain, firewood, and compost.",
+        "The jige is a traditional Korean frame that people have long used to carry heavy loads.",
+        "Resembling an uppercase letter A, the wooden jige has a narrow top and projections angled upward to support the load.",
+        "The jige remained common in rural Korea during the Korean War, a conflict that lasted from 1950 to 1953."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Choice C describes the frame’s form: it resembles “an uppercase letter A,” “narrows at the top,” and has projections that “angle upward.”",
+      "distractors": {
+        "A": {
+          "recipe": "OG (use)",
+          "why_wrong": "It lists what the jige carried, not how it looks."
+        },
+        "B": {
+          "recipe": "OG (definition)",
+          "why_wrong": "It defines the jige by its purpose and gives no detail of its form."
+        },
+        "D": {
+          "recipe": "OG (history)",
+          "why_wrong": "It places the jige in history, not in any shape."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.18",
+        "1.1"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "jige: traditional Korean pack frame for heavy loads, used in agricultural communities for compost, grain, wood and grass; general shape resembles the upper-case letter A (American soldiers’ name A-frame); narrow top (saegojari); gaji, a wooden protrusion angled upwards from the body, supports the load; still widely used in rural areas during the 1950-1953 Korean War",
+          "url": "https://en.wikipedia.org/wiki/Jige"
+        }
+      ],
+      "notes": "Rhetorical Synthesis is a no-fact-checking skill (WAVE.md), but every real-subject fact here was taken from the fetched page in sources and written in my own words (6-word-run check by script against the saved page text). The soldiers’ nickname “A-frame” is left out of the notes so that no wrong option names the shape by another route. Subject: material culture (Korea). Idea check (jige, A-frame, pack frame, chige): no hits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 0,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "rhetorical_synthesis.OVERVIEW.easy.w14b2_22",
+      "template": "OVERVIEW",
+      "subtype": "Overview of how a landform formed",
+      "tier": "easy",
+      "passage": "While researching a topic, a student has taken the following notes:\n• Lotus silk is a textile woven from delicate fibers extracted from the stems of lotus plants.\n• The craft originated in the early twentieth century at Inle Lake, in Myanmar’s Shan State.\n• The practice eventually disappeared but was subsequently revived at the lake.\n• Today it is also practiced in Cambodia, currently the principal center of production.\n• Weavers introduced it to Vietnam in 2017 and to India in 2019.",
+      "stem": "The student wants to provide an overview of the history of lotus silk weaving. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "options": [
+        "Lotus silk is a textile woven from delicate fibers that are extracted from the stems of lotus plants.",
+        "Lotus silk weaving originated at Myanmar’s Inle Lake in the early twentieth century, disappeared for a time and was revived, and is now practiced in Cambodia, Vietnam, and India as well.",
+        "Lotus silk weaving was introduced to Vietnam in 2017 and to India two years later.",
+        "Cambodia is currently the principal center of lotus silk production."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "An overview of the craft’s history should cover its whole course. Choice B does: the craft “originated in the early twentieth century at Inle Lake,” “eventually disappeared but was subsequently revived,” and is now practiced in Cambodia, Vietnam, and India too.",
+      "distractors": {
+        "A": {
+          "recipe": "OG (what the fabric is)",
+          "why_wrong": "It defines lotus silk but says nothing about the history of the craft."
+        },
+        "C": {
+          "recipe": "PART (latest stage only)",
+          "why_wrong": "It gives only the two most recent steps, leaving out where and when the craft began and how it disappeared and was revived."
+        },
+        "D": {
+          "recipe": "PART (present only)",
+          "why_wrong": "It states where most lotus silk is made today, not how the craft developed over time."
+        }
+      },
+      "models": [
+        "1.21"
+      ],
+      "word_count": 67,
+      "sources": [
+        {
+          "what": "Lotus silk (fetched 2026-11-16): textile made from lotus stem fibers; originated in Myanmar, now largely produced in Siem Reap, Cambodia; lotus silk weaving originated in Inle Lake, Shan State, in the early 1900s; the practice went extinct after the first weaver’s death and was revived by her relatives; 2017 introduced to Vietnam (weaver near Hanoi); 2019 begun in Manipur, India (Loktak Lake stems)",
+          "url": "https://en.wikipedia.org/wiki/Lotus_silk"
+        }
+      ],
+      "notes": "Reviewer replacement (w14b2 review): the Etosha Pan draft (a southern-African salt pan left when an ancient lake evaporated) repeated the premise of pending rhetorical_synthesis.EMPH.medium.w12b3_09 (Makgadikgadi, an ancient lake that evaporated leaving salt pans). Subject now material culture (a textile craft and its spread). The page credits the craft to one named woman; that priority claim is left out (wave-10 lesson on \"first\" claims). Every fact is from the fetched page, in my own words. Idea check (lotus silk, lotus fiber, lotus stem, Inle, Intha, Kyaingkhan, Tonle Sap, Loktak): no lotus-weaving item anywhere; the Inle hits are other premises or the word \"inlet\".",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "subject replaced (Etosha Pan repeated the evaporated-lake salt-pan premise of pending w12b3_09 Makgadikgadi) by the history of lotus silk weaving, facts from the fetched page; key moved A to B"
+        ],
+        "status": "fixed",
+        "blind_answer_note": "blind answer A was given on the replaced Etosha draft (agreed with its key A); the replacement was re-solved blind as B"
+      }
+    }
+  ],
+  "done": true
+}

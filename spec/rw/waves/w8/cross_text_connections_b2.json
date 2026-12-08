@@ -1,0 +1,1093 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w8b2",
+  "domain": "Craft and Structure",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S1_framework_critique",
+        "name": "Respond: critique of the target's framework or standard"
+      },
+      {
+        "code": "S1_alt_explanation",
+        "name": "Respond: the behavior might be explained without the target's interpretation"
+      },
+      {
+        "code": "S2_joint_inference",
+        "name": "Agree: joint inference from two compatible studies"
+      },
+      {
+        "code": "S4_relate",
+        "name": "Relationship: function of each text"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_rival_hypothesis",
+        "name": "Respond: rival hypothesis with evidence the target does not account for"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      },
+      {
+        "code": "S3_difference",
+        "name": "Difference: how the two authors view an object, compared on one axis"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w8b2_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nShark skin is covered with minute toothlike structures known as denticles, which scientists have long suspected of reducing drag, the resistance that water exerts on a moving body. Manufacturers have since marketed materials, including swimsuit fabrics, with surfaces engineered to imitate shark skin. <u>The reasoning behind such products seems straightforward: if denticles reduce drag for sharks, then a surface that reproduces their texture should do the same for a human swimmer.</u>\n\nText 2\n\nJohannes Oeffner and George Lauder used a robotic device to flap samples of various materials through water, measuring how fast each one propelled itself. Flexible pieces of shark skin swam about 12 percent faster than the same skin with its denticles removed, though rigid plates of shark skin showed no such improvement. A ridged silicone material increased speed by about 7 percent, but a swimsuit fabric marketed as resembling shark skin produced no consistent increase, whether rigid or flexible.",
+      "stem": "Based on the texts, how would Oeffner and Lauder (Text 2) most likely respond to the reasoning in the underlined portion of Text 1?",
+      "options": [
+        "By agreeing that copying the texture of shark skin can make a material move faster through water but arguing that the benefit depends on the material being held rigid",
+        "By conceding that denticles reduce drag on rigid shark skin but arguing that the bending of a swimmer’s body would cancel out that effect",
+        "By disputing that the denticles were responsible for the faster swimming of the shark skin and attributing that speed instead to the skin’s flexibility",
+        "By agreeing that the texture of real shark skin can improve swimming speed but cautioning that a material made to imitate it will not necessarily share that advantage"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reasons that “if denticles reduce drag for sharks, then a surface that reproduces their texture should do the same for a human swimmer.” Oeffner and Lauder grant the first part: “Flexible pieces of shark skin swam about 12 percent faster than the same skin with its denticles removed.” But they found that “a swimsuit fabric marketed as resembling shark skin produced no consistent increase, whether rigid or flexible.” So they would agree that real shark skin’s texture can help while cautioning that an imitation does not necessarily bring the same benefit.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (true concession, reversed condition)",
+          "why_wrong": "The ridged silicone material did gain about 7 percent, so the first half has some support, but Text 2 points the other way on rigidity: “rigid plates of shark skin showed no such improvement,” while flexible pieces swam faster."
+        },
+        "B": {
+          "recipe": "D2 wrong side (reverses the finding)",
+          "why_wrong": "Text 2 reports that rigid plates of shark skin “showed no such improvement”; the gain appeared only in the flexible pieces, so the concession in this choice reverses the result, and Text 2 says nothing about a swimmer’s body cancelling an effect."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Flexibility mattered, but the comparison in Text 2 was between “the same skin with its denticles removed” and the skin with them, so the denticles did make the difference; Text 2 gives no reason to dispute their role."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "word_count": 150,
+      "sources": [
+        {
+          "what": "Oeffner and Lauder 2012, Journal of Experimental Biology 215: 785-795, The hydrodynamic function of shark skin and two biomimetic applications (Europe PMC abstract): long suspected that shark skin denticles reduce drag; man-made materials purport to use shark-skin-like roughness to reduce drag during swimming; flapping foil robotic device measured self-propelled swimming speed; real shark skin, a silicone riblet material with evenly spaced ridges and a Speedo shark skin-like swimsuit fabric, on rigid flat plates and as flexible membrane-like foils; no consistent increase with the swimsuit fabric, 7.2% increase with riblet material, shark skin membranes (but not rigid shark skin plates) 12.3% faster than the same foils with denticles removed",
+          "url": "https://doi.org/10.1242/jeb.063040"
+        }
+      ],
+      "notes": "Area: natural science (biomechanics, biomimicry). Replaced in review: the LOHAFEX iron-fertilization draft repeated the premise of a live Rhetorical Synthesis item (John Martin's iron hypothesis, iron added to nutrient-rich waters triggers blooms that draw down carbon). Concede and rebut: Text 2 grants that real shark skin's denticles help (flexible skin faster than the same skin without denticles) but not that an imitation fabric does. Distractors: A half right with the rigidity condition reversed, B reversed concession, C twisted detail (flexibility mattered, but the with/without comparison isolates the denticles). Text 1 names no maker; Text 2 says “a swimsuit fabric marketed as resembling shark skin” (the abstract names the brand).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "blind_note": "draft item agreed with key on the blind solve; replaced afterwards for duplication, and the new item (written in review, so not blind) was checked for a second defensible option",
+        "facts_checked": 1,
+        "fixes": [
+          "subject replaced: the LOHAFEX iron-fertilization draft repeated the premise of live rhetorical_synthesis w2 (John Martin's iron hypothesis, adding iron to nutrient-rich waters triggers blooms that draw down carbon); new pair on shark skin and shark-skin-like swimsuit fabric (Oeffner and Lauder 2012, abstract fetched from Europe PMC), same template, key letter and models; claimed in claims.txt"
+        ],
+        "status": "fixed",
+        "note": "new item checked against the abstract clause by clause: 12.3% flexible skin vs same skin without denticles, rigid plates no gain, riblets 7.2%, Speedo fabric no consistent increase on rigid and flexible foils; brand left unnamed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "template has CTC hard cells planned at band 6; every wrong option starts true (riblets did gain, denticles do matter, flexibility does matter) and fails on one later link; key paraphrased away from the passage"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w8b2_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nJackson Pollock produced his most celebrated abstract paintings using the so-called dripping technique: laying a canvas flat, he poured liquid paint onto it from a stick or a can while moving rhythmically around it. The resulting intricate webs of lines cannot be fully understood without considering the physics of falling fluids. Physicist Andrzej Herczyński and colleagues, for instance, have argued that Pollock exploited coiling, an instability in which a thin stream of viscous fluid folds over itself.\n\nText 2\n\nAnalyzing historical film footage of Pollock at work, Bernardo Palacios and colleagues experimentally reproduced his painting process. They concluded that Pollock selected paints whose physical properties kept the falling filaments from breaking apart before they landed, and that he moved his hand fast enough, at suitable heights, to keep the filaments from coiling. The vast majority of his lines, the team determined, resulted from avoiding that instability rather than exploiting it.",
+      "stem": "Based on the texts, how would Palacios and colleagues (Text 2) most likely respond to the discussion in Text 1?",
+      "options": [
+        "By agreeing that the behavior of falling paint is essential to understanding Pollock’s lines but disputing that he relied on coiling to produce most of them",
+        "By agreeing that Pollock made use of coiling but adding that he could control the instability only by choosing paints that were unusually thick",
+        "By questioning whether the physics of fluids can explain Pollock’s lines, given that he moved around his canvases rhythmically rather than in fixed patterns",
+        "By arguing that Pollock’s paint usually broke into drops before reaching the canvas, which kept coiling from occurring in most of his poured works"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 makes two claims: Pollock’s lines “cannot be fully understood without considering the physics of falling fluids,” and Herczyński and colleagues argue that Pollock “exploited coiling.” Palacios and colleagues accept the first claim, since their own explanation rests on the paint’s “physical properties” and on how fast and how high Pollock moved his hand. But they reject the second: most of his lines “resulted from avoiding that instability rather than exploiting it.”",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (wrong concession)",
+          "why_wrong": "Text 2 does not agree that Pollock made use of coiling; it says he worked to keep the filaments “from coiling.” Text 2 also never says his paints were unusually thick."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Palacios and colleagues explain Pollock’s lines through the physics of falling fluids (paint properties, hand speed and height), so they would not question whether physics can explain them."
+        },
+        "D": {
+          "recipe": "D3 twisted detail (reversed)",
+          "why_wrong": "Text 2 says the opposite: Pollock chose paints that “kept the falling filaments from breaking apart before they landed.”"
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9",
+        "3.13"
+      ],
+      "word_count": 148,
+      "sources": [
+        {
+          "what": "Palacios, Rosario, Wilhelmus, Zetina, Zenit 2019, PLoS One 14(10): e0223706 (abstract and introduction): dripping technique, pouring from a stick or can, moving rhythmically around a horizontal canvas; image analysis of historical video recordings to reproduce the process; Pollock selected paint properties to prevent filament fragmentation and moved his hand fast enough and at certain heights to avoid coiling, contrary to previous studies; introduction: “In contrast to what Herczynski et al. argued … the vast majority of Pollock’s traces result from decidedly avoiding the occurrence of the coiling instability”; understanding of physical conditions important to art research",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0223706"
+        },
+        {
+          "what": "Herczyński, Cernuschi, Mahadevan 2011, Physics Today 64(6): 31-36, Painting with drops, jets, and sheets (author names via Crossref)",
+          "url": "https://doi.org/10.1063/1.3603916"
+        }
+      ],
+      "notes": "Area: arts (painting technique and fluid physics). Text 1 is the author’s claim (physics is needed) plus Herczyński’s team’s argument; Text 2 grants the first and rebuts the second. “The vast majority” keeps the source’s hedge. Herczyński’s co-authors were the art historian Claude Cernuschi and L. Mahadevan, so Text 1 says “Physicist Andrzej Herczyński and colleagues”.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "option C: dropped 'at all'; option D: 'made coiling impossible' to 'kept coiling from occurring' (wrong options no longer killable by an absolute word)"
+        ],
+        "status": "fixed",
+        "note": "Palacios et al. 2019 abstract and introduction fetched (PLOS XML): 'In contrast to what Herzcynski et al. argued ... the vast majority of Pollock's traces result from decidedly avoiding the occurrence of the coiling instability'; Herczynski, Cernuschi, Mahadevan 2011 (Harvard DASH copy) say Pollock 'purposefully varied the conditions in order to elicit coiling instability', so Text 1's 'exploited coiling' is fair",
+        "band7": {
+          "verdict": "band 6",
+          "why": "two-part options; each wrong option keeps one plausible half; key needs Text 1's physics premise plus Text 2's avoidance finding"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.hard.w8b2_03",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nAntarctic krill are central to Southern Ocean food webs and support an expanding commercial fishery. Unlike fishes and many invertebrates, which record their age in calcified structures such as otoliths and shells, krill retain no hard parts through molting, and length-based age estimates are inherently imprecise, partly because krill can shrink. <u>Consequently, despite more than 50 years of research, the age structure of krill populations has never been accurately assessed.</u>\n\nText 2\n\nRaouf Kilada and colleagues examined Antarctic krill raised from eggs at two laboratories, so each animal’s absolute age was known. In longitudinal sections of the krill’s eyestalks, the researchers counted bands; for individuals aged two to five years, band counts were identical to actual ages or differed by only a few months. Bands were also readable in archived specimens preserved in formalin, and the team proposes applying the method to wild samples.",
+      "stem": "Based on the texts, how would Kilada and colleagues (Text 2) most likely respond to the underlined portion of Text 1?",
+      "options": [
+        "They would argue that age estimates based on body length become accurate once they are corrected for the shrinking that krill undergo when they molt.",
+        "They would claim that krill, unlike the fishes and invertebrates mentioned in Text 1, record their age in tissues that are lost each time they molt.",
+        "They would suggest that counting bands in eyestalks could make it possible to determine the ages of the krill that make up wild populations.",
+        "They would contend that the problem has been overstated, since the krill raised in their laboratories lived no longer than about five years."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says the age structure of krill populations has not been assessed because krill keep no hard parts through molting and length-based estimates are imprecise. Kilada and colleagues found that band counts in eyestalks were “identical to actual ages or differed by only a few months” in laboratory-raised krill, and the team “proposes applying the method to wild samples.” They would therefore present eyestalk band counts as a way around the problem.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 does not correct length-based estimates; it offers a different method, counting eyestalk bands. Text 1 also gives molting and shrinking as separate problems."
+        },
+        "B": {
+          "recipe": "D3 twisted detail (contradicted)",
+          "why_wrong": "Text 2 shows that krill do keep a readable record, the bands in their eyestalks, which can be read even in preserved specimens, so it would not say their age is recorded in tissues that are lost at each molt."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 reports ages of two to five years for the krill it tested but draws no conclusion about how long krill live or whether the problem was overstated."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7",
+        "2.11"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "Kilada, Reiss, Kawaguchi, King, Matsuda, Ichii 2017, PLoS One 12(2): e0171773 (abstract and introduction): known-age krill grown from eggs at two laboratories; ages two through five validated; band counts identical to absolute ages or off by a few months; formalin-preserved archival samples readable; eyestalks can be used to age krill in wild samples; introduction: krill a key species and basis of a growing commercial fishery, length-based methods imprecise, krill can shrink, krill do not have hard parts preserved during ecdysis unlike fishes and invertebrates with otoliths, scales and shells, despite more than 50 years of research not possible to assess age structure",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0171773"
+        }
+      ],
+      "notes": "Area: natural science (marine biology). Problem and solution; both texts drawn from one paper (Text 1 from its introduction, Text 2 from its results). Key is the method mapped onto the problem; A and B recycle Text 1’s molting and shrinking details; D builds on the five-year figure.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "option B: dropped 'only' so it fails on the eyestalk record, not on an absolute word"
+        ],
+        "status": "fixed",
+        "note": "Kilada et al. 2017 abstract and introduction fetched: no hard parts kept through ecdysis unlike otoliths and shells, length methods imprecise and krill shrink, 'despite more than 50 years of research, it has not been possible to accurately assess the age structure', ages 2-5 validated, formalin archives readable, wild samples proposed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "solution template; A and B misuse Text 1's own details, D a plausible add-on; key needs the step from lab validation to wild populations"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w8b2_04",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nThroughout the 1990s and early 2000s, structurally intact tropical forests sequestered roughly half of the carbon absorbed by Earth’s terrestrial ecosystems, removing about 15 percent of the carbon dioxide emitted by human activity. <u>Climate-driven vegetation models typically predict that this tropical forest “carbon sink” will persist for decades,</u> continuing to offset a substantial share of human emissions.\n\nText 2\n\nWannes Hubau and colleagues assessed carbon dynamics in 244 intact forests across 11 African countries and compared them with 321 published Amazonian plots. Tree growth increased on both continents, but carbon losses from tree mortality have increased over the long term in Amazonia, where the sink has been declining. Africa’s sink remained stable for three decades to 2015, yet the most intensively monitored plots suggest rising losses after 2010. Overall, the researchers concluded, carbon uptake into intact tropical forests peaked in the 1990s.",
+      "stem": "Based on the texts, how would Hubau and colleagues (Text 2) most likely respond to the prediction in the underlined sentence in Text 1?",
+      "options": [
+        "By agreeing that the sink will continue for decades in Africa, where it has long been stable, but arguing that in Amazonia it has already disappeared",
+        "By arguing that the sink has probably already passed its peak, since growing losses from dying trees are offsetting the gains from faster tree growth",
+        "By suggesting that the prediction holds for Amazonian forests but not for African ones, where tree growth has been slowing down since about 2010",
+        "By claiming that the models underestimate the sink because they fail to account for how much faster tropical trees have been growing in recent years"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports the prediction that the tropical forest carbon sink “will continue for decades.” Hubau and colleagues found that although tree growth increased, losses from tree mortality have risen in Amazonia, and African plots show rising losses after 2010; they concluded that carbon uptake into these forests “peaked in the 1990s.” They would therefore say the sink is already past its peak rather than set to continue.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right, both halves overstated",
+          "why_wrong": "Text 2 does not agree that the African sink will last for decades (its monitored plots show rising losses after 2010), and it says the Amazonian sink is declining, not that it has disappeared."
+        },
+        "C": {
+          "recipe": "D2 wrong side plus twisted detail",
+          "why_wrong": "The Amazonian sink is the one Text 2 describes as declining, and tree growth increased on both continents; it was carbon losses, not growth, that changed in Africa after 2010."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Faster tree growth appears in Text 2, but as a gain outweighed by rising losses; Text 2 concludes the sink has peaked, so it would not say the models underestimate it."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 140,
+      "sources": [
+        {
+          "what": "Hubau et al. 2020, Nature 579: 80-87, Asynchronous carbon sink saturation in African and Amazonian tropical forests (Europe PMC abstract): intact tropical forests sequestered about half of global terrestrial carbon uptake over the 1990s and early 2000s, removing about 15% of anthropogenic CO2; models predict the sink will continue for decades; 244 African forests in 11 countries vs 321 Amazonian plots; African sink stable for three decades to 2015, long-term decline in Amazonia, driven by carbon losses from tree mortality (long-term increase in Amazonia); increasing tree growth on both continents; post-2010 increase in carbon losses in most intensively monitored African plots; uptake into intact tropical forests peaked in the 1990s",
+          "url": "https://doi.org/10.1038/s41586-020-2035-0"
+        }
+      ],
+      "notes": "Area: natural science (forest ecology, carbon cycle). Refuted by new data; the key paraphrases “peaked” and keeps the source’s “suggest” as “probably”. Text 1’s last sentence is the author’s own inference from the prediction.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Hubau et al. 2020 abstract fetched: half of terrestrial uptake and 15% of emissions, models predict decades, 244 African vs 321 Amazonian plots, mortality-driven decline in Amazonia, growth up on both continents, post-2010 African losses, peak in the 1990s; the African stability that weighs against the authors' overall view is reported",
+        "band7": {
+          "verdict": "band 6",
+          "why": "A and C split the two continents plausibly; D uses the true growth increase; key combines mortality and growth"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.hard.w8b2_05",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nBrazil’s Atlantic Forest has experienced intense transformation, yet annual mapping shows that its total native forest cover remained relatively stable between 1990 and 2017, at about 28 million hectares. <u>Judged by that figure, the Atlantic Forest would appear to have stopped losing native forest, an encouraging development for the many species and ecosystem services that depend on it.</u>\n\nText 2\n\nMarcos Rosa and colleagues mapped the region’s native forest year by year and tracked how individual patches changed. Older native forests, mostly on flatter terrain, continued to be cleared, but these losses were hidden by increasing gains of younger forest, mostly on land marginal for mechanized agriculture, while 27 percent of the younger forest was itself recut. The result has been a progressive rejuvenation of the forest, accompanied by increased forest isolation in 36.4 percent of the landscapes examined.",
+      "stem": "Based on the texts, how would Rosa and colleagues (Text 2) most likely respond to the conclusion presented in the underlined portion of Text 1?",
+      "options": [
+        "By arguing that it rests on a measure of total forest area that can conceal the ongoing clearing of older forests behind the growth of younger ones",
+        "By agreeing that native forest has stopped disappearing from flatter terrain but pointing out that clearing has moved onto land marginal for agriculture",
+        "By conceding that the region’s forest is no longer shrinking but cautioning that much of its younger forest is too isolated to count as native forest",
+        "By questioning the accuracy of the annual maps, which they suggest overstated how much native forest the Atlantic Forest held in 1990"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 infers from stable total cover that the Atlantic Forest “would appear to have stopped losing native forest.” Rosa and colleagues found that older native forests “continued to be cleared” and that “these losses were hidden by increasing gains of younger forest.” They would therefore fault the conclusion for relying on total area, a measure that can mask the replacement of older forest by younger forest.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 wrong side (locations reversed)",
+          "why_wrong": "In Text 2 the older forests being cleared are “mostly on flatter terrain,” and the marginal land is where younger forest is gaining, so clearing has not stopped on flat terrain or moved onto marginal land."
+        },
+        "C": {
+          "recipe": "D7 half right (wrong concession plus invented claim)",
+          "why_wrong": "Text 2 does not concede that the forest has stopped shrinking in any meaningful sense, and it reports increased isolation without saying that isolated young forest should not count as native."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 never questions the maps’ accuracy; its point is about what the stable total hides, not about how the 1990 total was measured."
+        }
+      },
+      "models": [
+        "3.14",
+        "1.7"
+      ],
+      "word_count": 137,
+      "sources": [
+        {
+          "what": "Rosa, Brancalion, Crouzeilles, Tambosi, Piffer, Lenti, Hirota, Santiami, Metzger 2021, Science Advances 7: eabc4547 (Europe PMC abstract): annual native forest cover dynamics 1990-2017 in Brazil’s Atlantic Forest, a region with intense forest transformations; relative stability of cover (~28 Mha); ongoing loss of older native forests, mostly on flatter terrains, hidden by increasing gain of younger forest, mostly on marginal lands for mechanized agriculture; forest isolation increased in 36.4% of landscapes; clearance of older forests with recut of 27% of younger forests resulted in progressive rejuvenation",
+          "url": "https://doi.org/10.1126/sciadv.abc4547"
+        }
+      ],
+      "notes": "Area: natural science and environment (land-cover change). Framework critique: the standard (total cover) hides turnover. Text 1’s conclusion is a hypothetical inference in the author’s voice, not attributed to anyone. Rosa’s full name from Crossref: Marcos R. Rosa.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Rosa et al. 2021 abstract fetched: ~28 Mha stable 1990-2017, older forest loss on flatter terrain hidden by younger forest on marginal land, 27% of younger forest recut, isolation up in 36.4% of landscapes",
+        "band7": {
+          "verdict": "band 6",
+          "why": "framework critique; B and C build on true details (flat terrain, isolation); D a plausible method complaint"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_alt_explanation.hard.w8b2_06",
+      "template": "S1_alt_explanation",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nResearchers asked participants to walk toward photographs of either urban or natural environments. When the images showed urban scenes, participants walked more slowly and took shorter steps than when the images showed nature, even though the two image sets had been carefully matched in configuration. The researchers interpreted this result as support for a widely accepted claim: <u>that interacting with urban environments demands more cognitive processing than interacting with nature does.</u>\n\nText 2\n\nIn a subsequent study, Daria Burtan, Jeremy Burn, and Ute Leonards used pairs of nature and urban images that an independent sample of 300 people had rated as equally likable. With liking matched, environment type no longer predicted participants’ walking speed; liking scores did, as did ratings of visual discomfort, with people walking faster toward images that were better liked. The benefits of nature described in earlier research, the team suggests, might be due at least in part to aesthetic preferences.",
+      "stem": "Based on the texts, how would Burtan, Burn, and Leonards (Text 2) most likely respond to the researchers’ interpretation in Text 1 of the participants’ slower walking?",
+      "options": [
+        "The slower walking might reflect the visual discomfort that the natural scenes caused rather than any difference in how much the participants liked the images.",
+        "The slower walking likely indicates that nature images are better liked than urban images because the mind can process them with less effort.",
+        "The interpretation holds for participants who were asked to memorize the images but not for participants who were asked to rate the images.",
+        "The slower walking may have arisen partly because the participants found the urban images less appealing, not because those images showed cities."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "In Text 1, slower walking toward urban images is taken to show “that interacting with urban environments demands more cognitive processing than interacting with nature does.” Text 2 found that once images were matched for liking, “environment type no longer predicted participants’ walking speed,” while liking scores did, and the team suggests that the benefits of nature “might be due at least in part to aesthetic preferences.” So the earlier slowing may reflect how much people liked the images rather than whether they showed cities.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Visual discomfort does appear in Text 2, but nothing says the natural scenes caused it, and Text 2 points to liking, not discomfort instead of liking, as the factor the earlier study missed."
+        },
+        "B": {
+          "recipe": "D6 right topic, wrong reasoning",
+          "why_wrong": "Text 2 does not argue that nature images are liked because they are easier to process; it suggests that liking, not ease of processing, may explain the difference in walking speed."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text compares memorizing with rating, and Text 2 gives no reason to think the interpretation holds for one task but not another."
+        }
+      },
+      "models": [
+        "3.12"
+      ],
+      "word_count": 152,
+      "sources": [
+        {
+          "what": "Burtan, Burn, Leonards 2021, PLoS One 16(8): e0256635 (abstract, introduction, results via Europe PMC full text): earlier study by the same group found exposure to urban scenes decreased gait speed and step length compared with nature scenes, images controlled for configuration but not for liking; widely held claim that urban environments require more cognitive processing; new images matched a priori for liking by an independent sample (n = 300); liking score but not environment type predicted gait velocity; people walked faster toward images with higher liking scores; subjective visual discomfort also predictive; positive impact of nature might, at least in part, be due to aesthetic preferences for nature images",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0256635"
+        }
+      ],
+      "notes": "Area: social science (environmental psychology). Alternative explanation: the slowing may be explained without the processing interpretation. The earlier study was the same group’s, so Text 1 leaves its researchers unnamed and Text 2 says “In a later study”. Key hedges as Text 2 does (“may”, “partly”).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Burtan, Burn, Leonards 2021 full text fetched: earlier study (same group, 'we found') urban scenes decreased gait speed and step length, images controlled for configuration not liking; n = 300 independent raters; liking not environment type predicted velocity, people walked faster towards better-liked images; visual discomfort also predictive; 'might, at least in part' kept as 'at least in part'",
+        "band7": {
+          "verdict": "band 6",
+          "why": "A uses the true discomfort finding in reverse, B echoes the processing claim, C invents a task split; key needs liking matched plus the faster-to-liked result"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_joint_inference.hard.w8b2_07",
+      "template": "S2_joint_inference",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nLike many insects inhabiting temperate regions, the flesh fly Sarcophaga similis responds to the short days, and correspondingly long nights, of autumn by entering diapause, a dormant developmental state in which it overwinters. In laboratory experiments, Shin Goto and Hideharu Numata maintained flies on a short-day light cycle but interrupted each long night with a pulse of light. These light pulses prevented the flies from entering diapause.\n\nText 2\n\nAyumu Mukai and colleagues placed cages of Sarcophaga similis on outdoor shelves in rural and urban areas to determine when the flies entered diapause in autumn. Compared with rural areas, urban areas are distinguished both by warmer temperatures and by artificial light at night. Diapause entry was delayed by approximately four weeks in urban areas relative to rural ones, and at a site facing an urban residential area, almost none of the flies entered diapause even by late autumn.",
+      "stem": "Based on the texts, if Goto and Numata (Text 1) and Mukai and colleagues (Text 2) were aware of the findings of both experiments, they would most likely agree with which statement?",
+      "options": [
+        "Flesh flies kept in urban areas eventually enter diapause once autumn temperatures become low enough, regardless of how much light reaches them at night.",
+        "Artificial light at night near the residential area may have kept the flies out of diapause in much the same way that the laboratory light pulses did.",
+        "Flesh flies in urban populations have evolved a weaker response to day length than flesh flies in rural populations have.",
+        "The warmer temperatures of urban areas, rather than their artificial light at night, best explain why urban flies entered diapause later than rural flies did."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 shows that in the laboratory, a pulse of light during each long night “prevented the flies from entering diapause.” Text 2 shows that urban areas are lit at night and that at the site facing a residential area “almost none of the flies entered diapause even by late autumn.” Taken together, the findings suggest that light at night near the houses may have blocked diapause much as the laboratory light pulses did.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (contradicted)",
+          "why_wrong": "Text 2 reports that at the site facing a residential area “almost none of the flies entered diapause even by late autumn,” so it gives no support to the idea that urban flies eventually enter diapause whatever the light."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text compares the inherited responses of urban and rural populations; Text 2 places caged flies in different settings and says nothing about evolution."
+        },
+        "D": {
+          "recipe": "D4 one text only, against the other",
+          "why_wrong": "Text 2 names both warmth and light as urban differences without ranking them, and Text 1 shows that light during the night by itself can prevent diapause, so the two teams would not single out warmth."
+        }
+      },
+      "models": [
+        "3.4"
+      ],
+      "word_count": 146,
+      "sources": [
+        {
+          "what": "Goto and Numata 2009, Journal of Insect Physiology 55: 401-407 (Europe PMC abstract): photoperiodic induction of diapause in Sarcophaga similis; a light pulse during early or late scotophase (night interruption) prevented diapause",
+          "url": "https://doi.org/10.1016/j.jinsphys.2008.11.008"
+        },
+        {
+          "what": "Mukai, Yamaguchi, Goto 2021, Royal Society Open Science 8: 210866 (Europe PMC abstract): seasonal temperature and day length differ between rural and urban areas because of urban warming and artificial light at night; fly cages on outdoor shelves in urban and rural areas; diapause entry retarded by approximately four weeks in urban areas; almost all flies at the site facing an urban residential area failed to enter diapause even by late autumn",
+          "url": "https://doi.org/10.1098/rsos.210866"
+        },
+        {
+          "what": "short days (long nights) induce diapause for overwintering in S. similis (Goto lab, Journal of Biological Rhythms 2019 abstract)",
+          "url": "https://doi.org/10.1177/0748730419841931"
+        }
+      ],
+      "notes": "Area: natural science (insect seasonality, light pollution). Joint inference on the 3.4 pattern: Text 1 gives the mechanism (light during the night blocks short-day diapause), Text 2 the field pattern; the key links them and neither text states it. Text 2 leaves out the 2021 paper’s own laboratory dim-light result so that the link must come from Text 1. Shin Goto is senior author of both papers; the stem names the first authors.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Goto and Numata 2009 abstract fetched (night-interruption light pulse prevented diapause); Mukai, Yamaguchi, Goto 2021 abstract fetched (urban warming and ALAN, outdoor cages, about four weeks' delay, almost all flies at the site facing a residential area failed to enter diapause even by late autumn); the paper's note that cool autumns mitigate ALAN does not weigh against B ('may have')",
+        "band7": {
+          "verdict": "band 6",
+          "why": "joint inference across two studies; D tempting because Text 2 names warmth; A contradicted only by the late-autumn result"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S4_relate.hard.w8b2_08",
+      "template": "S4_relate",
+      "subtype": "Relationship",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nIn 1665, Christiaan Huygens observed that two identical pendulum clocks, weakly coupled through a heavy beam, soon synchronized: they swung with the same period and amplitude, but with the pendulums moving in opposite directions, a behavior now called anti-phase synchronization. Researchers who have since constructed their own experimental systems, however, have sometimes observed in-phase motion, with the pendulums swinging in the same direction, or still more complicated motion.\n\nText 2\n\nAllan Willms, Petko Kitanov, and William Langford applied equivariant bifurcation theory to a large class of coupled identical oscillators that includes Huygens’s clocks. Using physical values appropriate to Huygens’s apparatus, they showed that his system could exhibit only anti-phase motion, which explains why he observed nothing else. They also identified the physical characteristics that permit other stable patterns of motion in the more recent experimental systems.",
+      "stem": "Which choice best describes how Text 1 and Text 2 relate to each other?",
+      "options": [
+        "Text 1 describes Huygens’s observation and later attempts to reproduce it, whereas Text 2 argues that the later results reveal an error in Huygens’s original account.",
+        "Text 1 presents two rival explanations of why coupled pendulum clocks synchronize, whereas Text 2 offers an analysis that favors one of those explanations over the other.",
+        "Text 1 presents observations of coupled pendulums that appear to be at odds, whereas Text 2 describes an analysis that accounts for both Huygens’s results and the later ones.",
+        "Text 1 explains why Huygens’s clocks synchronized in opposite directions, whereas Text 2 explains why the more recent experimental systems failed to synchronize."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 sets Huygens’s observation of anti-phase motion against later systems in which researchers “have sometimes observed in-phase motion … or still more complicated motion.” Text 2 describes an analysis showing that Huygens’s “system could exhibit only anti-phase motion” and identifying “the physical characteristics that permit other stable patterns of motion in the more recent experimental systems,” so it accounts for both sets of observations.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 confirms Huygens’s account rather than correcting it: his system “could exhibit only anti-phase motion, which explains why he observed nothing else.”"
+        },
+        "B": {
+          "recipe": "D3 function misassigned",
+          "why_wrong": "Text 1 reports observations, not explanations, and Text 2 does not choose between rival explanations; it shows that both kinds of observation follow from the systems’ physical characteristics."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 describes rather than explains Huygens’s result, and the more recent systems did synchronize, “in-phase” or in “more complicated” ways; Text 2 explains why they show “other stable patterns of motion,” not a failure to synchronize."
+        }
+      },
+      "models": [
+        "3.11"
+      ],
+      "word_count": 134,
+      "sources": [
+        {
+          "what": "Willms, Kitanov, Langford 2017, Royal Society Open Science 4: 170777, Huygens’ clocks revisited (Europe PMC abstract; author names via Crossref): 1665, two identical pendulum clocks weakly coupled through a heavy beam synchronized with same period and amplitude, pendula swinging in opposite directions (anti-phase synchronization); equivariant bifurcation theory applied to a large class of coupled identical oscillators; with physical values for Huygens’ clocks, his system could only exhibit anti-phase motion, explaining why he observed exclusively this; more recent researchers observed in-phase or more complicated motion in their own systems; the paper explains which physical characteristics allow these other stable solutions",
+          "url": "https://doi.org/10.1098/rsos.170777"
+        }
+      ],
+      "notes": "Area: physics and history of science. Relationship item on the 3.11 pattern but with a reconciling Text 2 (3.11’s distractor D was the reconcile reading; here it is the key, and the distractors are an error claim, a rival-explanations misreading and a twisted detail). Both texts are drawn from one paper.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "option D: 'why most other coupled oscillators fail to synchronize at all' to 'why the more recent experimental systems failed to synchronize' (no absolute-word giveaway; still contradicted by Text 1)"
+        ],
+        "status": "fixed",
+        "note": "Willms, Kitanov, Langford 2017 abstract fetched: 1665 anti-phase observation, equivariant bifurcation theory, Huygens's values allow only anti-phase, recent in-phase or complicated motion explained",
+        "band7": {
+          "verdict": "band 6",
+          "why": "relationship item; A and B describe plausible scholarly relations that the texts do not show; key needs Text 1's apparent conflict plus Text 2's unified account"
+        }
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w8b2_09",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nAs smartphones and social media have become part of daily life for young people, many observers have grown concerned about the consequences. Analyses of large surveys, which often find that teenagers who spend more time using digital technology report lower well-being, have fueled concern that such technology is seriously harming adolescents’ psychological health.\n\nText 2\n\nAmy Orben and Andrew Przybylski point out that large survey datasets contain so many variables that they can be analyzed in countless different ways, some of which make tiny effects appear statistically significant. Examining three datasets covering more than 355,000 adolescents, the pair systematically tested a wide range of reasonable analyses rather than only one. They did find a negative association between technology use and well-being, but technology use explained at most 0.4 percent of the variation in well-being, an effect the researchers judged too small to justify changes in policy.",
+      "stem": "Based on the texts, how would Orben and Przybylski (Text 2) most likely respond to the concern described in Text 1?",
+      "options": [
+        "By suggesting that although technology use is associated with lower well-being, the association is likely too weak to support the claim of serious harm",
+        "By arguing that adolescents who use digital technology more often tend to report higher well-being than those who use it less often",
+        "By claiming that the surveys behind the concern included too few adolescents to reveal how technology use affects well-being",
+        "By concluding that technology use explains most of the differences in adolescents’ well-being once the data are analyzed properly"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes “concern that such technology is seriously harming adolescents’ psychological health.” Orben and Przybylski “did find a negative association between technology use and well-being,” but it “explained at most 0.4 percent of the variation in well-being,” which they judged “too small to justify changes in policy.” They would therefore grant the link while suggesting that it is too weak to support the claim of serious harm.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 wrong side (reverses the finding)",
+          "why_wrong": "Text 2 reports “a negative association between technology use and well-being,” so heavier users did not report higher well-being."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Orben and Przybylski do criticize how the surveys are analyzed, but their point is that the data “can be analyzed in countless different ways,” not that the surveys are too small; their own three datasets covered “more than 355,000 adolescents.”"
+        },
+        "D": {
+          "recipe": "D5 overstatement, wrong direction",
+          "why_wrong": "Technology use “explained at most 0.4 percent of the variation in well-being,” a tiny share, not most of the differences."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.9",
+        "1.10"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Orben and Przybylski 2019, Nature Human Behaviour 3: 173-182, The association between adolescent well-being and digital technology use (Europe PMC abstract): widespread use of digital technologies by young people has spurred speculation that regular use negatively impacts psychological well-being; evidence largely from secondary analyses of large-scale social datasets whose many variables are explored with an analytical flexibility that marks small effects as significant; specification curve analysis across three large-scale datasets (total n = 355,358); association negative but small, explaining at most 0.4% of the variation in well-being; effects too small to warrant policy change",
+          "url": "https://doi.org/10.1038/s41562-018-0506-1"
+        }
+      ],
+      "notes": "Area: social science (psychology). Replaced in review: the lexical-imitation draft repeated the premise of a live Inferences item (van Baaren's mimicry study, people respond more warmly to someone who imitates them). Limit degree: Text 2 grants a negative association but limits its size. Distractors: B reversed direction, C twisted detail (the critique is analytic flexibility, not sample size), D overstatement. “Tested a wide range of reasonable analyses” glosses specification curve analysis.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "blind_note": "draft item agreed with key on the blind solve; replaced afterwards for duplication, and the new item (written in review, so not blind) was checked for a second defensible option",
+        "facts_checked": 1,
+        "fixes": [
+          "subject replaced: the lexical-imitation draft repeated the premise of live inferences w3 (van Baaren's waitress mimicry, imitation makes people respond more warmly); new pair on adolescent technology use and well-being (Orben and Przybylski 2019, abstract fetched), same template, key letter and models; claimed in claims.txt"
+        ],
+        "status": "fixed",
+        "note": "new item checked against the abstract: speculation about harm, evidence from secondary analyses of large datasets, analytical flexibility marks small effects significant, three datasets n = 355,358, negative but small association, at most 0.4% of variation, too small to warrant policy change"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w8b2_10",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nWhy do only a small proportion of naturalized plant species, those established outside their native ranges, become destructive invaders? The enemy release hypothesis offers one explanation: an invader’s impact results from reduced attack by natural enemies, such as the pathogens that infect it in its native range. Having escaped many of those enemies, an introduced plant may flourish, unchecked, in unfamiliar surroundings.\n\nText 2\n\nCharles Mitchell and Alison Power examined the rust, smut, and powdery mildew fungi and the viruses that infect 473 plant species native to Europe and naturalized in the United States. On average, each species was infected by 84 percent fewer fungal species and 24 percent fewer virus species in the United States than in Europe. Moreover, species more completely released from these pathogens were more widely reported as harmful invaders of agricultural and natural ecosystems.",
+      "stem": "Based on the texts, what would the author of Text 1 most likely say about the findings described in Text 2?",
+      "options": [
+        "They show that naturalized plants escape many of their native pathogens but suggest that this escape has little to do with which plants become harmful.",
+        "They support the hypothesis for fungi but cast doubt on it for viruses, since the reduction in the number of virus species was considerably smaller.",
+        "They are consistent with the hypothesis, since the plants that had left the most pathogens behind tended to be the ones most often reported as harmful.",
+        "They indicate that plants naturalized in the United States will eventually be reinfected by the pathogens they left behind in Europe."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 presents the enemy release hypothesis, under which “an invader’s impact results from reduced attack by natural enemies, such as the pathogens that infect it in its native range.” Text 2 reports that the naturalized plants carried far fewer pathogens in the United States and that “species more completely released from these pathogens were more widely reported as harmful invaders.” The author of Text 1 would see these findings as fitting the hypothesis.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 links pathogen escape to harm: species “more completely released from these pathogens were more widely reported as harmful invaders.”"
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The virus figure is smaller (24 percent against 84 percent), but it is still a reduction, and Text 2’s link between release and harm covers “these pathogens” as a whole."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text predicts that the plants will be reinfected; Text 2 reports current infection levels only."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6",
+        "1.11"
+      ],
+      "word_count": 137,
+      "sources": [
+        {
+          "what": "Mitchell and Power 2003, Nature 421: 625-627, Release of invasive plants from fungal and viral pathogens (Europe PMC abstract): only a few naturalized species become pests; enemy release hypothesis, invaders’ impacts result from reduced natural enemy attack; viruses and rust, smut and powdery mildew fungi infecting 473 plant species naturalized to the US from Europe; on average 84% fewer fungi and 24% fewer virus species per plant species in naturalized range; species more completely released from pathogens more widely reported as harmful invaders of agricultural and natural ecosystems",
+          "url": "https://doi.org/10.1038/nature01317"
+        }
+      ],
+      "notes": "Area: natural science (invasion ecology). Text 1 speaking about Text 2 (frame and case). The abstract also supports biotic resistance (weeds that accumulated more pathogens were less noxious); that result agrees with enemy release and is left out for length, not because it weighs against either text. A 2003 study is older than most in the bank; kept because it is a little-known paper on a named hypothesis used only once in the batch.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Mitchell and Power 2003 abstract fetched: 473 species, 84% fewer fungi and 24% fewer viruses, more completely released species more widely reported as harmful; the biotic-resistance result (more pathogens, less noxious) is consistent with Text 1, so its omission is fair"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w8b2_11",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nMountain insects include both flying and flightless forms, sometimes within a single lineage. Biologists have suggested that exposure, meaning the absence of forest cover, plays a role in selecting for flightlessness in such ecosystems. If that suggestion is correct, the boundary between forested and open ground, rather than elevation itself, should mark where flightless insects are most common.\n\nText 2\n\nIn New Zealand, human deforestation has lowered the treeline in some mountain areas. Brodie Foster and colleagues sampled populations of a stonefly group that includes both winged and flightless forms, the Zelandoperla fenestrata species complex, along transects running up mountain slopes. Moving uphill, they found abrupt transitions from populations that could fly to ones that could not, but these transitions consistently matched the height of the local treeline rather than any fixed elevation.",
+      "stem": "Based on the texts, how would the author of Text 1 most likely respond to the findings described in Text 2?",
+      "options": [
+        "By arguing that the stoneflies’ flightlessness is better explained by the colder conditions found at higher elevations than by exposure",
+        "By suggesting that the findings are what the idea about exposure would predict, even in places where forests were removed by people",
+        "By pointing out that the findings show that flightless stoneflies are unable to survive in the forested areas below the treeline",
+        "By suggesting that the findings tell against the idea about exposure, since in some areas the treeline was set by people rather than by natural conditions"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reasons that if exposure favors flightlessness, “the boundary between forested and open ground, rather than elevation itself, should mark where flightless insects are most common.” Foster and colleagues found that the shift to flightless stoneflies “consistently matched the height of the local treeline rather than any fixed elevation,” including where people had cleared forests. The author of Text 1 would see this as the expected result.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 shows that the transitions tracked the treeline, not absolute elevation, which counts against an explanation based on the conditions of higher elevations as such."
+        },
+        "C": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 reports where flightless populations occur; it says nothing about whether flightless stoneflies can survive below the treeline."
+        },
+        "D": {
+          "recipe": "D2 wrong side (reads the human cause as a confound)",
+          "why_wrong": "The idea in Text 1 concerns the absence of forest cover, whatever removed it, so a treeline lowered by people is still a boundary between forested and open ground; Text 2 found that flightlessness tracked “the height of the local treeline,” as the idea predicts."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6",
+        "1.11"
+      ],
+      "word_count": 131,
+      "sources": [
+        {
+          "what": "Foster, McCulloch, Vogel, Ingram, Waters 2021, Biology Letters 17: 20210069 (Europe PMC abstract; names via Crossref): absence of forest cover (exposure) suggested to select for insect flightlessness in montane ecosystems; human-driven variation in alpine treeline elevation in New Zealand; wing-polymorphic Zelandoperla fenestrata species complex; transect sampling, sharp transitions from flight-capable to flightless populations with increasing elevation, consistently delineated by local treeline elevation rather than absolute elevation; inferred rapid shifts to flightlessness in newly deforested regions",
+          "url": "https://doi.org/10.1098/rsbl.2021.0069"
+        }
+      ],
+      "notes": "Area: natural science (evolutionary ecology). Text 1 speaking; its last sentence is the author’s own prediction from the exposure idea, which Text 2 bears out. “Lowered the elevation of alpine treelines in some areas” restates the abstract’s human-driven variation in treeline elevation.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "Text 2 wording: 'people have cut down forests and so lowered' to 'human deforestation has lowered', 'sharp shifts' to 'abrupt transitions' (register back to CB's long-word share after easing elsewhere)",
+          "option D replaced: 'reveal nothing about other mountain insects' fell to its absolute word; new D reads the human cause of the treeline as a confound, which fails because the idea concerns forest cover whatever removed it"
+        ],
+        "status": "fixed",
+        "note": "Foster et al. 2021 abstract fetched: exposure suggested to select for flightlessness, human-driven treeline variation in New Zealand, Zelandoperla fenestrata complex, transitions delineated by local treeline not absolute elevation"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w8b2_12",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nOn the deep seafloor, variation in sediment and the availability of hard substrate influence where species occur and how many there are. Researchers have generally assumed, however, that <u>the abyssal seafloor is largely uniform, consisting mainly of sediment.</u> That assumption sits uneasily with the fact that the diversity of animals in some abyssal regions is greater than in shallow-water environments.\n\nText 2\n\nTorben Riehl and colleagues analyzed multibeam sonar data, checked against direct observations, from a strip of seafloor that runs across the Atlantic along the Vema Fracture Zone. Combining measurements of depth, ruggedness, and backscatter, they found rock exposures on seafloor of every age surveyed, from newly formed crust to crust approximately 100 million years old. Extrapolating to the entire Atlantic, they estimate that more than 260,000 square kilometers of rocky habitat may exist along Atlantic fracture zones alone.",
+      "stem": "Based on the texts, what would Riehl and colleagues (Text 2) most likely say about the assumption presented in the underlined portion of Text 1?",
+      "options": [
+        "It is accurate for the abyssal seafloor as a whole, because the rock exposures they detected are confined to the Vema Fracture Zone.",
+        "It is probably correct for older seafloor, although seafloor formed recently along fracture zones does tend to be rocky.",
+        "It explains why animal diversity in some abyssal regions is greater than that found in shallow-water environments.",
+        "It likely underestimates how much rocky habitat exists on the abyssal seafloor, which may be considerably less uniform than assumed."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports the assumption that “the abyssal seafloor is largely uniform, consisting mainly of sediment.” Riehl and colleagues found rock exposures “on seafloor of every age surveyed” and estimate that “more than 260,000 square kilometers of rocky habitat may exist along Atlantic fracture zones alone.” They would say that the assumption likely overlooks a large amount of rocky habitat.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "The team surveyed the Vema Fracture Zone but extrapolated “to the entire Atlantic,” estimating large areas of rock along Atlantic fracture zones generally."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Rock exposures occurred “on seafloor of every age surveyed,” including crust 100 million years old, so the finding is not limited to young seafloor."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 1 says the assumption “sits uneasily” with high abyssal diversity; Text 2’s finding of more hard substrate, not the assumption, would help explain that diversity."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Riehl, Wölfl, Augustin, Devey, Brandt 2020, PNAS 117: 15450-15459 (Europe PMC abstract): on the deep seafloor sediment variability and hard-substrate availability influence species richness and turnover; assumption of a generally homogeneous, sedimented abyssal seafloor at odds with faunal diversity in some abyssal regions exceeding shallow water; ground-truthed multibeam sonar analysis; bathymetry, ruggedness and backscatter along the Vema Fracture Zone, crustal ages 0 to 100 Ma, rock exposures at all crustal ages; over 260,000 km2 of rock habitats potentially along Atlantic fracture zones alone",
+          "url": "https://doi.org/10.1073/pnas.1920706117"
+        }
+      ],
+      "notes": "Area: natural science (deep-sea geology and ecology). Counterexample to a ‘mainly sediment’ assumption, in the 2.10 It-statement shell. Key hedged (“likely”, “may”) because the 260,000 km2 is an extrapolation.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "Text 1: 'shallow water' to 'shallow-water environments' (register)"
+        ],
+        "status": "fixed",
+        "note": "Riehl et al. 2020 abstract fetched: hard substrate influences richness, homogeneous sedimented assumption at odds with abyssal diversity exceeding shallow water, ground-truthed multibeam data along the Vema Fracture Zone, rock at all crustal ages 0-100 Ma, over 260,000 km2 along Atlantic fracture zones"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_rival_hypothesis.medium.w8b2_13",
+      "template": "S1_rival_hypothesis",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nBroca’s area, located in the left inferior frontal gyrus, has long been considered critical for speech production. According to the current view, lasting speech impairments in stroke patients with damage to this area are best explained by combined damage to Broca’s area and neighboring regions, including the underlying white matter, which was also damaged in the two historic patients described by Paul Broca.\n\nText 2\n\nAndrea Gajardo-Vidal and colleagues studied 134 stroke survivors with fairly limited damage to the left frontal lobe. Speech production impairments persisting beyond three months were predicted solely by the degree of damage to white matter above the insula, near the anterior arcuate fasciculus, with no contribution from damage to Broca’s area. Indeed, patients with damage to that white matter but relative sparing of Broca’s area performed worse than patients with the opposite combination.",
+      "stem": "Based on the texts, how would Gajardo-Vidal and colleagues (Text 2) most likely respond to the current view described in Text 1?",
+      "options": [
+        "By agreeing that damage to Broca’s area contributes to lasting speech impairments but adding that it does so mainly when the insula is also damaged",
+        "By arguing that it credits Broca’s area with a role in lasting speech impairments that damage to nearby white matter can explain on its own",
+        "By suggesting that the two patients Broca described probably had little damage to the white matter beneath Broca’s area",
+        "By claiming that lasting speech impairments after a stroke depend mainly on the total amount of brain tissue that was damaged"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "In Text 1, lasting speech impairments are explained by “combined damage to Broca’s area and neighboring regions, including the underlying white matter.” Gajardo-Vidal and colleagues found that such impairments “were predicted solely by the degree of damage to white matter above the insula … with no contribution from damage to Broca’s area.” They would therefore say that the current view gives Broca’s area a role that white matter damage alone accounts for.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (wrong concession plus twisted detail)",
+          "why_wrong": "Text 2 found “no contribution from damage to Broca’s area,” so it would not agree that such damage contributes to lasting impairments, with or without the insula; the insula appears only as a landmark for the white matter."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (contradicts Text 1)",
+          "why_wrong": "Text 1 states that the white matter “was also damaged in the two historic patients described by Paul Broca,” and Text 2 says nothing about those patients."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses the total amount of damaged tissue; Text 2 points to damage in one specific white matter region."
+        }
+      },
+      "models": [
+        "2.5"
+      ],
+      "word_count": 136,
+      "sources": [
+        {
+          "what": "Gajardo-Vidal, Lorca-Puls, PLORAS team, … Price 2021, Brain 144: 817-832 (Europe PMC abstract): Broca’s area in the left inferior frontal gyrus long thought critical for speech production; current view that long-term outcome after Broca’s area damage best explained by combined damage to Broca’s area and neighbouring regions including underlying white matter, also damaged in Broca’s two historic cases; 134 stroke survivors with relatively circumscribed left frontal lesions; impairments beyond 3 months solely predicted by damage to white matter above the insula in the vicinity of the anterior arcuate fasciculus, no contribution from Broca’s area; scores worse after damage to anterior arcuate fasciculus with relative sparing of Broca’s area than the reverse",
+          "url": "https://doi.org/10.1093/brain/awaa460"
+        }
+      ],
+      "notes": "Area: natural science (neuroscience). Rival account with evidence the current view does not handle (the 2.5 pattern): white matter alone predicts the outcome. D is an add-on; the study did control for lesion volume, but the passage does not mention it.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "Text 2 eased: 'relatively circumscribed lesions in the left frontal lobe' to 'fairly limited damage to the left frontal lobe'",
+          "option A: 'only in patients whose insula has also been damaged' to 'mainly when the insula is also damaged' (no absolute-word giveaway; still fails on 'no contribution from damage to Broca's area')"
+        ],
+        "status": "fixed",
+        "note": "Gajardo-Vidal et al. 2021 abstract fetched: current view of combined damage including underlying white matter, also damaged in Broca's two cases; 134 survivors, impairments beyond 3 months solely predicted by white matter above the insula near the anterior arcuate fasciculus, no contribution from Broca's area; worse after white matter damage with Broca's area spared"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w8b2_14",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "passage": "Text 1\n\nDistinctive anatomical features of the human hand allow people to perform precision grips and to manipulate objects within the hand with remarkable dexterity. Extensive research has examined the roles of the thumb, index finger, and middle finger in these abilities and the origin of the thumb’s highly derived anatomy, and stone tool production has long been thought a key influence on that anatomy.\n\nText 2\n\nAlastair Key, Christopher Dunmore, and Mary Marzke recorded how frequently each digit of the non-dominant hand was recruited, and how much pressure it bore, as skilled flintknappers produced four technologically distinct types of Lower Paleolithic stone tools. The fifth digit, the little finger, was heavily and frequently recruited in every task, at times bearing pressures equal to or greater than those on the thumb. Stone tool production, the team concludes, likely contributed to the little finger’s distinctive human anatomy as well.",
+      "stem": "Based on the texts, how would Key, Dunmore, and Marzke (Text 2) most likely characterize the research described in Text 1?",
+      "options": [
+        "By suggesting that it has neglected a digit that toolmaking relies on heavily and that toolmaking may also have shaped",
+        "By arguing that it exaggerates the influence that stone tool production had on the anatomy of the human thumb",
+        "By claiming that it credits the thumb with a precise grip that early humans in fact achieved mainly by using the little finger instead",
+        "By cautioning that it relies on modern flintknappers, who hold stones differently than early toolmakers did"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 notes that research on the hand has examined “the roles of the thumb, index finger, and middle finger” and the thumb’s anatomy. Key, Dunmore, and Marzke found that the little finger “was heavily and frequently recruited in every task” and conclude that stone tool production “likely contributed to the little finger’s distinctive human anatomy as well.” They would characterize the earlier research as overlooking a second digit that toolmaking depends on and may have shaped.",
+      "distractors": {
+        "B": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 does not deny toolmaking’s influence on the thumb; its word “as well” adds the little finger to the thumb rather than replacing it."
+        },
+        "C": {
+          "recipe": "D5 overstatement plus twisted detail",
+          "why_wrong": "Text 2 says the little finger at times bore pressures “equal to or greater than those on the thumb,” not that it, rather than the thumb, produced precise grips."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 1 does not describe research with flintknappers, and Text 2 never compares modern and early toolmakers’ grips."
+        }
+      },
+      "models": [
+        "2.7",
+        "1.15",
+        "3.8"
+      ],
+      "word_count": 144,
+      "sources": [
+        {
+          "what": "Key, Dunmore, Marzke 2019, Scientific Reports 9: 16869 (Europe PMC abstract; names via Crossref): unique anatomical features of the human hand facilitate precision grips and in-hand manipulation; extensive research on digits one to three and the origin of the derived first digit anatomy, stone tool production long thought a key influence; recruitment frequency, loading magnitude and distribution of all digits of the non-dominant hand of skilled flintknappers during four technologically distinct types of Lower Palaeolithic tool production; fifth digit heavily and frequently recruited in all behaviours, at times pressures greater or equal to the thumb’s; fifth digit key to >2 million years of tool production, a behaviour that likely contributed to the derived anatomy of the modern human fifth ray",
+          "url": "https://doi.org/10.1038/s41598-019-53332-w"
+        }
+      ],
+      "notes": "Area: social science (paleoanthropology, biomechanics). Second factor: the thumb is not the only digit stone tool production relies on and may have shaped. Characterize stem with By options as in 2.7.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Key, Dunmore, Marzke 2019 abstract fetched: precision grips and in-hand manipulation, research on digits one to three, stone tool production long thought key; fifth digit heavily recruited in four Lower Palaeolithic tool types, pressures at times equal to or greater than the thumb's; likely contributed to the fifth ray's derived anatomy"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w8b2_15",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "passage": "Text 1\n\nHabitat loss, the enrichment of soils with nutrients, and reduced grazing are all known to change which plant species a landscape supports. Monitoring of Danish grasslands shows that insect-pollinated plant species are disappearing, and in two types of grassland, the losses have been greatest where grazing is light. Changes in land use, and especially lighter grazing, are therefore the likeliest explanation for the decline.\n\nText 2\n\nBodil Ehlers and colleagues analyzed monitoring data from 244 Danish grassland sites between 2004 and 2014 and found an ongoing decline in insect-pollinated, but not wind-pollinated, plant species. Insect-pollinated plants also declined at sites where grazing was heavier, and species that need more specialized pollinators tended to decline most. Alongside changes in land use, the researchers suggest, the loss of pollinating insects may also be reducing the number of insect-pollinated plant species.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Light grazing has harmed wind-pollinated plants in Danish grasslands about as much as it has harmed insect-pollinated plants.",
+        "Plants that depend on specialized pollinators are the least likely to disappear from grasslands where grazing is heavy.",
+        "A return to more intensive grazing would be enough to halt the loss of plant species from Danish grasslands.",
+        "The variety of insect-pollinated plants found in Danish grasslands has been shrinking in recent years."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The texts disagree about why plants are being lost: Text 1 favors “changes in land use, and especially lighter grazing,” while Text 2 adds that “the loss of pollinating insects may also be reducing the number of insect-pollinated plant species.” Both, however, report the same trend: Text 1 says “insect-pollinated plant species are disappearing,” and Text 2 found “an ongoing decline in insect-pollinated, but not wind-pollinated, plant species.”",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 found a decline in insect-pollinated “but not wind-pollinated” species, and Text 1 speaks only of insect-pollinated plants."
+        },
+        "B": {
+          "recipe": "D3 twisted detail (reversed)",
+          "why_wrong": "Text 2 says species “that need more specialized pollinators tended to decline most,” and it found declines “at sites where grazing was heavier” as well, so nothing suggests such plants are the least likely to disappear there."
+        },
+        "C": {
+          "recipe": "D4 one text at most",
+          "why_wrong": "Text 1 might accept that grazing matters, but Text 2 reports that insect-pollinated plants “also declined at sites where grazing was heavier,” so its authors would not call a return to heavier grazing enough."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3",
+        "1.5"
+      ],
+      "word_count": 136,
+      "sources": [
+        {
+          "what": "Ehlers, Bataillon, Damgaard 2021, Biology Letters 17: 20210493 (Europe PMC abstract; names via Crossref): habitat loss, eutrophication and reduced grazing intensity are known drivers of landscape-level change in plant species composition; nationwide monitoring of plant species richness in Danish grasslands 2004-2014, 244 sites; ongoing decrease in insect-pollinated but not wind-pollinated species; in dry calcareous and Nardus grasslands loss greatest at sites with low grazing intensity; insect-pollinated plants also declined at sites with higher grazing intensity; species requiring more specialized pollination tended to decline most; in addition to land-use change, loss of pollinators may also play a role",
+          "url": "https://doi.org/10.1098/rsbl.2021.0493"
+        }
+      ],
+      "notes": "Area: natural science (plant ecology). Shared premise under a dispute over cause (the 1.5 and 1.12 pattern at medium). Text 1 is the author’s own argument from the grazing result; Text 2 reports the fuller result, including the decline at heavily grazed sites that weighs against Text 1.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "eased Text 1 ('particularly less intensive grazing' to 'especially lighter grazing'; first sentence 'reduced grazing' as in the abstract) and Text 2 ('higher grazing intensity' to 'where grazing was heavier', 'species requiring more specialized pollination' to 'species that need more specialized pollinators', 'reducing the richness of' to 'reducing the number of ... species'); explanation and why_wrong quotations updated",
+          "why_wrong B no longer claims specialized species declined most at heavily grazed sites (the texts do not say that)"
+        ],
+        "status": "fixed",
+        "note": "Ehlers, Bataillon, Damgaard 2021 abstract fetched: known drivers, 244 sites 2004-2014, insect- but not wind-pollinated decline, low-grazing sites worst in two grassland types, decline also at higher grazing, specialized species declined most, pollinator loss may also play a role; Text 1's land-use view is unnamed and the result that weighs against it is given in Text 2, so the pair is fair"
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.easy.w8b2_16",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "easy",
+      "passage": "Text 1\n\nBarkcloth textiles from the Pacific Islands, many collected by Western explorers in the 1700s and 1800s, are now held in museums around the world. Researchers analyzed the red, yellow, and brown colors on cloths kept in Glasgow and at Kew Gardens. They identified only five plant colorants and one mineral pigment, far fewer than the many sources named in historical accounts. Some colors, they note, may simply have faded.\n\nText 2\n\nThe small number of colorants found on historic Pacific barkcloths, compared with the many listed in accounts of barkcloth making, need not mean that colors have been lost. Many of these cloths were prepared as gifts for visitors or for ceremonies. Their makers may have deliberately chosen materials they knew would last. Experience may have taught them that some colorants, though brilliant at first, fade over time.",
+      "stem": "Based on the texts, both authors would most likely agree with which statement?",
+      "options": [
+        "Most of the colors on the barkcloths that were studied came from minerals rather than from plants.",
+        "Historical accounts of barkcloth making exaggerated how bright the cloths’ colors once were.",
+        "The cloths that were analyzed contain fewer colorants than historical accounts would suggest.",
+        "Barkcloths made as gifts for visitors were decorated more carefully than other barkcloths."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The texts offer different reasons for the result: Text 1 suggests that “Some colors … may simply have faded,” while Text 2 suggests that makers “may have deliberately chosen materials they knew would last.” Both agree on the result itself: Text 1 reports “far fewer than the many sources named in historical accounts,” and Text 2 refers to “The small number of colorants found on historic Pacific barkcloths, compared with the many listed in accounts of barkcloth making.”",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 reports five plant colorants and only one mineral pigment, so the colorants identified were mostly from plants."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says the accounts exaggerated brightness; they say the accounts list many colorant sources."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says many cloths were made as gifts or for ceremonies, but neither text compares how carefully different cloths were decorated."
+        }
+      },
+      "models": [
+        "1.5",
+        "1.12",
+        "1.2"
+      ],
+      "word_count": 136,
+      "sources": [
+        {
+          "what": "Flowers, Smith, Brunton 2019, Heritage Science 7: 2, Colouring of Pacific barkcloths (Europe PMC abstract): barkcloths made in the Pacific islands and collected by western explorers in the 18th and 19th centuries in museum collections worldwide; cloths from the Hunterian (University of Glasgow), the Economic Botany Collection at the Royal Botanic Gardens, Kew, and a Glasgow textile conservation centre; HPLC and XRF of red, yellow and brown colourants; only five types of plant colourant (noni morindin/morindone, madder, tree tannins, turmeric) and one inorganic pigment (iron oxide) despite numerous sources listed in many historic accounts; possible reasons: some colours faded; cloths prepared as gifts or for ceremonial use, makers used materials they knew would retain integrity; experience taught that some colourants fade",
+          "url": "https://doi.org/10.1186/s40494-018-0243-9"
+        }
+      ],
+      "notes": "Area: arts and material culture. Both explanations come from the paper’s own discussion; Text 1 takes the first, Text 2 argues for the second. “Kew Gardens” for the Royal Botanic Gardens, Kew; names of the researchers are left out (initials only on the paper).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Flowers, Smith, Brunton 2019 abstract fetched: Pacific barkcloths collected in the 18th and 19th centuries, Hunterian and Kew cloths, five plant colourants and one inorganic pigment despite numerous sources in historic accounts; fading, gifts and ceremonial cloths made with lasting materials, experience that some colourants fade. Mbuti barkcloth (live transitions w3) is a different region and premise, so kept"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.easy.w8b2_17",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "passage": "Text 1\n\nOver the last several decades, scientists studying the social abilities of domestic animals have paid far more attention to dogs than to cats, even though domestic cats outnumber domestic dogs worldwide. One trait that has been said to make dogs unique is their tendency to form attachment bonds with people, including secure attachments to the humans who care for them.\n\nText 2\n\nKristyn Vitale, Alexandra Behnke, and Monique Udell tested cats with their human caregivers using behavioral criteria first developed for studying attachment in human infants. They found that cats display distinct attachment styles toward their caregivers. If cats share social traits once attributed only to dogs and humans, the researchers argue, broader explanations may be needed for how attachment forms between species.",
+      "stem": "Based on the texts, how would Vitale, Behnke, and Udell (Text 2) most likely respond to the claim about dogs presented in Text 1?",
+      "options": [
+        "By arguing that the tendency to form attachment bonds with caregivers does not set dogs apart from cats",
+        "By pointing out that cats form stronger attachment bonds with their caregivers than dogs do",
+        "By suggesting that dogs form attachment bonds only with the people who cared for them when they were very young puppies",
+        "By claiming that cats outnumber dogs because cats need less attention from their caregivers"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports the claim that dogs are unique in “their tendency to form attachment bonds with people.” Vitale, Behnke, and Udell found that “cats display distinct attachment styles toward their caregivers,” a social trait “once attributed only to dogs and humans.” They would therefore say that forming such bonds does not make dogs unique.",
+      "distractors": {
+        "B": {
+          "recipe": "D5 overstatement",
+          "why_wrong": "Text 2 shows that cats form attachment bonds but does not compare the strength of cats’ bonds with dogs’."
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text discusses the age at which dogs form attachment bonds."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 1 mentions that cats outnumber dogs, but neither text explains why or links it to how much attention cats need."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.3"
+      ],
+      "word_count": 121,
+      "sources": [
+        {
+          "what": "Vitale, Behnke, Udell 2019, Current Biology 29(18): R864-R865, Attachment bonds between domestic cats and humans (Europe PMC abstract): cats outnumber dogs worldwide; dog social cognition has received considerably more attention over several decades; what has been said to make dogs unique is their proclivity for forming attachment bonds, including secure attachments to humans; using behavioral criteria from the human infant literature, cats display distinct attachment styles toward human caregivers; evidence that cats share social traits once attributed to dogs and humans alone suggests broader, non-canine-specific mechanisms may be needed to explain cross-species attachment",
+          "url": "https://doi.org/10.1016/j.cub.2019.08.036"
+        }
+      ],
+      "notes": "Area: natural science (animal behavior). Easy refute: one step from Text 2’s finding to the claim of uniqueness. Text 2 keeps to the abstract (distinct attachment styles) and gives no percentages.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "note": "Vitale, Behnke, Udell 2019 abstract fetched: cats outnumber dogs, dog social cognition more studied, attachment said to make dogs unique, infant criteria, distinct attachment styles, broader non-canine-specific mechanisms"
+      }
+    },
+    {
+      "id": "cross_text_connections.S3_difference.easy.w8b2_18",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "easy",
+      "passage": "Text 1\n\nNeanderthals, close relatives of modern humans, once lived across much of Europe. Clive Finlayson and colleagues studied layers of sediment in Gorham’s Cave, on Gibraltar at the southern edge of Europe. By dating layers of the cave that held Neanderthal stone tools, the team concluded that a population of Neanderthals survived in this southern refuge until about 28,000 years ago, well after modern humans had arrived in Europe.\n\nText 2\n\nDating the last Neanderthal sites is difficult, because radiocarbon dating stops working for material older than about 50,000 years. Using improved radiocarbon methods, Tom Higham and colleagues built timelines for 40 key sites from Russia to Spain. Their results indicate that Neanderthals, along with the toolmaking tradition linked to them, had disappeared across Europe by roughly 40,000 years ago. The team also found that Neanderthals and modern humans overlapped in Europe for several thousand years.",
+      "stem": "Which choice best describes a difference in how the author of Text 1 and the author of Text 2 view the disappearance of the Neanderthals?",
+      "options": [
+        "The author of Text 1 places the Neanderthals’ range in southern Europe, whereas the author of Text 2 places it farther east, in Russia.",
+        "The author of Text 1 believes that at least some Neanderthals survived until a later time than the author of Text 2 believes.",
+        "The author of Text 1 thinks that Neanderthals had died out before modern humans reached Europe, whereas the author of Text 2 thinks the two groups overlapped there.",
+        "The author of Text 1 thinks that Neanderthals made more types of stone tools than the author of Text 2 thinks."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 reports that a population of Neanderthals “survived in this southern refuge until about 28,000 years ago,” while Text 2 says that Neanderthals “had disappeared across Europe by roughly 40,000 years ago.” The difference is one of timing: the author of Text 1 has at least some Neanderthals surviving to a later date than the author of Text 2 does.",
+      "distractors": {
+        "A": {
+          "recipe": "D8 wrong dimension",
+          "why_wrong": "Text 1 says Neanderthals “once lived across much of Europe,” not only in the south, and Text 2’s sites run “from Russia to Spain,” so the texts do not differ on the Neanderthals’ range."
+        },
+        "C": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 1 says the Gibraltar Neanderthals survived “well after modern humans had arrived in Europe,” so both texts have the two groups overlapping."
+        },
+        "D": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Both texts mention Neanderthal tools, but neither says how many types of tools Neanderthals made."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.14",
+        "1.9"
+      ],
+      "word_count": 143,
+      "sources": [
+        {
+          "what": "Finlayson et al. 2006, Nature 443: 850-853, Late survival of Neanderthals at the southernmost extreme of Europe (Europe PMC abstract): extinction of Neanderthals associated with Mousterian technology; high-resolution record of human occupation from Gorham's Cave, Gibraltar, establishes survival of a population of Neanderthals to 28 kyr bp, in the southernmost point of Europe; Neanderthals survived in isolated refuges well after the arrival of modern humans in Europe",
+          "url": "https://doi.org/10.1038/nature05195"
+        },
+        {
+          "what": "Higham et al. 2014, Nature 512: 306-309, The timing and spatiotemporal patterning of Neanderthal disappearance (Europe PMC abstract): radiocarbon reaches its limit at about 50,000 years ago; improved AMS radiocarbon chronologies for 40 key Mousterian and Neanderthal sites from Russia to Spain; Mousterian ended by 41,030-39,260 cal BP across Europe; overlap with modern humans of 2,600-5,400 years",
+          "url": "https://doi.org/10.1038/nature13621"
+        }
+      ],
+      "notes": "Area: social science (archaeology, human origins). Replaced in review: the Sino-Tibetan origin-dating draft repeated the idea of a live Cross-Text item (Indo-European origin dated from cognate phylogenies, Anatolia vs steppe). Difference on the timing axis, as in 1.8. Both texts have Neanderthals and modern humans overlapping (C wrong) and Neanderthals across Europe (A wrong). Finlayson's 28 kyr bp is a radiocarbon age, given as the paper gives it; Higham's 41,030-39,260 is calibrated, rounded to roughly 40,000; the order of the two dates holds either way.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "blind_note": "draft item agreed with key on the blind solve; replaced afterwards for duplication, and the new item (written in review, so not blind) was checked for a second defensible option",
+        "facts_checked": 2,
+        "fixes": [
+          "subject replaced: the Sino-Tibetan origin-dating draft repeated the idea of live cross_text_connections w4 (Indo-European origin dated from cognate phylogenies, Bouckaert vs Chang); new pair on the timing of Neanderthal disappearance (Finlayson et al. 2006 vs Higham et al. 2014, both abstracts fetched), same template, key letter and models; claimed in claims.txt"
+        ],
+        "status": "fixed",
+        "note": "new item checked against both abstracts: Gorham's Cave, Gibraltar, survival to 28 kyr bp, after modern humans arrived; radiocarbon limit about 50,000 years, 40 sites from Russia to Spain, Mousterian ended by 41,030-39,260 cal BP across Europe, overlap of 2,600-5,400 years"
+      }
+    }
+  ]
+}

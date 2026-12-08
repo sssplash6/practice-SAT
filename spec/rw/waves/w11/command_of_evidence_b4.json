@@ -1,0 +1,1551 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w11b4",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a participant, critic or scholar supports a claim"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q2_P5_control",
+        "name": "Data description: condition vs control or group comparison supports a conclusion"
+      },
+      {
+        "code": "Q1_P67_criterion",
+        "name": "Data completion: passage criterion or presence/absence combined with the display"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max/min, possibly after a filter)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w11b4_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim that rests on the study design (the key supplies the province-by-province timing that separates the policy from the era)",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "China’s one-child policy, introduced in 1979, is often said to have produced a generation of self-centered “little emperors.” To test whether the policy actually altered people’s preferences, economist Fredrik Carlsson and colleagues conducted economic experiments with adults born between 1976 and 1986 in Guilin, Wuxi, and Lanzhou, cities in three different provinces; because the policy took effect in different provinces at different times, the team could compare people born shortly before and shortly after its arrival in their own province. The researchers detected no differences in cooperation or competitiveness, but they concluded that the policy made people born under it less averse to risk.",
+      "stem": "Which finding from Carlsson and colleagues’ study, if true, would most directly support their conclusion?",
+      "options": [
+        "People born after the policy in Guilin were, on average, less averse to risk than were people born before the policy in Lanzhou, a city in another province.",
+        "In each city, lower aversion to risk appeared among people born after the policy began in that city’s province, though the starting dates differed.",
+        "In all three cities, lower aversion to risk appeared among people born in the same year, no matter when the policy had begun in each city’s province.",
+        "People born after the policy were no more competitive in the experiments than were people born before the policy."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The team’s design depends on the fact that the policy “took effect in different provinces at different times,” so it could compare people born just before and just after “its arrival in their own province.” If lower aversion to risk shows up right after each province’s own starting date, even though those dates differ, the change tracks the policy rather than broader changes in China during those years. Choice B describes exactly that pattern, so it most directly supports the conclusion that the policy made people “less averse to risk.”",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: mismatched comparison (city and birth timing confounded)",
+          "why_wrong": "It compares people from two different cities, so any difference could come from the cities themselves rather than from the policy; it cannot show what the policy did."
+        },
+        "C": {
+          "recipe": "OPP: the rival (a nationwide change by birth year) predicts this",
+          "why_wrong": "If the shift appeared in the same birth year everywhere, regardless of when the policy arrived, it would point to some nationwide change of the era rather than the policy, weakening the conclusion."
+        },
+        "D": {
+          "recipe": "OFF: restates a null result on a different preference",
+          "why_wrong": "The text already says there were no differences in competitiveness; this says nothing about aversion to risk, the preference the conclusion concerns."
+        }
+      },
+      "models": [
+        "3.25",
+        "3.39",
+        "3.42"
+      ],
+      "word_count": 104,
+      "sources": [
+        {
+          "what": "Carlsson, Lampi, Martinsson, Tu, Yang 2022 PLoS ONE 17(11): e0277210, Are only-children different? lab-in-the-field experiments with adults born 1976-86 in Guilin (Guangxi), Wuxi (Jiangsu) and Lanzhou (Gansu); one-child policy introduced 1979 at different times and strictness across provinces, used to identify the effect; significant effect only on risk and uncertainty aversion (those born after are less averse), none on competitiveness, cooperation, bargaining or time preferences; results do not confirm the 'little emperors' stereotype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9642884/"
+        }
+      ],
+      "notes": "Band 6. The key supplies the premise the design rests on (province-specific timing) so that the change is tied to the policy, not the era; A is a TRAP (confounded cross-city comparison), C the rival's prediction (same birth year everywhere), D restates a null finding on another preference. First name from the PMC author list (Fredrik Carlsson). 'Economist': Carlsson is a professor of economics at Gothenburg; title kept generic. Social science (economics), China. Duplicate checks: one-child, little emperor, only-children, Carlsson, Guilin, Lanzhou: no item.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w11b4_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim about which cases were lost (habitat specialization), with a rarity TRAP and the rival's prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "In 1984 the Tucuruí Dam on Brazil’s Tocantins River flooded more than 2,000 square kilometers of the Amazon, submerging forest along with river beaches, sandbars, islands, and rocky outcrops. To determine which bird species have disappeared from the surrounding area, ecologist Luiza Magalli Pinto Henriques and colleagues combined their own surveys, conducted from 2005 to 2007, with museum specimens and sighting records spanning 172 years, and they identified 53 species that were once known from the area but have gone unrecorded since 1984. The team argues that these losses were not random: the degree to which a species specialized in particular habitats was a key factor in whether it disappeared.",
+      "stem": "Which finding, if true, would most directly support the team’s argument?",
+      "options": [
+        "Most of the 53 missing species were represented by only a few museum specimens even before the dam was built.",
+        "Species that used many kinds of habitats were about as likely to be among the 53 missing species as were species that had been recorded in only a single habitat.",
+        "Several bird species of open country, rarely seen in the area before 1984, have become common there as forest has been cleared to make cattle pastures.",
+        "Species recorded only in a single habitat, such as sandbars or rocky outcrops, made up a far larger share of the missing species than of those still present."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The team argues that the losses “were not random” and that “the degree to which a species specialized in particular habitats” was a key factor in whether it disappeared. To support that, a finding must show that specialists were overrepresented among the lost species compared with the species that remain. Choice D does this: species recorded only in a single habitat, like the sandbars and rocky outcrops the dam flooded, make up a far larger share of the missing species than of the species still present.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: rarity, which fits the possibility that the species were simply overlooked",
+          "why_wrong": "That the missing species were always scarce in collections says nothing about their habitat use; it fits just as well with the idea that rare birds are easy to miss, so it does not show that specialization mattered."
+        },
+        "B": {
+          "recipe": "OPP: losses unrelated to specialization",
+          "why_wrong": "If generalists and specialists were equally likely to be missing, specialization would not explain the losses, which weakens the argument."
+        },
+        "C": {
+          "recipe": "OFF: true detail about species gained, not species lost",
+          "why_wrong": "It describes newcomers spreading into cleared land, not which of the original species disappeared, so it does not test whether specialists were the ones lost."
+        }
+      },
+      "models": [
+        "3.12",
+        "3.47",
+        "3.25"
+      ],
+      "word_count": 110,
+      "sources": [
+        {
+          "what": "Henriques, Dantas, Santos, Bueno, Peres 2021 PeerJ 9:e11979, Avian extinctions induced by the oldest Amazonian hydropower mega dam: Tucurui reservoir impounded the Tocantins River in 1984 (inundated area 2,247 km2 in 1984); permanent flooding of riparian habitats (alluvial forest, river beaches and sandbars, river islands, rocky outcrops); fieldwork 2005-2007 combined with museum vouchers and citizen-science records spanning 172 years; 53 species unreported since 1984; degree of habitat specialization a key factor in nonrandom extinctions; open-habitat species expanding after deforestation for cattle pasture",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8380028/"
+        }
+      ],
+      "notes": "Band 6. The claim is about which species were lost, so the key must compare specialists among the missing species with those still present; A is a TRAP (rarity fits overlooking), B the opposite, C a true but off-target detail from the paper (open-habitat colonists). Full name from the PMC author list. Life and earth science (dam impacts), Brazil. Duplicate checks: Tucurui, Tocantins, Balbina, Henriques, hydroelectric (only power-station data items): none on dam bird losses.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "softened \"largely determined\" to \"was a key factor in\" (source: \"a key factor in determining species extinctions\")"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w11b4_03",
+      "template": "T1_compete",
+      "subtype": "Finding discriminates between two hypotheses for how stream populations offset downstream drift (production vs colonization)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Many European fire salamander larvae, which are deposited by their mothers in small forest streams, are swept downstream into stretches where trout prey on them. Two hypotheses explain how stream populations persist despite such losses. According to the colonization hypothesis, the losses are offset by animals gradually working their way back upstream, typically as they mature; according to the production hypothesis, females simply produce more young upstream than the stream there can support, so the loss of the swept-away surplus does no lasting harm. Malwina Schafft and colleagues tagged individual larvae in an artificial creek with an adjustable flow and concluded that the larvae’s movements favored the production hypothesis.",
+      "stem": "Which finding from Schafft and colleagues’ study, if true, would most directly support their conclusion?",
+      "options": [
+        "Even the largest larvae seldom made headway against the current, never covering more than about 30 centimeters, whereas many were carried more than 10 meters downstream.",
+        "Simulated floods increased the number of larvae swept downstream, and the increase lasted for several days after each flood.",
+        "Many larvae that had been swept downstream later made their way back upstream, past the trap in which they had first been caught, as they grew larger over the following weeks.",
+        "Larvae in the creek spent most of their time in the parts of the channel where the water flowed most slowly."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The two hypotheses differ on whether swept-away animals are replaced by animals “gradually working their way back upstream, typically as they mature.” If even the largest larvae seldom made headway against the current, never covering more than about 30 centimeters, while many were carried more than 10 meters downstream, upstream movement could not make up the losses. That leaves the production hypothesis, in which a surplus of young upstream offsets the drift, so choice A most directly supports the team’s conclusion.",
+      "distractors": {
+        "B": {
+          "recipe": "TRAP: consistent with both hypotheses",
+          "why_wrong": "Both hypotheses accept that larvae are swept downstream; showing that floods increase drift says nothing about how the losses are made up."
+        },
+        "C": {
+          "recipe": "OPP: the colonization hypothesis's prediction",
+          "why_wrong": "Larvae regularly returning upstream would show the losses being made up by upstream movement, which favors the colonization hypothesis instead."
+        },
+        "D": {
+          "recipe": "OFF: an irrelevant property of the same animals",
+          "why_wrong": "Where larvae prefer to sit in the channel does not bear on whether drift losses are offset by upstream movement or by surplus production."
+        }
+      },
+      "models": [
+        "3.15",
+        "3.48",
+        "3.9"
+      ],
+      "word_count": 109,
+      "sources": [
+        {
+          "what": "Schafft, Wagner, Schuetz, Veith 2022 Scientific Reports 12:3275, A near-natural experiment on factors influencing larval drift in Salamandra salamandra: larvae deposited in first- and second-order streams, often drifted downstream into the brown trout region (predation risk high); drift compensated either by excess production of offspring upstream (production hypothesis) or by upstream movement, usually by older life stages (colonization hypothesis); closed artificial creek with controllable flow, larvae individually tagged (VIAlpha); upstream movements rare and only about 30 cm, downstream drift beyond 10 m; simulated floods increased drift for several days; larvae mainly in low-flow areas; results support the production hypothesis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8885912/"
+        }
+      ],
+      "notes": "Band 7 moves: two named views defined in earlier sentences; the key needs the inference that negligible upstream movement leaves surplus production as the only offset (rules out the rival); B is a TRAP consistent with both (true flood result), C the rival's prediction, D an irrelevant property of the same animals (true low-flow preference). The drift-probability result (smaller, poorly fed larvae drift more) was kept out of the options because it could be read as support. 'Even the largest' is a hypothetical detail the stem's 'if true' covers. First name from the PMC author list (Malwina Schafft). Life science, Germany. Duplicate checks: fire salamander, larval drift, Schafft, Veith, production hypothesis, colonization hypothesis: no item.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "key A paraphrased away from the passage wording (\"working their way back upstream\")",
+          "lengthened C slightly for key-length balance"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "T1_compete with two named views and a TRAP, OPP and OFF set, but the key is the direct negation of the rival (little upstream movement), with no unexpected route or missing premise; C plainly matches the colonization view, so a strong student settles it in two steps."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w11b4_04",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: a combined channel beats each single channel on both measures (cross-cell comparison); distractors are accurate comparisons of the wrong cells plus an additive misreading",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "When fall armyworm, a moth whose caterpillars devour maize, spread across Africa after 2016, many farmers had never encountered it. In western Uganda, an extension campaign taught farmers to identify and manage the pest through three channels: interactive radio programs, text messages, and video screenings in villages. Surveying 607 maize farmers, Justice A. Tambo and colleagues estimated how much better farmers exposed to each channel or combination of channels performed than farmers who took no part in the campaign, and they concluded that pairing video with radio produced larger gains, in both knowledge and practices adopted, than either channel did alone.",
+      "stem": "Which choice best describes data from the table that support Tambo and colleagues’ conclusion?",
+      "options": [
+        "Farmers reached by video alone gained more in knowledge than did farmers reached by radio alone, but they gained less than those farmers did in the number of management practices adopted.",
+        "Farmers reached by radio and text messages gained more in management practices adopted than did farmers reached by radio and video.",
+        "Farmers reached by both radio and video gained about 28% in knowledge and 64% in practices adopted, compared with no more than 18% and 46% for farmers reached by either channel alone.",
+        "Farmers reached by both radio and video gained more in knowledge than the gains of farmers reached by radio alone and by video alone added together."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Estimated Gains of Ugandan Maize Farmers over Farmers Who Did Not Take Part in a Fall Armyworm Campaign",
+        "columns": [
+          "Campaign channel(s)",
+          "Gain in overall knowledge score (%)",
+          "Gain in number of management practices adopted (%)"
+        ],
+        "rows": [
+          [
+            "Radio only",
+            "14.5",
+            "45.7"
+          ],
+          [
+            "Video only",
+            "17.5",
+            "38.4"
+          ],
+          [
+            "Radio and video",
+            "28.4",
+            "63.9"
+          ],
+          [
+            "Radio and text messages",
+            "29.2",
+            "73.9"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion compares radio and video together with each channel alone, on both knowledge and practices adopted. In the table, farmers reached by radio and video gained 28.4% in knowledge and 63.9% in practices, while the single channels gained at most 17.5% (video) in knowledge and at most 45.7% (radio) in practices. Choice C reports this, so it supports the conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate comparison of the two single channels",
+          "why_wrong": "It is true (17.5% vs. 14.5% in knowledge; 38.4% vs. 45.7% in practices), but it compares the single channels with each other and never looks at radio and video combined."
+        },
+        "B": {
+          "recipe": "IRREL: accurate comparison of the wrong cells (a different combination)",
+          "why_wrong": "It is true (73.9% vs. 63.9%), but comparing two combinations says nothing about whether pairing video with radio beats each channel alone."
+        },
+        "D": {
+          "recipe": "INACC: additive misreading",
+          "why_wrong": "Radio alone and video alone together come to 14.5% + 17.5% = 32.0%, which is more than the 28.4% gain for radio and video, so the statement is false."
+        }
+      },
+      "models": [
+        "3.26",
+        "3.16",
+        "2.42"
+      ],
+      "word_count": 101,
+      "sources": [
+        {
+          "what": "Tambo, Aliamo, Davis, Mugambi, Romney, Onyango, Kansiime, Alokit, Byantwale 2019 PLoS ONE 14(8): e0220844, The impact of ICT-enabled extension campaign on farmers' knowledge and management of fall armyworm in Uganda: interactive radio, SMS and village video screenings; survey of 607 maize farmers in western Uganda (Masindi, Buliisa); Table 5 kernel matching ATT in % vs non-participants: radio 14.51 knowledge / 45.72 adoption, video 17.50 / 38.36, radio+video 28.39 / 63.89, radio+SMS 29.18 / 73.86; abstract: greater gains when video is complemented by radio; FAW in Africa since 2016",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6703685/"
+        }
+      ],
+      "notes": "Band 7 moves: cross-cell comparison (the combined row against two single rows on two measures); distractors are accurate comparisons of the wrong cells in the key's frame (A, B) and one false additive reading (D). Values are the paper's kernel-matching ATT percentages rounded to one decimal; the radio+SMS+video row (larger still) is left out because the conclusion is about radio and video against each alone, as the abstract states it. Column labels follow the source's 'overall FAW knowledge score' and 'adoption of FAW management practices' (number adopted). First name from the PMC author list (Justice A. Tambo). Agricultural extension, Uganda. Duplicate checks: fall armyworm, Tambo, SMS extension, video screening: no item.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "key C reworded so it does not restate the claim (\"compared with no more than 18% and 46% for either channel alone\"); all table values checked against Table 4 kernel-matching ATT %",
+          "A lengthened for key-length balance"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Cross-cell comparison on two measures with an additive trap (D) is the band-7 recipe, but A and B are not in the key's sentence frame and are easy to set aside; even reworded, the key is found by reading one row against two."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w11b4_05",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation: amusement at a rule-maker plus the implication that his rules will be outwitted (two-part, indirect claim)",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "The Busie Body is a 1709 play by Susanna Centlivre. Miranda, a wealthy heiress, hears that Sir Jealous Traffick, a merchant who acquired an admiration for Spanish customs while residing in Spain, keeps his daughter, Isabinda, concealed from the sight of all men and even vows to propose legislation requiring women to wear veils. Miranda treats his strictness as a cause for amusement rather than alarm, implying that such rules are bound to be outwitted: ______",
+      "stem": "Which quotation from The Busie Body most effectively illustrates the claim?",
+      "options": [
+        "“Unhappy Isabinda! Was ever any thing so unaccountable as the Humour of Sir Jealousie Traffick.”",
+        "“No, I have Liberty, Wench, that she wants; what would she give now to be in this dissabilee in the—open Air, nay more, in pursuit of the young Fellow she likes; for that’s my Case, I assure thee.”",
+        "“Ha, ha, ha, ha, ha, ha, ha; Oh, I shall die with Laughing.—The most Romantick Adventure: Ha, ha! what does the odious young Fop mean? A Hundred Pieces to talk an Hour with me; Ho, ha.”",
+        "“Ha, ha, ha, how the old Fool torments himself! Suppose he could introduce his rigid Rules—does he think we cou’d not match them in Contrivance?”"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: Miranda is amused by Sir Jealous’s strictness, and she implies that his rules will be outwitted. In choice D she laughs at how “the old Fool torments himself” and then asks whether he thinks women “cou’d not match” his “rigid Rules” “in Contrivance,” that is, in clever scheming. Her laughter shows the amusement, and her question implies that any rules he makes will be matched and defeated.",
+      "distractors": {
+        "A": {
+          "recipe": "nearby emotion (pity and bafflement rather than amusement)",
+          "why_wrong": "Miranda pities Isabinda and finds Sir Jealous’s temper “unaccountable,” but she neither laughs at his strictness nor suggests that it will be outwitted."
+        },
+        "B": {
+          "recipe": "half-match / keyword lure (liberty)",
+          "why_wrong": "Miranda contrasts her own freedom with Isabinda’s lack of it; she does not mock Sir Jealous or imply that his rules will be defeated."
+        },
+        "C": {
+          "recipe": "half-match (amusement at something else)",
+          "why_wrong": "Miranda is laughing, but at a suitor’s offer to pay to talk with her, not at Sir Jealous’s rules, and nothing here suggests outwitting anyone’s restrictions."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.34",
+        "2.26"
+      ],
+      "word_count": 76,
+      "sources": [
+        {
+          "what": "Susanna Centlivre, The Busie Body (first edition, 1709; Augustan Reprint Society facsimile text), Project Gutenberg ebook #16740: dramatis personae (Sir Jealous Traffick, a merchant who had lived in Spain, admirer of Spanish customs, father to Isabinda; Isabinda kept from the sight of all men; Miranda an heiress); Act I park scene, Miranda's lines to Patch quoted exactly (italic underscores dropped, -- as em dash, straight apostrophes curled); introduction: opened at Drury Lane May 12, 1709",
+          "url": "https://www.gutenberg.org/ebooks/16740"
+        }
+      ],
+      "notes": "Band 7 moves: indirect claim verb ('implying'); key needs both the amusement and the implication carried by a rhetorical question ('match them in Contrivance'); wrong options are the same speaker in nearby states (pity, pride in liberty, laughter at another matter). The more explicit 'Let the Tyrant Man make what Laws he will' line that follows was kept out so there is one key. Quotations checked by string match against the Gutenberg text. Avoided lines with period slurs. Literary author not in any file (Centlivre, Busie Body, Marplot: no hits).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "introduction corrected: Miranda already knows Isabinda is confined; she hears news of it from Patch, including Sir Jealous's vow to bring in a bill for women to wear veils (Act I); all four quotations confirmed word for word against Gutenberg #16740"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "The key opens with laughter and names the \"rigid Rules\", so the amusement-plus-outwitting claim is matched by surface cues; only C competes, and it is about a different subject. The fixed text leaves little room to harden."
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w11b4_06",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an interview supports a two-sided argument (promotion sustains livelihoods and changes the practice) stated against a simpler view",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "For centuries, households in the Poirino highlands of northwestern Italy have raised the golden humped tench, a variety of freshwater fish, in artificial ponds called peschiere, which also supplied water for livestock and for irrigating fields. In recent years the fish has been promoted as a regional delicacy through a Slow Food presidium and a Protected Designation of Origin. Such promotion can look like a simple way of safeguarding a tradition. Drawing on interviews with people who raise or once raised tench, Alessandro Delpero and Gabriele Volpato argue instead that it is keeping the fish important to local livelihoods while also changing how the fish is farmed.",
+      "stem": "Which quotation from the interviews would best support Delpero and Volpato’s argument?",
+      "options": [
+        "“Calling our tench a protected specialty has let families here go on raising it exactly as their grandparents did, in the same small ponds and in the same way. The labels changed what people call the fish, but nothing about the work of raising it has changed at all.”",
+        "“Because restaurants and specialty shops now ask for our tench by name, raising it still brings in money that makes the ponds worth keeping. But some producers who sell that way have dug new ponds and feed their fish grain, which is not how tench was raised here before.”",
+        "“What really endangers the tench is not the market but pesticides washing in from the fields and crayfish from elsewhere that invade the ponds. Those problems would be just as serious whether or not anyone had ever promoted the tench as a specialty.”",
+        "“Every May there used to be a tench and asparagus fair in Poirino where people came to eat fried tench. For us the fish was never only food; it was part of what it meant to belong to this place, and the older people still talk about those Sundays.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Delpero and Volpato reject the view that promotion simply safeguards a tradition; they argue that it keeps the fish “important to local livelihoods while also changing how the fish is farmed.” In choice B, the farmer says that demand from restaurants and shops “still brings in money that makes the ponds worth keeping,” the livelihood part, and that some producers “have dug new ponds and feed their fish grain,” which “is not how tench was raised here before,” the change. Only this quotation supports both parts of the argument.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: sides with the view the text rejects",
+          "why_wrong": "The speaker says nothing about raising the fish has changed, which is the simple safeguarding view that Delpero and Volpato argue against."
+        },
+        "C": {
+          "recipe": "TRAP: shifts the question to threats that do not depend on promotion",
+          "why_wrong": "Pesticides and invading crayfish threaten tench farming, but the speaker says these threats have nothing to do with promotion, so the quotation says neither that promotion supports livelihoods nor that it changes farming."
+        },
+        "D": {
+          "recipe": "OFF: the fish as a marker of identity",
+          "why_wrong": "It shows how much the fish has meant to local people, but it says nothing about how promotion has affected livelihoods or changed the way the fish is farmed."
+        }
+      },
+      "models": [
+        "3.32",
+        "3.21",
+        "3.33"
+      ],
+      "word_count": 107,
+      "sources": [
+        {
+          "what": "Delpero, Volpato 2022 Journal of Ethnobiology and Ethnomedicine 18:31, Integrated pond aquaculture and regional identity: ethnobiology of the golden humped tench of Poirino highlands, Northwest Italy: tinca gobba dorata bred for centuries in artificial ponds (peschiere) also used to water livestock and irrigate fields, managed by every peasant household; semi-structured interviews (n = 23) with current and former tench farmers, May-September 2021; Slow Food presidium and PDO designation; buyers include local restaurants and typical-product shops; new peschiere built and production intensified (e.g., using cereals) in Ceresole d'Alba; threats from livelihood change, pesticides and invasive species; tench and asparagus fair in Poirino every second Sunday of May from 1954 to 2020; gastronomic valorization sustaining the fish's role in livelihoods and identity but transforming tench farming in controversial ways",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8996491/"
+        }
+      ],
+      "notes": "Band 7 moves: the claim sits in the authors' rebuttal of a simpler view (stated as an unattributed 'can look like'); quotations argue at 45 to 55 words; A sides with the rejected view (OPP), C is a reconciliation that misses the claim (threats unrelated to promotion), D an identity point. No wrong option supports only the livelihood half or only the change half. All quotations are invented, unattributed farmer remarks; each fact in them is on the cited page (restaurants and shops as buyers, new ponds and cereal feeding, pesticides and invasive species, the May fair with fried tench and asparagus); checked clause by clause and written in my own words (6-word overlap with the page text checked by script). Names from the PMC author list. Anthropology and food heritage, Italy. Duplicate checks: tench, tinca, peschiere, Poirino, Slow Food presidium, Delpero: none. Phrase search for the invented quotations: DuckDuckGo and Brave returned no parsable results from this shell (search unavailable), so distinctive phrases were checked by script against the cited page and every bank and pending-wave file (no 6-word run shared).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "option C: the invasive species on the page is the Louisiana crayfish, not fish (\"fish from elsewhere\" changed to \"crayfish from elsewhere\")",
+          "option D: the fair was a tench and asparagus fair where fried tench was sold; \"fried tench with asparagus\" (a dish not on the page) reworded",
+          "dropped \"small\" before the ponds (0.5 to 2 ha); every clause of the four invented quotations rechecked against PMC8996491; 3 distinctive phrases searched on the web, no published match"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Quotations of 43 to 49 words that argue, claim inside a rebuttal, OPP and TRAP distractors as in the recipe; but the two-part rule bars a half-match, so B is the only option that names both income and a change in farming, which a strong student spots quickly."
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w11b4_07",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: treated vs untreated within each fertilizer, for both varieties (the gap depends on the fertilizer); distractors are accurate comparisons along the wrong axis",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Patients in hospital intensive care units (ICUs) frequently sleep poorly, and the nighttime noise and illumination in these units are considered likely contributors. Rong-fang Hu and colleagues monitored 14 healthy volunteers in a sleep laboratory across three nights: an ordinary night, a night with recorded ICU noise and ICU-level lighting, and a night with identical noise and lighting during which the volunteers wore earplugs and eye masks. Among other measurements, the researchers tracked rapid eye movement (REM) sleep, one of the distinct stages of sleep. They found that earplugs and eye masks counteracted the effects of the noise and lighting on REM sleep: under the ICU conditions, ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "wearing earplugs and eye masks raised the share of sleep spent in REM sleep from 9.3% to 12.9% and cut the time before REM sleep began from about 147 to about 106 minutes.",
+        "the share of sleep spent in REM sleep was 9.3%, compared with 10.9% on the ordinary night, and REM sleep began about 25 minutes later than it had begun on the ordinary night.",
+        "wearing earplugs and eye masks raised total sleep time from about 455 minutes to about 475 minutes, which was also longer than the volunteers slept on the ordinary night.",
+        "wearing earplugs and eye masks raised the share of sleep spent in REM sleep, though REM sleep began later than it did when the volunteers did not wear them."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Sleep of 14 Healthy Volunteers on Three Nights in a Sleep Laboratory",
+        "columns": [
+          "Measure",
+          "Ordinary night",
+          "ICU noise and light",
+          "ICU noise and light with earplugs and eye masks"
+        ],
+        "rows": [
+          [
+            "Total sleep time (minutes)",
+            "456.0",
+            "454.7",
+            "475.1"
+          ],
+          [
+            "REM sleep (% of total sleep time)",
+            "10.9",
+            "9.3",
+            "12.9"
+          ],
+          [
+            "Time until first REM sleep (minutes)",
+            "121.8",
+            "146.9",
+            "105.7"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement concerns how earplugs and eye masks changed REM sleep under ICU noise and light, so the data must compare the two ICU nights, with and without them. With earplugs and eye masks, the share of sleep spent in REM sleep rose from 9.3% to 12.9%, and the time before the first REM sleep fell from 146.9 to 105.7 minutes. Choice A reports both changes.",
+      "distractors": {
+        "B": {
+          "recipe": "IRREL: accurate comparison of the wrong pair of conditions (ordinary night vs. ICU night)",
+          "why_wrong": "It is true (9.3% vs. 10.9%; 146.9 vs. 121.8 minutes), but it shows only that the noise and light disrupted REM sleep; it never looks at the night with earplugs and eye masks, so it cannot show that they counteracted that disruption."
+        },
+        "C": {
+          "recipe": "IRREL: accurate comparison on the wrong measure (total sleep, not REM sleep)",
+          "why_wrong": "It is true (475.1 vs. 454.7 and 456.0 minutes), but total sleep time is not REM sleep, and the noise and light had barely changed it, so it says nothing about counteracting their effects on REM sleep."
+        },
+        "D": {
+          "recipe": "INACC: one clause misread",
+          "why_wrong": "REM sleep began sooner with earplugs and eye masks (105.7 minutes) than without them (146.9 minutes), not later."
+        }
+      },
+      "models": [
+        "3.46",
+        "3.38",
+        "2.14"
+      ],
+      "word_count": 108,
+      "sources": [
+        {
+          "what": "Hu, Jiang, Zeng, Chen, Zhang 2010 Critical Care 14:R66, Effects of earplugs and eye masks on nocturnal sleep, melatonin and cortisol in a simulated intensive care unit environment: 14 healthy subjects, polysomnography in a sleep laboratory on adaptation, baseline, recorded ICU noise and light (NL), and NL plus earplugs and eye masks (NLEE) nights; Table 1 means: total sleep time 456.0 / 454.7 / 475.1 min, REM% 10.9 / 9.3 / 12.9, REM latency 121.8 / 146.9 / 105.7 min; earplugs and eye masks gave more REM time and shorter REM latency (P < 0.05); ICU noise and light thought to disrupt sleep in ICU patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2887188/"
+        }
+      ],
+      "notes": "Reviewer replacement (w11b4 review): the Trichoderma rice subject repeated the idea of live Q1_P5_control w3b3_15 (chickpea rhizobia inoculation vs control) and pending w6b6_20 (okra mycorrhizal inoculation under two water regimes). Band 6. P5 with a third condition: the key must compare the two ICU nights, not the ordinary night with an ICU night (B, an accurate reading of the wrong pair), and must use the REM rows, not total sleep (C, accurate but the wrong measure); D misreads one clause. Values copied from Table 1 (means; SDs dropped); the adaptation night is left out. First name from the article record (Rong-fang Hu). Health and sleep science, China. Duplicate checks: earplug, eye mask, sleep laboratory, polysomnography, REM sleep, ICU, melatonin, Hu Rong-fang: no item on this study or on sleep aids (other REM items are the official fur seal item and a pigeon pupil CID item; the ICU hit is a neonatal lullaby item).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [
+          "REPLACED: the Trichoderma rice subject repeated the idea of live Q1_P5_control w3b3_15 (chickpea rhizobia inoculation) and pending w6b6_20 (okra mycorrhizal inoculation under two water regimes); the original option C was also algebraically equivalent to the key (the fertilizer gap among untreated plants larger than among treated plants is the same difference of differences), a second defensible option",
+          "new subject: earplugs and eye masks in a simulated ICU (Hu et al. 2010 Critical Care), values copied from Table 1, claimed in claims.txt; written by the reviewer, so it needs its safety solve from the lead"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.hard.w11b4_08",
+      "template": "Q2_P5_control",
+      "subtype": "Data description: change from baseline in treated vs control groups, by sex, with a second outcome measure that does not bear on the claim",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Office workers often spend most of the workday sitting. In a trial in local government offices in Leicester, Liverpool, and Greater Manchester, England, Charlotte L. Edwardson and colleagues assigned office teams at random to one of three conditions: a program called SMART Work and Life, which offered online education, goal setting, and support from trained workplace champions to help employees sit less; the same program plus a height-adjustable desk that allowed employees to work standing; or no intervention. Using a small device worn on the thigh, the team measured each employee’s daily sitting and standing time. They concluded that adding the desk made the program far more effective at cutting the time employees spent sitting.",
+      "stem": "Which choice best describes data from the table that support Edwardson and colleagues’ conclusion?",
+      "options": [
+        "Over 12 months, employees given the program alone increased their daily standing time slightly, whereas employees who received no intervention decreased theirs.",
+        "Over 12 months, employees given the program and a desk cut their daily sitting time by 53.7 minutes, whereas employees who received no intervention at all increased theirs by 15.6 minutes.",
+        "Over 12 months, employees given the program and a desk cut their daily sitting time by 53.7 minutes, more than five times the 9.4-minute cut among employees given the program alone.",
+        "Over 12 months, employees given the program alone cut their daily sitting time by more minutes than did employees given the program and a desk."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Daily Sitting and Standing Time of Office Employees in a 12-Month Trial",
+        "columns": [
+          "Group",
+          "Daily sitting time at start (minutes)",
+          "Change in daily sitting time after 12 months (minutes)",
+          "Change in daily standing time after 12 months (minutes)"
+        ],
+        "rows": [
+          [
+            "No intervention",
+            "596.5",
+            "+15.6",
+            "−5.6"
+          ],
+          [
+            "Program only",
+            "601.7",
+            "−9.4",
+            "+0.1"
+          ],
+          [
+            "Program and height-adjustable desk",
+            "610.4",
+            "−53.7",
+            "+32.8"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion is about what the desk added to the program, so the data must set the program-and-desk group beside the program-only group. Over 12 months, employees given the program and a desk cut their daily sitting time by 53.7 minutes, while those given the program alone cut theirs by only 9.4 minutes; 53.7 is more than five times 9.4. Choice C states this comparison.",
+      "distractors": {
+        "A": {
+          "recipe": "IRREL: accurate comparison on the wrong measure and the wrong groups",
+          "why_wrong": "It is true (+0.1 vs. −5.6 minutes), but it concerns standing time in the two groups without desks, so it says nothing about what adding the desk did to sitting time."
+        },
+        "B": {
+          "recipe": "TRAP: accurate comparison with the wrong comparison group (control instead of program only)",
+          "why_wrong": "It is true (−53.7 vs. +15.6 minutes), but the desk group also received the program, so comparing it with the no-intervention group cannot separate the desk’s effect from the program’s; that requires the program-only group."
+        },
+        "D": {
+          "recipe": "INACC: false reading",
+          "why_wrong": "Employees given the program alone cut their sitting time by 9.4 minutes, far less than the 53.7 minutes cut by employees given the program and a desk."
+        }
+      },
+      "models": [
+        "3.43",
+        "3.1",
+        "2.3"
+      ],
+      "word_count": 115,
+      "sources": [
+        {
+          "what": "Edwardson, Biddle, Clemes, Davies, Dunstan, Eborall et al. 2022 BMJ 378:e069288, Effectiveness of an intervention for reducing sitting time and improving health in office workers: three arm cluster randomised controlled trial: 78 clusters, 756 desk-based employees of six councils in Leicester, Liverpool and Greater Manchester; SWAL (online education session, goal setting, workplace champions, senior leader support) vs SWAL plus height adjustable desk vs usual practice; activPAL worn on the thigh; Table 2 (12-month sample): baseline daily sitting 596.5 / 601.7 / 610.4 min, change +15.6 / -9.4 / -53.7; standing change -5.6 / +0.1 / +32.8; adding the desk threefold more effective",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9382450/"
+        }
+      ],
+      "notes": "Reviewer replacement (w11b4 review): the Ghana school meals subject was a second school-meals program evaluation beside live CoE w3b3_11 (India school meals and attendance), the writer flag. Band 6. Design wrinkles from the recipe: a third condition and a second outcome. The key compares the two program groups; B is an accurate trap with the wrong comparison group (control), A an accurate reading of the wrong measure and groups, D a false reading. Values copied from Table 2 (12-month analysis sample; SDs dropped). First name from the article record (Charlotte L. Edwardson). Workplace health, England. Duplicate checks: standing desk, height-adjustable, sit-stand, sitting time, sedentary, SMART Work, Edwardson, office workers: none on workplace sitting (sedentary hits are bone-strength, accelerometer and mortality items; the office hits are a plants-in-offices item and a FOMO item).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "REPLACED (writer flag upheld): a second school-meals program evaluation beside live CoE w3b3_11 (India school meals) reads as an idea repeat",
+          "new subject: SMART Work and Life with and without height-adjustable desks (Edwardson et al. 2022 BMJ), values copied from Table 2, claimed in claims.txt; written by the reviewer, so it needs its safety solve from the lead"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P67_criterion.hard.w11b4_09",
+      "template": "Q1_P67_criterion",
+      "subtype": "Data completion: reference patterns stated in the passage applied to archaeological samples in the table to reach a conclusion about fuel use",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "At an Iron Age farming settlement in Vlaardingen, in the peatlands of the western Netherlands, residents could have fueled their fires with wood, peat, or cattle dung, though wood was the least plentiful. To tell these fuels apart, a research team burned reference samples of each and examined the ash under a microscope. Wood ash contained about 150 phytoliths (microscopic silica particles from plants) per field of view and no siliceous aggregates; peat ash contained only 5 to 11 phytoliths per field but did contain aggregates; and cattle-dung ash contained about 500 phytoliths per field and no aggregates. Applying these patterns to five ash samples from the site, the team found evidence that ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "the residents burned mostly wood, since every sample from the site contained more phytoliths per field of view than the reference ash from peat did.",
+        "the residents preferred peat to cattle dung as a fuel, since ash resembling peat ash was found in three of the five samples and ash resembling dung ash in only two.",
+        "the residents burned both peat and wood, since samples 1039, 1214, and 5113 contained siliceous aggregates and samples 1154 and 993 contained more phytoliths per field of view than wood ash did.",
+        "the residents burned both cattle dung and peat, since two samples had more than 400 phytoliths per field of view and no aggregates, while three had aggregates and fewer than 35 phytoliths."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Phytoliths and Siliceous Aggregates in Five Ash Samples from an Iron Age Site at Vlaardingen",
+        "columns": [
+          "Sample",
+          "Mean number of phytoliths per field of view",
+          "Siliceous aggregates present?"
+        ],
+        "rows": [
+          [
+            "1154",
+            "490",
+            "no"
+          ],
+          [
+            "993",
+            "424",
+            "no"
+          ],
+          [
+            "1039",
+            "30",
+            "yes"
+          ],
+          [
+            "1214",
+            "25",
+            "yes"
+          ],
+          [
+            "5113",
+            "19",
+            "yes"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The passage gives the reference patterns: dung ash has about 500 phytoliths per field and no aggregates, while peat ash has very few phytoliths and does contain aggregates. In the table, samples 1154 and 993 have 490 and 424 phytoliths and no aggregates, matching dung ash, and samples 1039, 1214, and 5113 have aggregates and only 30, 25, and 19 phytoliths, matching peat ash far better than wood or dung ash. So the residents burned both cattle dung and peat, as choice D states.",
+      "distractors": {
+        "A": {
+          "recipe": "WDIR: the proxy applied the wrong way",
+          "why_wrong": "Having more phytoliths than peat ash does not make a sample wood ash: two samples have far more than wood ash’s 150, matching dung, and the other three have aggregates and few phytoliths, matching peat."
+        },
+        "B": {
+          "recipe": "OUTS: a conclusion the display cannot settle",
+          "why_wrong": "The table shows which fuel each sample came from, not how much of each fuel the residents burned or which they preferred; counting samples cannot show a preference."
+        },
+        "C": {
+          "recipe": "WDIR: the proxy misapplied in one clause (more phytoliths than wood ash read as wood)",
+          "why_wrong": "Samples 1154 and 993 do contain more phytoliths than wood ash’s 150, but at 490 and 424 per field of view with no aggregates they match cattle-dung ash (about 500), not wood ash, so the table points to dung rather than wood."
+        }
+      },
+      "models": [
+        "3.22",
+        "3.27",
+        "3.2"
+      ],
+      "word_count": 114,
+      "sources": [
+        {
+          "what": "Braadbaart, van Brussel, van Os, Eijskoot 2017 The Holocene 27(11):1682-1693 (open access via PMC), Fuel remains in archaeological contexts: experimental and archaeological evidence for recognizing remains in hearths used by Iron Age farmers who lived in peatlands: Iron Age peatland site Vlaardingen-De Vergulde Hand West, the Netherlands; peat and cattle dung readily available, wood less abundant; reference ashes of wood (Fraxinus 152, Alnus 154 phytoliths per field view, no siliceous aggregates), peat (reed 5, sphagnum 11, sedge 9, aggregates present) and cattle dung (485, 546, no aggregates); archaeological ash samples 1154 (490, no), 993 (424, no), 1039 (30, yes), 1214 (25, yes), 5113 (19, yes); 1154 and 993 most likely from cattle dung, 1039, 1214 and 5113 resemble peat ash; Iron Age farmers used peat, cattle dung and wood",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6187847/"
+        }
+      ],
+      "notes": "Band 7 moves: the passage supplies the reading rule (reference patterns for three fuels) that must be applied to the table; the blank asks for a conclusion about the world; options are compound clauses of about 25 to 35 words; distractors are the proxy applied the wrong way (A), a claim the display cannot settle (B), and a compound with one false clause (C). The team is unnamed (first author's given name appears only as an initial in the record). The key does not exclude wood, which the paper's char analysis also found. Archaeology, the Netherlands. Duplicate checks: Vlaardingen, Vergulde Hand, dung fuel, peat fuel, siliceous aggregates, Braadbaart: none; other phytolith items concern dental calculus and tea.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [
+          "journal confirmed as The Holocene 27(11) (Europe PMC record, DOI 10.1177/0959683617702231)",
+          "\"farmstead\" changed to \"farming settlement\"; \"the team concluded that\" softened to \"the team found evidence that\" (the paper calls peat use \"possible\" from the aggregates and its overall result \"strong indications\")",
+          "option C rebuilt as a proxy misapplied in one clause (more phytoliths than wood ash read as wood) instead of a plainly false number"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 7",
+        "why": "The display must be read through the passage's reference patterns (a proxy), the blank concludes about the world, options are compound clauses of 25 to 35 words, and after the C rebuild the distractors are the recipe set (A and C the proxy applied the wrong way through true clauses, B a claim the display cannot settle); none falls to one stated number."
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w11b4_10",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation: a sudden urge to return home in the midst of an exciting journey (two-part claim)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "From the Life of a Good-for-Nothing is an 1826 novella by Joseph von Eichendorff, translated in 1889 by A. L. Wister. Sent out into the world by his father, the narrator, a miller’s son, rides toward Vienna on the back of a stranger’s carriage. Though thrilled to be on his way, he is soon gripped by a sudden urge to return home: ______",
+      "stem": "Which quotation from From the Life of a Good-for-Nothing most effectively illustrates the claim?",
+      "options": [
+        "“Behind me vanished my native village with its gardens and church-tower, before me appeared fresh villages, castles, and mountains, beneath me on either side the meadows in the tender green of spring flew past, and above me countless larks were soaring in the blue air.”",
+        "“And the most curious sensation overcame me; I felt as if I must turn and run back; but I stuck my fiddle between my coat and my vest, settled myself on the foot-board, and went to sleep.”",
+        "“I was ashamed to shout aloud, but I exulted inwardly, and shuffled about so on the foot-board behind the carriage that I well-nigh lost my fiddle from under my arm.”",
+        "“I put my hand in my pocket—the few coins I had possessed were gone. They must have been jerked out by my shuffling on the foot-board behind the carriage.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that, although the narrator is excited about his journey, he is suddenly gripped by an urge to return home. In choice B, a “curious sensation” overcomes him and he feels “as if I must turn and run back,” which is exactly that sudden urge to go back.",
+      "distractors": {
+        "A": {
+          "recipe": "keyword lure (native village) with the excitement only",
+          "why_wrong": "The narrator mentions his native village, but only as it vanishes behind him while he takes in the new sights; nothing shows a wish to return."
+        },
+        "C": {
+          "recipe": "half-match (thrill only)",
+          "why_wrong": "It shows how thrilled he is to be traveling but gives no sign that he wants to go home."
+        },
+        "D": {
+          "recipe": "off-target (a different trouble)",
+          "why_wrong": "It shows him discovering that he has lost his money, not feeling an urge to return home."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.36",
+        "2.10"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Eichendorff, From the Life of a Good-for-Nothing (1826), translated by Mrs. A. L. W. Wister, in The German Classics of the Nineteenth and Twentieth Centuries, vol. 5 (1913), Project Gutenberg ebook #12888, chapter I: quotations copied exactly (-- as em dash); father sends him off, rides behind the ladies' carriage toward Vienna",
+          "url": "https://www.gutenberg.org/ebooks/12888"
+        },
+        {
+          "what": "Wister's translation first published 1889 (Leaves from the Life of a Good-for-Nothing, Lippincott; Internet Archive record cu31924026173736, creators Eichendorff and Wister, A. L. (Annis Lee), 1830-1908, date 1889)",
+          "url": "https://archive.org/details/cu31924026173736"
+        }
+      ],
+      "notes": "Medium: two-part claim (thrilled, yet an urge to return), half-match and keyword-lure distractors from the same chapter. The memory sentence just before the key ('I could not but remember my village...') was kept out so there is one key. Author not in any file (Eichendorff, Taugenichts, Good-for-Nothing novella: no hits; the only 'good-for-nothing' hit is a Lagerlof item).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w11b4_11",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation: like the flock in one respect (resting in the shade), unlike it in another (no peace) (two-part claim)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "“The Nocturnal Song of a Nomadic Shepherd in Asia” is an 1831 poem by Giacomo Leopardi, translated in 1893 by Francis Henry Cliffe. In the poem, a shepherd addresses the moon and his flock. He observes that, like his flock, he often lies resting in the shade, but that unlike the flock, he finds no peace in resting: ______",
+      "stem": "Which quotation from “The Nocturnal Song of a Nomadic Shepherd in Asia” most effectively illustrates the claim?",
+      "options": [
+        "“And I as well on grassy plot in shade / My body oft have laid; / But weariness lies heavy on my soul; / And, seated, I am further from the goal / Of peace and sweet repose.”",
+        "“O thou, my flock that liest in repose! / Thrice blessed thou, unconscious of distress! / How much I envy thee!”",
+        "“If wings perchance had I / Above the clouds to fly, / And one by one the radiant stars to count, / Or like fierce thunder o’er the crags to roam, / I should be happier, thou my gentle flock, / I should be happier, virgin Moon on high.”",
+        "“Thou knowest, in truth, what tender love and sweet / Spring with its buds doth greet, / Why summer heats arise, and what device / Brings winter with its ice.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: the shepherd, like his flock, rests in the shade, but unlike the flock he finds no peace in doing so. In choice A he says that he, “as well,” has often laid his body “on grassy plot in shade,” matching the flock, but that “weariness lies heavy on my soul” and that, seated, he is “further from the goal / Of peace and sweet repose.”",
+      "distractors": {
+        "B": {
+          "recipe": "half-match (envy of the flock without the comparison of resting)",
+          "why_wrong": "The shepherd envies the resting flock, but he says nothing here about resting in the shade himself or failing to find peace when he does."
+        },
+        "C": {
+          "recipe": "off-target (a wish for a different life)",
+          "why_wrong": "The shepherd imagines being happier if he could fly or roam the crags; he does not compare his rest with his flock’s."
+        },
+        "D": {
+          "recipe": "off-target (speaker addressing the moon about nature)",
+          "why_wrong": "Here the shepherd tells the moon what it knows about the seasons; neither his flock nor his restlessness appears."
+        }
+      },
+      "models": [
+        "2.31",
+        "2.13",
+        "2.20"
+      ],
+      "word_count": 59,
+      "sources": [
+        {
+          "what": "Leopardi, Poems of Leopardi, translated by Francis Henry Cliffe (London: Remington, 1893), Project Gutenberg ebook #53020, 'The Nocturnal Song of a Nomadic Shepherd in Asia': stanzas addressed to the moon and to the flock; lines copied exactly",
+          "url": "https://www.gutenberg.org/ebooks/53020"
+        },
+        {
+          "what": "Canto notturno di un pastore errante dell'Asia composed at Recanati 1829-1830 and published in 1831 in the Florence edition of the Canti",
+          "url": "https://it.wikipedia.org/wiki/Canto_notturno_di_un_pastore_errante_dell%27Asia"
+        }
+      ],
+      "notes": "Medium: two-part (like vs unlike the flock) claim; B is the half-match (envy of the flock), C and D off-target lines that mention the flock or the moon. The earlier lines 'He sees the grass and flowers, / And, weary, resteth in nocturnal hours' were not offered because they could be read as resting without peace. Title as Cliffe gives it. Author not in any file (Leopardi, Nocturnal Song, Wandering Shepherd: no hits).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w11b4_12",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim (decoration, not shape) by removing the proposed cause",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Pottery manufactured in northwestern Iberia between the Neolithic and the Iron Age, roughly 6,000 to 2,000 years ago, changed considerably in style over that period. Using eye-tracking technology, Felipe Criado-Boado and colleagues recorded how present-day viewers’ eyes moved across images of five vessels, one representing each of five successive styles: viewers’ gaze moved predominantly horizontally over the earliest vessels and increasingly vertically over the later ones. The later vessels are also slightly taller relative to their width, but the team argues that this difference in shape cannot fully account for the change in viewers’ eye movements and that the vessels’ decoration also played a part.",
+      "stem": "Which finding, if true, would most directly support the team’s argument?",
+      "options": [
+        "Viewers spent about the same amount of time looking at each of the five vessels.",
+        "Viewers’ eyes moved up and down more over tall, narrow shapes than over short, wide ones, even when those shapes were shown as plain outlines with no decoration.",
+        "When the same plain vessel outline was shown with different decorative patterns added to it, the direction of viewers’ eye movements shifted with the pattern.",
+        "Viewers who were trained in archaeology identified the period of each vessel more accurately than other viewers did."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The team argues that the vessels’ slightly different shapes “cannot fully account for” the change in eye movements and that decoration “also played a part.” If the same outline drew different eye movements depending only on the decoration added to it, the shape could not be the whole cause, and the decoration would plainly be affecting where viewers looked. Choice C therefore most directly supports the argument.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target (viewing time, not direction of gaze)",
+          "why_wrong": "How long viewers looked says nothing about whether decoration or shape determined the direction of their eye movements."
+        },
+        "B": {
+          "recipe": "opposite side (the rival factor: shape alone)",
+          "why_wrong": "It shows that shape influences eye movements, which the team does not deny, but it says nothing about decoration and does nothing to show that shape cannot fully account for the change."
+        },
+        "D": {
+          "recipe": "wrong subject (expert recognition)",
+          "why_wrong": "Whether trained viewers can date the vessels does not show what caused the change in how viewers’ eyes moved."
+        }
+      },
+      "models": [
+        "2.21",
+        "2.38",
+        "2.6"
+      ],
+      "word_count": 105,
+      "sources": [
+        {
+          "what": "Criado-Boado, Alonso-Pablos, Blanco, Porto, Rodriguez-Paz, Cabrejas, Del Barrio-Alvarez, Martinez 2019 Scientific Reports 9:3985, Coevolution of visual behaviour, the material world and social complexity, depicted by the eye-tracking of archaeological objects in humans: eye scan paths over prehistoric pottery from the Neolithic to the Iron Age (ca 6000-2000 BP), five pots (one per style) from NW Iberia shown as photographs and drawings; horizontal movements dominant for earlier pots, vertical for later; aspect ratio slightly increases but the effect of decoration imposes the horizontal (styles 1-2) or vertical (styles 3-5) pattern",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6408451/"
+        }
+      ],
+      "notes": "Medium: one inference (remove the decoration and the shift should vanish); B gives the rival (shape) explanation, A and D off-target. The undecorated-outline test is hypothetical ('if true'); the passage states only what the paper reports (shape differences slight, decoration the main driver). First name from the PMC author list. Archaeology and perception, Spain. Duplicate checks: eye-tracking (other items are museum art viewing, spelling, puzzles), Criado-Boado, scan path, prehistoric pottery gaze: none.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "passage claim narrowed to what the paper says (shape \"could not fully\" explain the trend; decoration also matters), from \"produced primarily by the decoration\"",
+          "key C replaced: the old key (undecorated outlines draw the same eye movements over every vessel) contradicted the study's own Experiment 2, where outline eye movements tracked aspect ratio; new key follows Fig. 4 (decoration swapped on one outline shifts gaze)",
+          "B rewritten as the shape-only factor"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w11b4_13",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: one textile class compared with two others (two comparisons together)",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Microscopic fibers released by clothing during laundering are an important source of pollution in rivers and oceans. Ekaterina Vassilenko and colleagues laundered 37 different apparel fabrics five consecutive times and quantified how much fiber each released. Synthetic fabrics such as polyester fleece are frequently singled out as the principal source of these fibers, but the team determined that natural fabrics also shed substantially: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "cotton and wool fabrics lost about 27 milligrams of fiber per kilogram of fabric per wash, roughly the same amount that woven nylon fabrics lost per wash.",
+        "brushed or fleece polyester fabrics lost about 161 milligrams of fiber per kilogram of fabric per wash, roughly six times as much as woven nylon fabrics lost.",
+        "cotton and wool fabrics lost less fiber per wash than brushed or fleece polyester fabrics did, though they lost more than woven nylon fabrics did.",
+        "cotton and wool fabrics lost about 165 milligrams per kilogram per wash, slightly more than brushed or fleece polyester fabrics and six times as much as woven nylon."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Average Fiber Lost per Wash by Three Kinds of Clothing Fabric",
+        "columns": [
+          "Fabric",
+          "Fiber lost per wash (milligrams per kilogram of fabric)"
+        ],
+        "rows": [
+          [
+            "Polyester, mechanically treated (fleeces and brushed jerseys)",
+            "161"
+          ],
+          [
+            "Nylon, woven",
+            "27"
+          ],
+          [
+            "Cotton and wool",
+            "165"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement claims that natural fabrics also shed heavily, so the data must show cotton and wool losing about as much fiber as the synthetic fabrics known for shedding. The table shows cotton and wool losing 165 milligrams per kilogram per wash, slightly more than mechanically treated polyester (161) and about six times as much as woven nylon (27). Choice D reports this.",
+      "distractors": {
+        "A": {
+          "recipe": "WGRP: woven nylon's value attached to cotton and wool",
+          "why_wrong": "Cotton and wool lost about 165 milligrams per kilogram, not 27; 27 is the value for woven nylon."
+        },
+        "B": {
+          "recipe": "IRREL: accurate comparison of two synthetic fabrics",
+          "why_wrong": "It is true (161 vs. 27), but it concerns only synthetic fabrics and says nothing about natural ones."
+        },
+        "C": {
+          "recipe": "WDIR: first comparison reversed",
+          "why_wrong": "Cotton and wool lost more fiber per wash (165) than mechanically treated polyester did (161), not less."
+        }
+      },
+      "models": [
+        "2.27",
+        "2.28",
+        "2.18"
+      ],
+      "word_count": 64,
+      "sources": [
+        {
+          "what": "Vassilenko, Watkins, Chastain, Mertens, Posacka, Patankar, Ross 2021 PLoS ONE 16(7): e0250346, Domestic laundry and microfiber pollution: 37 consumer apparel textiles, five consecutive domestic laundry cycles; mechanically-treated polyester samples (fleeces and jerseys) 161 +/- 173 mg/kg per wash, nylon woven filament 27 +/- 14 mg/kg, cotton and wool 165 +/- 44 mg/kg; home laundry an important source of microfiber pollution; Table 1: jersey (mechanically treated) = sanded, brushed or piled",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8270180/"
+        }
+      ],
+      "notes": "Medium P3: two comparisons together (cotton/wool against treated polyester and against woven nylon). Values are the abstract's means; row labels follow the paper's classes (mechanically treated polyester = fleeces and sanded, brushed or piled jerseys). 165/27 = 6.1. First name from the PMC author list. Environmental science and technology, Canada. Duplicate checks: microfiber, microfibre, laundry shedding, lint trap, Vassilenko: none.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "\"microplastic pollution\" changed to \"pollution\" (cotton and wool fibers are not plastic); wording varied for register"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w11b4_14",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: drop from the well-watered to the water-stressed condition, compared across three crops",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Archaeologists reconstructing ancient agriculture have examined preserved plant remains for evidence of how much water crops received. To investigate how water availability affects traditional crops of arid regions, Francesca D’Agostini and colleagues cultivated landraces of sorghum, pearl millet, and finger millet at an agricultural research station in Patancheru, India, keeping some plants well watered and subjecting others to water stress. Water stress reduced the growth of all three crops, but finger millet was affected most severely: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "its total biomass fell from about 197 grams for well-watered plants to about 87 grams for water-stressed plants.",
+        "its total biomass fell from about 287 grams to about 49 grams, a drop of more than 80%, while the other two crops lost roughly half of theirs.",
+        "its well-watered plants produced more total biomass than the well-watered plants of either sorghum or pearl millet did, by roughly 90 grams or more.",
+        "its water-stressed plants produced more leaf biomass than the water-stressed plants of pearl millet did."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Average Biomass of Three Crops Grown Well Watered or under Water Stress (Grams per Two-Plant Container)",
+        "columns": [
+          "Crop",
+          "Total biomass, well watered",
+          "Total biomass, water stressed",
+          "Leaf biomass, well watered",
+          "Leaf biomass, water stressed"
+        ],
+        "rows": [
+          [
+            "Sorghum",
+            "184.2",
+            "90.7",
+            "24.0",
+            "14.8"
+          ],
+          [
+            "Pearl millet",
+            "196.8",
+            "86.7",
+            "10.8",
+            "8.0"
+          ],
+          [
+            "Finger millet",
+            "287.4",
+            "49.1",
+            "31.3",
+            "5.6"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "To show that finger millet was affected most, the data must compare its drop under water stress with the other crops’ drops. Finger millet’s total biomass fell from 287.4 to 49.1 grams, a loss of about 83%, while sorghum fell from 184.2 to 90.7 grams (about 51%) and pearl millet from 196.8 to 86.7 grams (about 56%). Choice B reports this comparison.",
+      "distractors": {
+        "A": {
+          "recipe": "WGRP: pearl millet's values attributed to finger millet",
+          "why_wrong": "About 197 and 87 grams are pearl millet’s totals; finger millet’s were 287.4 and 49.1 grams."
+        },
+        "C": {
+          "recipe": "IRREL: accurate comparison within the well-watered condition only",
+          "why_wrong": "Finger millet did produce the most biomass when well watered, but this says nothing about how much water stress reduced its growth."
+        },
+        "D": {
+          "recipe": "INACC: false reading",
+          "why_wrong": "Under water stress, finger millet produced 5.6 grams of leaf biomass, less than pearl millet’s 8.0 grams."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.14",
+        "2.19"
+      ],
+      "word_count": 77,
+      "sources": [
+        {
+          "what": "D'Agostini, Vadez, Kholova, Ruiz-Perez, Madella, Lancelotti 2022 Plants 11(8):1019, Understanding the relationship between water availability and biosilica accumulation in selected C4 crop leaves: an experimental approach: ten traditional landraces each of Sorghum bicolor, Pennisetum glaucum (pearl millet) and Eleusine coracana (finger millet) from the ICRISAT genebank, grown in lysimeters at ICRISAT, Patancheru, India, well-watered (irrigated) vs water-stressed (rain-fed in arid conditions); Table 1 means: total biomass sorghum WW 184.22 / WS 90.66 g, pearl millet 196.84 / 86.71, finger millet 287.42 / 49.10; leaf biomass 24.02 / 14.75, 10.76 / 8.03, 31.31 / 5.56; research relevant to archaeological and paleoenvironmental phytolith studies",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9031050/"
+        }
+      ],
+      "notes": "Medium P5: condition vs control compared across crops; values rounded to one decimal from Table 1 (one replication = one lysimeter of two plants, hence 'per plant replication' in the title). Percent drops: sorghum 50.8, pearl millet 55.9, finger millet 82.9. The paper's own question (biosilica) is only the setting; the item uses the growth data. Authors' list from the PMC record; first name Francesca. Agriculture and archaeology, India. Duplicate checks: biosilica, finger millet, D'Agostini, lysimeter: none; pearl millet appears in unrelated items.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [
+          "table title clarified (one replication = one lysimeter with two plants); values and Patancheru location checked against Table 1 and section 4.2"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P5_control.medium.w11b4_15",
+      "template": "Q2_P5_control",
+      "subtype": "Data description: every treatment below the control (the right comparison), with accurate comparisons among treatments as distractors",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Fishmeal, an expensive ingredient in aquaculture feeds, might be partially replaced by tuna hydrolysate, a protein-rich product manufactured from the discarded remains of processed tuna. Muhammad A. B. Siddik and colleagues fed juvenile barramundi either a conventional fishmeal diet or one of four experimental diets in which half or three-quarters of the fishmeal had been replaced with tuna hydrolysate, either fermented or unfermented. They concluded that every replacement diet impaired the fish’s growth.",
+      "stem": "Which choice best describes data from the table that support Siddik and colleagues’ conclusion?",
+      "options": [
+        "Fish fed each of the four tuna hydrolysate diets gained less weight over the 56 days than fish fed the standard fishmeal diet did.",
+        "At each replacement level, fish fed fermented hydrolysate gained more weight than fish fed unfermented hydrolysate did.",
+        "Fish fed diets in which three-quarters of the fishmeal was replaced gained less weight than fish fed diets in which half was replaced.",
+        "Fish fed fermented hydrolysate in place of half the fishmeal gained about as much weight as fish fed the standard fishmeal diet."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Weight Gain of Juvenile Barramundi over 56 Days, by Diet",
+        "columns": [
+          "Diet",
+          "Weight gain (grams)"
+        ],
+        "rows": [
+          [
+            "Standard fishmeal diet",
+            "25.2"
+          ],
+          [
+            "Unfermented hydrolysate replacing 50% of fishmeal",
+            "19.4"
+          ],
+          [
+            "Unfermented hydrolysate replacing 75% of fishmeal",
+            "12.4"
+          ],
+          [
+            "Fermented hydrolysate replacing 50% of fishmeal",
+            "20.9"
+          ],
+          [
+            "Fermented hydrolysate replacing 75% of fishmeal",
+            "14.3"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The conclusion is that every replacement diet reduced growth, so each of the four hydrolysate diets must be compared with the standard fishmeal diet. Fish on the standard diet gained 25.2 grams, while fish on the four hydrolysate diets gained only 19.4, 12.4, 20.9, and 14.3 grams. Choice A states this.",
+      "distractors": {
+        "B": {
+          "recipe": "IRREL: accurate comparison between treatments (fermented vs. unfermented)",
+          "why_wrong": "It is true (20.9 vs. 19.4; 14.3 vs. 12.4), but it compares the hydrolysate diets with each other and never with the standard diet."
+        },
+        "C": {
+          "recipe": "IRREL: accurate comparison between replacement levels, no control",
+          "why_wrong": "It is true, but it does not compare any replacement diet with the standard fishmeal diet, so it cannot show that each one reduced growth."
+        },
+        "D": {
+          "recipe": "INACC: false reading",
+          "why_wrong": "Fish on that diet gained 20.9 grams, well below the 25.2 grams gained by fish on the standard diet."
+        }
+      },
+      "models": [
+        "2.25",
+        "2.3",
+        "1.22"
+      ],
+      "word_count": 73,
+      "sources": [
+        {
+          "what": "Siddik, Howieson, Ilham, Fotedar 2018 PeerJ 6:e4870, Growth, biochemical response and liver health of juvenile barramundi (Lates calcarifer) fed fermented and non-fermented tuna hydrolysate as fishmeal protein replacement ingredients: conventional feed materials in Australia expensive; tuna hydrolysate produced locally from tuna-processing discards; diets TH50, TH75 (non-fermented) and FTH50, FTH75 (fermented) replacing fishmeal at 50% and 75%, control without TH; fed 56 days; Table 2 weight gain control 25.17, TH50 19.40, TH75 12.38, FTH50 20.91, FTH75 14.25 g; all TH diets significantly reduced final body weight, weight gain and specific growth rate compared to the control",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5993026/"
+        }
+      ],
+      "notes": "Medium Q2 P5: the key is the only option comparing every treatment with the control; B and C are accurate comparisons among treatments, D a false reading. Values rounded to one decimal. Author list from the record (first author Muhammad A. B. Siddik). Aquaculture, Australia. Duplicate checks: barramundi, tuna hydrolysate, Siddik, fishmeal replacement: none.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.medium.w11b4_16",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a scholarly article supports a claim that a choice varied with scale",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "In parts of Ibaraki Prefecture in eastern Japan, isolated trees still stand along the edges and at the corners of agricultural fields, where earlier generations planted them to demarcate property boundaries. Investigating the history of these markers, researchers examined dozens of documents recording land disputes from the 1600s to the 1860s, a survey map produced in the late 1800s, and interviews with local farmers. A student claims that the type of tree people selected as a marker depended on the size of the territory being divided.",
+      "stem": "Which quotation from a scholarly article about the study would best support the student’s claim?",
+      "options": [
+        "“Because the customs of ordinary farmers were rarely written down, records of land disputes from the 1600s to the 1860s are among the best sources on how boundary trees were used.”",
+        "“Pourthiaea villosa seems to have been planted as a boundary marker more often after the region’s communal forests were divided up in the Meiji era (1868–1912).”",
+        "“For whole villages or vast common lands, people picked trees visible from afar, usually pines; between one small field or wood lot and the next, a much shorter tree did the job.”",
+        "“Deutzia crenata, now the most common marker tree in the region’s older farmland, also had a place in local rituals.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The student claims that the type of tree chosen depended on the size of the territory being divided. Choice C supports this: “for whole villages or vast common lands,” people picked trees “visible from afar, usually pines,” while “between one small field or wood lot and the next, a much shorter tree did the job.”",
+      "distractors": {
+        "A": {
+          "recipe": "off-target (the disputes behind the records)",
+          "why_wrong": "It explains why records of land disputes are useful sources, not how the choice of tree related to the size of the area being divided."
+        },
+        "B": {
+          "recipe": "off-target (timing of a species' use)",
+          "why_wrong": "It tells when one species came into wider use, not how the kind of tree depended on the size of the area marked."
+        },
+        "D": {
+          "recipe": "off-target (another use of one species)",
+          "why_wrong": "It notes that Deutzia had ritual uses, which says nothing about how tree choice varied with the size of the area."
+        }
+      },
+      "models": [
+        "2.23",
+        "2.29",
+        "1.20"
+      ],
+      "word_count": 86,
+      "sources": [
+        {
+          "what": "Tokuoka, Kimura, Oka 2022 Journal of Ethnobiology and Ethnomedicine 18:45 (record lists the authors as Yoshinori T, Kenichiro K, Mitsunori O), Anthropogenic legacies shaping the present composition of demarcation trees in a temperate upland field landscape in Japan: Ibaraki Prefecture, eastern Japan; 39 land dispute documents from the early modern period (1600-1868), the Rapid Survey Map of the late nineteenth century, 2011 tree records, interviews with 48 farmers; isolated trees or sparse hedges on boundary lines or at corners; demarcation plants in vast communal lands and village boundaries mostly visually prominent tall trees, usually pines, smaller trees in small-scale areas of forests and farmlands; Pourthiaea villosa planting accelerated as communal forests were divided mainly in the Meiji period; Deutzia crenata dominant in older farmlands, with ritual use",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9202135/"
+        }
+      ],
+      "notes": "Medium T3: the key states the claim's relation (tree type by scale) in new words; the other quotations hold true facts from the same study that miss it. The research team is unnamed because the record's name order is ambiguous. All quotations are invented, attributed only to an unnamed scholarly article, and hold only page facts; written in my own words (6-word overlap with the page checked by script). History and ethnobotany, Japan. Duplicate checks: demarcation tree, boundary tree, Deutzia, Pourthiaea, Ibaraki (one unrelated affiliation): none. Phrase search for the invented quotations: DuckDuckGo and Brave returned no parsable results from this shell (search unavailable), so distinctive phrases were checked by script against the cited page and every bank and pending-wave file (no 6-word run shared).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [
+          "option A rewritten so it holds only page facts (customs seldom recorded; dispute records used); B \"far more often\" narrowed to \"more often\" (page: \"seems to have accelerated\")",
+          "passage wording varied for register"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w11b4_17",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: read one cell (value-only options)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Off the Pacific coast of Mexico’s Baja California Peninsula, a chain of islands supports more than one million seabirds each year. Federico Méndez Sánchez and colleagues monitored breeding colonies on these islands between 2003 and 2019. Even very small islands can host many breeding species: San Jerónimo, for example, covers only 48 hectares but supports ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "5 breeding seabird species.",
+        "13 breeding seabird species.",
+        "7 breeding seabird species.",
+        "11 breeding seabird species."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Selected Baja California Pacific Islands with Breeding Seabird Colonies",
+        "columns": [
+          "Island or island group",
+          "Area (hectares)",
+          "Number of breeding seabird species"
+        ],
+        "rows": [
+          [
+            "Coronado (3 islands, 1 islet)",
+            "173",
+            "11"
+          ],
+          [
+            "San Jerónimo",
+            "48",
+            "11"
+          ],
+          [
+            "Guadalupe",
+            "24,171",
+            "5"
+          ],
+          [
+            "San Benito (3 islands)",
+            "610",
+            "13"
+          ],
+          [
+            "Natividad",
+            "736",
+            "7"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table lists San Jerónimo, with an area of 48 hectares, as having 11 breeding seabird species. Choice D completes the statement with this value.",
+      "distractors": {
+        "A": {
+          "recipe": "WGRP: Guadalupe's value",
+          "why_wrong": "Five species is the number for Guadalupe, the largest island, not for San Jerónimo."
+        },
+        "B": {
+          "recipe": "WGRP: San Benito's value",
+          "why_wrong": "Thirteen species is the number for the San Benito islands."
+        },
+        "C": {
+          "recipe": "WGRP: Natividad's value",
+          "why_wrong": "Seven species is the number for Natividad."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.37",
+        "1.43"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "Mendez Sanchez, Bedolla Guzman, Rojas Mayoral, Aguirre-Munoz, Koleff et al. 2022 PLoS ONE 17(10): e0258632, Population trends of seabirds in Mexican islands at the California Current System: Baja California Pacific Islands support 129 seabird breeding populations of 23 species and over one million birds annually; Table 1 (islands monitored 2003-2019): Coronado (3 islands, 1 islet) 173 ha, 11 breeding species; San Jeronimo 48 ha, 11; Guadalupe 24,171 ha, 5; San Benito (3 islands) 610 ha, 13; Natividad 736 ha, 7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9543960/"
+        }
+      ],
+      "notes": "Easy P1 lookup with value-only options (other rows' values as distractors). Five of the table's ten rows kept; values copied from Table 1. Full first author name from the PMC author list (Federico Mendez Sanchez). Geography and ecology, Mexico. Duplicate checks: Baja California Pacific Islands, San Jeronimo (a literary item uses the name only), Todos Santos, Coronado islands, Mendez Sanchez: none.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 6,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w11b4_18",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim (lifting weights improves memory for exhibits), one step",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "At the Kyushu University Museum in Japan, researcher Yuki Yamada and colleagues studied people viewing animal skeletons, including those of an Indian elephant and a water buffalo. Beside four of the skeletons, the team placed a box whose weight was based on the real weight of that skeleton. Some participants were told to lift the boxes while viewing the exhibits; others were not. Yamada and colleagues hypothesized that lifting the boxes would help people remember the exhibits.",
+      "stem": "Which finding, if true, would most directly support Yamada and colleagues’ hypothesis?",
+      "options": [
+        "Participants who lifted the boxes rated the elephant skeleton as more impressive than the water buffalo skeleton.",
+        "Participants who lifted the boxes later recognized more of the exhibits on a memory test than did those who never lifted them.",
+        "Participants found the boxes beside the larger skeletons harder to lift than the boxes beside the smaller skeletons.",
+        "Participants who lifted the boxes spent more of their time reading the exhibit labels than they spent looking at the skeletons themselves."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Yamada and colleagues hypothesized that lifting the boxes would help people “remember the exhibits.” If participants who lifted the boxes later recognized more of the exhibits on a memory test than participants who did not, lifting would be linked to better memory, as the hypothesis predicts. Choice B therefore supports it.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target (which skeleton was more impressive)",
+          "why_wrong": "Comparing two skeletons’ impressiveness among people who lifted the boxes says nothing about whether lifting improved memory."
+        },
+        "C": {
+          "recipe": "off-target (effort of lifting)",
+          "why_wrong": "How hard the boxes were to lift is not a measure of memory for the exhibits."
+        },
+        "D": {
+          "recipe": "off-target (time on labels, no comparison group)",
+          "why_wrong": "It concerns where lifters spent their time and includes no comparison with people who did not lift, so it does not show better memory."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.17",
+        "1.41"
+      ],
+      "word_count": 77,
+      "sources": [
+        {
+          "what": "Yamada, Harada, Choi, Fujino, Tokunaga, Gao, Miura 2014 Frontiers in Psychology 5:307, Weight lifting can facilitate appreciative comprehension for museum exhibits: experiment at the Kyushu University Museum exhibition of skeletal preparations of animals; weight stimuli prepared according to the actual weight of four preparations (babirusa, Indian elephant, short-finned pilot whale, water buffalo); cued participants asked to lift the weights, uncued did not; recognition test; memory performance better and viewing duration longer with weight lifting instruction",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3995035/"
+        }
+      ],
+      "notes": "Easy: one step, the hypothesis's outcome (memory) measured directly with the comparison group; distractors off-target. 'Based on the real weight' follows the paper's 'in accordance with the actual weight'. First name from the PMC author list (Yuki Yamada). Psychology, Japan. Duplicate checks: Kyushu University Museum, weight cue, babirusa (a WIC item on tusks only), lifting exhibits: none.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "the hypothesis is the team's, not Yamada's alone: \"Yamada and colleagues\" in passage, stem and explanation"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w11b4_19",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: maximum in one column (value-only options)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Bamboo can be made into building materials such as laminated bamboo, but bamboo species differ considerably in how much stress they can withstand. Rudi Hartono and colleagues tested six bamboo species collected from a designated forest area on the Indonesian island of Sumatra. They found that the species most resistant to shear (a force that causes layers of material to slide past each other) was not the species most resistant to being crushed. Dasar bamboo had the greatest shear strength, while ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Butar bamboo had the greatest compressive strength.",
+        "Peol bamboo had the greatest compressive strength.",
+        "Betung bamboo had the greatest compressive strength.",
+        "Lemang bamboo had the greatest compressive strength."
+      ],
+      "answer_letter": "C",
+      "table": {
+        "title": "Average Properties of Six Bamboo Species from Sumatra",
+        "columns": [
+          "Species",
+          "Density (grams per cubic centimeter)",
+          "Compressive strength (kilograms per square centimeter)",
+          "Shear strength (kilograms per square centimeter)"
+        ],
+        "rows": [
+          [
+            "Betung",
+            "0.829",
+            "446",
+            "41"
+          ],
+          [
+            "Peol",
+            "0.780",
+            "324",
+            "48"
+          ],
+          [
+            "Butar",
+            "0.828",
+            "387",
+            "52"
+          ],
+          [
+            "Lemang",
+            "0.625",
+            "60",
+            "64"
+          ],
+          [
+            "Kuning",
+            "0.623",
+            "37",
+            "51"
+          ],
+          [
+            "Dasar",
+            "0.768",
+            "50",
+            "75"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "Compressive strength measures resistance to being crushed. In the table, Betung bamboo has the highest compressive strength, 446 kilograms per square centimeter, more than Butar (387), Peol (324), or any other species. Choice C therefore completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "WGRP: second-highest value (and near-highest density)",
+          "why_wrong": "Butar’s compressive strength (387) is the second highest, below Betung’s 446."
+        },
+        "B": {
+          "recipe": "WGRP: neighboring row",
+          "why_wrong": "Peol’s compressive strength (324) is lower than both Betung’s and Butar’s."
+        },
+        "D": {
+          "recipe": "WGRP: high shear strength mistaken for compressive strength",
+          "why_wrong": "Lemang has the second-highest shear strength (64), but its compressive strength is only 60."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.21",
+        "1.31"
+      ],
+      "word_count": 82,
+      "sources": [
+        {
+          "what": "Hartono, Iswanto, Priadi, Herawati, Farizky, Sutiawan, Sumardi 2022 Polymers 14(22):4868, Physical, chemical, and mechanical properties of six bamboo from Sumatera Island Indonesia: six species from the Forest Area with Special Purpose Pondok Buluh; Table 8 average properties: density Betung 0.829, Peol 0.780, Butar 0.828, Lemang 0.625, Kuning 0.623, Dasar 0.768 g/cm3; compressive strength 446, 324, 387, 60, 37, 50 kg/cm2; shear strength 41, 48, 52, 64, 51, 75 kg/cm2; Dasar highest shear strength, Betung highest density and compressive strength",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9692688/"
+        }
+      ],
+      "notes": "Easy P2: a column maximum with value-only (name) options; the density column is a realistic extra measure (Betung and Butar near-equal density, a quiet lure). Values copied from the paper's averages table. Shear gloss added for the student. First name from the PMC author list (Rudi Hartono). Technology and materials, Indonesia. Duplicate checks: Hartono, Dendrocalamus, Pondok Buluh, bamboo strength: none (bamboo appears only as a material in other items).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 7,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w11b4_20",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from a participant illustrates a researcher's claim (noticing habits and slowing down)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "In November 2019, during an exhibition of works by artist Olafur Eliasson at Tate Modern in London, 37 people took part in Sharing Perspectives, a set of instructions for exploring an exhibition that was inspired by a dance form called Contact Improvisation. Participants explored the galleries individually and then in pairs, guiding each other through the space. Based on interviews with participants, Andreas Løppenthin and colleagues claim that the activity made participants aware of their usual habits of looking at art and led them to take in the art more slowly.",
+      "stem": "Which quotation from a participant would best illustrate the researchers’ claim?",
+      "options": [
+        "“Normally I walk past each piece and read its label, but today I stayed with one work long enough to notice things I would usually miss.”",
+        "“The galleries were much more crowded than I had expected, so it was hard to get close enough to some of the works.”",
+        "“I had read about Eliasson’s work before I came, and I was glad to finally see it in person.”",
+        "“Moving through the rooms with a partner felt strange and a little awkward to me at first, since I had never taken any kind of dance class before.”"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers claim that the activity made participants aware of their usual habits of looking at art and led them to take in the art more slowly. In choice A, the participant names a habit (“Normally I walk past each piece and read its label”) and then a slower way of looking (“I stayed with one work long enough to notice things I would usually miss”), which illustrates the claim.",
+      "distractors": {
+        "B": {
+          "recipe": "off-target (crowding)",
+          "why_wrong": "It describes a problem with crowds, not a change in how the participant viewed art."
+        },
+        "C": {
+          "recipe": "off-target (prior knowledge of the artist)",
+          "why_wrong": "It shows interest in the artist but says nothing about habits of viewing or slowing down."
+        },
+        "D": {
+          "recipe": "keyword lure (dance, partner)",
+          "why_wrong": "It mentions the dance-inspired, paired part of the activity, but only to say it felt strange, not that it changed how the participant looked at art."
+        }
+      },
+      "models": [
+        "1.13",
+        "1.26",
+        "1.19"
+      ],
+      "word_count": 91,
+      "sources": [
+        {
+          "what": "Loppenthin, Bjerre Jensen, Vesper, Roepstorff, Dumit 2022 Frontiers in Psychology 13:825625, Sharing Perspectives: inviting playful curiosity into museum spaces through a performative score: score inspired by choreography and Contact Improvisation; Olafur Eliasson exhibition In Real Life at Tate Modern, London, November 2019; 37 participants; explored on their own, then paired (17 pairs and one group of 3) guiding each other; questionnaires and qualitative interviews; the score allows participants to recognize their habits for art and instead experience art slowly",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9218353/"
+        }
+      ],
+      "notes": "Easy T3: the claim's content stated plainly in the key; distractors off-target or keyword lures. All quotations are invented, unattributed participant remarks and hold no facts beyond the page (pairs, dance-inspired, Eliasson exhibition). 'Pairs' simplifies 17 pairs and one trio. First name from the PMC author list (Andreas Loppenthin). Arts and psychology, United Kingdom. Duplicate checks: Sharing Perspectives, Contact Improvisation, Loppenthin, In Real Life: none; Eliasson appears only as a surname in an unrelated traffic item. Phrase search for the invented quotations: DuckDuckGo and Brave returned no parsable results from this shell (search unavailable), so distinctive phrases were checked by script against the cited page and every bank and pending-wave file (no 6-word run shared).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "claim rephrased away from the abstract (\"recognize their habits for art and instead experience art slowly\")",
+          "key A no longer asserts that an installation changed (not on the page); D lengthened for key-length balance"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.easy.w11b4_21",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two comparisons together (full 2x2 option set)",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "From 1988 to 1992 and again from 2014 to 2016, researcher Mohamed Al-Fatimi interviewed 250 people in southern Yemen about the wild plants they eat, recording how many informants mentioned each plant. The ripe fruit of the Christ’s thorn jujube was mentioned by all 250 informants; other foods were mentioned less often. The gum of the tree Acacia nilotica, for example, was mentioned by ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "more people than the nectar of Anisotes trisulcus flowers and more people than the leaves and stems of purslane.",
+        "fewer people than the nectar of Anisotes trisulcus flowers but more people than the leaves and stems of purslane.",
+        "fewer people than the nectar of Anisotes trisulcus flowers and fewer people than the leaves and stems of purslane.",
+        "more people than the nectar of Anisotes trisulcus flowers but fewer people than the leaves and stems of purslane."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Wild Foods Mentioned by 250 People Interviewed in Southern Yemen",
+        "columns": [
+          "Plant (part eaten)",
+          "Number of people who mentioned it"
+        ],
+        "rows": [
+          [
+            "Christ’s thorn jujube (ripe fruit)",
+            "250"
+          ],
+          [
+            "Purslane (leaves and stems)",
+            "180"
+          ],
+          [
+            "Acacia nilotica (gum)",
+            "150"
+          ],
+          [
+            "Anisotes trisulcus (flower nectar)",
+            "120"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "According to the table, Acacia nilotica gum was mentioned by 150 people, more than the 120 who mentioned Anisotes trisulcus nectar but fewer than the 180 who mentioned purslane leaves and stems. Choice D states both comparisons correctly.",
+      "distractors": {
+        "A": {
+          "recipe": "WDIR: second comparison reversed",
+          "why_wrong": "Acacia nilotica gum (150) was mentioned by fewer people than purslane (180), not more."
+        },
+        "B": {
+          "recipe": "WDIR: both comparisons reversed",
+          "why_wrong": "The gum (150) was mentioned by more people than the nectar (120) and by fewer than purslane (180), the reverse of both comparisons here."
+        },
+        "C": {
+          "recipe": "WDIR: first comparison reversed",
+          "why_wrong": "The gum (150) was mentioned by more people than Anisotes trisulcus nectar (120), not fewer."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.27",
+        "1.7"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Al-Fatimi 2021 Journal of Ethnobiology and Ethnomedicine 17:49, Wild edible plants traditionally collected and used in southern Yemen: field surveys 1988-1992 and 2014-2016 in 23 districts of five governorates; oral interviews with 250 informants; citation numbers per species (n = 250): Ziziphus spina-christi ripe fruit 250, Portulaca oleracea leaf and stem 180, Acacia nilotica gum (chewed and eaten fresh) 150, Anisotes trisulcus flower nectar 120",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8351113/"
+        }
+      ],
+      "notes": "Easy P3: two comparisons in a full 2x2 option set, as in the official easy models. Common names: Ziziphus spina-christi (Christ's thorn jujube), Portulaca oleracea (purslane); the other two keep their scientific names. 'Botanist' is generic; the author works on ethnobotany and pharmacognosy. Ethnobotany, Yemen. Duplicate checks: wild edible plants, Al-Fatimi, Ziziphus, purslane, Anisotes, Acacia gum: none.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

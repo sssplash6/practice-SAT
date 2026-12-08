@@ -1,0 +1,1425 @@
+{
+  "skill": "Inferences",
+  "slug": "inferences",
+  "part": "w15b3",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1",
+        "name": "Controlled comparison of two groups"
+      },
+      {
+        "code": "S2",
+        "name": "Principle plus case leads to consequence (S10 trade-off folded in)"
+      },
+      {
+        "code": "S3",
+        "name": "Rule or timeline plus observation rejects a premise"
+      },
+      {
+        "code": "S4",
+        "name": "Elimination of alternatives"
+      },
+      {
+        "code": "S5",
+        "name": "Undercut leads to a hedged conclusion"
+      },
+      {
+        "code": "S6",
+        "name": "X but not Y, so Z"
+      },
+      {
+        "code": "S7",
+        "name": "Two cases or two accounts lead to a conditional or a common ground"
+      },
+      {
+        "code": "S8",
+        "name": "Co-occurrence or repeated pattern leads to a link"
+      },
+      {
+        "code": "S9",
+        "name": "Behaviour, design or content reveals a motive or belief (S12 example folded in)"
+      },
+      {
+        "code": "S11",
+        "name": "Received view plus counterevidence leads to revision"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "inferences.S2.hard.w15b3_01",
+      "template": "S2",
+      "subtype": "T4 explanation: a court that let apprentices out of their contracts lowered the risk of entering one, which is what let the training system grow",
+      "tier": "hard",
+      "passage": "Apprenticeship, the principal route into a skilled trade in early modern England, bound an adolescent to a master for years, ordinarily in exchange for a premium paid by the apprentice’s family, and historians have generally credited its success to courts that enforced the contract against both parties. Economic historian Patrick Wallis found that London, the country’s dominant training center, operated differently: its court discharged some 3 to 8 percent of apprentices, dissolving their indentures almost automatically and returning part of the premium in proportion to the master’s failings and the time served. Wallis argues that this easy dissolution answered to contracts that frequently collapsed, and that it ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "shows that apprenticeship could flourish only where courts declined to enforce indentures against either the apprentice or the master.",
+        "made entering an indenture less risky for families and so helped London’s training system succeed.",
+        "allowed masters to dismiss unsatisfactory apprentices without returning any part of the premium their families had paid.",
+        "arose because London masters, unlike masters elsewhere, seldom demanded a premium before taking on an apprentice."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says London’s court discharged apprentices, “dissolving their indentures almost automatically and returning part of the premium,” and that this easy dissolution “answered to contracts that frequently collapsed.” Where contracts often failed, binding a child to a master was a gamble; a family that could get out of a failing arrangement, and get some money back, was taking a smaller one. London was nonetheless “the country’s dominant training center,” so lowering that risk, rather than strict enforcement, is what let its system succeed, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text says London “operated differently” from the places where enforcing courts are credited with the institution’s success; it does not say the system could flourish only without enforcement."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The discharges were obtained by apprentices, whose indentures the court dissolved while “returning part of the premium”; the text describes relief for apprentices and their families, not a right of masters to keep the money."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Premiums were paid in London too: the court was “returning part of the premium,” so the arrangement cannot have arisen from masters not demanding one."
+        }
+      },
+      "models": [
+        "3.16",
+        "3.28",
+        "3.30"
+      ],
+      "word_count": 108,
+      "sources": [
+        {
+          "what": "Wallis 2011, LSE Research Online, Labour, law and training in early modern London: apprenticeship and the city's institutions (abstract via OpenAlex): success of apprenticeship often explained by contract enforcement; London the dominant training centre; the city's court gave apprentices near automatic exits from indentures and let them recover a share of the premium reflecting faults and time served; 3 to 8 percent received discharges; easy dissolution a response to unstable contracts; by supplying a straightforward mechanism to cut legal ties the city reduced the risks surrounding apprenticeship and facilitated London's rapid expansion",
+          "url": "https://openalex.org/W3125151428"
+        }
+      ],
+      "notes": "Area: history (economic history). S2 hard, T4: the received principle (enforcement makes apprenticeship work) is set against the London case (easy exit plus partial refund), and the key is the author's own conclusion, reached in two steps (exit lowers the family's risk; lower risk lets the system grow). Distractors: EXT (only without enforcement), MIX (masters keep the premium), REV (no premiums). Idea check (scan.py over satbank/rw, cb_api, all wave files, band7, claims, round1 and round2): apprentice 64 hits, none on court discharges or London's training market (live WiC w9b4_21 is Dutch orphan wages, WiC w5b4_04 Ogilvie on guilds; a Horn 2021 French guild claim was withdrawn); Wallis 6 hits, none this paper; 'premium' idea 0.",
+      "subject_area": "history (economic history, early modern London)",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 118 to 108 words (hard and medium passages ran 10 to 30 words over the official medians)",
+          "key B reworded: 'helped the city’s training system grow' rested on an unstated step (nothing in the passage mentions growth); it now ties the lower risk to the success of 'the country’s dominant training center', which the passage states; 'binding oneself to a stranger' dropped (the passage never says the master was a stranger)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w15b3_02",
+      "template": "S2",
+      "subtype": "T3 consequence: a flat rate replacing distance-based fees cut costs most for distant pairs of places, so the gain in exchange should be largest between them",
+      "tier": "hard",
+      "passage": "Economists have long maintained that innovation emerges from communication between individuals, which implies that cheaper correspondence should accelerate the production of knowledge and inventions. Economist W. Walker Hanlon and colleagues examined the Uniform Penny Post, introduced in Great Britain in 1840, which replaced postage charged according to the distance a letter traveled with a uniform rate of one penny to any destination in the country. Using citations in the scientific journal Philosophical Transactions and records of patents, they found that scientific exchange and technological development both accelerated after the reform. Because the earlier charges had depended on distance, the study’s logic implies that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "places that already exchanged many letters before 1840 gained the most from the reform, since the flat rate lowered their postage more than anyone else’s.",
+        "scientific citations increased more than patents did, because scientists depended on correspondence more heavily than inventors did.",
+        "any later fall in the cost of communication, such as the arrival of the telegraph, must have produced a comparable rise in patenting.",
+        "the increase in exchange should have been greatest between places far apart, whose cost of corresponding fell the most."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text sets out the principle that cheaper communication should raise the production of ideas, then describes a reform that replaced “postage charged according to the distance a letter traveled” with “a uniform rate of one penny.” Under the old charges, a letter between distant places cost the most, so the flat rate cut costs most for distant pairs; if cheaper exchange breeds more exchange, those pairs should show the largest increase, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text ties the size of the cost reduction to distance (“the earlier charges had depended on distance”), not to how many letters a place already sent; a flat rate lowered postage by the same amount for every letter over a given distance, whatever the volume."
+        },
+        "B": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text reports that both scientific exchange and technological development quickened; it never compares the two or discusses how much scientists and inventors relied on letters."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The study concerns one reform; nothing in the text supports a claim that every later reduction in communication costs necessarily had a comparable effect, and the telegraph is not mentioned."
+        }
+      },
+      "models": [
+        "3.16",
+        "3.34",
+        "3.4"
+      ],
+      "word_count": 104,
+      "sources": [
+        {
+          "what": "Hanlon, Heblich, Monte, Schmitz 2022, NBER Working Paper 30076, A Penny for Your Thoughts (abstract via OpenAlex): how communication costs affect new ideas and inventions; Uniform Penny Post 1840 replaced expensive distance-based postage with a uniform one-penny rate anywhere in the country, a large spatially varied reduction in the cost of communicating across locations; citation links from Philosophical Transactions and patent data; causal estimates showing a fall in communication costs increases the rate at which scientific knowledge is exchanged and new ideas and technologies developed; supports the theory that more ideas emerge from communication between individuals",
+          "url": "https://doi.org/10.3386/w30076"
+        }
+      ],
+      "notes": "Area: history (economic history). S2 hard, T3: principle (communication breeds ideas) plus the design of the reform (distance-based fees to a flat rate) forces the consequence the student must derive, that the cost fall and so the expected gain was largest between distant places; the source describes the reduction as spatially varied and the estimates as causal, and the key states the implication of that design, hedged with 'should'. Distractors: CAUSE (prior volume), CMP (citations vs patents), EXT (telegraph). Idea check: 'Penny Post' 7 hits, all the live CoE w5b1_02 item on Rowland Hill's 1837 cost argument (handling vs transport), a different premise from the reform's effect on ideas; Hanlon 0; Philosophical Transactions 0 in inferences.",
+      "subject_area": "history (economic history, Victorian Britain)",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 119 to 104 words (hard and medium passages ran 10 to 30 words over the official medians)",
+          "dropped the 'hard to test' sentence; named the economist as he publishes (W. Walker Hanlon)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w15b3_03",
+      "template": "S2",
+      "subtype": "T4 explanation: competitors that strip the wax deny a reward to honeyguides that did not guide, so the exchange keeps paying the bird that did",
+      "tier": "hard",
+      "passage": "Mutualisms, in which two species exchange benefits, are frequently exploited by third-party species that take the benefit while contributing nothing in return, which can either undermine a mutualism or help sustain it. Greater honeyguides, wax-eating birds of sub-Saharan Africa, lead human honey hunters to wild bees’ nests, and the honeyguide that did the guiding is typically the first to reach the wax combs the hunters leave behind. Biologist David Lloyd-Jones and colleagues positioned camera traps at such combs and recorded feeding visits by nine other wax-eating species, as well as by honeyguides that had not guided. The researchers argue that these competitors probably stabilize the mutualism because ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "by consuming the wax quickly, they leave little for honeyguides that arrive later without having guided, so the reward stays with the guide.",
+        "their presence pushes guiding honeyguides to lead hunters to larger nests, which leaves enough wax at each harvest for every species that visits the combs.",
+        "the other wax-eating species depend on honeyguides to locate nests and therefore have an interest in the partnership’s continuing.",
+        "honey hunters leave more wax behind at a nest when they see other animals feeding on the combs they have opened."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says exploitation can “help sustain” a mutualism, that the guiding bird “is typically the first to reach the wax combs,” and that two kinds of exploiter feed there: other species, and “honeyguides that had not guided.” If other species strip the comb fast, the guide, arriving first, still feeds, while a non-guiding honeyguide arriving afterward gets little. Guiding keeps paying and free-riding stops paying, which is the reasoning A gives.",
+      "distractors": {
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about the size of the nests honeyguides choose, and enough wax for every species is the opposite of the scarcity that competitors create."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The other species were recorded feeding at combs the hunters had left; the text never says they depend on honeyguides, and an interest in the partnership is not a mechanism that would stabilize it."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text gives no information about how much wax the hunters leave or what influences it; the competitors’ effect in the researchers’ argument works through what happens to the wax after it is left."
+        }
+      },
+      "models": [
+        "3.22",
+        "3.18",
+        "3.34"
+      ],
+      "word_count": 108,
+      "sources": [
+        {
+          "what": "Lloyd-Jones, St Clair, Cram, Yassene, van der Wal, Spottiswoode 2022, Proc B 289: 20221443, When wax wanes: competitors for beeswax stabilize rather than jeopardize the honeyguide-human mutualism (abstract via Europe PMC): mutualisms exploited by third-party species, exploitation can destabilize or promote them depending on context; greater honeyguides guide humans to bees' nests in exchange for access to wax combs; camera traps at wax combs made available after honey harvests; honeyguides face competition from conspecifics and nine exploiter species, five not previously known to eat wax; heterospecific exploiters stabilize the mutualism because wax depletion by these competitors probably limits feeding opportunities for conspecific exploiters, favouring the early-arriving individual that guided humans",
+          "url": "https://doi.org/10.1098/rspb.2022.1443"
+        }
+      ],
+      "notes": "Area: natural science (behavioral ecology). S2 hard, T4 as 3.22: the general principle (exploitation can sustain a mutualism) plus the case (two kinds of exploiter at the combs) requires the student to work out the mechanism, that competitors deny the reward to free-riding honeyguides, which the passage never states. Mozambique is where Spottiswoode's group works with Yao honey hunters (live FSS w1b2_03, the 2016 call study, a different premise: the brrr-hm call); the 2022 competitor finding is not in the bank. Distractors: OUT (nest size), MIX (dependence of the other species), CAUSE (hunters' behavior). Idea check: honeyguide 3 hits, all the FSS call item; beeswax 25, none on competitors at combs; Lloyd-Jones 0.",
+      "subject_area": "natural science (behavioral ecology)",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 117 to 108 words (hard and medium passages ran 10 to 30 words over the official medians)",
+          "added the premise the key needed but the passage never stated: the guiding bird is typically the first to reach the combs (abstract: 'favouring the early-arriving individual that guided humans'); without it, competitors that strip wax would starve the guide as much as the cheats; option C no longer cites the five new wax eaters, which were cut"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w15b3_04",
+      "template": "S2",
+      "subtype": "T3 consequence: if cities favor the exotic bees that depress natives, the case for cities as pollinator refuges weakens for native bees",
+      "tier": "hard",
+      "passage": "Cities can sustain varied communities of bees, and conservationists have increasingly promoted urban areas as refuges for pollinators. Analyzing two datasets from Michigan, ecologist Gordon Fitch and colleagues asked whether urbanization benefits native and exotic bees alike. Urbanization increased the abundance and variety of exotic bees but not of native ones, an association that proximity to ports of entry, the prevalence of exotic plants, and urban temperatures could not explain. Moreover, at sites with many bees overall, the more exotic bees there were, the fewer native bees there were, a pattern driven not by the honeybee but by other exotic species. Fitch and colleagues conclude that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the honeybee, as the most numerous exotic species in cities, poses the greatest threat to the native bees that live alongside it in urban habitats.",
+        "exotic bees thrive in cities because most of them arrived through ports of entry situated in urban areas.",
+        "cities may be weaker refuges for native bees than earlier research suggested, since urban conditions favor exotic species that may harm them.",
+        "native bees cannot persist in any urban habitat where exotic bees are present."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The refuge idea rests on cities sustaining “varied communities of bees.” The study found that urbanization helped exotic bees “but not” native ones, and that where bees were numerous, more exotic bees meant fewer native bees. If cities favor exotic species and those species may depress native numbers, a city is a poorer refuge for native bees than the diversity figures implied, which is what C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says the negative relationship between exotic and native bees was “driven not by the honeybee but by other exotic species.”"
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "Proximity to ports of entry is one of the factors the text says “could not explain” the association between urbanization and exotic bees."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The negative relationship appeared “at sites with many bees overall”; the text does not say native bees were absent wherever exotic bees occurred."
+        }
+      },
+      "models": [
+        "3.33",
+        "3.12",
+        "3.20"
+      ],
+      "word_count": 107,
+      "sources": [
+        {
+          "what": "Fitch, Wilson, Glaum, Vaidya, Simao, Jamieson 2019, Biology Letters 15(12): 20190574, Does urbanization favour exotic bee species? Implications for the conservation of native bees in cities (abstract via Europe PMC): cities can support diverse bee communities but urbanization may disproportionately benefit exotic bees; two datasets from Michigan; urbanization positively influenced exotic but not native bee abundance and richness; not explained by proximity to international ports of entry, prevalence of exotic flora or urban warming; negative relationship between native and exotic bee abundance at sites with high total abundance; effects not driven by the honeybee but by other exotic bees; findings complicate the paradigm of cities as key sites for pollinator conservation",
+          "url": "https://doi.org/10.1098/rsbl.2019.0574"
+        }
+      ],
+      "notes": "Area: natural science (urban ecology). S2 hard, T3 as 3.33: the principle (cities as refuges) is applied to a case that undercuts it for one group; the key needs the two findings linked (exotics favored; exotics depress natives) and stays within the abstract's 'complicate the paradigm'. Distractors: REV (honeybee), CAUSE (ports), EXT (cannot persist). Idea check: 'exotic bee' 0, 'non-native bee' 0, Fitch 0; bee items in the bank (bumblebee string pulling, leaf damage, urban bee hotels in other skills) carry other premises; urban pollinator refuge idea 0 in inferences.",
+      "subject_area": "natural science (urban ecology)",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 122 to 107 words (hard and medium passages ran 10 to 30 words over the official medians)",
+          "key C: 'exotic species that compete with them' softened to 'that may harm them' (the abstract says exotic bees 'may negatively affect' natives; competition is not shown)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w15b3_05",
+      "template": "S2",
+      "subtype": "T4 explanation: private control meant dearer and costlier lights, so a government wanting cheap, useful lights would steer them away from private operators",
+      "tier": "hard",
+      "passage": "In the early 1800s the lighthouses of England and Wales, all financed by fees levied on passing ships, were operated by organizations ranging from private businesses to bodies substantially managed and funded by local interests. Because a light serves every vessel whether or not it pays, economists have long regarded the arrangement as a test of whether private enterprise can supply a public service. Economic historians Dan Bogart and colleagues found that lights under greater private control charged higher fees and had higher operating costs, whereas locally governed lights were the least expensive to maintain and the most useful to local shipping. The findings suggest that a government seeking cheaper, more useful lights would ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "expect the privately controlled lights to be the best maintained, since they spent the most on operations.",
+        "have reason to prefer operators answerable to local interests over private ones.",
+        "direct ships toward routes served by locally governed lights, which charged lower fees.",
+        "look to other countries, where publicly run lighthouses charged less than private ones."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The text treats the lighthouses as a test of “whether private enterprise can supply a public service,” and the comparison answers it: lights under more private control “charged higher fees and had higher operating costs,” while locally governed lights “were the least expensive to maintain and the most useful to local shipping.” A government that wanted cheaper and more useful lights would therefore have reason to prefer bodies run by local interests over private operators, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text says privately controlled lights “had higher operating costs,” not that they were better maintained; it gives no measure of upkeep, and it is the locally governed lights that it describes as “the least expensive to maintain and the most useful to local shipping.”"
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about how ships chose their routes, and a light “serves every vessel whether or not it pays,” so a ship had no need to seek out a cheaper light."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study covers England and Wales only; the text offers no basis for a claim about lighthouses in other countries."
+        }
+      },
+      "models": [
+        "3.30",
+        "3.12",
+        "3.16"
+      ],
+      "word_count": 115,
+      "sources": [
+        {
+          "what": "Bogart, Dunn, Alvarez-Palau, Shaw-Taylor 2021, Economic Inquiry, Organizations and efficiency in public services: the case of English lighthouses revisited (abstract via OpenAlex): foundational debates about public service provision originate with private lighthouses in England and Wales; new assessment of cost and technical efficiency of competing lighthouse organizations in the early 1800s; those with more private control charged ships higher fees and had greater operating costs; lights with more local representation and funding provided lights of more local use and were most cheaply maintained; results help explain why government promoted nonprofit organizations to run lighthouses over private operators",
+          "url": "https://doi.org/10.1111/ecin.13060"
+        }
+      ],
+      "notes": "Area: history (economic history). S2 hard, T3 in the manner of 3.11: the frame (a test of private supply of a public service) plus the comparison gives the consequence for a government seeking cheap, well-placed lights, which is the authors' own conclusion (why government promoted nonprofit operators). The free-rider point ('served every vessel whether or not it paid') is the standard framing of the lighthouse debate the abstract refers to. Distractors: CAUSE (higher standard), OUT (route choice), CMP (other countries). Idea check: lighthouse 68 hits, the closest a live WiC hard item on Coase's 1974 essay on private British lighthouses financed by port dues (w4b8_03), which states the private-provision argument; this item is the 2021 empirical comparison that cuts against it, a different premise, noted for the reviewer; Bogart 0.",
+      "subject_area": "history (economic history, public services)",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 129 to 115 words (hard and medium passages ran 10 to 30 words over the official medians)",
+          "key B 'operators without private owners' replaced by 'operators answerable to local interests over private ones' (the passage contrasts more and less private control, not owners and no owners); 'stood where local shipping needed them most' narrowed to 'the most useful to local shipping' (abstract: 'lights of more local use')"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S9.hard.w15b3_06",
+      "template": "S9",
+      "subtype": "T2 belief: founding a members-only society to stage a banned play reveals what Grein thought the licensing rule did and did not reach",
+      "tier": "hard",
+      "passage": "Under the Theatres Act of 1843, a new play could not be performed in London until the Lord Chamberlain had licensed it, and a theater presenting an unlicensed work risked prosecution. In 1891 the drama critic J. T. Grein founded the Independent Theatre Society to present plays of literary rather than commercial value, opening with Henrik Ibsen’s Ghosts, a play the Lord Chamberlain had refused to license. The society sold no tickets to the public: its performances, given by professional actors on Sundays, when theaters were otherwise unoccupied, admitted only members who had paid an annual subscription. Grein’s arrangement suggests that he believed that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "an audience of paying subscribers would be less likely than the general public to take offense at the subject matter of Ghosts.",
+        "the Lord Chamberlain would grant a license to a play once a theater had presented it to a private audience without incident.",
+        "performances given on days when theaters were otherwise unused were exempt from the requirements of the Theatres Act.",
+        "a performance confined to paying members was not a public one and so lay outside the licensing requirement."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The law in the text is a licensing rule: a play “could not be performed … until the Lord Chamberlain had licensed it,” and Ghosts had been refused a license. Grein nevertheless staged it, but “sold no tickets to the public” and admitted only subscribing members. The one way those two facts fit together is that he took the rule to govern public performances and expected a members-only showing to fall outside it, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The obstacle the text describes is legal (a refused license and the risk of prosecution), not the audience’s reaction; nothing in the text connects the subscription arrangement to how offended spectators might be."
+        },
+        "B": {
+          "recipe": "speculative future (FUT)",
+          "why_wrong": "The text says nothing about seeking a license later or about the Lord Chamberlain changing his mind; the society’s design is explained by what the members-only form avoided, not by what it might lead to."
+        },
+        "C": {
+          "recipe": "detail echo (ECHO)",
+          "why_wrong": "The text gives Sundays as the days “when theaters were otherwise unoccupied,” a matter of availability; the licensing rule it states applies to the performance of a play, with no exception for particular days."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.7",
+        "3.19"
+      ],
+      "word_count": 105,
+      "sources": [
+        {
+          "what": "Wikipedia, Independent Theatre Society: by-subscription-only organisation in London 1891-1897 founded by Jacob Grein for plays of literary and artistic rather than commercial value; performances by professional actors in theatres that were otherwise dark, on Sundays; because membership was by subscription the performances were not public, so the society could perform plays that had not received a licence from the Lord Chamberlain's Office; first performance Ibsen's Ghosts, 13 March 1891, at the Royalty Theatre; membership never exceeded 175",
+          "url": "https://en.wikipedia.org/wiki/Independent_Theatre_Society"
+        },
+        {
+          "what": "Wikipedia, Theatres Act 1843: new plays had to be submitted to the Lord Chamberlain for a licence before performance; theatre owners could be prosecuted for staging an unlicensed play; the act limited the Lord Chamberlain's grounds for refusal",
+          "url": "https://en.wikipedia.org/wiki/Theatres_Act_1843"
+        },
+        {
+          "what": "Franks 2017, Modernism/modernity, Laboratory, Library, Database: London's Avant-Garde Drama Societies and Ephemeral Repertoire (abstract via OpenAlex): subscription societies whose annual fees financed and secured tickets to a season of private productions; in 1891 J. T. Grein founded the first such group in Britain, the Independent Theatre Society, to stage Ibsen's Ghosts, which the Lord Chamberlain had banned from the public stage",
+          "url": "https://doi.org/10.1353/mod.2017.0049"
+        }
+      ],
+      "notes": "Area: humanities (theater history). S9 hard, T2 as 3.6 and 3.7: the arrangement (no public tickets, subscribing members only) only makes sense if Grein held a belief about the reach of the licensing rule, and the passage states the rule in general terms so the student must supply the public/private distinction. 'Refused to license' follows the Franks abstract (banned from the public stage) and the Society page (unlicensed plays). Distractors: CAUSE (audience offense), FUT (a later license), ECHO (Sundays). Idea check: Grein 0, Independent Theatre 0, Lord Chamberlain 0, Ibsen 6 hits (a Master Builder quotation, a CoE item), none on licensing or private performances.",
+      "subject_area": "humanities (theater history)",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "trimmed the passage from 113 to 105 words (hard and medium passages ran 10 to 30 words over the official medians)",
+          "'performed in Britain' narrowed to 'in London' (the Lord Chamberlain's jurisdiction under the 1843 act is given as London and its vicinities, among other places, on the cited page); dropped the 175-member detail"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S3.hard.w15b3_07",
+      "template": "S3",
+      "subtype": "T3 consequence of rejecting a premise: the wreck is independently dated decades before its cargo's assigned span, so the jar style was in use earlier than assigned",
+      "tier": "hard",
+      "passage": "Archaeologists ordinarily date ancient Mediterranean shipwrecks by their cargo: each style of amphora (a ceramic transport jar) is assigned to a particular span of decades, and a wreck is dated to the span of the jars it carried. The Mazotos ship, which sank off Cyprus, contained hundreds of amphorae of a style associated with the Aegean island of Chios and conventionally dated to about 350–325 BCE. Sturt Manning and colleagues radiocarbon-dated timber from the hull, twigs packed as cushioning around the cargo, and olive pits the crew had carried as provisions, and their statistical model placed the ship’s final voyage between about 393 and 374 BCE. If these dates are accurate, they indicate that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the Chian style of jar found on the ship was in use decades earlier than the span to which archaeologists had assigned it.",
+        "the ship stayed in service for decades after it was built, so the voyage on which it sank took place around 350–325 BCE.",
+        "the crew’s olive pits and the packing twigs were left over from earlier voyages and so are older than the jars in the cargo.",
+        "no shipwreck carrying amphorae can be dated reliably, because jars of a single style were made over many centuries."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The jars were aboard when the ship went down, so they had been made by the time of its “final voyage between about 393 and 374 BCE.” Their style, however, had been “conventionally dated to about 350–325 BCE.” If the radiocarbon dates are accurate, jars of this Chian style already existed some decades before that span began, so the span assigned to the style starts too late, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The model dates the ship’s “final voyage,” the one on which it sank, to about 393 to 374 BCE; a long service life cannot move that voyage to the period assigned to the jars."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The question supposes that the dates are accurate, and the text says the model dated the ship’s final voyage, not earlier ones; nothing in the text suggests that the twigs or olive pits came from an earlier cargo."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text concerns one wreck and one style of jar; it shows that this style’s assigned span was too late, not that every amphora-carrying wreck is undatable or that styles lasted for centuries."
+        }
+      },
+      "models": [
+        "3.32",
+        "3.27",
+        "3.5"
+      ],
+      "word_count": 115,
+      "sources": [
+        {
+          "what": "Manning, Lorentzen, Demesticha 2022, Antiquity 96(388), Dating Mediterranean shipwrecks: the Mazotos ship, radiocarbon dating and the need for independent chronological anchors (abstract via OpenAlex; full text fetched from Cambridge Core, open access): dating of most wrecks based on transport amphorae, approximate and sometimes incorrect; Mazotos ship off the southern coast of Cyprus, more than 500 visible amphorae, nearly all Chian; amphora typology pointed to the third quarter of the fourth century BC (published accounts 350-325 BC); radiocarbon on a wiggle-matched pine plank, short-lived dunnage twigs and olive pits (crew provisions); last voyage modelled at 390-382 BC (68.3%), 393-374 BC (95.4%); the ship sank 23-67 years earlier than the ceramics-based estimate",
+          "url": "https://doi.org/10.15184/aqy.2022.76"
+        }
+      ],
+      "notes": "Reviewer replacement (w15b3): the original subject (Birch, Manning et al. 2020, trade-good dating of Iroquoian villages) repeated the premise and key of inferences.S3.easy.w15b2_23 (Manning and Hart 2019, European metal cannot date Mohawk Valley sites), claimed by the b2 reviewer after this item; replaced here so the two do not both go live. Area: history and archaeology (Classical Mediterranean, shipwrecks). S3 hard as 3.32 and 3.27: a dating rule (a wreck takes the span of its jars) plus an independent date for the wreck rejects the premise that the jar style belongs to 350-325 BCE; two steps (jars aboard are no younger than the sinking; so the style existed before its assigned span). Distractors: MIX (right dates, wrong event), CAUSE (rescue by attacking the samples, excluded by the conditional), EXT (no amphora date is ever reliable). Idea check (satbank/rw, cb_api, w4, w6-w15, claims, round1, round2): Mazotos 0, Chios/Chian 0 on amphorae, Lorentzen and Demesticha 0; amphora items are Monte Testaccio (inferences S2 w4b1_04) and Islamic Sicily residues (TSP w4b1_14), other premises; shipwreck items checked, none on cargo-based dating. Own words; no 6-word run shared with the article.",
+      "subject_area": "history and archaeology (Classical Mediterranean archaeology)",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "replaced the subject: trade-good dating of Iroquoian villages (Birch, Manning et al. 2020) repeated the premise and key of pending inferences.S3.easy.w15b2_23 (Manning and Hart 2019: European metal cannot date Mohawk Valley sites after 1525); new item on the Mazotos shipwreck (Manning, Lorentzen, Demesticha 2022 Antiquity), key kept at A; claims.txt: withdrawal plus new claim",
+          "replacement passage 115 words"
+        ],
+        "status": "fixed",
+        "note": "original item blind-solved A, agreed with key; replacement solved A"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S6.hard.w15b3_08",
+      "template": "S6",
+      "subtype": "T2 belief: Irish laws shared the premise but not the targets of European sumptuary laws, so the colony's lawmakers must have ranked the ethnic boundary above rank as the distinction to keep visible",
+      "tier": "hard",
+      "passage": "Sumptuary laws, which regulated dress and adornment by social station, were enacted across Europe ever more frequently from the late thirteenth century, and they shared a premise: that appearance should faithfully reflect one’s place in society. Historian Sparky Booker has compared the sumptuary laws of the English colony in Ireland, issued from 1297 onward, with those of the rest of Europe. Elsewhere, such laws chiefly signaled rank, often restrained expenditure, and frequently addressed women’s attire. The Irish laws accepted the same premise but rarely mentioned expenditure or women’s clothing; above all they regulated markers, hairstyles and mantles among them, that distinguished the English from the Irish. Booker’s comparison suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the English in Ireland were less convinced than other Europeans that a person’s appearance should correspond to his or her social position.",
+        "the colony’s lawmakers regulated hairstyles and mantles because such markers cost less to adopt than the expensive garments that European laws restricted.",
+        "the colony’s lawmakers saw the line between the two peoples, more than rank, as the distinction that had to stay visible.",
+        "women in the colony enjoyed greater freedom in dress than women elsewhere in Europe because the laws left their attire unregulated."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says the laws everywhere rested on the premise that appearance should reflect one’s “place in society,” and that the Irish laws “accepted the same premise.” What differed was the position they chose to make visible: not rank or expenditure, as elsewhere, but the markers “that distinguished the English from the Irish.” Lawmakers who applied the shared premise to that boundary rather than to rank must have seen it as the distinction most in need of protection, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The Irish laws “accepted the same premise” that appearance should reflect one’s place in society; they differed from European laws in which distinctions they marked, not in their commitment to the premise."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text explains the Irish laws’ focus by what the regulated markers signified (the difference between English and Irish), and says nothing about the cost of hairstyles, mantles, or the garments regulated elsewhere."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text says only that the laws rarely mentioned women’s clothing; a law’s silence does not show that women in the colony dressed more freely than women elsewhere."
+        }
+      },
+      "models": [
+        "3.25",
+        "3.29",
+        "3.20"
+      ],
+      "word_count": 111,
+      "sources": [
+        {
+          "what": "Booker 2021, Speculum 96(3), Moustaches, Mantles, and Saffron Shirts: What Motivated Sumptuary Law in Medieval English Ireland? (abstract via OpenAlex): sumptuary laws regulating displays of status through clothing, hairstyles and other visual markers enacted across Europe with increasing frequency from the late thirteenth century; laws of the English colony in Ireland promulgated from 1297; Irish laws share the core concern that a person's position in society be faithfully reflected in appearance; they rarely addressed women's attire or sought to restrain expenditure; in Europe signaling rank and social status was the main concern, in Ireland differentiation by ethnicity was the primary focus; reflects the centrality of the ethnic division between English and Irish to the worldview of the colony's lawmakers",
+          "url": "https://doi.org/10.1086/714426"
+        }
+      ],
+      "notes": "Area: history (medieval Ireland). S6 hard, in the manner of 3.25 and 3.29: two members of one set (European and Irish sumptuary laws) share the premise but differ in what they regulate, and the difference reveals the colony's priorities. Mantles and hairstyles are markers named in the article's title (mantles, moustaches); 'hairstyles' is in the abstract's definition. Distractors: REV (shared premise denied), CAUSE (cost), EXT (women's freedom). Idea check: sumptuary 7 hits, both live inferences S9 items on Edo Japan (merchants hiding banned designs, w6b2_18; a Kakure Kirishitan claim withdrawn as a repeat of it), evasion of Japanese laws rather than the purpose of medieval Irish ones; Booker 0; 'English and Irish' idea 0; flagged in notes for the reviewer as a third sumptuary-law item in the bank.",
+      "subject_area": "history (medieval Ireland, law)",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 121 to 111 words (hard and medium passages ran 10 to 30 words over the official medians)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.hard.w15b3_09",
+      "template": "S11",
+      "subtype": "T5 status of the evidence: chemistry refutes the accounts about the glass but says nothing about the craftsmen",
+      "tier": "hard",
+      "passage": "The Great Mosque of Damascus, constructed between about 706 and 715, is the oldest surviving mosque to retain much of its original decoration, including glass mosaics. The earliest written accounts of the building, composed two centuries after its completion, state that both the glass and the craftsmen who set it were sent from Byzantium. Nadine Schibille and colleagues analyzed the chemical composition of nearly 1,000 tesserae (the small glass pieces that constitute a mosaic) from the mosque. About 65 percent of them, and 80 percent of the colored ones, match early Islamic glass manufactured in Egypt and date, the analysis indicates, from the mosque’s foundation. The findings therefore ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "confirm that the mosque’s mosaics were made entirely without Byzantine involvement.",
+        "undercut the accounts’ claim about the glass while leaving open the claim about the craftsmen.",
+        "suggest that the accounts confused the mosque’s original decoration with glass added during repairs carried out centuries later.",
+        "indicate that the colored tesserae came from Egypt while the rest of the glass was imported from Byzantium."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The accounts make two claims, about “the glass and the craftsmen.” The chemical analysis speaks only to the first: most of the tesserae match “early Islamic glass manufactured in Egypt” and date from the mosque’s founding, so the glass, at least, did not come from Byzantium. Nothing in the text tests who set the glass, so the second claim stands untouched, which is the position B states.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The analysis concerns the glass, not the craftsmen, and it matched 65 percent of the tesserae, not all of them; it cannot confirm that no one from Byzantium was involved."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text says the Egyptian glass pieces “date, the analysis indicates, from the mosque’s foundation,” so they belong to the original decoration, not to later repairs."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The text says only that about 65 percent of the tesserae (and 80 percent of the colored ones) match Egyptian glass; it says nothing about where the remaining pieces were made, and does not assign them to Byzantium."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.10",
+        "2.4"
+      ],
+      "word_count": 109,
+      "sources": [
+        {
+          "what": "Schibille, Lehuede, Biron, Brunswic 2022, Journal of Archaeological Science 143: 105675, Origins and manufacture of the glass mosaic tesserae from the great Umayyad Mosque in Damascus (abstract via OpenAlex): mosque built about 706 to 714/15, oldest surviving mosque preserving large parts of its original architecture and decoration; earliest sources written two centuries after construction claim a Byzantine origin of both the material and the craftsmen; compositional analyses of nearly 1,000 glass tesserae; 65 percent of samples (80 percent of coloured tesserae) have a consistent chemistry; comparison with early Islamic glass groups identifies Egypt as their origin and shows they are coeval with the foundation of the mosque; gold leaf tesserae show recycling of older material",
+          "url": "https://doi.org/10.1016/j.jas.2022.105675"
+        }
+      ],
+      "notes": "Area: history and archaeology (Islamic art). S11 hard with the band-6 refinement from spec/rw/band7/inferences.md: the received view has two parts (glass and craftsmen), the counterevidence reaches only one, and the key says exactly how far the revision goes; the two-part claim sits three sentences before the blank. The gold-leaf recycling finding is left out. Distractors: EXT (entirely without Byzantium), CAUSE (later repairs), MIX (the rest from Byzantium). Idea check: Umayyad 10 hits (Saqunda lead glass CoE w6b2_03, a Mshatta facade FSS item, inferences S3 w10b3_16 Wilson's Arch mortar dating); tesserae 11 (an Abbasid Samarra claim with imported Byzantine tesserae in another skill, opus sectile, recycled Roman tesserae in window glass); Damascus claims are steel, a hospital, Gertrude Bell and the Hejaz Railway; 'Great Mosque' hits are Djenne, Kairouan and Tlemcen; Schibille's Damascus mosaic study 0. The Samarra claim (another Schibille paper) concludes the opposite for its site, imported Byzantine tesserae, so the premises differ; noted for the reviewer.",
+      "subject_area": "history and archaeology (Islamic art, archaeometry)",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 127 to 109 words (hard and medium passages ran 10 to 30 words over the official medians)"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S1.hard.w15b3_10",
+      "template": "S1",
+      "subtype": "T1 conclusion from a three-group comparison: the relaxation group rose like the untreated group, so the dog sessions did more than give a calming break",
+      "tier": "hard",
+      "passage": "Stress hampers children’s learning and health, and schools have increasingly introduced sessions with trained dogs in the hope of relieving it, although evidence that such sessions alter children’s physiology has been scarce. Psychologist Kerstin Meints and colleagues randomly assigned schoolchildren to twice-weekly sessions with a dog, to relaxation sessions, or to no intervention for four weeks of a school term and measured cortisol, a hormone that rises with stress, in their saliva. Among children without special educational needs, cortisol rose over the term both in those who received no intervention and in those who had relaxation sessions, whereas the children in the dog sessions showed no comparable increase. These results suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "relaxation sessions raised the children’s stress by removing them from familiar classroom routines.",
+        "children with special educational needs benefited more from the dog sessions than other children did.",
+        "the cortisol levels of the three groups were similar by the end of the term, so the effect of the dog sessions had faded.",
+        "the benefit of the dog sessions was not simply that they gave children a calming break from classroom demands."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Among children without special educational needs, the relaxation sessions gave children a break from classwork just as the dog sessions did, yet cortisol “rose over the term both in those who received no intervention and in those who had relaxation sessions.” Only the children in the dog sessions “showed no comparable increase.” Since a calming break alone did not prevent the rise, something specific to the dog sessions must have, which is what D says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "Cortisol also rose in the children who had no sessions at all, so the rise in the relaxation group cannot be attributed to being taken out of class."
+        },
+        "B": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text reports the cortisol results only for children without special educational needs; it offers no comparison between those children and the children who have such needs."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Two groups rose over the term and the dog group did not, so the groups ended the term apart, not alike."
+        }
+      },
+      "models": [
+        "3.17",
+        "3.21",
+        "2.6"
+      ],
+      "word_count": 113,
+      "sources": [
+        {
+          "what": "Meints, Brelsford, Dimolareva, Marechal, Pennington, Rowan, Gee 2022, PLoS ONE 17(6): e0269333, Can dogs reduce stress levels in school children? effects of dog-assisted interventions on salivary cortisol in children with and without special educational needs using randomized controlled trials (abstract via Europe PMC): first randomized controlled trial of dog-assisted interventions as a mediator of stress in school children with and without SEN; sessions individually and in small groups twice a week for 20 minutes over 4 weeks; dog group vs relaxation group vs no-treatment control; salivary cortisol before and after; dog interventions led to significantly lower stress than relaxation or no-treatment peers; neurotypical children in dog interventions showed no baseline rise over the term; no-treatment control showed significant rises in baseline cortisol from beginning to end of term, increases also in the relaxation group; SEN children showed decreased cortisol after dog group interventions",
+          "url": "https://doi.org/10.1371/journal.pone.0269333"
+        }
+      ],
+      "notes": "Area: social science (educational psychology). S1 hard as 3.17 and 2.6: the comparison that matters is the relaxation group against the untreated group, two sentences before the blank; the key is the negative conclusion that control allows (not merely a break). The passage omits the acute measurements and the SEN subgroup result, and says 'no such rise' rather than a fall, which the baseline result supports. Distractors: CAUSE (removal from class), CMP (SEN vs others), REV (groups alike). Idea check: 'dog-assisted' 0, Meints 0; 'salivary cortisol' 4 hits (hikers in Idaho, a CoE item), 'cortisol' 14, none on children or dogs in schools.",
+      "subject_area": "social science (educational psychology)",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 123 to 113 words (hard and medium passages ran 10 to 30 words over the official medians)",
+          "the cortisol result is now limited to children without special educational needs: the abstract reports rises in the relaxation and control groups for neurotypical children only and 'no changes' in those groups for children with SEN, so the passage had overstated it; dropped the 'evidence scarce' clause"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S4.hard.w15b3_11",
+      "template": "S4",
+      "subtype": "T4 explanation by elimination: migrants molt in the tropics yet grow feathers like temperate residents, so the molting environment is ruled out and breeding latitude remains",
+      "tier": "hard",
+      "passage": "Tropical birds generally live at a slower pace than temperate-zone birds, and developing functional plumage is among a bird’s costlier investments. Kryštof Horák and colleagues measured tail-feather growth rates and the frequency of fault bars (lines of weakness formed when a feather grows under stress) in 167 songbird species from tropical Africa and the northern temperate zone. Tropical breeders grew feathers significantly more slowly and showed three times as many fault bars. Species that breed in the temperate zone but cross the Sahara to molt in the tropics, however, grew feathers quickly with few fault bars, resembling temperate residents. Since these migrants molt under tropical conditions, the researchers concluded that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the slow, flawed feather growth of tropical species reflects the pace of life set by where a bird breeds, not the conditions under which its feathers grow.",
+        "crossing the Sahara improves the quality of a bird’s feathers by exposing it to the conditions of both the tropical and the temperate zone.",
+        "tropical breeders would grow their feathers faster if they molted in the temperate zone.",
+        "fault bars in tropical species result mainly from the stress of molting during the rainy season."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Two things could account for the tropical birds’ slow, flawed feathers: the tropical environment in which the feathers grow, or the “slower pace” of life of tropical breeders. The migrants separate the two: they “molt under tropical conditions” yet grow feathers like temperate residents, “with few fault bars.” The molting environment therefore cannot be what matters, and breeding latitude is left, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The migrants resembled temperate residents, not something better than them; the text gives no sign that experiencing two zones improves feathers."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The finding is that where a bird molts does not determine its feather growth, so moving tropical breeders’ molt to the temperate zone would not be expected to change it."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text never mentions a rainy season, and the migrants, which also molt in the tropics, showed few fault bars, so a tropical molting stress cannot be the main cause."
+        }
+      },
+      "models": [
+        "3.1",
+        "3.23",
+        "2.17"
+      ],
+      "word_count": 111,
+      "sources": [
+        {
+          "what": "Horak, Bobek, Adamkova, Kauzal, Kauzalova, Manialeu, Nguelefack, Nana, Jonsson, Munclinger, Horak, Sedlacek, Tomasek, Albrecht 2022, Proc B 289: 20212404, Feather growth and quality across passerines is explained by breeding rather than moulting latitude (abstract via Europe PMC): tropical birds have a slow pace of life, differing in investments in growth, survival and reproduction; plumage development an energetically demanding investment; tail feather growth rates and fault bar occurrence in 1518 individuals of 167 species and 39 passerine families from Afrotropical and northern temperate zones; tropical breeders significantly slower growth and three times higher fault bar occurrence; trans-Saharan migrants resembled temperate residents with fast growth and low fault bars despite sharing moulting environments with tropical species; breeding latitude determines the variation",
+          "url": "https://doi.org/10.1098/rspb.2021.2404"
+        }
+      ],
+      "notes": "Area: natural science (ornithology). S4 hard as 3.23 and 2.17: two candidate explanations, the migrants' case eliminates one, and the lead-in ('since these migrants molt under tropical conditions') flags the elimination as the officials do. First author Krystof Horak (OpenAlex display name), written with diacritics. Distractors: CAUSE (two zones), MIX (reverse application), OUT (rainy season). Idea check: 'feather growth' 2 hits (a chickadee keratin-disorder CoE item), fault bar 0, 'moult' 17 none on growth rate vs latitude, Horak 0, 'pace of life' in inferences: b1's barn owl item uses life-history theory for a different premise (parental investment).",
+      "subject_area": "natural science (ornithology)",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 128 to 111 words (hard and medium passages ran 10 to 30 words over the official medians)",
+          "dropped the life-history clause and the individual count"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.medium.w15b3_12",
+      "template": "S11",
+      "subtype": "T1 conclusion: purchaser records show calculation beside fantasy, so a gambling mania cannot be the whole explanation",
+      "tier": "medium",
+      "passage": "Britain’s eighteenth-century state lottery was a striking success: it brought ready money to the Treasury, supported public borrowing, and attracted purchasers (known at the time as “adventurers”) from across society. Commentators then and since have tended to characterize the lotteries merely as symptoms of a supposed gambling mania. Historian Bob Harris, however, examined records of ticket purchasers in the lotteries held under Queen Anne between 1710 and 1714 and in several later ones, and found a marketplace motivated by deliberate calculation of odds and prices as well as by fantasies of a fortune. Harris’s findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "most eighteenth-century ticket buyers were wealthy investors rather than ordinary people hoping to win.",
+        "the government designed the lotteries chiefly to discourage reckless betting among the poor.",
+        "the lotteries’ popularity cannot be fully explained by an appetite for gambling.",
+        "the gambling mania of the period was confined to the lotteries held under Queen Anne."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The received view in the text treats the lotteries “merely as symptoms of a supposed gambling mania.” Harris’s records show a market driven by “deliberate calculation of odds and prices as well as by fantasies of a fortune.” If calculation drove the market alongside fantasy, an urge to gamble is only part of the story, which is what C says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says purchasers came “from across society” and says nothing about their wealth; careful reckoning is attributed to buyers in general, not to a class of investors."
+        },
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text gives the lotteries’ purposes as raising money and supporting borrowing; it says nothing about discouraging betting."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Harris studied the Queen Anne lotteries and several later ones and found calculation in the market; the text never says a mania existed in one period and not another."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.13",
+        "3.26"
+      ],
+      "word_count": 98,
+      "sources": [
+        {
+          "what": "Harris 2018, English Historical Review 133(563), Lottery Adventuring in Britain, c.1710-1760 (abstract via OpenAlex): the state lottery in eighteenth-century Britain was mostly a striking success, bringing ready money to the Treasury, supporting public borrowing and attracting a wide spectrum of investors known as adventurers; data about ticket purchasers, first the Queen Anne lotteries of 1710-14, then several early Hanoverian lotteries; lotteries often portrayed simply as symptoms of a supposed contemporary gambling mania; a lottery marketplace driven by both rational calculation and fantasy",
+          "url": "https://doi.org/10.1093/ehr/cey082"
+        }
+      ],
+      "notes": "Area: history (eighteenth-century Britain). S11 medium: received view (symptom of gambling mania), counterevidence (records of purchasers), key a hedged negative revision. Distractors: two OUT (wealth, government design), MIX (mania confined to one period). Idea check: lottery 46 hits, all modern lottery studies (Dutch postcode lottery, Medicaid lottery, draft lottery, Swedish prize winners), none on eighteenth-century state lotteries; 'adventurer' 0 in inferences; Harris as an author 0 for this paper.",
+      "subject_area": "history (eighteenth-century Britain)",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 114 to 98 words (hard and medium passages ran 10 to 30 words over the official medians)",
+          "'as much by calculation as by fantasy' softened to 'calculation ... as well as ... fantasies' (abstract: 'driven by both rational calculation and fantasy')"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S11.medium.w15b3_13",
+      "template": "S11",
+      "subtype": "T1 conclusion: a change that swept a whole region in a century points to the connections between its communities rather than to local causes",
+      "tier": "medium",
+      "passage": "In the sixth century, communities throughout Western Europe customarily buried their dead with objects; by the eighth century the practice had been almost entirely abandoned. Scholars have generally explained the change through circumstances particular to individual regions. Archaeologist Emma Brownlee instead compiled records from 237 cemeteries across Western Europe and traced the decline in space and time. The abandonment began in the mid sixth century, sped up toward the end of the seventh, and was nearly complete throughout the region within the following century, a pattern she interprets in light of the trade and travel that connected the region’s communities. Brownlee’s interpretation implies that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the custom of burying objects with the dead had itself been introduced to Western Europe through trade only shortly before it was abandoned.",
+        "the new way of burying the dead spread between communities along the same connections that carried goods and travelers.",
+        "the regions that gave up grave goods earliest were those with the least trade with their neighbors.",
+        "communities that lay outside the region’s trade networks kept burying their dead with objects long after the eighth century."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The usual explanations are “circumstances particular to individual regions,” but Brownlee’s data show one change running across the whole of Western Europe within about a century. She reads that pattern through “the trade and travel that connected the region’s communities,” and the only way those links explain a region-wide change is if the practice passed from community to community through them, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text describes the custom as common across Western Europe in the sixth century and says nothing about how or when it arrived; the trade evidence is used to explain its abandonment, not its introduction."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Brownlee links the rapid spread of the change to the connections between communities, which suggests, if anything, that well-connected regions changed sooner; the text gives no ranking of regions by trade."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text reports that the abandonment “was nearly complete throughout the region” within the eighth century; it does not identify communities that kept the custom afterward."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.15",
+        "2.2"
+      ],
+      "word_count": 105,
+      "sources": [
+        {
+          "what": "Brownlee 2021, Antiquity 95(379), Connectivity and funerary change in early medieval Europe (abstract via OpenAlex): between the sixth and eighth centuries AD the practice of depositing grave goods was almost entirely abandoned across Western Europe; explanations have focused on local considerations; data from 237 cemeteries; beginning in the mid sixth century, accelerating towards the end of the seventh, near complete abandonment across the region by the following century; interpreted in light of evidence for trade and connectivity, which facilitated the swift diffusion of this and other cultural practices",
+          "url": "https://doi.org/10.15184/aqy.2020.153"
+        }
+      ],
+      "notes": "Area: history and archaeology (early medieval Europe). S11 medium: received view (local explanations), counterevidence (one synchronous region-wide pattern), key the revised account in the student's own terms (diffusion along connections). The examples of grave goods (weapons, jewelry, vessels) are the ordinary meaning of the term. Distractors: OUT (introduction by trade), REV (least trade first), EXT (holdouts). Idea check: 'grave goods' 6 hits (Niederstotzingen kin burial, sexing cremated remains, a Thai inequality index), none on the abandonment of the custom; Brownlee 0; 'funerary change' 0.",
+      "subject_area": "history and archaeology (early medieval Europe)",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 114 to 105 words (hard and medium passages ran 10 to 30 words over the official medians)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S2.medium.w15b3_14",
+      "template": "S2",
+      "subtype": "T4 explanation: bats prefer moving prey, and females move when searching for mates, so silent females are eaten too",
+      "tier": "medium",
+      "passage": "Male insects that call to attract females risk drawing predators to themselves, but searching for a mate carries risks too. In one group of Neotropical katydids, males produce both airborne calls and vibrations transmitted through the plant they stand on, females answer only with vibrations, and both sexes walk about in search of a partner. Biologist Inga Geipel and colleagues offered a bat that hunts katydids on leaves a choice between motionless model katydids and models that moved in ways mimicking vibrating or walking. Although the bat can detect motionless prey on leaves, it preferred the moving models. The finding suggests an explanation for why ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "male katydids remain motionless while calling and leave all movement to the females.",
+        "bats that hunt on leaves take more katydids than bats that hunt flying insects do.",
+        "katydids communicate by vibration, which bats cannot detect through plants.",
+        "female katydids, which produce no airborne calls, are nonetheless often eaten by these bats."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The bat “preferred the moving models,” and the text says female katydids both answer males with vibrations and “walk about in search of a partner.” A female therefore moves even though she never calls, and movement is what the bat prefers; that explains why silence does not protect her, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says males vibrate and that “both sexes walk about,” so males are not motionless."
+        },
+        "B": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study tested one bat’s choice between models; it did not compare the catches of different kinds of bats."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The bat preferred models that moved in ways mimicking vibration, so vibration attracted it rather than hiding the katydids."
+        }
+      },
+      "models": [
+        "2.3",
+        "2.12",
+        "3.18"
+      ],
+      "word_count": 106,
+      "sources": [
+        {
+          "what": "Geipel, Kernan, Litterer, Carter, Page, ter Hofstede 2020, Biology Letters 16(4): 20190837, Predation risks of signalling and searching: bats prefer moving katydids (abstract via Europe PMC): males signalling to females are at risk from predators that exploit mating signals; mate searching can incur risk as well; male Neotropical pseudophylline katydids produce acoustic and vibrational signals (tremulations), females reply with tremulations, both sexes walk to find one another; two-choice tests with the gleaning bat Micronycteris microtis using katydid models that were motionless or moved to mimic tremulating or walking; the bat can detect motionless prey on leaves but preferred moving prey; potentially explains why silent female katydids are frequently consumed by gleaning bats",
+          "url": "https://doi.org/10.1098/rsbl.2019.0837"
+        }
+      ],
+      "notes": "Area: natural science (animal behavior). S2 medium, T4: principle (movement attracts the bat) plus the case (females vibrate and walk) explains the fact in the key, which the passage never states. Distractors: REV (males motionless), CMP (kinds of bats), REV (vibration undetectable). Idea check: katydid 8 hits (Hawaiian flightless katydids, a mimicry RS item), Micronycteris 3 (the 2019 dragonfly-on-leaves CID item w3b2_01, a different premise: leaves as acoustic mirrors for silent prey), Geipel 0 for this paper; 'moving prey' idea 0 in inferences.",
+      "subject_area": "natural science (animal behavior)",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 121 to 106 words (hard and medium passages ran 10 to 30 words over the official medians)",
+          "states that females answer 'only with vibrations', so the key's 'produce no airborne calls' no longer rests on an inference from silence"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S3.medium.w15b3_15",
+      "template": "S3",
+      "subtype": "T1 conclusion: a fossil millions of years older than the known record shows the apparent late arrival was a gap in the record",
+      "tier": "medium",
+      "passage": "True seals originated 27 to 20 million years ago in the North Atlantic and Mediterranean region, and their fossils record later dispersals, about 16 to 11 million years ago, into the South Atlantic and South Pacific. In the North Pacific, by contrast, the group’s fossil record had been confined to the Pleistocene epoch, which began about 2.6 million years ago. Paleontologists Jorge Vélez-Juarbe and Ana Valenzuela-Toro have now described fossil monk seals, a group of true seals, from rock layers in Southern California dated to between 8.5 and 7.1 million years ago. The specimens therefore indicate that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "true seals lived in the North Pacific millions of years before the Pleistocene, so the lack of older fossils there was a gap in the record.",
+        "monk seals originated in the North Pacific and dispersed from there to the Atlantic.",
+        "the dispersal of true seals into the South Pacific 16 to 11 million years ago passed along the coast of Southern California.",
+        "the Pleistocene seal fossils previously found in the North Pacific belong to a different family."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Before the new find, the North Pacific record of true seals was “confined to the Pleistocene epoch,” which began roughly 2.6 million years before the present, so nothing showed them there earlier. The new fossils are 8.5 to 7.1 million years old, so true seals were there long before; the earlier record was simply incomplete, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says true seals originated in the North Atlantic and Mediterranean region 27 to 20 million years ago, long before the California fossils."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The South Pacific dispersal is dated to 16 to 11 million years ago, earlier than the California fossils, and the text does not describe its route."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "Nothing in the text questions the identity of the Pleistocene fossils; the new find changes when true seals arrived, not what the earlier fossils are."
+        }
+      },
+      "models": [
+        "2.16",
+        "2.5",
+        "3.27"
+      ],
+      "word_count": 98,
+      "sources": [
+        {
+          "what": "Velez-Juarbe and Valenzuela-Toro 2019, Biology Letters 15(5): 20190108, Oldest record of monk seals from the North Pacific and biogeographic implications (abstract via Europe PMC): true seals (crown Phocidae) originated in the late Oligocene to early Miocene (about 27 to 20 Ma) in the North Atlantic/Mediterranean region, later dispersals (middle Miocene, about 16 to 11 Ma) to the South Atlantic and South Pacific; North Pacific fossil record of phocids scarce and restricted to the Pleistocene; oldest fossil record of crown phocids, monachines (monk seals), from the North Pacific; specimens from the upper Monterey Formation in Southern California dated to 8.5 to 7.1 Ma, predating the previously oldest record by at least 7 Ma; consistent with northward dispersal of monk seals",
+          "url": "https://doi.org/10.1098/rsbl.2019.0108"
+        }
+      ],
+      "notes": "Area: natural science (paleontology). S3 medium in the manner of 2.16 and 3.27: a timeline (origin, southern dispersals, a North Pacific record no older than the Pleistocene) plus a dated observation rejects the premise of a recent arrival. The Pleistocene start date (about 2.6 million years ago) is the standard figure, added for the student; the key avoids restating the abstract's 'at least 7 Ma' because the previously oldest record may postdate the start of the epoch. Distractors: REV (origin), MIX (route), OUT (identity of the Pleistocene fossils). Idea check: 'monk seal' 4 hits (Mediterranean monk seals in Albanian caves, a CoE item), pinniped 3 and Monterey 11 on other premises (Monterey Canyon whale falls, fiber-optic seismology), Velez-Juarbe 0.",
+      "subject_area": "natural science (paleontology)",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 113 to 98 words (hard and medium passages ran 10 to 30 words over the official medians)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S5.medium.w15b3_16",
+      "template": "S5",
+      "subtype": "T5 status of evidence: an early infected specimen does not show the lineage behind the collapse was present then",
+      "tier": "medium",
+      "passage": "In 1987 amphibian populations across Costa Rica collapsed, and the losses have generally been blamed on chytridiomycosis, a disease caused by the fungus Batrachochytrium dendrobatidis (Bd), which was identified only years later. Biologist Marina De León and colleagues tested 1,016 museum specimens of frogs collected across Costa Rica for the fungus’s DNA. The earliest infected specimen dated from 1964; infection stayed rare and geographically limited until the 1980s, after which the infection rate tripled and infected frogs came from across the country. The researchers note that an earlier Bd lineage might have died out before a new, more damaging one arrived, in which case the 1964 specimen ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "would prove that the fungus reached Costa Rica far earlier than was known and spread slowly for two decades.",
+        "would show that chytridiomycosis could not have caused the 1987 collapse.",
+        "would not establish that the fungus responsible for the collapse had been present in the country since the 1960s.",
+        "would indicate that museum collections understate the infection rate of wild populations."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The 1964 specimen shows that some Bd was in Costa Rica then. But the text allows that “an earlier Bd lineage might have died out before a new, more damaging one arrived.” If that happened, the fungus in the 1964 frog is not the fungus that caused the collapse, so the specimen cannot show that the responsible lineage was present so early, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Early arrival and slow spread is one possible history, but the lead-in supposes a different one, an earlier lineage that died out; under that scenario the specimen proves nothing about the later fungus’s spread."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text keeps chytridiomycosis as the cause of the collapse and says the infection rate tripled afterward; the question is only which lineage was present when."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about how museum specimens compare with wild populations."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.20",
+        "2.11"
+      ],
+      "word_count": 108,
+      "sources": [
+        {
+          "what": "De Leon, Zumbado-Ulate, Garcia-Rodriguez, Alvarado, Sulaeman, Bolanos, Vredenburg 2019, PLoS ONE 14(12): e0208969, Batrachochytrium dendrobatidis infection in amphibians predates first known epizootic in Costa Rica (abstract via Europe PMC): major decline event in Costa Rica in 1987, before the pathogen was discovered; loss of many species assumed due to Bd epizootics but few data from the time leading up to them; qPCR on 1016 anuran museum specimens collected throughout Costa Rica; earliest Bd-positive specimen collected in 1964; overall infection rate 4 percent; infected individuals few and geographically constrained until the 1980s; after that infection rate increased three-fold and positives came from across the country; hypotheses include earlier invasion with slow spread, multiple invasions that faded out, an endemic lineage, an earlier lineage that evolved or hybridized, or an earlier lineage that went extinct followed by a new invasion causing epizootics",
+          "url": "https://doi.org/10.1371/journal.pone.0208969"
+        }
+      ],
+      "notes": "Area: natural science (disease ecology). S5 medium as 2.18: evidence for an early presence plus a rival account (an extinct earlier lineage) leads to a hedged 'would not establish'. Of the authors' five hypotheses the passage states one as the undercut; the identification date of Bd is given only as 'years afterward' (the fungus was described in the late 1990s). Distractors: EXT (proves early arrival), REV (not the cause), OUT (museum vs wild). Idea check: chytrid 13 hits (Panama frog recovery CTC, Mallorcan midwife toads CID, Japanese tree frog calls WiC), none on Costa Rica or museum specimens; 'Costa Rica' 59, none on amphibian declines; De Leon 0, Vredenburg 0.",
+      "subject_area": "natural science (disease ecology)",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 123 to 108 words (hard and medium passages ran 10 to 30 words over the official medians)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S7.medium.w15b3_17",
+      "template": "S7",
+      "subtype": "T1 conditional: healthy and unhealthy sheep weighed food against ticks differently, so the trade-off depends on condition",
+      "tier": "medium",
+      "passage": "How an animal’s internal condition and its surroundings together determine where it spends its time is a basic question in ecology. Ecologist Caroline Liddell and colleagues fitted sheep grazing a large open pasture with GPS collars and combined their positions with satellite measures of vegetation productivity, field counts of ticks, and assessments of each sheep’s parasite load and health. Productive vegetation tended to harbor more ticks. Allowing for that, healthier sheep spent a larger share of their time at the most productive sites, whereas less healthy sheep responded more strongly to tick abundance, avoiding tick-rich sites. The researchers interpret these patterns as indicating that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "healthy sheep are less able than unhealthy sheep to detect the ticks present in vegetation.",
+        "the balance a sheep strikes between grazing and parasite risk depends on its own condition.",
+        "sheep in poor health avoid productive vegetation altogether.",
+        "ticks are more abundant where sheep graze than where no livestock graze."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The same pasture offered every sheep the same choice, since “Productive vegetation tended to harbor more ticks.” Healthy sheep took the grazing; less healthy sheep gave more weight to the ticks and stayed away. Which way an animal leaned thus went with its health, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text describes a difference in how strongly the sheep responded to ticks, not in whether they could detect them."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The less healthy sheep “responded more strongly” to ticks and avoided tick-rich sites; the text does not say they avoided productive vegetation entirely."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study compared sheep on one pasture; the text makes no comparison with ungrazed land."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.14",
+        "1.2"
+      ],
+      "word_count": 105,
+      "sources": [
+        {
+          "what": "Liddell, Morgan, Bull, Ioannou 2020, Proc B 287: 20192905, Response to resources and parasites depends on health status in extensively grazed sheep (abstract via Europe PMC): how internal state and external environment together shape distributions; GPS collars on sheep integrated with remote sensing, field sampling of parasite distributions, and parasite load and health measures per individual; after controlling for a positive relationship between vegetation productivity and tick abundance, healthier individuals spent more time at sites with higher vegetation productivity while less healthy individuals showed a stronger negative response to tick abundance; likely a trade-off in foraging decisions that varies with health status",
+          "url": "https://doi.org/10.1098/rspb.2019.2905"
+        }
+      ],
+      "notes": "Area: natural science (animal ecology). S7 medium: two cases (healthy, less healthy) with opposite leanings lead to a 'depends on' conclusion, as 1.2 does for two musicians. Distractors: CAUSE (detection), EXT (altogether), CMP (ungrazed land). Idea check: 'grazed sheep' 0, Liddell 0; 'tick abundance' 2 hits (red wood ants and ticks, another skill); sheep items in the bank are about wool, Soay sheep and breeds, none on habitat choice and health.",
+      "subject_area": "natural science (animal ecology)",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 119 to 105 words (hard and medium passages ran 10 to 30 words over the official medians)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S8.medium.w15b3_18",
+      "template": "S8",
+      "subtype": "T1 link: the same side bias recurs in unrelated mammals, so right-hemisphere social processing may be widely favored",
+      "tier": "medium",
+      "passage": "In humans, the right hemisphere of the brain takes the leading role in processing social information, and each hemisphere receives visual input mainly from the opposite side, so what lies in a person’s left visual field is processed predominantly by the right hemisphere. Human mothers show a strong preference for cradling infants on the left, which places the infant’s face in that field. Andrey Giljov and colleagues observed mother-infant pairs of two mammals distantly related to humans and to each other, Indian flying foxes (a bat) and walruses. In both, mother and infant facing each other tended to keep one another in the left visual field. The recurrence of this bias in such distantly related mammals suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the right hemisphere handles social information only in species that cradle their young.",
+        "flying foxes and walruses inherited the bias from a common ancestor that cradled its infants on the left as humans do.",
+        "mothers of these species see their infants most clearly with the right eye.",
+        "keeping a social partner where the right hemisphere can process its appearance may be advantageous across many mammals."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text links the left visual field to the right hemisphere, and the right hemisphere to social processing. A mother and infant who each keep the other on the left are each giving the right hemisphere the view of their partner. Finding that arrangement in humans, bats, and walruses, “two mammals distantly related to humans and to each other,” points to a benefit general enough to appear across mammals, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text does not say that bats or walruses cradle their young, and it presents right-hemisphere social processing as a human trait before any cradling is mentioned."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The species are described as “distantly related to humans and to each other,” and nothing in the text says their common ancestor cradled infants; the text points to a shared benefit, not shared descent."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The finding concerns the left visual field, which the text ties to the right hemisphere; it says nothing about which eye sees more clearly."
+        }
+      },
+      "models": [
+        "2.19",
+        "2.21",
+        "1.7"
+      ],
+      "word_count": 119,
+      "sources": [
+        {
+          "what": "Giljov, Karenina, Malashichev 2018, Biology Letters 14(1): 20170707, Facing each other: mammal mothers and infants prefer the position favouring right hemisphere processing (abstract via Europe PMC): the right hemisphere plays a crucial role in social processing; human mothers show a robust left cradling bias providing greater right-hemispheric involvement in mother-infant exchange of social information; a similar bias in face-to-face spatial interactions in marine and terrestrial non-primate mammals; walruses and Indian flying foxes showed a population-level preference for the position facilitating use of the left visual field in both mother and infant; may have emerged owing to benefits of enhanced right-hemispheric social processing giving mother and infant optimal perception of each other",
+          "url": "https://doi.org/10.1098/rsbl.2017.0707"
+        }
+      ],
+      "notes": "Area: natural science (animal behavior). S8 medium as 2.19: a pattern recurring in unrelated species leads to a hedged link. The visual-field explanation (opposite-side input) is the standard fact the abstract presupposes, stated for the student. Distractors: EXT (only cradlers), CAUSE (common ancestor), MIX (eye). Idea check: walrus 28 hits, all medieval ivory trade and a WiC item, none on mother-infant lateral bias; 'flying fox' 0, cradling 0, lateraliz 8 (a brain-type TSP item, a tooth-wear WiC item, a round-2 coral-fish draft), Giljov 0.",
+      "subject_area": "natural science (animal behavior, neuroscience)",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 125 to 119 words (hard and medium passages ran 10 to 30 words over the official medians)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S9.medium.w15b3_19",
+      "template": "S9",
+      "subtype": "T2 belief: choosing a nineteenth-century dictionary as a data source shows what the researchers thought of non-academic records",
+      "tier": "medium",
+      "passage": "Historical records of where species once lived could test forecasts of climate-driven range shifts, but researchers generally regard such records as too scarce and unreliable to use, apart from those left by celebrated naturalists. Ecologist Miguel Clavero and colleagues turned instead to a mid-nineteenth-century Spanish geographical dictionary, produced outside the natural sciences, which describes the towns and districts of Spain, including the fish in their rivers. From it they extracted more than 10,000 records of freshwater fish, nearly 4,000 of them of brown trout, and mapped where the trout was present and absent for comparison with modern surveys. The researchers’ use of the dictionary suggests that they ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "regarded a source produced outside the natural sciences as capable of yielding usable data on past distributions.",
+        "believed that the dictionary’s compilers had deliberately surveyed the rivers of Spain for trout.",
+        "doubted that present-day surveys of trout are complete enough to be compared with historical records.",
+        "considered the notes of nineteenth-century naturalists less accurate than the observations of ordinary local informants."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text says researchers usually treat historical records as “too scarce and unreliable,” with an exception only for celebrated naturalists. Clavero’s team nonetheless built a dataset of thousands of records from a dictionary compiled “outside the natural sciences” and shaped it for comparison with modern surveys. They would not have done so unless they believed such a source could supply usable data, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The dictionary described towns and districts, with fish among many details; nothing in the text suggests a deliberate survey of rivers."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The researchers mapped the historical data “for comparison with modern surveys,” which assumes those surveys are usable."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text says naturalists’ records are the ones researchers already trust; the team’s choice of a different source does not imply a judgment that naturalists were less accurate."
+        }
+      },
+      "models": [
+        "3.6",
+        "2.9",
+        "1.8"
+      ],
+      "word_count": 108,
+      "sources": [
+        {
+          "what": "Clavero, Ninyerola, Hermoso, Filipe, Pla, Villero, Brotons, Delibes 2017, Proc B 284: 20161979, Historical citizen science to understand and predict climate-driven trout decline (abstract via Europe PMC): historical species records an excellent opportunity to test range forecasts under climate change, but researchers often consider them scarce and unreliable besides datasets collected by renowned naturalists; biodiversity records from citizen-science initiatives generated outside the natural sciences academia; a Spanish geographical dictionary from the mid-nineteenth century used to compile over 10,000 freshwater fish records including almost 4,000 brown trout citations; historical presence-absence dataset over 2,000 10 by 10 km cells comparable to present-day data; clear reduction in trout range in 150 years coinciding with warming",
+          "url": "https://doi.org/10.1098/rspb.2016.1979"
+        }
+      ],
+      "notes": "Area: natural science and history (historical ecology). S9 medium, T2 as 3.6: the researchers' choice of source, against the stated received view, reveals what they believed about such sources. The dictionary is Madoz's Diccionario geografico-estadistico-historico (1845-1850), left unnamed as the abstract leaves it; 'outside the natural sciences' follows the abstract. The warming result is omitted so the item turns on the method. Distractors: OUT (deliberate survey), REV (modern surveys doubted), CMP (naturalists less accurate). Idea check: 'geographical dictionary' 0, Madoz 0, Clavero 0; 'brown trout' 15 hits (pike attacks, embryo sex ratios, Kerguelen colonists, partial migration), none on historical records or range decline.",
+      "subject_area": "natural science and history (historical ecology)",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 125 to 108 words (hard and medium passages ran 10 to 30 words over the official medians)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S9.easy.w15b3_20",
+      "template": "S9",
+      "subtype": "T4 explanation: her stated view of music and visual form explains how she used music in her films",
+      "tier": "easy",
+      "passage": "Mary Ellen Bute, an American filmmaker, made fourteen short abstract films between 1934 and 1958, many of which played in commercial movie theaters before the main feature. Before she made any films, Bute gave a lecture in 1932 on light as a material for art. She argued that art should become more kinetic, and she looked to music for a solution. Yet she also held that there was no inherent relationship between musical and visual forms: music could teach lessons in creating moving forms of light, but it should not determine what those forms were. Bute’s lecture suggests that she ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "intended the shapes in her films to translate each phrase of the music into a matching visual form.",
+        "chose familiar classical pieces so that audiences would recognize the music before seeing the images.",
+        "used music as a guide to giving her images movement, not as a score for them to illustrate.",
+        "believed that abstract films could succeed in theaters only if they were accompanied by sound."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "In the lecture Bute looked to music for a way to make art “more kinetic,” but she denied any “inherent relationship between musical and visual forms,” saying music “should not determine what those forms were.” So music was to teach her how to make images move, not to be pictured shape by shape, which is what C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Bute argued that music “should not determine” the visual forms, which rules out translating musical phrases into matching shapes."
+        },
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about why particular pieces were chosen or about audiences recognizing them."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The lecture concerns the relationship between music and visual form, not what films need in order to succeed in theaters."
+        }
+      },
+      "models": [
+        "1.6",
+        "1.12",
+        "1.11"
+      ],
+      "word_count": 101,
+      "sources": [
+        {
+          "what": "Wikipedia, Mary Ellen Bute: American film animator, producer and director, visual music; fourteen short abstract musical films made in New York between 1934 and 1958, many seen in regular movie theaters such as Radio City Music Hall, usually preceding a prestigious film; 1932 lecture to the New York Musicological Society, Light as an Art Material and its Possible Synchronization with Sound: painting turning toward abstraction and dynamism, art should be more kinetic, music as the solution; but no relationship between music and visual forms, so musical composition could offer lessons in creating kinetic art with light but should not be a determinant; first completed film Rhythm in Light (1934) set to Grieg's Peer Gynt Suite; preferred familiar classical music",
+          "url": "https://en.wikipedia.org/wiki/Mary_Ellen_Bute"
+        }
+      ],
+      "notes": "Area: humanities (film). S9 easy as 1.6 and 1.12: an artist's stated principle applied to her practice. Facts kept to the Wikipedia page: the lecture's argument, the film count and dates, theaters, Grieg. Distractors: REV (translation), OUT (familiar pieces), OUT (sound needed). Idea check: Bute 12 hits, all substrings (attribute, tributes) in CoE items; 'visual music' 0; Fischinger 0; abstract animation idea 0 in inferences.",
+      "subject_area": "humanities (film, visual music)",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 121 to 101 words (hard and medium passages ran 10 to 30 words over the official medians)",
+          "dropped the Rhythm in Light sentence, not needed for the inference"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S2.easy.w15b3_21",
+      "template": "S2",
+      "subtype": "T3 consequence: a deterrent chosen for its bitterness to people barely registers on dog receptors, so human-level doses may not deter dogs",
+      "tier": "easy",
+      "passage": "Bitter-tasting chemicals are added to some household products, such as antifreeze, so that pets will not swallow them. A widely used additive, denatonium benzoate, tastes intensely bitter to people, but whether it tastes equally bitter to dogs had not been tested. Matthew Gibbs and colleagues examined the bitter taste receptors of dogs in the laboratory and found that denatonium barely activates them, including a receptor whose human counterpart is highly sensitive to the chemical. In a test in which dogs could drink from two bottles, denatonium did put them off, but only at a fairly high concentration. The researchers conclude that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "dogs are more sensitive than people to most bitter chemicals.",
+        "an amount of denatonium that tastes unbearably bitter to a person may not deter a dog.",
+        "dogs that avoid antifreeze are responding to its smell rather than to its taste.",
+        "denatonium cannot deter dogs at any concentration, however high."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Denatonium is used because it “tastes intensely bitter to people,” but the text says it “barely activates” dogs’ bitter receptors, even one whose human version is highly sensitive, and it deterred dogs “only at a fairly high concentration.” A dose set by human taste could therefore fall short for a dog, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text shows dogs responding less than people to denatonium, and it says nothing about most other bitter chemicals."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study concerns taste receptors; smell is never mentioned."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text says denatonium did put dogs off at a fairly high concentration, so it can deter them."
+        }
+      },
+      "models": [
+        "1.15",
+        "1.3",
+        "2.22"
+      ],
+      "word_count": 102,
+      "sources": [
+        {
+          "what": "Gibbs, Winnig, Riva, Dunlop, Waller, Klebansky, Logan, Briddon, Holliday, McGrane 2022, PLoS ONE 17(11): e0277607, Bitter taste sensitivity in domestic dogs (Canis familiaris) and its relevance to bitter deterrents of ingestion (abstract via Europe PMC): bitter additives used as deterrents to ingestion of toxic substances; receptive range of dog bitter taste receptors (Tas2rs) examined; dog and human orthologous receptors do not always share receptive ranges; denatonium benzoate, often used as a deterrent, only moderately active against dTas2r4 and almost inactive against other dog Tas2rs including dTas2r10, a highly sensitive receptor in humans; reduced sensitivity confirmed in vivo; 100 micromolar (44.7 ppm) denatonium effective as a deterrent in a two-bottle choice test, indicating higher concentrations may increase efficacy for dogs",
+          "url": "https://doi.org/10.1371/journal.pone.0277607"
+        }
+      ],
+      "notes": "Area: natural science (animal physiology). S2 easy as 1.15: principle (the additive was chosen by human taste) plus the case (dog receptors barely respond) gives a hedged consequence. 'Fairly high concentration' stands in for the 100 micromolar figure, which the abstract reads as showing that higher concentrations may be needed; 'widely used' follows the abstract's 'often used as a deterrent'. Distractors: REV, OUT (smell), EXT (cannot deter). Idea check: denatonium 0, Gibbs 0, 'bitter' 104 hits none on dog taste receptors or deterrents.",
+      "subject_area": "natural science (animal physiology)",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S6.easy.w15b3_22",
+      "template": "S6",
+      "subtype": "T1 conclusion: numbers unchanged but composition changed, so tidiness alters who the predators are, not how many",
+      "tier": "easy",
+      "passage": "Many gardeners prefer a tidy plot, with mulched paths and no weeds, though tidiness might cost a garden the insects and spiders that prey on pests. In urban community gardens, ecologists Monika Egerer and Stacy Philpott made some plots tidier by spreading woodchip mulch and others messier by adding weedy plants along the paths, then counted predators and measured how quickly pests placed in the plots were removed. The treatments did not change how many predators or plant-eating insects lived in a plot. They did change which predators were present, and the messy plots temporarily lost some of their ability to remove aphids. The results suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "messy gardens attract more pest-eating insects than tidy gardens do.",
+        "mulching a garden eliminates the insects that control pests.",
+        "gardeners who want fewer aphids in their plots should remove every weed from the paths.",
+        "a garden’s tidiness can alter which predators live in it without changing how many do."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The treatments “did not change how many predators” lived in a plot, but they “did change which predators were present.” So tidiness affected the composition of the predator community while leaving its size alone, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The number of predators did not differ between tidy and messy plots."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Predator numbers were unchanged by the treatments, so mulching did not eliminate them."
+        },
+        "C": {
+          "recipe": "recommendation (REC)",
+          "why_wrong": "The text reports one short-term effect on aphid removal; it does not support advice to remove every weed."
+        }
+      },
+      "models": [
+        "1.10",
+        "1.12",
+        "2.7"
+      ],
+      "word_count": 108,
+      "sources": [
+        {
+          "what": "Egerer and Philpott 2022, PLoS ONE 17(9): e0274122, 'Tidy' and 'messy' management alters natural enemy communities and pest control in urban agroecosystems (abstract via Europe PMC): aesthetic preferences for tidy agroecosystems may remove vegetation complexity; urban community gardens as a model; tidy manipulation by woodchip mulching, messy by adding weedy plants to pathways; measured natural enemy abundance, richness and composition and sentinel pest removal; manipulation did not significantly alter natural enemy or herbivore abundance but produced different natural enemy community compositions; messy manipulation immediately lowered aphid removal compared with tidy; mulch already present lowered Lepidoptera egg removal",
+          "url": "https://doi.org/10.1371/journal.pone.0274122"
+        }
+      ],
+      "notes": "Area: natural science (urban ecology). S6 easy as 1.10: one property changed (composition) and one did not (abundance), and the key states what that implies. The Lepidoptera egg result is omitted. Distractors: REV (more predators), EXT (eliminates), REC (remove every weed). Idea check: woodchip 0, 'messy' 12 hits none on gardens, 'community garden' 12 hits (Detroit home vs community gardening survey, Berlin gardeners' intentions), none on tidiness and natural enemies; Egerer 0.",
+      "subject_area": "natural science (urban ecology)",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "trimmed the passage from 121 to 108 words (hard and medium passages ran 10 to 30 words over the official medians)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S7.easy.w15b3_23",
+      "template": "S7",
+      "subtype": "T1 conditional: two species facing the same change responded in opposite ways, so the response depends on the species' flexibility",
+      "tier": "easy",
+      "passage": "Around the Svalbard archipelago, north of Norway, sea ice has shrunk and more warm Atlantic water has flowed in. For two decades, biologists led by Charmain Hamilton tracked two Arctic marine mammals there, ringed seals and white whales (also called belugas), both of which traditionally foraged at the fronts of glaciers that meet the sea. After the changes, the seals spent significantly more time near the glacier fronts, where Arctic prey apparently still gather. The whales spent significantly less time there, and their movements suggest that they now feed on Atlantic fish newly arrived in the region. The researchers conclude that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "how an Arctic species responds to the same change can depend on how flexible its feeding is.",
+        "ringed seals have abandoned their traditional feeding grounds in favor of Atlantic fish new to the region.",
+        "white whales will soon leave the waters around Svalbard for colder seas.",
+        "both species have declined in number since the sea ice around Svalbard began to shrink."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Both species faced the same change and had the same traditional feeding grounds, yet the seals held to the glacier fronts while the whales left them to feed on new prey. The difference lies in the animals, not the change: one species switched its diet while the other kept to its old prey, so the response depends on how adaptable each species’ feeding is, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "It is the whales that moved toward Atlantic fish; the seals spent more time at the traditional feeding grounds, not less."
+        },
+        "C": {
+          "recipe": "speculative future (FUT)",
+          "why_wrong": "The text says the whales now feed on new fish in the region; it says nothing about their leaving."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text reports where the animals spent their time, not how many of them there are."
+        }
+      },
+      "models": [
+        "1.2",
+        "2.8",
+        "2.14"
+      ],
+      "word_count": 102,
+      "sources": [
+        {
+          "what": "Hamilton, Vacquie-Garcia, Kovacs, Ims, Kohler, Lydersen 2019, Biology Letters 15(3): 20180834, Contrasting changes in space use induced by climate change in two Arctic marine mammal species (abstract via Europe PMC): global warming inducing major changes in the Arctic; biotelemetry datasets for ringed seals and white whales from Svalbard, 1995-2016, used to investigate responses to reduced sea-ice cover and increased Atlantic water influxes; tidal glacier fronts traditionally important foraging areas for both; ringed seals now spend significantly more time near tidal glaciers where Arctic prey presumably still concentrate; white whales spend significantly less time there and show spatial patterns suggesting they forage on Atlantic fishes new to the region; differences in dietary specialization and behavioural plasticity likely explain the different responses",
+          "url": "https://doi.org/10.1098/rsbl.2018.0834"
+        }
+      ],
+      "notes": "Area: natural science (Arctic ecology). S7 easy as 1.2: two cases with opposite outcomes lead to a 'depends on' conclusion that the abstract draws (dietary specialization and plasticity). Distractors: MIX (species swapped), FUT (leaving), OUT (numbers). Idea check: 'ringed seal' 10 hits (snow lairs, PCB profiles, Saimaa seals), beluga 13 (Cook Inlet feeding, whistle imitation), Svalbard 14 (bowhead song, Arctic fox trek, reindeer diets), none on the two species' responses at glacier fronts; Hamilton 0 for this paper.",
+      "subject_area": "natural science (Arctic ecology)",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "dropped the opening sentence (passage 107 to 102 words)"
+        ],
+        "status": "fixed"
+      }
+    }
+  ],
+  "done": true
+}

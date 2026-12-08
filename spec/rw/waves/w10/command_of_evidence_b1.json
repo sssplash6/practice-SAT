@@ -1,0 +1,2033 @@
+{
+  "skill": "Command of Evidence",
+  "slug": "command_of_evidence",
+  "part": "w10b1",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "T1_single",
+        "name": "Hypothetical finding supports or weakens a single claim (causal, comparison, existence, generalization, prediction)"
+      },
+      {
+        "code": "T1_compete",
+        "name": "Hypothetical finding discriminates between competing explanations (support or weaken)"
+      },
+      {
+        "code": "Q2_P8_multipart",
+        "name": "Data description: multi-part, interaction, or passage-plus-data claim"
+      },
+      {
+        "code": "T2_lit_quote",
+        "name": "Quotation from a literary work illustrates a claim (single trait, two-part, contrast)"
+      },
+      {
+        "code": "T3_person_quote",
+        "name": "Quotation from a person (participant, respondent, historian, critic, article) supports or challenges a claim"
+      },
+      {
+        "code": "Q2_P8_quantifier",
+        "name": "Data description: quantified claim (for each, all except one, every ... and majority)"
+      },
+      {
+        "code": "Q1_P5_control",
+        "name": "Data completion: condition vs control"
+      },
+      {
+        "code": "Q1_P67_criterion",
+        "name": "Data completion: passage criterion or presence/absence combined with the display"
+      },
+      {
+        "code": "Q1_P3_pairwise",
+        "name": "Data completion: pairwise comparison (one or two comparisons)"
+      },
+      {
+        "code": "Q2_P4_trend",
+        "name": "Data description: trend or change over time supports a conclusion"
+      },
+      {
+        "code": "Q1_P4_trend",
+        "name": "Data completion: change over time"
+      },
+      {
+        "code": "Q1_P1_lookup",
+        "name": "Data completion: lookup (one cell or bar, reverse lookup, filter)"
+      },
+      {
+        "code": "Q1_P2_extreme",
+        "name": "Data completion: extreme or rank (max, min, filter then extreme)"
+      }
+    ]
+  },
+  "done": true,
+  "items": [
+    {
+      "id": "command_of_evidence.T1_single.hard.w10b1_01",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim about timing, not place (the key splits renewal days from in-between days); the TRAP fits place learning alone",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Many primates revisit fruiting trees, and tracking the time elapsed since a previous visit could allow an animal to return once new fruit has ripened but before competitors discover it; to investigate whether mandrills can learn such intervals, Kavel C. D. Ozturk, Martijn Egas, and Karline R. L. Janmaat buried food at six fixed locations in the zoo enclosure of a captive group, replenishing carrots at three locations every other day and grapes at the remaining three every fifth day. Because an individual might simply follow a groupmate to food, the team recorded each mandrill’s first choice of location, counting only locations no other mandrill had already searched; from those choices, the researchers inferred that the mandrills had learned when, not merely where, carrots would be available.",
+      "stem": "Which finding from Ozturk and colleagues’ study, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "As the study went on, the mandrills searched first at a carrot spot more and more often, and they did so about as often on days when no carrots had been buried as on days when carrots had.",
+        "As the study went on, the mandrills searched first at a carrot spot more often on days when carrots had been buried and less often on the days in between.",
+        "Mandrills that watched a groupmate dig up carrots at one of the spots were more likely than other mandrills to search that same spot next.",
+        "The mandrills spent more time digging at grape spots than at carrot spots, even though grapes were buried less often than carrots were."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that the mandrills learned “when, not merely where,” carrots would be found. Learning where would make the mandrills go to carrot spots more often on every day; learning when would make them go there on the days carrots were buried and avoid those spots on the days in between. Choice B describes exactly that split by day, so it shows that the mandrills were tracking the two-day interval and not only the locations.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: fits place learning alone (no difference between renewal and in-between days)",
+          "why_wrong": "Searching carrot spots more often on every day, whether or not carrots had been buried, shows that the mandrills learned where the carrots were but not when they would be there, so it does not support the conclusion."
+        },
+        "C": {
+          "recipe": "TRAP: social following, the behavior the scoring rule was meant to exclude",
+          "why_wrong": "Following a groupmate to a spot shows that mandrills use one another’s finds, not that they keep track of elapsed time; the text says the team scored first choices precisely to set such following aside."
+        },
+        "D": {
+          "recipe": "OFF: food preference",
+          "why_wrong": "How long the mandrills dug at each kind of spot reflects which food they preferred, not whether they anticipated the days on which carrots would be buried."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.39",
+        "3.36"
+      ],
+      "word_count": 127,
+      "sources": [
+        {
+          "what": "Ozturk, Egas, Janmaat 2021, Animal Cognition 24:569, Mandrills learn two-day time intervals in a naturalistic foraging situation: captive mandrills in a group setting; carrots and grapes hidden underground at three locations each, renewed every other day (carrots) and every 5th day (grapes); first choice of location scored, excluding locations another individual had already searched, to exclude following; mandrills became increasingly likely to search first at carrot locations on carrot days and less likely on days without carrot; authors conclude mandrills can take elapsed time into account",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8128742/"
+        }
+      ],
+      "notes": "Band 7 moves: the claim (when, not just where) needs a comparison the passage only implies (renewal days vs in-between days); the key supplies that split. A is the TRAP that fits place learning only; C is the social-following route the design excludes; D off-target. The passage simplifies the scoring rule (the paper scored first choices only at locations no other individual had already searched that day). Life science, animal cognition.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "passage: following-exclusion rule stated as the paper scores it (first choices only at locations no other mandrill had searched); 'outdoor enclosure' changed to 'zoo enclosure' (PMC page)",
+          "explanation misquote fixed: 'when, not merely where'"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Two steps: the key supplies the renewal-day vs in-between-day split, but that is the comparison 'when, not merely where' points to directly, and A is the same frame with the split removed, so a strong student narrows quickly. TRAPs present (A, C); no missing premise beyond the comparison. Not hardened further: a subtler key or a carrot-vs-grape trap would risk a second defensible option."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w10b1_02",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supplies the missing mechanism (sediment behind the dams buries the bedrock the river would erode) for a geomorphology argument; a downstream-deposit TRAP",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Where a river descends from a high plateau, its channel often steepens into a knickzone, which gradually migrates upstream as the river erodes the bedrock beneath its channel. At the head of one such knickzone, on the southeastern margin of the Tibetan Plateau, a landslide obstructed the Yigong Tsangpo River in 2000, as another had in 1900. By radiocarbon dating organic material preserved in older deposits, Changbao Guo, David R. Montgomery, and colleagues determined that landslides had dammed the river at the same location at least six additional times since approximately 3500 BCE, and the researchers argue that these recurring dams may have impeded the knickzone’s advance into the plateau.",
+      "stem": "Which finding, if true, would most directly support the team’s argument about the effect of the repeated landslide dams?",
+      "options": [
+        "Each landslide dam failed within a few weeks, and the flood that followed swept the sediment behind it far downstream, leaving the channel above the site as bare rock.",
+        "Much of the debris from the landslides was carried well below the knickzone, where it built up broad terraces along the banks of the river.",
+        "Most of the landslides at the site occurred soon after large earthquakes, which are frequent along this edge of the plateau.",
+        "Sediment that piled up behind each dam stayed in the channel above the site for centuries, covering the rock that the river would otherwise have cut into."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The text explains that a knickzone moves upstream “as the river erodes the bedrock beneath its channel,” and the team argues that the repeated dams “may have impeded” that advance. Choice D supplies the link: if sediment trapped behind the dams covered the channel above the site for centuries, the river could not cut into the rock there, so the knickzone’s upstream advance would have been held back.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: removes the mechanism",
+          "why_wrong": "If the trapped sediment was swept away within weeks and the channel was left as bare rock, the river could keep eroding its bed, so the dams would have done little to slow the knickzone; this would weaken the argument."
+        },
+        "B": {
+          "recipe": "TRAP: right material, wrong place (downstream of the advancing head)",
+          "why_wrong": "Debris that settled well below the knickzone lies downstream of the place where erosion advances into the plateau, so it could not protect the channel above the landslide site."
+        },
+        "C": {
+          "recipe": "OFF: cause of the landslides, not their effect",
+          "why_wrong": "What triggered the landslides helps explain why they recurred, but it says nothing about whether the dams slowed the river’s erosion upstream."
+        }
+      },
+      "models": [
+        "3.45",
+        "3.28",
+        "3.14"
+      ],
+      "word_count": 110,
+      "sources": [
+        {
+          "what": "Guo, Montgomery, Zhang, Zhong et al. 2020, Scientific Reports 10:14371, Evidence for repeated failure of the giant Yigong landslide on the edge of the Tibetan Plateau: radiocarbon dating gives channel-damming landslides ca. 3500 BC, 1300 BC, 1000 BC, 600 BC and twice more recently, plus historical slides in 1900 and 2000 (eight events at the same location); the riverbed at and immediately upstream may have been inundated by sediment and therefore not incising for much of the post-glacial period; the landslide complex sits at the head of the major knickzone at the fluvial edge of the plateau; findings support the hypothesis that repeated glacial and landslide damming inhibited headward propagation of river incision into the plateau",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7463243/"
+        }
+      ],
+      "notes": "Band 7 moves: the passage gives the general premise (a knickzone advances as the river erodes its bed) and the claim, but not the mechanism; the key supplies it (sediment burial upstream). B is the location TRAP (deposit downstream of the advancing head, compare official 3.14); A is OPP; C off-target. The argument is softened to 'may have slowed', as the paper says 'may have been inundated' and 'support the hypothesis'. Earth science, geomorphology.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "explanation misquote fixed: 'erodes the bedrock beneath its channel', 'may have impeded'"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Three steps: the passage gives the knickzone mechanism and the claim but not the link; the key supplies the missing premise (sediment burying the bedrock upstream). B is a right-material, wrong-place TRAP, A the OPP, C an OFF cause. 110 words, 18-word stem naming the team."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.hard.w10b1_03",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a moderation claim (synchrony helps chick survival only with a specialist predator): the key needs the effect in one species and its absence in the others",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Colonial seabirds frequently hatch their chicks within days of one another, a synchrony widely attributed to predator swamping: a predator can consume only so many chicks at a time, so each chick’s risk declines when many hatch together. Suspecting that this advantage depends on the kind of predator, Sébastien Descamps compared Antarctic petrels at a colony in Antarctica, whose sole predator, the south polar skua, specializes in petrel chicks, with black-legged kittiwakes and Brünnich’s guillemots in Svalbard, whose predators are generalists that exploit many other foods. Descamps concluded that hatching synchronously with neighboring pairs improves a chick’s probability of survival only where predators are specialists.",
+      "stem": "Which finding from Descamps’s study of the three seabird species, if true, would most directly support his conclusion?",
+      "options": [
+        "In all three species, chicks that hatched close to their colony’s average hatching date were more likely to survive than chicks that hatched much earlier or much later.",
+        "In each of the three species, chicks that hatched late in the breeding season were less likely to survive than chicks that hatched early in the season.",
+        "Antarctic petrel chicks that hatched near the colony’s average date survived better than those that hatched much earlier or later, but no such difference appeared in the other two species.",
+        "The kittiwake and guillemot colonies in Svalbard each held far fewer breeding pairs than the Antarctic petrel colony did."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Descamps concluded that hatching in step with the colony helps chicks survive “only where predators are specialists.” Of the three species, only the Antarctic petrel faces a specialist predator. Choice C shows a survival advantage for chicks that hatched near the average date in the petrel and no such advantage in the kittiwake and guillemot, whose predators are generalists, which is the pattern the conclusion predicts.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the synchrony benefit appears regardless of predator type",
+          "why_wrong": "An advantage for chicks hatched near the average date in all three species would mean synchrony helps even where predators are generalists, which contradicts the word “only” in the conclusion."
+        },
+        "B": {
+          "recipe": "TRAP: a seasonal decline shared by all species (affects both groups equally)",
+          "why_wrong": "A survival drop for late chicks concerns early versus late hatching, not hatching in step with the colony, and it appears in every species, so it does not distinguish specialist from generalist predators."
+        },
+        "D": {
+          "recipe": "OFF: colony size",
+          "why_wrong": "Differences in the number of breeding pairs say nothing about whether chicks hatched near the colony’s average date survived better in one species than in the others."
+        }
+      },
+      "models": [
+        "3.42",
+        "3.39",
+        "3.41"
+      ],
+      "word_count": 105,
+      "sources": [
+        {
+          "what": "Descamps 2019, Ecology and Evolution 9:1431, Breeding synchrony and predator specialization: a test of the predator swamping hypothesis in seabirds: Antarctic petrels at Svarthamaren (Dronning Maud Land), whose only predator is the south polar skua, highly specialized on petrel chicks; black-legged kittiwakes (Grumantbyen) and Brünnich's guillemots (Ossian Sarsfjellet) in Svalbard with more generalist predators; petrel hatching highly synchronous and chicks hatching close to the mean date had higher survival; in kittiwakes and guillemots breeding less synchronous and no fitness advantage of hatching close to the mean; supports the hypothesis that breeding synchrony is adaptive through predator swamping only with specialist predators",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6374647/"
+        }
+      ],
+      "notes": "Band 7 moves: a moderation (interaction) claim; the key must pair the effect in the specialist-predator species with its absence in the generalist-predator species (difference of differences, as in official 3.39). A is OPP; B is a TRAP shared by all species (early vs late, not near vs far from the mean); D off-target but tempting (swamping depends on numbers). Life science, seabird ecology.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Moderation claim needing a difference of differences (effect in the specialist-predator species, none in the generalist ones), as in CB's band-7 interaction items; B is a TRAP shared by all species (early vs late, not near vs far from the mean), A the OPP. Borderline: the passage names which species has the specialist predator, which shortens the second step."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w10b1_04",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding discriminates collective navigation from a confound (river conditions that bring many fish and also ease passage); the key holds conditions constant",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Migrating animals may find their way more effectively in groups, an advantage known as collective navigation, but evidence of it in the wild remains sparse. Connie Okasaki and colleagues analyzed radiotelemetry records of adult Chinook salmon swimming up the Columbia River Basin, where the fish must locate the entrances to fishways, passages that allow them to bypass large hydroelectric dams, and found that the salmon located fishways faster and passed in fewer attempts when more Chinook were present. Because river conditions such as water temperature also vary from day to day, however, large numbers of fish might simply coincide with conditions that make passage easy. The researchers suggest that the pattern reflects collective navigation.",
+      "stem": "Which finding, if true, would most directly support the researchers’ position?",
+      "options": [
+        "Among Chinook reaching the dams under similar water temperatures and flows, those arriving among many other Chinook still found fishway entrances faster than those arriving among few.",
+        "The days on which many Chinook reached the dams were also days of moderate water temperature, when even Chinook arriving alone or in small numbers passed the dams quickly.",
+        "Chinook that passed the dams quickly went on to reach their spawning grounds sooner than Chinook that needed many attempts to pass.",
+        "Sockeye salmon, which also migrate through the fishways, located the entrances no faster when many sockeye were present than when only a few were present."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text raises a rival explanation: days with many fish might also be days whose river conditions “make passage easy.” Choice A removes that possibility by comparing Chinook that arrived under similar water temperatures and flows; if those arriving among many other Chinook still found the fishways faster, the advantage comes from the other fish, as collective navigation predicts, not from river conditions.",
+      "distractors": {
+        "B": {
+          "recipe": "OPP: the confound explanation's prediction",
+          "why_wrong": "If crowded days were also days of favorable temperature, when even solitary fish passed quickly, the faster passage would be explained by river conditions rather than by collective navigation."
+        },
+        "C": {
+          "recipe": "TRAP: a consequence of fast passage that fits both explanations",
+          "why_wrong": "Reaching spawning grounds sooner follows from passing the dams quickly, whatever the reason the fish passed quickly, so it cannot show that being among other fish was the cause."
+        },
+        "D": {
+          "recipe": "wrong subject: another species",
+          "why_wrong": "The researchers’ position concerns Chinook salmon; a lack of a density effect in sockeye says nothing about why Chinook passed faster when more Chinook were present."
+        }
+      },
+      "models": [
+        "3.8",
+        "3.15",
+        "2.9"
+      ],
+      "word_count": 114,
+      "sources": [
+        {
+          "what": "Okasaki, Keefer, Westley, Berdahl 2020, Proceedings of the Royal Society B 287:20202137, Collective navigation can facilitate passage through human-made barriers by homeward migrating Pacific salmon: large-scale radiotelemetry of adult salmon in the Columbia River Basin; fishways at hydroelectric mainstem dams; Chinook (but not sockeye) locate fishways faster and pass in fewer attempts at higher densities, consistent with collective navigation; density effects comparable to established drivers such as water temperature; empirical evidence of collective navigation in nature sparse",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7661290/"
+        }
+      ],
+      "notes": "Band 6. The confound (river conditions) is introduced in the passage; the key controls for it. The paper modeled density alongside temperature and other covariates; the item states the key as a hypothetical finding. D reports the paper's actual sockeye result as a wrong-subject distractor. Life science, animal behavior.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "'The researchers maintain' softened to 'suggest' (abstract: 'consistent with collective navigation', 'a potential role')"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.hard.w10b1_05",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding supports formation within the ice over deposition of ready-made crystals (depth-limited occurrence where dust and acid concentrate); the rival predicts crystals at every depth",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Jarosite, a mineral associated with acidic, water-limited weathering, has been detected in sediments on Mars, and planetary scientists have proposed many explanations for its presence there. One, the ice-weathering model, holds that the jarosite formed inside ancient ice deposits as dust trapped in the ice was chemically weathered. Giovanni Baccolo and colleagues identified jarosite crystals on dust particles in an ice core drilled at Talos Dome in East Antarctica. Although such crystals could in principle have arrived on windblown dust already formed, the team argues that the jarosite formed within the ice itself, a finding they regard as support for the ice-weathering model.",
+      "stem": "Which finding about the Talos Dome ice core, if true, would most directly support Baccolo and colleagues’ argument about where the jarosite formed?",
+      "options": [
+        "Jarosite crystals appeared in ice from every depth of the core, attached to about the same share of dust particles near the surface as in the deepest layers.",
+        "The dust particles that carried jarosite were rich in silica, like most of the windblown dust that reaches East Antarctica from other continents.",
+        "Jarosite appeared only in ice from below about 1,000 meters, where recrystallization of the ice had concentrated dust and acid in small, isolated pockets.",
+        "The core contained more dust in layers deposited during cold glacial periods than in layers deposited during warmer periods."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "If the jarosite had been blown onto the ice already formed, it should appear wherever windblown dust was buried. Choice C instead ties the jarosite to conditions found only deep in the ice, where recrystallization concentrated dust and acid in isolated pockets. That pattern points to the mineral forming within the ice after burial, as Baccolo and colleagues argue.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: the deposition explanation's prediction",
+          "why_wrong": "Jarosite spread evenly through the core, near the surface as well as deep down, is what crystals arriving with windblown dust would produce, so it would favor the explanation the team rejects."
+        },
+        "B": {
+          "recipe": "TRAP: fits both explanations",
+          "why_wrong": "Silica-rich windblown dust would be present whether the jarosite formed on it before reaching Antarctica or after burial in the ice, so the dust's composition cannot decide where the mineral formed."
+        },
+        "D": {
+          "recipe": "OFF: dust amounts over time",
+          "why_wrong": "How much dust fell in cold and warm periods concerns the climate record, not whether jarosite formed in the ice or arrived already formed."
+        }
+      },
+      "models": [
+        "3.10",
+        "3.14",
+        "3.48"
+      ],
+      "word_count": 103,
+      "sources": [
+        {
+          "what": "Baccolo, Delmonte, Niles et al. 2021, Nature Communications 12:436, Jarosite formation in deep Antarctic ice provides a window into acidic, water-limited weathering on Mars: many interpretations proposed for jarosite in Martian sediments, including precipitation within paleo-ice deposits by englacial weathering of dust; below 1000 m depth jarosite crystals on residual silica-rich particles in the Talos Dome ice core (East Antarctica), interpreted as products of weathering of aeolian dust and acidic atmospheric aerosols; progressive ice metamorphism and recrystallization with depth concentrate dust and form acidic brines in isolated environments; supports the ice-weathering model for jarosite on Mars",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7815727/"
+        }
+      ],
+      "notes": "Band 6. The key reports the paper's own depth pattern as a hypothetical finding; A is the rival's prediction; B fits both (silica-rich particles are in the abstract); D off-target. 'Rejecting the possibility that the crystals had simply been blown onto the ice already formed' frames the rival the paper's in situ interpretation sets aside. Earth and space science.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "ice-weathering model restated as the abstract gives it (englacial weathering of dust; the acidic-aerosol detail belongs to the Talos Dome finding, not the Mars model)",
+          "rival framed as a possibility, not as something the team explicitly rejected (abstract only interprets the crystals as formed in the ice)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_multipart.hard.w10b1_06",
+      "template": "Q2_P8_multipart",
+      "subtype": "Data description: a three-part directional claim that must hold under two measures (simple change and model estimate); distractors are a false compound, a true magnitude comparison and swapped cells",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "During India’s 2020 COVID-19 lockdown, disruptions to transport and markets affected food prices in different ways. Using World Bank phone surveys of about 4,300 rural households in six states, Subir Bairagi, Ashok K. Mishra, and Khondoker A. Mottaleb compared prices of three foods in early March, before the lockdown, with prices in May, during it; they also estimated the lockdown’s effect with a statistical model that accounted for each household’s state and for government cash transfers and remittances. A student concludes that, by either measure, the lockdown pushed up the prices of the storable staples atta (wheat flour) and rice but pushed down the price of semi-perishable onions.",
+      "stem": "Which choice best describes data from the table that support the student’s conclusion?",
+      "options": [
+        "Atta and rice prices rose in both the simple comparison and the model’s estimate, while onion prices fell by at least 50% by both measures.",
+        "By both measures, the price of rice rose by more than 10%, and the price of atta rose by an even larger percentage than the price of rice did.",
+        "The model’s estimate of the lockdown’s effect was larger in size than the simple March-to-May change for both rice and onions.",
+        "In the model’s estimate, the price of atta rose by about 16% and the price of rice by about 3%, while onion prices fell."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Changes in Prices of Three Foods in Rural India During the 2020 Lockdown",
+        "columns": [
+          "Food",
+          "Type",
+          "Change in average price, March to May (%)",
+          "Estimated effect of lockdown on price (%)"
+        ],
+        "rows": [
+          [
+            "Atta (wheat flour)",
+            "storable",
+            "+4.0",
+            "+3"
+          ],
+          [
+            "Rice",
+            "storable",
+            "+11.3",
+            "+16"
+          ],
+          [
+            "Onions",
+            "semi-perishable",
+            "−50",
+            "−61"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student’s conclusion has to hold “by either measure”: atta and rice up, onions down. The table shows atta at +4.0% and +3%, rice at +11.3% and +16%, and onions at −50% and −61%. Choice A states that both staples rose and onions fell under both the simple comparison and the model’s estimate, which is exactly the pattern the conclusion requires.",
+      "distractors": {
+        "B": {
+          "recipe": "inaccurate compound",
+          "why_wrong": "Rice did rise by more than 10% by both measures, but atta rose by less than rice (4.0% vs. 11.3% and 3% vs. 16%), not by more."
+        },
+        "C": {
+          "recipe": "accurate but irrelevant: compares magnitudes across measures",
+          "why_wrong": "It is true that the model’s figures for rice (16%) and onions (61%) are larger than the simple changes (11.3% and 50%), but that comparison says nothing about whether the direction of each change holds for all three foods."
+        },
+        "D": {
+          "recipe": "misplaced values (atta and rice swapped)",
+          "why_wrong": "In the model’s estimate atta rose by about 3% and rice by about 16%, not the reverse."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.19",
+        "3.16"
+      ],
+      "word_count": 108,
+      "sources": [
+        {
+          "what": "Bairagi, Mishra, Mottaleb 2022, PLoS ONE 17:e0264355, Impacts of the COVID-19 pandemic on food prices: Evidence from storable and perishable commodities in India: World Bank high-frequency phone surveys, panel of 4,297 households in six states; Fig 2 text: prices pre-lockdown (first week of March 2020) vs lockdown (May 2020): wheat flour (atta) up nearly 4.0%, rice up 11.3%, onions down approximately 50%; Table 3 model with state dummies, government transfers and remittance (migration): lockdown increased wheat flour prices by 3% and rice prices by 16% and decreased onion prices by about 61%; onion described as semi-perishable, atta and rice as storable",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0264355"
+        }
+      ],
+      "notes": "Band 6. Figures copied from the text describing Fig 2 (approximate percentages) and Table 3 (regression estimates); the table column labels describe them as the source does. Economics.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.hard.w10b1_07",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a speaker's self-flattering excuse (drinking as the burden of a superior mind); distractors are nearby excuses, praise of brandy and the opposite resolve",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Jeppe of the Hill is a 1722 play by Ludvig Holberg, translated from the Danish by Oscar James Campbell Jr. and Frederic Schenck. Early in the play, Jeppe, a habitually intoxicated peasant, offers a self-flattering justification for his drinking, portraying the habit as an unavoidable consequence of possessing a more discerning mind than most people: ______",
+      "stem": "Which quotation from Jeppe of the Hill most effectively illustrates the claim?",
+      "options": [
+        "“Could any man have such a damnable wife as I have? I honestly think she’s own cousin to Lucifer. Folks in the village say that Jeppe drinks, but they don’t say why Jeppe drinks: I didn’t get as many blows in all the ten years I was in the militia as I get in one day from my malicious wife.”",
+        "“If I were a dolt, I shouldn’t take it to heart so, and I shouldn’t drink so much, either; but it’s a well-known fact that I am an intelligent man; so I feel such things more than others would, and that’s why I have to drink.”",
+        "“The best thing about brandy is that it gives you courage. Now I don’t think any more about my wife or Master Eric, I’ve been so changed by that last glass.”",
+        "“Control your nature, Jeppe! Isn’t it a shame to get into trouble for a paltry glass of brandy? No, I shan’t do it this time; I must go on.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that Jeppe excuses his drinking in a way that flatters him, as the price of a finer mind than most people have. In choice B, Jeppe says that “if I were a dolt” he would not drink so much, but that he is “an intelligent man” who feels his troubles “more than others would, and that’s why I have to drink.” He turns his habit into a sign of his own superior sensitivity.",
+      "distractors": {
+        "A": {
+          "recipe": "nearby excuse: blames his wife, not his mind",
+          "why_wrong": "Jeppe does offer a reason for his drinking here, but the reason is the beatings he gets from his wife; he says nothing about having a finer mind than others."
+        },
+        "C": {
+          "recipe": "nearby attitude: praise of brandy's effect",
+          "why_wrong": "Jeppe praises brandy for giving him courage and making him forget his wife, which shows what he enjoys about drinking, not an excuse that flatters his intelligence."
+        },
+        "D": {
+          "recipe": "opposite stance: he scolds himself",
+          "why_wrong": "Here Jeppe calls it “a shame to get into trouble for a paltry glass of brandy” and resolves not to drink, the opposite of excusing the habit."
+        }
+      },
+      "models": [
+        "3.37",
+        "3.11",
+        "3.35"
+      ],
+      "word_count": 55,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #5749, Comedies by Holberg: Jeppe of the Hill, The Political Tinker, Erasmus Montanus, translated from the Danish by Oscar James Campbell Jr. and Frederic Schenck (American-Scandinavian Foundation, 1914); Act I, Scene 3 (Jeppe alone: options A and B), Scene 5 (option D, 'Control your nature, Jeppe!') and Scene 6 (option C, after the brandy)",
+          "url": "https://www.gutenberg.org/cache/epub/5749/pg5749.txt"
+        },
+        {
+          "what": "Jeppe on the Hill, a Danish comedy by Ludvig Holberg, first performed 1722",
+          "url": "https://en.wikipedia.org/wiki/Jeppe_on_the_Hill"
+        }
+      ],
+      "notes": "Band 7 moves: indirect claim verb (flatters himself even as he excuses), distractors from nearby moods of the same speaker: another excuse (A, the closest), pleasure in brandy (C) and the opposite resolve (D). Quotations copied verbatim from the 1914 translation (straight quotes converted to curly). Holberg is used nowhere else in the bank. Master Eric is Nille's switch; option C is readable without knowing that.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Pre-1929 drama and nearby-mood distractors from the same speaker (another excuse, praise of brandy, the opposite resolve) follow the recipe, but the 1914 translation is plain and the key's 'I am an intelligent man ... I feel such things more than others would' maps almost word for word onto the claim. CB's band-7 literary items rest on harder language; none is available in this text."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.hard.w10b1_08",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an art historian supports an argument made against a narrower view (a painter as heir to one school vs. a style built from many outside sources); a TRAP on international reach",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Indian painter Ganesh Pyne (1937–2013) trained at the Government College of Art & Craft in Kolkata, an institution closely associated with the Bengal School, the art movement founded by Abanindranath Tagore. Pyne’s paintings frequently take up themes from Bengali folklore and mythology, and his early watercolors were deeply influenced by the Bengal School. Given these roots, Pyne might be regarded simply as a late heir to that movement. A student writing about Pyne maintains, however, that the distinctive style Pyne developed drew on artistic sources extending far beyond the Bengal School.",
+      "stem": "Which quotation from a work by an art historian would be the most effective evidence for the student to include in support of this argument?",
+      "options": [
+        "“As a boy, Pyne found a reproduction of a drawing by Abanindranath Tagore, the Bengal School’s founder, in Mouchak, a children’s magazine that came to his family’s home; the image moved him so deeply that he spent hours afterward sketching in chalk on his slate.”",
+        "“Beyond what he learned from the Bengal School, Pyne absorbed the dramatic light and shade of Rembrandt and the spare forms of Paul Klee; the years he spent drawing for animated films, Walt Disney’s cartoons, and the cinema of Bergman and Fellini all left their mark, and out of this mixture came his own ‘poetic surrealism.’”",
+        "“Pyne produced relatively few paintings, yet over the decades his watercolors and, later, his gouaches and temperas were shown alongside other artists’ work throughout India and abroad, in cities such as Paris, London, and Washington, and he was among the painters at the Paris Biennale.”",
+        "“Pyne avoided publicity and kept his distance from collectors. Instead of staging large exhibitions, he showed a few paintings at a time with fellow members of the Society of Contemporary Artists in Kolkata, and he was past fifty before he held an exhibition devoted to his work alone.”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The student argues that Pyne’s style drew on sources “extending far beyond the Bengal School.” Choice B names such sources: “beyond what he learned from the Bengal School,” Pyne absorbed Rembrandt’s “dramatic light and shade” and Klee’s “spare forms,” and his work in animation, Disney’s cartoons and the films of Bergman and Fellini “all left their mark,” so that “out of this mixture came his own ‘poetic surrealism.’” It shows his style as a blend of many outside influences, not simply an extension of one movement.",
+      "distractors": {
+        "A": {
+          "recipe": "OPP: supports the narrower view (Bengal School roots only)",
+          "why_wrong": "This quotation traces Pyne’s attachment to the Bengal School back to a childhood encounter with a drawing by its founder, which supports seeing him as an heir to that movement rather than showing that he drew on sources beyond it."
+        },
+        "C": {
+          "recipe": "TRAP: international reach of the work, not sources of the style",
+          "why_wrong": "Exhibitions in Paris, London, Washington, and the Paris Biennale show that Pyne’s work traveled abroad, not that his style drew on artistic sources from outside the Bengal School."
+        },
+        "D": {
+          "recipe": "off-target: how he exhibited",
+          "why_wrong": "Pyne’s avoidance of publicity and his late first solo exhibition describe his career habits, not the sources of his style."
+        }
+      },
+      "models": [
+        "3.33",
+        "3.32",
+        "3.21"
+      ],
+      "word_count": 91,
+      "sources": [
+        {
+          "what": "Wikipedia, Ganesh Pyne (1937-2013): Kolkata painter, Bengal School, 'poetic surrealism' on themes of Bengali folklore and mythology; studied at Government College of Art & Craft, closely associated with the Bengal School; childhood: drawing by Abanindranath, founder of the Bengal school, seen in the children's magazine Mouchak, deep impact, drew on his slate with chalk for hours; early work deeply influenced by the Bengal school and Abanindranath, in watercolour; added influences of Frans Hals, Rembrandt's chiaroscuro, Paul Klee's simplicity and cubism; years as an animator and exposure to Walt Disney's cartoons; inspiration from Bergman, Wajda and Fellini; never prolific; exhibited in group exhibitions across India and in Paris, London, Washington and Germany, Paris Biennale 1969; watercolours, later gouache and tempera; shunned limelight and collectors, showed paintings three at a time with the Society of Contemporary Artists, first solo exhibition after he was 50",
+          "url": "https://en.wikipedia.org/wiki/Ganesh_Pyne"
+        }
+      ],
+      "notes": "Invented, unattributed art-historian quotations, each clause checked against the fetched Wikipedia page (chiaroscuro rendered as 'handling of light and shadow'). The narrower view in the passage ('might be regarded simply as a late heir') is a framing, not attributed to anyone. Arts and humanities. Review (w10b1): all four quotations reworded so they no longer echo the Wikipedia sentences (the earlier drafts reused 'a Bengali children's magazine, to which his family subscribed', 'group exhibitions across India and in Paris, London, Washington and Germany', 'shun both limelight and art collectors alike', 'three at a time'); every clause rechecked against the page; the Paris Biennale year dropped because the page gives both 1969 and 1970.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 14,
+        "fixes": [
+          "all four invented historian quotations reworded: each closely echoed a Wikipedia sentence (magazine 'to which his family subscribed', 'shun both limelight and art collectors alike', 'group exhibitions across India and in Paris, London, Washington and Germany', 'his breakthrough followed years as an animator and exposure to Walt Disney's cartoons'); every clause rechecked on the page; Paris Biennale year dropped (page gives 1969 and 1970); new phrases searched (WebSearch, Brave): no published match"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P8_quantifier.hard.w10b1_09",
+      "template": "Q2_P8_quantifier",
+      "subtype": "Data description: a quantified two-period claim (every district fell, then all but one rose); distractors are a true ranking, a false universal and a single cherry-picked district",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "The South Atlantic island of Saint Helena has a long history of emigration, as residents have repeatedly left to find work elsewhere, and its population fell from 5,157 at the 1998 census to 4,257 in 2008 but had risen to 4,439 by the census of 2021. A student examining census figures for five of the island’s eight districts claims that the decline between 1998 and 2008 reached every one of those districts, whereas the later recovery, though widespread, was not universal.",
+      "stem": "Which choice best describes data from the table that support the student’s claim?",
+      "options": [
+        "Half Tree Hollow had the largest population of the five districts in each census year shown, and Alarm Forest had the smallest population in each of those years.",
+        "Each of the five districts had more residents in 2021 than in 2008, although none of the districts had regained its 1998 population by 2021.",
+        "Alarm Forest and Saint Paul’s had more residents in 2021 than in 1998, while each of the other three districts had fewer residents in 2021 than in 1998.",
+        "All five districts had fewer residents in 2008 than in 1998, and all of them except Jamestown had more residents in 2021 than in 2008."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Population of Five Districts of Saint Helena in Three Census Years",
+        "columns": [
+          "District",
+          "1998",
+          "2008",
+          "2021"
+        ],
+        "rows": [
+          [
+            "Alarm Forest",
+            "289",
+            "276",
+            "394"
+          ],
+          [
+            "Half Tree Hollow",
+            "1,140",
+            "901",
+            "1,034"
+          ],
+          [
+            "Jamestown",
+            "884",
+            "716",
+            "625"
+          ],
+          [
+            "Longwood",
+            "960",
+            "715",
+            "765"
+          ],
+          [
+            "Saint Paul’s",
+            "908",
+            "795",
+            "928"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The claim has two quantified parts: the 1998–2008 decline reached “every one” of the districts, and the later recovery was widespread but “not universal.” The table shows that all five districts were smaller in 2008 than in 1998, and that from 2008 to 2021 four districts grew while Jamestown shrank (716 to 625). Choice D states both parts, including the one exception.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but irrelevant: ranking by size",
+          "why_wrong": "It is true that Half Tree Hollow was the largest and Alarm Forest the smallest district in each year, but the ranking says nothing about whether each district declined and then recovered."
+        },
+        "B": {
+          "recipe": "inaccurate universal",
+          "why_wrong": "Jamestown had fewer residents in 2021 (625) than in 2008 (716), and Alarm Forest (394 vs. 289) and Saint Paul’s (928 vs. 908) had already passed their 1998 populations by 2021."
+        },
+        "C": {
+          "recipe": "accurate but wrong period: compares 1998 with 2021 and skips 2008",
+          "why_wrong": "These comparisons are accurate, but they set 2021 against 1998 and skip 2008, so they show neither that every district shrank between 1998 and 2008 nor which districts grew after 2008."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.20",
+        "3.23"
+      ],
+      "word_count": 81,
+      "sources": [
+        {
+          "what": "Wikipedia, Saint Helena: long pattern of emigration from the island; population dropped from 5,157 at the 1998 census to 4,257 in 2008 and was 4,439 at the 2021 census; table of the eight administrative districts with population 1998, 2008, 2016, 2021: Alarm Forest 289, 276, 383, 394; Half Tree Hollow 1,140, 901, 984, 1,034; Jamestown 884, 716, 629, 625; Longwood 960, 715, 790, 765; Saint Paul's 908, 795, 843, 928 (also Blue Hill, Levelwood, Sandy Bay)",
+          "url": "https://en.wikipedia.org/wiki/Saint_Helena"
+        }
+      ],
+      "notes": "Band 7 moves: a quantified claim over two periods ('every one' and 'widespread but not universal'), the key states both quantifiers with the exception; the 2016 column is left out. Of the three districts not shown, Sandy Bay also fell from 2008 to 2021, which is why the claim is limited to the five districts in the table. Figures copied from the district table. History and geography. Review (w10b1): option C (Jamestown fell in both periods) supported the 'not universal' half of the two-part claim and was replaced by an endpoint comparison (1998 vs 2021) that supports neither half.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 16,
+        "fixes": [
+          "option C (Jamestown fell in both periods) supported the 'not universal' half of the two-part claim; replaced by an accurate 1998-vs-2021 endpoint comparison that supports neither half"
+        ],
+        "status": "fixed",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Two quantifiers over two periods require checking all ten cells, but the passage is 81 words, no proxy is needed, and the key restates the claim's structure ('All five ... all of them except Jamestown'). Distractors (IRREL ranking, INACC universal, IRREL endpoint comparison) are fair; CB's single band-7 quantifier item adds an overall-majority trap this data cannot support."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.hard.w10b1_10",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: condition vs control with a pre-treatment baseline and a second, irrelevant outcome measure; the key pairs the baseline with the afternoon gap",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Many schools in low-resource settings have little drinking water available during the day, and in a randomized trial at five primary schools in Chipata District, Zambia, Victoria Trinies and colleagues gave pupils in one group a bottle of water that they could refill throughout the school day, while pupils in a control group had only the water normally available at their school. The team assessed each pupil’s hydration from a urine sample in the morning, before the bottles were distributed, and again in the afternoon, when pupils also completed several cognitive tests. The researchers found that the bottles prevented the dehydration that otherwise built up over the school day: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "the groups had similar shares of dehydrated pupils in the morning, about 41% and 43%, but in the afternoon about 67% of the control group was dehydrated, compared with about 10% of the water group.",
+        "in the afternoon, pupils in the water group had a slightly higher mean score on the letter cancellation test, a measure of visual attention, than pupils in the control group did, 21.0 compared with 20.4.",
+        "in the morning, before any bottles were distributed, a slightly larger share of pupils in the water group than in the control group were already dehydrated, 42.7% compared with 41.0%.",
+        "the share of dehydrated pupils fell between the morning and the afternoon in both groups, from about 42% to about 10%."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Hydration and Test Scores of Pupils in Two Study Groups at Five Zambian Schools",
+        "columns": [
+          "Measure",
+          "Control group",
+          "Water group"
+        ],
+        "rows": [
+          [
+            "Pupils dehydrated in the morning (%)",
+            "41.0",
+            "42.7"
+          ],
+          [
+            "Pupils dehydrated in the afternoon (%)",
+            "67.2",
+            "9.8"
+          ],
+          [
+            "Mean score, letter cancellation test (afternoon)",
+            "20.4",
+            "21.0"
+          ],
+          [
+            "Mean score, number recall test (afternoon)",
+            "5.4",
+            "5.4"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "To show that the bottles prevented dehydration that would otherwise build up, the completion needs the groups to start out alike and then differ. The table shows similar morning shares of dehydrated pupils (41.0% and 42.7%) but very different afternoon shares: 67.2% in the control group, where dehydration rose, and 9.8% in the water group. Choice A reports both comparisons.",
+      "distractors": {
+        "B": {
+          "recipe": "accurate but wrong measure (test scores)",
+          "why_wrong": "The letter cancellation scores are accurate, but they concern cognitive performance, not whether pupils stayed hydrated."
+        },
+        "C": {
+          "recipe": "accurate but wrong time (before treatment)",
+          "why_wrong": "The morning figures were taken before the bottles were distributed, so they cannot show any effect of the bottles."
+        },
+        "D": {
+          "recipe": "inaccurate reading",
+          "why_wrong": "Dehydration fell only in the water group; in the control group it rose, from 41.0% in the morning to 67.2% in the afternoon."
+        }
+      },
+      "models": [
+        "3.38",
+        "3.46",
+        "3.4"
+      ],
+      "word_count": 109,
+      "sources": [
+        {
+          "what": "Trinies, Chard, Mateo, Freeman 2016, PLoS ONE 11:e0150071, Effects of Water Provision and Hydration on Cognitive Function among Primary-School Pupils in Zambia: A Randomized Trial: five schools in Chipata District, Eastern Province, with limited water access; water group received a refillable bottle, control group only water normally available; hydration by urine specific gravity in the morning before provision and in the afternoon, when cognitive tests were given; Table 3: morning dehydration control 41.0%, intervention 42.7%; afternoon dehydration control 67.2%, intervention 9.8%; Table 4: letter cancellation control 20.4, intervention 21.0; number recall total forward 5.4 and 5.4; no clear effect of water provision on most cognitive tests",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0150071"
+        }
+      ],
+      "notes": "Band 7 moves: a pre-treatment baseline (morning) and a second outcome measure (test scores) are built in; the key needs the baseline match plus the afternoon gap (three reads, two comparisons); B and C are accurate readings of the wrong measure and the wrong time; D is a false reading. Figures copied from Tables 3 and 4 (Europe PMC full text); the paper's final analysis counts were 134 control and 143 intervention pupils. Education and health.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 7",
+          "why": "Matches the Q2_P5/Q1_P5 band-7 recipe: a pre-treatment baseline and a second, irrelevant outcome are built in; the key needs the baseline match plus the afternoon gap; B and C are accurate readings of the wrong measure and the wrong time, D a false reading; compound options of 30-35 words."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P67_criterion.hard.w10b1_11",
+      "template": "Q1_P67_criterion",
+      "subtype": "Data completion: a proxy stated in the passage (basal ice age = when ice began forming) plus a filter (set flank sites aside) before the elevation trend can be read",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Because the ice at the base of a cold summit glacier is frozen to the bedrock and scarcely moves, its age indicates approximately when ice began accumulating at the site after an interval during which the summit was ice-free. Pascal Bohleber and colleagues dated basal ice from Weißseespitze, a summit in the Austrian Alps, and compiled comparable dates from other high-elevation Alpine sites. At locations drilled on the flank of a saddle between peaks, however, glacial flow may have thinned the deepest layers, making their ages difficult to determine. Excluding those locations, the researchers identified evidence that ice in the Alps began forming earlier at higher elevations: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "the basal ice at the three summit-glacier sites is older the higher the site, ranging from about 5,200 years old at Chli Titlis (3,030 meters) to about 6,700 years old at Ortler (3,859 meters).",
+        "the two sites above 4,000 meters have the youngest basal ice in the table, about 5,000 and 4,100 years old, so ice began forming there later than at any of the summit-glacier sites.",
+        "ice began forming most recently at Ortler, the highest of the three summit-glacier sites, since its basal ice, at about 6,700 years old, is older than the basal ice at Chli Titlis or Weißseespitze.",
+        "the basal ice at Weißseespitze (3,500 meters) is about 5,900 years old, older than the basal ice at Ortler, which at 3,859 meters is the highest of the three summit-glacier sites."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Age of the Oldest Basal Ice at Five High Alpine Glacier Sites",
+        "columns": [
+          "Site",
+          "Elevation (meters)",
+          "Drilling position",
+          "Maximum age of basal ice (thousands of years)"
+        ],
+        "rows": [
+          [
+            "Chli Titlis",
+            "3,030",
+            "summit glacier",
+            "5.2"
+          ],
+          [
+            "Weißseespitze",
+            "3,500",
+            "summit glacier",
+            "5.9"
+          ],
+          [
+            "Ortler",
+            "3,859",
+            "summit glacier",
+            "6.7"
+          ],
+          [
+            "Col du Dôme",
+            "4,200",
+            "flank of a saddle",
+            "5.0"
+          ],
+          [
+            "Colle Gnifetti",
+            "4,450",
+            "flank of a saddle",
+            "4.1"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The text says that the age of basal ice shows when ice began to build up at a site, and that sites drilled “on the flank of a saddle” are set aside. That leaves the three summit-glacier sites. Their basal ice is older the higher they are: 5.2 thousand years at Chli Titlis (3,030 meters), 5.9 at Weißseespitze (3,500 meters) and 6.7 at Ortler (3,859 meters). Older ice at higher sites means ice began forming there earlier, as choice A states.",
+      "distractors": {
+        "B": {
+          "recipe": "ignores the passage's filter (uses the flank sites the researchers set aside)",
+          "why_wrong": "The two sites above 4,000 meters are the flank sites the text says were set aside because their deepest layers may have been thinned, and the option’s conclusion contradicts the researchers’ finding."
+        },
+        "C": {
+          "recipe": "proxy applied the wrong way",
+          "why_wrong": "Older basal ice means that ice began forming earlier, not more recently, so Ortler’s 6.7-thousand-year-old ice shows that ice formed there first among the summit sites."
+        },
+        "D": {
+          "recipe": "inaccurate comparison",
+          "why_wrong": "Weißseespitze’s basal ice (5.9 thousand years) is younger, not older, than Ortler’s (6.7 thousand years)."
+        }
+      },
+      "models": [
+        "3.22",
+        "3.27"
+      ],
+      "word_count": 107,
+      "sources": [
+        {
+          "what": "Bohleber, Schwikowski, Stocker-Waldhuber, Fang, Fischer 2020, Scientific Reports 10:21513, New glacier evidence for ice-free summits during the life of the Tyrolean Iceman: cold summit ice frozen to bedrock with negligible flow; maximum age of stagnant basal ice indicates past ice-free periods followed by neoglaciation; Weißseespitze (3500 m) glaciated for about 5,900 years; Table 2 maximum ages: Chli Titlis 3030 m 5.2 ka, Weißseespitze 3500 m 5.9 ka, Ortler 3859 m 6.7 ka, Col du Dome flank 4200 m 5.0 ka, Colle Gnifetti flank 4450 m 4.1 ka (saddle >11.5 ka); at flank positions the deepest layer may have been severely thinned by ice flow, making its age difficult to resolve; compilation reveals an elevation gradient in the onset of neoglaciation",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7746689/"
+        }
+      ],
+      "notes": "Band 7 moves: proxy (basal ice age = when ice began forming) and a filter (flank sites set aside), both stated in the passage and needed before the table answers the claim; long compound options. B ignores the filter, C applies the proxy backward, D misreads a cell. Ages are the paper's Table 2 maximum ages in thousands of calibrated years before 1950, rounded in the options; Col du Dome elevation is the table's 4,200 m (the text gives 4,300 m), the table value is used. The Colle Gnifetti saddle core (>11.5 ka) and the Schnidejoch artifact phases are left out. Earth science, glaciology.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [],
+        "status": "pass",
+        "band7": {
+          "verdict": "band 6",
+          "why": "Proxy (basal age = onset) and filter (flank sites set aside) are both needed, as in CB's P67 band-7 items, but each wrong option dies on one obvious fact: B's conclusion contradicts the statement being completed, C contradicts the proxy the passage states in its first sentence, D misreads one cell. Every use of the flank data runs against the claim, so no closer trap is possible without a second defensible option."
+        }
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w10b1_12",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a two-part claim about a speaker (memories of past glory sustain her; nothing now notices her); verse",
+      "tier": "medium",
+      "passage": "“A Statue in a Garden” is a 1914 poem by Agnes Lee. The speaker, a marble statue of a goddess standing in an autumnal garden, maintains that recollections of her former glory sustain her despite the indifference of everything surrounding her: ______",
+      "stem": "Which quotation from “A Statue in a Garden” most effectively illustrates the claim?",
+      "options": [
+        "“I was a goddess ere the marble found me. / Wind, wind, delay not! / Waft my spirit where the laurel crowned me! / Will the wind stay not?”",
+        "“The sky is gray and full of unshed weeping / As dim down the garden / I wait and watch the early autumn sweeping. / The stalks fade and harden.”",
+        "“Then tarry, tarry, listen, little swallow! / An old glory feeds me— / I lay upon the bosom of Apollo! / Not a bird heeds me.”",
+        "“The souls of all the flowers afar have rallied. / The trees, gaunt, appalling, / Attest the gloom, and on my shoulders pallid / The dead leaves are falling.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim has two parts: memories of past glory sustain the statue, and nothing around her pays her attention. In choice C she says “An old glory feeds me,” recalling that she “lay upon the bosom of Apollo,” and then admits “Not a bird heeds me.” Only this quotation shows both the sustaining memory and the lack of attention.",
+      "distractors": {
+        "A": {
+          "recipe": "half-match: past glory only, as a wish to return",
+          "why_wrong": "The statue recalls being “a goddess” whom “the laurel crowned” and asks the wind to carry her spirit back, but she does not say that the memory sustains her or that nothing now notices her."
+        },
+        "B": {
+          "recipe": "off-target: the autumn setting and her waiting",
+          "why_wrong": "These lines describe the gray sky and fading stalks as she waits in the garden; they mention neither her past glory nor anyone’s neglect of her."
+        },
+        "D": {
+          "recipe": "off-target: gloom of the garden",
+          "why_wrong": "The lines describe gaunt trees and dead leaves falling on her shoulders, which sets a mood of gloom but says nothing about memories of glory."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.10",
+        "2.36"
+      ],
+      "word_count": 41,
+      "sources": [
+        {
+          "what": "Agnes Lee, A Statue in a Garden, in The Sharing (Sherman, French & Co., 1914), archive.org scan; first publication year",
+          "url": "https://archive.org/details/sharings00leearich"
+        },
+        {
+          "what": "Text of the poem as reprinted in The New Poetry: An Anthology, ed. Harriet Monroe and Alice Corbin Henderson (Macmillan, 1917; Project Gutenberg eBook #65807); the options follow this text",
+          "url": "https://www.gutenberg.org/cache/epub/65807/pg65807.txt"
+        }
+      ],
+      "notes": "Quotations copied from the 1917 anthology text (the 1914 printing has slightly different punctuation: 'swallow,—' and 'me:'); the source line gives the year of first book publication, 1914. Stanza 3 ('For here the days are alien ... like hopes forsaken') is left out of the options because its 'hopes forsaken' could be read as neglect. Agnes Lee is used nowhere else in the bank.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T2_lit_quote.medium.w10b1_13",
+      "template": "T2_lit_quote",
+      "subtype": "Literary quotation illustrates a claim about a speaker's rejection of his inheritance; free verse; distractors show other forms of independence",
+      "tier": "medium",
+      "passage": "“Songs of Deliverance” is a 1914 poem by Orrick Johns. In its first section, “The Song of Youth,” a youthful speaker proclaims his independence. At one point he disparages his family’s possessions as decrepit and declares that he will transform what he has inherited into implements of his own making: ______",
+      "stem": "Which quotation from “Songs of Deliverance” most effectively illustrates the claim?",
+      "options": [
+        "“I have no time to wait for them to build bridges for me; / Where awful the gap seems stretching there is no gap, / Leaping I take it at once from a thought to a thought.”",
+        "“The horses of my family are wind-broken, / And the dogs are old, / And the guns rusty; / I will make me a new bow from an ash-tree, / And cut up the homestead into arrows.”",
+        "“Much did I learn waiting in my youth; / At the door of a great man I waited on one foot and then on the other.”",
+        "“When I used to go in the races, I had but one prayer, / And I went first before the judges, saying; / ‘Give everyone a distance, such as you consider best; / I will run scratch.’”"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The claim is that the speaker dismisses his family’s legacy as worn out and plans to make new tools from it. In choice B he says that his family’s horses are “wind-broken,” its dogs “old” and its guns “rusty,” and that he will “cut up the homestead into arrows.” That shows both the dismissal of what he inherited and his plan to remake it for himself.",
+      "distractors": {
+        "A": {
+          "recipe": "nearby independence: impatience with others' help",
+          "why_wrong": "The speaker refuses to wait for others to “build bridges” for him, which shows impatience and self-reliance, but he says nothing about his family’s possessions."
+        },
+        "C": {
+          "recipe": "off-target: learning by waiting",
+          "why_wrong": "These lines recall waiting at a great man’s door as a youth; they concern patience and learning, not his family’s worn-out legacy."
+        },
+        "D": {
+          "recipe": "nearby independence: confidence in a race",
+          "why_wrong": "The speaker asks the judges to give everyone else a head start, which shows confidence in his own ability, not a rejection of what his family left him."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.13",
+        "2.20"
+      ],
+      "word_count": 50,
+      "sources": [
+        {
+          "what": "Orrick Johns, Songs of Deliverance, Poetry: A Magazine of Verse, February 1914 (vol. 3), JSTOR Early Journal Content via archive.org; part I, The Song of Youth",
+          "url": "https://archive.org/details/jstor-20569986"
+        },
+        {
+          "what": "Text as reprinted in The New Poetry: An Anthology (1917; Project Gutenberg eBook #65807); bibliography lists Johns in Poetry, Feb. 1914 (Vol. III); the options follow this text",
+          "url": "https://www.gutenberg.org/cache/epub/65807/pg65807.txt"
+        }
+      ],
+      "notes": "Quotations copied from the 1917 anthology text, which matches the 1914 magazine printing. The opening lines ('I knew my father well and he was a fool') are not offered, since they also reject the family. Orrick Johns is used nowhere else in the bank.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.medium.w10b1_14",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a claim that listeners infer more than arousal (context recognized when arousal is held equal)",
+      "tier": "medium",
+      "passage": "Because humans and chimpanzees share a relatively recent common ancestor, the ways the two species express emotion through vocalizations may partly overlap, and to investigate this possibility Roza G. Kamiloğlu, Katie E. Slocombe, Daniel B. M. Haun, and Disa A. Sauter played 155 calls, recorded from 66 chimpanzees in ten situations such as discovering food, to human listeners, who judged the situation in which each call had been produced; the calls also varied in arousal, that is, in how excited the caller was. The researchers concluded that listeners can recognize more in chimpanzee calls than simply the caller’s level of excitement.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Listeners rated calls produced at high arousal as more intense than calls produced at low arousal, regardless of the situation in which each call had been made.",
+        "Listeners who had previously worked with chimpanzees judged the calls no more accurately than listeners who had never done so.",
+        "Listeners matched calls to the correct situation more often than chance would predict, even among calls produced at the same level of arousal.",
+        "Calls produced in negative situations were, on average, longer and noisier than calls produced in positive situations."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that listeners recognize more than “the caller’s level of excitement.” To show that, listeners must identify something besides arousal. Choice C has them matching calls to the right situation above chance even among calls made at the same arousal level, so their judgments could not rest on excitement alone.",
+      "distractors": {
+        "A": {
+          "recipe": "TRAP: arousal only",
+          "why_wrong": "Rating high-arousal calls as more intense shows that listeners detect the caller’s excitement, which is exactly what the conclusion says they can go beyond."
+        },
+        "B": {
+          "recipe": "OFF: listener experience",
+          "why_wrong": "Whether experience with chimpanzees helped says nothing about whether listeners can recognize anything besides arousal."
+        },
+        "D": {
+          "recipe": "OFF: acoustic property of the calls",
+          "why_wrong": "A difference in the calls themselves describes the sounds, not what listeners were able to recognize from them."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.16",
+        "2.43"
+      ],
+      "word_count": 101,
+      "sources": [
+        {
+          "what": "Kamiloglu, Slocombe, Haun, Sauter 2020, Proceedings of the Royal Society B 287:20201148, Human listeners' perception of behavioural context and core affect dimensions in chimpanzee vocalizations: 155 vocalizations from 66 chimpanzees in 10 positive and negative contexts (e.g. discovering food) at high, medium or low arousal; listeners categorized contexts and rated arousal and valence; listeners accurate at matching vocalizations of most contexts; human listeners can infer affective information beyond core affect, phylogenetic continuity",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329049/"
+        }
+      ],
+      "notes": "Medium: the key needs one bridge (arousal held equal). The conclusion is paraphrased from the abstract ('beyond core affect'). Psychology and animal communication.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.medium.w10b1_15",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two linked pairwise comparisons (fewer crashes and less riding) between two groups; distractors use another column, reversed values or an irrelevant measure",
+      "tier": "medium",
+      "passage": "As cycling has grown rapidly in many Latin American cities, Sergio A. Useche and colleagues surveyed 911 cyclists in Colombia and Argentina about their riding habits and the number of crashes they had experienced in the previous five years, dividing respondents into young adults (25 or younger), adults (26 to 50), and aging adults (over 50). Aging adults reported the fewest crashes, but a student notes that this comparison should be interpreted with care, since aging adults also spent less time cycling: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "aging adults reported an average of 0.4 crashes and cycled 4.6 hours a week, whereas young adults reported 0.9 crashes and cycled 8.1 hours a week.",
+        "the most frequent trips of aging adults lasted 46 minutes on average, slightly longer than the 42-minute trips that young adults most often made.",
+        "aging adults spent 8.1 hours a week cycling and reported an average of 0.9 crashes, compared with 4.6 hours and 0.4 crashes for young adults.",
+        "adults reported an average of 0.6 crashes and cycled 6.5 hours a week, whereas young adults reported 0.9 crashes and cycled 8.1 hours a week."
+      ],
+      "answer_letter": "A",
+      "table": {
+        "title": "Cycling Habits and Crashes Reported by Three Age Groups of Cyclists",
+        "columns": [
+          "Age group",
+          "Mean age (years)",
+          "Cycling time per week (hours)",
+          "Mean length of most frequent trip (minutes)",
+          "Mean number of crashes in previous five years"
+        ],
+        "rows": [
+          [
+            "Young adults",
+            "21.7",
+            "8.1",
+            "42",
+            "0.9"
+          ],
+          [
+            "Adults",
+            "32.8",
+            "6.5",
+            "44",
+            "0.6"
+          ],
+          [
+            "Aging adults",
+            "57.4",
+            "4.6",
+            "46",
+            "0.4"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student’s point needs two comparisons: aging adults had fewer crashes, and they also spent less time cycling. The table shows 0.4 crashes and 4.6 hours a week for aging adults against 0.9 crashes and 8.1 hours for young adults. Choice A gives both, showing that the group with the fewest crashes also rode the least.",
+      "distractors": {
+        "B": {
+          "recipe": "wrong column (trip length)",
+          "why_wrong": "Trip length is accurate but is a different measure; aging adults’ longer typical trips do not show that they spent less time cycling."
+        },
+        "C": {
+          "recipe": "values attached to the wrong group",
+          "why_wrong": "It was young adults, not aging adults, who cycled 8.1 hours a week and reported 0.9 crashes."
+        },
+        "D": {
+          "recipe": "accurate comparison of the wrong groups (adults vs young adults)",
+          "why_wrong": "The figures are accurate, but they compare adults with young adults; the student’s point is about aging adults, who do not appear in this choice."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.28",
+        "2.32"
+      ],
+      "word_count": 82,
+      "sources": [
+        {
+          "what": "Useche, Alonso, Sanmartin, Montoro, Cendales 2019, PLoS ONE 14:e0221864, Well-being, behavioral patterns and cycling crashes of different age groups in Latin America: Are aging adults the safest cyclists?: 911 cyclists, Colombia (691) and Argentina (220); aging adults over 50 (M = 57.41), adults 26-50 (M = 32.80), young adults 25 or younger (M = 21.70); Table 1: cycling time per week 8.1, 6.5, 4.6 hours; mean length of most frequent trips 42, 44, 46 minutes; cycling crashes in the last 5 years .9, .6, .4 (young, adult, aging adults)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6713343/"
+        }
+      ],
+      "notes": "Figures copied from Table 1 (Europe PMC full text). The student's caution is the passage's own reasoning, not a claim of the paper, which reports that aging adults also showed safer behaviors. Sociology and transport. Review (w10b1): old D (mean age and crashes) carried the fewest-crashes half of the statement; replaced by a wrong-group comparison that says nothing about aging adults.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "option D (mean age and crashes) carried the crash half of the statement; replaced by an accurate wrong-group comparison (adults vs young adults)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P5_control.medium.w10b1_16",
+      "template": "Q1_P5_control",
+      "subtype": "Data completion: condition vs comparison on two exams (computer vs paper), the key covers both; distractors compare across exams or report counts",
+      "tier": "medium",
+      "passage": "Many universities have been slow to administer high-stakes exams by computer, partly because it remains unclear whether students perform as well on screen as on paper, so in a biopsychology course at the University of Groningen in the Netherlands, Anja J. Boevé and colleagues randomly assigned students to take the midterm exam either on paper or by computer; each student then took the final exam in the other format. The researchers found that the format made little difference to performance: ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "students who took the final exam by computer answered an average of 29.92 questions correctly, compared with 28.56 for students who took the midterm exam by computer.",
+        "on each exam, the average numbers of questions answered correctly in the computer and paper versions differed by less than half a question.",
+        "157 students took the midterm exam on paper, and the same number of students later took the final exam by computer.",
+        "students answered more questions correctly on average on the final exam than on the midterm exam, whichever format they used."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Mean Number of Questions Answered Correctly on Two 40-Question Exams, by Format",
+        "columns": [
+          "Exam",
+          "Format",
+          "Number of students",
+          "Mean number of questions answered correctly"
+        ],
+        "rows": [
+          [
+            "Midterm",
+            "Computer",
+            "126",
+            "28.56"
+          ],
+          [
+            "Midterm",
+            "Paper",
+            "157",
+            "28.50"
+          ],
+          [
+            "Final",
+            "Computer",
+            "157",
+            "29.92"
+          ],
+          [
+            "Final",
+            "Paper",
+            "126",
+            "29.50"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "To show that format made little difference, the completion must compare computer and paper versions of the same exam. On the midterm, the means were 28.56 (computer) and 28.50 (paper), a difference of 0.06; on the final, they were 29.92 and 29.50, a difference of 0.42. Both differences are less than half a question, as choice B states.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong comparison axis: across exams, within one format",
+          "why_wrong": "This compares the computer versions of two different exams, which cover different material, so it says nothing about the effect of format."
+        },
+        "C": {
+          "recipe": "accurate but irrelevant: group sizes",
+          "why_wrong": "The numbers of students in each group are accurate, but they say nothing about how well students performed in each format."
+        },
+        "D": {
+          "recipe": "accurate but irrelevant: exam difference, not format difference",
+          "why_wrong": "It is true that means were higher on the final exam in both formats, but that compares the exams, not the formats."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.14",
+        "2.19"
+      ],
+      "word_count": 80,
+      "sources": [
+        {
+          "what": "Boevé, Meijer, Albers, Beetsma, Bosker 2015, PLoS ONE 10:e0143616, Introducing Computer-Based Testing in High-Stakes Exams in Higher Education: Results of a Field Experiment: Biopsychology course, University of Groningen; students randomly assigned to take the midterm on paper or by computer, with the final in the other mode; both exams 40 multiple-choice questions; Table 3: midterm computer n=126 M=28.56, paper n=157 M=28.50; final computer n=157 M=29.92, paper n=126 M=29.50; no significant difference between modes on either exam; computer-based testing slow to be introduced partly because it is unclear whether results are similar",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4671535/"
+        }
+      ],
+      "notes": "Figures copied from Table 3 (standard deviations left out). Education.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 8,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q2_P4_trend.medium.w10b1_17",
+      "template": "Q2_P4_trend",
+      "subtype": "Data description: trend exception (one series rises while the others fall); distractors are a true level ranking, a false universal and a true but irrelevant size-of-decline comparison",
+      "tier": "medium",
+      "passage": "Since 2007, the World Health Organization has monitored countries’ implementation of measures intended to reduce tobacco consumption, such as raising tobacco taxes and prohibiting tobacco advertising. Examining WHO estimates of the percentage of people aged 15 and older who currently use tobacco in four eastern Mediterranean countries, a student concludes that tobacco use did not decline in every one of those countries between 2000 and 2020.",
+      "stem": "Which choice best describes data from the graph that support the student’s conclusion?",
+      "options": [
+        "Of the four countries, Greece had the largest share of people using tobacco in 2000, and Israel had the smallest share in every year shown on the graph.",
+        "The share of people using tobacco was lower in 2010 than in 2000 in each of the four countries, and it was lower still in 2020.",
+        "Tobacco use fell in Greece, Cyprus, and Israel, whereas Lebanon’s share rose from about 34% in 2000 to about 45% in 2020.",
+        "Greece’s share of people using tobacco fell by more between 2000 and 2020 than the share in any of the other three countries did."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Share of People Aged 15 and Older Who Use Tobacco, 2000–2020",
+        "x_axis": "Year",
+        "y_axis": "People who use tobacco (%)",
+        "description": "A line graph shows the percentage of people aged 15 and older who use tobacco in four countries in 2000, 2005, 2010, 2015, and 2020. Greece: 52.2%, 46.4%, 41.3%, 36.7%, 33.0%. Cyprus: 40.0%, 38.2%, 36.4%, 34.8%, 33.6%. Lebanon: 34.3%, 36.4%, 38.9%, 41.4%, 44.5%. Israel: 30.1%, 27.8%, 25.9%, 24.1%, 22.4%.",
+        "data": [
+          {
+            "series": "Greece",
+            "points": [
+              [
+                "2000",
+                52.2
+              ],
+              [
+                "2005",
+                46.4
+              ],
+              [
+                "2010",
+                41.3
+              ],
+              [
+                "2015",
+                36.7
+              ],
+              [
+                "2020",
+                33.0
+              ]
+            ]
+          },
+          {
+            "series": "Cyprus",
+            "points": [
+              [
+                "2000",
+                40.0
+              ],
+              [
+                "2005",
+                38.2
+              ],
+              [
+                "2010",
+                36.4
+              ],
+              [
+                "2015",
+                34.8
+              ],
+              [
+                "2020",
+                33.6
+              ]
+            ]
+          },
+          {
+            "series": "Lebanon",
+            "points": [
+              [
+                "2000",
+                34.3
+              ],
+              [
+                "2005",
+                36.4
+              ],
+              [
+                "2010",
+                38.9
+              ],
+              [
+                "2015",
+                41.4
+              ],
+              [
+                "2020",
+                44.5
+              ]
+            ]
+          },
+          {
+            "series": "Israel",
+            "points": [
+              [
+                "2000",
+                30.1
+              ],
+              [
+                "2005",
+                27.8
+              ],
+              [
+                "2010",
+                25.9
+              ],
+              [
+                "2015",
+                24.1
+              ],
+              [
+                "2020",
+                22.4
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The student concludes that tobacco use did not decline in every one of the four countries. The graph shows the share of people using tobacco falling in Greece (52.2% to 33.0%), Cyprus (40.0% to 33.6%), and Israel (30.1% to 22.4%) but rising in Lebanon, from 34.3% in 2000 to 44.5% in 2020. Choice C identifies that exception.",
+      "distractors": {
+        "A": {
+          "recipe": "accurate but irrelevant: levels, not changes",
+          "why_wrong": "Greece did have the largest share in 2000 and Israel the smallest share each year, but these levels say nothing about whether tobacco use fell in every country."
+        },
+        "B": {
+          "recipe": "inaccurate universal",
+          "why_wrong": "Lebanon’s share rose between 2000 (34.3%) and 2010 (38.9%) and rose again by 2020 (44.5%), so the share was not lower in all four countries."
+        },
+        "D": {
+          "recipe": "accurate but irrelevant: size of one decline",
+          "why_wrong": "Greece’s drop, from 52.2% to 33.0%, was the largest of the four, but how much one country’s share fell says nothing about whether the share fell in every country."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.12",
+        "2.22"
+      ],
+      "word_count": 66,
+      "sources": [
+        {
+          "what": "World Bank World Development Indicators, SH.PRV.SMOK, Prevalence of current tobacco use (% of adults), population ages 15 and over, age-standardized, from the WHO Global Health Observatory, retrieved via the World Bank API 2026-11-09: Greece 2000 52.2, 2005 46.4, 2010 41.3, 2015 36.7, 2020 33.0; Cyprus 40.0, 38.2, 36.4, 34.8, 33.6; Lebanon 34.3, 36.4, 38.9, 41.4, 44.5; Israel 30.1, 27.8, 25.9, 24.1, 22.4",
+          "url": "https://api.worldbank.org/v2/country/GRC;CYP;LBN;ISR/indicator/SH.PRV.SMOK?date=2000:2020&format=json"
+        },
+        {
+          "what": "WHO fact sheet, Tobacco and nicotine: MPOWER measures introduced in 2007 include enforcing bans on tobacco advertising and raising taxes on tobacco; WHO has been monitoring MPOWER measures since 2007",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tobacco"
+        }
+      ],
+      "notes": "Replaced in review (w10b1): the original subject, agriculture's share of employment falling except in Moldova (World Bank SL.AGR.EMPL.ZS), repeated the premise of official CoE 3fc06a91 (agricultural employment share declining, France vs United States) and of pending CID w9b2_05 (England's shift out of agriculture, Wales unchanged). New subject: tobacco use by country, Lebanon rising while Greece, Cyprus and Israel fall; no bank, official or pending item uses tobacco-use prevalence. Values from the World Bank API (WHO estimates), one decimal place. Health and social science.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 20,
+        "fixes": [
+          "subject replaced: agriculture's share of employment with a Moldova exception repeated the premise of official CoE 3fc06a91 and pending CID w9b2_05; new line graph of tobacco-use prevalence (Greece, Cyprus, Lebanon, Israel, WHO estimates via World Bank API), grepped and claimed, old claim withdrawn"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P4_trend.medium.w10b1_18",
+      "template": "Q1_P4_trend",
+      "subtype": "Data completion: change over time with a quantifier (severalfold), distractors from the other series (a smaller rise, a fall, a flat line)",
+      "tier": "medium",
+      "passage": "Capture fisheries production is the quantity of fish, crustaceans, mollusks, and other aquatic animals caught in the wild, as opposed to those raised on farms, and in many coastal countries it is an important source of food and income. Along Africa’s Atlantic coast, this quantity changed in markedly different ways between 2000 and 2020, and in at least one country the catch grew severalfold over the period: for example, ______",
+      "stem": "Which choice most effectively uses data from the graph to complete the example?",
+      "options": [
+        "Morocco’s catch rose steadily from about 900 thousand metric tons in 2000 to about 1,400 thousand metric tons in 2020.",
+        "Namibia’s catch fell from about 630 thousand metric tons in 2000 to about 330 thousand metric tons in 2020.",
+        "Senegal’s catch stayed between about 400 and 460 thousand metric tons throughout the period shown.",
+        "Mauritania’s catch rose from about 110 thousand metric tons in 2000 to nearly 680 thousand metric tons in 2020."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": {
+        "kind": "line graph",
+        "title": "Capture Fisheries Production in Four Countries on Africa’s Atlantic Coast, 2000–2020",
+        "x_axis": "Year",
+        "y_axis": "Capture fisheries production (thousands of metric tons)",
+        "description": "A line graph shows capture fisheries production, in thousands of metric tons, in 2000, 2005, 2010, 2015, and 2020. Morocco: 915, 1,039, 1,144, 1,384, 1,396. Namibia: 633, 619, 430, 547, 334. Senegal: 436, 400, 410, 424, 458. Mauritania: 114, 305, 276, 404, 678.",
+        "data": [
+          {
+            "series": "Morocco",
+            "points": [
+              [
+                "2000",
+                915
+              ],
+              [
+                "2005",
+                1039
+              ],
+              [
+                "2010",
+                1144
+              ],
+              [
+                "2015",
+                1384
+              ],
+              [
+                "2020",
+                1396
+              ]
+            ]
+          },
+          {
+            "series": "Namibia",
+            "points": [
+              [
+                "2000",
+                633
+              ],
+              [
+                "2005",
+                619
+              ],
+              [
+                "2010",
+                430
+              ],
+              [
+                "2015",
+                547
+              ],
+              [
+                "2020",
+                334
+              ]
+            ]
+          },
+          {
+            "series": "Senegal",
+            "points": [
+              [
+                "2000",
+                436
+              ],
+              [
+                "2005",
+                400
+              ],
+              [
+                "2010",
+                410
+              ],
+              [
+                "2015",
+                424
+              ],
+              [
+                "2020",
+                458
+              ]
+            ]
+          },
+          {
+            "series": "Mauritania",
+            "points": [
+              [
+                "2000",
+                114
+              ],
+              [
+                "2005",
+                305
+              ],
+              [
+                "2010",
+                276
+              ],
+              [
+                "2015",
+                404
+              ],
+              [
+                "2020",
+                678
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "The example must show a catch that “grew severalfold.” Mauritania’s catch rose from about 114 thousand metric tons in 2000 to about 678 thousand in 2020, roughly six times as much, as choice D states.",
+      "distractors": {
+        "A": {
+          "recipe": "right direction, wrong size",
+          "why_wrong": "Morocco’s catch did rise, but from about 915 to about 1,396 thousand metric tons, roughly one and a half times, not severalfold."
+        },
+        "B": {
+          "recipe": "contradicts the claim",
+          "why_wrong": "Namibia’s catch fell by about half, the opposite of growth."
+        },
+        "C": {
+          "recipe": "no change offered as growth",
+          "why_wrong": "Senegal’s catch stayed roughly level, so it cannot illustrate severalfold growth."
+        }
+      },
+      "models": [
+        "2.15",
+        "2.34",
+        "2.40"
+      ],
+      "word_count": 69,
+      "sources": [
+        {
+          "what": "World Bank World Development Indicators, ER.FSH.CAPT.MT, Capture fisheries production (metric tons), FAO data, retrieved via the World Bank API: Morocco 2000 915,000, 2005 1,039,000, 2010 1,144,000, 2015 1,384,000, 2020 1,396,000; Namibia 633,000, 619,000, 430,000, 547,000, 334,000; Senegal 436,000, 400,000, 410,000, 424,000, 458,000; Mauritania 114,000, 305,000, 276,000, 404,000, 678,000 (rounded to thousands)",
+          "url": "https://api.worldbank.org/v2/country/MAR;NAM;SEN;MRT/indicator/ER.FSH.CAPT.MT?date=2000:2020&format=json"
+        }
+      ],
+      "notes": "Values rounded to thousands of metric tons from the API. Earth science and economics (fisheries).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 20,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w10b1_19",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: lookup of one cell (a track's length), with neighbors' values and another column's value as distractors",
+      "tier": "easy",
+      "passage": "Bobsleigh, luge, and skeleton athletes race down narrow, curving channels of ice constructed on hillsides. Tracks differ in competition length, in number of curves, and in vertical drop, the difference in height between the start and the finish. A student researching tracks used in international competition finds that the track at Sigulda, Latvia, completed in 1986, has a competition length of ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "99 meters.",
+        "1,218 meters.",
+        "1,450.4 meters.",
+        "1,200 meters."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Four Tracks Used in International Bobsleigh, Luge, and Skeleton Competitions",
+        "columns": [
+          "Track",
+          "Country",
+          "Year completed",
+          "Competition length (meters)",
+          "Vertical drop (meters)"
+        ],
+        "rows": [
+          [
+            "Igls",
+            "Austria",
+            "1963",
+            "1,218",
+            "124"
+          ],
+          [
+            "Oberhof",
+            "Germany",
+            "1971",
+            "1,069.7",
+            "96.37"
+          ],
+          [
+            "Sigulda",
+            "Latvia",
+            "1986",
+            "1,200",
+            "99"
+          ],
+          [
+            "Whistler",
+            "Canada",
+            "2007",
+            "1,450.4",
+            "148"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The table lists the Sigulda track in Latvia, completed in 1986, with a competition length of 1,200 meters, so choice D completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong column",
+          "why_wrong": "Ninety-nine meters is the Sigulda track’s vertical drop, not its competition length."
+        },
+        "B": {
+          "recipe": "wrong row (near value)",
+          "why_wrong": "The 1,218-meter track is the one at Igls, Austria."
+        },
+        "C": {
+          "recipe": "wrong row",
+          "why_wrong": "The 1,450.4-meter track is the one at Whistler, Canada."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.37",
+        "1.43"
+      ],
+      "word_count": 61,
+      "sources": [
+        {
+          "what": "Wikipedia, List of bobsleigh, luge, and skeleton tracks: internationally used tracks with competition length, vertical drop and year completed: Igls 1,218 m, 124 m, 1963; Oberhof 1,069.7 m, 96.37 m, 1971; Sigulda 1,200 m, 99 m, 1986; Whistler 1,450.4 m, 148 m, 2007",
+          "url": "https://en.wikipedia.org/wiki/List_of_bobsleigh,_luge,_and_skeleton_tracks"
+        }
+      ],
+      "notes": "Figures copied from the list as given. The definition of vertical drop is general background. Technology and sport.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 12,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P1_lookup.easy.w10b1_20",
+      "template": "Q1_P1_lookup",
+      "subtype": "Data completion: lookup of one cell (opening year) for a named row, with a second hill at the same place as a lure",
+      "tier": "easy",
+      "passage": "Ski flying is an extreme form of ski jumping held on especially large hills, from which athletes can travel well over 200 meters through the air. The first ski flying events took place in 1936 at Bloudkova velikanka, a hill in Planica, in what is now Slovenia. A student researching ski flying hills finds that Planica’s second hill, Letalnica bratov Gorišek, opened in ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "1934.",
+        "1969.",
+        "1950.",
+        "1980."
+      ],
+      "answer_letter": "B",
+      "table": {
+        "title": "Five Ski Flying Hills",
+        "columns": [
+          "Hill",
+          "Location",
+          "Year opened",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Bloudkova velikanka",
+            "Planica, Slovenia",
+            "1934",
+            "active"
+          ],
+          [
+            "Vikersundbakken",
+            "Vikersund, Norway",
+            "1936",
+            "active"
+          ],
+          [
+            "Kulm",
+            "Bad Mitterndorf, Austria",
+            "1950",
+            "active"
+          ],
+          [
+            "Letalnica bratov Gorišek",
+            "Planica, Slovenia",
+            "1969",
+            "active"
+          ],
+          [
+            "Čerťák",
+            "Harrachov, Czech Republic",
+            "1980",
+            "inactive"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement asks when Letalnica bratov Gorišek, the second hill in Planica, opened. The table gives 1969 for that hill, so choice B completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong row (the other Planica hill)",
+          "why_wrong": "1934 is the year Bloudkova velikanka, Planica’s first hill, opened."
+        },
+        "C": {
+          "recipe": "wrong row",
+          "why_wrong": "1950 is the year the Kulm hill in Austria opened."
+        },
+        "D": {
+          "recipe": "wrong row",
+          "why_wrong": "1980 is the year Čerťák in the Czech Republic opened."
+        }
+      },
+      "models": [
+        "1.30",
+        "1.37",
+        "1.12"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Wikipedia, Ski flying: first ski flying events in 1936 at Bloudkova velikanka in Planica; hill table: Bloudkova velikanka, Planica, 1934, active; Vikersundbakken, Vikersund, 1936, active; Kulm, Bad Mitterndorf, 1950, active; Letalnica bratov Gorišek, Planica, 1969, active; Copper Peak, Ironwood, 1970, inactive; Čerťák, Harrachov, 1980, inactive; hill records over 250 m",
+          "url": "https://en.wikipedia.org/wiki/Ski_flying"
+        }
+      ],
+      "notes": "Years copied from the hill table (the year column). Heini-Klopfer (Oberstdorf) and Copper Peak are left out. Sport and technology.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 10,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_single.easy.w10b1_21",
+      "template": "T1_single",
+      "subtype": "Hypothetical finding supports a causal claim about an experimental manipulation (birdsong playback on vs off)",
+      "tier": "easy",
+      "passage": "Spending time in nature is known to benefit people’s psychological well-being, but it remains less clear which particular features of natural settings are responsible. Danielle M. Ferraro and colleagues hid speakers along two hiking trails and played recordings of birdsong during some periods but not during others, so that hikers heard either a richer chorus of birds or the trails’ ordinary sounds. The researchers concluded that hearing more birdsong improved hikers’ sense of well-being.",
+      "stem": "Which finding, if true, would most directly support the researchers’ conclusion?",
+      "options": [
+        "Hikers who walked the trails while the recordings were playing reported feeling more restored afterward than hikers who walked while the speakers were silent.",
+        "Hikers on both trails reported hearing many more kinds of birds than were actually present in the area at the time they walked the trails.",
+        "The recordings played through the hidden speakers included only the songs of bird species that are commonly found along the two trails.",
+        "Hikers tended to walk the trails more slowly on days when the weather was warm and sunny than on days when it was cool and cloudy."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers concluded that hearing more birdsong improved hikers’ well-being. Choice A compares hikers who heard the added birdsong with hikers who did not and finds that the first group felt more restored, which is the effect the conclusion describes.",
+      "distractors": {
+        "B": {
+          "recipe": "off-target: perception of birds, not well-being",
+          "why_wrong": "Overestimating the number of bird species concerns what hikers perceived, not whether they felt better."
+        },
+        "C": {
+          "recipe": "off-target: content of the recordings",
+          "why_wrong": "Which birds were recorded describes the experiment’s materials, not its effect on hikers."
+        },
+        "D": {
+          "recipe": "off-target: weather and walking pace",
+          "why_wrong": "Walking speed in different weather has nothing to do with birdsong or well-being."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.17",
+        "1.41"
+      ],
+      "word_count": 74,
+      "sources": [
+        {
+          "what": "Ferraro, Miller, Ferguson, Taff, Barber, Newman, Francis 2020, Proceedings of the Royal Society B 287:20201811, The phantom chorus: birdsong boosts human well-being in protected areas: hidden speakers created a phantom birdsong chorus during 'on' and 'off' blocks on two trails; hikers exposed to the phantom chorus reported higher levels of restorative effects than those in ambient conditions on both trails; audition an important modality for nature's restorative effects",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7779501/"
+        }
+      ],
+      "notes": "Easy: one-step operationalization with off-target distractors. Psychology.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P2_extreme.easy.w10b1_22",
+      "template": "Q1_P2_extreme",
+      "subtype": "Data completion: the maximum in a percentage column, with the largest count in another column as a lure",
+      "tier": "easy",
+      "passage": "Ladin is a Romance language spoken in several valleys of the Dolomite mountains in northern Italy. In the 2011 census, residents of Trentino, one of the provinces where it is spoken, declared their native language, and in each municipality of the province’s Fassa Valley a substantial majority of inhabitants named Ladin. Among the five municipalities listed, the one with the highest percentage of native Ladin speakers was ______",
+      "stem": "Which choice most effectively uses data from the table to complete the statement?",
+      "options": [
+        "Moena.",
+        "Campitello di Fassa.",
+        "Soraga.",
+        "Vigo di Fassa."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Native Ladin Speakers in Five Fassa Valley Municipalities, 2011 Census",
+        "columns": [
+          "Municipality",
+          "Inhabitants",
+          "Native Ladin speakers",
+          "Percentage of inhabitants"
+        ],
+        "rows": [
+          [
+            "Campitello di Fassa",
+            "740",
+            "608",
+            "82.2%"
+          ],
+          [
+            "Canazei",
+            "1,911",
+            "1,524",
+            "79.7%"
+          ],
+          [
+            "Moena",
+            "2,698",
+            "2,126",
+            "78.8%"
+          ],
+          [
+            "Soraga",
+            "736",
+            "629",
+            "85.5%"
+          ],
+          [
+            "Vigo di Fassa",
+            "1,207",
+            "1,059",
+            "87.7%"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The statement asks for the municipality with the highest percentage of native Ladin speakers. In the table’s last column, Vigo di Fassa has the highest percentage, 87.7%, so choice D completes the statement.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong column: most speakers, lowest percentage",
+          "why_wrong": "Moena has the most native Ladin speakers (2,126) but the lowest percentage in the table (78.8%)."
+        },
+        "B": {
+          "recipe": "middle value",
+          "why_wrong": "Campitello di Fassa’s percentage (82.2%) falls in the middle of the table’s values, below both Soraga’s and Vigo di Fassa’s."
+        },
+        "C": {
+          "recipe": "second highest",
+          "why_wrong": "Soraga’s percentage (85.5%) is high but lower than Vigo di Fassa’s 87.7%."
+        }
+      },
+      "models": [
+        "1.9",
+        "1.18",
+        "1.23"
+      ],
+      "word_count": 67,
+      "sources": [
+        {
+          "what": "Wikipedia, Ladin language: in South Tyrol and Trentino inhabitants are asked to identify their native language in the general census every 10 years; 2011 census table for Fassa Valley municipalities in Trentino (Campitello di Fassa 740/608/82.2%, Canazei 1,911/1,524/79.7%, Moena 2,698/2,126/78.8%, Soraga 736/629/85.5%, Vigo di Fassa 1,207/1,059/87.7%; Mazzin and Pozza di Fassa also listed)",
+          "url": "https://en.wikipedia.org/wiki/Ladin_language"
+        }
+      ],
+      "notes": "Five of the seven Fassa Valley municipalities in the source table (Mazzin 77.3% and Pozza di Fassa 82.6% left out to keep five rows); figures copied as given. Linguistics, geography. Review (w10b1): the page gives the ten-year language declaration for South Tyrol only, so the passage now says only that Trentino residents declared their native language in the 2011 census.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 16,
+        "fixes": [
+          "'census every ten years' is on the page only for South Tyrol; passage now says only that Trentino residents declared their native language in the 2011 census"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.T3_person_quote.easy.w10b1_23",
+      "template": "T3_person_quote",
+      "subtype": "Quotation from an art historian supports a claim that a painter departed from her contemporaries' models",
+      "tier": "easy",
+      "passage": "Hale Asaf (1905–1938) was a Turkish painter who studied art in Rome, Berlin, Munich, and Paris before teaching at the Istanbul State Academy of Fine Arts. Her aunt, Mihri Müşfik Hanım, often described as Turkey’s first female artist, gave Asaf her first art lessons. Many Turkish painters of her generation drew their inspiration from Impressionism or from classical art. A student claims that Asaf followed a different path from those artists.",
+      "stem": "Which quotation from an art historian would best support the student’s claim?",
+      "options": [
+        "“In 1926 Asaf took part in the Galatasaray Exhibition, a yearly Istanbul show that, from 1916 until 1951, served as an important showcase for artists early in their careers.”",
+        "“After years in European cities, Asaf was never at ease amid the provincial life of Bursa, where she and her husband made their home and where she trained future teachers at a girls’ school.”",
+        "“Asaf did much to promote Cubism in Turkey, and the movement’s mark is clearest in her portraits, including those she painted of herself, and in her still lifes.”",
+        "“War destroyed some of Asaf’s paintings and the fate of others remains uncertain; when her works were surveyed in 2001–02, fewer than thirty could be located.”"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The student claims that Asaf took a different path from the many Turkish painters inspired by Impressionism or classical art. Choice C says that she “did much to promote Cubism in Turkey” and that the movement’s mark is clearest in her portraits and still lifes. That identifies the different direction her art took.",
+      "distractors": {
+        "A": {
+          "recipe": "off-target: where she exhibited",
+          "why_wrong": "Showing work at the Galatasaray Exhibition says where Asaf’s paintings were seen, not how her style differed from that of her contemporaries."
+        },
+        "B": {
+          "recipe": "off-target: her life in Bursa",
+          "why_wrong": "Her difficulty adapting to life in Bursa concerns her circumstances, not the artistic models she followed."
+        },
+        "D": {
+          "recipe": "off-target: survival of her works",
+          "why_wrong": "The destruction or loss of many of her paintings says nothing about the style in which she painted them."
+        }
+      },
+      "models": [
+        "1.13",
+        "1.26",
+        "1.19"
+      ],
+      "word_count": 71,
+      "sources": [
+        {
+          "what": "Wikipedia, Hale Asaf (1905-1938): Turkish painter; unlike many Turkish artists of her time who were inspired by Impressionism and classical art movements, an important proponent of Cubism in Turkey, especially obvious in her self-portraits, portraits and still-life paintings; studied in Rome, Paris, Berlin (Prussian Academy of Arts), Munich (Academy of Fine Arts); showing at the Galatasaray Exhibition in 1926, a major venue for new artists held annually in Istanbul; found it hard to adapt to Bursa's provincial atmosphere, teacher at the girls' Normal School (a teacher's college); took a position at the Istanbul State Academy of Fine Arts; 2001-02 survey could account for fewer than thirty of her works",
+          "url": "https://en.wikipedia.org/wiki/Hale_Asaf"
+        }
+      ],
+      "notes": "Invented, unattributed art-historian quotations built only from facts on the fetched page. Arts and humanities. Review (w10b1): the four quotations were close copies of page sentences ('an important proponent of Cubism in Turkey, an influence especially obvious in...', 'a major venue for new artists held annually...', 'found it hard to adapt to Bursa's provincial atmosphere', the 2001-02 survey sentence); all reworded and rechecked clause by clause against the page.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 9,
+        "fixes": [
+          "all four invented historian quotations reworded away from the Wikipedia sentences (the key nearly copied 'an important proponent of Cubism in Turkey, an influence especially obvious in...'); 'many works are now lost' softened to destroyed or of uncertain fate; new phrases searched: no published match"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "command_of_evidence.Q1_P3_pairwise.easy.w10b1_24",
+      "template": "Q1_P3_pairwise",
+      "subtype": "Data completion: two pairwise comparisons (later year but shorter span), full 2x2 factorial options",
+      "tier": "easy",
+      "passage": "A transporter bridge conveys people and vehicles across a waterway in a gondola suspended from a high span, leaving the channel beneath unobstructed for ships. The first, Spain’s Vizcaya Bridge, was completed in 1893, and fewer than two dozen were ever constructed. A student observes that transporter bridges did not become progressively longer as the design spread. For example, compared with the Vizcaya Bridge, the Osten Transporter Bridge in Germany was completed ______",
+      "stem": "Which choice most effectively uses data from the table to complete the example?",
+      "options": [
+        "later and has a longer span.",
+        "earlier and has a shorter span.",
+        "earlier and has a longer span.",
+        "later and has a shorter span."
+      ],
+      "answer_letter": "D",
+      "table": {
+        "title": "Five Transporter Bridges Still Standing in Europe",
+        "columns": [
+          "Bridge",
+          "Country",
+          "Year completed",
+          "Span (meters)"
+        ],
+        "rows": [
+          [
+            "Vizcaya Bridge",
+            "Spain",
+            "1893",
+            "164"
+          ],
+          [
+            "Rochefort-Martrou Transporter Bridge",
+            "France",
+            "1900",
+            "140"
+          ],
+          [
+            "Newport Transporter Bridge",
+            "United Kingdom",
+            "1906",
+            "196.6"
+          ],
+          [
+            "Osten Transporter Bridge",
+            "Germany",
+            "1909",
+            "80"
+          ],
+          [
+            "Middlesbrough Transporter Bridge",
+            "United Kingdom",
+            "1911",
+            "180"
+          ]
+        ],
+        "note": null
+      },
+      "figure": null,
+      "explanation": "The student’s example must show a later bridge that is not longer. The table shows that the Osten Transporter Bridge was completed in 1909, later than the Vizcaya Bridge (1893), and that its span (80 meters) is shorter than the Vizcaya Bridge’s (164 meters). Choice D gives both comparisons correctly.",
+      "distractors": {
+        "A": {
+          "recipe": "reversed second comparison",
+          "why_wrong": "Osten was completed later, but its span (80 meters) is shorter than the Vizcaya Bridge’s 164 meters, not longer."
+        },
+        "B": {
+          "recipe": "reversed first comparison",
+          "why_wrong": "Osten’s span is shorter, but it was completed in 1909, later than the Vizcaya Bridge’s 1893, not earlier."
+        },
+        "C": {
+          "recipe": "both comparisons reversed",
+          "why_wrong": "Osten was completed later than the Vizcaya Bridge and has a shorter span, the reverse of both parts of this choice."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.4",
+        "1.27"
+      ],
+      "word_count": 72,
+      "sources": [
+        {
+          "what": "Wikipedia, Transporter bridge: gondola slung from a tall span; fewer than two dozen built; first was the Vizcaya Bridge (1893); list of existing bridges with completion year and span: Vizcaya 1893 164 m, Rochefort-Martrou 1900 140 m, Newport 1906 196.6 m, Osten 1909 80 m, Middlesbrough 1911 180 m",
+          "url": "https://en.wikipedia.org/wiki/Transporter_bridge"
+        }
+      ],
+      "notes": "Full 2x2 factorial options as in official 1.3. Figures copied from the list of existing bridges. Technology and engineering history.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 11,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "command_of_evidence.T1_compete.easy.w10b1_25",
+      "template": "T1_compete",
+      "subtype": "Hypothetical finding supports one of two accounts of a past environment (fresh water vs estuary); one distractor fits the rival",
+      "tier": "easy",
+      "passage": "Between about 7,000 and 6,000 years ago, sea level along the coast of South Australia was slightly higher than it is today, and according to one proposal, during that interval seawater pushed far up the lower River Murray, turning the river and the lakes near its mouth into a large estuary, a body of mixed salt water and fresh water. John Tibby and colleagues disagree. Citing sediments and archaeological remains from the region, they argue that the lower river and its lakes held mostly fresh water throughout that period.",
+      "stem": "Which finding, if true, would most directly support Tibby and colleagues’ argument?",
+      "options": [
+        "Today the lakes near the mouth of the River Murray become noticeably saltier during long droughts, when much less river water flows into them.",
+        "Shells of marine animals dating to that period are common in sediments from the lower River Murray.",
+        "Sea level along the coast of South Australia has fallen slightly since it peaked about 6,000 years ago.",
+        "Shell mounds left by people living along the lower river at that time consist mostly of freshwater mussels, which cannot tolerate much salt."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Tibby and colleagues argue that the lower River Murray held mostly fresh water when sea level was higher. If the shells people discarded along the river at that time came mostly from freshwater mussels that cannot tolerate much salt, as choice D says, the river must have been fresh rather than an estuary of mixed salt water and fresh water.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong time: present-day conditions",
+          "why_wrong": "Saltier lakes in today’s droughts say nothing about whether the river was fresh 7,000 to 6,000 years ago."
+        },
+        "B": {
+          "recipe": "OPP: fits the estuary view",
+          "why_wrong": "Marine shells from that period would suggest that seawater reached the lower river, which supports the estuary proposal, not Tibby and colleagues."
+        },
+        "C": {
+          "recipe": "consistent with both views",
+          "why_wrong": "A later fall in sea level is accepted on both sides; it does not show whether the river was fresh or salty at the time of the higher sea level."
+        }
+      },
+      "models": [
+        "1.25"
+      ],
+      "word_count": 89,
+      "sources": [
+        {
+          "what": "Tibby, Bourman, Wilson, Mosley et al. 2021, Scientific Reports 11:12082, A large mid-Holocene estuary was not present in the lower River Murray, Australia: replies to Helfensdorfer et al., who proposed that a +2 m sea level highstand 7000-6000 years BP caused marine incursion into the Lower Lakes and a large estuary; strong evidence that freshwater dominated the lower River Murray and Lower Lakes in the mid-Holocene; freshwater shell middens dominated by Velesunio ambiguus between Pompoota and Woods Point show reliance on freshwater from c. 8400 BP; freshwater mussels have limited tolerance of brackish water; freshwater diatoms",
+          "url": "https://www.nature.com/articles/s41598-021-90025-9"
+        },
+        {
+          "what": "University of Adelaide researcher profile, John Tibby: lists Tibby, J., Bourman, B., ... (2021) A large mid-Holocene estuary was not present in the lower River Murray, Australia, Scientific Reports 11, 12082",
+          "url": "https://researchers.adelaide.edu.au/profile/john.tibby"
+        }
+      ],
+      "notes": "Easy compete item: the key reports evidence the paper itself cites (freshwater mussel middens). The paper gives initials only; the first author is John Tibby (University of Adelaide researcher profile, which lists this paper, and ORCID 0000-0002-5897-2932 linked from the paper). Earth science and archaeology.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "first author named in full: John Tibby (University of Adelaide profile listing the paper; ORCID linked from the paper)"
+        ],
+        "status": "fixed"
+      }
+    }
+  ]
+}

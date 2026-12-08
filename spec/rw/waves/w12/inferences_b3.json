@@ -1,0 +1,1229 @@
+{
+  "skill": "Inferences",
+  "slug": "inferences",
+  "part": "w12b3",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1",
+        "name": "Controlled comparison of two groups"
+      },
+      {
+        "code": "S2",
+        "name": "Principle plus case leads to consequence (S10 trade-off folded in)"
+      },
+      {
+        "code": "S3",
+        "name": "Rule or timeline plus observation rejects a premise"
+      },
+      {
+        "code": "S4",
+        "name": "Elimination of alternatives"
+      },
+      {
+        "code": "S5",
+        "name": "Undercut leads to a hedged conclusion"
+      },
+      {
+        "code": "S6",
+        "name": "X but not Y, so Z"
+      },
+      {
+        "code": "S7",
+        "name": "Two cases or two accounts lead to a conditional or a common ground"
+      },
+      {
+        "code": "S8",
+        "name": "Co-occurrence or repeated pattern leads to a link"
+      },
+      {
+        "code": "S9",
+        "name": "Behaviour, design or content reveals a motive or belief (S12 example folded in)"
+      },
+      {
+        "code": "S11",
+        "name": "Received view plus counterevidence leads to revision"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "inferences.S2.hard.w12b3_01",
+      "template": "S2",
+      "subtype": "T3 prediction: food comes first and two growing cycles let farmers see the first harvest, so second-season cotton should track that harvest (less after a poor one)",
+      "tier": "hard",
+      "passage": "Colonial-era African farmers, who could rarely purchase food dependably, treated household food production as their first priority; only the labor remaining afterward went to cotton. Economic historian Michiel de Haas observes that where a single short rainy season permitted only one growing cycle annually, as throughout much of French West Africa, food crops and cotton had to be planted simultaneously, so farmers routinely cultivated surplus food as insurance against a poor harvest. In Uganda, two rainy seasons permitted two growing cycles, and farmers could evaluate their first-season food harvest before planting again. De Haas therefore anticipated that the amount of cotton Ugandan farmers planted during the second season would ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "stay about the same from year to year, since two growing cycles freed farmers from having to plant food crops and cotton together.",
+        "vary with the first-season food harvest, shrinking in years when that harvest was poor.",
+        "shrink in years when the first-season food harvest was good, since farmers with ample food would have had less need to earn cash.",
+        "grow in years when the first-season food harvest was poor, since farmers could then use cotton income to buy the food they lacked."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Farmers put food first, and “only the labor remaining afterward went to cotton.” Ugandan farmers “could evaluate their first-season food harvest before planting again,” so after a poor first harvest they would need to plant more food in the second season and would have less labor for cotton; after a good one they could plant more cotton. Second-season cotton would therefore rise and fall with the first-season harvest, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "true but not the step (REP)",
+          "why_wrong": "Two growing cycles did mean food and cotton no longer had to be planted together, but that is exactly what let farmers adjust each year: they could see the first harvest before deciding, so their cotton planting would change with it rather than stay the same."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "It runs the logic backward. Food came first and “only the labor remaining afterward went to cotton,” so a good first harvest would leave more labor for cotton, not less."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text says these farmers “could rarely purchase food dependably,” so they would not count on cotton income to buy food; after a poor harvest they would have to grow more food instead."
+        }
+      },
+      "models": [
+        "3.11",
+        "3.16",
+        "3.34"
+      ],
+      "word_count": 110,
+      "sources": [
+        {
+          "what": "de Haas 2021, The Journal of Economic History 81(4): 1098-1136 (open access, full text fetched): food crop markets thin and unreliable; farming unit cultivated just enough food for self-sufficiency and used remaining labor for cotton (simulation assumption), planning a normal surplus of 25 percent as a hedge; short rainy seasons in French West Africa forced food and cotton to be planted together in a single growing cycle; Uganda had bimodal rainfall and two growing cycles, letting farmers assess first-season food yields before deciding on second-season cotton; hypothesis that they reduced second-season cotton acreage after a bad first-season food yield, and vice versa (tested on a 10-district panel, 1925-1962)",
+          "url": "https://doi.org/10.1017/S0022050721000462"
+        }
+      ],
+      "notes": "Area: social science and history (colonial economic history, Africa). S2 hard T3: two principles (food first with leftover labor to cotton; two cycles let farmers see the first harvest) applied to the case give the direction of the adjustment, the hypothesis the paper states and tests. Distractors: REP (separation of planting, true, but leads to adjustment not constancy), REV (direction backward), CAUSE (buying food, excluded by unreliable food markets). Idea check (Python scan of satbank/rw, cb_api, transcripts, w4 and w6 to w12, claims, round1 and round2): de Haas, Uganda, cotton (79 hits: textiles, Hanlon, Bt cotton, cotton domestication; none on colonial cash-crop seasonality), bimodal, growing cycle.",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w12b3_02",
+      "template": "S2",
+      "subtype": "T3 consequence: Friday announcements soften the immediate response but strengthen the delayed one, so a firm with bad news gains a smaller immediate drop, not a smaller total",
+      "tier": "hard",
+      "passage": "If investors pay only limited attention to new information, stock prices may take longer to reflect it. Economists Stefano DellaVigna and Joshua Pollet compared how stock prices responded to companies’ earnings announcements made on Fridays, when investors are more likely to be inattentive, with the response to announcements made on other weekdays. For Friday announcements, the immediate price response was about 15% weaker, while the delayed response over the following weeks was about 70% stronger. These findings suggest that a company that expected to report disappointing earnings and hoped to soften the immediate drop in its stock price could ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "announce on a Friday, which would make the total decline in its stock price smaller than a weekday announcement would.",
+        "announce early in the week, since investors would then react strongly enough to absorb the bad news all at once.",
+        "release its results in several parts over a few weeks, since investors absorb news gradually after Friday announcements.",
+        "announce on a Friday, though it should expect more of the decline to come in the weeks that follow."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "For Friday announcements, “the immediate price response was about 15% weaker,” which serves the company’s goal of softening the immediate drop. But “the delayed response over the following weeks was about 70% stronger,” so more of the fall would arrive later. D states both parts.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "A Friday announcement does soften the immediate response, but the delayed response is “about 70% stronger,” so nothing in the text shows that the total decline would be smaller; the weaker reaction is only postponed."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "A strong reaction early in the week is the opposite of what the company wants: its aim is to “soften the immediate drop,” and the findings link weekday announcements with a stronger immediate response."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study compared the day of the week on which a single announcement was made; it never examined releasing results in parts, and the gradual absorption it found followed Friday announcements, not partial ones."
+        }
+      },
+      "models": [
+        "3.11",
+        "3.33",
+        "3.2"
+      ],
+      "word_count": 100,
+      "sources": [
+        {
+          "what": "DellaVigna, Pollet 2009, Journal of Finance 64(2): 709-749, Investor Inattention and Friday Earnings Announcements (abstract via Crossref): response to earnings announcements on Friday, when investor inattention is more likely, compared with other weekdays; Friday announcements have a 15% lower immediate response and a 70% higher delayed response; trading volume 8% lower; supports underreaction caused by limited attention",
+          "url": "https://doi.org/10.1111/j.1540-6261.2009.01447.x"
+        }
+      ],
+      "notes": "Area: social science (finance, investor attention). S2 hard T3 in the 3.11 frame: two stated effects (weaker immediate, stronger delayed) applied to a stipulated goal. The passage says nothing about firms actually timing bad news (the abstract does not), and the key claims only what the findings imply for such a firm. A and D share the opening \"announce on a Friday\" and split on the total vs the timing; B reverses the goal; C is an untested remedy. Idea check: Friday (9 hits, none on finance), earnings announce, investor (17 hits, other subjects), DellaVigna (3 live items on other papers: nudge units, uniform pricing, violent films), Pollet, inattention.",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "smoothed the final clause (\"a company expecting ... that hoped\" to \"a company that expected ... and hoped\")"
+        ],
+        "status": "fixed"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w12b3_03",
+      "template": "S2",
+      "subtype": "T3 consequence: perceiver traits outweigh joke traits and joke-perceiver fit outweighs both, so predicting a given audience needs the fit",
+      "tier": "hard",
+      "passage": "Psychologists investigating why some jokes seem funnier than others have mostly analyzed characteristics of the jokes themselves, although some have emphasized characteristics of the listener, such as a cheerful disposition. Across five studies in which participants rated the funniness of jokes, Hannes Rosenbusch, Anthony M. Evans, and Marcel Zeelenberg found that differences among the individuals providing ratings explained more of the variation than differences among the jokes did, and that the fit between a particular joke and a particular listener explained the most variation of all. A comedy writer hoping to predict how funny a certain audience will find a new joke would therefore most likely do best to ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "consider how well the joke matches the tastes and outlook of the people who will hear it.",
+        "test the joke on a large, varied group first, since its average rating would show how funny any audience will find it.",
+        "focus mainly on how cheerful the audience members are, since listeners’ traits matter more than the joke’s features.",
+        "polish the joke’s wording and timing, since features of the joke itself explain most of how funny people find it."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The researchers found that “the fit between a particular joke and a particular listener explained the most variation of all.” A writer predicting one audience’s reaction should therefore weigh how the joke suits those particular listeners, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "An average rating from a varied group blurs exactly what mattered most, “the fit between a particular joke and a particular listener,” so it cannot show how a certain audience will react."
+        },
+        "C": {
+          "recipe": "half the evidence (PART)",
+          "why_wrong": "It is true that differences among raters “explained more of the variation than differences among the jokes did,” but the fit between joke and listener explained more still, so listeners’ cheerfulness alone would not be the best guide."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says differences among jokes explained less of the variation than differences among the individuals providing ratings, so features of the joke do not explain most of how funny people find it."
+        }
+      },
+      "models": [
+        "3.12",
+        "3.33",
+        "3.34"
+      ],
+      "word_count": 110,
+      "sources": [
+        {
+          "what": "Rosenbusch, Evans, Zeelenberg 2022, Psychological Science 33(9), The Relative Importance of Joke and Audience Characteristics in Eliciting Amusement (abstract via Crossref): research mostly on stimulus characteristics, some on perceiver characteristics such as dispositional cheerfulness; five preregistered studies; perceiver characteristics account for more variance in funniness ratings than stimulus characteristics; perceiver-by-stimulus interactions explained the largest amount of variance, highlighting fit between joke and audience",
+          "url": "https://doi.org/10.1177/09567976221098595"
+        }
+      ],
+      "notes": "Area: social science (psychology of humor). S2 hard T3: two ranked findings (raters over jokes; fit over both) applied to a stipulated case (predicting one audience). Every wrong option rests on a true or tempting part: B the usual pretesting idea that fails on fit, C the true raters-over-jokes ranking that stops one step short, D the old joke-centered view the findings reverse. Idea check: joke (46 hits), funny, amusement, humor appreciation, Rosenbusch, Zeelenberg: the only humor-research item is funny paper titles and citations (inferences.S9.hard.w7b1_07), a different premise.",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S2.hard.w12b3_04",
+      "template": "S2",
+      "subtype": "T3 consequence: small samples plus a bias toward authors with large surviving canons, so a Shakespeare credit against a writer whose work is mostly lost proves little",
+      "tier": "hard",
+      "passage": "Microattribution is a method recently adopted for identifying the authors of portions of early modern English plays, some of which were written collaboratively by several playwrights. It compares passages of fewer than two hundred words with the surviving writings of candidate authors. Pervez Rizvi contends that samples this short cannot support reliable conclusions and that the method favors authors whose surviving works are extensive, such as Shakespeare. If Rizvi is correct, a microattribution that assigns a passage in an anonymous play to Shakespeare rather than to a contemporary playwright whose works are mostly lost ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "would be more trustworthy than a credit to the other playwright, since far more of Shakespeare’s writing is available for comparison.",
+        "would rule out the other playwright as the author, since a close match with Shakespeare leaves no room for another writer.",
+        "would offer weak evidence for Shakespeare’s authorship, since the result might reflect how much of his writing survives.",
+        "would be reliable as long as the passage examined came close to two hundred words in length."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Rizvi argues that short samples “cannot support reliable conclusions” and that the method “favors authors whose surviving works are extensive, such as Shakespeare.” A result favoring Shakespeare over a contemporary whose works “are mostly lost” is just what that bias would produce, so it would be weak evidence that Shakespeare wrote the passage, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "It treats the size of Shakespeare’s surviving work as a strength, but Rizvi says the method “favors authors whose surviving works are extensive,” which makes such a credit less trustworthy, not more."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Even a sound method would not let one match rule out every other writer, and Rizvi doubts that the method’s results are reliable at all."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "A passage close to two hundred words is still one “of fewer than two hundred words,” the sample size Rizvi calls too short, and a longer passage would do nothing about the bias toward Shakespeare."
+        }
+      },
+      "models": [
+        "3.12",
+        "3.33",
+        "3.4"
+      ],
+      "word_count": 95,
+      "sources": [
+        {
+          "what": "Rizvi 2018, Digital Scholarship in the Humanities 34(2), The problem of microattribution (abstract via Crossref): microattribution recently used to attribute parts of early modern plays using samples of less than two hundred words; should not be used because it flouts the insistence on sufficient sample sizes; biased in favour of authors with large surviving canons, such as Shakespeare; cannot be relied upon",
+          "url": "https://doi.org/10.1093/llc/fqy066"
+        }
+      ],
+      "notes": "Area: humanities (literature, authorship of early modern drama). S2 hard T3 in the 3.33 frame (\"If this view is correct\"): two stated objections applied to a stipulated case; the case (a rival whose works are mostly lost) brings the canon-size bias into play. That some early modern plays were written collaboratively is general background, not attributed to Rizvi. Rizvi is named without a title (he publishes as an independent researcher). Distractors: REV (bias read as strength), EXT (rules out rivals), MIX (near the threshold is still under it, and length leaves the bias). Idea check: microattribution, Rizvi, stylometry (bank items are authorship attributions: Hildegard, Moliere, round-1 Federalist; none on sample size or canon bias), authorship attribution, Shakespeare (45 hits, none on attribution methods).",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S9.hard.w12b3_05",
+      "template": "S9",
+      "subtype": "T4 explanation from timing: a large-seeded tree fruits when few others do, so it faces little competition for its only disperser",
+      "tier": "hard",
+      "passage": "In the dry forest of Ankarafantsika in northwestern Madagascar, the common brown lemur (Eulemur fulvus fulvus) is the only known disperser of seeds exceeding 10 millimeters in diameter. Over a year of observing the lemurs and analyzing their dung, ecologist Hiroki Sato found that most small-seeded plants fruited in the rainy season, when the lemurs dispersed the seeds of dozens of species. During the dry season, when few small-seeded plants bore fruit, several large-seeded species, above all Vitex beraviensis, fruited over an extended period, and the lemurs frequently dispersed their seeds. Sato suggested that dry-season fruiting benefits V. beraviensis, most likely because ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "large seeds survive dry conditions better than small seeds do, so they can lie in the soil until the rains return.",
+        "at that time of year, its fruit competes with few other plants’ fruit for the one animal able to disperse its seeds.",
+        "the brown lemur eats less fruit in the dry season and so carries the seeds it does swallow over longer distances.",
+        "other animals disperse its seeds in the dry season, while the brown lemur feeds mostly on fruit from small-seeded plants."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The brown lemur “is the only known disperser of seeds exceeding 10 millimeters in diameter,” and in the rainy season it disperses “the seeds of dozens of species.” In the dry season, “few small-seeded plants bore fruit,” and the lemurs “frequently dispersed” V. beraviensis seeds. Fruiting then lets the tree avoid competing with many other plants for its sole disperser, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text says nothing about how well seeds of either size survive drought; its evidence concerns which plants fruit when and which seeds the lemurs disperse."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text does not compare how much fruit the lemurs eat in each season or how far they carry seeds; it says only that in the dry season they “frequently dispersed” the seeds of large-seeded species."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The lemur is “the only known disperser” of large seeds, so other animals cannot be dispersing them, and in the dry season “few small-seeded plants bore fruit” for the lemur to feed on."
+        }
+      },
+      "models": [
+        "3.22",
+        "3.19",
+        "3.20"
+      ],
+      "word_count": 103,
+      "sources": [
+        {
+          "what": "Sato 2013, Journal of Tropical Ecology 29(1): 61-69, Seasonal fruiting and seed dispersal by the brown lemur in a tropical dry forest, north-western Madagascar (abstract via Crossref): brown lemur (Eulemur fulvus fulvus) sole disperser of seeds > 10 mm; one year of phenology, 1212 h of feeding observation, 1126 dung samples; small-seeded plants fruited more as rainfall increased; 29 small-seeded and 13 large-seeded species dispersed in the rainy season; in the dry season small-seeded species rarely fruited, while a few large-seeded species, particularly Vitex beraviensis, formed a long fruiting peak and their seeds were frequently dispersed; dry-season fruiting seemed favourable to avoid competition for dispersers. Site Ankarafantsika per Sato 2011 Biotropica abstract (doi 10.1111/j.1744-7429.2011.00838.x)",
+          "url": "https://doi.org/10.1017/s0266467413000011"
+        }
+      ],
+      "notes": "Area: natural science (plant ecology, seed dispersal, Madagascar). S9 hard T4 (\"most likely because\", as 3.22): the timing of fruiting reveals its advantage; the key joins the lemur’s monopoly on large seeds with the seasonal lack of competing fruit. Distractors: CAUSE (drought survival), OUT (lemur diet and distance), REV (other dispersers). Idea check: lemur (11 hits: hibernation, aye-aye, enclosure items, indri song, fruit colour and lemur vision in CID w7b2_13, a different premise), Vitex, large-seeded, seed size (jussara palm item w5b4_02 on bird gape), phenology, Ankarafantsika, Sato.",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S9.hard.w12b3_06",
+      "template": "S9",
+      "subtype": "T4 explanation by elimination of rival functions: chimneys are not tied to surroundings, feeding or mating, and hide burrows from crabs that lack one",
+      "tier": "hard",
+      "passage": "Some fiddler crabs construct a mound of mud, called a chimney, around the entrance to their burrow. Studying the fiddler crab Uca capricornis, researchers found that males and females of every size built chimneys, although females did so disproportionately often, and that burrows with and without chimneys did not differ in their immediate physical or social surroundings. Chimney owners fed less and remained underground longer than other crabs did, and in an experiment, crabs without burrows of their own were less likely to locate burrows surrounded by chimneys. The researchers therefore suggested that some crabs construct chimneys most likely because ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the extra time underground that a chimney allows protects the crabs from the heat of the open mudflat.",
+        "a chimney helps a female attract mates, which would explain why females build chimneys more often than males do.",
+        "a chimney lets a crab gather food near its burrow without being noticed by other crabs.",
+        "a less visible entrance makes it harder for crabs lacking a burrow to find, and take over, the builder’s burrow."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Crabs “without burrows of their own were less likely to locate burrows surrounded by chimneys.” A crab without a burrow is one that might take over another’s, so hiding the entrance would help a builder keep its burrow, as D says. The other findings fit: chimneys were not linked to differences in surroundings, and owners “fed less.”",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "Owners did remain “underground longer,” but burrows with and without chimneys “did not differ in their immediate physical or social surroundings,” and the text never mentions heat; nothing shows that the chimney exists to shelter crabs from it."
+        },
+        "B": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Females built chimneys more often, but “males and females of every size built chimneys,” and the text gives no evidence linking chimneys to attracting mates."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Chimney owners “fed less” than other crabs, so the chimney is not explained by helping them feed."
+        }
+      },
+      "models": [
+        "3.22",
+        "3.7",
+        "3.19"
+      ],
+      "word_count": 101,
+      "sources": [
+        {
+          "what": "Slatyer, Fok, Hocking, Backwell 2008, Biology Letters 4(6), Why do fiddler crabs build chimneys? (abstract via Crossref): in Uca capricornis crabs of both sexes and all sizes build chimneys, females disproportionately more often; no differences in immediate physical or social environments between crabs with and without a chimney; chimney owners spend less time feeding and more time underground; experimentally, burrows with a chimney are less likely to be located by an intruder; chimneys may conceal the entrance and reduce the risk of losing the burrow to an intruder",
+          "url": "https://doi.org/10.1098/rsbl.2008.0387"
+        }
+      ],
+      "notes": "Area: natural science (animal behaviour, crabs). S9 hard T4 (\"most likely because\", as 3.22) with the rival functions each answered by a stated fact and the key needing one bridge (a crab without a burrow is a potential usurper). The researchers are left unnamed (authors given by initials only on the record). No place is given, since the abstract names none. Distractors: CAUSE (heat, from the true time-underground fact), MIX (the true female bias turned into courtship), REV (feeding). Idea check: fiddler (bank items are claws: waving, regenerated claws as heat sinks), chimney (15 hits, none on crabs), burrow, intruder, Uca.",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S3.hard.w12b3_07",
+      "template": "S3",
+      "subtype": "T1 rejected premise by timeline: the channel that made the basin look like a harbor was dug after the city fell, so it cannot show harbor use while the city stood",
+      "tier": "hard",
+      "passage": "In the early 1900s, archaeologist Joseph Whitaker identified a large stone-lined basin at Motya, a Phoenician island city off western Sicily, as an artificial inner harbor comparable to the one at Carthage, largely because a channel connected it to the surrounding lagoon and therefore to the sea. Subsequent excavations led by archaeologist Lorenzo Nigro established that underground freshwater springs fed the basin, which occupied the center of a sanctuary containing three temples. They also revealed that the channel was excavated only after the city’s destruction in 397 or 396 BCE. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the channel Whitaker relied on could not have given ships access to the basin while the Phoenician city stood.",
+        "the basin served as a harbor for Phoenician ships until 397 or 396 BCE and was turned into a sacred pool afterward.",
+        "the basin at Carthage that Whitaker compared it with was probably also a sacred pool rather than a harbor.",
+        "the springs that fed the basin were tapped at the same time the channel was dug, after the city’s destruction."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Whitaker called the basin a harbor “largely because a channel connected it to the surrounding lagoon and therefore to the sea.” But the channel “was excavated only after the city’s destruction,” so while the Phoenician city stood, that channel did not exist and could not have let ships reach the basin, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "It reverses the sequence: the link to the sea came only “after the city’s destruction,” so the basin could not have been a harbor reached by that channel before then."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The findings concern the basin at Motya; nothing in the text bears on the basin at Carthage, which is mentioned only as the model Whitaker had in mind."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "It attaches the late date to the wrong feature: the text dates the channel to after the city’s destruction, while the springs fed a basin that “occupied the center of a sanctuary containing three temples.”"
+        }
+      },
+      "models": [
+        "3.32",
+        "3.5",
+        "3.27"
+      ],
+      "word_count": 95,
+      "sources": [
+        {
+          "what": "Nigro 2022, Antiquity 96(386): 354-371, The sacred pool of Ba'al: a reinterpretation of the Kothon at Motya (open access, full text fetched): earlier excavations identified the basin, by analogy with Carthage, as a kothon or artificial inner harbour; Joseph Whitaker in the early 1900s mistook a channel leading from the basin as a means of accessing the sea and labelled it a Carthaginian cothon; the basin was fed by three subterranean freshwater springs and lay at the centre of a circular sanctuary with three temples; at no point during the life of the Phoenician city was the pool connected to the Marsala Lagoon and the sea; after the destruction of Motya in 397/396 BC a small channel was dug to connect the pool to the lagoon",
+          "url": "https://doi.org/10.15184/aqy.2022.8"
+        }
+      ],
+      "notes": "Area: history and archaeology (Phoenician Sicily). S3 hard in the 3.32 frame (a later addition shows an earlier state lacked it): the timeline of the channel rejects the premise of the harbor identification. Distractors: REV (sequence reversed), CMP (Carthage, never examined), MIX (date moved to the springs). Idea check: Motya, Mozia, kothon, cothon, Whitaker, sacred pool, artificial harbor, Phoenician (8 hits: other subjects), Carthage (3 hits, other subjects), Nigro (only a species epithet).",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S6.hard.w12b3_08",
+      "template": "S6",
+      "subtype": "T1 X but not Y: the congruency effect appears for trombonists but not other groups, and with the joystick but not the keyboard, so notation primes the slide movement itself",
+      "tier": "hard",
+      "passage": "To produce different notes, a trombonist moves the instrument’s slide outward or inward. Topher Logan and Roger Chaffin presented trombonists, other musicians, and nonmusicians with pairs of notes in standard musical notation and asked whether the second note was above or below the first in pitch; participants responded either by pushing or pulling a joystick or by pressing a key in a keyboard’s upper or lower row. Trombonists responded faster when the joystick movement corresponded to the direction the slide would move to play the two notes than when it did not, but showed no such difference with the keyboard, and the other groups showed none at all. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "musical training of any kind may link the reading of written notes to the movements used to play them.",
+        "trombonists judge whether one written note is higher than another more quickly than other musicians do.",
+        "for trombonists, reading notes may automatically prepare the arm movements used to play them on the trombone.",
+        "the keyboard slowed trombonists’ responses because pressing keys feels so unlike moving a trombone slide."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Only trombonists showed the effect, and only when the response was a joystick movement that could match “the direction the slide would move to play the two notes”; with the keyboard there was “no such difference.” This suggests that, for trombonists, seeing notes readies the slide movements used to play them, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The other musicians, who also had musical training, “showed none at all,” so the effect cannot be credited to musical training of any kind."
+        },
+        "B": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study compared each trombonist’s speed on matching and mismatching joystick trials; the text reports no comparison of how fast trombonists and other musicians judged notes overall."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The keyboard result was the absence of a difference between matching and mismatching trials, not a slowing of responses, and the text gives no reason tied to how the keys feel."
+        }
+      },
+      "models": [
+        "3.20",
+        "3.25",
+        "3.29"
+      ],
+      "word_count": 113,
+      "sources": [
+        {
+          "what": "Logan, Chaffin 2020, Psychology of Music 48(4), Movement is part of the meaning of music notation: A musical Stroop effect for trombonists (abstract via Crossref; given names via Crossref): trombonists, non-trombonist musicians and non-musicians judged whether the second of two notated notes was higher or lower; responses by joystick forward/backward or by top/bottom keyboard row; congruent when the response direction matched the trombone slide movement for the same notes; trombonists faster on congruent than incongruent trials for the joystick but not the keyboard; no congruency effect for non-trombonists; seeing notes automatically primes playing them",
+          "url": "https://doi.org/10.1177/0305735619900921"
+        }
+      ],
+      "notes": "Area: humanities and social science (music cognition). S6 hard: two \"X but not Y\" contrasts (trombonists but not others; joystick but not keyboard) jointly locate the effect in the slide movement. Passage avoids stating which slide direction goes with higher notes (it depends on the note pair). Distractors: EXT (training of any kind), CMP (between-group speed never reported), MIX (null keyboard difference read as slowing). Idea check: trombone (bank: Melba Liston, God’s Trombones), joystick (WiC item on another subject), musical notation (5 hits, none on motor priming), Stroop (one Boundaries item, other subject), Chaffin, Logan.",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.hard.w12b3_09",
+      "template": "S11",
+      "subtype": "T1 qualified revision: the received view (no camelid raising) mostly holds for herds but some fibre points to a few local animals kept for fibre",
+      "tier": "hard",
+      "passage": "Because the northern coast of Chile is extraordinarily arid, archaeologists have long assumed that domesticated camelids such as llamas could not have been raised there, even though herds were maintained in coastal valleys of neighboring Peru. To test this assumption, Paul Szpak and Daniela Valenzuela measured carbon and nitrogen isotopes, whose proportions reflect diet and environment, in camelid bones and in textiles woven from camelid fiber in two northern Chilean river valleys. The bones and most of the fiber were consistent with animals raised in the highlands, but several fiber samples had values close to those of human hair from an archaeological site in one of the valleys. These results suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "camelid herds in the Chilean valleys were probably about as large as those kept in Peru’s coastal valleys.",
+        "people in the valleys may have kept a few camelids for their fiber, even though the region did not support large herds.",
+        "no camelids were raised in the valleys, since the animals whose bones were found there had come from the highlands.",
+        "people in the valleys raised camelids locally for their meat but obtained the fiber for their textiles from the highlands."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The bones and “most of the fiber were consistent with animals raised in the highlands,” so the valleys did not support large herds. But “several fiber samples had values close to those of human hair from an archaeological site in one of the valleys,” which points to a few animals living locally, probably kept for fiber. B states this qualified conclusion.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Most of the evidence, the bones and “most of the fiber,” came from highland animals, so the results do not suggest herds as large as Peru’s."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The bones did come from highland animals, but several fiber samples matched local human hair, so the results do not show that no camelids at all were raised in the valleys."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "It reverses which material points to local animals: the bones matched highland animals, and it was some of the fiber that matched local values."
+        }
+      },
+      "models": [
+        "3.10",
+        "3.24",
+        "3.26"
+      ],
+      "word_count": 113,
+      "sources": [
+        {
+          "what": "Szpak, Valenzuela 2020, PLoS ONE 15(3): e0228332, Camelid husbandry in the Atacama Desert? (abstract via Europe PMC): locally maintained camelid herds shown in coastal valleys of northern and southern Peru; hyperarid northern coast of Chile assumed unsuitable for raising camelids; carbon and nitrogen isotopes of camelid bone collagen and camelid-fiber textiles from the Lluta and Camarones valleys; bone collagen consistent with highland origin; several fiber samples with very high values comparable to human hair from one site (Huancarane) in the Camarones Valley; people may have kept small numbers of animals specifically for fiber; vast majority of textiles consistent with highland origin; the valleys did not support substantial herds as interpreted for northern Peru",
+          "url": "https://doi.org/10.1371/journal.pone.0228332"
+        }
+      ],
+      "notes": "Area: history and archaeology (Andean pastoralism, isotopes). S11 hard: received view plus counterevidence leads to a qualified revision, not a reversal (two links: most evidence keeps the view for herds, the fiber outliers qualify it). The LIP/LH (Inca) contrast is left out. Distractors: REV (herds as large as Peru), EXT (none at all, from the true bone result), MIX (bone and fiber swapped). Idea check: camelid, llama, alpaca (18 hits: Choquequirao llama figures, vicunas, crias, Titicaca diets, Bolivian herders; none on coastal Chilean husbandry), Lluta, Camarones (the regex hits were \"pollutant\"), Szpak (a CID item on fish storage by Losey et al., another subject).",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S4.hard.w12b3_10",
+      "template": "S4",
+      "subtype": "T4 elimination: with meat, milk and manured crops set aside, the remaining protein source, supported by the comic texts, is fish from the nearby lake",
+      "tier": "hard",
+      "passage": "Nitrogen isotope values in human bone generally increase with greater consumption of protein. Researchers analyzing skeletons from the Greek city of Thebes identified an unexpected rise in nitrogen values among individuals from the Classical period. They considered additional meat, additional milk, and crops fertilized with more manure as possible explanations, and they observed that characters in the comedies of Aristophanes clamor for eels from Lake Kopais, located near Thebes. If the first three explanations are set aside, the most plausible conclusion is that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "Thebans ate more meat from livestock grazed along the shores of Lake Kopais.",
+        "eels from Lake Kopais were eaten mostly in Athens, where Aristophanes’ comedies were performed, rather than in Thebes.",
+        "Thebans began eating eels from Lake Kopais only after Aristophanes’ comedies made the eels fashionable.",
+        "freshwater fish, perhaps caught in the nearby lake, became a larger part of the Thebans’ diet."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Nitrogen values increase “with greater consumption of protein,” and the final sentence sets aside meat, milk, and manured crops. The remaining clue is that characters in comedies “clamor for eels from Lake Kopais, located near Thebes,” which points to more freshwater fish in the Thebans’ diet, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "It keeps the right place but the wrong food: more meat is one of the explanations the final sentence sets aside, wherever the livestock grazed."
+        },
+        "B": {
+          "recipe": "detail echo (ECHO)",
+          "why_wrong": "It builds on where the comedies were performed, which the text never mentions, and if the eels were eaten mostly elsewhere, they could not explain the rise in Theban skeletons."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "It rightly points to eels but adds a cause and a starting point the text never gives: the comedies are offered as evidence that people craved the eels, not as the reason Thebans began eating them, and nothing says Thebans ate no eels before."
+        }
+      },
+      "models": [
+        "3.23",
+        "3.1"
+      ],
+      "word_count": 84,
+      "sources": [
+        {
+          "what": "Vika, Aravantinos, Richards 2009, Antiquity 83(322): 1076-1083, Aristophanes and stable isotopes: a taste for freshwater fish in Classical Thebes (Greece)? (abstract, Cambridge Core page fetched): human sample from Classical Thebes showed an unexpected increase in nitrogen values, usually associated with increased access to protein; after considering the possible sources of meat, milk and manure, the authors highlight the contribution of freshwater fish, supported by Aristophanes, where citizens clamour for the eels of Lake Kopais",
+          "url": "https://doi.org/10.1017/S0003598X00099361"
+        }
+      ],
+      "notes": "Area: history and archaeology (Classical Greece, isotopes, comedy). S4 hard in the 3.23 frame (a stated assumption sets aside the rivals), so the passage does not claim the authors refuted meat, milk and manure (the abstract says only that they considered them and highlighted fish). Researchers unnamed (first author given by initial only). That Aristophanes’ comedies were performed in Athens is general knowledge, used only in distractor B. Distractors: MIX (meat at the lake), ECHO (place of performance), REV (less protein). Idea check: Thebes (4 hits, Egyptian Thebes and Chaucer), Kopais, Aristophanes (2 hits: silent reading, Lysistrata adaptation), eel, nitrogen isotope (12 hits, other diets), freshwater fish. Reviewer: option C (less protein, killed by the one stated fact that nitrogen rises with protein) replaced by an eel option that fails on its unsupported cause and timing, so that no wrong option is ruled out by a single stated fact.",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [
+          "replaced option C (\"ate less protein\", ruled out by one stated fact) with an eel option that fails on an unsupported cause and start date; why_wrong rewritten"
+        ],
+        "status": "fixed",
+        "note": "Hedge checked: the passage says only that the researchers considered meat, milk and manure (as the abstract does), and the final sentence stipulates setting them aside, as official 3.23 does with \"Barring the possibility\"; with protein tied to nitrogen and the eels the only remaining clue, D follows from the passage alone."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S7.hard.w12b3_11",
+      "template": "S7",
+      "subtype": "T1 common ground from two cases: physical weathering highest on northwest faces (via species), chemical only on southeast faces, so lichens act on both by different means",
+      "tier": "hard",
+      "passage": "Lichens growing on rock can wear it away physically, as their rootlike filaments, or hyphae, push into its surface, and chemically, as compounds such as calcium oxalate form where lichen meets rock. Studying lichens colonizing the schist of Portugal’s Côa Valley, renowned for its prehistoric rock engravings, Joana Marques and colleagues found that a given species’ hyphae spread about equally regardless of the rock’s orientation, but that hyphae spread farthest in the species that dominate northwest-facing surfaces. Calcium oxalate, meanwhile, was detected only beneath lichens on southeast-facing surfaces. These findings suggest that lichens ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "may damage rock surfaces facing either direction, though mainly in different ways on each.",
+        "wear down northwest-facing surfaces both physically and chemically while leaving southeast-facing surfaces largely unharmed.",
+        "explain why more of the valley’s engravings survive on southeast-facing surfaces than on northwest-facing ones.",
+        "of every species push their hyphae farther into the rock on northwest-facing surfaces than on southeast-facing ones."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Hyphae “spread farthest in the species that dominate northwest-facing surfaces,” so physical weathering is likely greatest there, while calcium oxalate “was detected only beneath lichens on southeast-facing surfaces,” so chemical weathering occurs there. Lichens may therefore harm surfaces of both orientations, but by different processes, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Physical weathering does seem strongest on northwest-facing surfaces, but calcium oxalate, the chemical sign, was found “only beneath lichens on southeast-facing surfaces,” so it is the southeast faces that show chemical weathering."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text mentions the engravings only to describe the valley; it gives no information on where more of them survive."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says “a given species’ hyphae spread about equally regardless of the rock’s orientation”; the northwest difference comes from which species dominate there."
+        }
+      },
+      "models": [
+        "3.14",
+        "3.15"
+      ],
+      "word_count": 94,
+      "sources": [
+        {
+          "what": "Marques, Goncalves, Oliveira, Favero-Longo, Paz-Bermudez, Almeida, Prieto 2016, Ecology 97(10), On the dual nature of lichen-induced rock surface weathering in contrasting micro-environments (abstract via Europe PMC; given names via Crossref): Coa Valley Archaeological Park schist; hyphal penetration as proxy of physical weathering, oxalate formation of chemical weathering; hyphal spread of individual species not influenced by surface orientation, but significantly higher in species dominant on northwest-facing surfaces; calcium oxalate detected on southeast-facing surfaces only; physical weathering may be most severe on northwest faces through species abundance, chemical weathering higher on southeast faces; only weak support for lichens explaining the rock-art distribution",
+          "url": "https://doi.org/10.1002/ecy.1525"
+        }
+      ],
+      "notes": "Area: natural science and archaeology (biological weathering of rock art). S7 hard as 3.14 (opposite cases lead to a combined, conditional account); the key needs both proxies and the species-versus-orientation distinction. Distractors: MIX (chemical moved to the wrong face), OUT (engraving survival, on which the source gives only weak support), REV (individual species unaffected by orientation). Idea check: lichen (31 hits: pollution, soil crusts, lichen symbiosis; none on rock-art weathering), rock art (24 hits, other sites), Coa, oxalate (one CID item on another subject), hyphae, schist, Marques (other people).",
+      "band_target": 6,
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "inferences.S11.medium.w12b3_12",
+      "template": "S11",
+      "subtype": "T5 doubt frame: a reanalysis finds no composer showing the late-life pattern, casting doubt on the swan-song effect",
+      "tier": "medium",
+      "passage": "According to the “swan-song” hypothesis, composers approaching the end of their lives produce final works of unusual quality. In a 1989 study of 172 classical composers and 1,919 of their works, psychologist Dean Keith Simonton found that late works tended to be less melodically original but more highly acclaimed, and he suggested that such composers may experience a last burst of creativity. However, Daniel Meredith and Aaron Kozbelt examined 57 composers and 2,270 of their works using a different statistical approach. They found few reliable effects and not one composer whose works displayed the pattern Simonton had described, calling into question the claim that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "critics in Simonton’s time paid too little attention to composers’ final works.",
+        "melodic originality is the best measure of how highly a composition will be acclaimed.",
+        "the approach of death tends to spur classical composers to an exceptional final effort.",
+        "Simonton’s sample included too few composers for any effect to be detected."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Simonton’s pattern was taken to show that composers “may experience a last burst of creativity” near death. Meredith and Kozbelt found “not one composer whose works displayed the pattern Simonton had described,” which calls into question the swan-song idea that nearing death spurs an exceptional final effort, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about how critics treated composers’ final works; Simonton in fact found late works “more highly acclaimed.”"
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Simonton found late works “less melodically original but more highly acclaimed,” so originality and acclaim went in opposite directions; nothing suggests originality best predicts acclaim, and this is not the idea the reanalysis targets."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Simonton studied 172 composers, far more than the 57 in the reanalysis, so the reanalysis gives no reason to think his sample was too small; this is not the claim called into question."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.2",
+        "2.13"
+      ],
+      "word_count": 105,
+      "sources": [
+        {
+          "what": "Meredith, Kozbelt 2013, Empirical Studies of the Arts 31(2), A Swan Song for the Swan-Song Phenomenon (abstract via Crossref; given names via Crossref): Simonton (1989) analyzed 1,919 works by 172 classical composers; late compositions less melodically original but more critically acclaimed; suggested a last burst of creativity, a swan-song effect; reanalysis of 2,270 works by 57 composers with hierarchical linear modeling; few reliable effects, some in the opposite direction; not one composer showed the swan-song effect as described by Simonton",
+          "url": "https://doi.org/10.2190/em.eov"
+        }
+      ],
+      "notes": "Area: humanities (music history, historiometry). S11 medium in a doubt frame like 2.4 (worded “calling into question the claim that”, since check_rw flags the official “casting doubt on the idea that”); the key restates the received view in new words. Distractors: OUT (critics), REV twice (originality and acclaim diverged; Simonton’s sample was the larger), each also not the idea the frame asks for. Duration (\"sometimes shorter\") left out so that no option on length could be defensible. Idea check: swan song (one CoE hit, the Chekhov play title), Simonton, Kozbelt, Meredith, late life, last works (Tsimane storytelling and another item, different premises), composer (236 hits; none on late-life creativity).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S2.medium.w12b3_13",
+      "template": "S2",
+      "subtype": "T1 principle applied to a case: under cumulative cultural evolution, crews that keep core jobs and add new ones show accumulating technique",
+      "tier": "medium",
+      "passage": "Many theories portray the history of art as a succession of changing fashions, with techniques repeatedly falling in and out of favor. The theory of cumulative cultural evolution instead holds that a culture builds on itself when innovations are preserved across generations and supplemented with new ones. Peeter Tinits and Oleg Sobchuk examined the production crews of 1,000 popular American films released between 1910 and 2010 and found that crews became exponentially more complex, with an expanding set of core occupations and a steady stream of newly created ones. By the logic of cumulative cultural evolution, these findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "films made by large crews are generally of higher artistic quality than films made by small crews.",
+        "filmmaking techniques have mostly accumulated over time rather than replacing one another.",
+        "filmmaking has changed more rapidly over the past century than painting or music has.",
+        "most of the jobs that existed on film crews in 1910 had disappeared by 2010."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The theory says a culture builds on itself “when innovations are preserved across generations and supplemented with new ones.” The crews showed “an expanding set of core occupations and a steady stream of newly created ones,” which by that logic indicates that filmmaking techniques accumulated rather than merely changing like fashions, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "recommendation (REC)",
+          "why_wrong": "The study measured the size and structure of crews, not the quality of films, so it supports no judgment about which films are better."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study examined only films; it offers no evidence about how quickly painting or music changed."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Crews kept “an expanding set of core occupations,” so the earlier jobs were largely maintained, not lost."
+        }
+      },
+      "models": [
+        "2.3",
+        "2.12",
+        "2.22"
+      ],
+      "word_count": 101,
+      "sources": [
+        {
+          "what": "Tinits, Sobchuk 2020, Evolutionary Human Sciences 2: e20, Open-ended cumulative cultural evolution of Hollywood film crews (abstract via Europe PMC): many theories describe art history as a change of fashions; cumulative cultural evolution describes innovations maintained across generations and accumulated; production crews of 1000 popular American films 1910-2010; crews become exponentially more complex, with a growing set of core jobs and more innovation in creating new jobs; art history can be cumulative",
+          "url": "https://doi.org/10.1017/ehs.2020.21"
+        }
+      ],
+      "notes": "Area: humanities (film history, cultural evolution). S2 medium: a stated principle applied to the crew data. Distractors: REC (quality), CMP (other arts), REV (core jobs kept). Idea check: Hollywood (11 hits: women screenwriters, multiple-language versions, shot lengths, Lois Weber; none on crews), film crew, production crew, cumulative cultural (one WiC item on baboon transmission chains), Tinits, Sobchuk.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S5.medium.w12b3_14",
+      "template": "S5",
+      "subtype": "T5 evidential status: the only direct link is undermined, so the proposal lacks direct support (not disproved)",
+      "tier": "medium",
+      "passage": "One archaeologist has proposed that during their peak period of use in eastern North America, roughly 2500–1500 BCE, vessels carved from steatite, or soapstone, were specialized cooking implements for processing mast—the nuts of trees such as oaks and hickories. A central support is his analysis of fatty acids recovered from burned residue clinging to four steatite sherds, the only component of his argument that directly connects the vessels to nuts. John P. Hart and colleagues reassessed that analysis and also examined residue from three sherds found at the Hunter’s Home site in New York; their results undermined it. Thus, the proposal ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "may now lack direct evidence that links steatite vessels to the processing of nuts.",
+        "has been disproved, since the residue shows that steatite vessels were never used for nuts.",
+        "is strengthened by the residue from Hunter’s Home, which points to nuts as the vessels’ main contents.",
+        "applies only to steatite vessels made after 1500 BCE."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The residue analysis was “the only component of his argument that directly connects the vessels to nuts,” and Hart and colleagues’ results “undermined it.” The proposal may therefore be left without direct evidence, which is not the same as being disproved, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Undermining the only direct evidence leaves the proposal unsupported, not disproved; the text does not say the residue shows the vessels were never used for nuts."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The Hunter’s Home results “undermined” the earlier analysis; they did not strengthen the proposal."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text gives 2500–1500 BCE only as the vessels’ peak period of use and says nothing about limiting the proposal to later vessels."
+        }
+      },
+      "models": [
+        "2.11",
+        "2.18",
+        "2.20"
+      ],
+      "word_count": 102,
+      "sources": [
+        {
+          "what": "Hart, Reber, Thompson, Lusteck 2008, American Antiquity 73(4), Taking Variation Seriously: Testing the Steatite Mast-Processing Hypothesis with Microbotanical Data from the Hunter's Home Site, New York (abstract via Crossref): Truncer's hypothesis that during the peak period of use (2500-1500 cal. B.C.) in eastern North America steatite vessels were specialized cooking tools used to process mast; key component is his fatty acid analysis of charred residue on four steatite sherds, the only component directly linking vessel use to mast processing; reassessment of his results plus phytolith and fatty acid analysis of residue on three Hunter's Home sherds undermine this component and therefore the hypothesis. Mast glossed from general usage (nuts of forest trees)",
+          "url": "https://doi.org/10.1017/s0002731600047375"
+        }
+      ],
+      "notes": "Area: history and archaeology (Late Archaic North America, residue analysis). S5 medium: the key is a hedge on evidential status, as 2.18 and 2.20; B is the EXT recipe (\"disproved\", \"never\"). The proposing archaeologist (Truncer) is left unnamed because his given name was not confirmed. Idea check: steatite, soapstone (3 hits: other subjects, a soapstone carving and two RS overview items), Truncer, mast (5 hits: ship masts, mast seeding), Hunter’s Home, fatty acid (13 hits, other residues), phytolith (other sites).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S1.medium.w12b3_15",
+      "template": "S1",
+      "subtype": "T1 controlled comparison: reversal blocks vs control blocks, so the company a painting keeps can shift preference",
+      "tier": "medium",
+      "passage": "Psychologists want to understand what leads people to reverse decisions they have previously made. In experiments by Zorry Belchev, Glen Bodner, and Jonathan Fawcett, participants repeatedly chose the more appealing of two abstract paintings. Each participant first chose between two paintings of average beauty. In one kind of later block, the chosen painting was paired with more beautiful paintings and the rejected one with less beautiful paintings; a control block had no such arrangement. When the original pair appeared again, participants reversed their first choice more often after the first kind of block than after the control block, though only when the pairings had in fact shifted their preferences. This finding suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "people tend to prefer paintings they have seen more often over paintings they have seen less often.",
+        "most people reverse their first choice between two paintings whenever they see the same pair a second time.",
+        "people judge abstract paintings less consistently than they judge paintings of recognizable scenes.",
+        "a person’s preference between two paintings can be shifted by the other paintings each is compared with."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The two kinds of block differed in what each painting was paired with: the chosen one with “more beautiful paintings” and the rejected one with “less beautiful paintings.” Reversals were more common after that block than after “the control block,” so the paintings each was compared with can shift preference, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong variable (VAR)",
+          "why_wrong": "The blocks differed in which paintings each average painting was paired with, not in how often participants saw the paintings, so the study says nothing about the effect of exposure."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text says only that reversals were more common after one kind of block than after the control block; it does not say that most people reversed their choices."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "All the paintings in the study were abstract, so it offers no comparison with paintings of recognizable scenes."
+        }
+      },
+      "models": [
+        "2.6",
+        "2.10"
+      ],
+      "word_count": 114,
+      "sources": [
+        {
+          "what": "Belchev, Bodner, Fawcett 2018, PLoS ONE 13(4): e0196246, Inducing preference reversals in aesthetic choices for paintings: Introducing the contrast paradigm (abstract via Europe PMC; given names via Crossref): participants chose between pairs of abstract paintings; a critical pair of average-beauty paintings shown before and after a reversal or control block; in the reversal block the chosen painting was paired with more-beautiful paintings and the non-chosen with less-beautiful ones; more reversals after reversal blocks than after control blocks, only when the biasing manipulations succeeded; within-subject and between-subject experiments",
+          "url": "https://doi.org/10.1371/journal.pone.0196246"
+        }
+      ],
+      "notes": "Area: humanities and social science (psychology of art, aesthetic choice). S1 medium: two block types differing in one factor (the comparison paintings). The memory finding (misremembered first choices) is left out. Wording \"one kind of later block ... a control block\" covers both the within- and between-subject designs. Distractors: VAR (exposure), EXT (most people), CMP (figurative paintings). Idea check: preference reversal, choice reversal, choice blindness (one WiC item, the Johansson study), abstract paintings (12 hits, other subjects), Belchev, Bodner, Fawcett, contrast paradigm.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S7.medium.w12b3_16",
+      "template": "S7",
+      "subtype": "T1 two cases lead to a conditional: emulation where partners trade similar goods, little where exports are undifferentiated, so the effect depends on the kind of trade",
+      "tier": "medium",
+      "passage": "Historians have usually traced the spread of laws regulating working conditions before 1914, during the first great era of globalization, to pressures within individual countries. Economists Michael Huberman and Christopher M. Meissner found that international trade also helped spread such laws: in Europe’s industrial core, where trading partners exchanged many similar goods within the same industries, countries tended to adopt the labor regulations of their partners. Countries in the New World, by contrast, which mainly exported goods that differed little from one producer to another, faced only weak pressure to imitate their partners’ regulations. Thus, the effect of trade on a country’s labor laws appears to have ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "been strongest in countries whose exports differed little from one producer to another.",
+        "replaced pressures within individual countries as the main reason labor laws were adopted.",
+        "depended on what kinds of goods the country and its trading partners exchanged.",
+        "been greater in the New World than in Europe, since New World countries depended more heavily on trade."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Where partners “exchanged many similar goods within the same industries,” countries adopted their partners’ regulations, but countries that “mainly exported goods that differed little from one producer to another” faced “only weak pressure” to do so. The effect of trade thus depended on the kinds of goods traded, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Countries exporting such goods “faced only weak pressure to imitate their partners’ regulations,” so trade’s effect was weakest there, not strongest."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text says international trade “also helped spread such laws,” alongside pressures within individual countries; it does not say trade replaced them."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text says New World countries faced “only weak pressure” to imitate partners, the opposite of a greater effect, and it never compares how much the two regions depended on trade."
+        }
+      },
+      "models": [
+        "2.8",
+        "2.14"
+      ],
+      "word_count": 108,
+      "sources": [
+        {
+          "what": "Huberman, Meissner 2010, The Journal of Economic History 70(3): 657-685, Riding the Wave of Trade: The Rise of Labor Regulation in the Golden Age of Globalization (abstract via Crossref): received view pins adoption of labor regulation before 1914 on domestic forces; trade was also a pathway of diffusion; the type of trade mattered as much as the volume; in the European core states emulated the labor regulation of partners because intra-industry trade was important; the New World exported less differentiated products and pressures to imitate were weak",
+          "url": "https://doi.org/10.1017/s0022050710000574"
+        }
+      ],
+      "notes": "Area: social science (economic history, labor law and trade). S7 medium: two regional cases with opposite outcomes lead to a \"depends on\" conclusion, as 2.8 and 1.2. Intra-industry trade glossed as exchange of similar goods within the same industries; less differentiated products glossed as goods differing little between producers. Distractors: REV, EXT (replaced, against \"also\"), CMP. Idea check: labor regulation, labor law, emulate (17 hits, other subjects), intra-industry, Huberman, Meissner, child labor items (CoE on cotton fields, a different premise).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S8.medium.w12b3_17",
+      "template": "S8",
+      "subtype": "T1 co-occurrence to link: more linguistic distance goes with less price co-movement, not fully explained by railways or literacy, so language may have hindered trade",
+      "tier": "medium",
+      "passage": "Economists frequently assess how well two markets are integrated by how closely their prices move together: when goods circulate easily between locations, a price change in one is soon matched in the other. Examining prices of wheat, salt, and rice in over 200 markets across South Asia between 1861 and 1921, James Fenske and Namrata Kala discovered that the greater the linguistic difference between the populations surrounding two markets, the less closely the markets’ prices moved together. Railway connections and disparities in literacy, which were also correlated with linguistic differences, did not fully account for this relationship. These findings suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "railways did little to connect South Asian markets with one another during this period.",
+        "differences in language may have made trade between some South Asian markets more difficult.",
+        "markets in areas where the same language was spoken always had the same prices for wheat, salt, and rice.",
+        "traders in South Asia usually learned the languages spoken in the markets where they sold goods."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Prices move together “when goods circulate easily between locations,” and the greater the linguistic difference around two markets, “the less closely the markets’ prices moved together,” a relationship railways and literacy “did not fully account for.” Language differences may therefore have hindered trade between markets, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says only that railway connections were correlated with linguistic differences and did not fully explain the relationship; it gives no evidence on how well railways connected markets."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The finding concerns how closely prices moved together, a matter of degree; nothing suggests that markets sharing a language had identical prices."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "If traders usually learned the local languages, language differences would be unlikely to keep prices apart, yet the text finds that they did."
+        }
+      },
+      "models": [
+        "2.19",
+        "2.21"
+      ],
+      "word_count": 102,
+      "sources": [
+        {
+          "what": "Fenske, Kala 2021, The Journal of Economic History 81(1): 1-35, Linguistic Distance and Market Integration in India (abstract via Crossref): prices from more than 200 South Asian markets, 1861-1921; linguistic distance correlates negatively with market integration (price correlation) for wheat, salt and rice; genetic distance, literacy gaps and railway connections are correlated with linguistic distance but do not fully explain the correlation",
+          "url": "https://doi.org/10.1017/s0022050720000650"
+        }
+      ],
+      "notes": "Area: social science (economic history, linguistics, South Asia). S8 medium: co-occurrence leads to a hedged link, with the definition of integration in sentence 1 as the bridge. No distractor compares the three goods, since the paper reports different effect sizes by good. Idea check: market integration, price correlation (2 hits: market integration and prosociality, kin networks in Poland, different premises), linguistic distance, Fenske, Kala, wheat prices (other subjects).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S4.medium.w12b3_18",
+      "template": "S4",
+      "subtype": "T4 elimination: outside conditions held at morning values do not delay closing or reopen flowers, so an internal rhythm controls closing",
+      "tier": "medium",
+      "passage": "Daily cycles in which flowers open in the morning and shut at night are well documented, but flowers that close at midday have received far less scientific attention. On the northeastern Qinghai-Tibetan Plateau, the flowers of the alpine plant Gentianopsis paludosa open each morning and close around noon. Investigating what triggers this closure, Qinzheng Hou and colleagues found that high or low temperatures contributed to it more than low humidity did, whereas the intensity of light had no significant effect. Yet when flowers that were about to close, or had already closed, were maintained under the moderate temperature, humidity, and illumination typical of 10:00 a.m., closure was not postponed, and closed flowers did not reopen. The researchers therefore concluded that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the flowers’ closing is controlled mainly by a rhythm within the plant rather than by its surroundings.",
+        "the bright light of midday is what causes the flowers to close.",
+        "the flowers would stay open all afternoon if the temperature remained as moderate as at 10:00 a.m.",
+        "the flowers close at noon mainly to protect their pollen from strong sunlight."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Even under “the moderate temperature, humidity, and illumination typical of 10:00 a.m.,” closure “was not postponed, and closed flowers did not reopen.” Since morning conditions did not keep the flowers open, the closing must be driven mainly by something within the plant, as A says.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says “the intensity of light had no significant effect” on closure."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Flowers kept under 10:00 a.m. conditions still closed on time, so moderate temperatures alone would not keep them open."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The study examined what triggers closure, not what closure protects; pollen is never mentioned, and light had no effect."
+        }
+      },
+      "models": [
+        "2.17"
+      ],
+      "word_count": 121,
+      "sources": [
+        {
+          "what": "Hou, Zhao, Pang, Duan, Ehmet, Shao, Sun 2022, Ecology and Evolution 12(1): e8490, Why flowers close at noon? A case study of an alpine species Gentianopsis paludosa (full text via PMC8809448, fetched): opens in the morning and closes at noon on the northeastern Qinghai-Tibetan Plateau; high/low temperature contributed more to closure than low relative humidity, illumination intensity had no significant effect; the medium temperature, humidity and illumination of 10:00 did not delay closure of pre-closing flowers or make closed flowers reopen; authors conclude that an endogenous rhythm regulates floral closure",
+          "url": "https://doi.org/10.1002/ece3.8490"
+        }
+      ],
+      "notes": "Area: natural science (plant physiology, alpine botany). S4 medium: the external triggers are set aside by the 10:00 manipulation, leaving the internal rhythm, as 2.17 eliminates the males. The seed-set and microclimate results are left out. Distractors: REV (light), EXT (from the true temperature effect), OUT (pollen). Idea check: flower closure (Drosera tokaiensis items, a predation premise), petal movement, Gentianopsis, gentian, endogenous rhythm, Qinghai (9 hits, other subjects).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S9.easy.w12b3_19",
+      "template": "S9",
+      "subtype": "T4 motive from practice: men sang encouraging team songs during exhausting, monotonous hauling, so singing kept up morale",
+      "tier": "easy",
+      "passage": "During the “heroic age” of Antarctic exploration, from about 1897 to 1922, expedition members often hauled heavy sledges across the ice for hours in freezing temperatures, work that was both physically exhausting and monotonous. Musicologist Carolyn Philpott and literary scholar Elizabeth Leane have studied the songs that these men made up to sing while sledging. The songs usually had rhyming, encouraging lyrics that praised the men as a united team. They were sung to the tunes of well-known songs of the time. The men most likely sang these songs while hauling because ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the songs helped them find their way across the ice.",
+        "they hoped to publish the songs after they returned home.",
+        "singing together lifted their spirits and took their minds off their dull, tiring work.",
+        "the well-known songs of the time were too difficult to sing while hauling a sledge."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Hauling sledges was “both physically exhausting and monotonous,” and the songs had “encouraging lyrics that praised the men as a united team.” The men most likely sang to keep up their spirits and distract themselves from the dull, hard work, as C says.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text describes the songs’ encouraging lyrics and familiar tunes; it never says the songs helped with finding the way."
+        },
+        "B": {
+          "recipe": "speculative future (FUT)",
+          "why_wrong": "Nothing in the text mentions publishing the songs; it describes how they were used on the march."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The songs were “sung to the tunes of well-known songs of the time,” so those tunes were not too hard to sing while sledging."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.9",
+        "1.11"
+      ],
+      "word_count": 93,
+      "sources": [
+        {
+          "what": "Philpott, Leane 2016, Polar Record 52(6), Making music on the march: sledging songs of the heroic age of Antarctic exploration (abstract via Crossref): heroic age c.1897-1922; men invented songs to aid sledging and to divert their minds from its monotony and physical demands; rhyming, highly motivational lyrics; set to melodies of popular songs of the day; sung in unison on the march, they promoted team synchronisation and cohesion. Philpott is a musicologist and Leane a literary scholar at the University of Tasmania (general knowledge of their fields)",
+          "url": "https://doi.org/10.1017/s0032247416000255"
+        }
+      ],
+      "notes": "Area: history and humanities (polar history, music). S9 easy as 1.8 (\"because\"): the practice reveals its purpose, one step from the monotonous, exhausting work and the encouraging team lyrics. The coordination role (pulling in time) is left out, since a live RS item has sea shanties as rhythmic work songs; this item rests on morale and diversion, which the source names first. Distractors: OUT (navigation), FUT (publishing), REV (popular tunes were used). Idea check: sledge, sledging (3 hits: Egyptian sledges, a WiC hauling item, a pressure-ridge item), heroic age, Shackleton, Mawson (other items: Shackleton notes, Japanese expedition), Philpott, Leane, work songs.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S1.easy.w12b3_20",
+      "template": "S1",
+      "subtype": "T1 controlled comparison: trees with and without epiphytes, so epiphytes support canopy insects",
+      "tier": "easy",
+      "passage": "Epiphytes are plants, such as many orchids and bromeliads, that grow on other plants, using them for support without taking nutrients from them. Ecologists have often assumed that epiphytes help explain why tropical tree canopies hold so many kinds of insects and other small animals. On a coffee plantation in Veracruz, Mexico, where coffee bushes grow under shade trees that often carry epiphytes, Andrea Cruz-Angón and her colleagues removed the epiphytes from the shade trees in one plot at each of two sites and left the trees in a second plot untouched. They then collected the insects living in the trees’ canopies. Trees with epiphytes had many more insects, and more kinds of insects, than trees without them. This finding suggests that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "shade trees grow more quickly once epiphytes have been removed from them.",
+        "epiphytes may provide food or shelter for many of the insects that live in tree canopies.",
+        "coffee farmers should remove epiphytes from their shade trees to protect their crops from insects.",
+        "coffee plantations support more kinds of insects than the natural forests of Mexico do."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The plots differed only in whether the epiphytes were removed. “Trees with epiphytes had many more insects, and more kinds of insects, than trees without them.” Epiphytes therefore seem to provide something, such as food or shelter, that supports canopy insects, as B says.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong variable (VAR)",
+          "why_wrong": "The researchers measured the insects in the canopies, not how fast the trees grew."
+        },
+        "C": {
+          "recipe": "recommendation (REC)",
+          "why_wrong": "The study counted insects in the shade trees; it says nothing about whether those insects harm coffee, so it gives no reason to remove epiphytes."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study compared trees within one coffee plantation; it did not examine natural forests."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.4",
+        "1.14"
+      ],
+      "word_count": 123,
+      "sources": [
+        {
+          "what": "Cruz-Angon, Baena, Greenberg 2009, Journal of Tropical Ecology 25(5): 453-463, The contribution of epiphytes to the abundance and species richness of canopy insects in a Mexican coffee plantation (abstract via Crossref; given names via Crossref): coffee plantation in Coatepec, Veracruz; epiphytes removed from trees in one of two plots at each of two sites; insects collected from Inga jinicuil shade trees by insecticide fogging; trees with epiphytes had significantly more species and individuals (on average 90% more individuals and 22% more species); epiphytes provide valuable resources to arthropods. Epiphytes defined from general botanical usage",
+          "url": "https://doi.org/10.1017/s0266467409990125"
+        }
+      ],
+      "notes": "Area: natural science (tropical ecology, agroforestry). S1 easy: a removal experiment with one varied factor, like 1.1 and 1.4. Distractors: VAR, REC, CMP, the easy-tier recipes. Idea check: epiphyte (6 hits: Spanish moss, ghost orchid, Squamellaria ants, an epiphytic gymnosperm; none on canopy insects), coffee plantation, shade trees, canopy insects, arthropods (23 hits, other subjects), Cruz-Angon, Greenberg, Inga (other items).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S7.easy.w12b3_21",
+      "template": "S7",
+      "subtype": "T1 two outcomes lead to a common account: more birds but fewer kinds near restaurants, so restaurants favor some kinds over others",
+      "tier": "easy",
+      "passage": "Scraps thrown away by restaurants are a new and steady source of food for birds in cities, and this food may change which birds live where. Jeffrey A. Brown and colleagues counted the restaurants within one kilometer of bird-monitoring sites across metropolitan Phoenix, Arizona, and checked whether those counts were related to the birds seen at the sites, allowing for differences in land cover and overall business density. Sites with more restaurants nearby tended to have more birds overall but fewer different kinds of birds. The number of restaurants was also linked to how many rock pigeons, mourning doves, and Inca doves lived nearby, species known to thrive in crowded cities. The researchers noted, however, that their study could show only links, not causes. These findings suggest that restaurants ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "attract a wider variety of birds than other kinds of businesses do.",
+        "are the main reason that rock pigeons first came to live in Phoenix.",
+        "reduce the total number of birds that live in the areas around them.",
+        "may favor some kinds of birds over others."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Sites with more restaurants nearby “tended to have more birds overall but fewer different kinds of birds,” and pigeons and doves were linked to the number of restaurants. More birds of fewer kinds suggests that restaurants may favor some kinds of birds over others, as D says.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Sites near more restaurants had “fewer different kinds of birds,” not a wider variety."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The study linked restaurants to how many pigeons live near them; it says nothing about when or why pigeons first came to Phoenix."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Sites with more restaurants nearby had “more birds overall,” not fewer."
+        }
+      },
+      "models": [
+        "1.2"
+      ],
+      "word_count": 130,
+      "sources": [
+        {
+          "what": "Brown, Lerman, Basile, Bateman, Deviche, Warren, Sweazea 2022, PLoS ONE 17(10): e0269334, No fry zones: How restaurant distribution and abundance influence avian communities in the Phoenix, AZ metropolitan area (abstract via Europe PMC; given names via Crossref): restaurant refuse a novel and stable food source; number of restaurants within 1 km of bird monitoring locations, controlling for land cover and total number of businesses; restaurants may decrease avian species diversity and increase overall abundance; restaurants may predict abundance of urban-exploiting species including rock pigeon, mourning dove and Inca dove; correlational",
+          "url": "https://doi.org/10.1371/journal.pone.0269334"
+        }
+      ],
+      "notes": "Area: natural science (urban ecology). S7 easy as 1.2: two outcomes that point in opposite directions (abundance up, variety down) lead to a common account, hedged because the study is correlational. Distractors: REV twice (variety, total), EXT (origin of pigeons). Idea check: restaurant (51 hits, none on wildlife or birds), urban birds, bird community, Phoenix (5 hits, other subjects), pigeon (43 hits: feral pigeon plumage, toe injuries and others; none on food from restaurants), Brown, Lerman.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 1,
+        "fixes": [],
+        "status": "pass"
+      }
+    }
+  ],
+  "done": true
+}

@@ -1,0 +1,1400 @@
+{
+  "skill": "Words in Context",
+  "slug": "words_in_context",
+  "part": "w13b5",
+  "domain": "Craft and Structure",
+  "plan": {
+    "templates": [
+      {
+        "code": "B1",
+        "name": "Blank completion, restatement clue"
+      },
+      {
+        "code": "B2",
+        "name": "Blank completion, cause or consequence clue"
+      },
+      {
+        "code": "B3",
+        "name": "Blank completion, contrast clue (including received view then finding)"
+      },
+      {
+        "code": "B4",
+        "name": "Blank completion, example-pinned clue"
+      },
+      {
+        "code": "B5",
+        "name": "Blank completion, negated frame"
+      },
+      {
+        "code": "B6",
+        "name": "Blank completion, phrase options (word + preposition, a/an + word)"
+      },
+      {
+        "code": "M1",
+        "name": "Most nearly mean, underlined word"
+      },
+      {
+        "code": "M2",
+        "name": "Most nearly mean, underlined phrase or phrase options"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "words_in_context.B1.hard.w13b5_01",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Comparisons of shrimp harvests from hypoxic and normal areas of the Gulf of Mexico detected no clear economic damage from hypoxia, largely because mobile fishing fleets shift their effort between such areas. Economist Martin Smith and colleagues found market prices more ______: hypoxia made large shrimp more expensive in comparison with small ones, consistent with oxygen depletion skewing the population toward smaller individuals.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "volatile",
+        "indeterminate",
+        "diagnostic",
+        "lucrative"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Diagnostic means useful for identifying a cause or condition. The text contrasts harvest comparisons, which “detected no clear economic damage from hypoxia,” with market prices, which showed the expected sign of it: “hypoxia made large shrimp more expensive in comparison with small ones.” Prices were more diagnostic because they exposed an effect that harvest data could not.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Volatile means liable to change suddenly and unpredictably. Prices can be volatile, but the colon clause describes a specific, expected pattern that exposed hypoxia’s effect, and the contrast is with harvest comparisons that “detected no clear economic damage.”"
+        },
+        "B": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Indeterminate means not clearly settled. That describes the harvest comparisons, which “detected no clear economic damage from hypoxia”; prices instead showed a clear pattern “consistent with oxygen depletion skewing the population toward smaller individuals.”"
+        },
+        "D": {
+          "recipe": "topic echo (ASSOC)",
+          "why_wrong": "Lucrative means producing a lot of profit, a word for a business or trade rather than for prices. The text is not about how profitable shrimping was; it says prices revealed hypoxia’s effect on the sizes of shrimp, an effect the harvest comparisons missed."
+        }
+      },
+      "models": [
+        "3.4",
+        "3.20",
+        "93665100",
+        "bce4d106"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Smith, Oglend, Kirkpatrick, Asche, Bennear, Craig, Nance 2017, Seafood prices reveal impacts of a major ecological disturbance, PNAS 114(7), doi 10.1073/pnas.1617948114 (abstract via Europe PMC; given names from Crossref): treatment/control comparisons of quantities in hypoxic and nonhypoxic areas give null results because spatial feedbacks with the mobile fishing fleet confound the areas; hypoxia can skew a population’s size distribution toward smaller individuals and increases the relative price of large shrimp compared with small shrimp; price data reveal effects obscured in quantity data.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28137850/"
+        }
+      ],
+      "notes": "Subject: social science (environmental economics). Key letter C. Band 7. Raw freq.txt ranks: volatile 18,078; indeterminate 35,109; diagnostic absent; elastic 11,736 (all four past 10,000, two past 20,000, rarest unseen; band-5 guard not triggered). One-step restatement carried by a rare option set, as 93665100 and bce4d106, with diagnostic used in a transferred sense (a medical word for evidence that identifies a cause) and the clue in other words (“detected no clear economic damage” against prices that showed the effect). Near miss volatile (a price word that fails on meaning), reversal indeterminate (the trait of the harvest data, the wrong party), topic echo elastic (economics). No option is the plain antonym of diagnostic. Martin D. Smith is a professor of environmental economics at Duke. Idea check (cnt.py and scan.py over satbank/rw, every pending wave w4 to w15, cb_api, transcripts, claims, round1/round2): shrimp price, brown shrimp, hypoxia 0 relevant hits (the hypoxia items are on hippo pools, rice seeds and Chesapeake oysters); Smith/Oglend 0. Review: elastic replaced by lucrative (raw rank 23,461), since in everyday use elastic means flexible or responsive and prices that were more responsive to hypoxia could be defended.",
+      "band7_moves": [
+        "Rare option set: all four options past rank 10,000, two past 20,000, rarest unseen, as 93665100 and bce4d106.",
+        "Key in a transferred sense (diagnostic for evidence), clue in other words; the reversal is the trait of the wrong party (the harvest comparisons)."
+      ],
+      "band7": {
+        "verdict": "band 7",
+        "why": "One-step restatement carried by a rare option set (all four past rank 10,000 raw, three past 20,000 or unseen after the swap) with the key in a transferred sense (diagnostic for evidence that identifies a cause), as 93665100 and bce4d106; the clue (detected no clear damage against a price pattern consistent with the mechanism) never names detection by prices, and volatile is a fair price-word near miss. Borderline: indeterminate is a reversal a strong reader rules out quickly."
+      },
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "option D elastic replaced by lucrative: elastic in its everyday sense (flexible, responsive) could be defended for prices that responded to hypoxia; why_wrong rewritten"
+        ],
+        "status": "fixed",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 28137850): quantity comparisons gave null results because the mobile fleet confounds areas; hypoxia raises the relative price of large shrimp."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "words_in_context.B6.hard.w13b5_02",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Horticulturists have long distinguished fleshy fruits that continue ripening after harvest from those that ripen only while attached to the plant. Reviewing published reports on 80 edible species, Yuya Fukano and Yuuya Tachiki proposed that this distinction is ______ seed dispersal: fruits ripening exclusively on the plant tend to be consumed by arboreal animals, whereas those ripening after falling tend to be consumed by animals foraging on the ground.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "inconsequential to",
+        "an adaptation for",
+        "a remnant of",
+        "a substitute for"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The blank names how the ripening difference relates to seed dispersal, and the colon clause matches each kind of fruit to the animals that eat it and spread its seeds: fruits “ripening exclusively on the plant” go with “arboreal animals,” and those “ripening after falling” go with “animals foraging on the ground.” A trait that suits a fruit to the animals that disperse it is an adaptation for seed dispersal.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Inconsequential to means having no bearing on. The text pairs each way of ripening with a particular kind of animal that eats the fruit, so the distinction is presented as closely tied to seed dispersal, not irrelevant to it."
+        },
+        "C": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "A remnant is something left over from an earlier time. The text describes how the distinction matches the animals that consume each kind of fruit now, not a leftover from some past form of dispersal."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "A substitute takes the place of something else. The ripening distinction does not replace seed dispersal; both kinds of fruit are still eaten by animals, “arboreal” or “foraging on the ground.”"
+        }
+      },
+      "models": [
+        "3.2",
+        "3.17",
+        "4fa7e50e",
+        "5e57efec"
+      ],
+      "word_count": 68,
+      "sources": [
+        {
+          "what": "Fukano, Tachiki 2021, Evolutionary ecology of climacteric and non-climacteric fruits, Biology Letters 17(9): 20210352, doi 10.1098/rsbl.2021.0352 (abstract via Europe PMC; given names from Crossref): climacteric fruits keep ripening after harvest, non-climacteric fruits ripen only on the plant; the distinction matters in horticulture; a literature review of 276 reports on 80 edible fruits found non-climacteric fruits more likely dispersed by tree dispersers and climacteric fruits (ripening after falling) by ground dispersers; the traits have an overlooked seed dispersal function.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34520684/"
+        }
+      ],
+      "notes": "Subject: natural science (plant ecology). Key letter B. Band 6 (B6 hard planned at 6). Phrase options, raw ranks of the rarest content word: inconsequential to 34,175; an adaptation for 15,501; a remnant of 8,629; a substitute for 9,221. Two-step reasoning: the clue gives a match between ripening type and disperser type, and the student must infer that the trait serves dispersal (the source’s “seed dispersal function”). Reversal inconsequential to, near miss a remnant of (a past rather than present role), unsupported a substitute for. Mixed frames (adjective + preposition and article + noun + preposition), as in official 2.20. The source says the results “suggest”; the passage says “proposed.” The terms climacteric and non-climacteric are described rather than named. Idea check: climacteric 0 hits; ripen and ethylene hits are on ripening chemistry and storage, none on the disperser match.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "Planned band 6. Two links (ripening type matched to disperser type, so the trait serves dispersal) with a near miss (a remnant of) that fails on time; options are mid-frequency phrases. Strong band 6."
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 34520684): 276 reports on 80 edible fruits, non-climacteric with tree dispersers, climacteric with ground dispersers; overlooked seed dispersal function."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B3.hard.w13b5_03",
+      "template": "B3",
+      "subtype": "Blank completion: contrast clue",
+      "tier": "hard",
+      "band_target": 7,
+      "passage": "Though the seed cones of two conifers of the pine family display strikingly dissimilar morphologies at pollination, Juan Losada and Andrew Leslie concluded that the contrast may be largely ______. In pollination experiments, both cone types captured pollen effectively, and their forms differ mainly because one species’ cone scales mature at a different rate, so pollination coincides with a different developmental stage in each.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "adaptive",
+        "vestigial",
+        "convergent",
+        "incidental"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Incidental means occurring as a side effect rather than serving a purpose. “Though” sets up the expectation that cones with “strikingly dissimilar morphologies” must work differently, and the next sentence rejects it: “both cone types captured pollen effectively,” and their forms differ because the “cone scales mature at a different rate.” A difference that is a by-product of developmental timing rather than of function is incidental.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Adaptive would mean the two forms evolved because they help each cone perform differently. That is the expectation “Though” sets aside: “both cone types captured pollen effectively,” and the forms differ because of the timing of development."
+        },
+        "B": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Vestigial describes a feature left over from ancestors that no longer works. The text traces the contrast to how fast each species’ “cone scales mature,” not to a leftover from ancestors, and both cones still work well."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Convergent describes features that become alike in separate lineages. The text is about two cones with “strikingly dissimilar morphologies,” not about cones that came to resemble each other."
+        }
+      },
+      "models": [
+        "22a41819",
+        "e8fb0744",
+        "a5e747f0",
+        "3.1"
+      ],
+      "word_count": 64,
+      "sources": [
+        {
+          "what": "Losada, Leslie 2018, Why are the seed cones of conifers so diverse at pollination?, Annals of Botany 121(7), doi 10.1093/aob/mcy029 (abstract via Europe PMC; given names from Crossref): two pine-family conifer species with divergent reproductive cone morphologies at pollination; variation in the rate at which their cone scales mature means pollination occurs at different developmental stages and so with different morphologies; artificial wind pollination experiments indicate both species effectively capture pollen; morphological diversity may result from simple variation in development rather than selection for differences in function.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29528365/"
+        }
+      ],
+      "notes": "Subject: natural science (botany). Key letter D. Band 7. Raw freq.txt ranks: adaptive 33,959; vestigial absent; convergent absent; incidental 19,860 (all four past 10,000, three past 20,000; rarest unseen). Concessive frame (Though) that hides the direction, the B3 band-7 build (a5e747f0, 177ed7dc): the blank sits on the finding, and the expected view (adaptive) is offered as the reversal. Near miss vestigial (a by-product that is also nonfunctional, but it fails on cause, ancestry rather than developmental timing, and the cones do work). Two steps: read past the concession, then infer that a by-product of growth timing is incidental. The source says “may result,” so the passage says “may be largely.” Key ties convergent for longest option (10 letters). Idea check: seed cone 0 hits; conifer hits are on other topics (no item on cone form and pollination).",
+      "band7_moves": [
+        "Concessive frame (Though) with the blank on the finding and the expected view as the reversal, as a5e747f0 and 177ed7dc.",
+        "Rare option set (all four past 10,000, three past 20,000) with a near-synonym trap (vestigial) that fails on one feature."
+      ],
+      "band7": {
+        "verdict": "band 7",
+        "why": "The B3 band-7 build (a5e747f0, 177ed7dc): a concessive Though frame with the blank on the finding and the expected view (adaptive) as the reversal; rare option set (adaptive 33,959, incidental 19,860, vestigial and convergent unseen); vestigial is a near synonym (a feature without current purpose) that fails on cause and on the cones still working; two steps (both cones work, and the difference follows from maturation timing, so it is a by-product)."
+      },
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 29528365): two pine-family species, different maturation rates mean pollination at different developmental stages, both capture pollen effectively; diversity may result from developmental variation rather than selection."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 7
+    },
+    {
+      "id": "words_in_context.B5.hard.w13b5_04",
+      "template": "B5",
+      "subtype": "Blank completion: negated frame",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Ancient Greek makers of psimythion, a synthetic lead carbonate prized as a white pigment, produced it by suspending metallic lead above a fermenting liquid, a method the philosopher Theophrastus recorded. Because surviving pellets from Classical Athens and Boeotia consist almost entirely of a single mineral, cerussite, Effie Photos-Jones and colleagues argue that the makers’ empirical grasp of the chemistry involved was hardly ______.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "rudimentary",
+        "reliable",
+        "documented",
+        "profitable"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Rudimentary means basic or undeveloped, so a grasp that was hardly rudimentary was far from basic. The pellets “consist almost entirely of a single mineral, cerussite,” a purity that a crude process would be unlikely to reach, so the researchers conclude that the makers understood the chemistry well. Their grasp was well beyond the basics.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal: negation flip (ANT)",
+          "why_wrong": "Completing the text with reliable would say the makers’ understanding could not be depended on. Pellets that “consist almost entirely of a single mineral” point instead to a dependable, well-controlled process."
+        },
+        "C": {
+          "recipe": "topic echo (ASSOC)",
+          "why_wrong": "The method was written down: “the philosopher Theophrastus recorded” it. In any case, the evidence the text gives, the purity of the pellets, bears on how well the manufacturers understood the chemistry, not on whether that understanding was written down."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text says nothing about money; whether making psimythion paid well is not what the purity of the pellets reveals about the makers’ understanding."
+        }
+      },
+      "models": [
+        "e7d37666",
+        "bbb77c84",
+        "0462dac3"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Photos-Jones, Bots, Oikonomou, Hamilton, Knapp 2020, On metal and ‘spoiled’ wine: analysing psimythion (synthetic cerussite) pellets (5th–3rd centuries BCE) and hypothesising gas-metal reactions over a fermenting liquid within a Greek pot, Archaeological and Anthropological Sciences 12, doi 10.1007/s12520-020-01184-1 (abstract via Europe PMC): psimythion manufactured in the Greek world from metallic lead suspended over a fermenting liquid (Theophrastus, On Stones 56); long valued as a white pigment; pellets in pyxides from Athens and Boeotia (5th–4th c. BCE) consist primarily of cerussite; the depth of the manufacturers’ empirical understanding of the reactions has not been adequately appreciated.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33088349/"
+        }
+      ],
+      "notes": "Subject: history (ancient technology). Key letter A. Band 6 (B5 hard planned at 6). Negated frame stated plainly (hardly), the band-6 B5 build (e7d37666 by no means unimportant, bbb77c84 unlikely to be superseded), with a negation-flip distractor (profound) as in e7d37666; sophisticated, the plain antonym of the key, was avoided so that no mirror pair is offered. Two steps: the purity of the pellets implies a well-controlled process, and the negation turns that into hardly rudimentary. Raw ranks: rudimentary 22,834; profound 2,644; documented 5,158 (via document); profitable 8,932. documented is a topic echo from “Theophrastus recorded.” Classical Athens and Boeotia: the pellets date from the 5th to 4th centuries BCE. Given name Effie: Crossref gives the initial E.; Effie Photos-Jones is the Glasgow archaeological scientist who leads this work. Idea check: psimythion, Theophrastus, white lead 0 hits; lead white hits are on later painting and cosmetics topics, none on Greek manufacture. Review: profound replaced by reliable (raw rank 12,122): rudimentary and profound are the two poles of a grasp of a subject, a mirror pair that let a student narrow to two; reliable keeps the negation-flip trap without mirroring the key.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "Planned band 6. The band-6 B5 build (negation stated plainly with hardly, as e7d37666) with a negation-flip trap (reliable) and two steps (purity implies a controlled process, and hardly turns that into not basic). Strong band 6."
+      },
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "option B profound replaced by reliable: profound and rudimentary are opposite poles of a grasp, a mirror pair; why_wrong rewritten"
+        ],
+        "status": "fixed",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 33088349): psimythion from lead over a fermenting liquid (Theophrastus, On Stones 56), Athens and Boeotia pellets mainly cerussite, the depth of the makers' empirical understanding not adequately appreciated."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.M1.hard.w13b5_05",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The following text is from Perceval Gibbon’s 1911 novel Flower o’ the Peach. The text describes an old house, now a doctor’s sanatorium, in South Africa’s dry Karoo region.\n\nIts rooms were great and low, with wide solemn windows <u>regarding</u> the monotony of the level veld; they stood between straight corridors where one’s footsteps rang as one walked. The art of its builders had so fashioned it that it stood on the naked ground like a thing native to it, not interrupting nor affronting that sweep of vacant miles, but enhancing it.",
+      "stem": "As used in the text, what does the word “regarding” most nearly mean?",
+      "options": [
+        "Concerning",
+        "Overlooking",
+        "Esteeming",
+        "Heeding"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The windows are part of a house that stands on open ground facing “the monotony of the level veld,” the “sweep of vacant miles” around it. Windows that look out on such a view overlook it, so “regarding” most nearly means overlooking.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Regarding often means concerning, or about, but here the word is a verb describing what the “wide solemn windows” do, and windows are not about anything; they look out on “the level veld.”"
+        },
+        "C": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "To regard someone highly is to esteem them, but the text gives no sign that the windows admire the veld; the plain landscape is a “monotony” that the windows simply face."
+        },
+        "D": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "To regard a warning is to heed it, but there is no advice or warning in the text; the windows look out across “that sweep of vacant miles.”"
+        }
+      },
+      "models": [
+        "6557f7fc",
+        "7f935017",
+        "3.11"
+      ],
+      "word_count": 92,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #44195, Perceval Gibbon, Flower o’ the Peach (Century, 1911; title page: Copyright, 1911), chapter on the Sanatorium: Dr. Jakes’s sanatorium in the fine, simple, old house built by stolid Dutch builders, facing the level veld of the Karoo; two sentences copied exactly (apostrophe made curly).",
+          "url": "https://www.gutenberg.org/ebooks/44195"
+        }
+      ],
+      "notes": "Literature (novel, 1911). Key letter B. Band 7. Target regarding (common word, raw rank 2,323) in a secondary, physical sense (facing, looking out on), not its everyday prepositional sense (about): the band-7 M1 build (6557f7fc reserve: Constraint; 7f935017 manifest: Perceptible). Three distractors are real senses of regard (concerning, esteem, heed); Concerning is the everyday sense a student will reach for first. Raw ranks: concerning 1,783; esteeming 53,034 (esteem 5,817); overlooking 8,328; heeding 12,897 (heed 3,523); two of four past 10,000 as printed, about the level of the band-7 M1 officials (Modesty, Misgiving, Constraint, Composure). The frame itself is figurative (solemn windows) and the clue words are rare (veld, affronting). Excerpt 63 words, 88 with the intro (hard meaning max 96). Target check: regarding, overlooking not used as a target in any live, pending or official WiC item (scan of every M1/M2 stem; regard and address are). Author and work: Perceval Gibbon, Flower o’ the Peach 0 hits.",
+      "band7_moves": [
+        "Common target in a secondary, physical sense (regarding as facing) with three real senses of regard as distractors, the everyday one (Concerning) first, as 6557f7fc.",
+        "Figurative frame with rare clue words (solemn windows, veld, affronting); key a mid-frequency word (Overlooking)."
+      ],
+      "band7": {
+        "verdict": "band 6",
+        "why": "It follows the M1 recipe (a common target, regarding, in its secondary verb sense inside 1911 prose, three distractors that are real senses of regard), and its option words are about as common as the band-7 M1 officials’ (Modesty, Constraint; Realized, Situated), so the rarity check is not the issue. But windows overlooking a view is a stock phrase, Concerning fails at once because the word is a verb with windows as its subject, and windows can neither esteem nor heed, so each distractor is ruled out by one obvious fact and a strong reader reaches the key in one step. Every closer distractor (Contemplating, Surveying, Facing, Considering) is itself a defensible sense of regarding here, so it was not hardened further: a strong band 6."
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "context line corrected: the passage has no narrator (third-person narration) and Gibbon calls the building an old house turned into Dr. Jakes’s sanatorium, not a farmhouse; now “The text describes an old house, now a doctor’s sanatorium, in South Africa’s dry Karoo region.” (92 words with the intro)",
+          "lead: band_target 7 -> 6 to match the reviewer's band-6 verdict"
+        ],
+        "status": "fixed",
+        "notes": "Excerpt matched word for word by script against Project Gutenberg #44195; title page Copyright 1911; no item underlines regarding."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B5.medium.w13b5_06",
+      "template": "B5",
+      "subtype": "Blank completion: negated frame",
+      "tier": "medium",
+      "passage": "Under a microscope, the stomach contents of juvenile spotted scat (Scatophagus argus) caught beside a wharf in China’s Daya Bay appeared to consist mostly of bryozoans (tiny colonial invertebrates) and unidentifiable detritus. When Xianzhi Lin and colleagues sequenced DNA from the same contents, however, the juveniles’ diet proved far less ______ than it had seemed, encompassing twenty-one dietary categories.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "nourishing",
+        "seasonal",
+        "restricted",
+        "hazardous"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Restricted means narrowly limited, so a diet far less restricted than it seemed was much broader. Under the microscope the stomachs seemed to hold “mostly” bryozoans and “unidentifiable detritus,” but DNA sequencing showed a diet “encompassing twenty-one dietary categories.” A diet that turns out to include so many kinds of food is far less restricted than it seemed.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text says nothing about how much nutrition the food provided; the contrast is between the few things seen under the microscope and the “twenty-one dietary categories” the DNA revealed."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text compares the fish’s diet across seasons; both analyses examined the same stomach contents."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing suggests the food was dangerous to the fish; the DNA analysis changed the picture of how many kinds of food they ate, not how harmful the food was."
+        }
+      },
+      "models": [
+        "2.10",
+        "2.11",
+        "dba9eaf8"
+      ],
+      "word_count": 58,
+      "sources": [
+        {
+          "what": "Lin, Hu, Liu, Huang 2018, Unexpected prey of juvenile spotted scat (Scatophagus argus) near a wharf: the prevalence of fouling organisms in stomach contents, Ecology and Evolution 8, doi 10.1002/ece3.4380 (abstract via Europe PMC; given names from Crossref): juvenile S. argus collected near a wharf in Daya Bay, China; microscopy disclosed large amounts of bryozoans and unrecognizable detritus; high-throughput sequencing showed the diet was considerably more diverse than visual inspection suggested; twenty-one dietary categories identified, 95.2 percent benthic fouling organisms.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30250722/"
+        }
+      ],
+      "notes": "Subject: natural science (fish ecology). Key letter C. Medium: negated comparative frame (far less ______ than it had seemed), the medium B5 pattern (negation in the blank’s sentence in 11 of 23 official medium blank items), with the clue split across the two sentences. Raw ranks: nourishing 23,480; seasonal 45,224; restricted 15,615; hazardous 16,196 (all one band). No option is the plain antonym of the key (varied and diverse not offered, since “far less varied” would be the mirror). Idea check: spotted scat, Scatophagus, Daya Bay 0 hits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 30250722)."
+      }
+    },
+    {
+      "id": "words_in_context.B6.medium.w13b5_07",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "medium",
+      "passage": "Measuring the pupils of people as they looked at paintings, Serena Castellotti and colleagues found that the pupillary response to motion implied in a painting is ______ the painting’s style. Figurative paintings of moving subjects dilated the pupils more than figurative paintings of motionless subjects, but abstract paintings produced the reverse: canvases suggesting movement elicited less dilation than canvases depicting stillness.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "modulated by",
+        "obscured by",
+        "conducive to",
+        "injurious to"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Modulated by means adjusted or varied by. The second sentence shows that the response changes with style: in figurative paintings motion “dilated the pupils more,” but abstract paintings “produced the reverse.” A response that flips depending on whether a painting is figurative or abstract is modulated by the painting’s style.",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Obscured by would mean the painting’s style hid the response. The researchers measured the response in both styles and found it differed between them; nothing was hidden."
+        },
+        "C": {
+          "recipe": "wrong nuance, degree or agent (CONNOT)",
+          "why_wrong": "Conducive to would mean the pupil’s response helps bring about the painting’s style. The relation runs the other way: the style of the painting affects how the pupil responds."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Injurious to would mean the response harms the painting’s style. The text describes how pupils reacted to two styles, not any harm to either."
+        }
+      },
+      "models": [
+        "2.28",
+        "2.15",
+        "4fa7e50e"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "Castellotti, Scipioni, Mastandrea, Del Viva 2021, Pupil responses to implied motion in figurative and abstract paintings, PLoS ONE 16(10): e0258490, doi 10.1371/journal.pone.0258490 (abstract via Europe PMC; given names from Crossref): pupil responses to implied motion depend on the paintings’ style; figurative paintings depicting moving subjects cause more dilation than those representing static figures; the opposite effect for abstract artworks, where paintings depicting motion produce less dilation than those depicting stillness.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34634092/"
+        }
+      ],
+      "notes": "Subject: social science (psychology of art). Key letter A. Medium: adjective + preposition phrase options, the medium B6 build (2.28 receptive to); clue in the next sentence. Raw ranks: modulated 19,879; obscured 10,364; conducive 24,104; injurious 19,517 (one band). Option set chosen so that no more than one option matches any live or pending set (contingent on, conducive to and detrimental to together appear in w3b2_01 and w7b2_01). Near miss conducive to fails on direction. No mirror option (independent of, unaffected by not offered). Idea check: implied motion 0 hits; pupil dilation hits (reindeer tapetum TSP) unrelated; Castellotti, Del Viva 0.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 34634092)."
+      }
+    },
+    {
+      "id": "words_in_context.B6.medium.w13b5_08",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "medium",
+      "passage": "Ghanaian Filipino designer Mae-Ling Lokko treats agricultural waste as ______ architecture. Her companies have upcycled farm leftovers into inexpensive, low-carbon materials for construction, and for her exhibition Grounds for Return in Belgium she rebuilt the work “Threshold of Return” out of high-strength coconut husks.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "a by-product of",
+        "a threat to",
+        "a distraction from",
+        "a resource for"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The second sentence shows Lokko putting agricultural waste to use in building: her companies have turned “farm leftovers into inexpensive, low-carbon materials for construction,” and she rebuilt a work “out of high-strength coconut husks.” Someone who uses waste to make building materials treats it as a resource for architecture.",
+      "distractors": {
+        "A": {
+          "recipe": "topic echo (ASSOC)",
+          "why_wrong": "Agricultural waste is a by-product of farming, not of architecture, and the text describes Lokko using the waste to build, not buildings producing waste."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text presents agricultural waste as endangering architecture; Lokko makes “materials for construction” from it."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Lokko does not treat the waste as something that draws attention away from architecture; she makes it into “materials for construction” and builds with “coconut husks.”"
+        }
+      },
+      "models": [
+        "2.18",
+        "1.52",
+        "2.4"
+      ],
+      "word_count": 44,
+      "sources": [
+        {
+          "what": "Wikipedia, Mae-Ling Lokko (fetched by API): Ghanaian-Filipino designer, academic and artist known for work on agricultural waste, fungi and plants and renewable biobased building materials; founder of AMBIS Technologies and Willow Technologies, both upcycling agricultural waste into affordable, low-carbon building materials; in the exhibition Grounds for Return at Z33 House for Contemporary Art, Design and Architecture (Belgium) she reconstructed the “Threshold of Return” from high-strength coconut waste husks.",
+          "url": "https://en.wikipedia.org/wiki/Mae-Ling_Lokko"
+        }
+      ],
+      "notes": "Subject: humanities (design and architecture). Key letter D. Medium: article + noun + preposition options, as official 1.52 (reputation for) and 2.18 (proponent of); clue in the next sentence (two examples of building with waste). Raw ranks: by-product absent (product common); threat 5,264; distraction 10,904; resource 7,703. The key is not the longest option. No option is the plain antonym of the key. Exhibition year omitted (Wikipedia gives both 2021 and 2022). Idea check: Lokko 0 hits; agricultural waste hits are a CoE table on crop-residue fuel, mycelium hits are on fungal biology; no live item profiles a designer building with farm waste.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "“rebuilt her work” changed to “rebuilt the work”: the page says she reconstructed the “Threshold of Return” at Z33, not that the original was hers"
+        ],
+        "status": "fixed",
+        "notes": "Core claim confirmed on the Wikipedia page (fetched by API): AMBIS and Willow Technologies upcycle agricultural waste into low-carbon building materials; Grounds for Return (2022) at Z33, Belgium, coconut-husk reconstruction."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B2.medium.w13b5_09",
+      "template": "B2",
+      "subtype": "Blank completion: cause or consequence clue",
+      "tier": "medium",
+      "passage": "On the dunes of the Namib Desert, the comparatively large beetle Onymacris plana can harvest fog and obtain water by metabolizing fat while running. Two smaller species inhabiting the desert’s gravel plains have never been reported drinking water droplets, and biologist Frances Duncan found that they respire almost exclusively through a single pair of spiracles (breathing openings), ______ their respiratory water loss, which would allow them to remain active longer.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "replenishing",
+        "curbing",
+        "predicting",
+        "exaggerating"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Curbing means holding back or limiting. The gravel-plain species “have never been reported drinking water droplets,” so saving water matters to them, and breathing through a single pair of openings affects “their respiratory water loss” in a way that “would allow them to remain active longer.” Breathing that limits water loss is curbing it.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal: trait of the wrong party (ANT)",
+          "why_wrong": "Replenishing means restoring a supply. It is the dune beetle that can “obtain water by metabolizing fat”; breathing through fewer openings cannot restore lost water, it can only reduce how much is lost."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Breathing through one pair of spiracles does not forecast anything; the point is how much water the beetles lose, which affects how long they can remain active."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Exaggerating means overstating, which makes no sense for a beetle’s water loss; and a habit that let the beetles remain active longer would have to reduce that loss, not enlarge it."
+        }
+      },
+      "models": [
+        "2.17",
+        "2.25",
+        "1.44"
+      ],
+      "word_count": 69,
+      "sources": [
+        {
+          "what": "Duncan 2021, Respiratory strategies in relation to ecology and behaviour in three diurnal Namib Desert tenebrionid beetles, Insects 12(11): 1036, doi 10.3390/insects12111036 (abstract via Europe PMC; given name from Crossref): the largest species, Onymacris plana, on the dune slipface, is a fog harvester and can replenish water by metabolising fats while running; the two smaller gravel-plain species, Metriopus depressus and Zophosis amabilis, used the mesothoracic spiracles almost exclusively for gas exchange to reduce respiratory water loss; neither has been reported to drink water droplets, and conserving respiratory water would allow them to be active longer.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34821835/"
+        }
+      ],
+      "notes": "Subject: natural science (insect physiology). Key letter B. Medium: consequence clue (which would let them stay active longer) with the cause in the same sentence, and a wrong-party reversal (replenishing, the dune beetle’s strategy), as official 3.1. Raw ranks: replenishing 20,831 (via replenish); curbing 10,513 (via curb); concealing 9,300; exaggerating 21,908. The source’s word replenish is kept out of the passage (obtain) so no option shares a stem with the passage. Mesothoracic spiracles simplified to one pair of spiracles. Idea check: tenebrionid, Onymacris, Namib beetle respiration 0 hits; fog hits include the fog-basking Stenocara idea, not respiration; spiracle hits are on other insects. Review: concealing replaced by predicting (raw rank 15,931 via predict), since conceal was also a decoy in item 13 and hiding words recurred across the batch (disguise, secretive, hidden from).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "option C concealing replaced by predicting: conceal was repeated as a decoy in item 13; why_wrong rewritten"
+        ],
+        "status": "fixed",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 34821835): gravel-plain species use the mesothoracic spiracles almost exclusively to reduce respiratory water loss, never reported drinking droplets, active longer; Onymacris plana fog harvester that replenishes water by metabolising fat while running."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.M2.medium.w13b5_10",
+      "template": "M2",
+      "subtype": "Most nearly mean: underlined phrase or phrase options",
+      "tier": "medium",
+      "passage": "The following text is from Harold Bindloss’s 1910 novel Hawtrey’s Deputy. Gregory Hawtrey, a struggling prairie settler in western Canada, has just shown his longtime companion Wyllard a letter from Agatha, the Englishwoman he has long intended to marry.\n\nDissimilar in character, as they were, the two were <u>firm</u> friends, and there had been a day when, as they worked upon a dizzy railroad trestle, Hawtrey had held his comrade fast when a plank slipped away.",
+      "stem": "As used in the text, what does the word “firm” most nearly mean?",
+      "options": [
+        "Loyal and steady",
+        "Hard to the touch",
+        "Strict and stern",
+        "Fixed in price"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Although Hawtrey and Wyllard are “Dissimilar in character,” their friendship has been tested: Hawtrey once “held his comrade fast when a plank slipped away.” Friends who stand by each other in this way are firm friends, so “firm” most nearly means loyal and steady.",
+      "distractors": {
+        "B": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "A firm mattress or surface is hard to the touch, but the word describes a friendship, which cannot be touched; the text shows its strength through Hawtrey saving his comrade."
+        },
+        "C": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "A parent can be firm, or strict and stern, with a child, but nothing in the text suggests the two men are severe with each other; one saved the other’s life."
+        },
+        "D": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "A firm price or offer is one that is fixed, but nothing in the text concerns buying or selling; the word describes the bond between two friends."
+        }
+      },
+      "models": [
+        "2.26",
+        "2.8",
+        "be94c9fc"
+      ],
+      "word_count": 76,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #27601, Harold Bindloss, Hawtrey’s Deputy (Ward, Lock & Co., 1910): Gregory Hawtrey, a prairie settler in Canada, shows Wyllard a letter from Agatha, whom he means to bring out from England to marry; one sentence copied exactly.",
+          "url": "https://www.gutenberg.org/ebooks/27601"
+        }
+      ],
+      "notes": "Literature (novel, 1910). Key letter A. Medium: a common word (firm, raw rank 1,645) with paraphrase options sharing one shape (adjective and adjective, or adjective + phrase), as official 2.26 (consider: Take into account and follow) and 2.8; all three distractors are real senses of firm (hard surface, strict, fixed price), the medium M pattern (12 of 15 official medium meaning distractors are other senses). Raw ranks of the content words: loyal 3,950; steady 1,708; stern 1,739; strict 5,482; touch 714; fixed 908; price 1,467. Total 76 words with the intro (medium meaning 60 to 78). Target check: firm not used as a target in any live, pending or official WiC item (fell in with, my first choice, is used twice, w2b5_10 and w4b3_10, so it was dropped). Author and work: Bindloss, Hawtrey 0 hits.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Excerpt matched word for word by script against Project Gutenberg #27601 (the sentence follows Wyllard reading the letter); firm not used as a target elsewhere."
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w13b5_11",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "easy",
+      "passage": "Analyzing 34 years of measurements of Magellanic penguin chicks, ecologists Natasha Gownaris and P. Dee Boersma found that the chicks’ body parts develop in a definite ______. The chicks grow their feet first and then their flippers, and their bills continue growing even after the young penguins depart for the ocean.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "competition",
+        "disguise",
+        "balance",
+        "sequence"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "A sequence is an order in which things follow one another. The next sentence gives that order: the chicks “grow their feet first and then their flippers,” and their bills “continue growing even after the young penguins depart for the ocean.”",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text describes the chicks’ body parts competing with one another; it gives the order in which they grow."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text says nothing about hiding or camouflage; it describes when each body part grows."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Balance would suggest the parts grow evenly together, but the text says the feet grow “first,” the flippers “then,” and the bills keep growing later still."
+        }
+      },
+      "models": [
+        "1.10",
+        "1.34",
+        "1.11"
+      ],
+      "word_count": 51,
+      "sources": [
+        {
+          "what": "Gownaris, Boersma 2021, Feet first: adaptive growth in Magellanic penguin chicks, Ecology and Evolution 11(9), doi 10.1002/ece3.7331 (abstract via Europe PMC; given names from Crossref): 34-year dataset on Magellanic penguin chick growth; chicks grew their feet first, then their flippers, and continued to grow their bill after fledging.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33976814/"
+        }
+      ],
+      "notes": "Subject: natural science (seabird biology). Key letter D. Easy: restatement in the next sentence, near-verbatim clue (first, then, after). Raw ranks: competition 10,739; disguise 4,211; balance 3,558; sequence 14,632. Fledging (leaving the colony for the sea) is paraphrased. Idea check (cnt.py, scan.py, passage grep): penguin chick growth, Gownaris, feet first 0 hits; the only penguin-and-chick passage is a CoE item on Adélie penguin foraging at Cape Adare.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 33976814): 34-year dataset, feet first, then flippers, bill growth after fledging."
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w13b5_12",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "easy",
+      "passage": "Singaporean painter Chen Wen Hsi (1906–1991) became celebrated for his depictions of gibbons, but his early gibbon paintings were ______. While living in China, he had never encountered a live gibbon and learned to paint one by studying a reproduction of a thirteenth-century painting, so he did not realize that gibbons, unlike monkeys, have no tails.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "popular",
+        "colorful",
+        "inaccurate",
+        "unfinished"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Inaccurate means containing mistakes. The next sentence explains the mistake: Chen “had never encountered a live gibbon,” so “he did not realize that gibbons, unlike monkeys, have no tails.” Paintings made without that knowledge showed gibbons incorrectly.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text does not say how many people liked Chen’s early gibbon paintings; it explains an error in them."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text concerns the colors of the paintings; the second sentence is about what Chen got wrong."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing suggests Chen left these paintings incomplete; the problem was that he did not know what a gibbon really looks like."
+        }
+      },
+      "models": [
+        "1.33",
+        "1.24",
+        "1.57"
+      ],
+      "word_count": 56,
+      "sources": [
+        {
+          "what": "Wikipedia, Chen Wen Hsi (fetched by API): Chinese-born Singaporean artist (1906–1991); first inspired to paint gibbons by a reproduction of the gibbon panel of a triptych by the 13th-century Southern Song painter Muqi, which he studied and emulated; he had never seen a gibbon in China and did not realize that gibbons, unlike monkeys, lack tails, until the error in his painting was pointed out in the late 1940s; his gibbon paintings stand out among his animal works.",
+          "url": "https://en.wikipedia.org/wiki/Chen_Wen_Hsi"
+        }
+      ],
+      "notes": "Subject: humanities (painting). Key letter C. Easy: restatement in the next sentence (the cause of the error). Raw ranks: popular 2,302; colorful 70,399; inaccurate 30,565; unfinished 9,123. Idea check: Chen Wen Hsi 0 hits; no passage pairs gibbon with painting (gibbon hits are a Myanmar monkey survey, Hainan gibbon folklore, withdrawn, and seed dispersal).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Core claim confirmed on the Wikipedia page (fetched by API): studied a reproduction of Muqi’s 13th-century gibbon panel, had never seen a gibbon in China, did not realise gibbons lack tails until the error was pointed out."
+      }
+    },
+    {
+      "id": "words_in_context.B1.easy.w13b5_13",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "easy",
+      "passage": "Teacher and artist Theodosia Okoh designed the flag that Ghana adopted at independence in 1957. She chose its colors to ______ features of the country: red honors those who gave their lives or labored for independence, gold refers to the nation’s mineral wealth, and green stands for its lush vegetation.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "represent",
+        "compare",
+        "measure",
+        "replace"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "To represent something is to stand for it. The colon clause explains what each color stands for: red “honors those who gave their lives or labored for independence,” gold “refers to the nation’s mineral wealth,” and green “stands for its lush vegetation.”",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The colors do not set Ghana’s features side by side or weigh them against one another; each color stands for one feature, as gold “refers to the nation’s mineral wealth.”"
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "A flag’s colors cannot measure a country’s features; the text says each color “refers to” or “stands for” one."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The colors do not take the place of Ghana’s features; they stand for them, as green “stands for its lush vegetation.”"
+        }
+      },
+      "models": [
+        "1.48",
+        "1.53",
+        "1.13"
+      ],
+      "word_count": 49,
+      "sources": [
+        {
+          "what": "Wikipedia, Theodosia Okoh (fetched by API): Ghanaian teacher and artist (1922–2015) who designed Ghana’s national flag, adopted from 6 March 1957; in her words, red commemorates those who died or worked for the country’s independence, gold reflects the mineral-rich nature of the land, and green the rich vegetation.",
+          "url": "https://en.wikipedia.org/wiki/Theodosia_Okoh"
+        }
+      ],
+      "notes": "Subject: history (independence and national symbols). Key letter A. Easy: restatement after a colon. Raw ranks: represent 5,896; conceal 3,228; measure 2,003; replace 10,584. Idea check: Okoh 0 relevant hits (the other okoh matches are Yokohama); national flag hits are other flags and other topics (boundaries w2b1_06, RS w10b1_11, TRN w7b3_17, FSS w6b2_03, INF w13b2_14), none on Ghana’s flag or its designer. Review: conceal replaced by compare (raw rank 6,348), since conceal repeated item 09’s decoy concealing.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "option B conceal replaced by compare: the batch already used concealing as a decoy (item 09); why_wrong rewritten"
+        ],
+        "status": "fixed",
+        "notes": "Core claim confirmed on the Wikipedia page (fetched by API): Okoh designed the flag adopted from 6 March 1957; in her words red commemorates those who died or worked for independence, gold the mineral-rich land, green the rich vegetation."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B1.easy.w13b5_14",
+      "template": "B1",
+      "subtype": "Blank completion: restatement clue",
+      "tier": "easy",
+      "passage": "Paraguayan painter Ofelia Echagüe Vera (1904–1987) played a ______ role in her country’s art. Many consider her a founder of Paraguay’s modern art movement, both through her own paintings and through her influence as a teacher: several of her students, including Olga Blinder and Pedro Di Lascio, went on to lead the new movement.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "minor",
+        "pioneering",
+        "secretive",
+        "reluctant"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "A pioneering role is one that opens the way for others. The next sentence explains that many consider her “a founder of Paraguay’s modern art movement” and that her students “went on to lead the new movement.”",
+      "distractors": {
+        "A": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "A minor role would be a small one, but a person considered “a founder of Paraguay’s modern art movement” whose students led the movement played a major part."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text suggests Echagüe Vera hid her work; she taught students who became leaders of the movement."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text gives no sign that Echagüe Vera was unwilling; it describes her as a founder and an influential teacher."
+        }
+      },
+      "models": [
+        "1.23",
+        "1.39",
+        "1.15"
+      ],
+      "word_count": 53,
+      "sources": [
+        {
+          "what": "Wikipedia, Ofelia Echagüe Vera (fetched by API): Paraguayan painter and educator (1904–1987) from Asunción, credited as a founder of modern art in Paraguay through her work in the plastic arts and through her influence on her students, particularly Olga Blinder, Pedro Di Lascio and Aldo Del Pino, who became the vanguard of the new movement.",
+          "url": "https://en.wikipedia.org/wiki/Ofelia_Echag%C3%BCe_Vera"
+        }
+      ],
+      "notes": "Subject: humanities (painting, art education). Key letter B. Easy: restatement in the next sentence. Raw ranks: minor 5,337; pioneering 15,814 (via pioneer); secretive 24,019; reluctant 6,398. minor is a reversal, not the dictionary antonym of pioneering. Idea check: Echagüe, Olga Blinder, Di Lascio, Livio Abramo 0 hits; no item on Paraguayan modern art.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Core claim confirmed on the Wikipedia page (fetched by API): credited as a founder of modern art in Paraguay through her work and her students Olga Blinder, Pedro Di Lascio and Aldo Del Pino."
+      }
+    },
+    {
+      "id": "words_in_context.M1.easy.w13b5_15",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "easy",
+      "passage": "The following text is from Mary M. Mears’s 1910 novel The Bird in the Box. Emil has come upon Rachel, a young woman he knows, as she sits reading on an old tomb in a cemetery.\n\nDressed in the famous muslin, the rarest quality of her beauty, a certain lurking mystery, was lost amid furbelows which simply emphasized her youth. Now clothed in a <u>sober</u> little frock that appeared to be as much part of her as its smooth bark is part of a sapling, there was nothing to divert attention from her actual self.",
+      "stem": "As used in the text, what does the word “sober” most nearly mean?",
+      "options": [
+        "Clear-headed",
+        "Thoughtful",
+        "Plain",
+        "Realistic"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The sober frock is contrasted with the “famous muslin” and its “furbelows,” or frills, that hid Rachel’s beauty. The new frock is simple enough that “there was nothing to divert attention from her actual self,” so “sober” most nearly means plain.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "A sober person is clear-headed, not drunk, but the word here describes a dress; the text contrasts it with a frilly one, not with anything to do with drinking."
+        },
+        "B": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "A sober mood can be thoughtful or serious, but a dress cannot think; the text says the frock leaves “nothing to divert attention,” which is about how simple it looks."
+        },
+        "D": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "A sober estimate is a realistic one, but the word describes the look of Rachel’s frock, which is plain enough that attention goes to “her actual self.”"
+        }
+      },
+      "models": [
+        "1.40",
+        "1.36",
+        "1.45"
+      ],
+      "word_count": 95,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #55816, Mary M. Mears, The Bird in the Box (Frederick A. Stokes, copyright 1910): Rachel sits reading on an old table-tomb in the cemetery as Emil approaches; two sentences copied exactly.",
+          "url": "https://www.gutenberg.org/ebooks/55816"
+        }
+      ],
+      "notes": "Literature (novel, 1910). Key letter C. Easy: common target (sober, raw rank 3,755) in its concrete sense for clothing (plain, subdued), clue in the contrast with the frilly muslin and in “nothing to divert attention.” Distractors are other senses of sober (not drunk, serious, realistic), the 1.40 soft pattern (Gentle against Sensitive, Shapeless, Bland). Raw ranks: clear-headed absent; thoughtful 3,080; plain 766; realistic 16,222. Furbelows is glossed in the explanation; the key does not depend on it. Excerpt 59 words, 95 with the intro (easy meaning max 95). Target check: sober not used as a target in any live, pending or official WiC item (raised, my first choice, is used three times). Author and work: Mary M. Mears, The Bird in the Box 0 hits.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Excerpt matched word for word by script against Project Gutenberg #55816; context line agrees with the surrounding text."
+      }
+    },
+    {
+      "id": "words_in_context.M1.easy.w13b5_16",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "easy",
+      "passage": "The following text is from Alice Prescott Smith’s 1906 novel Montlivet. The narrator, a French fur trader traveling by canoe through the Great Lakes region in 1695, describes the land beside a large bay.\n\nTo the east the bay was separated from Lake Illinois by a long peninsula that lay like a rough-hewn arrow with its point to the polestar. It was goodly land, I had been told, rich in game, and <u>splashed</u> with ponds, but since it was too small to support the hunting of a tribe it was left comparatively unoccupied.",
+      "stem": "As used in the text, what does the word “splashed” most nearly mean?",
+      "options": [
+        "Drenched",
+        "Advertised",
+        "Stained",
+        "Dotted"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The sentence describes a stretch of “goodly land” with small bodies of water scattered across it. Land “splashed with ponds” has ponds here and there, like spots, so “splashed” most nearly means dotted.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Splashing can drench something with water, but the ponds are part of the land, not water thrown over it; the text describes ponds scattered across a peninsula."
+        },
+        "B": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "A story can be splashed, or advertised, across newspapers, but nothing in the text concerns publicity; it describes what the land looks like."
+        },
+        "C": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "A shirt can be splashed, or stained, with paint, but the ponds do not mark or spoil the land; the narrator calls it “goodly land.”"
+        }
+      },
+      "models": [
+        "1.4",
+        "1.32",
+        "1.55"
+      ],
+      "word_count": 93,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #16733, Alice Prescott Smith, Montlivet (Houghton, Mifflin, 1906; year confirmed by Open Library, first published 1906): the narrator, Armand de Montlivet, bound for the beaver lands with canoes in 1695, describes La Baye des Puants and the peninsula between it and Lake Illinois; two sentences copied exactly.",
+          "url": "https://www.gutenberg.org/ebooks/16733"
+        }
+      ],
+      "notes": "Literature (novel, 1906). Key letter D. Easy: common target (splashed, raw rank 9,966; splash 8,169) in a figurative visual sense (scattered across, like spots), the 1.4 spread pattern (Extended against Hidden, Discussed, Coated). Distractors are other senses of splash (drench, publicize, stain). Raw ranks: drenched 9,717; advertised 12,675; stained 3,526; dotted 9,366. Excerpt 59 words, 93 with the intro. Target check: splashed not used as a target in any live, pending or official WiC item (rich, my first choice, is used twice). Author and work: Alice Prescott Smith, Montlivet 0 hits.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Excerpt matched word for word by script against Project Gutenberg #16733; context line agrees with the surrounding text."
+      }
+    },
+    {
+      "id": "words_in_context.M1.easy.w13b5_17",
+      "template": "M1",
+      "subtype": "Most nearly mean: underlined word",
+      "tier": "easy",
+      "passage": "The following text is from Holman Day’s 1910 novel The Ramrodders. Thelismer Thornton, a wealthy landowner and political boss, is leading a visitor through the village he controls.\n\nHe led the way off the main street. There was a cottage at the end of a lane, tree-embowered, neat with <u>fresh</u> white paint and blinds of vivid green. An old man sat in an arm-chair under one of the trees. He wore gold earrings and an old-style coat with brass buttons.\n\n“Uncle Charette,” explained the Duke, as they passed him. “Simply a lawn ornament.”",
+      "stem": "As used in the text, what does the word “fresh” most nearly mean?",
+      "options": [
+        "Cool",
+        "New",
+        "Rude",
+        "Unsalted"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The cottage is “neat” with white paint, and the paint is fresh: recently applied, so the cottage looks clean and well kept. Paint that has just been put on is new, so “fresh” most nearly means new.",
+      "distractors": {
+        "A": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Fresh air or a fresh breeze is cool, but the word here describes paint on a cottage, and nothing in the text concerns temperature."
+        },
+        "C": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "A fresh remark can be rude, but paint cannot be impolite; the text describes the cottage as “neat.”"
+        },
+        "D": {
+          "recipe": "another sense of the target (SENSE)",
+          "why_wrong": "Fresh water is water that is not salty, but the word describes paint, which has nothing to do with salt."
+        }
+      },
+      "models": [
+        "1.19",
+        "1.36",
+        "1.38"
+      ],
+      "word_count": 93,
+      "sources": [
+        {
+          "what": "Project Gutenberg eBook #15278, Holman Day, The Ramrodders (Harper & Brothers, 1910): Thelismer Thornton, “the Duke,” owner of half a million acres of timberland and his district’s political boss, leads Luke Presson off the main street to Aunt Charette’s cottage; five sentences copied exactly (straight quotation marks made curly).",
+          "url": "https://www.gutenberg.org/ebooks/15278"
+        }
+      ],
+      "notes": "Literature (novel, 1910). Key letter B. Easy: common target (fresh, raw rank 785) in its concrete sense of newly made or applied, clue in the same sentence (neat, paint). Distractors are other senses of fresh (cool air, impudent, not salty), the 1.19 drew pattern. Raw ranks: cool 1,385; rude 2,662; new 187; unsalted absent. Total 93 words with the intro. Target check: fresh not used as a target in any live, pending or official WiC item (wore, my first choice, is used twice, w4b5_16 and w7b2_18). Author and work: Holman Day, The Ramrodders 0 hits.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Excerpt matched word for word by script against Project Gutenberg #15278; context line agrees with the surrounding text."
+      }
+    },
+    {
+      "id": "words_in_context.B6.easy.w13b5_18",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "easy",
+      "passage": "Cantonese painter Lam Qua (1801–1860) was ______ European-style portraiture. Operating a workshop alongside the foreign trading establishments of Canton (now Guangzhou), he produced oil portraits in the Western manner, intended principally for Western merchants and other foreign customers, and beginning in 1836 the American physician Peter Parker commissioned him to paint portraits of patients awaiting surgical treatment for large tumors.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "skilled in",
+        "unaware of",
+        "opposed to",
+        "puzzled by"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Skilled in means having the ability and practice to do something well. The text shows that Lam Qua worked in that style for a living: he “produced oil portraits in the Western manner, intended principally for Western merchants and other foreign customers,” and a physician “commissioned him to paint portraits of patients.” A painter whose European-style work clients sought out was skilled in European-style portraiture.",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Lam Qua could not have been unaware of a style he worked in every day; the text says he “produced oil portraits in the Western manner.”"
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing suggests Lam Qua objected to European-style portraiture; he made such portraits at his own workshop, “intended principally for Western merchants and other foreign customers.”"
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text gives no sign that the style confused Lam Qua; he painted in it well enough that clients, including a physician, commissioned his work."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.43",
+        "1.49"
+      ],
+      "word_count": 60,
+      "sources": [
+        {
+          "what": "Wikipedia, Lam Qua (fetched by API): Chinese painter (1801–1860) from Canton who specialized in Western-style portraits intended largely for Western clients; workshop in New China Street among the Thirteen Factories (the foreign trading houses) in Canton; portraits of Western and Chinese merchants; became well known and skilled in Chinnery’s style of portraiture; from 1836 to 1855 painted pre-operative portraits of patients with large tumors, commissioned by the American medical missionary Peter Parker.",
+          "url": "https://en.wikipedia.org/wiki/Lam_Qua"
+        }
+      ],
+      "notes": "Subject: humanities and history of medicine (painting). Key letter A. Easy: adjective + preposition options, as official 1.3 (skilled in is one of its options; only that one is shared) and 1.43; clue in the next sentence (he painted in the Western manner for Western clients and was commissioned). Raw ranks: skilled 8,702; unaware 8,556; opposed 6,009; puzzled 2,113. No option is the plain antonym of the key (unskilled in, inexperienced with not offered). The page’s “first Chinese portrait painter to be exhibited in the West” is left out (a first claim). Replaces, in review, a Peniche sardine fishers’ knowledge item whose premise (local knowledge agrees with scientific data, key consistent with, decoy copied from) repeated pending WiC B6 w10b3_01 (residents’ reports concordant with satellite data, decoy derivative of). Idea check (scan of satbank/rw, every pending wave w4 to w15, cb_api, claims, round1/round2): Lam Qua, Lamqua, Chinnery, Peter Parker 0 hits; Canton and export-painting hits are other subjects (Tongcao pith paintings CoE w7b1_22, opium poppy WiC w8b3_08).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "subject replaced (Peniche fishers’ sardine knowledge repeated the premise and key of pending WiC B6 w10b3_01): new item on Lam Qua, written and checked against the Wikipedia page; claim appended and the old claim withdrawn"
+        ],
+        "status": "fixed",
+        "notes": "New subject blind-solved after writing: one defensible answer (skilled in); the other three are contradicted or unsupported."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B6.easy.w13b5_19",
+      "template": "B6",
+      "subtype": "Blank completion: phrase options",
+      "tier": "easy",
+      "passage": "The Arctic warbler, an inconspicuously colored songbird, breeds in Alaska but overwinters across the Pacific. Until Evan Adams and colleagues fitted two males in Denali National Park with miniature light-sensing trackers, the exact migration routes and winter locations of these Alaskan birds were ______ researchers. The trackers revealed stopovers in Russia and China and winters in the Philippines and on the island of Palau.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "useful to",
+        "attractive to",
+        "unknown to",
+        "visible to"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Unknown to means not known by. “Until” the trackers were fitted, researchers could not say where these birds went; only then did the trackers reveal “stopovers in Russia and China and winters in the Philippines and on the island of Palau.” Before that, the routes were unknown to researchers.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The sentence says what changed once trackers were fitted, so the blank must describe researchers’ knowledge before then; usefulness has nothing to do with it."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text concerns whether the routes appealed to researchers; the sentence says what researchers could not tell “Until” the trackers “revealed” the stopovers and wintering sites."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The routes were not visible to researchers before the trackers; trackers were needed to learn them, which is why the text says “Until” the birds were fitted with them."
+        }
+      },
+      "models": [
+        "1.43",
+        "1.3",
+        "1.17"
+      ],
+      "word_count": 63,
+      "sources": [
+        {
+          "what": "Adams, Stenhouse, Gilbert et al. 2022, The first documentation of the Nearctic–Paleotropical migratory route of the Arctic Warbler, Ecology and Evolution 12(9): e9223, doi 10.1002/ece3.9223 (abstract via Europe PMC; given names from Crossref): cryptically plumed songbird; light-level geolocators on two territorial adult males from Denali National Park and Preserve, Alaska; first documentation of their migratory routes and wintering locations; stopovers in southeastern Russia and China, wintering in the Philippines and on Palau.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36177122/"
+        }
+      ],
+      "notes": "Subject: natural science (bird migration). Key letter C. Easy: adjective + preposition options, as official 1.3 (inexperienced with) and 1.43; clue (Until ... trackers ... revealed). Raw ranks: useful 2,458; dangerous 1,553; unknown 1,536; visible 1,791. No option is the plain antonym of the key (familiar to and known to not offered). Light-level geolocators described as light-sensing trackers. Idea check: Arctic warbler, Phylloscopus 0 hits; no warbler passage mentions Alaska or the Philippines; geolocator hits are on other species. Review: dangerous to replaced by attractive to (explained to was considered and rejected as close to known to, the mirror of the key), since harm words recurred as decoys across the batch (hazardous, injurious to, a threat to, harmful).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "option B dangerous to replaced by attractive to: harm decoys recurred across the batch; why_wrong rewritten"
+        ],
+        "status": "fixed",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 36177122): first documentation of routes and wintering sites, two males from Denali, light-level geolocators, stopovers in southeastern Russia and China, winters in the Philippines and Palau."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B2.easy.w13b5_20",
+      "template": "B2",
+      "subtype": "Blank completion: cause or consequence clue",
+      "tier": "easy",
+      "passage": "Renchuan Hu and colleagues interviewed 61 members of the Baiku Yao, a branch of China’s Yao people, about the 23 plants they use to dye their traditional clothing. Because 15 of those plants also have medicinal uses, the researchers note that the plants are ______ to the Baiku Yao for health as well as for color.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "costly",
+        "unfamiliar",
+        "decorative",
+        "valuable"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Valuable means useful or important. The cause clause explains why: “15 of those plants also have medicinal uses.” Plants that both dye clothing and serve as medicine are valuable “for health as well as for color.”",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text concerns what the plants cost; the cause clause says that 15 of them “also have medicinal uses,” which makes them useful, not expensive."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The Baiku Yao use these plants to dye their clothing and as medicine, so the plants are well known to them, not unfamiliar."
+        },
+        "C": {
+          "recipe": "topic echo (ASSOC)",
+          "why_wrong": "Dye plants are linked to decoration, but the blank must cover “health as well as” color, and a plant’s medicinal use is not decorative."
+        }
+      },
+      "models": [
+        "1.35",
+        "1.31",
+        "1.44"
+      ],
+      "word_count": 55,
+      "sources": [
+        {
+          "what": "Hu, Li, Qin, Liu, Huang 2022, Ethnobotanical study on plants used to dye traditional costumes by the Baiku Yao nationality of China, Journal of Ethnobiology and Ethnomedicine 18:2, doi 10.1186/s13002-021-00497-2 (abstract via Europe PMC; given names from Crossref): the Baiku Yao are a branch of the Yao nationality; interviews with 61 informants in Guangxi and Guizhou, 2020 to 2021; 23 dye plant species recorded; 15 (65.2 percent) have medicinal value; the plants meet color needs and also have health care effects.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34983580/"
+        }
+      ],
+      "notes": "Subject: social science (ethnobotany). Key letter D. Easy: cause clue in a Because clause in the blank’s sentence. Raw ranks: harmful 22,343; unfamiliar 8,144; decorative 16,047; valuable 3,004. Idea check: Baiku Yao, Ailanthus 0 hits; resist dye hits are on other textiles; no item on Yao dye plants. Review: harmful replaced by costly (raw rank 5,319), since harm words recurred as decoys across the batch.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "option A harmful replaced by costly: harm decoys recurred across the batch; why_wrong rewritten"
+        ],
+        "status": "fixed",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 34983580): 61 informants, 23 dye species, 15 (65.2 percent) with medicinal value."
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "words_in_context.B4.easy.w13b5_21",
+      "template": "B4",
+      "subtype": "Blank completion: example-pinned clue",
+      "tier": "easy",
+      "passage": "La Marmotta, an agricultural village established about 7,500 years ago on the shore of Lake Bracciano near Rome and now submerged beneath the lake, is renowned for its ______ wooden artifacts. Excavators recovered dugout canoes, wooden sickles fitted with stone blades, and implements used in farming, textile production, and basketry.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "varied",
+        "imported",
+        "enormous",
+        "painted"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Varied means of many different kinds. The second sentence lists very different wooden objects: “dugout canoes, wooden sickles fitted with stone blades, and implements used in farming, textile production, and basketry.” Artifacts with so many different uses are varied.",
+      "distractors": {
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text says the artifacts came from elsewhere; it describes objects recovered at the village and used in its daily work."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text does not describe the size of the objects; it lists kinds of objects, from canoes to implements used in “basketry.”"
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text says nothing about decoration or paint on the objects; it lists what they were used for."
+        }
+      },
+      "models": [
+        "1.7",
+        "1.22",
+        "1.25"
+      ],
+      "word_count": 49,
+      "sources": [
+        {
+          "what": "Mazzucco, Mineo, Arobba et al. 2022, Multiproxy study of 7500-year-old wooden sickles from the lakeshore village of La Marmotta, Italy, Scientific Reports 12, doi 10.1038/s41598-022-18597-8 (abstract and full text via Europe PMC, PMC9440057): early Neolithic lakeshore site now under the waters of Lake Bracciano near Rome; famous for exceptionally preserved organic materials, including numerous wooden artefacts related to navigation, agriculture, textile production and basketry; five dugout canoes; sickles of wooden hafts with stone inserts.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36056104/"
+        }
+      ],
+      "notes": "Subject: history (archaeology). Key letter A. Easy: example-pinned clue in the next sentence (a list of different kinds of objects), the 1.7 complexity pattern. Raw ranks: varied 5,463; imported 9,001; enormous 2,791; painted 2,031. No option is the plain antonym of the key (identical and uniform not offered). Idea check: La Marmotta, Bracciano 0 hits; sickle passages are a Polish burial custom (INF w4b2_09), the Southeast Asian finger knife (TSP w12b1_06) and CID w10b1_05, none on this site.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 36056104)."
+      }
+    },
+    {
+      "id": "words_in_context.B5.easy.w13b5_22",
+      "template": "B5",
+      "subtype": "Blank completion: negated frame",
+      "tier": "easy",
+      "passage": "Leucism is a rare genetic condition that leaves an animal’s skin or fur abnormally pale. Mantled howler monkeys with leucism had been reported in Mexico and Costa Rica; in South America, however, whole-body leucism had never been ______ in the species. That changed in October 2021, when Cristian Barros-Diaz and colleagues discovered two juvenile howlers with the condition in a protected dry forest in southwestern Ecuador.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "treated",
+        "recorded",
+        "imitated",
+        "publicized"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Recorded means noted as observed. Whole-body leucism “had never been” noted in the species in South America, and “That changed” when researchers “discovered two juvenile howlers with the condition” in Ecuador, the first such record there.",
+      "distractors": {
+        "A": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text concerns medical treatment; what changed in 2021 was that the condition was found in South American howlers."
+        },
+        "C": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text concerns copying the condition; the change was that researchers “discovered” monkeys that had it."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text is about whether the condition had been found in South America, not about whether it had received attention; it had never been seen there until 2021."
+        }
+      },
+      "models": [
+        "1.57",
+        "1.16",
+        "1.5"
+      ],
+      "word_count": 65,
+      "sources": [
+        {
+          "what": "Barros-Diaz, Vela, Gallo-Pérez et al. 2022, Hypopigmentation in mantled howler monkeys Alouatta palliata: first documented cases of whole-body leucism in South America, Ecology and Evolution 12(12): e9628, doi 10.1002/ece3.9628 (abstract via Europe PMC; given name from Crossref): leucism results from genetic anomalies and is very rare; few records of leucistic mantled howlers in Mexico and Costa Rica; whole-body leucism in South American howlers was unknown; two juveniles found in October 2021 in Cerro Blanco Protective Forest, a remnant of tropical dry forest in southwestern Ecuador.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36514543/"
+        }
+      ],
+      "notes": "Subject: natural science (primatology). Key letter B. Easy: negated frame (had never been ______) with the change in the next sentence. Raw ranks: treated, recorded and imitated (10,889 via imitate) are ordinary words; publicized is absent from freq.txt (a modern word, familiar to students). Replaces a first draft on the bigeye octopus, withdrawn because deep-sea octopus brooding is close to official 16ce90d9. Idea check: leucism, Cerro Blanco, Barros-Diaz 0 hits; albino hits are on fungi melanin, rats’ vision, Amazon birds and anemia, none on pale-coated wild primates; howler hits (INF w10b3_20, w10b3_22, TSP) are on other topics.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 36514543)."
+      }
+    },
+    {
+      "id": "words_in_context.B3.easy.w13b5_23",
+      "template": "B3",
+      "subtype": "Blank completion: contrast clue",
+      "tier": "easy",
+      "passage": "Heavy rainfall and intensive soil processes in Bangladesh might seem to make searching for the remains of ancient crops there a waste of time. Yet at the archaeological sites of Wari-Bateshwar and Vikrampura, Mizanur Rahman and colleagues recovered rice, barley, millets, pulses, cotton, and other crops, demonstrating that such searches can be ______.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": [
+        "unnecessary",
+        "illegal",
+        "productive",
+        "temporary"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Productive means yielding good results. “Yet” signals a contrast with the idea that searching for ancient crops in Bangladesh would be “a waste of time”: the researchers “recovered rice, barley, millets, pulses, cotton, and other crops.” Searches that turn up so much are productive.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal of the clue (ANT)",
+          "why_wrong": "Unnecessary fits the expectation that “Yet” rejects; the finds show the searches are worth doing, not pointless."
+        },
+        "B": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "Nothing in the text concerns whether the searches are allowed; it contrasts the expected waste of time with what the researchers found."
+        },
+        "D": {
+          "recipe": "plausible but unsupported (UNSUP)",
+          "why_wrong": "The text says nothing about how long the searches last; it is about whether they turn up remains of ancient crops."
+        }
+      },
+      "models": [
+        "1.24",
+        "1.58",
+        "1.47"
+      ],
+      "word_count": 53,
+      "sources": [
+        {
+          "what": "Rahman, Castillo, Murphy, Rahman, Fuller 2020, Agricultural systems in Bangladesh: the first archaeobotanical results from Early Historic Wari-Bateshwar and Early Medieval Vikrampura, Archaeological and Anthropological Sciences 12:37, doi 10.1007/s12520-019-00991-5 (abstract via Europe PMC; given names from Crossref): first systematic archaeobotanical evidence from Bangladesh; despite high rainfall and intensive soil processes, collection of macro-remains by flotation has much potential; rice predominant, with barley, possible oat, summer millets, 14 species of pulses, cotton, sesame and mustard.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32010407/"
+        }
+      ],
+      "notes": "Subject: history (archaeology of agriculture). Key letter C. Easy: contrast clue (might seem ... a waste of time. Yet ...), the easy B3 pattern (1.24, 1.58). Raw ranks: unnecessary 4,556; illegal and temporary common; productive 16,509. unnecessary is a reversal of the clue, not the dictionary antonym of productive. Idea check: Wari-Bateshwar, Vikrampura 0 hits; the Bangladesh passages that mention rice or the past are on modern farming (AWD irrigation, the lean season, a 1970s irrigation pump), none on archaeobotany.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "notes": "Core claim confirmed on the PubMed abstract (PMID 32010407)."
+      }
+    }
+  ],
+  "done": true
+}

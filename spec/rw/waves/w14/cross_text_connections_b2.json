@@ -1,0 +1,1170 @@
+{
+  "skill": "Cross-Text Connections",
+  "slug": "cross_text_connections",
+  "part": "w14b2",
+  "domain": "Craft and Structure",
+  "done": true,
+  "plan": {
+    "templates": [
+      {
+        "code": "S1_concede_rebut",
+        "name": "Respond: concede part of the target, rebut the rest (two-part options)"
+      },
+      {
+        "code": "S1_solution",
+        "name": "Respond: one text supplies a solution to the other's problem"
+      },
+      {
+        "code": "S1_refute_data",
+        "name": "Respond: target refuted by new data"
+      },
+      {
+        "code": "S2_hidden_assumption",
+        "name": "Agree: shared methodological assumption under a dispute"
+      },
+      {
+        "code": "S1_framework_critique",
+        "name": "Respond: critique of the target's framework or standard"
+      },
+      {
+        "code": "S1_alt_explanation",
+        "name": "Respond: the behavior might be explained without the target's interpretation"
+      },
+      {
+        "code": "S3_difference",
+        "name": "Difference: how the two authors view an object, compared on one axis"
+      },
+      {
+        "code": "S1_case_fits_frame",
+        "name": "Respond (Text 1 speaking): Text 2's case fits Text 1's general frame"
+      },
+      {
+        "code": "S2_shared_premise",
+        "name": "Agree: shared premise beneath a visible disagreement"
+      },
+      {
+        "code": "S1_counterexample",
+        "name": "Respond: counterexample to a 'first', 'only' or 'requires' claim"
+      },
+      {
+        "code": "S1_rival_hypothesis",
+        "name": "Respond: rival hypothesis with evidence the target does not account for"
+      },
+      {
+        "code": "S1_limit_degree",
+        "name": "Respond: limit the degree or scope of the target claim"
+      },
+      {
+        "code": "S1_second_factor",
+        "name": "Respond: target is incomplete, a second cause or source"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w14b2_01",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nZoo animals are shielded from many hazards that shorten lives in the wild: they encounter no predators, receive veterinary treatment for injuries and infections, and need not compete with rivals for food or territory. Consequently, it is commonly believed that captivity reliably prolongs life—that <u>a mammal of virtually any species housed in a zoo can be expected to outlive its free-ranging counterparts.</u>\n\nText 2\n\nMorgane Tidière and colleagues compared survival records for zoo and free-ranging populations of over 50 species of mammals. Zoo populations did live longer in 84 percent of the species, but the advantage was most pronounced in species with a fast pace of life: short-lived, prolific breeders whose wild members frequently succumb to predation, competition, or disease. Long-lived, slowly reproducing species benefited considerably less, presumably because their mortality in the wild is already relatively low.",
+      "stem": "Based on the texts, how would Tidière and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that zoo life lengthens most mammals’ lives but noting that the gain is not universal and is smaller where wild mortality is already low",
+        "By agreeing that captivity protects mammals from predation, competition, and disease but contending that long-lived species gain the most from that protection",
+        "By acknowledging that some zoo populations live longer than wild ones but denying that this is true of most of the mammal species that have been studied",
+        "By granting that the claim applies to short-lived, rapidly breeding species but arguing that zoos should focus on improving conditions for those species"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that “a mammal of virtually any species housed in a zoo can be expected to outlive its free-ranging counterparts.” Tidière and colleagues found that “zoo populations did live longer in 84 percent of the species,” so they would accept that zoos lengthen the lives of most species, but not of virtually all. They also found that “long-lived, slowly reproducing species benefited considerably less,” because “their mortality in the wild is already relatively low.” So they would say the gain is neither universal nor equal.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (accurate first clause, reversed second clause)",
+          "why_wrong": "Text 2 says long-lived, slowly reproducing species “benefited considerably less”; the advantage was “most pronounced” in short-lived, prolific breeders."
+        },
+        "C": {
+          "recipe": "D2 denial instead of concession",
+          "why_wrong": "Text 2 reports that zoo populations lived longer “in 84 percent of the species,” so the researchers would not deny that this holds for most species studied."
+        },
+        "D": {
+          "recipe": "D1 unaddressed recommendation on top of an accurate concession",
+          "why_wrong": "Text 2 makes no recommendation about zoo conditions, and its findings suggest fast-breeding species already gain the most from zoo life."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.9"
+      ],
+      "word_count": 142,
+      "sources": [
+        {
+          "what": "Tidière et al. 2016 Sci Rep (abstract): commonly believed animals live longer in zoos; more than 50 mammal species; zoo populations lived longer in 84% of species; effect most notable in fast pace of life species (short life span, high reproductive rate, high wild mortality) because zoos protect against predation, intraspecific competition and diseases; slow-living species benefit less, probably less potential for reduction in mortality",
+          "url": "https://doi.org/10.1038/srep36361"
+        }
+      ],
+      "notes": "Area: natural science (zoology, comparative demography). Concede and rebut: the team grants that zoo life generally lengthens lives and rebuts the \"virtually any species\" generalization. Text 1 states the common belief the abstract names, unattributed. Duplicate scan (all corpora, every hit read): zoo with longevity, lifespan, live longer; captivity with longevity; Tidiere: no repeat (one Inferences option mentions zoo tortoises living longer, a different premise).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "key A rebuilt: it disputed that the advantage is \"similar across species\", which the underlined claim never asserts; it now answers \"virtually any species\" (84 percent, not all) and the smaller gain for species with low wild mortality, paraphrased away from Text 2"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against Europe PMC abstract (Sci Rep 2016)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6 (CTC hard cells planned at 6). Two-part concede-rebut options; B and D each grant a true point (zoos protect from predation and disease; fast breeders gain) and fail on the second clause, C denies the 84 percent; the rebuilt key paraphrases \"virtually any species\" and \"mortality already low\" away from Text 2."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_concede_rebut.hard.w14b2_02",
+      "template": "S1_concede_rebut",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nCharles W. Chesnutt’s 1899 collection The Conjure Woman follows a familiar formula. John, a white Northerner who has bought a North Carolina vineyard, transcribes the dialect tales of plantation conjuring told to him and his wife by Julius McAdoo, a formerly enslaved man. <u>The book thereby reproduces the affectionate portrait of slavery characteristic of the era’s plantation fiction.</u>\n\nText 2\n\nChesnutt certainly borrowed plantation fiction’s conventional frame—a genial former slave recounting stories to white listeners—and that frame can evoke nostalgia. Julius’s tales, however, are more tragic than wistful. In “Po’ Sandy,” a man whose wife has been sold and whose owner repeatedly sends him away to labor elsewhere is transformed into a tree so that he can stay in one place, only to be cut down for lumber. Such stories condemn the plantation regime the genre typically romanticized.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By agreeing that Chesnutt wrote for readers who enjoyed plantation fiction but insisting that the dialect of Julius’s tales was meant mainly to amuse them",
+        "By acknowledging that the stories center on conjuring but arguing that Chesnutt drew his tales from sources other than plantation life",
+        "By granting that the book adopts an arrangement typical of plantation fiction but disputing that its portrayal of slavery is an affectionate one",
+        "By conceding that Julius’s tales are more tragic than wistful but maintaining that the book still presents plantation life in a mostly favorable light"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 claims that the book “reproduces the affectionate portrait of slavery characteristic of the era’s plantation fiction.” The author of Text 2 grants that Chesnutt “certainly borrowed plantation fiction’s conventional frame,” a former slave telling stories to white listeners, but argues that the tales “are more tragic than wistful” and “condemn the plantation regime the genre typically romanticized.” So the author would accept the familiar arrangement while rejecting the claim that the book portrays slavery affectionately.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (plausible first clause, second clause the text rejects)",
+          "why_wrong": "Text 2 calls the tales “more tragic than wistful” and says they “condemn the plantation regime,” so it would not say they were meant mainly to amuse."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 says nothing about where Chesnutt found his tales; it discusses only what the tales show about slavery."
+        },
+        "D": {
+          "recipe": "D7 half right (accurate first clause, unsupported second clause)",
+          "why_wrong": "The concession matches Text 2, but Text 2 says the stories “condemn the plantation regime,” so it would not say the book presents plantation life favorably."
+        }
+      },
+      "models": [
+        "3.9",
+        "3.2"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Wikipedia, The Conjure Woman: 1899, Houghton Mifflin, seven stories, Patesville NC; narrator a white Northerner named John who wants a vineyard, wife Annie; Julius McAdoo an ex-slave; critics: cliched or codified structure, friendly former slave recounting a story to white Northerners, familiar impression of antebellum nostalgia; tales more tragic than wistful; condemns the plantation regime unlike other plantation tradition fiction; Po Sandy: Sandy sent to travel, wife sold, Tenie turns him into a tree so he no longer has to travel, tree cut down for kitchen lumber",
+          "url": "https://en.wikipedia.org/wiki/The_Conjure_Woman"
+        }
+      ],
+      "notes": "Area: literature (literary criticism). Concede and rebut as in 3.9: Text 2 concedes the familiar frame and rejects the fond portrayal. Both texts are in the authors’ own voices; no critic is quoted. Dialect is described, not quoted. Other Chesnutt items in the bank are literary excerpts from The House Behind the Cedars and The Colonel’s Dream (different works, different tasks). Duplicate scan: Conjure Woman, Julius McAdoo, Po Sandy, goophered, plantation fiction: no repeat.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "trimmed both texts from 150 to about 136 words (hard median 137.5); \"familiar to contemporary readers\" (readable as today's readers) cut to \"a familiar formula\"; the Po' Sandy sentence untangled",
+          "wording made denser after the removal of w14b2_03 left the hard tier below CB register (same facts, same key)"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against Wikipedia, The Conjure Woman (fetched)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6. D is the strongest trap: it concedes Text 2's own point and keeps Text 1's verdict; A grants a plausible point and fails on purpose; the key abstracts \"frame\" to \"arrangement\" and needs both the concession and the rejection."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.hard.w14b2_04",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nA 2009 study of whether giant pterosaurs could fly measured the flapping frequencies of albatrosses and petrels, treating these soaring seabirds as mechanical analogues for pterosaurs. By its calculations, <u>an animal heavier than about 41 kilograms, with wings spanning more than about 5 meters, could not flap fast enough to take off or stay aloft in unfavorable winds</u>—a limit that would seem to ground giants such as Quetzalcoatlus, whose wings may have spanned 10 meters.\n\nText 2\n\nPaleontologists Mark Witton and Michael Habib argue that birds are misleading analogues for pterosaurs. Analyzing fossil limb bones, they found that the upper arm bones of giant pterosaurs were more than twice as strong as expected for a bird of equivalent mass, whereas the thighbone of Quetzalcoatlus was only about 30 percent as strong. Pterosaurs, they conclude, probably launched by vaulting over their powerful forelimbs, and even the largest species were not flightless.",
+      "stem": "Based on the texts, how would Witton and Habib (Text 2) most likely respond to the conclusion presented in the underlined portion of Text 1?",
+      "options": [
+        "By agreeing that the largest pterosaurs could not have flown but attributing this to their weak thighbones rather than to their great size",
+        "By contending that the conclusion assumes pterosaurs took off as birds do, an assumption that the pterosaurs’ bones call into question",
+        "By arguing that the forelimbs of giant pterosaurs were too heavy to have been used for flapping and must have served mainly for walking",
+        "By granting that the giants exceeded the size limit the researchers calculated but arguing that their strong wings let them take off the way large birds do"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1’s conclusion comes from treating albatrosses and petrels “as mechanical analogues for pterosaurs”: a heavy animal “could not flap fast enough to take off or stay aloft.” Witton and Habib argue that “birds are misleading analogues for pterosaurs”: giant pterosaurs’ upper arm bones were far stronger, and the thighbone of Quetzalcoatlus far weaker, than a bird’s would be. Pterosaurs, they conclude, “probably launched by vaulting over their powerful forelimbs,” and “even the largest species were not flightless.” They would say the conclusion wrongly assumes a birdlike takeoff.",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (wrong concession, twisted detail)",
+          "why_wrong": "Witton and Habib conclude that “even the largest species were not flightless”; the weak thighbone is evidence that pterosaurs did not launch like birds, not evidence that they could not fly."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 calls the forelimbs “powerful” and says pterosaurs launched themselves “by vaulting over” them; it does not say the forelimbs were too heavy for flight."
+        },
+        "D": {
+          "recipe": "D7 half right (true concession, second clause Text 2 rejects)",
+          "why_wrong": "Quetzalcoatlus did exceed the limit, but Witton and Habib say pterosaurs “launched by vaulting over their powerful forelimbs,” not as birds do; a birdlike takeoff is the assumption they reject."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.5"
+      ],
+      "word_count": 149,
+      "sources": [
+        {
+          "what": "Witton and Habib 2010 PLoS ONE (abstract and full text, PMC2981443): Sato et al. used procellariiform seabirds as analogues and suggested a 5.1 m span and 41 kg mass as the pterosaur flight limit, doubting Quetzalcoatlus northropi; avian parameters lead to systematic errors; proximal forelimb more than twice the avian expectation in strength, femur of Quetzalcoatlus only 30% as strong as expected for a bird; pterosaurs launched from a quadrupedal start vaulting over their forelimbs; giant pterosaurs were not flightless; 10-11 m wingspans the reliable upper estimate",
+          "url": "https://doi.org/10.1371/journal.pone.0013982"
+        },
+        {
+          "what": "Sato et al. 2009 PLoS ONE (Europe PMC abstract): flapping frequencies of albatrosses and petrels; maximum soaring-animal size 41 kg and 5.1 m span; larger albatross-like animals will not flap fast enough to stay aloft under unfavourable wind conditions; casts doubt on flight of large pterosaurs",
+          "url": "https://doi.org/10.1371/journal.pone.0005400"
+        }
+      ],
+      "notes": "Area: natural science (paleontology, biomechanics). Refuted by new data, as in 3.3: bone-strength measurements undercut the bird-based conclusion. The 2009 study (Sato et al. 2009 PLoS ONE) is described from Witton and Habib’s summary and left unnamed. Duplicate scan: pterosaur launch, takeoff, vault, Quetzalcoatlus, Habib, Witton: no repeat; the bank’s pterosaur items concern pycnofibres and Hamipterus eggs.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "underlined conclusion brought back to the 2009 study (Sato et al. abstract: soaring animals over 41 kg and 5.1 m \"will not be able to flap fast enough to stay aloft under unfavourable wind conditions\"; the passage had \"incapable of flight under present-day conditions\", which no fetched page says); passage trimmed from 156 words (the official maximum) to about 140; key B shortened",
+          "option D replaced: its soaring clause is something Witton and Habib actually argue in the paper (long-distance flight \"sustained mostly\" by soaring), so an informed student could defend it; new D grants a true point and fails on the birdlike takeoff Text 2 rejects",
+          "wording made denser after the removal of w14b2_03 left the hard tier below CB register (same facts, same key)"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against Europe PMC abstracts and PMC full text (Witton and Habib 2010; Sato et al. 2009)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6. Key needs two steps (the 2009 limit rests on birdlike flapping takeoff; Text 2's bones and vaulting reject that); A and the new D each grant a true or plausible point and fail on one link; C twists \"powerful forelimbs\"."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S2_hidden_assumption.hard.w14b2_05",
+      "template": "S2_hidden_assumption",
+      "subtype": "Agreement",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nBetween April and October 1980, approximately 125,000 Cubans sailed from the port of Mariel to the United States, and many settled in Miami, abruptly enlarging the city’s labor force. Economist David Card recognized an opportunity: if immigration depresses the wages of existing workers, the effect should be detectable in Miami. Comparing Miami’s labor-market data from 1979 to 1985 with corresponding data from several other large American cities, Card concluded that the boatlift’s effects on wages were marginal.\n\nText 2\n\nEconomist George Borjas reexamined the episode, contending that earlier analyses had combined categories of workers with little in common with the newcomers. Because approximately 60 percent of the Cuban immigrants had not completed high school, he restricted his analysis to non-Hispanic men aged 25 to 59 without high school diplomas. For that subgroup, he reported, wages in Miami during the 1980s ran some 20 percent below wages elsewhere.",
+      "stem": "Based on the texts, Card (Text 1) and Borjas (Text 2) would most likely agree with which statement?",
+      "options": [
+        "The arrival of the Cuban immigrants lowered the wages of Miami workers who had not completed high school.",
+        "Workers who had not completed high school were the group least affected by the arrival of the Cuban immigrants.",
+        "Miami’s experience after 1980, measured against that of other cities, can show how a sudden rise in immigration affects wages.",
+        "Analyzing Miami’s workers as a single group is the most reliable way to detect how immigration affects wages."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Card compared “Miami’s labor-market data from 1979 to 1985 with corresponding data from several other large American cities,” and Borjas reported that wages in Miami “ran some 20 percent below wages elsewhere.” Their conclusions differ, yet each treats the boatlift as a test case: by comparing Miami after the sudden arrival of immigrants with other places, each expects to learn how immigration affects wages.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only (the conflict point stated as fact)",
+          "why_wrong": "This is Borjas’s conclusion; Card “concluded that the boatlift’s effects on wages were marginal.”"
+        },
+        "B": {
+          "recipe": "D2 reversal",
+          "why_wrong": "Borjas focused on workers who had not completed high school because the newcomers resembled them, and he found that their wages were lower."
+        },
+        "D": {
+          "recipe": "D4 one text only (a practice Text 2 attributes to earlier analyses and rejects)",
+          "why_wrong": "Borjas contends that earlier analyses went wrong by combining “categories of workers with little in common with the newcomers,” and he studied one subgroup, so he would not agree."
+        }
+      },
+      "models": [
+        "3.1",
+        "3.4"
+      ],
+      "word_count": 148,
+      "sources": [
+        {
+          "what": "Wikipedia, Mariel boatlift: April 15 to October 31, 1980; around 125,000 Cubans; Card 1990 data 1979-1985 on Miami labor market compared with similar data from several other major cities, effects marginal; Borjas focused on non-Hispanic men aged 25-59 who were high school dropouts, 60 percent of Marielitos did not complete high school, wages in Miami a full 20 percent lower than elsewhere",
+          "url": "https://en.wikipedia.org/wiki/Mariel_boatlift"
+        }
+      ],
+      "notes": "Area: social science (labor economics). Shared methodological assumption under a dispute, as in 3.1: both treat Miami against comparison cities as a natural experiment. Borjas’s critics (Clemens and Hunt) are left out. Duplicate scan: Mariel, boatlift, Card 1990, Borjas, Miami wages, immigration wages: no repeat.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "option D (immigrants left Miami) was killed by one stated fact (\"many settled in Miami\"); replaced with a pooled-analysis option Borjas plainly rejects, so each wrong option now matches at most one text"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against Wikipedia, Mariel boatlift (fetched)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6. Shared methodological assumption as in 3.1: A states Borjas's side only, the new D a pooled practice Borjas rejects, B reverses Borjas; no option dies on one stated fact."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "C",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_framework_critique.hard.w14b2_06",
+      "template": "S1_framework_critique",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nHistorians have traditionally designated the centuries of Greek history following about 1100 BCE a Dark Age. Once the Mycenaean palaces were destroyed or abandoned, the Linear B script disappeared, the population declined, and numerous settlements were deserted. Trade with the wider Mediterranean vanished too, leaving, in the conventional account, <u>an impoverished and isolated society that had lost contact with foreign powers.</u>\n\nText 2\n\nExcavations at Lefkandi, a site on Euboea, complicate that account. The settlement was occupied continuously from Mycenaean times onward, and in the tenth century BCE its inhabitants constructed the largest building from that century yet discovered in Greece. Beneath it lay a man whose ashes had been deposited in a bronze vessel from Cyprus and a woman heavily adorned with gold jewelry, and the community’s cemeteries hold objects reflecting exchange with Cyprus and the Levant.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the characterization in the underlined portion of Text 1?",
+      "options": [
+        "By suggesting that a description meant to apply to all of Greece overlooks at least one community that remained prosperous and kept up ties abroad",
+        "By agreeing that trade between Greece and distant regions collapsed during the period but arguing that Greek settlements generally grew larger and wealthier at the same time",
+        "By pointing out that the Linear B script remained in use at Lefkandi long after the Mycenaean palaces had been abandoned",
+        "By conceding that many Greek towns and villages were deserted but insisting that the period began later than historians have assumed"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 describes the period, in the conventional account, as “an impoverished and isolated society that had lost contact with foreign powers.” The author of Text 2 says that Lefkandi’s excavations “complicate that account”: the settlement “was occupied continuously,” built “the largest building from that century yet discovered in Greece,” held burials with “a bronze vessel from Cyprus” and “gold jewelry,” and has cemeteries with objects “reflecting exchange with Cyprus and the Levant.” The author would argue that the general description misses communities that stayed wealthy and connected.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (concession the text undercuts, overgeneral rebuttal)",
+          "why_wrong": "Text 2 shows Lefkandi exchanging goods with Cyprus and the Levant, so it would not agree that such trade collapsed, and it makes no claim that Greek settlements in general grew."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says Lefkandi “was occupied continuously,” not that the Linear B script stayed in use there."
+        },
+        "D": {
+          "recipe": "D7 half right (plausible concession, unaddressed dating claim)",
+          "why_wrong": "Text 2 does not discuss when the period began; its evidence concerns wealth and foreign contact."
+        }
+      },
+      "models": [
+        "3.14",
+        "1.7"
+      ],
+      "word_count": 136,
+      "sources": [
+        {
+          "what": "Wikipedia, Lefkandi: continuous occupation from the Mycenaean period through the Dark Ages; Toumba building, man cremated with ashes in a bronze amphora from Cyprus, woman with jewelry; cemetery artifacts show evidence for trade with Cyprus and the Levant",
+          "url": "https://en.wikipedia.org/wiki/Lefkandi"
+        },
+        {
+          "what": "Wikipedia, Greek Dark Ages: Mycenaean sites destroyed, abandoned or both; Linear B ceased to be used; population declined; trade links lost as towns and villages were abandoned; older view that all contact was lost with foreign powers; Lefkandi has the largest 10th century BC building yet known from Greece, woman heavily adorned with gold jewellery; Knodell: some parts of Greece wealthier and more widely connected than traditionally thought",
+          "url": "https://en.wikipedia.org/wiki/Greek_Dark_Ages"
+        }
+      ],
+      "notes": "Area: history (Aegean archaeology). Framework critique as in 3.14: Text 2 shows the label overgeneralizes. The building’s date is given as the tenth century, as on the Greek Dark Ages page, not the disputed 950 BCE reconstruction. Duplicate scan: Lefkandi, Toumba, Euboea, Dark Age, Linear B, Mycenaean collapse: no repeat.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "\"merchandise\" (grave goods are not merchandise; the source says artifacts) changed to \"objects\"; Text 1 trimmed from 146 to about 140 words"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against Wikipedia, Lefkandi and Greek Dark Ages (fetched)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6. Framework critique as in 3.14: B and D grant true concessions and fail on the second clause, C twists \"occupied continuously\"; the key is abstract (\"a description meant to apply to all of Greece\")."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "A",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_alt_explanation.hard.w14b2_07",
+      "template": "S1_alt_explanation",
+      "subtype": "Response prediction",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nPsychologists Christine Harris and Caroline Prouvost suspected that jealousy, commonly assumed to be uniquely human, exists in a rudimentary form in dogs. In separate experimental conditions, owners ignored their dogs while petting and talking affectionately to a stuffed dog that barked and wagged its tail, doing the same to a jack-o’-lantern pail, or reading aloud from a pop-up book. Dogs snapped, pushed, or intervened between owner and object far more frequently with the stuffed dog, behavior the researchers interpreted as jealousy.\n\nText 2\n\nIn that experiment, the stuffed dog and the pail received the same affection, so what distinguished the stuffed dog was its resemblance to an actual dog—convincing enough that 86 percent of subjects sniffed its hindquarters, as dogs customarily do when meeting. Dogs frequently respond warily or aggressively to unfamiliar dogs, and the researchers never examined how subjects would have treated the stuffed dog had their owners ignored it.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the researchers’ interpretation of the dogs’ behavior in Text 1?",
+      "options": [
+        "That interpretation may be correct for dogs that are especially attached to their owners, but it does not apply to most of the dogs tested.",
+        "That interpretation is likely mistaken, because the dogs reacted to the stuffed dog only after their owners had stopped petting it and begun reading aloud.",
+        "That interpretation would be better supported if the dogs had reacted as strongly to the jack-o’-lantern pail as they did to the stuffed dog.",
+        "That interpretation may not be warranted, since the dogs might have been reacting to an apparent strange dog rather than to their owners’ affection."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Harris and Prouvost “interpreted as jealousy” the dogs’ snapping and pushing. The author of Text 2 notes that the stuffed dog and the pail “received the same affection,” so “what distinguished the stuffed dog was its resemblance to an actual dog,” and that dogs “frequently respond warily or aggressively to unfamiliar dogs.” Because the study never tested the stuffed dog when owners ignored it, the author would say the behavior might be explained without jealousy.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 does not distinguish dogs by how attached they are to their owners; its doubt concerns what the dogs were reacting to."
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "In Text 1, reading aloud from a pop-up book is a separate condition, not something owners did with the stuffed dog, and Text 2 makes no claim about when the dogs reacted."
+        },
+        "C": {
+          "recipe": "D2 reversed logic",
+          "why_wrong": "Equal reactions to the pail would suggest that the dogs minded losing their owners’ attention to anything, which would not strengthen the case for jealousy of another dog; Text 2 makes no such point."
+        }
+      },
+      "models": [
+        "3.12"
+      ],
+      "word_count": 153,
+      "sources": [
+        {
+          "what": "Harris and Prouvost 2014 PLoS ONE (abstract and full text, PMC4108309): jealousy commonly assumed unique to humans; 36 dogs; owners ignored dogs and interacted with a stuffed dog that barked and wagged its tail (petting, talking sweetly), a jack-o-lantern pail (same behaviors), or read aloud a pop-up book; dogs showed more jealous behaviors (snapping, getting between owner and object, pushing/touching) with the stuffed dog; 86% of the dogs sniffed the anal region of the toy dog; interpreted as a primordial form of jealousy",
+          "url": "https://doi.org/10.1371/journal.pone.0094597"
+        }
+      ],
+      "notes": "Area: social science (comparative psychology). Alternative explanation as in 3.12: Text 2 is the author’s own caution, unattributed, and adds no facts beyond the paper (the missing ignored-stuffed-dog condition is a feature of the design the paper reports). Duplicate scan: jealousy with dogs, stuffed dog, Prouvost, Harris 2014: no repeat (bank dog items concern guilty look, pointing, cooperation).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "Text 1 conditions sentence untangled (\"behaving identically toward a pail\" had no clear subject); passage trimmed from 153 to about 142 words; \"did not test how\" reworded (a 6-word run shared with live CoE w2b6_02); explanation quotes updated",
+          "wording made denser after the removal of w14b2_03 left the hard tier below CB register (same facts, same key)"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against Europe PMC abstract and PMC full text (86 percent sniffing)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6. Alternative explanation as in 3.12: the key is hedged and paraphrased (\"an apparent strange dog\"); C is a reversed-logic trap, B a twisted sequence, A an unaddressed subgroup."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "D",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S3_difference.hard.w14b2_08",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Text 1\n\nBartolomé de las Casas’s A Short Account of the Destruction of the Indies (1552) remains a vivid record of Spain’s brutal conquest of the Americas, and most historians accept its general portrait of abuse. Its numbers, however, are unreliable: his estimates of the Indigenous population and its losses are now considered greatly inflated. And by largely ignoring the European diseases responsible for most deaths, he attributes the demographic collapse almost entirely to the conquerors’ cruelty.\n\nText 2\n\nLas Casas composed the Short Account to persuade the future King Philip II to restrain the colonists, and as advocacy it succeeds brilliantly. That success has a cost. To intensify his appeal, Las Casas exaggerates the contrast between the conquerors’ cruelty and the innate virtue of the Indigenous peoples, reducing both to simplified types: the Spaniards appear as monsters, and their victims as innocents who scarcely exist beyond their suffering.",
+      "stem": "Which choice best describes a difference in how the authors of Text 1 and Text 2 view A Short Account of the Destruction of the Indies?",
+      "options": [
+        "The author of Text 1 doubts that the violence Las Casas describes took place, while the author of Text 2 accepts his account of events but questions his motives for writing.",
+        "The author of Text 1 faults the work for inflated figures and a neglected cause of death, while the author of Text 2 faults it for an overdrawn moral contrast.",
+        "The author of Text 1 believes that Las Casas understated the role of disease in the conquest, while the author of Text 2 believes that he overstated it.",
+        "The author of Text 1 regards the work mainly as an appeal to the Spanish crown, while the author of Text 2 regards it mainly as a record of population losses."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Each author finds a different weakness in the book. The author of Text 1 says that “its numbers, however, are unreliable” and that Las Casas ignores “the European diseases responsible for most deaths.” The author of Text 2 says that, “to intensify his appeal,” Las Casas “exaggerates the contrast” between the conquerors and their victims, “reducing both to simplified types.”",
+      "distractors": {
+        "A": {
+          "recipe": "D7 half right (wrong first half)",
+          "why_wrong": "Text 1 says “most historians accept its general portrait of abuse”; its doubts concern the numbers, and Text 2 does not question Las Casas’s motives."
+        },
+        "C": {
+          "recipe": "D2 wrong side (invented view for Text 2)",
+          "why_wrong": "Text 1’s author does say Las Casas neglected disease, but Text 2 never mentions disease."
+        },
+        "D": {
+          "recipe": "D2 swapped functions",
+          "why_wrong": "It is the author of Text 2 who treats the book as an appeal to the future king; Text 1 focuses on its figures and its account of the deaths."
+        }
+      },
+      "models": [
+        "3.10"
+      ],
+      "word_count": 145,
+      "sources": [
+        {
+          "what": "Wikipedia, Bartolome de las Casas (Criticisms): initial population figures given by him too high; epidemics of European disease the prime cause of decline; modern historians tend to disregard his numerical figures but maintain that his general picture of a violent and abusive conquest represented reality; Short Account published in Seville 1552",
+          "url": "https://en.wikipedia.org/wiki/Bartolom%C3%A9_de_las_Casas"
+        },
+        {
+          "what": "Wikipedia, A Short Account of the Destruction of the Indies: written 1542, published 1552, for Prince Philip II, appeals to pathos; did not focus on or mention disease; juxtaposes the inhumane mistreatment of the conquistadors with the inherent goodness of the Indigenous people in an exaggerated manner in his strategy of persuasion",
+          "url": "https://en.wikipedia.org/wiki/A_Short_Account_of_the_Destruction_of_the_Indies"
+        }
+      ],
+      "notes": "Area: history and literature (historiography). Parallel critiques of one work on different grounds, as in 3.10. Both texts are the authors’ own evaluations, unattributed. Duplicate scan: Las Casas, Short Account, Brevisima, Black Legend, Hispaniola: no repeat (Hispaniola hits concern lizards, solenodon, ginger, a lake).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "\"virtually ignoring ... entirely to the conquerors' cruelty\" (self-contradictory) softened to \"largely ignoring ... almost entirely\"; Text 2's juxtaposition sentence, which tracked the Wikipedia wording, rewritten in own words; trimmed from 153 to about 148 words; key B, the longest option by 25 characters, shortened",
+          "wording made denser after the removal of w14b2_03 left the hard tier below CB register (same facts, same key)"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against Wikipedia, A Short Account of the Destruction of the Indies (fetched)",
+        "band7": {
+          "verdict": "band 6",
+          "why": "band_target 6. Difference on two axes as in 3.10: A, C and D each get one author right or swap functions; the shortened key paraphrases both critiques (\"inflated figures\", \"overdrawn moral contrast\")."
+        }
+      },
+      "safety": {
+        "agreed": true,
+        "answer": "B",
+        "also_defensible": [],
+        "unfair": ""
+      },
+      "band": 6
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w14b2_09",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nWhen a catastrophe reduces a population to a handful of survivors, later generations inherit their genes exclusively from those individuals. A gene variant that is uncommon in the species as a whole may, purely by chance, be carried by one of them. As the survivors’ descendants multiply and intermarry, the variant can spread throughout the community until, within several generations, it is far more common there than in other populations.\n\nText 2\n\nComplete achromatopsia, an inherited condition in which the retina lacks functioning cone cells, renders people unable to perceive color; it affects roughly 1 in 33,000 people in the United States. On Pingelap, a Micronesian atoll, nearly 10 percent of residents have the condition, and another 30 percent are carriers. Geneticists attribute this prevalence to a 1775 typhoon that left only about 20 survivors, including the island’s ruler, who is now believed to have carried the gene.",
+      "stem": "Based on the texts, what would the author of Text 1 most likely say about the situation on Pingelap described in Text 2?",
+      "options": [
+        "It suggests that a severe storm can alter the genes of those who survive it in ways their descendants then inherit.",
+        "It is surprising, since a gene variant carried by only one survivor would most likely disappear as the population grew.",
+        "It illustrates how chance can make a trait that is rare elsewhere common in a population descended from a few people.",
+        "It shows that inherited conditions spread more quickly on islands than on continents, regardless of how many people survive."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 explains that when a population shrinks to “a handful of survivors,” a rare variant carried “purely by chance” by one of them can spread until it is “far more common there than in other populations.” Text 2 describes such a case: a typhoon “left only about 20 survivors,” one of them probably a carrier, and achromatopsia now affects “nearly 10 percent” of Pingelap’s residents, against “roughly 1 in 33,000” in the United States.",
+      "distractors": {
+        "A": {
+          "recipe": "D3 twisted detail (the disaster as the cause of the variant)",
+          "why_wrong": "Text 1 says the variant is already carried by a survivor “purely by chance”; neither text says a storm changes genes."
+        },
+        "B": {
+          "recipe": "D2 reversal",
+          "why_wrong": "Text 1 says such a variant “can spread throughout the community,” so its author would find Pingelap’s case expected, not surprising."
+        },
+        "D": {
+          "recipe": "D5 overgeneralization",
+          "why_wrong": "Text 1 ties the effect to a population reduced to a few survivors, not to islands as such, and it says nothing about continents."
+        }
+      },
+      "models": [
+        "2.2",
+        "2.6",
+        "1.11"
+      ],
+      "word_count": 147,
+      "sources": [
+        {
+          "what": "Wikipedia, Pingelap: complete achromatopsia (total absence of working cones), recessive; prevalence traced to a population bottleneck after a catastrophic 1775 typhoon leaving about 20 survivors; the ruler believed to have been a carrier; prevalent in almost 10% of the population, a further 30% carriers; United States 1 in 33,000",
+          "url": "https://en.wikipedia.org/wiki/Pingelap"
+        }
+      ],
+      "notes": "Area: natural science (population genetics). Case fits frame with Text 1 speaking, as in 2.2 and 1.11: Text 1 states the bottleneck and founder principle without naming it, and Text 2 is the case. Duplicate scan: Pingelap, achromatopsia, founder effect, population bottleneck, colorblind: no repeat.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "both texts plainer and trimmed from 149 to about 142 words; explanation quote updated"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against Wikipedia, Pingelap (fetched)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_case_fits_frame.medium.w14b2_10",
+      "template": "S1_case_fits_frame",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn his 1970 book The Gift Relationship, social researcher Richard Titmuss compared blood collection systems that depended on unpaid volunteers with systems that compensated donors. He argued that paying for blood could actually reduce the number of donors. Giving blood freely, Titmuss suggested, is an expression of altruism; payment can turn that gesture into a commercial exchange, discouraging people who would otherwise have given out of generosity.\n\nText 2\n\nEconomists Carl Mellström and Magnus Johannesson tested this hypothesis in Sweden by inviting university students who had never donated blood to undergo the medical examination required of prospective donors. Participants were offered no compensation, 50 Swedish kronor, or a choice between the 50 kronor and an equivalent contribution to charity. Among men, payment made no significant difference. Among women, it reduced the proportion who agreed by almost half—but the decline disappeared when the money could be given to charity.",
+      "stem": "Based on the texts, how would Titmuss (Text 1) most likely regard the results for women described in Text 2?",
+      "options": [
+        "As support for his argument, because the payment appeared to discourage people who might otherwise have donated for unselfish reasons",
+        "As inconsistent with his argument, because the payment reduced the number of donors only when the money could not be given to charity",
+        "As unsurprising, because people who are paid for their blood tend to be less healthy than volunteers and are more often turned away",
+        "As puzzling, because men and women in his own study responded to payments for blood in much the same way"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Titmuss argued that “paying for blood could actually reduce the number of donors” by turning altruism into “a commercial exchange.” Among women, payment “reduced the proportion who agreed by almost half,” and “the decline disappeared when the money could be given to charity.” Titmuss would see this as support for his view, since payment seems to have discouraged people who would have given out of generosity.",
+      "distractors": {
+        "B": {
+          "recipe": "D6 wrong verdict from a misread condition",
+          "why_wrong": "That the charity option removed the decline fits Titmuss’s argument, since it let donors keep their gift unselfish; it does not count against him."
+        },
+        "C": {
+          "recipe": "D6 right verdict, wrong reason",
+          "why_wrong": "Neither text discusses the health of paid donors; Text 1 explains the effect by the loss of altruism."
+        },
+        "D": {
+          "recipe": "D1 invented detail",
+          "why_wrong": "Text 1 says nothing about how men and women behaved in Titmuss’s own work."
+        }
+      },
+      "models": [
+        "1.11",
+        "1.7",
+        "2.6"
+      ],
+      "word_count": 148,
+      "sources": [
+        {
+          "what": "Mellström and Johannesson 2008, Crowding Out in Blood Donation: Was Titmuss Right?, Journal of the European Economic Association 6(4):845-863 (published abstract via IDEAS/RePEc): tests Titmuss 1970 claim that paying for blood could crowd out donors; treatments no compensation, SEK 50, choice of SEK 50 or SEK 50 to charity; no significant difference for men; for women payment cut the supply of donors by almost half; charity option fully counteracts it",
+          "url": "https://doi.org/10.1162/jeea.2008.6.4.845"
+        },
+        {
+          "what": "same, working paper full text (GUPEA, Gothenburg WP 180), sections 2.1 to 2.3: subjects were undergraduate students at Gothenburg University who had not given blood, offered the health examination required to become a donor; existing donors excluded",
+          "url": "http://hdl.handle.net/2077/2741"
+        }
+      ],
+      "notes": "Area: social science (behavioral economics). Case fits frame with Text 1 speaking, As-adjective shell as in 1.11. Participants were people who had expressed interest in becoming donors (the outcome the paper measures is the supply of donors), stated as such. Duplicate scan: Titmuss, blood donation, Mellstrom, crowding out, motivation crowding: no repeat (one CTC option mentions blood donation in an ethicists item).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "participants corrected: they were Gothenburg undergraduates who had not given blood, offered the donor health examination (working paper sections 2.1 to 2.3), not \"people who had expressed interest in becoming blood donors\"; source moved from the RePEc working-paper abstract to the published JEEA 2008 article (DOI), with the working-paper full text for the design",
+          "Text 1 trimmed so the corrected Text 2 keeps the passage near the models' median"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against published JEEA 2008 abstract (IDEAS/RePEc) and working-paper full text (GUPEA)",
+        "notes": "Writer concern resolved: the published version is J Eur Econ Assoc 6(4):845-863 (2008); its abstract confirms the treatments and results, and the working-paper full text gave the participant pool, which the passage had wrong."
+      }
+    },
+    {
+      "id": "cross_text_connections.S2_shared_premise.medium.w14b2_11",
+      "template": "S2_shared_premise",
+      "subtype": "Agreement",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nAbram Gannibal, a great-grandfather of the poet Alexander Pushkin, was brought to Russia as an enslaved African child and baptized in 1705 with Tsar Peter the Great as his godfather; he eventually became a general. His birthplace remains uncertain. In a letter to Empress Elizabeth, Gannibal wrote that he came from a town whose name is recorded as “Logon” or “Lagone.” Anthropologist Dmitry Anuchin theorized that the name designated Logo-chewa, in present-day Eritrea, and for many years scholars located his birthplace in that region.\n\nText 2\n\nIn 1995, Beninese historian Dieudonné Gnammankou proposed an alternative interpretation. The “Logon” mentioned in Gannibal’s letter, he argued, was Logone, the capital of the historical Kotoko kingdom of Logone-Birni in what is now northern Cameroon. Gnammankou also observed that the slave trade around nearby Lake Chad made that area a likelier birthplace than the region earlier scholars had favored.",
+      "stem": "Based on the texts, Anuchin (Text 1) and Gnammankou (Text 2) would most likely agree with which statement?",
+      "options": [
+        "Gannibal was most likely born in a region of Africa near Lake Chad.",
+        "The slave trade did not reach the part of Africa where Gannibal was born.",
+        "Gannibal’s letter to Empress Elizabeth gave an inaccurate name for the town where he had been born.",
+        "The place name Gannibal recorded in his letter is an important clue to his birthplace."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Anuchin “theorized that the name designated Logo-chewa,” and Gnammankou argued that “the ‘Logon’ mentioned in Gannibal’s letter” was Logone in Cameroon. They disagree about which place it was, but both start from the town Gannibal named in his letter and try to identify it.",
+      "distractors": {
+        "A": {
+          "recipe": "D4 one text only",
+          "why_wrong": "This is Gnammankou’s conclusion; Anuchin’s reading points to “present-day Eritrea.”"
+        },
+        "B": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Gnammankou cites “the slave trade around nearby Lake Chad” as a reason to think Gannibal came from there, and Text 1 says he was brought to Russia as “an enslaved African child.”"
+        },
+        "C": {
+          "recipe": "D2 reversal",
+          "why_wrong": "Both scholars treat the name in the letter as accurate; they differ only on where that town was."
+        }
+      },
+      "models": [
+        "2.1",
+        "2.3",
+        "1.5"
+      ],
+      "word_count": 147,
+      "sources": [
+        {
+          "what": "Wikipedia, Abram Petrovich Gannibal: baptized 1705 with Peter as godfather; letter to Empress Elizabeth stating he was from the town of Logon or Lagone; anthropologist Dmitry Anuchin theorized Lagone referred to Logo-chewa in Eritrea; chiefly Russian scholars long believed he was from near Mereb Melash in present-day Eritrea; in 1995 Beninese historian Dieudonne Gnammankou asserted Logon was Logone, capital of the Kotoko kingdom of Logone-Birni in northern Cameroon; slave trade around Lake Chad more plausible than Gondar, Ethiopia; great-grandfather of Pushkin; general-in-chief",
+          "url": "https://en.wikipedia.org/wiki/Abram_Petrovich_Gannibal"
+        }
+      ],
+      "notes": "Area: history (biography, African diaspora). Shared premise beneath a visible disagreement, as in 2.1: both readings start from the place name in Gannibal’s letter. Pushkin appears only as context. Duplicate scan: Gannibal, Hannibal with Pushkin, Gnammankou, Logone, Kotoko, Anuchin: no repeat (Logone hits concern Musgum houses; Pushkin hits are literary excerpts).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "\"than Ethiopia\" after Text 1's Logo-chewa \"in present-day Eritrea\" read as a third place; now \"than the region earlier scholars had favored\"; \"drawing on Russian, French, and African sources\" cut (on no fetched page); trimmed from 150 to about 141 words"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against Wikipedia, Abram Petrovich Gannibal (fetched)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_counterexample.medium.w14b2_12",
+      "template": "S1_counterexample",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nHafting—mounting a stone point on a wooden shaft—was an important advance in the weaponry of early humans, producing spears far deadlier than sharpened wood. When the technique arose is therefore a key question about the abilities of the hominins who first used it. <u>Researchers had generally maintained that hafted spear points first appeared approximately 300,000 years ago.</u>\n\nText 2\n\nJayne Wilkins and colleagues analyzed stone points approximately 500,000 years old from Kathu Pan 1, an archaeological site in South Africa. Many exhibit fractures characteristic of impact, and several are modified near the base in ways consistent with attachment to a shaft. In experiments, replicas worked well as spear tips, and the damage along the ancient points’ edges resembled that on experimental spear tips rather than that on tools used for cutting or scraping.",
+      "stem": "Based on the texts, how would Wilkins and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that the points from Kathu Pan 1 were more effective as cutting tools than as weapons",
+        "By pointing out that evidence from Kathu Pan 1 suggests that hafted spears were being made some 200,000 years earlier",
+        "By suggesting that early humans continued to hunt with sharpened sticks long after they had learned to make stone points",
+        "By noting that hafted points are hard to recognize, because the wooden shafts that they were once attached to almost never survive"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says hafted spear points were thought to have “first appeared approximately 300,000 years ago.” Wilkins and colleagues found that points “approximately 500,000 years old” from Kathu Pan 1 show “fractures characteristic of impact,” modifications “consistent with attachment to a shaft,” and edge damage like that on “experimental spear tips.” So they would say hafted spears were being made about 200,000 years earlier than the claim allows.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 reversal",
+          "why_wrong": "Text 2 says the edge damage resembled that on spear tips “rather than that on tools used for cutting or scraping.”"
+        },
+        "C": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text says when people stopped using sharpened sticks."
+        },
+        "D": {
+          "recipe": "D1 plausible but unsupported add-on",
+          "why_wrong": "Text 2 identifies hafting from damage and modifications on the points themselves and says nothing about whether shafts survive."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.10",
+        "1.4"
+      ],
+      "word_count": 135,
+      "sources": [
+        {
+          "what": "Wilkins et al. 2012 Science (abstract): about 500,000-year-old stone points from Kathu Pan 1, South Africa, functioned as spear tips; fracture types diagnostic of impact; modification near the base consistent with hafting; experimental and metric data show the points could function well as spear tips; edge damage similar to experimental spear tips and inconsistent with cutting or scraping tools; hafted tools about 200,000 years earlier than previously thought",
+          "url": "https://doi.org/10.1126/science.1227608"
+        }
+      ],
+      "notes": "Area: natural science (paleoanthropology, archaeology). Counterexample to a \"first appeared\" claim, as in 1.4 and 2.4. The 300,000-year date follows from the abstract (200,000 years earlier than previously thought). Text 1’s planning sentence is general background, not attributed. Duplicate scan: Kathu, hafting, hafted, spear points, 500,000 years: no repeat.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against Europe PMC abstract (Science 2012)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_rival_hypothesis.medium.w14b2_13",
+      "template": "S1_rival_hypothesis",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nCarvings of naked women displaying exaggerated genitals appear on numerous medieval churches in Ireland and Britain. Known as sheela na gigs, the figures seem incongruous on Christian buildings, and their significance has long been debated. Joanne McMahon and Jack Roberts have proposed that the carvings survive from a pre-Christian religion: representations of a fertility or mother goddess that were incorporated into the islands’ early Christian architecture.\n\nText 2\n\nIn their 1986 book Images of Lust, James Jerman and Anthony Weir traced the motif to churches in France and Spain, where such exhibitionist figures were first carved during the eleventh century, frequently alongside depictions of beasts consuming humans and other images of hell. The motif, they argue, then spread to Britain and to Ireland in the twelfth century. It served as religious instruction for a largely illiterate population: a caution against lust.",
+      "stem": "Based on the texts, how would Jerman and Weir (Text 2) most likely respond to the hypothesis presented in Text 1?",
+      "options": [
+        "By arguing that it does not account for similar figures on earlier churches in France and Spain, where they appeared beside images of punishment",
+        "By agreeing that the figures were meant to represent a goddess but disputing that this goddess was ever associated with fertility or with motherhood",
+        "By suggesting that the carvings were made mainly to decorate castles rather than churches in Ireland and Britain",
+        "By claiming that most of the figures in Ireland were carved by artists who had traveled from France and Spain"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "McMahon and Roberts propose that the carvings “survive from a pre-Christian religion.” Jerman and Weir counter that such figures were “first carved during the eleventh century” on churches in France and Spain, “frequently alongside depictions of beasts consuming humans and other images of hell,” and reached Britain and Ireland later as “a caution against lust.” They would say the pagan hypothesis fails to explain this continental, Christian origin.",
+      "distractors": {
+        "B": {
+          "recipe": "D7 half right (accepts the rival view, adds an unsupported dispute)",
+          "why_wrong": "Jerman and Weir do not treat the figures as a goddess at all; they read them as warnings against lust."
+        },
+        "C": {
+          "recipe": "D3 twisted detail (an added setting)",
+          "why_wrong": "Text 2 discusses churches and religious instruction; it says nothing about castles."
+        },
+        "D": {
+          "recipe": "D5 overstatement of a detail",
+          "why_wrong": "Text 2 says the motif “spread to Britain and to Ireland,” not that traveling artists carved most of the Irish figures."
+        }
+      },
+      "models": [
+        "2.5"
+      ],
+      "word_count": 139,
+      "sources": [
+        {
+          "what": "Wikipedia, Sheela na gig: figurative carvings of naked women displaying an exaggerated vulva on cathedrals, castles and other buildings; McMahon and Roberts: remnants of a pre-Christian fertility or mother goddess religion, incorporated into early Christian buildings; Jerman and Weir (Images of Lust, 1986): first carved in France and Spain in the 11th century, reached Britain and then Ireland in the 12th century; exhibitionist figures found with images of beasts devouring people and other hellish images; religious instruction to a largely illiterate populace; warning against sins of the flesh",
+          "url": "https://en.wikipedia.org/wiki/Sheela_na_gig"
+        }
+      ],
+      "notes": "Area: arts (medieval art history). Rival hypothesis with evidence the target does not account for, as in 2.5. The pilgrim-route detail is left out to keep the decoys fair. Duplicate scan: sheela, Weir and Jerman, exhibitionist, Images of Lust, Romanesque corbels: no repeat.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against Wikipedia, Sheela na gig (fetched)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.medium.w14b2_14",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nParents of incoming college students often worry about the roommates their children will be assigned, and not without reason. A first-year roommate is a constant presence, a source of habits, friendships, and opinions, and students may pick up that person’s attitudes without noticing. On this view, <u>whichever roommate a student happens to receive may influence nearly every important decision the student makes, from how hard to study to what subject to major in.</u>\n\nText 2\n\nBecause Dartmouth College assigned first-year roommates randomly, economist Bruce Sacerdote could measure roommates’ influence without worrying that similar students had chosen to live together. He found that students’ grades were affected by their roommates’ academic performance and that roommates influenced whether students joined social organizations such as fraternities. For major life decisions such as the choice of a college major, however, roommate effects were largely absent.",
+      "stem": "Based on the texts, how would Sacerdote (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By arguing that a roommate affects a student’s choice of a major far more strongly than the roommate affects the student’s grades",
+        "By suggesting that roommates’ influence is too weak to be detected when students are assigned to rooms at random",
+        "By noting that while roommates may affect some aspects of college life, their influence does not seem to reach every major decision",
+        "By pointing out that most first-year students at Dartmouth chose roommates who shared their academic interests"
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 claims that a roommate “may influence nearly every important decision the student makes,” including “what subject to major in.” Sacerdote found that roommates affected students’ grades and whether they joined “social organizations such as fraternities,” but that for “the choice of a college major,” roommate effects “were largely absent.” He would agree that roommates matter in some respects while limiting the reach of the claim.",
+      "distractors": {
+        "A": {
+          "recipe": "D2 reversal",
+          "why_wrong": "Sacerdote found effects on grades but effects on the choice of a major that “were largely absent.”"
+        },
+        "B": {
+          "recipe": "D2 reversal",
+          "why_wrong": "Random assignment is what allowed Sacerdote to measure roommates’ influence on grades and on joining fraternities."
+        },
+        "D": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 says Dartmouth “assigned first-year roommates randomly,” so students did not choose them."
+        }
+      },
+      "models": [
+        "1.10",
+        "2.8",
+        "2.9"
+      ],
+      "word_count": 139,
+      "sources": [
+        {
+          "what": "Sacerdote, Peer Effects with Random Assignment: Results for Dartmouth Roommates (NBER w7469, 2000; QJE 2001), abstract: random assignment of freshman year roommates and dormmates; peer effects in GPA at the room level; roommates affect decisions to join social groups such as fraternities; peer effects largely absent for other major life decisions such as choice of college major",
+          "url": "https://www.nber.org/papers/w7469"
+        }
+      ],
+      "notes": "Area: social science (economics of education). Limit the scope of the target claim, as in 2.8 and 2.9: influence holds for grades and social life but not for choice of major. Text 1 is a common parental view, unattributed. Duplicate scan: roommate, Sacerdote, peer effects (one Inferences item on supermarket cashiers, different premise): no repeat.",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against NBER w7469 abstract (fetched)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_second_factor.medium.w14b2_15",
+      "template": "S1_second_factor",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nIn 1842, the Swedish parliament passed the country’s first national primary school act, which required every parish to establish at least one school teaching reading, writing, arithmetic, and religion. The act brought schooling within reach of children across a mostly rural country. It transformed Swedish education, and <u>it is tempting to credit it with transforming Sweden into a nation of readers.</u>\n\nText 2\n\nUnder a church law of 1686, every parish priest in Sweden examined each household annually on its religious knowledge, and parishioners needed to read the catechism to pass. Researchers Ingvar Lundberg and Lars-Göran Nilsson, studying the reading grades that priests recorded in these church registers, note that most Swedish adults could already read reasonably well many decades before the national school system appeared in 1842.",
+      "stem": "Based on the texts, how would Lundberg and Nilsson (Text 2) most likely respond to the underlined portion of Text 1?",
+      "options": [
+        "By arguing that the 1842 act did little to expand instruction in writing and arithmetic in rural parishes",
+        "By pointing out that most Swedish adults could read before the act was passed, likely owing to an older requirement of the church",
+        "By suggesting that parish priests opposed the 1842 act because the new schools took over their long-standing role in teaching households to read",
+        "By noting that the reading marks recorded by priests were too inconsistent to show how well Swedes could read"
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 suggests crediting the 1842 act “with transforming Sweden into a nation of readers.” Lundberg and Nilsson note that “most Swedish adults could already read reasonably well many decades before the national school system appeared in 1842.” Text 2 also explains that under the 1686 church law, “parishioners needed to read the catechism to pass” yearly examinations. So the researchers would say that Swedish reading owed much to something other than the act.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text evaluates how the act affected the teaching of writing or arithmetic."
+        },
+        "C": {
+          "recipe": "D1 invented reaction",
+          "why_wrong": "Text 2 says nothing about priests’ attitudes toward the 1842 act."
+        },
+        "D": {
+          "recipe": "D2 reversal",
+          "why_wrong": "Lundberg and Nilsson rely on those grades to show that most adults could read; they do not dismiss them."
+        }
+      },
+      "models": [
+        "1.15",
+        "2.7",
+        "3.8"
+      ],
+      "word_count": 127,
+      "sources": [
+        {
+          "what": "Lundberg and Nilsson 1986 Annals of Dyslexia (PubMed abstract, PMID 24243461): long before the establishment of a general school system in Sweden (1842), a vast majority of the adult population had reached some reasonable level of reading literacy; reading skill of household members assessed by the parish priest at annual catechetical examinations and recorded in church registers",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24243461/"
+        },
+        {
+          "what": "Wikipedia, Swedish Church Law 1686: husforhor, the vicar of every parish obliged to conduct an annual survey of the religious knowledge of every household (Bible, Luther’s Small Catechism); parishioners needed to know how to read to pass",
+          "url": "https://en.wikipedia.org/wiki/Swedish_Church_Law_1686"
+        },
+        {
+          "what": "Wikipedia, Education in Sweden: 1842 first national school act for primary schooling, mandatory for parishes to establish at least one primary school, focusing on reading, writing, math and religious knowledge",
+          "url": "https://en.wikipedia.org/wiki/Education_in_Sweden"
+        }
+      ],
+      "notes": "Area: history (history of education). Second source of a result, as in 1.15: reading also came from the church examinations that predated the act. The passage keeps the abstract’s hedges (“a reasonable level”) and does not say the church law eradicated illiteracy. Duplicate scan: Swedish literacy, husforhor, household examination, catechetical examination, 1842 school act: no repeat.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against PubMed E-utilities abstract (Ann Dyslexia 1986) and Wikipedia, Swedish Church Law 1686 (fetched)",
+        "notes": "Writer concern judged: the core premise (most Swedish adults read reasonably well long before the 1842 school act, as recorded by priests at annual catechetical examinations) is in the peer-reviewed abstract (PMID 24243461); the 1686 law is background, confirmed on its Wikipedia page, and the key hedges the causal link (\"likely owing to\"). Enough for a light check."
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_solution.medium.w14b2_16",
+      "template": "S1_solution",
+      "subtype": "Response prediction",
+      "tier": "medium",
+      "band_target": null,
+      "passage": "Text 1\n\nAccurate counts are essential to conserving African elephants, but the standard method of surveying elephants in savanna habitats, counting them from crewed aircraft, has serious drawbacks. Observers often miscount because of fatigue and poor visibility. The surveys can also be expensive and hard to arrange, since they require suitable runways, refueling stops, and official permission—several permissions when a population crosses national borders.\n\nText 2\n\nIsla Duporge and colleagues trained a computer model to detect elephants in very high-resolution images from the WorldView-3 and WorldView-4 satellites, taken over South Africa’s Addo Elephant National Park. The model identified elephants about as accurately as human analysts did, even where the animals moved between open savanna and dense thicket, and it also succeeded with a lower-resolution satellite image from Kenya, outside the region on which it had been trained.",
+      "stem": "Based on the texts, how would Duporge and colleagues (Text 2) most likely respond to the problems presented in Text 1?",
+      "options": [
+        "By recommending more frequent aerial surveys so that observers’ counting errors can be averaged out",
+        "By arguing that elephants in areas of dense vegetation cannot be counted accurately by any available method",
+        "By suggesting that trained human analysts should replace the observers who count elephants from aircraft",
+        "By indicating that an approach requiring no flights over the animals may avoid several of those difficulties"
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that counting elephants “from crewed aircraft” suffers from miscounts and requires “suitable runways, refueling stops, and official permission.” Duporge and colleagues show that a computer model can find elephants in satellite images “about as accurately as human analysts did,” even in “dense thicket” and in an image from Kenya. Their method needs no aircraft, so it may sidestep those problems.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed recommendation",
+          "why_wrong": "Text 2 offers an alternative to aerial surveys rather than a way to improve them."
+        },
+        "B": {
+          "recipe": "D2 reversal",
+          "why_wrong": "Text 2 says the model identified elephants accurately “even where the animals moved between open savanna and dense thicket.”"
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "In Text 2, human analysts are the benchmark for the model’s accuracy; the team does not propose that they replace the observers in aircraft."
+        }
+      },
+      "models": [
+        "2.11",
+        "3.6"
+      ],
+      "word_count": 138,
+      "sources": [
+        {
+          "what": "Duporge et al., Using very high-resolution satellite imagery and deep learning to detect and count African elephants in heterogeneous landscapes (bioRxiv 2020; Remote Sens Ecol Conserv 2021): most common survey technique for elephants in savannah is aerial counts from manned aircraft; observers miscount due to fatigue and visibility; aerial surveys costly, logistically challenging (runways, refuelling stops), time consuming for permissions, multiple national permissions in cross-border areas; CNN on WorldView-3 and 4 images of Addo Elephant National Park, open savannah and closed woodland and thicket; accuracy comparable to human detection; generalised to a coarser GeoEye-1 image from Kenya",
+          "url": "https://www.biorxiv.org/content/10.1101/2020.09.09.289231v1.full"
+        }
+      ],
+      "notes": "Area: natural science (conservation technology). Solution relation as in 2.11. Duplicate scan: elephants with satellite, Duporge, WorldView, aerial survey, Addo: no repeat (the bank’s satellite-count items concern penguins, people and dryland trees).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "option A shortened (wording only) to keep the batch key-longest rate near the official one"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against Europe PMC record of the bioRxiv preprint abstract"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_refute_data.easy.w14b2_17",
+      "template": "S1_refute_data",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nFor decades, supplements made from shark cartilage have been marketed as a treatment for cancer. Their promoters often rest their case on a striking assertion: <u>sharks, they say, do not develop cancer.</u> If something in a shark’s body prevents the disease, the reasoning goes, eating shark cartilage might protect people as well. The claim has been repeated so often that many people accept it.\n\nText 2\n\nBiologist Gary Ostrander and colleagues examined records of tumors in sharks and related species, including cases from the Registry of Tumors in Lower Animals, a collection documenting tumors in fish and other animals. They described both benign and cancerous tumors in these animals, among them two sharks that each had two different cancers. The researchers also found that scientific evidence does not support using crude cartilage extracts to treat cancer.",
+      "stem": "Based on the texts, how would Ostrander and colleagues (Text 2) most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "Sharks are much less likely than other kinds of fish to develop tumors.",
+        "Only sharks that live in polluted ocean waters develop cancer.",
+        "The claim is false, since cancer has been documented in sharks and related animals.",
+        "Shark cartilage can protect people from cancer if they eat it regularly."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The underlined claim is that sharks “do not develop cancer.” Ostrander and colleagues described “both benign and cancerous tumors” in sharks and related species, including “two sharks that each had two different cancers.” They would therefore say the claim is false.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed comparison",
+          "why_wrong": "Text 2 does not compare tumor rates in sharks with those in other fish."
+        },
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Neither text mentions pollution."
+        },
+        "D": {
+          "recipe": "D2 wrong side",
+          "why_wrong": "Text 2 says scientific evidence “does not support using crude cartilage extracts to treat cancer.”"
+        }
+      },
+      "models": [
+        "1.1",
+        "1.3",
+        "1.16"
+      ],
+      "word_count": 134,
+      "sources": [
+        {
+          "what": "Ostrander et al. 2004 Cancer Research (abstract): crude shark cartilage promoted as a cancer cure; alleged lack of cancer in sharks a key justification; malignant and benign neoplasms of sharks and their relatives described, including previously unreported cases from the Registry of Tumors in Lower Animals and two sharks with two cancers each; evidence supports neither the efficacy of crude cartilage extracts nor the ability of effective components to reach cancer cells",
+          "url": "https://doi.org/10.1158/0008-5472.can-04-2260"
+        }
+      ],
+      "notes": "Area: natural science (biology, medicine). Refuted by new data, easy, as in 1.1: Text 2 flatly contradicts the underlined claim. The registry is described in general terms (the abstract calls the animals lower animals). Duplicate scan: shark cancer, shark cartilage, Ostrander, tumors in sharks: no repeat (the Ostrander hit is the novelist Isabel Ostrander).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against Europe PMC abstract (Cancer Res 2004)"
+      }
+    },
+    {
+      "id": "cross_text_connections.S1_limit_degree.easy.w14b2_18",
+      "template": "S1_limit_degree",
+      "subtype": "Response prediction",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nDuring the Second World War, British newspapers attributed the success of John Cunningham, a pilot who destroyed enemy aircraft at night, to his exceptional eyesight and a diet of carrots, which are rich in vitamin A. The story concealed Britain’s new airborne radar from the enemy, but the belief behind it persisted: <u>many people still think that eating carrots improves a person’s vision.</u>\n\nText 2\n\nCarrots are an excellent source of beta-carotene, which the body converts into vitamin A. The eye requires vitamin A to produce rhodopsin, a pigment that enables vision in dim light, and people lacking the vitamin can develop night blindness. Vitamin A deficiency is a leading cause of preventable blindness among children in some regions. For people who already consume enough of the vitamin, however, eating carrots does not improve night vision.",
+      "stem": "Based on the texts, how would the author of Text 2 most likely respond to the underlined claim in Text 1?",
+      "options": [
+        "By noting that carrots may help vision only in people whose diets lack enough vitamin A",
+        "By arguing that eating large amounts of carrots can damage the eyes",
+        "By pointing out that wartime pilots relied on rhodopsin rather than on radar",
+        "By suggesting that beta-carotene improves daytime vision more than it improves night vision"
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Text 1 says that many people think “eating carrots improves a person’s vision.” The author of Text 2 explains that vitamin A from carrots helps the eye see “in dim light” and that “people lacking the vitamin can develop night blindness,” but that “for people who already consume enough of the vitamin, however, eating carrots does not improve night vision.” So the author would say the belief holds only for people who lack vitamin A.",
+      "distractors": {
+        "B": {
+          "recipe": "D1 unaddressed add-on",
+          "why_wrong": "Text 2 does not say that carrots can harm the eyes."
+        },
+        "C": {
+          "recipe": "D3 twisted detail",
+          "why_wrong": "Text 2 explains what rhodopsin does in the eye; Text 1 says the newspapers’ story concealed “airborne radar,” and neither text says pilots relied on rhodopsin instead."
+        },
+        "D": {
+          "recipe": "D1 unaddressed comparison",
+          "why_wrong": "Text 2 discusses only vision in dim light and does not compare daytime and night vision."
+        }
+      },
+      "models": [
+        "1.10"
+      ],
+      "word_count": 134,
+      "sources": [
+        {
+          "what": "Wikipedia, Carrot: beta-carotene converted to vitamin A; beta-carotene from carrots does not help people see in the dark unless they suffer from vitamin A deficiency; WWII rumour of British pilots’ night vision from carrots, actually due to radar",
+          "url": "https://en.wikipedia.org/wiki/Carrot"
+        },
+        {
+          "what": "Wikipedia, John Cunningham (RAF officer): night fighter ace; Air Ministry hid airborne interception radar; press captions credited exceptional eyesight and a diet of carrots providing vitamin A",
+          "url": "https://en.wikipedia.org/wiki/John_Cunningham_(RAF_officer)"
+        },
+        {
+          "what": "Wikipedia, Vitamin A deficiency: leading cause of preventable childhood blindness worldwide; VAD inhibits production of rhodopsin, the photopigment for low light; most common sign is night blindness",
+          "url": "https://en.wikipedia.org/wiki/Vitamin_A_deficiency"
+        }
+      ],
+      "notes": "Area: natural science (nutrition, vision) with a history frame. Limit the degree, easy, as in 1.10: the belief holds only for people lacking vitamin A. Duplicate scan: carrots with eyesight, vision, night vision, Cunningham, vitamin A deficiency: no repeat (carrot hits concern a literary excerpt, carrot pigments and mandrills).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [],
+        "status": "pass",
+        "core_claim": "confirmed against Wikipedia, John Cunningham (RAF officer) (fetched); carrot page rate-limited, vitamin A detail left as written"
+      }
+    },
+    {
+      "id": "cross_text_connections.S3_difference.easy.w14b2_19",
+      "template": "S3_difference",
+      "subtype": "Difference",
+      "tier": "easy",
+      "band_target": null,
+      "passage": "Text 1\n\nThe human brain is made up of two main kinds of cells. Neurons transmit the electrical signals underlying thought and movement, while glial cells support and protect the neurons. The brain contains about 100 billion neurons, and glial cells are far more numerous: there are roughly ten for every neuron, or approximately one trillion altogether. This tenfold ratio has been repeated for decades.\n\nText 2\n\nNeuroscientists Christopher von Bartheld, Jami Bahney, and Suzana Herculano-Houzel reviewed 150 years of attempts to count the cells of the human brain. A recently validated technique, the isotropic fractionator, finds fewer than 100 billion glial cells, about equal to or fewer than the number of neurons. The researchers note that earlier counts based on microscopic examination of tissue had indicated roughly one glial cell per neuron all along.",
+      "stem": "Which choice best describes a difference in how the author of Text 1 and the researchers in Text 2 view the makeup of the human brain?",
+      "options": [
+        "The author of Text 1 thinks that brain cells are difficult to count, while the researchers in Text 2 think that they are easy to count.",
+        "The author of Text 1 believes that glial cells greatly outnumber neurons, while the researchers in Text 2 believe the two kinds of cells are similar in number.",
+        "The author of Text 1 believes that glial cells protect neurons, while the researchers in Text 2 believe that glial cells mainly carry signals.",
+        "The author of Text 1 relies on a newer counting method than the one the researchers in Text 2 rely on."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The author of Text 1 says there are “roughly ten” glial cells “for every neuron.” The researchers in Text 2 report fewer than 100 billion glial cells, “about equal to or fewer than the number of neurons,” and note that earlier counts “had indicated roughly one glial cell per neuron.” The two texts differ on how numerous glial cells are compared with neurons.",
+      "distractors": {
+        "A": {
+          "recipe": "D1 unaddressed dimension",
+          "why_wrong": "Neither text says whether brain cells are hard or easy to count."
+        },
+        "C": {
+          "recipe": "D8 wrong dimension (invented view)",
+          "why_wrong": "Text 2 does not discuss what glial cells do; only Text 1 describes their role."
+        },
+        "D": {
+          "recipe": "D2 swapped",
+          "why_wrong": "It is the researchers in Text 2 who cite “a recently validated technique”; Text 1 names no counting method."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.14"
+      ],
+      "word_count": 132,
+      "sources": [
+        {
+          "what": "von Bartheld, Bahney, Herculano-Houzel 2016 J Comp Neurol (abstract): for half a century the brain was believed to contain about 100 billion neurons and one trillion glial cells, glia:neuron ratio 10:1; the recently validated isotropic fractionator shows a glia:neuron ratio of less than 1:1 and fewer than 100 billion glial cells; histological data always supported a 1:1 ratio; review of 150 years of cell counting",
+          "url": "https://doi.org/10.1002/cne.24040"
+        }
+      ],
+      "notes": "Area: natural science (neuroscience). Difference on one axis, as in 1.8: how numerous glia are relative to neurons. Text 2 gives no neuron total, so no option compares neuron counts. Duplicate scan: glia, glial, von Bartheld, isotropic fractionator, neuron count: no repeat; a live CoE item (w2b4_14) uses the Herculano-Houzel lab’s carnivore cortical neuron counts, a different premise, noted for reviewers.",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 2,
+        "fixes": [
+          "Text 1 gains one sentence (the ratio \"perpetuated\" for half a century, per the abstract) to bring the passage from 123 toward the easy median of 135.5"
+        ],
+        "status": "fixed",
+        "core_claim": "confirmed against Europe PMC abstract (J Comp Neurol 2016)",
+        "notes": "Judged against live CoE w2b4_14 (Jardim-Messeder, Herculano-Houzel: carnivore cortical neuron counts and brain size): same lab, different premise (glia-to-neuron ratio in humans and the 10:1 myth). Kept."
+      }
+    }
+  ],
+  "removed": [
+    {
+      "id": "cross_text_connections.S1_solution.hard.w14b2_03",
+      "reason": "lead: core evidence (sex-specific enamel proteins) repeats live CTC Wilamaya Patjxa item; no free replacement subject; cautious drop"
+    }
+  ]
+}

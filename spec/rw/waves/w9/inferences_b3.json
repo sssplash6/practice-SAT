@@ -1,0 +1,1296 @@
+{
+  "skill": "Inferences",
+  "slug": "inferences",
+  "part": "w9b3",
+  "domain": "Information and Ideas",
+  "plan": {
+    "templates": [
+      {
+        "code": "S1",
+        "name": "Controlled comparison of two groups"
+      },
+      {
+        "code": "S2",
+        "name": "Principle plus case leads to consequence (S10 trade-off folded in)"
+      },
+      {
+        "code": "S3",
+        "name": "Rule or timeline plus observation rejects a premise"
+      },
+      {
+        "code": "S4",
+        "name": "Elimination of alternatives"
+      },
+      {
+        "code": "S5",
+        "name": "Undercut leads to a hedged conclusion"
+      },
+      {
+        "code": "S6",
+        "name": "X but not Y, so Z"
+      },
+      {
+        "code": "S8",
+        "name": "Co-occurrence or repeated pattern leads to a link"
+      },
+      {
+        "code": "S9",
+        "name": "Behaviour, design or content reveals a motive or belief (S12 example folded in)"
+      },
+      {
+        "code": "S11",
+        "name": "Received view plus counterevidence leads to revision"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "inferences.S2.hard.w9b3_01",
+      "template": "S2",
+      "subtype": "T3 prediction: stress on a loaded column rises as erosion narrows it until a threshold halts erosion, so a heavier load halts it at a greater width",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Weathering and erosion sculpt sandstone into landforms such as arches and pillars. Geologists generally assumed that the weight a landform supports plays no role in preserving it and may even accelerate its weathering. Jiří Bruthans and colleagues loaded cubes of locked sand, a granular sediment with interlocking grains, and exposed them to erosion. As grains disintegrated from a cube’s sides, the same load was concentrated on a shrinking area, increasing the stress; at a critical stress, the grains behaved like strong rock and the remaining column resisted erosion. Of two pillars of identical sandstone, then, the one supporting the heavier cap rock would most likely ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "stop narrowing at a greater width than the other pillar.",
+        "erode at the same rate as the other pillar, since the weight a pillar bears does not affect its erosion.",
+        "narrow to the same width as the other pillar before its erosion stopped.",
+        "erode faster than the other pillar, since its heavier load would place greater stress on its grains."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Erosion stopped once the stress reached a critical value, and the stress rose because “the same load was concentrated on a shrinking area.” A heavier cap rock produces that critical stress over a larger area, so the more heavily loaded pillar reaches the threshold sooner, while it is still wider, and stops narrowing there.",
+      "distractors": {
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "This is the assumption the experiments overturned: the load mattered, because rising stress is what halted erosion."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Erosion stops at a critical stress, not at a fixed width; with a heavier load that stress is reached over a larger area, so the two pillars stop at different widths."
+        },
+        "D": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "A heavier load does raise the stress, but in these experiments higher stress made the grains hold together and resist erosion, not erode faster."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.11",
+        "3.34"
+      ],
+      "word_count": 106,
+      "sources": [
+        {
+          "what": "Bruthans, Soukup, Vaculikova, Filippi, Schweigstillova, Mayo, Masin, Kletetschka 2014, Nature Geoscience 7:597-601, Sandstone landforms shaped by negative feedback between stress and erosion (abstract, publisher page): gravity-induced stresses assumed to play no role in landform preservation and to increase weathering; cube of locked sand under low vertical stress, sides disintegrate into grains; as cross-sectional area under the load decreases, vertical stress increases until a critical value; then fabric interlocking makes the sediment behave like strong rock and the load-bearing pillar resists further erosion; arches, alcoves, pillars",
+          "url": "https://doi.org/10.1038/ngeo2209"
+        }
+      ],
+      "notes": "Reviewer replacement (the humpback capital-breeding draft repeated the premise of official CoE a9390104, migrating humpbacks living on stored energy). Area: natural science (geology, physical). S2 hard, T3 prediction: principle (load over a shrinking area raises stress; a critical stress halts erosion) applied to a case the paper does not test directly (two pillars, different loads), so the key follows by reasoning, not by quotation. Distractors: REV (received view), MIX (same width), CAUSE (more stress, more erosion: true first part, wrong direction). Bank check: no live, pending or official item on stress and erosion in sandstone (sandstone hits are arches as scenery, Meteora, Danxia); claimed.",
+      "band7": {
+        "verdict": "band 6",
+        "why": "Inferences hard cells carry band_target 6 (no band-7 official items for this cell); the key needs two links (stress = load over area, then the threshold reached at a larger area under a heavier load) and is never stated; D is half right (more load, more stress) and C half right (erosion stops)."
+      },
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced the subject: humpback vs sperm whale lipid stores (Irvine et al. 2017) repeated official CoE a9390104 (whether migrating humpbacks live only on stored energy); new subject Bruthans et al. 2014 sandstone stress and erosion, abstract fetched from the publisher, claimed in claims.txt"
+        ],
+        "status": "fixed",
+        "blind_note": "blind answer B was for the original humpback draft (agreed); replacement written in review, key A by construction, re-solved from passage and options"
+      }
+    },
+    {
+      "id": "inferences.S2.hard.w9b3_02",
+      "template": "S2",
+      "subtype": "T4 explanation: copying errors that match the archaeological spread, plus a drift simulation from one unit, explain how separate weight systems arose",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Weighing technology, invented around 3000 BCE between Mesopotamia and Egypt, spread across Western Eurasia over the next two millennia, and several distinct systems of weight units emerged along the way. Archaeologists Nicola Ialongo, Raphael Hermann, and Lorenz Rahmstorf found that the statistical errors of early units from Mesopotamia to Europe overlap substantially. An experiment with replica weights produced errors consistent with those in the archaeological sample, and a simulation in which such errors accumulated randomly over time, starting from a single original unit, reproduced the observed distribution of weight units. These results suggest that the separate weight systems ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "were in fact a single system, since the errors in weights from Mesopotamia and Europe overlap substantially.",
+        "arose independently in several regions whose weights happened to be made with similar precision.",
+        "were deliberately adjusted by authorities so that each region’s units would differ from its neighbors’.",
+        "may all descend from a common standard that drifted as weights were copied imprecisely over time."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The replica experiment shows that copying weights produces errors like those in the ancient sample, and a simulation in which errors “accumulated randomly over time, starting from a single original unit” reproduced the actual “distribution of weight units.” So the distinct systems need not have been planned or invented separately: they may all descend from one standard that drifted apart through repeated, slightly inaccurate copying.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Overlapping errors show that the early units are statistically close, not that they form one system; the text says “several distinct systems of weight units emerged.”"
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Similar precision fits the overlapping errors, but the simulation that reproduced the distribution started “from a single original unit,” and the technology spread from one region, which points to a shared origin, not separate inventions."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The finding is that random, unplanned error from one unit is enough to reproduce the distribution; nothing in the text points to authorities adjusting the units."
+        }
+      },
+      "models": [
+        "3.18",
+        "3.13",
+        "3.11"
+      ],
+      "word_count": 99,
+      "sources": [
+        {
+          "what": "Ialongo, Hermann, Rahmstorf 2021, PNAS 118(27):e2105873118 (abstract): weighing technology invented around 3000 BCE between Mesopotamia and Egypt, widely adopted in Western Eurasia within about 2,000 years; different weight systems emerged; statistical errors of early units between Mesopotamia and Europe overlap significantly; experiment with replica weights gives error figures consistent with the archaeological sample; simulation of the formation of primary weight systems by random propagation of error over time from a single original unit is consistent with the observed distribution of weight units; not consistent with substantial intervention of political authorities",
+          "url": "https://doi.org/10.1073/pnas.2105873118"
+        }
+      ],
+      "notes": "Area: history and archaeology (Bronze Age economy, Western Eurasia). S2 hard, T4: the mechanism (copying error) applied to the case (many systems from one unit). The paper's further claim, that political authorities did not intervene substantially, is behind distractor C being wrong but is not stated as the key. Distractors: EXT (one system), REV (independent invention), CAUSE (deliberate design).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "key D paraphrased (was an echo of “single original unit” and “errors accumulated”)",
+          "B now half right (similar precision fits the overlapping errors) and fails on the single-unit simulation; was killed at a glance by the spread of the technology"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Inferences hard cells carry band_target 6 (no band-7 official items for this cell); key paraphrased and needs the experiment plus the simulation; A and B each fit one fact (overlap, similar errors) and fail on another."
+      }
+    },
+    {
+      "id": "inferences.S2.hard.w9b3_03",
+      "template": "S2",
+      "subtype": "T2 a scholar's reasoning: more plays suited to middle-class taste in the acting editions shows the pastime had become middle-class",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Private theatricals were once an exclusive upper-class entertainment, but in the nineteenth century they spread among the emerging middle class, for whom amateur acting offered a way of negotiating class identity by emulating social elites. The middle class valued plays that were morally sound, domestic in subject, and educational. Amateurs obtained their scripts principally from acting editions published by T. H. Lacy and, later, Samuel French. Heidi Weig found that plays by women became considerably more common in these editions from the 1880s onward and that the women dramatists French favored wrote precisely such plays, leading Weig to argue that the change indicates that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "publishers had begun choosing plays mainly to suit the elite households that middle-class amateurs hoped to emulate.",
+        "women made up a growing majority of the amateur performers who bought Lacy’s and French’s acting editions.",
+        "plays by women were staged in professional theaters more often after the 1880s than before.",
+        "amateur theatricals had developed into a pastime shaped by middle-class tastes."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The middle class “valued plays that were morally sound, domestic in subject, and educational,” and the women dramatists French favored “wrote precisely such plays.” So the growing share of their work in the main source of amateur scripts shows the editions catering to middle-class taste, which Weig reads as the pastime having become a middle-class practice with its own character rather than an imitation of the elite.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Middle-class amateurs did seek to emulate elites, but the plays that grew more common suited what the middle class valued, not elite households."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text explains the change by the kind of plays these women wrote, not by who performed them, and it never says how many performers were women."
+        },
+        "C": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text concerns acting editions for amateurs at home, not professional theaters."
+        }
+      },
+      "models": [
+        "3.3",
+        "3.4",
+        "3.16"
+      ],
+      "word_count": 105,
+      "sources": [
+        {
+          "what": "Weig 2017, Nineteenth Century Theatre and Film 44(2):173-191 (abstract): private theatricals, historically an exclusive upper-class entertainment, became a widespread, primarily middle-class pastime in the nineteenth century; play-acting a way to negotiate class identity by emulating social elites; acting editions published by T. H. Lacy and Samuel French, consecutively; significant increase in plays by women from the 1880s; this increase expresses the evolution of amateur theatricals into a distinctly middle-class social practice because the female dramatists French favoured produced work congruent with bourgeois interest in morally sound, domestic topics and educational value",
+          "url": "https://doi.org/10.1177/1748372717742305"
+        }
+      ],
+      "notes": "Area: humanities and arts (theater history, publishing). S2 hard, T2: the scholar's principle (middle-class taste) plus the case (women's plays fit it) gives her conclusion. The bourgeois preference is stated as a general sentence before the finding so the key needs the link. Distractors: MIX (upper class), CAUSE (women performers), OUT (professional theaters).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "first sentence no longer states that the pastime became “primarily middle-class,” which the key restated; the key now needs the link between middle-class values and the women’s plays",
+          "key D paraphrased (dropped the echo “distinctly middle-class”)",
+          "A replaced: upper-class preference was killed at a glance; now half right (amateurs emulated elites) and fails on whose taste the plays suited"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Inferences hard cells carry band_target 6 (no band-7 official items for this cell); the key joins the stated middle-class values to the women dramatists’ plays (two sentences apart); A starts from a true premise and B offers a plausible rival cause."
+      }
+    },
+    {
+      "id": "inferences.S2.hard.w9b3_04",
+      "template": "S2",
+      "subtype": "T4 explanation: a model ties densification to citywide interaction, and medieval cities densify strongly despite hierarchical institutions",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "According to a model developed by Rudolf Cesaretti and colleagues, a city whose residents interact freely across the whole settlement should become markedly denser as its population grows, whereas in a city where hierarchical institutions constrain social interaction, settled area should increase almost in proportion to population. Social life in medieval European cities was organized by institutions such as guilds, the church, and municipal bodies. Analyzing the settled area and population of 173 European cities in the early fourteenth century, the researchers found strong densification with population size, similar to the pattern in contemporary cities, suggesting that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "most medieval cities were divided into separate neighborhoods whose residents seldom interacted with one another.",
+        "guilds, the church, and similar bodies probably did little to keep residents from mixing across the whole city.",
+        "medieval institutions encouraged residents to interact more widely than residents of contemporary cities do.",
+        "estimates of medieval populations are too uncertain to support any conclusion about how dense the cities were."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The model predicts strong densification only where residents “interact freely across the whole settlement”; where hierarchical institutions constrain interaction, area should grow almost in proportion to population. The 173 medieval cities showed “strong densification,” the first pattern, so the institutions that organized medieval social life probably did not much limit how widely residents mixed.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Divided neighborhoods with little contact would, under the model, make area grow almost in proportion to population; the cities instead grew strongly denser."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The data fit wide interaction, but the pattern was “similar to” that of contemporary cities; nothing shows medieval residents interacting more widely than modern ones, or institutions encouraging it."
+        },
+        "D": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The researchers analyzed population and area data for 173 cities and drew a conclusion from them; nothing in the text suggests the estimates are too uncertain to use."
+        }
+      },
+      "models": [
+        "3.16",
+        "3.33",
+        "3.12"
+      ],
+      "word_count": 98,
+      "sources": [
+        {
+          "what": "Cesaretti, Lobo, Bettencourt, Ortman, Smith 2016, PLoS ONE 11(10):e0162678 (abstract and text): two related models with differing predictions for the population-area relationship depending on the level of social mixing; with full mixing (H = 1) density rises strongly with population (exponent 2/3); the hierarchical interaction model predicts the exponent approaches 1 where interactions were constrained by hierarchical institutions, and a segregated settlement has area proportional to population; settled area and population of 173 European cities from the early fourteenth century; strong densification with city population size, consistent with contemporary cities; no statistically significant influence of hierarchical institutions (guilds, church, municipal organizations) on agglomeration effects",
+          "url": "https://doi.org/10.1371/journal.pone.0162678"
+        }
+      ],
+      "notes": "Area: history and social science (medieval urban history, settlement scaling). S2 hard, T4: the model's two predictions plus the observed densification, so institutions did not restrict mixing much, as the paper concludes. Model wording simplified from the text (exponent 2/3 for full mixing, near 1 when constrained). Distractors: REV (segregation), CMP (modern denser), EXT (data unusable).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key B paraphrased (was an echo of “hierarchical institutions constrain social interaction”)",
+          "C replaced: a modern-institutions explanation was off the point; now half right (wide interaction) with an unsupported comparison"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Inferences hard cells carry band_target 6 (no band-7 official items for this cell); the key applies the model’s two predictions to the observed pattern (two links); C keeps the right conclusion and adds a comparison the data do not support."
+      }
+    },
+    {
+      "id": "inferences.S2.hard.w9b3_05",
+      "template": "S2",
+      "subtype": "T3 prediction: competition lowers the payoff of a skill many others share, so newcomers should take up the unused cue",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Social learning is frequently credited with making animal groups behaviorally uniform, since individuals can copy the successful behavior of those around them. Under competition, however, the payoff from a foraging skill can shrink as more group members rely on it, because they all pursue the same food. Naama Aljadeff, Luc-Alain Giraldeau, and Arnon Lotem introduced naive house sparrows into groups of foraging specialists, all of which found food by using one particular cue although an alternative cue was also available. Given this reasoning, the researchers would expect the newcomers to ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "adopt the specialists’ cue, since watching the specialists would show them that this cue reliably leads to food.",
+        "split their foraging evenly between the two cues, since neither cue would give them a clear advantage.",
+        "tend to specialize in the cue that none of the established group members were using.",
+        "leave the groups of specialists to search for food in places where fewer competitors were present."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text's reasoning is that a skill pays less as “more group members rely on it,” because they compete for the same food. In these groups every specialist used one cue, so a newcomer would gain more from the cue nobody was using; the researchers would therefore expect the newcomers to learn the alternative cue, as the study found.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Copying the specialists is what the received view of social learning predicts; under the competition reasoning in the text, the shared cue is the one that pays least."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Under the text’s reasoning the two cues do not pay equally: the one every specialist already uses pays least, so the unused cue offers the clear advantage."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text concerns which cue the newcomers learn within the group, not whether they leave to forage elsewhere."
+        }
+      },
+      "models": [
+        "3.2",
+        "3.13",
+        "3.11"
+      ],
+      "word_count": 91,
+      "sources": [
+        {
+          "what": "Aljadeff, Giraldeau, Lotem 2020, Proceedings of the Royal Society B 287:20201259 (abstract): recent studies emphasize social learning promoting conformity and uniformity; negative frequency-dependent learning impedes conformity; under competition social foragers develop diversity in foraging specialization; naive house sparrows introduced into groups of foraging specialists did not conform but learned to use the alternative food-related cues, forming groups of complementary specialists; benefit from socially acquired skills diminishes through competition",
+          "url": "https://doi.org/10.1098/rspb.2020.1259"
+        }
+      ],
+      "notes": "Area: natural science (animal behaviour, birds). S2 hard, T3: principle (payoff of a skill falls with the number using it) applied to the case (every specialist used one cue), so newcomers should take the other cue; the study found this. The setup is simplified to one cue used by the specialists and one alternative, as the abstract implies ('learned to use the alternative food-related cues'). Distractors: REV (conformity), EXT (both cues), OUT (leaving the group).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key C paraphrased (was an echo of “alternative cue”)",
+          "B rewritten as a plausible even-split strategy that fails on the competition reasoning"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Inferences hard cells carry band_target 6 (no band-7 official items for this cell); the key applies the competition principle to the one-cue groups (two links); A is the received social-learning view and B a near miss."
+      }
+    },
+    {
+      "id": "inferences.S3.hard.w9b3_06",
+      "template": "S3",
+      "subtype": "T1 dating: earthquake damage confined to one masonry style places that style before 749 CE, earlier than the accepted Ayyubid founding",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Qal’at al-Subayba, or Nimrod Fortress, overlooks the town of Banias on the ancient road from Tyre to Damascus. Its founding is widely attributed to the Ayyubid dynasty in the thirteenth century, an attribution resting mainly on interpretations of historical texts. The fortress, however, combines several distinct masonry styles, and Alon Margalit found that its earthquake damage follows style rather than location. Massive masonry with Hellenistic characteristics is the most extensively damaged, Crusader masonry less so, and Ayyubid and Mamluk masonry not at all. Concluding that powerful earthquakes struck the fortress in 749 CE and 1202 CE and that the earlier one devastated the massive masonry, Margalit reasoned that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the massive Hellenistic-style masonry had probably been added by Ayyubid builders imitating an older style.",
+        "the fortress’s Crusader sections were probably built shortly after the earthquake of 1202 CE.",
+        "at least part of the fortress was standing centuries before the Ayyubids are thought to have founded it.",
+        "the massive Hellenistic-style sections suffered the most because they had been built on less stable ground than the later sections were."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Damage “follows style rather than location,” and the oldest-looking masonry, “Massive masonry with Hellenistic characteristics,” is the most heavily damaged. Since Margalit attributes that damage to the earthquake of 749 CE, the massive sections must already have been standing by then, centuries before the thirteenth-century Ayyubid founding the text describes. So some of the fortress predates the Ayyubids by centuries.",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The massive masonry was devastated by the earthquake of 749 CE, so it was standing long before the thirteenth-century Ayyubids could have added it."
+        },
+        "B": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The Crusader masonry is damaged, and the only earthquakes named are those of 749 and 1202 CE, so it must have been standing by 1202 CE rather than built after that earthquake."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says the damage “follows style rather than location,” which rules out explaining it by where the sections were built."
+        }
+      },
+      "models": [
+        "2.5",
+        "3.32",
+        "3.5"
+      ],
+      "word_count": 109,
+      "sources": [
+        {
+          "what": "Margalit 2018, Heritage Science 6:62 (abstract): Qal'at al-Subayba (Nimrod Fortress) above Banias on the ancient highway from Tyre to Damascus; current theory, widely accepted, attributes the founding to the Ayyubids, relying on interpretation of historical sources; Massive, Crusader, Ayyubic and Mamluk masonry styles; earthquake damage correlated with masonry rather than geography; Massive most damaged, Crusader less, Ayyubic and Mamluk spared; fortress hit by the earthquakes of AD 749 and AD 1202; the 749 earthquake devastated the Massive masonry, which has Hellenistic characteristics",
+          "url": "https://doi.org/10.1186/s40494-018-0227-9"
+        },
+        {
+          "what": "Nimrod Fortress, Ayyubid structure built between 1229 and 1290, builder al-Aziz Uthman (date of the accepted founding)",
+          "url": "https://en.wikipedia.org/wiki/Nimrod_Fortress"
+        }
+      ],
+      "notes": "Area: history and archaeology (medieval Levant). S3 hard: the accepted founding date (13th century) is rejected by damage dated to 749 and 1202 CE. Key paraphrases the paper's conclusion (fortress founded before the Ayyubids, Margalit suggests by Greco-Syrians) without the Hellenistic claim. Distractors: CAUSE (Ayyubids imitated styles), MIX (Crusader sections after 1202, but they are damaged), REV (location, ruled out by the text).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 5,
+        "fixes": [
+          "A rewritten so that it fails only on the 749 CE date (the old A, Ayyubids imitating earlier styles to blend in, was off the point)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Inferences hard cells carry band_target 6 (no band-7 official items for this cell); the key needs the damage-by-style finding, the 749 CE date and the accepted founding date together; A and B each fail only on a date."
+      }
+    },
+    {
+      "id": "inferences.S9.hard.w9b3_07",
+      "template": "S9",
+      "subtype": "T2 belief or motive: equal investment where the community can see it, some bias in private, so conformity depends on visibility",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Among Himba pastoralists in northwestern Namibia, paternity is frequently uncertain, yet Himba norms of social fatherhood hold that a man should invest equally in all his wife’s children, biological or not. Anthropologists Sean Prall and Brooke Scelza asked Himba men whether they believed they had fathered each of their wives’ children and compared those assertions with several distinct measures of paternal investment. For investments highly visible to the community, such as brideprice payments, paternity confidence made no detectable difference, but some more private decisions showed evidence of its influence, suggesting that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "most Himba men are so unsure of their paternity that they cannot tell which of their children to favor.",
+        "the Himba norm of social fatherhood developed because paternity is so frequently uncertain among the Himba.",
+        "Himba men invest more in children they believe are not theirs when others are watching, to make up for investing less in them in private.",
+        "Himba men may follow the expectation of equal investment more closely when their choices are open to the community’s view."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "In investments “highly visible to the community,” paternity confidence “made no detectable difference,” but “some more private decisions showed evidence of its influence.” The difference between the two kinds of choices points to visibility: men may keep to the norm of equal investment more closely when the community can see what they do.",
+      "distractors": {
+        "A": {
+          "recipe": "half the evidence (PART)",
+          "why_wrong": "The men did say whether they believed they had fathered each child, and their private decisions showed some effect of that belief, so they are not unable to tell whom to favor."
+        },
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text describes how men behave under the norm, not where the norm came from; nothing in the study addresses why it arose."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "In visible investments the researchers found no effect of paternity confidence, meaning equal treatment, not extra investment in children men believed were not theirs."
+        }
+      },
+      "models": [
+        "3.6",
+        "3.19",
+        "3.22"
+      ],
+      "word_count": 92,
+      "sources": [
+        {
+          "what": "Prall, Scelza 2020, Proceedings of the Royal Society B 287:20192890 (abstract): Himba pastoralists, high paternity uncertainty, strong norms of social fatherhood with men expected to invest equally in biological and non-biological offspring; paternity assertions by fathers; for highly visible investments such as brideprice payments no evidence of investment biased by paternity confidence; more private investment decisions show some evidence of sex-specific titration",
+          "url": "https://doi.org/10.1098/rspb.2019.2890"
+        }
+      ],
+      "notes": "Area: social science (anthropology, Namibia). S9 hard, T2: visible vs private behaviour reveals what drives conformity. The key is hedged (may, partly) and stops at the visibility contrast, which the paper discusses as public vs private domains. Namibia location: Himba of northwestern Namibia (paper and general knowledge; kept as setting only). Distractors: PART (cannot tell, but private choices track belief), CAUSE (origin of the norm), EXT (more in public, but the finding is no bias).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "key D paraphrased (was an echo of “norm” and “others can see”)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Inferences hard cells carry band_target 6 (no band-7 official items for this cell); the key generalizes the visible versus private contrast into a claim about conformity; C reverses the direction, B offers a rival origin story."
+      }
+    },
+    {
+      "id": "inferences.S9.hard.w9b3_08",
+      "template": "S9",
+      "subtype": "T4 function: an organ whose fluid targets bacteria of unhealthy eggs and is strongest in the caring male type serves egg care",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "The plainfin midshipman (Porichthys notatus), a marine toadfish, has two kinds of reproductive males: large “guarder” males, which care for the eggs in their nests, and small “sneaker” males, which provide no care. Both types have accessory glands, extra reproductive organs that develop as outgrowths of the testes or sperm ducts, but guarders’ glands are considerably larger relative to their body size. Meghan Pepler and colleagues found that fluid from the glands strongly inhibited the growth of bacteria associated with unhealthy eggs, had no effect on bacteria isolated from healthy eggs, and was especially potent in extracts from guarders, suggesting that the glands ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "allow sneaker males to protect the eggs they fertilize in guarders’ nests from bacteria associated with unhealthy eggs.",
+        "probably contribute to the care that guarder males give to the eggs in their nests.",
+        "help guarder males tell which of the eggs in their nests have become unhealthy.",
+        "are larger in guarder males simply because guarders have larger bodies than sneakers do."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The fluid targets bacteria “associated with unhealthy eggs” while sparing those from healthy eggs, and it is strongest, with the largest glands, in guarders, the males that “care for the eggs in their nests.” An organ whose effect is aimed at bacteria linked to unhealthy eggs and is most developed in the caring males most likely serves that care.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "Sneaker males “provide no care,” and their glands are smaller and less potent; the egg-protecting role fits the guarders, not the sneakers."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The fluid is linked to unhealthy eggs, but what it does is inhibit the growth of their bacteria; nothing in the text concerns telling healthy eggs from unhealthy ones."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The guarders’ glands are “considerably larger relative to their body size,” so body size alone does not explain the difference."
+        }
+      },
+      "models": [
+        "3.22",
+        "3.19",
+        "1.9"
+      ],
+      "word_count": 104,
+      "sources": [
+        {
+          "what": "Pepler, Hindra, Miller, Elliot, Balshine 2021, Proceedings of the Royal Society B 288:20202873 (abstract): marine toadfish Porichthys notatus with large care-providing guarder males and small non-caring sneaker males; accessory glands are outgrowths of the testes or sperm duct; guarder glands much larger relative to body size; gland fluids strongly inhibit growth of bacterial genera associated with unhealthy eggs and have no effect on strains isolated from healthy eggs; effect particularly pronounced in guarder extracts; healthy and unhealthy eggs have distinct microbial communities; suggests a care function mediated by antimicrobial agents",
+          "url": "https://doi.org/10.1098/rspb.2020.2873"
+        }
+      ],
+      "notes": "Area: natural science (fish reproductive biology, Pacific North America). S9 hard: the design of the organ (selective antibacterial effect, strongest in the caring male type) reveals its purpose. Key hedged (may). Distractors: MIX (sneakers), REV (all bacteria; the paper found distinct microbial communities), CAUSE (attracting females).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key B paraphrased (was an echo of “protect the eggs” and “harmful bacteria”)",
+          "C replaced: “kill bacteria of all kinds” was killed by one stated fact; now a detection role that fits the unhealthy-egg link but not the inhibition",
+          "D replaced: female attraction was off the point; now fails on “relative to their body size”"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Inferences hard cells carry band_target 6 (no band-7 official items for this cell); the key joins the selective effect to the caring male type; C and D each misuse one detail (unhealthy eggs, gland size)."
+      }
+    },
+    {
+      "id": "inferences.S4.hard.w9b3_09",
+      "template": "S4",
+      "subtype": "T4 explanation: a sex-ratio skew that tracks family survival rules out unequal conception and points to male mortality",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "A skewed sex ratio among juvenile animals can arise either because one sex was more numerous at fertilization or because one sex died more frequently during development. Paloma Morán and colleagues crossed brown trout (Salmo trutta) within and between three populations and used a genetic marker to determine the sex of the offspring one month after hatching. The proportion of males ranged widely, from 15% to 90%, and did not differ between pure and hybrid families. Families with high survival had balanced or male-biased ratios, whereas families with low survival were female-biased, suggesting that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the imbalance arose mainly because more males than females died before the offspring were sexed.",
+        "crossing trout from different populations reduced the survival of male embryos more than that of female embryos.",
+        "families with low survival had produced fewer male than female embryos at fertilization.",
+        "female brown trout embryos are more vulnerable than male embryos when conditions for survival are poor."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The text offers two possible causes of a skewed ratio: one sex being “more numerous at fertilization” or one sex dying “more frequently during development.” Families with high survival, whose ratios best reflect the numbers produced at fertilization, were balanced or male-biased, while families “with low survival” were female-biased. The skew therefore appears where many offspring died, which points to deaths rather than fertilization: males most likely died at higher rates during development.",
+      "distractors": {
+        "B": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The ratios “did not differ between pure and hybrid families,” so the text gives no reason to tie the loss of males to crossing populations."
+        },
+        "C": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "An unequal split at fertilization would not explain why the female bias appears only in families with low survival; the link to survival points to deaths during development."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Low-survival families were female-biased, meaning more females than males survived; that points to greater male, not female, vulnerability."
+        }
+      },
+      "models": [
+        "2.17",
+        "3.23",
+        "3.1"
+      ],
+      "word_count": 95,
+      "sources": [
+        {
+          "what": "Moran, Labbe, Garcia de Leaniz 2016, Biology Letters 12:20160693 (abstract): juvenile sex ratios often assumed equal in species with genetic sex determination; brown trout from three populations artificially crossed; genetic marker sexed offspring of pure and hybrid crosses; sex ratios one month after hatching ranged 0.15 to 0.90; families with high survival produced balanced or male-biased ratios, low survival significantly female-biased, suggesting males sustain higher mortality during development; no difference between pure and hybrid families",
+          "url": "https://doi.org/10.1098/rsbl.2016.0693"
+        }
+      ],
+      "notes": "Area: natural science (fish biology, Europe). S4 hard: two named alternatives (unequal fertilization vs differential death); the survival link eliminates the first. The paper also notes sire x dam interactions that may point to genetic incompatibility; left out, as the item does not rest on it. Distractors: MIX (hybrid crosses, contradicted), CAUSE (fertilization alternative, does not fit the survival link), REV (female vulnerability).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key A paraphrased (was an echo of the first sentence’s “died more frequently during development”)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Inferences hard cells carry band_target 6 (no band-7 official items for this cell); the key needs the two named alternatives plus the survival link that rules out the first; D reverses the sex and C is the eliminated alternative."
+      }
+    },
+    {
+      "id": "inferences.S6.hard.w9b3_10",
+      "template": "S6",
+      "subtype": "T4 explanation: close-ups change viewers' tendency to attend to one character's mind but not their general ability, so the effect works through attention",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Shot scale, the apparent distance between the camera and its subject, is one of a filmmaker’s basic choices. To learn how it shapes viewers’ thinking about characters’ minds, Brendan Rooney and Katalin Bálint showed 136 participants manipulated film scenes in which a character appeared either in close-up or in a long shot. Close-ups were associated with a greater tendency to recognize the character’s mental states when the character’s expression was sad but not when it was neutral; the effect did not extend to other characters, and viewers’ general ability to recognize mental states, known as theory of mind, was unaffected. These results suggest that close-ups ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "improve viewers’ general ability to recognize mental states, but only when the characters shown display strong emotions.",
+        "may lead viewers to attend to what the pictured character feels without making them better at understanding minds in general.",
+        "lead viewers to think more about the mental states of every character in a scene, not only the character shown in close-up.",
+        "are more effective than long shots at conveying a character’s neutral facial expression to viewers."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Close-ups raised the “tendency to recognize the character’s mental states” for the character shown, but the effect “did not extend to other characters,” and “general ability” was “unaffected.” A change confined to the pictured character, with no change in skill, points to close-ups directing viewers’ attention to that character’s feelings rather than improving their ability.",
+      "distractors": {
+        "A": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The sad-expression effect was on viewers’ tendency, not their ability; the text says “general theory of mind ability was unaffected.”"
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says the effect “did not transfer to other characters,” so it was limited to the character shown."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "With a neutral expression, close-ups produced no greater tendency to recognize mental states, and the text gives no evidence that they convey neutral expressions better."
+        }
+      },
+      "models": [
+        "3.20",
+        "3.25",
+        "3.29"
+      ],
+      "word_count": 106,
+      "sources": [
+        {
+          "what": "Rooney, Balint 2017, Frontiers in Psychology 8:2349 (abstract): research debates effects of narrative fiction on Theory of Mind (recognition of mental states in others and self); manipulated film scenes, between-subject experiment, N = 136; close-up shots (vs long shots) of a character associated with higher ToM tendency when the facial expression was sad but not neutral; effect did not transfer to other characters; no observable effect on general ToM ability; shot scale elicits ToM responses by directing attention toward character mental states rather than improving general ability",
+          "url": "https://doi.org/10.3389/fpsyg.2017.02349"
+        }
+      ],
+      "notes": "Area: social science and arts (psychology of film). S6 hard: close-up vs long shot differ in tendency for the shown character only, and not in ability, so the mechanism is attention, as the authors conclude. Distractors: MIX (tendency read as ability), REV (spreads to all characters), CMP (neutral expressions).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "opening reframed on shot scale: the draft opened on the debate over whether fiction improves theory of mind, the premise of pending cross_text_connections.S1_limit_degree.medium.w6b1_11 (Dodell-Feder and Tamir); the item now rests only on the film-technique finding",
+          "key B paraphrased (was an echo of “sharpening their overall skill”)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Inferences hard cells carry band_target 6 (no band-7 official items for this cell); the key combines three findings (sad not neutral, no transfer, no ability change); A confuses tendency with ability, a near miss."
+      }
+    },
+    {
+      "id": "inferences.S11.hard.w9b3_11",
+      "template": "S11",
+      "subtype": "T1 revision: mature coral fragments cut below the size at first reproduction still reproduce, so size does not govern reproductive capacity",
+      "tier": "hard",
+      "band_target": 6,
+      "passage": "Like many animals with a single, unitary body, corals have been thought to delay reproduction until a colony reaches a critical size. Because coral colonies frequently lose tissue through partial death or break into fragments, however, a colony’s size can be a misleading guide to its age. Hanna Rapuano, Tom Shlesinger, Yossi Loya, and colleagues cut sexually mature colonies of five coral species into fragments smaller than each species’ known size at first reproduction and then raised the fragments for prolonged periods. Most of the fragments were reproductive regardless of their size, and growth rates hardly affected reproduction, suggesting that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "corals that have reached maturity may stay able to reproduce even after shrinking below the size thought to be needed.",
+        "fragments cut from mature coral colonies grow more quickly than colonies of the same size that have never reproduced.",
+        "coral colonies that break into fragments produce more offspring overall than colonies that remain intact.",
+        "the five coral species studied reach reproductive maturity at a smaller size than earlier studies had reported."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The fragments came from colonies that were already “sexually mature” but were cut smaller than the “known size at first reproduction,” and most still reproduced “regardless of their size.” So the received idea that reproduction depends on reaching a critical size does not hold for these corals: once maturity is reached, reproduction may continue even at small sizes.",
+      "distractors": {
+        "B": {
+          "recipe": "detail echo (ECHO)",
+          "why_wrong": "The text mentions growth rates only to say they “hardly affected reproduction”; it never compares how fast fragments and never-reproduced colonies grow."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study did not measure how many offspring fragmented and intact colonies produce; it found only that small fragments could still reproduce."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The fragments were pieces of colonies that had already matured, so they show nothing about the size at which young colonies first reach maturity."
+        }
+      },
+      "models": [
+        "3.24",
+        "3.5",
+        "3.26"
+      ],
+      "word_count": 101,
+      "sources": [
+        {
+          "what": "Rapuano, Shlesinger, Roth, Bronstein, Loya 2023, iScience 26(5):106533 (abstract): like unitary organisms, coral colonies seemingly delay reproduction until reaching a critical size; partial mortality and fragmentation distort colony size-age relationships; sexually mature colonies of five coral species fragmented into sizes below the known size at first reproduction and nurtured for prolonged periods; most fragments reproductive regardless of size, growth rates hardly affected reproduction; once puberty is reached corals retain reproductive capacity irrespective of colony size",
+          "url": "https://doi.org/10.1016/j.isci.2023.106533"
+        }
+      ],
+      "notes": "Area: natural science (marine biology, Red Sea corals). S11 hard: received view (critical size) plus counterevidence (small mature fragments reproduce). Key hedged (may) and kept to retained capacity, as the abstract states, not the title's broader claim about onset. 2023 paper, slightly past CB's usual range. Distractors: ECHO (growth rates), CMP (offspring counts), MIX (maturity size of young colonies, but the fragments were already mature).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "key A shortened and paraphrased (was the longest option and echoed “size at first reproduction”)"
+        ],
+        "status": "fixed"
+      },
+      "band7": {
+        "verdict": "band 6",
+        "why": "Inferences hard cells carry band_target 6 (no band-7 official items for this cell); the key revises the received view from the fragment result; D (a smaller maturity size) is the close trap, since the fragments were already mature."
+      }
+    },
+    {
+      "id": "inferences.S11.medium.w9b3_12",
+      "template": "S11",
+      "subtype": "T1 revision: injury pattern on armor points to tail clubs used in fights between rivals rather than against predators",
+      "tier": "medium",
+      "passage": "Ankylosaurid dinosaurs were heavily armored plant eaters whose tails ended in bony clubs, and these clubs have long been seen as defensive weapons used against predatory theropod dinosaurs. Examining a skeleton of Zuul crurivastator, Victoria Arbour, Lindsay Zanno, and David Evans found injured osteoderms, or armor plates, concentrated on the flanks near the hips rather than distributed randomly across the body, a pattern consistent with blows from a rival swinging its tail sideways. Finding no convincing evidence that predation shaped the club’s evolution, the researchers concluded that the tail clubs ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "were too heavy to be swung with enough force to injure another ankylosaurid.",
+        "probably evolved mainly for fights between ankylosaurids, though they could also have been used against predators.",
+        "evolved to protect the flanks and hips, the parts of an ankylosaurid’s body that theropods most often attacked.",
+        "were used mostly by young ankylosaurids, whose armor plates had not yet fully developed."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The injuries cluster “on the flanks near the hips,” the pattern expected from “a rival swinging its tail sideways,” and the researchers found “no convincing evidence that predation shaped the club’s evolution.” Together these point to the clubs evolving mainly for combat among ankylosaurids, which does not rule out occasional use against predators.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The researchers attribute the injuries to blows from a rival’s tail, which means the clubs could injure another ankylosaurid."
+        },
+        "C": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The text links the flank injuries to rivals, not theropods, and says nothing about where theropods attacked; a club does not protect the flanks."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about the age of the animals that used the clubs or about young ankylosaurids’ armor."
+        }
+      },
+      "models": [
+        "2.4",
+        "2.13",
+        "2.15"
+      ],
+      "word_count": 91,
+      "sources": [
+        {
+          "what": "Arbour, Zanno, Evans 2022, Biology Letters 18(12):20220404 (abstract): ankylosaurids heavily armoured herbivores with tail clubs widely considered defensive adaptations against predatory theropods; pathological osteoderms in the holotype of Zuul crurivastator localized to the flanks in the hip region rather than distributed randomly, consistent with lateral tail-swinging and ritualized combat; no convincing evidence for predation as a key selective pressure; tail club could have been used in defence when needed, but sexual selection drove its evolution",
+          "url": "https://doi.org/10.1098/rsbl.2022.0404"
+        }
+      ],
+      "notes": "Area: natural science (paleontology, North America). S11 medium: received view (defense) plus counterevidence (injury pattern), key the revised view with the paper's own hedge that defensive use remains possible. The paper's sexual-selection framing is reduced to 'fights between ankylosaurids'. Distractors: REV (cannot injure), MIX (flank injuries moved to theropods), OUT (young animals).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "register eased (herbivores, widely been considered, holotype specimen replaced with plainer words); the skeleton is the holotype, now just “a skeleton”"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S2.medium.w9b3_13",
+      "template": "S2",
+      "subtype": "T3 application: climate standards built on crack initiation in undamaged material, applied to old panels whose cracked gesso is less vulnerable",
+      "tier": "medium",
+      "passage": "Museums control temperature and relative humidity closely because painted wood is highly vulnerable to swings in both. The climate standards they follow were worked out from the point at which cracks begin to form in undamaged, usually new, material. Most historical panel paintings, however, already carry a network of fine cracks called craquelure. Using laboratory tests and computer modeling of gesso, the brittle layer beneath the paint, Łukasz Bratasz and colleagues found that once such cracks are closely enough spaced, the layer is saturated with fractures, and the painting becomes much less vulnerable to climate swings than an undamaged one. For many historical panel paintings, then, the current standards ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "were designed with paintings that already carry craquelure in mind.",
+        "should be made stricter, since craquelure shows that these paintings have already been damaged.",
+        "matter less for panel paintings than for paintings on canvas.",
+        "may be stricter than these paintings actually need."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The standards come from the point at which cracks form “in undamaged, usually new, material,” but most historical panels already carry craquelure, and a panel whose cracks have reached saturation is “much less vulnerable to climate swings than an undamaged one.” Standards set to protect undamaged material may therefore demand tighter control than such paintings require.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The standards were derived from crack formation “in undamaged, usually new, material,” not from paintings that already have craquelure."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Craquelure is indeed damage, but the finding is that a panel with saturated cracks is less vulnerable to climate swings, which argues for looser, not stricter, control."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text concerns panel paintings only; it says nothing about paintings on canvas."
+        }
+      },
+      "models": [
+        "2.3",
+        "2.12",
+        "2.22"
+      ],
+      "word_count": 110,
+      "sources": [
+        {
+          "what": "Bratasz, Akoglu, Kekicheff 2020, Heritage Science 8:11, Fracture saturation in paintings makes them less vulnerable to environmental variations in museums (abstract, publisher page): current environmental specifications derived from crack initiation in undamaged, usually new, material; historical paintings exhibit craquelure; painted wood among the objects most vulnerable to relative humidity and temperature fluctuations; fracture toughness of the gesso ground measured experimentally, finite element modelling; fracture saturation when crack spacing exceeds about 5 times gesso thickness; a panel painting with developed craquelure is significantly less vulnerable to climate variations than an undamaged one; aim of reducing museum energy use",
+          "url": "https://doi.org/10.1186/s40494-020-0352-0"
+        }
+      ],
+      "notes": "Reviewer replacement (the gold-leaf draft, an X-ray technique showing which workshop applied the gold, repeated the idea of official CID 2.12, Niziolek’s XRF signatures pinpointing which kilns made the bowls). Area: humanities and arts (painting conservation, museums). S2 medium: principle (standards built on undamaged material) plus case (old panels with saturated craquelure are less vulnerable), so the standards may be stricter than needed. “Significantly less vulnerable” given as “much less vulnerable”; the S/t figure left out. Distractors: REV, REV with a true first clause, CMP. Bank check: no item on craquelure, fracture saturation or museum climate specifications; claimed.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [
+          "replaced the subject: gold leaf in Italian panels (MacLennan et al. 2019) repeated the idea of official CID 2.12 (a material signature identifies the workshop) and sat beside w9b3_17 (materials identify who made the art) in this batch; new subject Bratasz et al. 2020 fracture saturation, abstract fetched from the publisher, claimed in claims.txt"
+        ],
+        "status": "fixed",
+        "blind_note": "blind answer D was for the original gold-leaf draft (agreed); replacement written in review, key D by construction, re-solved from passage and options"
+      }
+    },
+    {
+      "id": "inferences.S5.medium.w9b3_14",
+      "template": "S5",
+      "subtype": "T5 evidential status: a culture-climate correlation is confounded by shared ancestry, neighbors and covarying variables",
+      "tier": "medium",
+      "passage": "Cuisines in hot countries tend to be spicier, and this pattern has been explained as a cultural adaptation: many spices have antimicrobial effects, so using them could lower the risk of foodborne infection, which is greater in hot climates. Correlations between culture and environment are difficult to interpret, however. Many cultural traits are inherited together from shared ancestors, neighboring cultures face similar conditions, and many features of cultures and environments tend to vary together. For these reasons, Lindell Bromham and colleagues, who analyzed 33,750 recipes from 70 cuisines, would most likely argue that the link between hot climates and spicy food ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "proves that people in hot countries chose spices for their flavor rather than for their effects on health.",
+        "would be difficult to account for unless spices protected people in hot countries from infection.",
+        "is not on its own strong evidence that spices were adopted to reduce the risk of infection.",
+        "shows that neighboring cultures borrow recipes from one another more often than distant cultures do."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The text lists three reasons a culture-climate correlation can arise without one causing the other: traits “inherited together from shared ancestors,” neighbors “exposed to similar conditions,” and variables that “vary together.” Any of these could produce the link between heat and spice, so the link alone does not establish that spices were adopted against infection.",
+      "distractors": {
+        "A": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "Questioning the infection explanation does not prove a different one; the text says nothing about flavor, and a claim of proof goes far beyond what the reasoning allows."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text offers several other ways the link could arise, so it would not be hard to account for without the infection explanation."
+        },
+        "D": {
+          "recipe": "detail echo (ECHO)",
+          "why_wrong": "The text mentions that neighboring cultures share conditions, but it never compares how often near and distant cultures borrow recipes."
+        }
+      },
+      "models": [
+        "2.18",
+        "2.11",
+        "2.20"
+      ],
+      "word_count": 102,
+      "sources": [
+        {
+          "what": "Bromham, Skeels, Schneemann, Dinnage, Hua 2021, Nature Human Behaviour 5:878-891 (abstract): spicier food in hot countries explained as an adaptation, spices with antimicrobial effects reducing foodborne infection risk; correlations between culture and environment difficult to interpret because many cultural traits are inherited together from shared ancestors, neighbouring cultures are exposed to similar conditions, and many variables covary; 33,750 recipes from 70 cuisines with 93 spices; spice use not explained by temperature; patterns not consistent with infection mitigation",
+          "url": "https://doi.org/10.1038/s41562-020-01039-8"
+        }
+      ],
+      "notes": "Area: social science (cultural evolution, food). S5 medium: rival sources of the correlation leave the adaptation claim unestablished. The paper goes further (spice use not explained by temperature, linked to health and poverty); the item asks only what the confounds imply, which the authors state. 'Would most likely argue' frames it as their reasoning. Distractors: EXT (proves flavor), REV (hard to explain otherwise), ECHO (recipe borrowing).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "register eased slightly (“cultural and environmental variables” to “features of cultures and environments”, “are exposed to” to “face”)"
+        ],
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "inferences.S1.medium.w9b3_15",
+      "template": "S1",
+      "subtype": "T1 conclusion: a chance breakdown of contact tracing that hit some areas harder, followed by more infections there",
+      "tier": "medium",
+      "passage": "Contact tracing, which identifies and notifies people exposed to an infected person, is a cornerstone of epidemic control, but its effectiveness is difficult to evaluate with a randomized trial. In late September 2020, a coding error involving spreadsheet data used by England’s health authorities meant that 15,841 COVID-19 cases, roughly 20% of all cases, did not receive timely contact tracing. By chance, some areas were affected far more severely than others. Researchers Thiemo Fetzer and Thomas Graeber found that the more severely affected areas subsequently recorded more new infections and more COVID-19 deaths, suggesting that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "timely contact tracing had substantially reduced the spread of COVID-19 in England.",
+        "the areas most affected by the error had already been reporting the most cases before the error occurred.",
+        "spreadsheet errors have caused more outbreaks of disease than failures of contact tracing have.",
+        "the cases that were not traced on time were more severe than the cases that were traced on time."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "The error stopped timely contact tracing for some cases, and “By chance, some areas were affected far more severely than others,” so the areas differed mainly in how much tracing was lost. Since those areas then had “more new infections and more COVID-19 deaths,” the loss of tracing most likely allowed more spread, meaning that tracing done on time reduced it.",
+      "distractors": {
+        "B": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text says the areas were affected by chance (“By chance, some areas were affected”), not because they already had more cases; it gives no information about earlier case counts."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study concerns one error that interrupted contact tracing; it does not compare how often spreadsheet errors and tracing failures cause outbreaks."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The finding is about later infections and deaths in the affected areas, not about how severe the untraced cases themselves were."
+        }
+      },
+      "models": [
+        "1.4",
+        "2.10"
+      ],
+      "word_count": 96,
+      "sources": [
+        {
+          "what": "Fetzer, Graeber 2021, PNAS 118(33):e2100814118 (abstract): contact tracing a cornerstone of epidemic control but not causally assessed with a randomized trial; natural experiment in England in late September 2020; coding error involving spreadsheet data used by health authorities; 15,841 COVID-19 cases (around 20% of all cases) failed to have timely contact tracing; by chance some areas much more severely affected; breakdown led to more illness and death; traced cases associated with 63% fewer subsequent infections and 66% fewer deaths",
+          "url": "https://doi.org/10.1073/pnas.2100814118"
+        }
+      ],
+      "notes": "Area: social science (public health policy, natural experiment). S1 medium: the chance assignment stands in for randomization; the key generalizes the comparison into the effect of tracing. Distractors: CAUSE (pre-existing difference, ruled out by chance), CMP (errors vs tracing failures), MIX (severity of the untraced cases vs later spread).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S3.medium.w9b3_16",
+      "template": "S3",
+      "subtype": "T1 timeline: insect lineages older than the flowering-plant radiation cannot have begun on flowering plants",
+      "tier": "medium",
+      "passage": "The radiation of flowering plants in the mid-Cretaceous period, roughly 100 million years ago, is widely believed to have fueled the diversification of many groups of plant-feeding insects. To test this idea, Isabelle Vea and David Grimaldi estimated when scale insects, a group of sap-feeding insects with an exceptionally diverse fossil record in amber, originated, combining anatomical data from living and fossil species with DNA sequences. They dated the origin of scale insects to about 245 million years ago and the origin of the group’s most diverse lineage, the neococcoids, to roughly 60 million years later. These estimates suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the radiation of flowering plants was triggered in part by the spread of scale insects.",
+        "scale insects were less diverse than most other plant-feeding insects until the mid-Cretaceous radiation began.",
+        "the major lineages of scale insects probably fed on other kinds of plants before moving onto flowering plants.",
+        "the neococcoids originated at about the time flowering plants became diverse and abundant."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Scale insects arose about 245 million years ago and the neococcoids about 60 million years later, roughly 185 million years ago, both long before the flowering-plant radiation “roughly 100 million years ago.” Since these lineages already existed before flowering plants diversified, they probably began on other plants and moved onto flowering plants later.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text concerns whether flowering plants drove insect diversification; nothing suggests the insects caused the plants’ radiation."
+        },
+        "B": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The study dated when scale insect lineages arose; it did not compare their diversity with that of other insect groups."
+        },
+        "D": {
+          "recipe": "swap (MIX)",
+          "why_wrong": "The neococcoids arose about 60 million years after 245 million years ago, roughly 185 million years ago, far earlier than the mid-Cretaceous radiation."
+        }
+      },
+      "models": [
+        "2.5",
+        "2.16",
+        "1.5"
+      ],
+      "word_count": 101,
+      "sources": [
+        {
+          "what": "Vea, Grimaldi 2016, Scientific Reports 6:23487 (abstract): mid-Cretaceous radiation of flowering plants widely believed to have fuelled radiations of phytophagous insects; scale insects (Coccomorpha), about 8,000 Recent species, probably the most diverse fossil record of any phytophagous group in amber; total-evidence tip-dating with 174 morphological characters of 73 Recent and 43 fossil taxa plus three gene regions; origin of Coccomorpha about 245 Ma, neococcoids 60 million years later; most major lineages shifted from gymnosperms onto angiosperms when the latter became diverse in the mid- to Late Cretaceous",
+          "url": "https://doi.org/10.1038/srep23487"
+        }
+      ],
+      "notes": "Area: natural science (insect evolution, paleontology). S3 medium: timeline rejects the premise that these lineages arose with flowering plants. 'Roughly 100 million years ago' for the mid-Cretaceous is a standard geological figure (Cretaceous 145-66 Ma); sap feeding is a general fact about scale insects. Key states 'other kinds of plants' rather than gymnosperms, which the paper hypothesizes. Distractors: REV (insects drove plants), CMP (diversity vs other insects), MIX (neococcoid timing).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S8.medium.w9b3_17",
+      "template": "S8",
+      "subtype": "T1 conclusion: the same colorant mixtures in a manuscript's text and its artwork link the scribe to the artwork",
+      "tier": "medium",
+      "passage": "In many illuminated Hebrew manuscripts from the Middle Ages, the artist is unknown. The Oppenheimer Siddur, a fifteenth-century prayer book in Oxford’s Bodleian Library, is one such case: its colophon, or closing inscription, states that its scribe copied it for his own family’s use but does not identify who produced its illuminations. Using spectral imaging and other techniques, Suzanne Wijsman and colleagues found close matches between the reflectance spectra of the colorants and inks in the text and those in the illuminations, indicating that identical mixtures were used for both. These findings support the view that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "the illuminations were added by a professional artist long after the scribe had finished copying the text.",
+        "most illuminated Hebrew prayer books of the fifteenth century were decorated by the scribes who copied them.",
+        "the scribe himself may have painted at least some of the illuminations while he was copying the book.",
+        "the prayer book was copied by several different scribes, each of whom used a separate set of inks."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "The colophon credits the scribe but does not identify who produced the illuminations, and the researchers found that the text and the illuminations share “identical mixtures” of colorants and inks. A match between the materials of the writing and those of the artwork links the two jobs, supporting the view that the scribe himself did at least some of the painting as he worked on the book.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "A separate artist working long afterward would be unlikely to use the very same mixtures as the scribe, so the matching materials point away from this view."
+        },
+        "B": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The study examined one manuscript; the text even says that in many such manuscripts the artist is unknown, so nothing supports a claim about most prayer books of the period."
+        },
+        "D": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The colophon refers to one scribe, and the finding is that the same mixtures were used throughout; nothing suggests several scribes with separate inks."
+        }
+      },
+      "models": [
+        "1.7",
+        "2.19",
+        "2.21"
+      ],
+      "word_count": 97,
+      "sources": [
+        {
+          "what": "Wijsman, Neate, Kogou, Liang 2018, Heritage Science 6:21 (abstract): Oppenheimer Siddur (Oxford Bodleian Library MS Opp. 776), 15th-century illuminated Hebrew prayer book; in many medieval Hebrew illuminated manuscripts the authorship of the artwork is unknown; colophon states it was copied by its scribe-owner for personal family use but does not confirm who made the artwork; spectral imaging (PRISMS) of two folios, optical microscopy, FTIR; close matches in reflectance spectra for colorants and inks in text and illuminations, suggesting the same mixtures; supports the hypothesis that the scribe applied pigments for the artwork at the same time he did some of the scribal work",
+          "url": "https://doi.org/10.1186/s40494-018-0179-0"
+        }
+      ],
+      "notes": "Area: humanities and arts (manuscript art, medieval Jewish culture). S8 medium: shared materials link two tasks to one person. Key hedged (may, at least some) as the paper speaks of supporting a hypothesis. Distractors: REV (separate later artist), EXT (most prayer books), OUT (several scribes).",
+      "review": {
+        "blind_answer": "C",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass",
+        "note": "Within-batch check: the only other materials-attribution item (w9b3_13 gold leaf) was replaced."
+      }
+    },
+    {
+      "id": "inferences.S9.medium.w9b3_18",
+      "template": "S9",
+      "subtype": "T2 belief: a composer who studies how speech melody reflects a speaker's state and builds his vocal lines on it",
+      "tier": "medium",
+      "passage": "Czech composer Leoš Janáček collected folk songs throughout his career, but from 1879 he also transcribed the intonations of ordinary speech: the rhythm, pitch contour, and inflections of people talking in the Moravian dialects of his region. He studied how these “speech melodies” changed with circumstances and with the psychology and temperament of the speaker. In his opera Jenůfa (1904), Janáček built the singers’ vocal lines on such patterns of Czech speech, developing a dramatic style quite independent of the methods associated with Richard Wagner. Janáček’s approach suggests that he believed ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "vocal lines modeled on the patterns of real speech could make the characters in an opera seem truthful.",
+        "audiences outside Moravia would be unable to understand operas written in Moravian dialects.",
+        "transcribing conversations was a more reliable way to study a region’s culture than collecting folk songs was.",
+        "Wagner had also based the vocal lines of his operas on the intonations of spoken language."
+      ],
+      "answer_letter": "A",
+      "table": null,
+      "figure": null,
+      "explanation": "Janáček studied how speech melodies shifted with “the psychology and temperament of the speaker” and then built his singers’ lines on those patterns. That only makes sense if he thought melodies taken from real speech could reveal what characters feel, making them seem dramatically true.",
+      "distractors": {
+        "B": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text says nothing about audiences outside Moravia or about whether they could follow his operas."
+        },
+        "C": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "Janáček did both; the text never says he ranked transcribing speech above collecting folk songs as a way to study culture."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says his style was “quite independent of the methods associated with Richard Wagner,” which gives no reason to think Wagner worked the same way."
+        }
+      },
+      "models": [
+        "2.9",
+        "1.8",
+        "1.11"
+      ],
+      "word_count": 92,
+      "sources": [
+        {
+          "what": "Leos Janacek (Wikipedia, citing Zahradka, leosjanacek.eu, and Firkusny 2005): from 1879 his collections included transcribed speech intonations; musical assimilation of the rhythm, pitch contour and inflections of normal Czech speech (Moravian dialects) created the vocal melodies of Jenufa (1904); developed and applied 'speech melodies' (napevky mluvy) for a style independent of the Wagnerian dramatic method; studied the circumstances in which speech melodies changed and the psychology and temperament of speakers, which helped render the dramatically truthful roles of his mature operas",
+          "url": "https://en.wikipedia.org/wiki/Leo%C5%A1_Jan%C3%A1%C4%8Dek"
+        }
+      ],
+      "notes": "Area: humanities and arts (music, Czech opera). S9 medium: practice reveals belief. Wikipedia credits the speech-melody study with helping 'render the dramatically truthful roles', which the key restates as a belief. Distractors: OUT (audiences), CMP (speech vs folk song), REV (Wagner).",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S9.easy.w9b3_19",
+      "template": "S9",
+      "subtype": "T4 reason: an iron grave guard kept in place only until the body had decayed",
+      "tier": "easy",
+      "passage": "In the early 1800s, Scottish medical schools required far more human bodies for anatomy lessons than the law provided. Some people, called resurrectionists, dug up recently buried bodies and sold them to the schools for dissection. To protect the dead, communities sometimes used mortsafes, heavy iron frames that were locked over a coffin in the grave. A mortsafe typically remained in place for about six weeks. Then, once the body inside had decomposed, the mortsafe was removed so that it could be used on another grave. This practice suggests that people believed that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "leaving a heavy iron frame in place for longer than six weeks would damage the coffin beneath it.",
+        "a body that had decayed would no longer be useful to the anatomy schools.",
+        "the law would soon provide medical schools with enough bodies for their lessons.",
+        "resurrectionists mainly dug up graves that were more than six weeks old."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "Mortsafes protected graves from people who sold bodies for anatomy lessons, and they were removed only “once the body inside had decomposed.” Taking the protection away at that point makes sense only if people believed a decayed body was no longer worth stealing for the schools.",
+      "distractors": {
+        "A": {
+          "recipe": "rival mechanism (CAUSE)",
+          "why_wrong": "The text ties the removal to the body having decayed, not to any harm the frame might do to the coffin."
+        },
+        "C": {
+          "recipe": "speculative future (FUT)",
+          "why_wrong": "Nothing in the text suggests people expected the law to change; the practice concerns how long a single grave needed protection."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says resurrectionists dug up “recently buried” bodies, which is why mortsafes guarded only recent graves."
+        }
+      },
+      "models": [
+        "1.8",
+        "1.9",
+        "1.11"
+      ],
+      "word_count": 94,
+      "sources": [
+        {
+          "what": "Mortsafe (Wikipedia, with Ritchie 1912 PSAS and Hallen 1889 cited): resurrectionists supplied anatomy schools; legal supply of bodies very limited before the Anatomy Act 1832; mortsafes, heavy iron or iron-and-stone devices invented in the early 19th century, placed over coffins for about six weeks, then removed for further use when the body inside was sufficiently decayed; graves watched until the body had decomposed enough to be useless to body-snatchers",
+          "url": "https://en.wikipedia.org/wiki/Mortsafe"
+        }
+      ],
+      "notes": "Area: history (19th-century Scotland, medicine and burial custom). S9 easy: the timing of removal reveals the belief. The page says some communities near the Scottish medical schools used them; the text says 'some communities'. Distractors: CAUSE (coffin damage), FUT (law change), REV (old graves).",
+      "review": {
+        "blind_answer": "B",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S1.easy.w9b3_20",
+      "template": "S1",
+      "subtype": "T1 conclusion: music heard vs heard and felt, felt version raises enjoyment and movement",
+      "tier": "easy",
+      "passage": "Music can be felt as well as heard, especially low bass sounds. Researchers Michael Hove, Steven Martinez, and Jan Stupacher played clips of high-groove music, the kind that invites listeners to move along with it, to participants sitting in a parked car. Sometimes the participants heard the music only through earphones that blocked outside sound. Other times, a subwoofer also played the music, so the participants could physically feel its vibrations. When the participants could feel the music, they tapped along more forcefully, moved their bodies more, and rated the clips as more enjoyable. These results suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "people enjoy music more when they listen to it in a car than when they listen to it in other places.",
+        "earphones that block outside sound are the best way to notice the details of high-groove music.",
+        "louder music is always more enjoyable to listen to than quieter music is.",
+        "feeling music in the body can make listening to it more enjoyable."
+      ],
+      "answer_letter": "D",
+      "table": null,
+      "figure": null,
+      "explanation": "The two conditions differed in whether the participants could “physically feel its vibrations.” When they could, they moved more and “rated the clips as more enjoyable,” so feeling music in the body can add to the enjoyment of listening.",
+      "distractors": {
+        "A": {
+          "recipe": "wrong variable (VAR)",
+          "why_wrong": "Every clip was heard in the same parked car, so the study never compared a car with other places."
+        },
+        "B": {
+          "recipe": "recommendation (REC)",
+          "why_wrong": "The text does not test how well listeners notice details, and participants enjoyed the music more when it was not heard through earphones alone."
+        },
+        "C": {
+          "recipe": "overreach (EXT)",
+          "why_wrong": "The text says nothing about loudness; the difference between the conditions was whether the music could be felt, and a claim about what is always true goes far beyond one study."
+        }
+      },
+      "models": [
+        "1.1",
+        "1.4",
+        "1.7"
+      ],
+      "word_count": 99,
+      "sources": [
+        {
+          "what": "Hove, Martinez, Stupacher 2020, Journal of Experimental Psychology: General 149(6) (abstract): music heard and felt, tactile sensation pronounced for bass; high-groove music; Experiment 1 participants sat in a parked car with sound-isolating earphones (auditory-only) or earphones plus a subwoofer that stimulated the body (auditory-tactile); the auditory-tactile condition yielded more forceful tapping, more spontaneous body movement, and higher ratings of groove and enjoyment",
+          "url": "https://doi.org/10.1037/xge0000708"
+        }
+      ],
+      "notes": "Area: social science (music psychology). S1 easy: one factor (felt or not), outcome enjoyment and movement; key generalizes one step. Experiment 2 (vibrotactile backpack, loudness levels) left out, so loudness in C is untested in the passage. Distractors: VAR (setting), REC (earphones best), EXT (louder always).",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 4,
+        "fixes": [],
+        "status": "pass"
+      }
+    },
+    {
+      "id": "inferences.S2.easy.w9b3_21",
+      "template": "S2",
+      "subtype": "T3 consequence: snowshoes matter in deep, loose snow, and Inuit winter travel crossed ground where snow stays shallow",
+      "tier": "easy",
+      "passage": "Snowshoes allow a person to walk on top of snow instead of sinking into it. Their large frames distribute the wearer’s weight over a wide area, which matters particularly in deep, loose snow. The Huron, the Algonquin, and other peoples of what is now eastern Canada depended on snowshoes for winter hunting. The Inuit of the Arctic also made snowshoes, but in winter they did most of their traveling on foot over sea ice or open tundra, where the snow does not accumulate deeply. As a result, the Inuit probably ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "made their snowshoes larger than those of any other people.",
+        "traveled mostly in summer, when there was no snow on the ground.",
+        "seldom needed their snowshoes for winter travel.",
+        "walked more easily on deep, loose snow than on sea ice."
+      ],
+      "answer_letter": "C",
+      "table": null,
+      "figure": null,
+      "explanation": "Snowshoes matter “particularly in deep, loose snow,” but the Inuit did most of their winter traveling “over sea ice or open tundra, where the snow does not accumulate deeply.” So, although they made snowshoes, they probably did not need them for most of their winter trips.",
+      "distractors": {
+        "A": {
+          "recipe": "off-topic claim (OUT)",
+          "why_wrong": "The text never compares the size of Inuit snowshoes with anyone else’s, and shallow snow would call for less support, not more."
+        },
+        "B": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text describes how the Inuit traveled “in winter,” over sea ice and tundra; it does not say they traveled mostly in summer."
+        },
+        "D": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Deep, loose snow is the kind that makes walkers sink; the Inuit traveled on sea ice and tundra, where the snow is shallow."
+        }
+      },
+      "models": [
+        "1.3",
+        "1.8",
+        "1.9"
+      ],
+      "word_count": 91,
+      "sources": [
+        {
+          "what": "Wikipedia, Snowshoe: large footprint spreads the user’s weight so they travel on top of rather than through snow; Champlain on Huron and Algonquin snowshoes for hunting in deep snow; Inuit styles reflect the need for flotation in deep, loose, powdery snow, but contrary to popular perception the Inuit did not use their snowshoes much, since they did most of their foot travel in winter over sea ice or on the tundra, where snow does not pile up deeply",
+          "url": "https://en.wikipedia.org/wiki/Snowshoe"
+        }
+      ],
+      "notes": "Reviewer replacement (the braille-music draft: braille appears in four live or pending items and Louis Braille is a round-1 subject flagged as a schoolbook topic). Area: history and technology (Arctic and North American Indigenous travel). S2 easy: principle (snowshoes matter in deep, loose snow) plus case (Inuit winter travel over shallow snow) gives the consequence the page states. “What is now eastern Canada” for the Huron and Algonquin is a setting detail. Distractors: OUT, REV, REV. Bank check: snowshoe hits are a hare and a literary excerpt; Inuit items concern snow goggles; claimed.",
+      "review": {
+        "blind_answer": "D",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "replaced the subject: braille music (braille in four live or pending items; Louis Braille a round-1 subject); new subject Inuit snowshoe use, sourced from the fetched Wikipedia page, claimed in claims.txt"
+        ],
+        "status": "fixed",
+        "blind_note": "blind answer D was for the original braille draft (agreed); replacement written in review, key C by construction, re-solved from passage and options"
+      }
+    },
+    {
+      "id": "inferences.S3.easy.w9b3_22",
+      "template": "S3",
+      "subtype": "T1 rule tested: a claim that bacteria need five seconds to transfer is rejected by transfer in under one second",
+      "tier": "easy",
+      "passage": "According to the popular “five-second rule,” food dropped on the floor is safe to eat if it is picked up within five seconds, because bacteria need time to move onto it. Food scientists Robyn Miranda and Donald Schaffner tested this idea in an experiment. They dropped foods such as watermelon, bread, and gummy candy onto contaminated surfaces and left them there for periods ranging from less than one second to five minutes. More bacteria transferred to foods that stayed down longer, but some transferred almost instantaneously, in less than one second. These results suggest that ______",
+      "stem": "Which choice most logically completes the text?",
+      "options": [
+        "bacteria cannot move from a surface onto food that is picked up quickly.",
+        "food picked up within five seconds can still carry bacteria from the floor.",
+        "food left on a surface for five minutes picks up fewer bacteria than food picked up at once.",
+        "bacteria move onto bread more quickly than onto any other food."
+      ],
+      "answer_letter": "B",
+      "table": null,
+      "figure": null,
+      "explanation": "The rule assumes that bacteria “need time to move onto” dropped food, but some bacteria transferred “almost instantaneously, in less than one second.” So food picked up well within five seconds can still carry bacteria, and the rule does not make it safe.",
+      "distractors": {
+        "A": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "Some bacteria transferred “in less than one second,” so quick pickup does not stop them."
+        },
+        "C": {
+          "recipe": "reversal (REV)",
+          "why_wrong": "The text says “more bacteria transferred to foods that stayed down longer,” the opposite of this claim."
+        },
+        "D": {
+          "recipe": "unsupported comparison (CMP)",
+          "why_wrong": "The text does not compare how quickly bacteria moved onto bread and onto the other foods."
+        }
+      },
+      "models": [
+        "1.5",
+        "2.5",
+        "2.16"
+      ],
+      "word_count": 96,
+      "sources": [
+        {
+          "what": "Miranda, Schaffner 2016, Applied and Environmental Microbiology 82(21):6490-6496, Longer contact times increase cross-contamination of Enterobacter aerogenes from surfaces to food (Europe PMC abstract, PMC5066366): popular five-second rule holds food dropped for under 5 s is safe because bacteria need time to transfer; stainless steel, tile, wood, carpet; watermelon, bread, buttered bread, gummy candy; contact times under 1, 5, 30 and 300 s; longer contact means more transfer; some transfer is instantaneous, under 1 s, disproving the five-second rule; Rutgers",
+          "url": "https://doi.org/10.1128/AEM.01838-16"
+        }
+      ],
+      "notes": "Reviewer replacement (the Witzna warfare draft sat beside w9b3_06 in this batch: both used destruction evidence to show that an archaeological event came earlier than thought). Area: natural science (food microbiology). S3 easy: a stated rule (bacteria need time) and an observation (transfer in under one second) reject the premise. Surfaces left general (“contaminated surfaces”: inoculated with bacteria in the study); the four surfaces and the bacterium are not needed. Distractors: REV, REV, CMP. Bank check: no item on the five-second rule or surface-to-food transfer; claimed.",
+      "review": {
+        "blind_answer": "A",
+        "agreed": true,
+        "facts_checked": 3,
+        "fixes": [
+          "replaced the subject: Witzna burned in 697 CE (Wahl et al. 2019) repeated, within this batch, the question of w9b3_06 (destruction evidence dates an event earlier than thought); new subject Miranda and Schaffner 2016 five-second rule, abstract fetched from Europe PMC, claimed in claims.txt"
+        ],
+        "status": "fixed",
+        "blind_note": "blind answer A was for the original Witzna draft (agreed); replacement written in review, key B by construction, re-solved from passage and options"
+      }
+    }
+  ],
+  "done": true
+}
