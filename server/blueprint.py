@@ -610,7 +610,7 @@ def _fixed_seed(template: str, seed: int, tier: str | None, fmt: str | None) -> 
             continue
         if (tier and it.difficulty != tier) or (fmt and it.fmt != fmt):
             continue
-        if it.fmt == "spr" and not practice.answer_fits_box(it.answer):
+        if it.fmt == "spr" and not practice.typeable(it):
             continue
         return serve, s
     return None

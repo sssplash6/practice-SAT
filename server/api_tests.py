@@ -1608,6 +1608,25 @@ def _full_hand_in(row, cfg: dict, result: dict) -> dict:
             "ranked": bool(rw and rw["ranked"] and result.get("ranked"))}
 
 
+def recount(row, a) -> None:
+    """A finished test's stored counts once more from its answers, after a key was put right (progress.remark).
+    Only the fields it was handed in with; the band is estimate.rescore_sitting's."""
+    result = _json(row["result"], None)
+    if not isinstance(result, dict):
+        return
+    answers, gone = db.load_answers(row), set(result.get("removed") or ())
+    right = lambda q: scoring.is_correct(q, answers.get(q["id"]))      # noqa: E731
+    now_ = scoring.score([q for q in marked_questions(row) if q["id"] not in gone], answers)
+    result.update({k: now_[k] for k in ("right", "asked", "tiers", "domains") if k in result})
+    for m, qs in zip(result.get("modules") or (), _modules(row)):
+        live = [q for q in qs if q["id"] not in gone]
+        m["right"], m["asked"] = sum(map(right, live)), len(live)
+        m["missed"] = _positions(qs, {q["id"] for q in live if answers.get(q["id"]) not in (None, "") and not right(q)})
+    if (result.get("module1") or {}).get("right") is not None and a["qid"] in {q["id"] for q in _modules(row)[0]}:
+        result["module1"]["right"] += 1          # the gate's own count, which leaves nothing out
+    db.run("UPDATE sessions SET result=? WHERE id=?", json.dumps(result), row["id"])
+
+
 def _final(row, cfg: dict, tz: int = 0) -> dict:
     marked = marked_questions(row)
     answers = db.load_answers(row)

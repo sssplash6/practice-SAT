@@ -26,6 +26,7 @@ transaction, a fix with the points it was worth (V4).
 
 from __future__ import annotations
 
+import copy
 import datetime as dt
 import json
 import math
@@ -220,6 +221,62 @@ def topics(subject: str = "math") -> dict:
 def _item(template: str, seed: int):
     from satbank.registry import generate
     return generate(template, seed)
+
+
+def served(learner: str, template: str, seed: int, spot: tuple | None = None, papers: dict | None = None) -> dict | None:
+    """The question as this learner was shown it, key included, from the sitting that holds it (spot: its
+    (session, question id) when known); None when no sitting does.
+
+    Show a past question from here, never from the bank: an R&W (template, seed) names another passage each time
+    items are added, so the old letter landed on a new question and right answers read as wrong (2026-12-30).
+    papers: a cache the caller keeps for one request."""
+    papers = {} if papers is None else papers
+    if spot and spot[0] and spot[1]:
+        spots = [tuple(spot)]
+    else:
+        three = (learner, template, seed)
+        spots = [(r["session"], r["qid"]) for r in db.rows(
+            "SELECT session, qid FROM (SELECT session,qid,at FROM attempts WHERE learner=? AND template=? AND seed=?"
+            " UNION ALL SELECT session,qid,at FROM flags WHERE learner=? AND template=? AND seed=?"
+            " UNION ALL SELECT session,qid,at FROM saved WHERE learner=? AND template=? AND seed=?)"
+            " WHERE session IS NOT NULL AND qid IS NOT NULL ORDER BY at DESC", *three, *three, *three)]
+    for sid, qid in spots:
+        if sid not in papers:
+            row = db.one("SELECT * FROM sessions WHERE id=?", sid)
+            papers[sid] = {q["id"]: q for q in _paper(row)} if row else {      # a question of the day has no row
+                r["qid"]: json.loads(r["asked"]) for r in db.rows(
+                    "SELECT qid,asked FROM attempts WHERE learner=? AND session=? AND asked IS NOT NULL", learner, sid)}
+        q = papers[sid].get(qid)
+        if q and q.get("key") == template and q.get("seed") == seed:
+            return q
+    if spots:
+        return None
+    for row in db.rows("SELECT * FROM sessions WHERE learner=? AND finished IS NOT NULL AND questions LIKE ?"
+                       " ORDER BY started DESC", learner, f'%"{template}"%'):     # left blank on a finished paper
+        for q in _paper(row):
+            if q.get("key") == template and q.get("seed") == seed:
+                return q
+    return None
+
+
+def same_question(a: dict, b: dict) -> bool:
+    """The same words and the same options in the same order, so a letter means the same in both."""
+    return all((a.get(k) or None) == (b.get(k) or None) for k in ("stem", "text", "choices"))
+
+
+def item_again(learner: str, template: str, seed: int):
+    """The bank item for serving a met question once more: the passage this learner had, wherever it sits today."""
+    from satbank.topics import rw
+    it = _item(template, seed)
+    was = served(learner, template, seed) if template in rw.ITEMS else None
+    if was is None or was.get("text") == it.text:
+        return it
+    at = rw.seed_of(template, was.get("text"), was["choices"])
+    if at is None:
+        raise KeyError(f"{template}:{seed} has left the bank")
+    it = copy.copy(_item(template, at))
+    it.seed = seed                              # its address stays the one the learner's record uses
+    return it
 
 
 def _topic_of(template: str) -> str | None:
@@ -491,10 +548,11 @@ def record(learner: str, session: str | None, q: dict, given, ms: int | None = N
               when, int(repeat), int(bool(q.get("repair"))), int(flagged), int(guess),
               sms, void, str(q.get("stem") or "")[:200], conf, hints, miss_kind,
               json.dumps(offered), struck_json, int(bool(cover)), int(bool(calc)),
-              when if revealed else None, word, source)
+              when if revealed else None, word, source,
+              None if session and db.one("SELECT 1 FROM sessions WHERE id=?", session) else json.dumps(q, ensure_ascii=False))
     insert = ("INSERT INTO attempts (learner, session, qid, template, seed, topic, difficulty,"
               " fmt, correct, reason, norm, given, ms, at, repeat, repair, flagged, guess, sms, void, stem,"
-              " conf, hints, miss_kind, offered, struck, cover, calc, revealed_at, word, source) ")
+              " conf, hints, miss_kind, offered, struck, cover, calc, revealed_at, word, source, asked) ")
     marks = ",".join("?" for _ in values)
     opened: list[str] = []
     closed: list[str] = []
@@ -1303,9 +1361,11 @@ def _cause(learner: str, a: dict, sitting: dict, medians: dict) -> tuple[str, di
         spr = [[m.reason, str(m.value)] for m in getattr(_item(a["template"], a["seed"]), "spr_mistakes", ())]
     except Exception:
         spr = []
+    was = served(learner, a["template"], a["seed"], (a["session"], a["qid"]),
+                 sitting.setdefault("papers", {})) if a["session"] and a["qid"] else None
     return cause_of(a, {"qstate": sitting["qstate"], "timed": sitting["timed"], "test": sitting["test"],
                         "history": history, "median_easy_ms": medians.get("easy"),
-                        "key": _key_of(a["template"], a["seed"]), "spr_reasons": spr})
+                        "key": was["answer"] if was else _key_of(a["template"], a["seed"]), "spr_reasons": spr})
 
 
 def _sure_why(a: dict, sitting: dict, medians: dict) -> str | None:
@@ -1626,15 +1686,52 @@ def conf_active(learner: str) -> bool:
     return bool(rows) and tagged >= 0.1 * len(rows) and tagged > 0
 
 
+def _rekey(a) -> bool:
+    """Today's key in the sitting's saved copy, when that copy still refuses the answer: every results page
+    marks from the copy, so the attempt alone would leave them saying Incorrect. Whether the key takes it now."""
+    row = db.one("SELECT questions FROM sessions WHERE id=?", a["session"]) if a["session"] else None
+    paper = json.loads(row["questions"]) if row and row["questions"] else None
+    lists = paper.values() if isinstance(paper, dict) else [paper]
+    q = next((x for qs in lists if isinstance(qs, list) for x in qs
+              if isinstance(x, dict) and x.get("id") == a["qid"] and x.get("key") == a["template"]), None)
+    given = int(a["given"]) if a["fmt"] == "mcq" and str(a["given"] or "").isdigit() else a["given"]
+    if q is not None and scoring.is_correct(q, given):
+        return True
+    try:
+        it = _item(a["template"], a["seed"])
+    except Exception:                           # a template since retired
+        return False
+    takes = scoring.is_correct({"type": it.fmt, "answer": it.answer}, given)
+    if q is None:
+        return takes
+    if takes and same_question(q, {"stem": it.stem, "text": it.text, "choices": list(it.choices)}):
+        q.update(answer=it.answer, rationale=it.rationale, reasons=list(it.reasons),
+                 spr_reasons=practice.spr_reasons(a["template"], a["seed"], it))
+    else:
+        takes = False
+        q["remarked"] = str(a["given"])         # ruled right by hand: the key stays, this answer is taken
+    db.run("UPDATE sessions SET questions=? WHERE id=?", json.dumps(paper, ensure_ascii=False), a["session"])
+    return takes
+
+
 def remark(learner: str, attempt_id: int) -> dict:
     """U3's `remarked`: an answer marked wrong is right after all. The attempt
     is re-marked, a trap it alone opened closes (how 'remarked'), and its
-    sitting is re-scored."""
+    sitting's key, totals and score and the skill's rating follow."""
     a = db.one("SELECT * FROM attempts WHERE id=? AND learner=?", attempt_id, learner)
     if not a:
         return {"remarked": False}
     closed = []
     with db.atomic():
+        if not a["correct"]:
+            from . import ratings
+            if _rekey(a) and a["disputed"]:         # set aside while its key was wrong (reports.correct_key): counts again
+                db.run("UPDATE attempts SET disputed=0 WHERE id=?", a["id"])
+                if a["session"] and a["qid"]:
+                    db.run("UPDATE sessions SET result=json_set(result,'$.removed',json((SELECT json_group_array(value)"
+                           " FROM json_each(result,'$.removed') WHERE value!=?))) WHERE id=?"
+                           " AND json_type(result,'$.removed')='array'", a["qid"], a["session"])
+            ratings.put_right(a)
         db.run("UPDATE attempts SET correct=1, reason=NULL, norm=NULL WHERE id=?", attempt_id)
         if not a["correct"]:
             t = db.one("SELECT * FROM traps WHERE learner=? AND template=? AND norm=?", learner, a["template"], a["norm"] or "")
@@ -1645,6 +1742,10 @@ def remark(learner: str, attempt_id: int) -> dict:
                 log(learner, t["template"], t["norm"], "remarked", now(), attempt_id)
                 closed.append(t["id"])
     rescored = None
+    row = db.one("SELECT * FROM sessions WHERE id=?", a["session"]) if a["session"] else None
+    if row and row["finished"] and not a["correct"]:
+        from . import api_tests, drill
+        (drill if row["kind"] in ("drill", "practice") else api_tests).recount(row, a)
     if a["session"]:
         from . import estimate
         rescored = estimate.rescore_sitting(a["session"], qid=a["qid"], how="remarked")

@@ -231,6 +231,27 @@ def replay() -> int:
     return n
 
 
+def put_right(a) -> None:
+    """Attempt `a` was marked wrong and is right after all (progress.remark, before the row changes): the skill's
+    rating moves by what a right mark there would have made of every clean try since.
+    ponytail: against today's item ratings, and the item's own rating keeps the one wrong surprise; replay both
+    in order if re-marks ever come by the hundred."""
+    rows = db.rows("SELECT id,template,difficulty,correct FROM attempts WHERE learner=? AND topic=?"
+                   " AND repeat=0 AND guess=0 AND hints=0 AND void IS NULL AND disputed=0"
+                   " AND flagged=0 AND COALESCE(conf,'')!='unsure' ORDER BY id", a["learner"], a["topic"])
+    if db.is_sample(a["learner"]) or all(r["id"] != a["id"] for r in rows):
+        return
+
+    def ends(flip: bool) -> float:
+        rs, _ = _seed_rating(a["learner"], a["topic"])
+        for n, r in enumerate(rows):
+            right = bool(r["correct"]) or flip and r["id"] == a["id"]
+            rs += (32 if n < 30 else 16) * (right - expected(item(r["template"], r["difficulty"])[0], rs))
+        return rs
+    db.run("UPDATE skill_ratings SET rating=rating+? WHERE learner=? AND topic=?",
+           ends(True) - ends(False), a["learner"], a["topic"])
+
+
 def backfill() -> None:
     """Startup: priors once, then the replay once (kv flags)."""
     # item_priors_rw: the priors once more after R&W pairs began ranking on their own (only unanswered

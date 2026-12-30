@@ -234,8 +234,10 @@ def item(slot: str, day: str, learner: str | None = None):
 
 
 def rebuild_slot(slot: str, got: dict) -> dict:
-    """A bank slot's question from the attempt's own (template, seed)."""
-    return rebuild(got["template"], got["seed"], QID[slot])
+    """A bank slot's question as it was answered (review.asked)."""
+    from . import review
+    q = review.asked(got["learner"], got["template"], got["seed"], (got["session"], QID[slot]))
+    return {**q, "id": QID[slot]} if q else rebuild(got["template"], got["seed"], QID[slot])
 
 
 def public(slot: str, q: dict) -> dict:
@@ -309,7 +311,7 @@ def answered(learner: str, slot: str, day: str) -> dict | None:
         r = got[0] if got else None
         if r:
             given = r["given"] if SLOTS[slot]["fmt"] == "spr" else _given(r["given"])
-            return {**dict(r), "given": given, "late": late, "session": sid}
+            return {**dict(r), "given": given, "late": late, "session": sid, "learner": learner}
     return None
 
 
@@ -437,8 +439,7 @@ def rw_feedback(slot: str, day: str, gen: dict, given, late: bool, ms: int | Non
 
 
 def mine(learner: str, slot: str, day: str) -> dict | None:
-    """This learner's feedback for the slot, rebuilt from the attempt's own
-    (template, seed) so a bank change cannot swap what they saw."""
+    """This learner's feedback for the slot, on the question as they answered it."""
     got = answered(learner, slot, day)
     if not got:
         return None

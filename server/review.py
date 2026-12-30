@@ -94,6 +94,21 @@ def question(template: str, seed: int, qid: str = "q") -> dict | None:
     return q
 
 
+def asked(learner: str, template: str, seed: int, spot: tuple | None = None, papers: dict | None = None,
+          a=None) -> dict | None:
+    """The question this learner answered, for showing beside their answer: today's version (its key and
+    explanation may have been corrected) while it still reads the same, else the copy they were served.
+    a: the answer shown with it. With no copy to go by, a letter that contradicts its mark means the bank has
+    moved on, and None is better than another question (the daily R&W answers before 2026-11-17)."""
+    today, was = question(template, seed), progress.served(learner, template, seed, spot, papers)
+    if was is None and today and a and a["fmt"] == "mcq" and not a["void"] \
+            and (given_label("mcq", a["given"]) == today["answer"]) != bool(a["correct"]):
+        return None
+    if was is None or (today and progress.same_question(was, today)):
+        return today
+    return {**was, "id": "q"}
+
+
 def skill_of(template: str, seed: int | None = None) -> str:
     if deps.subject_of(template) == "rw":       # an R&W item's own skill names its passage: show its type
         return progress.rw_label(template)
@@ -879,8 +894,7 @@ def trapsheet(learner: str, n: int = 10, subject: str = "math") -> dict:
             if t["norm"] == "" and deps.subject_of(t["topic"]) == "rw" and t["seed"] is not None:
                 # an R&W trap prints the question it was missed on: a written bank item is spent once shown,
                 # and every print of the sheet would spend ten more
-                card = practice.Card.of(t["template"], t["seed"], drill.generate(t["template"], t["seed"]), t["topic"])
-                ex = {"seed": t["seed"], "question": practice.to_question(card, 1), "trap_index": None}
+                ex = {"seed": t["seed"], "question": asked(learner, t["template"], t["seed"]), "trap_index": None}
             else:
                 ex = api_bank.example(t["template"], want=t["norm"] if progress.named(t["norm"]) else None, learner=learner)
             q = ex["question"]

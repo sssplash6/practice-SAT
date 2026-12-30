@@ -11,7 +11,7 @@ from contextlib import nullcontext
 from fastapi.testclient import TestClient
 
 from satbank.registry import generate
-from server import db, practice, progress
+from server import daily, db, drill, practice, progress, remark, scoring
 from server.app import app
 
 
@@ -165,7 +165,122 @@ def main(client: TestClient | None = None) -> None:
         assert call("GET", "/api/review/history")["summary"]["answers"] == call("GET", "/api/review/counts")["answers"]
         print("ok  slow answers, cursor pages and Review counts agree")
 
+        moved_question(call)
+        corrected_key(call)
+
     print("S10 checks passed")
+
+
+def _file(owner: str, template: str, seed: int, topic: str, given, **was) -> tuple[str, dict]:
+    """A finished one-question set, as the learner was served it (`was` over today's version), answered."""
+    q = {**practice.to_question(practice.Card.of(template, seed, generate(template, seed), topic), 1), **was}
+    sid = "s10-" + secrets.token_hex(6)
+    db.run("INSERT INTO sessions(id,kind,learner,started,questions,answers,cfg) VALUES (?,?,?,?,?,?,?)", sid, "drill",
+           owner, progress.now(), json.dumps([q]), json.dumps({q["id"]: given}), json.dumps({"source": "practice"}))
+    progress.record(owner, sid, q, given, 30000)
+    drill.finish(db.one("SELECT * FROM sessions WHERE id=?", sid))
+    return sid, q
+
+
+def moved_question(call) -> None:
+    """Adding R&W items moves an old seed to another passage. Review must go on showing the passage that was
+    answered: the old letter beside today's passage made 30 right answers read as wrong (2026-12-30)."""
+    from satbank.topics import rw
+    template = next(t for t, items in rw.ITEMS.items() if len({i["options"][0] for i in items}) > 40)
+    topic = drill.topic_of(template)
+    then, today = generate(template, 7), generate(template, 8)       # seed 8 used to make what seed 7 makes now
+    copy = {"stem": then.stem, "text": then.text, "choices": list(then.choices), "answer": then.answer,
+            "rationale": then.rationale, "reasons": list(then.reasons)}
+    for right in (True, False):
+        owner = "a:s10moved" + secrets.token_hex(5)
+        h = {"X-Learner": owner}
+        key = "ABCD".index(then.answer)
+        given = key if right else (key + 1) % 4
+        sid, q = _file(owner, template, 8, topic, given, **copy)
+        db.run("INSERT INTO flags(learner,session,qid,template,seed,topic,at) VALUES (?,?,?,?,?,?,?)",
+               owner, sid, q["id"], template, 8, topic, progress.now())
+        rw_ = {"subject": "rw"}
+        shown = {"history": call("GET", "/api/review/history", headers=h, params=rw_)["items"][0],
+                 "marked": call("GET", "/api/review/marked", headers=h, params=rw_)["items"][0],
+                 "item": call("GET", "/api/review/item", headers=h, params={"template": template, "seed": 8})}
+        assert then.text != today.text
+        for page, row in shown.items():
+            blob = json.dumps(row, ensure_ascii=False)
+            assert json.dumps(today.text, ensure_ascii=False)[1:60] not in blob, f"{page} shows another passage"
+        assert json.dumps(then.text, ensure_ascii=False)[1:60] in json.dumps(shown["item"], ensure_ascii=False)
+        for page in ("history", "marked"):
+            row = shown[page]
+            assert row["answer"] == then.answer, (page, row["answer"])
+            assert (row["given_label"] == row["answer"]) is right, f"{page}: the letter disagrees with the mark"
+        again = progress.item_again(owner, template, 8)
+        assert (again.text, again.choices, again.seed) == (then.text, then.choices, 8), "redo serves another passage"
+        assert generate(template, 8).text == today.text, "the bank's own item was changed"
+        # the question of the day has no session row: its copy is on the answer itself
+        day = {**q, "id": daily.QID["rw:bank"]}
+        progress.record(owner, "qotd:rw:bank:2026-12-01", day, given, 9000, once=True)
+        got = daily.answered(owner, "rw:bank", "2026-12-01")
+        back = daily.feedback("rw:bank", "2026-12-01", daily.rebuild_slot("rw:bank", got), got["given"], False)
+        assert (back["correct"], back["answer"]) == (right, then.answer), "the question of the day changed under its answer"
+        # and with no copy at all, no question is better than another one's key beside this mark
+        db.run("UPDATE attempts SET asked=NULL WHERE learner=?", owner)
+        for row in call("GET", "/api/review/history", headers=h, params=rw_)["items"]:
+            assert row["answer"] is None or (row["given_label"] == row["answer"]) is row["correct"], row
+    print("ok  a question whose seed moved is shown, and served again, as it was answered")
+
+
+def corrected_key(call) -> None:
+    """A key put right later re-marks the answers it had refused, on every page and once only."""
+    template, seed = "nleq.sum_product", next(s for s in range(400) if "," in generate("nleq.sum_product", s).answer)
+    it = generate(template, seed)
+    first, second = it.answer.split(", ")[:2]
+    owner = "a:s10key" + secrets.token_hex(5)
+    h, topic = {"X-Learner": owner}, drill.topic_of(template)
+    sid, q = _file(owner, template, seed, topic, second, answer=first)
+    _file(owner, template, seed, topic, "987654", answer=first)                 # wrong under both keys
+    before = json.loads(db.one("SELECT result FROM sessions WHERE id=?", sid)["result"])
+    rating = db.one("SELECT rating FROM skill_ratings WHERE learner=? AND topic=?", owner, topic)["rating"]
+    assert before["right"] == 0 and db.one("SELECT correct FROM attempts WHERE session=?", sid)["correct"] == 0
+    assert [a["session"] for a in remark.owed() if a["learner"] == owner] == [sid]
+    db.run("DELETE FROM kv WHERE k=?", remark.KEY)
+    remark.init()
+    row = db.one("SELECT * FROM sessions WHERE id=?", sid)
+    after = json.loads(row["result"])
+    assert db.one("SELECT correct FROM attempts WHERE session=?", sid)["correct"] == 1
+    assert (after["right"], after["accuracy"], after["questions"][0]["status"]) == (1, 1.0, "correct"), after
+    assert json.loads(row["questions"])[0]["answer"] == it.answer
+    assert db.one("SELECT rating FROM skill_ratings WHERE learner=? AND topic=?", owner, topic)["rating"] > rating
+    assert not [a for a in remark.owed() if a["learner"] == owner], "a second run would re-mark again"
+    assert generate("sstat.scale_two_way", 79967).answer == "3524, 3523"        # 3,523.6 people, no rounding asked for
+    needs_options = next(i for i in (generate("pct.of_alt1", s) for s in range(300))
+                         if i.fmt == "spr" and "which of the following" in i.stem)
+    assert not scoring.typeable(needs_options) and scoring.typeable(it)
+    page = call("GET", "/api/review/history", headers=h)["items"]
+    assert sorted(bool(x["correct"]) for x in page) == [False, True]
+    # an answer ruled right by hand reads right on its sitting though no key takes it, and no other answer does
+    hand = db.one("SELECT * FROM attempts WHERE learner=? AND given='987654'", owner)
+    progress.remark(owner, hand["id"])
+    row = db.one("SELECT * FROM sessions WHERE id=?", hand["session"])
+    kept = json.loads(row["questions"])[0]
+    assert kept["answer"] == first and scoring.is_correct(kept, "987654") and not scoring.is_correct(kept, "987655")
+    assert json.loads(row["result"])["right"] == 1
+    # one set aside while its key was wrong counts again, in a test's totals too
+    paper, qs = "s10-test-" + secrets.token_hex(5), []
+    for i, given in enumerate((second, "987654")):
+        qs.append({**q, "id": f"q{i}", "answer": first, "domain": "Advanced Math", "topic_name": "x"})
+        db.run("INSERT INTO attempts(learner,session,qid,template,seed,topic,difficulty,fmt,correct,given,at,disputed)"
+               " VALUES (?,?,?,?,?,?,?,?,0,?,?,1)", owner, paper, f"q{i}", template, seed, topic, q["difficulty"], "spr",
+               given, progress.now())
+    db.run("INSERT INTO sessions(id,kind,learner,started,finished,questions,answers,result) VALUES (?,?,?,?,?,?,?,?)",
+           paper, "module", owner, progress.now(), progress.now(), json.dumps({"module1": qs}),
+           json.dumps({"q0": second, "q1": "987654"}), json.dumps({"right": 0, "asked": 0, "removed": ["q0", "q1"]}))
+    for a in remark.owed():
+        if a["learner"] == owner:
+            progress.remark(owner, a["id"])
+    res = json.loads(db.one("SELECT result FROM sessions WHERE id=?", paper)["result"])
+    assert (res["right"], res["asked"], res["removed"]) == (1, 1, ["q1"]), res
+    assert [(r["correct"], r["disputed"]) for r in db.rows("SELECT correct,disputed FROM attempts WHERE session=?"
+                                                           " ORDER BY qid", paper)] == [(1, 0), (0, 1)]
+    print("ok  a corrected key re-marks the answers it had refused")
 
 
 def check(client: TestClient) -> None:

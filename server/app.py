@@ -43,7 +43,7 @@ ROUTERS = ("api_shell", "api_legacy", "api_me", "api_notes", "api_account", "api
 # and every module whose init() startup runs when it has one: data migrations,
 # warm caches, the weekly paper
 STARTUP = ROUTERS + ("account", "achievements", "challenge", "compete", "daily", "papers",
-                     "plan", "prefs", "progress", "words")
+                     "plan", "prefs", "progress", "words", "remark")
 
 app = FastAPI(title="SAT Freshman")
 

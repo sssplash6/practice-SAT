@@ -1731,7 +1731,7 @@ def _pick(row, cfg: dict, served: list[dict], b: practice.Builder):
         try:
             if cfg.get("exact") and row["kind"] != "challenge" and _locked(learner, cfg, template, seed):
                 continue
-            card = practice.Card.of(template, seed, generate(template, seed), topic_of(template))
+            card = practice.Card.of(template, seed, progress.item_again(learner, template, seed), topic_of(template))
             if card.item.difficulty not in allowed or card.item.fmt not in cfg.get("formats", ("mcq", "spr")):
                 continue
             return card, False
@@ -3765,6 +3765,34 @@ def _moved(row, cfg: dict, counted: list, extras: dict) -> dict:
         out["finish"] = {"topic": cfg["topics"][0], "ready": len(ready_now), "was": len(cfg.get("ready_before") or ()),
                          "types": len(catalogue), "to_go": len(catalogue) - len(ready_now)}
     return out
+
+
+def recount(row, a) -> None:
+    """A finished set's stored totals once answer `a` counts right (progress.remark). `a` is the row as it was;
+    nothing changes unless it was the set's first, counted try."""
+    result = json.loads(row["result"] or "null")
+    entry = next((x for x in (result or {}).get("questions") or () if x["id"] == a["qid"]), None)
+    firsts = _attempt_rows(row)
+    if not entry or entry["status"] != "incorrect" or firsts[a["qid"]]["id"] != a["id"]:
+        return
+    entry.update(status="correct", mistake=None)
+    result["right"] = (result.get("right") or 0) + 1
+    if result.get("asked"):
+        result["accuracy"] = round(result["right"] / result["asked"], 3)
+    for part in ([t for t in result.get("topics") or () if t["topic"] == a["topic"]]
+                 + [t for t in result.get("by_type") or () if t["template"] == a["template"]]
+                 + [t for k, t in (result.get("by_difficulty") or {}).items() if k == a["difficulty"]]):
+        part["right"] += 1
+    cfg, served = _cfg(row), _served(row)
+    voided = _voided(row, served)
+    result["fix"] = len({x["template"] for q, x in firsts.items() if not x["correct"] and q not in voided})
+    try:
+        result.update(_summary_extras(row, cfg, _served_questions(served), firsts,
+                                      {x["id"]: x["status"] for x in result["questions"]}, voided))
+    except Exception:                    # as in finish(): an extra never blocks the count
+        import logging
+        logging.getLogger("satf").exception("summary extras failed for %s", row["id"][:8])
+    db.run("UPDATE sessions SET result=? WHERE id=?", json.dumps(result), row["id"])
 
 
 def _summary_extras(row, cfg: dict, questions: list[dict], firsts: dict, statuses: dict, voided: set) -> dict:

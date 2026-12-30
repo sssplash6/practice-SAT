@@ -203,7 +203,9 @@ def _context(owner: str, item: dict, note: bool) -> dict | None:
     src = db.one("SELECT kind FROM sessions WHERE id=?", a["session"]) if a["session"] else None
     fam = db.one("SELECT COUNT(*) AS n, COALESCE(SUM(correct),0) AS r FROM attempts WHERE learner=? AND template=?",
                  owner, item["template"])
-    ctx = {"pick": _shown(_from_bank(item["template"], item["seed"]), a["given"]),
+    shown = progress.served(owner, item["template"], item["seed"], (a["session"], a["qid"])) \
+        or _from_bank(item["template"], item["seed"])
+    ctx = {"pick": _shown(shown, a["given"]),
            "correct": bool(a["correct"]), "mistake": a["reason"] or None, "when": a["at"],
            "source": KIND.get(src["kind"], "Practice") if src else "Practice",
            "family": {"seen": fam["n"], "right": fam["r"]}}

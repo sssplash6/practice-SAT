@@ -41,6 +41,7 @@ than out of `item.params`.
 from __future__ import annotations
 
 from ...topic import Topic
+from ...multikey import keyed_all
 from .audit import AUDITS
 from .families import design as D
 from .families import estimate as E
@@ -116,6 +117,11 @@ TEMPLATES = {
     # parents (families/fixes_t5.py; satbank.serving.REPLACED)
     "sstat.scale_two_way_alt3": T5F.scale_two_way_alt3,
 }
+
+# "the best estimate of the number of people" never says how to round 3,523.6: whole numbers on both sides are
+# right (2026-12-30). alt3 asks for the nearest whole number, so it keeps the one.
+for _name in ("sstat.scale_two_way", "sstat.scale_two_way_alt1"):
+    TEMPLATES[_name] = keyed_all(TEMPLATES[_name])
 
 TOPIC = Topic(
     slug="sample_statistics_and_margin_of_error",

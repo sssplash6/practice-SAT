@@ -512,8 +512,7 @@ def _card(template: str, seed: int) -> dict | None:
     return review.question(template, seed)
 
 
-def _meta(template: str, seed: int, topic: str, names: dict) -> dict:
-    q = _card(template, seed) or {}
+def _meta(template: str, seed: int, topic: str, names: dict, q: dict) -> dict:
     name = names.get(topic)
     return {"template": template, "seed": seed, "topic": topic,
             "name": name.name if name else topic, "domain": name.domain if name else None,
@@ -546,13 +545,13 @@ def marked(subject: str = "math", topics: str | None = None, difficulty: str | N
     learner, subject = learner_of(x_learner), _subject(subject)
     names = review.math_topics(subject)
     budget = review.budget_fn()
-    rows = []
+    rows, papers = [], {}
     for f in review.visible_flags(learner, subject):
         session = db.one("SELECT * FROM sessions WHERE id=?", f["session"])
         a = f["attempt"]
         state = (json.loads(session["qstate"] or "{}").get(f["qid"]) or {}) if session else {}
-        meta = _meta(f["template"], f["seed"], f["topic"], names)
-        card = _card(f["template"], f["seed"]) or {}
+        card = review.asked(learner, f["template"], f["seed"], (f["session"], f["qid"]), papers, a) or {}
+        meta = _meta(f["template"], f["seed"], f["topic"], names, card)
         first = state.get("first") if isinstance(state, dict) else None
         final = a["given"] if a else None
         start = dt.datetime.fromisoformat(session["started"]) if session else None
@@ -595,7 +594,7 @@ def saved(subject: str = "math", topics: str | None = None, difficulty: str | No
     learner, subject = learner_of(x_learner), _subject(subject)
     names = review.math_topics(subject)
     sched = review.saved_schedule(learner, x_tz, subject)
-    rows = []
+    rows, papers = [], {}
     for s in db.rows("SELECT rowid AS id, * FROM saved WHERE learner=? ORDER BY rowid DESC", learner):
         if s["topic"] not in names:
             continue
@@ -603,8 +602,10 @@ def saved(subject: str = "math", topics: str | None = None, difficulty: str | No
         note = db.one("SELECT note FROM notes WHERE learner=? AND template=? AND seed=?",
                       learner, s["template"], s["seed"])
         session = db.one("SELECT * FROM sessions WHERE id=?", s["session"]) if s["session"] else None
-        card = _card(s["template"], s["seed"]) or {}
-        rows.append({**_meta(s["template"], s["seed"], s["topic"], names),
+        # beside the latest answer when there is one: its letter belongs to that sitting's copy
+        spot = (a["session"], a["qid"]) if a else (s["session"], s["qid"])
+        card = review.asked(learner, s["template"], s["seed"], spot, papers, a) or {}
+        rows.append({**_meta(s["template"], s["seed"], s["topic"], names, card),
                      "id": s["id"], "session": s["session"], "qid": s["qid"], "at": s["at"],
                      "source": review.source_of(s["session"], session),
                      "session_kind": session["kind"] if session else None,
@@ -631,7 +632,7 @@ def fixed(subject: str = "math", topics: str | None = None, difficulty: str | No
     learner, subject = learner_of(x_learner), _subject(subject)
     names = review.math_topics(subject)
     misses = review.latest_misses(learner, subject)
-    rows = []
+    rows, papers = [], {}
     for t in db.rows("SELECT * FROM traps WHERE learner=? AND closed IS NOT NULL"
                      " AND closed_how!='discarded' ORDER BY id DESC", learner):
         if t["topic"] not in names:
@@ -648,7 +649,8 @@ def fixed(subject: str = "math", topics: str | None = None, difficulty: str | No
         tiers = ("easy", "medium", "hard")
         points = db.one("SELECT pts FROM trap_log WHERE learner=? AND template=? AND norm=?"
                         " AND event='fixed' ORDER BY id DESC LIMIT 1", learner, t["template"], t["norm"])
-        rows.append({**dict(t), **_meta(t["template"], t["seed"] or 0, t["topic"], names),
+        rows.append({**dict(t), **_meta(t["template"], t["seed"] or 0, t["topic"], names,
+                                      review.asked(learner, t["template"], t["seed"] or 0, papers=papers) or {}),
                      "label": review.trap_label(t), "kind": review.trap_kind(t, miss),
                      "at": t["closed"], "days_to_fix": max(0, (closed-opened).days),
                      "held": t["checks"], "tiers_proven": [x for x in tiers if x in proven],
@@ -670,7 +672,7 @@ def _history_rows(learner: str, subject: str) -> list[dict]:
     budget = review.budget_fn()
     flagged = {(f["session"], f["qid"]) for f in db.rows(
         "SELECT session,qid FROM flags WHERE learner=?", learner)}
-    out = []
+    out, papers = [], {}
     for a in db.rows(f"SELECT a.* FROM attempts a WHERE a.learner=? AND {where} ORDER BY a.id DESC",
                      learner, *args):
         sid = a["session"]
@@ -679,8 +681,8 @@ def _history_rows(learner: str, subject: str) -> list[dict]:
         session = sessions[sid]
         if session and session["kind"] == "spot":
             continue
-        meta = _meta(a["template"], a["seed"], a["topic"], names)
-        card = _card(a["template"], a["seed"]) or {}
+        card = review.asked(learner, a["template"], a["seed"], (sid, a["qid"]), papers, a) or {}
+        meta = _meta(a["template"], a["seed"], a["topic"], names, card)
         ms = a["ms"] if a["ms"] is not None else a["sms"]
         budget_ms = budget(a["template"], a["difficulty"])
         slow = bool(a["correct"] and ms is not None and ms > budget_ms)
@@ -862,10 +864,14 @@ def item(template: str, seed: int = Query(ge=0), x_learner: str | None = Header(
     access = deps.access(learner, template, seed)
     if access is None:
         raise HTTPException(404, "no such question of yours")
-    q = _card(template, seed)
+    papers: dict = {}
+    q = review.asked(learner, template, seed, papers=papers)
     if q is None:
         raise HTTPException(404, "no such question")
-    attempts = _attempts(learner, template, seed)
+    # an old R&W address can hold two passages (progress.served): only this one's answers belong beside it
+    attempts = [a for a in _attempts(learner, template, seed)
+                if (its := review.asked(learner, template, seed, (a["session"], a["qid"]), papers, a))
+                and progress.same_question(its, q)]
     family = _attempts(learner, template)
     clean = [a for a in family if a["void"] is None]
     timed = [a["ms"] or a["sms"] for a in clean if a["ms"] or a["sms"]]

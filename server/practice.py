@@ -36,7 +36,7 @@ from satbank.scenarios import situation as situations
 from satbank.registry import generate, templates, topic_of
 from satbank.topic import load_topics
 
-from .scoring import answer_fits_box
+from .scoring import typeable
 
 log = logging.getLogger("satf.practice")
 
@@ -417,8 +417,8 @@ class Builder:
                 return None
             if self.signature(item) in self.seen_stems:
                 continue
-            if item.fmt == "spr" and not answer_fits_box(item.answer):
-                continue                      # no accepted form of the answer fits the grid-in box
+            if item.fmt == "spr" and not typeable(item):
+                continue                      # no accepted form of the answer fits the grid-in box, or it needs options
             card = Card.of(key, seed, item, topic)
             if fresh and self._stale(card):
                 spare = spare or card

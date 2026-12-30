@@ -341,6 +341,13 @@ def _scale_two_way(p: dict) -> float:
                                                            v.denominator) >= 1 else 0))
 
 
+def _all_scale_two_way(p: dict) -> list[int]:
+    """The whole numbers either side of the estimate, itself when it is whole."""
+    n = sum(sum(row) for row in p["counts"])
+    lo, over = divmod(p["N"] * sum(row[p["focus"]] for row in p["counts"]), n)
+    return [lo, lo + 1] if over else [lo]
+
+
 def _scale_frequency(p: dict) -> float:
     e = FREQ[p["ctx"]].extra
     f = p["freq"]
@@ -602,6 +609,8 @@ AUDITS = {
     "sstat.scale_group": _scale_group,
     "sstat.scale_range": _scale_range,
     "sstat.scale_two_way": _scale_two_way,
+    "all:sstat.scale_two_way": _all_scale_two_way,
+    "all:sstat.scale_two_way_alt1": _all_scale_two_way,
     "sstat.scale_frequency": _scale_frequency,
     "sstat.interpret_mean": _sentences,
     "sstat.interpret_percent": _sentences,

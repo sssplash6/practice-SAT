@@ -26,6 +26,7 @@ from satbank.topic import Topic
 
 BANK = os.path.join(os.path.dirname(os.path.dirname(__file__)), "rw")
 KIND = "rw_fixed"
+ITEMS: dict[str, list[dict]] = {}          # template name -> its items, in seed order
 
 
 def _slug(name: str) -> str:
@@ -51,7 +52,16 @@ def _item(name: str, it: dict, seed: int) -> Item:
     return item
 
 
+def seed_of(name: str, passage: str | None, options: list[str]) -> int | None:
+    """The seed that makes this written item today, or None once it has left the bank. `seed % n` moves every
+    old seed to another passage whenever n grows, so a past question is found by its passage, not its seed."""
+    same = [i for i, it in enumerate(ITEMS.get(name, ())) if it["passage"] == passage]
+    return next((i for i in same if sorted(ITEMS[name][i]["options"]) == sorted(options)), same[0] if len(same) == 1 else None)
+
+
 def _template(name: str, about: str, items: list[dict]):
+    ITEMS[name] = items
+
     def make(rng, seed):
         return _item(name, items[seed % len(items)], seed)
     make.__doc__ = about

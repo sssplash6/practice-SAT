@@ -239,6 +239,13 @@ def answer_fits_box(answer: str) -> bool:
     return False
 
 
+def typeable(item) -> bool:
+    """Whether a grid-in may be served: some accepted form fits the box, and the question can be answered without
+    options. A typed "which of the following is closest" keys a rounded value, so 3.726 typed for 4 was marked
+    wrong (2026-12-30)."""
+    return answer_fits_box(item.answer) and "which of the following" not in item.stem.lower()
+
+
 def grid_equal(given: str, key: str) -> bool:
     """Whether a typed grid-in answer is the keyed one, the way the SAT marks it.
 
@@ -272,6 +279,8 @@ def grid_equal(given: str, key: str) -> bool:
 def is_correct(question: dict, given) -> bool:
     if given is None or given == "":
         return False
+    if question.get("remarked") == str(given):      # this sitting's answer was ruled right by hand (progress.remark)
+        return True
     if question["type"] == "mcq":
         # the client sends the index it highlighted; the bank keys a letter
         if not isinstance(given, int) or not 0 <= given < 4:

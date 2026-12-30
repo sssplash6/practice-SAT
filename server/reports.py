@@ -524,7 +524,7 @@ def _question(learner: str, body: ReportIn, tz: int):
         if body.seed < EXAMPLES and deps.access(learner, body.template, body.seed) is None:
             raise HTTPException(403, "that question hasn't been shown to you")
         try:
-            return _from_bank(body.template, body.seed), None, None
+            return progress.served(learner, body.template, body.seed) or _from_bank(body.template, body.seed), None, None
         except KeyError:
             raise HTTPException(404, "no such template") from None
         except Exception:
@@ -1300,7 +1300,11 @@ def admin_detail(rid: int) -> dict:
     out["corrections"] = db.one("SELECT COUNT(*) AS n FROM reports WHERE parent=? AND kind='correction'", rid)["n"]
     if r["template"] and r["seed"] is not None:
         try:
-            out["question"] = question(r["template"], r["seed"])
+            out["question"] = q = question(r["template"], r["seed"])
+            was = progress.served(r["learner"], r["template"], r["seed"], (r["session"], r["qid"]) if r["qid"] else None)
+            if was and not progress.same_question(was, q):      # the bank moved on: judge the one they reported
+                q.update({k: was.get(k) for k in ("text", "stem", "choices", "latex", "figure", "table", "answer",
+                                                  "rationale", "reasons")}, key=was["answer"])
         except HTTPException as e:
             out["question"] = {"error": e.detail}
     return out

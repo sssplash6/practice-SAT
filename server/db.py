@@ -184,6 +184,7 @@ LATER_COLUMNS = (
     ("attempts", "diag", "TEXT"), ("attempts", "revealed_at", "TEXT"),
     ("attempts", "word", "TEXT"),                               # an R&W item's word (R57)
     ("attempts", "source", "TEXT"),                             # 'second' for a second look
+    ("attempts", "asked", "TEXT"),                              # the question itself, when no session row holds it (daily)
     ("tries", "hints", "INTEGER DEFAULT 0"),
     ("pairs", "dir", "TEXT"), ("pairs", "token", "TEXT"), ("pairs", "approver", "TEXT"),
     ("pairs", "session_only", "INTEGER DEFAULT 0"),
