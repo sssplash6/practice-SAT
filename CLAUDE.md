@@ -14,3 +14,4 @@
 ## Past questions and marks
 - Show a question someone already answered through `review.asked` (or `progress.served`), never `generate(template, seed)`: adding R&W items moves every old seed to another passage, and right answers then read as wrong (2026-12-30).
 - Fixing a key needs nothing else: `server/remark.py` re-marks the old answers it had refused at the next start. A mark ruled right by hand goes through `progress.remark`, never a raw UPDATE.
+- An `ItemError` in a math template does not drop the seed: `registry.generate` draws again, so that seed becomes another question. Before adding one, check which stored seeds on live it moves, and update `answers_snapshot.json` and `spec/math/m2/allowed_changes.txt` for that template (2026-12-30).

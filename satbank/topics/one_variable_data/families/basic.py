@@ -13,7 +13,7 @@ from fractions import Fraction as F
 
 from ....exact import E
 from ....item import Item, ItemError, Mis, gridin_mistakes
-from ....plot import bar, dotplot
+from ....plot import bar, bar_ticks, dotplot
 from ..common import (assemble_num, cap_first, clean, count_word, listing, mean,
                       median, midrange, mode, num_str, ordinal, plural, q, round_to,
                       spread, values_line)
@@ -633,6 +633,15 @@ def bar_read(rng: random.Random, seed: int, *, values=None, ask=None, target=Non
 
     P = {"kind": "ovd_bar_read", "values": [float(v) for v in vals], "ask": ask,
          "target": t, "other": o, "places": places}
-    return _finish(rng, seed, f"ovd.bar.{ask}", "reading a bar graph", "easy", stem,
+    item = _finish(rng, seed, f"ovd.bar.{ask}", "reading a bar graph", "easy", stem,
                    fmt or "mcq", key, mistakes, rationale, P, figure=figure,
                    places=places)
+    # Read by eye between labelled gridlines, so an option closer to the key than a quarter of their gap can't be
+    # told from it (a student's report, 2026-12-30: 58 beside 59 on a scale marked every 20).
+    if ask != "mean" and item.fmt == "mcq":
+        ticks, right = bar_ticks(vals), float(q(key))
+        gaps = [abs(float(c.replace(",", "")) - right) for k, c in enumerate(item.choices)
+                if k != "ABCD".index(item.answer)]
+        if min(gaps) < (ticks[1] - ticks[0]) / 4:
+            raise ItemError("another option is too close to the key to tell apart on the graph")
+    return item

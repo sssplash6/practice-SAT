@@ -178,19 +178,29 @@ def scatter(points, xlabel="", ylabel="", line=None, pad=0.12, **kw) -> str:
     return f.done()
 
 
+def bar_ticks(values) -> list[float]:
+    """The labelled gridlines `bar` draws for these heights: all a reader has to judge a bar by."""
+    return _ticks(0, max(float(v) for v in values) * 1.15 or 1)
+
+
 def bar(labels, values, xlabel="", ylabel="", **kw) -> str:
     vals = [float(v) for v in values]
     f = _Frame(0, len(vals), 0, max(vals) * 1.15 or 1, **kw)
-    f.grid((), _ticks(0, max(vals) * 1.15 or 1)).axes(xlabel, ylabel)
     width = (f.w - f.l - f.r) / len(vals)
+    # names that would run into each other break at their last space, on a second line under the same bars
+    wrap = any((label_px(a) + label_px(b)) / 2 > width - 4 for a, b in zip(labels, labels[1:]))
+    if wrap:
+        f = _Frame(0, len(vals), 0, max(vals) * 1.15 or 1, **{**kw, "h": f.h + 12, "pad_b": f.b + 12})
+    f.grid((), bar_ticks(vals)).axes(xlabel, ylabel)
     for i, (lab, v) in enumerate(zip(labels, vals)):
         x = f.l + i * width + width * 0.18
         bw = width * 0.64
         y = f.Y(v)
         f.out.append(f'<rect class="bar" x="{round(x, 2)}" y="{y}" width="{round(bw, 2)}" '
                      f'height="{round(f.Y(0) - y, 2)}"/>')
-        f.out.append(f'<text class="lb" x="{round(x + bw / 2, 2)}" y="{f.h - f.b + 15}" '
-                     f'text-anchor="middle">{lab}</text>')
+        for k, part in enumerate(str(lab).rsplit(" ", 1) if wrap else [lab]):
+            f.out.append(f'<text class="lb" x="{round(x + bw / 2, 2)}" y="{f.h - f.b + 15 + 12 * k}" '
+                         f'text-anchor="middle">{part}</text>')
     return f.done()
 
 

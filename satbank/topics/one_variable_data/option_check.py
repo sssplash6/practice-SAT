@@ -45,6 +45,7 @@ import sys
 from fractions import Fraction as Q
 
 from satbank.item import ItemError
+from satbank.plot import label_px
 from satbank.registry import generate
 
 MINUS = "−"
@@ -305,10 +306,10 @@ def bars(svg: str) -> list[tuple]:
     out = []
     for _, bx, by, bw, bh in [r for r in rects(svg) if r[0] == "bar"]:
         centre = bx + bw / 2
-        near = [t for x, t in under if abs(x - centre) < 1]
-        if len(near) != 1:
-            raise Unreadable(f"{len(near)} labels under the bar at x={centre}")
-        out.append((near[0], _tidy(to_value(by) - to_value(by + bh), per, "bar")))
+        near = [t for x, t in under if abs(x - centre) < 1]     # a long name is drawn on two lines
+        if not near:
+            raise Unreadable(f"no label under the bar at x={centre}")
+        out.append((" ".join(near), _tidy(to_value(by) - to_value(by + bh), per, "bar")))
     if not out:
         raise Unreadable("a bar graph with no bars")
     return out
@@ -598,6 +599,14 @@ def check_bar_read(item) -> str | None:
             raise AssertionError(f"{len(named)} bars are named by {question!r}")
         exact = named[0][1]
         what = f"the height of the drawn {named[0][0]} bar"
+    labels = [(cls, x, y, anchor, t) for cls, x, y, anchor, t in texts(item.figure) if cls == "lb"]
+    if "mean" not in question:
+        marks = sorted({num(t) for _, _, _, anchor, t in labels if anchor == "end"})
+        if any(0 < abs(num(c) - exact) < (marks[1] - marks[0]) / 4 for c in item.choices):
+            raise AssertionError("an option is too close to the key to read off this scale")
+    under = sorted((y, x, t) for _, x, y, anchor, t in labels if anchor == "middle")
+    if any(y == y2 and x2 - x < (label_px(t) + label_px(t2)) / 2 for (y, x, t), (y2, x2, t2) in zip(under, under[1:])):
+        raise AssertionError("two bar names run into each other")
     return verdict(item, [num(c) == exact for c in item.choices], what)
 
 
