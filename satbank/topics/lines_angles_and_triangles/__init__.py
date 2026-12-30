@@ -17,6 +17,7 @@ right answer attached to the wrong vertex.
 
 from __future__ import annotations
 
+from ...multikey import keyed_all
 from ...topic import Topic
 from .audit import AUDITS
 from .families import parallels as L
@@ -99,6 +100,10 @@ TEMPLATES = {
     "lat.isosceles_alt1": F.isosceles_alt1,
     "lat.perp_transversal_alt1": F.perp_transversal_alt1,
 }
+
+# "what is one possible value of x": every value the area range allows is keyed, as College
+# Board's key for this item does ("10/3, 15/4, 25/6"): satbank.multikey, meeting 2026-12-10 task 2
+TEMPLATES["lat.area_range"] = keyed_all(TEMPLATES["lat.area_range"])
 
 TOPIC = Topic(
     slug="lines_angles_and_triangles",

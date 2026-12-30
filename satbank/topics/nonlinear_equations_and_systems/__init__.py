@@ -20,6 +20,7 @@ one.
 
 from __future__ import annotations
 
+from ...multikey import keyed_all
 from ...topic import Topic
 from .audit import AUDITS
 from .families import bluebook_kinds as BK
@@ -120,6 +121,22 @@ TEMPLATES = {
     "nleq.isolate_factor_easy1_alt1": SW3.isolate_factor_easy1_alt1,
     "nleq.square_equation_easy1_alt2": SW3.square_equation_easy1_alt2,
 }
+
+# Grid-ins asking for one of several solutions key every one, as College Board's keys do
+# ("15, -5"): satbank.multikey, meeting 2026-12-10 task 2. Other asks and every
+# multiple-choice draw are unchanged.
+for _name, _asks in {
+    "nleq.absolute_equation": {"one_possible"},
+    "nleq.absolute_offset": {"one_possible"},
+    "nleq.absolute_offset_alt1": {"one_possible"},
+    "nleq.curve_line_system_easy1": {"one_possible_x"},
+    "nleq.difference_product": {"a_solution"},
+    "nleq.square_equation": {"one_possible"},
+    "nleq.square_fraction": {"a_solution"},
+    "nleq.square_fraction_alt1": {"a_solution"},
+    "nleq.sum_product": {"one_solution_x"},
+}.items():
+    TEMPLATES[_name] = keyed_all(TEMPLATES[_name], _asks)
 
 TOPIC = Topic(
     slug="nonlinear_equations_and_systems",

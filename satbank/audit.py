@@ -111,12 +111,33 @@ def audit(item: Item) -> None:
             if not close(shown, want, 1e-6):
                 raise AuditError(f"keyed option reads {keyed!r} but the answer is {want!r}")
     elif item.fmt == "spr":
+        parts = [p.strip() for p in item.answer.split(", ")]
+        if len(parts) > 1:
+            _every(item, kind, parts, want)
+            return
         val = numeral(item.answer)
         if val is None:
             raise AuditError(f"grid-in answer {item.answer!r} is not a number")
         if not close(val, want, 1e-6):
             raise AuditError(f"grid-in reads {item.answer!r}, "
                              f"independently derived {want!r}")
+
+
+def _every(item: Item, kind: str, parts: list[str], want: float) -> None:
+    """A grid-in keying several values (satbank.multikey): they are exactly the solutions the topic's
+    `all:<kind>` solver derives, and the value the item keys is one of them."""
+    every = solvers().get(f"all:{kind}")
+    if every is None:
+        raise AuditError(f"grid-in keys {item.answer!r} but no all:{kind} solver lists every solution")
+    vals = [numeral(p) for p in parts]
+    if any(v is None for v in vals):
+        raise AuditError(f"grid-in answer {item.answer!r} lists something that is not a number")
+    sols = [float(s) for s in every(item.params)]
+    same = lambda a, b: all(any(close(x, y, 1e-6) for y in b) for x in a)   # noqa: E731
+    if len(set(parts)) != len(parts) or not same(vals, sols) or not same(sols, vals):
+        raise AuditError(f"grid-in keys {item.answer!r}, independently every solution is {sols!r}")
+    if not any(close(v, want, 1e-6) for v in vals):
+        raise AuditError(f"grid-in keys {item.answer!r} without the derived {want!r}")
 
 
 def _structure(item: Item) -> None:

@@ -1397,3 +1397,70 @@ AUDITS = {
 AUDITS["nleq_absolute_easy1_alt1"] = _absolute_easy
 AUDITS["nleq_isolate_factor_easy1_alt1"] = _isolate_factor
 AUDITS["nleq_square_easy1_alt2"] = _square
+
+
+# ---------------------------------------------- every solution, for keys that list them all
+# A grid-in asking for "one possible solution" or "a solution" keys every right value
+# (satbank.multikey, meeting 2026-12-10 task 2). These list the solutions from the same
+# numerical roots the solvers above pick from; satbank.audit checks a listed key against them.
+
+def _rational(roots) -> list:
+    """Numerical roots as exact rationals; a root that is not a short rational cannot be gridded."""
+    out = []
+    for r in roots:
+        v = Q(r).limit_denominator(1000)
+        if abs(float(v) - r) > 1e-7 * max(1.0, abs(r)):
+            raise AuditError(f"the solution {r!r} is not a rational a grid-in can hold")
+        if v not in out:
+            out.append(v)
+    return sorted(out)
+
+
+def _all_absolute(p):
+    a, b, h, k = _q(p["a"]), _q(p["b"]), _q(p["h"]), _q(p["k"])
+    m = k / (a + b)
+    return sorted({h - m, h + m})
+
+
+def _all_absolute_offset(p):
+    c, k = _q(p["c"]), _q(p["k"])
+    return sorted({v for v in (k - c, c - k) if abs(v) + c == k})
+
+
+def _all_curve_line(p):
+    A1, B1, C1, D1 = _spec(p["curve"])
+    A2, B2, C2, D2 = _spec(p["line"])
+    return _rational(_real_roots([D1 - C1 * D2 / C2, B1 - C1 * B2 / C2, A1]))
+
+
+def _all_difference_product(p):
+    r = _q(p["r"])
+    return _rational(_real_roots([-r * r, Q(0), Q(1)]))
+
+
+def _all_square(p):
+    a, h, k, spare = _q(p["a"]), _q(p["h"]), _q(p["k"]), _q(p["spare"])
+    return _rational(_real_roots([a * h * h + spare - k, 2 * a * h, a]))
+
+
+def _all_square_fraction(p):
+    d, k = _q(p["d"]), _q(p["k"])
+    return _rational(_real_roots([-k, Q(0), 1 / d]))
+
+
+def _all_sum_product(p):
+    total, product = _q(p["total"]), _q(p["product"])
+    return _rational(_real_roots([product, -total, 1]))
+
+
+AUDITS.update({
+    "all:nleq_absolute": _all_absolute,
+    "all:nleq_absolute_offset": _all_absolute_offset,
+    "all:nleq_absolute_offset_alt1": _all_absolute_offset,
+    "all:nleq_curve_line_easy1": _all_curve_line,
+    "all:nleq_difference_product": _all_difference_product,
+    "all:nleq_square": _all_square,
+    "all:nleq_square_fraction": _all_square_fraction,
+    "all:nleq_square_fraction_alt1": _all_square_fraction,
+    "all:nleq_sum_product": _all_sum_product,
+})

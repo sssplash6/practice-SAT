@@ -516,3 +516,12 @@ AUDITS = {
     "lat_isosceles_alt1": isosceles,
     "lat_perp_transversal_alt1": perp_transversal,
 }
+
+
+# every right value of x, for the key that lists them all (satbank.multikey, meeting 2026-12-10 task 2)
+def all_area_range(p: dict) -> list:
+    base = p["d1"] + p["d2"]
+    return [Q(p["d1"] * y, base) for y in range(1, 400) if p["lo"] <= Q(base * y, 2) <= p["hi"]]
+
+
+AUDITS["all:lat_area_range"] = all_area_range
