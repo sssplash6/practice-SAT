@@ -28,7 +28,7 @@ from pydantic import BaseModel, Field
 
 from satbank.registry import generate, topic_of
 
-from . import db, deps, drill, practice, scoring
+from . import db, deps, drill, practice, progress, scoring
 from .reports import admin
 
 router = APIRouter()
@@ -275,6 +275,15 @@ def _math(template: str) -> None:
         raise HTTPException(400, "Explain is for math questions")
 
 
+def _unmoved(was: dict | None, template: str, seed: int) -> None:
+    """The steps are written for today's question at this seed: none for a student who was given other options or
+    other numbers. A sentence reworded since is still the same problem."""
+    it = _item(template, seed)
+    numbers = lambda stem: sorted(re.findall(r"\d+", stem or ""))
+    if was and (list(was.get("choices") or []) != list(it.choices) or numbers(was.get("stem")) != numbers(it.stem)):
+        raise HTTPException(409, "This question has been replaced since you answered it, so Explain can't open it.")
+
+
 class ExplainIn(BaseModel):
     session: str | None = Field(None, max_length=64)
     question_id: str | None = Field(None, max_length=16)
@@ -295,6 +304,7 @@ def explain(body: ExplainIn, x_learner: str | None = Header(default=None)) -> di
             raise HTTPException(400, "that question is not in this set")
         template, seed = q["key"], q["seed"]
         _math(template)
+        _unmoved(q, template, seed)
         if body.question_id not in db.load_answers(row) and not row["finished"]:
             if cfg.get("feedback") == "end":
                 raise HTTPException(409, "Explain opens when the set ends")
@@ -311,6 +321,7 @@ def explain(body: ExplainIn, x_learner: str | None = Header(default=None)) -> di
         if not db.one("SELECT 1 FROM attempts WHERE learner=? AND template=? AND seed=? LIMIT 1",
                       learner, template, seed):
             raise HTTPException(403, "answer it first")
+        _unmoved(progress.served(learner, template, seed), template, seed)
     else:
         raise HTTPException(422, "send session and question_id, or template and seed")
     return {"template": template, "seed": seed, **get(template, seed, learner)}

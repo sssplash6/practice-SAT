@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import os
 import secrets
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 from satbank.registry import generate
@@ -49,6 +50,12 @@ def check(c: TestClient) -> None:
            me, "circle.equal_area_square", 1, "area_and_volume", it.difficulty, it.fmt, 0, ex._now())
     r = c.post("/api/explain", headers=hs, json={"template": "circle.equal_area_square", "seed": 1})
     assert r.status_code == 200 and r.json()["result"]["choice"] == key, r.text
+    # the bank has since put another question at this seed: its steps are not for the one that was answered
+    copy = {"key": "circle.equal_area_square", "seed": 1, "stem": it.stem, "text": it.text, "choices": list(it.choices)}
+    for was, want in ((copy, 200), ({**copy, "stem": "Reworded: " + it.stem}, 200), ({**copy, "stem": it.stem + " 7"}, 409),
+                      ({**copy, "choices": copy["choices"][::-1]}, 409)):
+        with patch("server.progress.served", return_value=was):
+            assert c.post("/api/explain", headers=hs, json={"template": copy["key"], "seed": 1}).status_code == want
     if os.environ.get("SATF_EXPLAIN_DEMO") != "1":
         assert c.get("/api/explain/demo").status_code in (403, 404), "the demo is admin only unless switched on"
     print("ok  explain: reply check (key, LaTeX subset, quotes, notes, several grid-in answers); answered items only; demo admin only")
